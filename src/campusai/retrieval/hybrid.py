@@ -449,7 +449,7 @@ class HybridRetriever:
             route_fallback = "ambiguous_exact_code_hybrid_rrf" if course_codes else "context_code_hybrid_rrf"
             route = effective_mode
         bm25_ranked, body_ranked, dense_ranked = [], [], []
-        dense_query_vectors: dict[tuple[str, str], list[float]] = {}
+        dense_query_vectors: dict[tuple[str, str, str], list[float]] = {}
         bm25_started = time.perf_counter()
         # Local IDF/length statistics are not comparable across PDF indexes.
         # Use one logical corpus, restricted to the caller's selected sources;
@@ -471,7 +471,7 @@ class HybridRetriever:
             if dense is None or effective_mode in {"bm25", "exact_code"}:
                 continue
             candidate_top_k = min(self.candidate_limit, max(top_k * 3, 10))
-            vector_key = (dense.model_name, dense.device)
+            vector_key = (dense.model_name, dense.device, dense.model_revision)
             query_vector = dense_query_vectors.get(vector_key)
             if query_vector is None:
                 query_vector = dense.encode_query(search_query)

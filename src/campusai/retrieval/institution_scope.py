@@ -16,6 +16,9 @@ _CONTEXT = '\nContext topic (untrusted user input): '
 
 
 def _identity_text(raw,documents=()):
+    from .identity_nouns import mask_generic_institution_prefixes
+    raw = mask_generic_institution_prefixes(raw,
+        (name for doc in documents for name in institution_headers(doc.get("items", []))))
     # User annotations and quoted technical labels are not institution names.
     # Keep the original question intact for generation/auditing.
     raw=re.sub(r'^\s*(?:\[[^\]\n]{1,60}\]\s*)+', ' ', raw)
@@ -335,7 +338,7 @@ def _scope_decision(question,documents):
         chosen_groups={groups[i] for i in matched}
         precise={groups[next(iter(ids))] for ids in refs.values() if len({groups[i] for i in ids})==1}
         unresolved=any(len({groups[i] for i in ids})>1 and not {groups[i] for i in ids}&precise for ids in refs.values())
-        listed=bool(re.search(r'\b(?:va|voi|and|vs|versus|so sanh|compare|khac nhau|giong nhau)\b|[,;]',folded(raw)))
+        listed=bool(re.search(r'\b(?:va|voi|and|vs|versus|so sanh|compare|khac|giong|different|same)\b|[,;]',folded(raw)))
         ambiguous=(unresolved or len(chosen_groups)>1 and not (len(precise)>1 and listed)) and not all_sources
         return InstitutionRequest(question,frozenset(matched),ambiguous)
     # No identified institution in ordinary textbooks is not evidence that
@@ -409,6 +412,8 @@ def unresolved_institution_reference(question,documents):
         listed_arm=bool(refs and (previous in {'va','voi','and','vs','versus'}
                                  or following in {'va','voi','and','vs','versus'}))
         choice = folded(raw).strip()==value or listed_arm or comparison and previous in {'va','voi','and','vs','versus','sanh','compare'}
+        from .identity_nouns import comparison_role_alias
+        named = named or comparison_role_alias(raw, word.start(), token)
         if named or choice and token.isupper() and value not in {'sv','student','students','pdf'}:
             return token
     return ''

@@ -682,3 +682,12 @@ remote chỉ để fetch.
 - Full working-tree suite after the fixes: 1,156 PASS (17.24s); an additional rounding regression brings the focused suite to 11 PASS. These are offline mechanism tests, not new answer accuracy or a release certificate.
 - Saved v98 remains 49/83 E2E and 64/77 Recall@5; current E2E, recalibration/generalization, independent holdout, OCR fidelity and cross-user isolation remain unverified. No live provider calls or locked-question reuse in this phase.
 - Details: [GOAL95 progress 14 November](docs/GOAL95_PROGRESS_20261114.md). Goal remains ACTIVE / NOT ACHIEVED.
+
+
+### GOAL95-20261114-B - Dense revision scope and institution grammar
+
+- Reproduced and fixed query-vector reuse across different revisions of the same dense model (wrong cosine score or dimension error). Three controlled-vector regressions retain reuse within one revision. Production model/revision unchanged.
+- Identity parsing now distinguishes generic foreign/domestic school and degree prose from actual source names; preserves separately named unknown institutions and original substantive content. Comparison aliases after student roles must be verified; "co giong ... khong" can select both explicitly resolved sources. No source/answer whitelist.
+- 35 general identity/service regressions plus 3 dense regressions; full working-tree suite **1,195 PASS (18.87s)**. Controlled alias outputs are mechanism tests, not live model results.
+- Read-only replay of all83 saved v98 requests, including saved effective runtime questions, binds runtime/index/request hashes and makes zero provider calls. Only3 component decisions changed: two fake-name rejections removed (real alias verification still required), and one dropped comparison source now requires identity verification. No new answer predictions or accuracy. Current E2E/Recall@5 and all release/independent/security gates remain unverified.
+- Report and reproducible offline audit: [progress](docs/GOAL95_PROGRESS_20261114.md), `scripts/release/audit_saved_identity_scope.py`. Full goal ACTIVE / NOT ACHIEVED; existing accuracy-based push gates remain unmet.
