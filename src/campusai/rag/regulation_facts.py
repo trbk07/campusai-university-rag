@@ -84,7 +84,7 @@ def registration_request(text):
                 or re.search(r'\b\d+\s*(?:tin(?: chi)?|tc)\b.{0,35}\b(?:duoc|dc)\s+(?:k|ko|khong)\b', text))
             or re.search(r'\b(?:hoc phi|le phi|gpa|cpa|mat khau|tai khoan|hoc bong|ngoai ngu|'
                          r'bao gio|ngay nao|het han|dong thoi|ngoai ra|also|so sanh|giong nhau|khac nhau|'
-                         r'thac si|tien si|ky su|masters?|doctoral|hau qua|xu ly|bi gi|se bi|what happens)\b', text)):
+                         r'thac s[yi]|ths|cao hoc|sau dai hoc|tien si|ts|ky su|masters?|postgraduate|phd|mba|msc|doctoral|hau qua|xu ly|bi gi|se bi|what happens)\b', text)):
         return None
     summer = bool(re.search(r'\bk[yi] he\b|\bhe\b(?=.{0,35}\b(?:muon|dang k[yi]|om|dk)\b)', text))
     primary = bool(re.search(r'\bk[yi] chinh\b', text))

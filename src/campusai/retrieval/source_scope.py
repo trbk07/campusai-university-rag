@@ -409,7 +409,7 @@ def unsupported_source_reason(query: str, records: dict[str, dict]) -> str | Non
             for match in re.finditer(r'\b(?:minimum|maximum|at least|at most|toi thieu|toi da|it nhat|nhieu nhat)\b', body):
                 window = body[max(0, match.start()-160):match.end()+160]
                 if (re.search(r'\b(?:semester|hoc ky|ky|ki)\b', window)
-                        and re.search(r'\b(?:credits?|tin chi)\b', window)):
+                        and re.search(r'\b(?:credits?|tin chi|tc)\b', window)):
                     supported = True
                     break
         if not supported:

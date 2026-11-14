@@ -206,7 +206,7 @@ def registration_evidence(question, documents):
     from ..retrieval.tokenizer_vi import source_body
     from ..retrieval.hybrid import RetrievalResult
     query=folded(question)
-    if (not re.search(r'\b(?:tc|tin chi|credits?|(?:may|bao(?: nhieu)?|so)\s+tin)\b',query)
+    if (not re.search(r'\b(?:tc|tin chi|credits?|(?:may|bao(?: nhieu)?|so|\d+(?:[.,]\d+)?)\s+tin)\b',query)
             or not re.search(r'\b(?:(?:hoc|moi|tung) k[yi]|k[yi] (?:chinh|he|phu)|semester|term|dang k[yi]|registration)\b',query)
             or not re.search(r'\b(?:toi da|toi thieu|gioi han|limit|dang k[yi]|registration)\b',query)):
         return []
@@ -218,6 +218,8 @@ def registration_evidence(question, documents):
         candidates=[]
         for item in doc.get('items',[]):
             body=folded(source_body(item));section=folded(str((item.get('metadata') or {}).get('section_path','')))
+            if not section:
+                section=body[:240]
             anchor=bool(re.search(r'\b(?:so (?:luong tc|tin chi).{0,25}dang k[yi]|dang k[yi] hoc tap|khoi luong hoc tap)\b',body))
             literal_limits=bool(re.search(r'\b(?:toi da|toi thieu|khong vuot qua)\s+(?:bang\s+)?\d+(?:[.,/]\d+)?\s*(?:tc\b|tin chi\b|[,;])',body))
             if not anchor or not literal_limits or not re.search(r'\b(?:tc|tin chi)\b',body):continue

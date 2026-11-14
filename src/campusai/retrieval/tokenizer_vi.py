@@ -65,7 +65,7 @@ def normalize_retrieval_query(text: str) -> str:
     # supplied by the expansion.
     academic_aliases = (
         (r'\b(?:kl|kltn|khoa luan|thesis)\b', 'khóa luận tốt nghiệp thesis'),
-        (r'\b(?:ths|master(?:s)?|thac\s+s[yi])\b', 'thạc sĩ master'),
+        (r'\b(?:ths|master(?:s)?|thac\s+s[yi]|cao\s+hoc)\b', 'thạc sĩ master'),
         (r'\b(?:pv|interview|phong van)\b', 'phỏng vấn interview'),
         (r'\b(?:tc|tin chi|credits?)\b|\b(?:may|bao nhieu|bn|\d{1,2})\s*tin\b', 'tín chỉ credits TC'),
         (r'\b(?:gpa|cpa)\b', 'điểm trung bình chung tích lũy GPA CPA'),

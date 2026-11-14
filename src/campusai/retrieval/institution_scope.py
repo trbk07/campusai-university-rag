@@ -456,6 +456,9 @@ def _retarget_question(pending,documents,name,*,retarget_files=False):
                      for count in range(len(initial)+1)]
             if any(phrase in institution_prefixes for phrase in phrases):
                 start=prefix[offset].start();break
+        from .degree_scope import preserve_degree_prefix
+        start, end = preserve_degree_prefix(raw, start, end,
+            (label for doc in documents for label in institution_headers(doc.get('items', []))))
         return raw[:start]+name+raw[end:]+suffix
     unknown=unresolved_institution_reference(raw,documents)
     if unknown:return replace_institution_alias(raw,unknown,name)+suffix

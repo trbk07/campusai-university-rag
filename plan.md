@@ -691,3 +691,11 @@ remote chỉ để fetch.
 - 35 general identity/service regressions plus 3 dense regressions; full working-tree suite **1,195 PASS (18.87s)**. Controlled alias outputs are mechanism tests, not live model results.
 - Read-only replay of all83 saved v98 requests, including saved effective runtime questions, binds runtime/index/request hashes and makes zero provider calls. Only3 component decisions changed: two fake-name rejections removed (real alias verification still required), and one dropped comparison source now requires identity verification. No new answer predictions or accuracy. Current E2E/Recall@5 and all release/independent/security gates remain unverified.
 - Report and reproducible offline audit: [progress](docs/GOAL95_PROGRESS_20261114.md), `scripts/release/audit_saved_identity_scope.py`. Full goal ACTIVE / NOT ACHIEVED; existing accuracy-based push gates remain unmet.
+
+
+### GOAL95-20261114-C - Preserve postgraduate policy scope
+
+- Reproduced the saved wrong-degree failure as two general defects: fuzzy owner-name rewriting consumed the final word of "cao hoc"; bounded undergraduate registration lookup did not recognize postgraduate aliases. Preserve the degree phrase, prevent the undergraduate shortcut for advanced degrees, and normalize the "cao hoc" query alias.
+- Retrieval now excludes registration chapters explicitly headed for a different requested degree; retains general rules and multi-degree comparisons. Semester-bound source detection recognizes the literal TC abbreviation. Source-field recall handles numeric colloquial "tin" and actual printed headings when legacy section_path metadata is absent.
+- 25 new regressions; full suite before helper extraction **1,220 PASS (19.20s)** and focused25PASS after extraction. On immutable saved PDF indexes, the wrong deterministic undergraduate answer disappears; the real master's registration clause on page23 is recalled as a source field. Baseline/current hashes and outputs retained locally; zero live provider calls. No new E2E score or inference/gold leakage.
+- Native accuracy, independent holdout and full safety/quality goals remain OPEN. Commit this completed phase after standalone verification, per owner's immediate-commit instruction. Details: docs/GOAL95_PROGRESS_20261114.md.

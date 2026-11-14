@@ -363,6 +363,10 @@ class HybridRetriever:
             if page_ids:
                 eligible_ids = page_ids if eligible_ids is None else eligible_ids & page_ids
         records = self._records(doc_ids, eligible_ids)
+        from .degree_scope import registration_degree_records
+        records = registration_degree_records(query, records)
+        if eligible_ids is not None:
+            eligible_ids.intersection_update(records)
         if eligible_ids is None:
             eligible_ids = set(records)
         from .source_scope import unsupported_source_reason, curriculum_scope_records
