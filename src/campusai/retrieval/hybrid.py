@@ -12,7 +12,7 @@ from collections import OrderedDict
 from pathlib import Path
 from threading import RLock, local
 
-from .bm25_index import BM25Index
+from .bm25_index import BM25Index, BM25Statistics
 from .dense_index import DenseIndex
 from .fusion import reciprocal_rank_fusion
 from .reranker import Reranker
@@ -266,6 +266,7 @@ class HybridRetriever:
         parse_ms = (time.perf_counter() - parse_started) * 1000
         if doc_ids is None:
             doc_ids = sorted(path.name for path in self.index_root.iterdir() if path.is_dir() and not path.name.startswith(".")) if self.index_root.exists() else []
+        doc_ids = sorted(set(doc_ids))
         if not doc_ids or top_k <= 0:
             self.last_trace = RoutingTrace(route=route, detected_codes=codes, filters_applied=bool(normalized_filters),
                                            abstained=True, abstention_reason="no_candidate", latency_ms={"parse": round(parse_ms, 3), "total": round((time.perf_counter()-total_started)*1000, 3)})
@@ -450,12 +451,19 @@ class HybridRetriever:
         bm25_ranked, body_ranked, dense_ranked = [], [], []
         dense_query_vectors: dict[tuple[str, str], list[float]] = {}
         bm25_started = time.perf_counter()
+        # Local IDF/length statistics are not comparable across PDF indexes.
+        # Use one logical corpus, restricted to the caller's selected sources;
+        # body-only and metadata-enriched channels need separate statistics.
+        bm25_statistics = BM25Statistics.from_indexes(self._indexes[doc][0] for doc in doc_ids)
+        body_statistics = BM25Statistics.from_indexes(self._body_indexes[doc] for doc in doc_ids)
         for doc_id in doc_ids:
             bm25, dense = self._indexes[doc_id]
             candidate_top_k = min(self.candidate_limit, max(top_k * 3, 10))
-            bm25_ranked.extend(bm25.search(search_query, top_k=candidate_top_k, eligible_ids=eligible_ids))
+            bm25_ranked.extend(bm25.search(search_query, top_k=candidate_top_k, eligible_ids=eligible_ids,
+                                          statistics=bm25_statistics))
             body_ranked.extend(self._body_indexes[doc_id].search(search_query, top_k=candidate_top_k,
-                                                               eligible_ids=eligible_ids))
+                                                               eligible_ids=eligible_ids,
+                                                               statistics=body_statistics))
         bm25_ms = (time.perf_counter() - bm25_started) * 1000
         dense_started = time.perf_counter()
         for doc_id in doc_ids:
@@ -477,7 +485,7 @@ class HybridRetriever:
                 )
             )
         dense_ms = (time.perf_counter() - dense_started) * 1000
-        # Per-document indexes return scores in their own local order. RRF
+        # Per-document indexes now share a scoring scale. RRF
         # requires one global rank per retriever; concatenating those lists
         # would silently make filesystem/doc-id order a ranking signal. Apply
         # filters first, then globally rank and cap each candidate list.

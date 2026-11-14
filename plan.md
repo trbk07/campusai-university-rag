@@ -672,3 +672,13 @@ remote chỉ để fetch.
 - [x] Owner chose locked-question offline review: R15 has 72/73 exact-question turns; 54 PASS, 17 FAIL, 1 GOLD_REVIEW (FACT15), 1 MISSING. Historical transcript compliance is 54/72 = 75%; this is not three-school fixture accuracy because historical requests selected four PDFs. No candidate mixing or gold changes. Report: [three-school offline audit](evaluation/campusai-3schools/offline-20261111-r15/final_report.md).
 - [x] Owner authorized missing-turn supplementation: one ABS07 POST through the real API, exactly three sources, HTTP 200, safe-abstention PASS, 1.432 seconds; reserve/lock before sending, no retry. Separate artifacts: `evaluation/campusai-3schools/supplement-20261111-abs07/`; never added to R15 scoring.
 - [ ] Before/after accuracy and Recall@5 for the exact fixture remain unmeasured. UI BLOCKED: no browser available. No production changes in this task. OCR modifiers, condition/exception completeness, temporal gating and draft-to-final rejection have historical evidence, not current-candidate validation.
+
+
+### GOAL95-20261114-A ? Shared BM25 statistics and bounded RapidOCR
+
+- Baseline on the existing working candidate: 1,146 offline tests PASS (19.23s).
+- Reproduced cross-PDF ranking bias from independently normalized BM25 scores; both lexical channels now use statistics from exactly the unique selected documents. Regression compares with one logical corpus, reverses document order, repeats IDs, and checks source/filter isolation. No model, threshold, PDF, gold or existing index changes.
+- RapidOCR full-page rendering now checks integer raster bounds before allocation, like region rendering; preserves completed-page partial results. Tests include four rotations, small regions on oversized pages, and fractional clip rounding.
+- Full working-tree suite after the fixes: 1,156 PASS (17.24s); an additional rounding regression brings the focused suite to 11 PASS. These are offline mechanism tests, not new answer accuracy or a release certificate.
+- Saved v98 remains 49/83 E2E and 64/77 Recall@5; current E2E, recalibration/generalization, independent holdout, OCR fidelity and cross-user isolation remain unverified. No live provider calls or locked-question reuse in this phase.
+- Details: [GOAL95 progress 14 November](docs/GOAL95_PROGRESS_20261114.md). Goal remains ACTIVE / NOT ACHIEVED.

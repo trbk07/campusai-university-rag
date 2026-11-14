@@ -6,9 +6,30 @@ import json
 import math
 from sys import intern
 from collections import Counter
+from dataclasses import dataclass
+from typing import Iterable
 from pathlib import Path
 
 from .tokenizer_vi import normalized_tokens, retrieval_text
+
+
+@dataclass(frozen=True)
+class BM25Statistics:
+    """Shared scoring scale for exactly the selected document indexes."""
+
+    count: int
+    average_length: float
+    document_frequency: Counter
+
+    @classmethod
+    def from_indexes(cls, indexes: Iterable[BM25Index]) -> BM25Statistics:
+        count = total_length = 0
+        frequencies = Counter()
+        for index in indexes:
+            count += len(index.items)
+            total_length += index.total_length
+            frequencies.update(index.document_frequency)
+        return cls(count, total_length / max(1, count), frequencies)
 
 
 class BM25Index:
@@ -21,6 +42,7 @@ class BM25Index:
         self.term_frequency: list[Counter] = []
         self.document_frequency: Counter = Counter()
         self.avgdl = 0.0
+        self.total_length = 0
         if items:
             self.build(items)
 
@@ -34,23 +56,28 @@ class BM25Index:
         self.document_frequency = Counter()
         for tokens in self.tokens:
             self.document_frequency.update(set(tokens))
-        self.avgdl = sum(map(len, self.tokens)) / max(1, len(self.tokens))
+        self.total_length = sum(map(len, self.tokens))
+        self.avgdl = self.total_length / max(1, len(self.tokens))
 
     def search(self, query: str, top_k: int = 10,
-               eligible_ids: set[str] | None = None) -> list[tuple[str, float]]:
+               eligible_ids: set[str] | None = None, *,
+               statistics: BM25Statistics | None = None) -> list[tuple[str, float]]:
         query_tokens = normalized_tokens(query, self.language)
-        n = len(self.items)
-        if not n:
+        n = statistics.count if statistics is not None else len(self.items)
+        avgdl = statistics.average_length if statistics is not None else self.avgdl
+        document_frequency = (statistics.document_frequency if statistics is not None
+                              else self.document_frequency)
+        if not n or not self.items:
             return []
         k1, b = 1.5, 0.75
-        query_terms = [(term, math.log(1.0 + (n - self.document_frequency.get(term, 0) + 0.5)
-                       / (self.document_frequency.get(term, 0) + 0.5))) for term in query_tokens]
+        query_terms = [(term, math.log(1.0 + (n - document_frequency.get(term, 0) + 0.5)
+                       / (document_frequency.get(term, 0) + 0.5))) for term in query_tokens]
         scored = []
         for index, frequencies in enumerate(self.term_frequency):
             if eligible_ids is not None and self.items[index]["chunk_id"] not in eligible_ids:
                 continue
             length = len(self.tokens[index]) or 1
-            length_norm = k1 * (1 - b + b * length / max(self.avgdl, 1e-9))
+            length_norm = k1 * (1 - b + b * length / max(avgdl, 1e-9))
             score = 0.0
             for term, idf in query_terms:
                 if not frequencies.get(term):

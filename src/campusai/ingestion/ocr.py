@@ -106,6 +106,17 @@ def ocr_pdf(
             round(sum(confidences)/len(confidences),6) if confidences else 0.,
             round(time.perf_counter()-started,6)) if pages else None
         return OCRLimitExceeded(message, partial=partial)
+    def check_raster(rect):
+        # Check integer pixel bounds before MuPDF allocates the RGB raster.
+        # Area in PDF points alone misses outward rounding at clip edges.
+        scaled = rect * fitz.Matrix(scale, scale)
+        if not all(math.isfinite(v) for v in scaled):
+            raise limit('OCR page pixel limit exceeded')
+        width = math.ceil(scaled.x1) - math.floor(scaled.x0)
+        height = math.ceil(scaled.y1) - math.floor(scaled.y0)
+        if width <= 0 or height <= 0 or width * height > 20_000_000:
+            raise limit('OCR page pixel limit exceeded')
+
     with fitz.open(Path(path)) as document:
         selected = list(range(1, document.page_count + 1)) if page_numbers is None else list(page_numbers)
         if (not selected or any(type(number) is not int or not 1 <= number <= document.page_count for number in selected)
@@ -149,8 +160,7 @@ def ocr_pdf(
                     rect = fitz.Rect(region)
                     if rect.is_empty or not bounds.contains(rect):
                         raise ValueError('OCR image region outside page')
-                    if rect.get_area() * scale ** 2 > 20_000_000:
-                        raise limit('OCR page pixel limit exceeded')
+                    check_raster(rect * page.rotation_matrix)
                     pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=rect * page.rotation_matrix,
                                              alpha=False, colorspace=fitz.csRGB)
                     image = np.frombuffer(pixmap.samples, dtype=np.uint8).reshape(pixmap.height, pixmap.width, pixmap.n)
@@ -183,7 +193,8 @@ def ocr_pdf(
                 if progress is not None:
                     progress(completed, len(selected))
                 continue
-            pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
+            check_raster(page.rect)
+            pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False, colorspace=fitz.csRGB)
             image = np.frombuffer(pixmap.samples, dtype=np.uint8).reshape(
                 pixmap.height, pixmap.width, pixmap.n
             )
