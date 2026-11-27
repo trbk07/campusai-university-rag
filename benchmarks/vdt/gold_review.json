@@ -7,8 +7,20 @@
       "status": "GOLD_REVIEW",
       "reason": "The original condition prints two separate negations joined by 'hoặc'. The draft reference answer does not preserve the second negation explicitly. Resolve the wording from physical page5 before freezing or scoring; do not treat this draft as verified gold.",
       "original_draft_retained": true
+    },
+    {
+      "id": "D040",
+      "status": "GOLD_REVIEW",
+      "reason": "Visual inspection of original UEL page15 shows the internship value4 in Practical integration, not TH at PM/MP/DN as the proposed reference stated. Quarantine before any prediction; retain the original proposed gold and replace the item with a different question D102 rather than rewriting its answer after scoring.",
+      "original_draft_retained": true
+    },
+    {
+      "id": "D102",
+      "status": "GOLD_REVIEW",
+      "reason": "The unmeasured authoring draft lost Vietnamese characters during shell encoding. Retain the original compiled draft; use separately authored UTF-8 item D103 with the same source facts before any inference. No prediction or score existed.",
+      "original_draft_retained": true
     }
   ],
-  "all_rows_visual_review": "PENDING",
-  "benchmark_frozen": false
+  "all_rows_visual_review": "REVIEWED_CURRENT_160_ONLY",
+  "benchmark_frozen": true
 }

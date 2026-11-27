@@ -20,11 +20,14 @@ and representative quality evaluation remain in progress. See the
 [quality overview](docs/PROJECT_OVERVIEW.md) and [roadmap](plan.md) for measured
 results, limitations, and remaining work.
 
-The [VDT evaluation](docs/VDT_EVALUATION_PLAN.md) is being prepared with a planned
-160-question development/holdout split and retrieval/grounding ablations.
-[Benchmark preparation](benchmarks/vdt/README.md) currently contains20 draft
-development questions with source bindings, pending review. No VDT baseline or
-95% acceptance result has been measured.
+The [VDT evaluation](docs/VDT_EVALUATION_PLAN.md) has a frozen bank of 100
+development turns and 60 holdout turns, split by university and PDF.
+[Questions, offline gold and hash commitments](benchmarks/vdt/README.md) are
+separate from inference. Original source pages were reviewed before prediction.
+The first real-web development baseline scored **22/100 (22%)** under the frozen
+rubric. Retrieval/citation review and the independent holdout remain pending.
+A source-name/page-routing repair has a new web PASS; post-fix benchmark accuracy
+has not been measured. See the [baseline and repair report](docs/VDT_BASELINE_20261127.md).
 
 [Web demo](#using-the-web-app) · [Capabilities](#capabilities) · [Quick start](#quick-start-windows) ·
 [Architecture](#how-it-works) · [Docker](#docker) ·

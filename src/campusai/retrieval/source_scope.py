@@ -239,7 +239,7 @@ def _literal_location_documents(query,documents):
     duplicate institutions/ambiguity and the normal answer proof still runs.
     """
     from ..rag.page_queries import page_intervals
-    try:intervals=page_intervals(query)
+    try:intervals=page_intervals(query,documents=documents)
     except ValueError:return set()
     if (any(start<1 or end<start for start,end in intervals)
             or sum(end-start+1 for start,end in intervals)>12):return set()

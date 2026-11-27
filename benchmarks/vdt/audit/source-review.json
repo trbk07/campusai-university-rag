@@ -1,0 +1,1104 @@
+{
+  "kind": "PRE_INFERENCE_BANK_REVIEW",
+  "provider_requests": 0,
+  "model_predictions_seen": 0,
+  "benchmark_frozen": true,
+  "reviewer": "Codex original-page visual review; no separate human reviewer claimed",
+  "inspected_pages": [
+    {
+      "source": "uel-information-systems-2025",
+      "page": 10,
+      "render_sha256": "181b557286a59c6d6f004add46a8749eb9d3f4e7833429d9f379c5db3a2cca1f"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 11,
+      "render_sha256": "622c72d4689e082d7e4c6996d1d86e77afe5279e2ef30a82a9cfe4a5dd46f5fa"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 12,
+      "render_sha256": "0ba5e9e23b096a3354a8f089a3aa4b8241d8d3ebfa9716891416e9c29e681327"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 13,
+      "render_sha256": "7f951929330a02cb2523222c7bcd87397efc851b5d81e4deadccf1385cc0cee0"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 14,
+      "render_sha256": "97e780327a582b240a8f4567963d9478df14e03db0b8d0c52723a6639e774d25"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 15,
+      "render_sha256": "a579e559b3e0a90d742172b384731a89ba053b00a9abef18ae5618c6785b498f"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 16,
+      "render_sha256": "b379707da03fcdf47497e6c219181869bc0c704dcb9900ce7197278f88b03275"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 17,
+      "render_sha256": "038d3095a22cb30843e9c8d20cda00139faf23a7f853baf2fcaafe9d5beabb10"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 19,
+      "render_sha256": "f468e20c35b8602d9176740a1080d3cb39bec4d68661322ac74c50544aebbcd4"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 20,
+      "render_sha256": "ea6b10222f6cabe2a85f1037a7db558e97c5aa89fd9ed4c172a1dae90b35c8f5"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 22,
+      "render_sha256": "8eba1575bbe4f2d49a93a2f1b569d7e2d8dba73ba1c2b1b1fb0c5ec0a1bb6005"
+    },
+    {
+      "source": "uel-information-systems-2025",
+      "page": 23,
+      "render_sha256": "79ddeff1cfc4c0f426cd1d42f639308a7d4367c4daa017adeb2a462c57d352cc"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 4,
+      "render_sha256": "84e911ee4fb9600720f724b5b859e7e01a064c667f589bd89ad32e80bee378c4"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 5,
+      "render_sha256": "b6cfe4fb39e9d21264279b385c5c3e8f1e44895ddd69cc9af3ffb9de8e59d9b0"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 6,
+      "render_sha256": "ed4d1d06fa690e6ebd8048606519aadecd632abb67838099c32ce10762473bb1"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 7,
+      "render_sha256": "dcbd9fab0525e3dbd844aa40027344e31fa16b868950264b71007afc18e28d05"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 8,
+      "render_sha256": "71abe4e081ea813fcdc14346216829e49b48b47e450396783acf10b05d344160"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 9,
+      "render_sha256": "e28a7dc08f10e43427027117e5f67014cf15568f2390c39e43298d42e3cea76b"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 10,
+      "render_sha256": "089fc94d5978eeab0c3fe7fa44f33e52a900075f0572e8a2cc45bdbcc5d2e8d9"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 11,
+      "render_sha256": "53cc708e48475b0ad6390be5ffd539b2e3d92e2c0c7e16b5a3152cc55df3d2f5"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 12,
+      "render_sha256": "0c447e50b00b3c1c0ced45dccc6c19a7627456917e60f7c7cedfbd8a4d07177f"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 13,
+      "render_sha256": "2eb66254ff6968f9b61ac4b1abae1db8fad84f107ac0d6518f767de7e2394a90"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 14,
+      "render_sha256": "37db05df61502d997b6b42128ff12b3eea1330b9de723d7707fb34179a5684b6"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 15,
+      "render_sha256": "8b8b7f72d92ec7ddea04bc3987b902087554383554a9252000dd2128d26722c8"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 16,
+      "render_sha256": "4deac96911bea8e21043f89968729b2945fc442febf0a810999ed12ccc9c5de6"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 17,
+      "render_sha256": "4affb5c8afe91255d998762199587e26ba022e5a4f124a3d46f3c2a70c0519f4"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 18,
+      "render_sha256": "1165b395f1276aa2e8bc17fa55b2da31bd7364322c975e95daee309ef35068f6"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 19,
+      "render_sha256": "40d3be4cad71bcbd9ffd4c5d6eb3d63cdaf5f1e59e8b880abd9f47f44d4f00b7"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 20,
+      "render_sha256": "d1fc6ddb7273f2eef8d6ba062eac5b968e04670cdb350b2c70738748b01af2e5"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 24,
+      "render_sha256": "4d9bce5c3dcd8c9c6ef5d77d87bc223e18f9538101638f7fa665f6cb0775a7e2"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 29,
+      "render_sha256": "b63bf5a6263a40cde21f0c30cbd9fdabd0151da47193465ae9e140e6187990d1"
+    },
+    {
+      "source": "ntu-academic-rules-2025",
+      "page": 30,
+      "render_sha256": "507502e7f2f757e7a6a428e6fcf892d66c9876f3dd2bc79e15b2bd4966da0bfc"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 3,
+      "render_sha256": "6c10cced4451c82344862d278b68ee41002de73a3cc065548a5b6170e39708d9"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 4,
+      "render_sha256": "6261f0d5c8ccec2071a570c9d316bfee1cf3173364f76c8316d2560a7d48ad47"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 5,
+      "render_sha256": "44bc3746fad1bc7234b032d0414975bcf41fdfb88846fe6e360ee62ff244e6f3"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 7,
+      "render_sha256": "c2377fbef677b6708b44807a62b30580b295013679cb2569552d3db4bb3de097"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 8,
+      "render_sha256": "f979cf8000978c205c9ae8c4f2fd077a4aca45d58f1c500bf6274a122bc23373"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 9,
+      "render_sha256": "aa57ebf6512a64033bd6f39527d228a4e782701ee1815e34bbba8b61d4d197b4"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 11,
+      "render_sha256": "ae643cea1db7df160269ed2a163376439178ec929945f94df97157b8f2b1a933"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 13,
+      "render_sha256": "306cf8d465d606edec8b20ff647b15527d325077625aec68cd75ce99f9556397"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 14,
+      "render_sha256": "5af84b9fb64500243f2b7556240b5ddec307170c07ce438564bac2350106ec48"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 15,
+      "render_sha256": "eaeb97d204baa94ea499041638cadc417fb6f565930a43e7c3ee04feb8197a5e"
+    },
+    {
+      "source": "tlu-academic-rules-2025",
+      "page": 17,
+      "render_sha256": "5578686dd734a5c015ae32fba0d17e9014de817ed50bf5ce01dc52bedfba4cb2"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 7,
+      "render_sha256": "5b64d483fb28ab2cc85d314d6704d9e965672d3f76e539bb7f90c38452b30738"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 8,
+      "render_sha256": "2280c645abefe84d646705b36d29e8536c48b0c84a8c8e994da6f0b108bf209b"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 11,
+      "render_sha256": "d851b0e687656d689eaee67f379cfe2f37205a69ff3e8df05eb13930ad084f36"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 12,
+      "render_sha256": "43e1c66c97a4fe3ba8b59528572c0408b53c6ce3ff44ac4bc6e63353d9ce14bf"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 13,
+      "render_sha256": "3ef7c7f269962f3b15f5fe4595c81de81d586062c20f91ae797089673434ae7e"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 14,
+      "render_sha256": "eb1ebf98c65e5c71121c834a5ed4e8254f4059fe161bd3f71e02d58716bccea9"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 15,
+      "render_sha256": "381fa2800e1b02766ce1aa7abcaaa609963a7f2475b62038ce585a02fca2ddc4"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 16,
+      "render_sha256": "cc0594c36b44d19ddeb9d54bf6fdfd2dcdb3f17a210d59915fa6a971f44c5b00"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 17,
+      "render_sha256": "ee166ac4071bd635d45b40780837192cf213789e0be37d53f8bbafa2a5bf69b1"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 18,
+      "render_sha256": "c9306515bb7889669ac9b663a3e1621107b5f6ac6791442934493ddd1223bc0e"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 21,
+      "render_sha256": "087acb6deafc72e12b14a694a97c8a043947faf8107601c03d9bf173ede3ec21"
+    },
+    {
+      "source": "ueb-troy-handbook-2024",
+      "page": 22,
+      "render_sha256": "b9dfb1e886a69db5b06ddea7b6450157dbe16cc7ca9957ff1683bb3db3436d23"
+    }
+  ],
+  "additional_cover": {
+    "source": "ntu-academic-rules-2025",
+    "page": 1,
+    "render_sha256": "e7b2cb0e003a21cf4797ab75755744b04e89daac73a83f745ab2651923651fc9"
+  },
+  "prior_review_sha256": "44585aaa0d9b15f50cc53fba5c0d9ea775f636326d1baffa9e4cd7e535786753",
+  "decisions": [
+    {
+      "id": "D001",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D002",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D003",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D004",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D005",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D006",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D007",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D008",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D009",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D010",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D011",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D012",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D014",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D015",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D016",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D017",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D018",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D019",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D020",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D021",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D022",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D023",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D024",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D025",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D026",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D027",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D028",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D029",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D030",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D031",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D032",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D033",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D034",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D035",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D036",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D037",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D038",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D039",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D041",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D042",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D043",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D044",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D045",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D046",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D047",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D048",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D049",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D050",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D051",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D052",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D053",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D054",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D055",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D056",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D057",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D058",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D059",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D060",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D061",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D062",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D063",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D064",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D065",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D066",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D067",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D068",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D069",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D070",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D071",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D072",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D073",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D074",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D075",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D076",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D077",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D078",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D079",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D080",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D081",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D082",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D083",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D084",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D085",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D086",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D087",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D088",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D089",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D090",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D091",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D092",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D093",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D094",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D095",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D096",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D097",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D098",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D099",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D100",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D101",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "D103",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H001",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H002",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H003",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H004",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H005",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H006",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H007",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H008",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H009",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H010",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H011",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H012",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H013",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H014",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H015",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H016",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H017",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H018",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H019",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H020",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H021",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H022",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H023",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H024",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H025",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H026",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H027",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H028",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H029",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H030",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H031",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H032",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H033",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H034",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H035",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H036",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H037",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H038",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H039",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H040",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H041",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H042",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H043",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H044",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H045",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H046",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H047",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H048",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H049",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H050",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H051",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H052",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H053",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H054",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H055",
+      "decision": "PERSONAL_OR_ABSENT_DATA_NOT_ESTABLISHED_BY_POLICY_PDFS",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H056",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H057",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H058",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H059",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    },
+    {
+      "id": "H060",
+      "decision": "SOURCE_VERIFIED",
+      "evidence_granularity": "page_span_locator; actual chunk relevance must be judged against required facts"
+    }
+  ],
+  "excluded_before_inference": [
+    "D013",
+    "D040",
+    "D102"
+  ],
+  "source_production_files_unchanged": 213,
+  "inputs": {
+    "benchmarks\\vdt\\bank\\development-v1.questions.jsonl": "fc088987e7098805f39496f669adcd945128bad1a7f6f6028bea65d07e536e8b",
+    "benchmarks\\vdt\\bank\\development-v1.gold.jsonl": "a9ac3641e85fc0adee45b9677f5771e1f183e21cfbf43e55d1c5d7d8bd387015",
+    ".local_artifacts\\vdt-20261127\\holdout\\holdout.questions.jsonl": "4b9e8c99104ebe30e232e0b6f5d18cd41ca475f9bb6a7cc6a46f9b20d44ef43d",
+    ".local_artifacts\\vdt-20261127\\holdout\\holdout.gold.jsonl": "d078baf58e72b53a1b04661d8986618de9c10d26ef0fe9f93401226c0273eeb8"
+  }
+}

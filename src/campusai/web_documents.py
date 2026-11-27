@@ -394,11 +394,19 @@ class WebDocuments:
                         {'kind':'document_info','response':info['answer']},
                         {'kind':'grounded_answer','response':content['answer']}]}
         from .rag.page_queries import page_intervals
-        if page_intervals(question):
+        locator_documents=self._page_locator_documents(selected) if page_intervals(question) else selected
+        if page_intervals(question,documents=locator_documents):
             return self.answer_physical_pages(question, selected, options, environ)
         return None
 
+    def _page_locator_documents(self,selected):
+        records={record['doc_id']:record for record in self.registry.metadata_list(
+            doc_ids=[document['doc_id'] for document in selected])}
+        return [{**document,'metadata':{**(document.get('metadata') or {}),
+            **(records.get(document['doc_id'],{}).get('metadata') or {})}} for document in selected]
+
     def answer_physical_pages(self, question, selected, options, environ):
+        locator_documents=self._page_locator_documents(selected)
         from .document_info import folded, document_info_response
         from .rag.context import resolve_query
         from .rag.page_queries import select_physical_pages
@@ -438,7 +446,7 @@ class WebDocuments:
             info['document_info']['needs_clarification'] = True
             return info
         doc = selected[0]
-        pages, problem = select_physical_pages(question, doc['page_count'])
+        pages, problem = select_physical_pages(question, doc['page_count'],documents=locator_documents)
         if problem:
             info['document_info']['kind'] = problem
             info['document_info']['needs_clarification'] = True

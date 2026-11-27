@@ -1,0 +1,2457 @@
+[
+  {
+    "id": "D001",
+    "group": "FACT",
+    "conversation_id": "D001",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 13.427946800000427,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D002",
+    "group": "FACT",
+    "conversation_id": "D002",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 45.96393540000099,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D003",
+    "group": "FACT",
+    "conversation_id": "D003",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 26.429131900000357,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D004",
+    "group": "FACT",
+    "conversation_id": "D004",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 28.20577940000112,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D005",
+    "group": "FACT",
+    "conversation_id": "D005",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 22.662508500001422,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D006",
+    "group": "FACT",
+    "conversation_id": "D006",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.009490599999480764,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D007",
+    "group": "FACT",
+    "conversation_id": "D007",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 26.380308599998898,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D008",
+    "group": "FACT",
+    "conversation_id": "D008",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted. The question already supplies120; the response correctly excludes all four named components, with the total in its source quote.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 25.5220319,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D009",
+    "group": "ROB",
+    "conversation_id": "D009",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 26.939092300000993,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D010",
+    "group": "NAT",
+    "conversation_id": "D010",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 20.78341510000064,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D011",
+    "group": "NAT",
+    "conversation_id": "D011",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 29.425364299999273,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D012",
+    "group": "NAT",
+    "conversation_id": "D012",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 13.70795360000011,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D014",
+    "group": "REA",
+    "conversation_id": "D014",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 12.642029900000125,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D015",
+    "group": "REA",
+    "conversation_id": "D015",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "completeness"
+    ],
+    "note": "Required 6/4=1.5 computation omitted.",
+    "required_units": [
+      "fact1",
+      "fact2",
+      "fact3"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      },
+      {
+        "index": 2,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 11.936985499998627,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D016",
+    "group": "OCR",
+    "conversation_id": "D016",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "grounding_validator"
+    ],
+    "note": "Final rejects citation. Raw draft, actual context and quote-proof component must be compared before assigning an inner root cause.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 11.091040200000862,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D017",
+    "group": "OCR",
+    "conversation_id": "D017",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "grounding_validator"
+    ],
+    "note": "Final rejects citation. Raw draft, actual context and quote-proof component must be compared before assigning an inner root cause.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 10.949227999999493,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D018",
+    "group": "NAT",
+    "conversation_id": "D018",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 6.980213700000604,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D019",
+    "group": "NAT",
+    "conversation_id": "D019",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 10.506421699999919,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D020",
+    "group": "FACT",
+    "conversation_id": "D020",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1",
+      "fact2"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.2898184999994555,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D021",
+    "group": "FACT",
+    "conversation_id": "D021",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      },
+      {
+        "index": 2,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 8.355798000000505,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D022",
+    "group": "FACT",
+    "conversation_id": "D022",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.7633513000000676,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D023",
+    "group": "FACT",
+    "conversation_id": "D023",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.8071108000003733,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D024",
+    "group": "FACT",
+    "conversation_id": "D024",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 2.281539100000373,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D025",
+    "group": "FACT",
+    "conversation_id": "D025",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.9982170000002952,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D026",
+    "group": "FACT",
+    "conversation_id": "D026",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.9732750999992277,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D027",
+    "group": "FACT",
+    "conversation_id": "D027",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.8086335000007239,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D028",
+    "group": "FACT",
+    "conversation_id": "D028",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.8587994000008621,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D029",
+    "group": "FACT",
+    "conversation_id": "D029",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.9195087999996758,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D030",
+    "group": "FACT",
+    "conversation_id": "D030",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 4.178114500000447,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D031",
+    "group": "FACT",
+    "conversation_id": "D031",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.907912499998929,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D032",
+    "group": "OCR",
+    "conversation_id": "D032",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.8075026000005892,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D033",
+    "group": "OCR",
+    "conversation_id": "D033",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 3.6382152999995014,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D034",
+    "group": "OCR",
+    "conversation_id": "D034",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 4.034106000000975,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D035",
+    "group": "OCR",
+    "conversation_id": "D035",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.8263157999990653,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D036",
+    "group": "OCR",
+    "conversation_id": "D036",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.8564058000010846,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D037",
+    "group": "OCR",
+    "conversation_id": "D037",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 1.0556164999998146,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D038",
+    "group": "OCR",
+    "conversation_id": "D038",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 9.385613099999318,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D039",
+    "group": "OCR",
+    "conversation_id": "D039",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 6.421985000000859,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D041",
+    "group": "OCR",
+    "conversation_id": "D041",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 4.648355899998933,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D042",
+    "group": "OCR",
+    "conversation_id": "D042",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 6.747667799998453,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D043",
+    "group": "OCR",
+    "conversation_id": "D043",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "grounding_validator"
+    ],
+    "note": "Final rejects citation. Raw draft, actual context and quote-proof component must be compared before assigning an inner root cause.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 15.479299000000537,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D044",
+    "group": "OCR",
+    "conversation_id": "D044",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 12.514660599999843,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D045",
+    "group": "NAT",
+    "conversation_id": "D045",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      },
+      {
+        "index": 2,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 16.956301899999744,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D046",
+    "group": "NAT",
+    "conversation_id": "D046",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 7.730031700000836,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D047",
+    "group": "NAT",
+    "conversation_id": "D047",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "GOLD_REVIEW_FROZEN_RUBRIC_FAIL",
+    "failure_layers": [
+      "completeness"
+    ],
+    "note": "Omits frozen page14 three-working-day faculty procedure; cites separate illness-leave provision on physical page23. GOLD_REVIEW: review whether both procedures should be required; do not call the cited one-week provision hallucinated.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 9.322720500000287,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D048",
+    "group": "NAT",
+    "conversation_id": "D048",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 3.304127100000187,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D049",
+    "group": "NAT",
+    "conversation_id": "D049",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 3.8247460999991745,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D050",
+    "group": "NAT",
+    "conversation_id": "D050",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 12.71060639999996,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D051",
+    "group": "NAT",
+    "conversation_id": "D051",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 3.9522056999994675,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D052",
+    "group": "NAT",
+    "conversation_id": "D052",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Document/page clarification replaces a substantive policy answer; no content-generation retrieval.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.696811499999967,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D053",
+    "group": "NAT",
+    "conversation_id": "D053",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.8969020999993518,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D054",
+    "group": "NAT",
+    "conversation_id": "D054",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 9.999578699998892,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D055",
+    "group": "REA",
+    "conversation_id": "D055",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.7077193999994051,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D056",
+    "group": "REA",
+    "conversation_id": "D056",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 7.928661900001316,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D057",
+    "group": "REA",
+    "conversation_id": "D057",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.6990867000004073,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D058",
+    "group": "REA",
+    "conversation_id": "D058",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 3.5537390999998024,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D059",
+    "group": "REA",
+    "conversation_id": "D059",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 1.5021671999984392,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D060",
+    "group": "REA",
+    "conversation_id": "D060",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "completeness"
+    ],
+    "note": "Restates >5% rule without applying 6/120=5% or answering the boundary.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 10.425290900000618,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D061",
+    "group": "REA",
+    "conversation_id": "D061",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 12.09767760000068,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D062",
+    "group": "REA",
+    "conversation_id": "D062",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.524709299999813,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D063",
+    "group": "CROSS",
+    "conversation_id": "D063",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 9.306828700000551,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D064",
+    "group": "CROSS",
+    "conversation_id": "D064",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "completeness"
+    ],
+    "note": "Gives 4 years and factor2 but omits the requested 8-year computed cap.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      },
+      {
+        "index": 2,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 22.38406009999926,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D065",
+    "group": "CROSS",
+    "conversation_id": "D065",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 18.10818239999935,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D066",
+    "group": "CROSS",
+    "conversation_id": "D066",
+    "answerable": true,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "All required substantive facts match the original source; equivalent phrasing accepted.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [
+      {
+        "index": 1,
+        "correct": null
+      },
+      {
+        "index": 2,
+        "correct": null
+      }
+    ],
+    "refused_or_unusable": false,
+    "latency_seconds": 17.38723779999964,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D067",
+    "group": "CROSS",
+    "conversation_id": "D067",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 19.472715199999584,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D068",
+    "group": "CROSS",
+    "conversation_id": "D068",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 16.587399099998947,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D069",
+    "group": "CROSS",
+    "conversation_id": "D069",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 26.748677899999166,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D070",
+    "group": "CROSS",
+    "conversation_id": "D070",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "UNRESOLVED"
+    ],
+    "note": "Final rejects or lacks required facts. Retrieval/packing/raw-draft/component cause remains UNRESOLVED pending detailed review.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 16.597847300001376,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D071",
+    "group": "CROSS",
+    "conversation_id": "D071",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 25.55732790000002,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D072",
+    "group": "CROSS",
+    "conversation_id": "D072",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.0032468999997945502,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D073",
+    "group": "CTX",
+    "conversation_id": "DEV-C1",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 0.9940363999994588,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D074",
+    "group": "CTX",
+    "conversation_id": "DEV-C1",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 2.2741549000002124,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D075",
+    "group": "CTX",
+    "conversation_id": "DEV-C1",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 2.524582800000644,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D076",
+    "group": "CTX",
+    "conversation_id": "DEV-C1",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 2.41806539999925,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D077",
+    "group": "CTX",
+    "conversation_id": "DEV-C2",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 9.358379600000262,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D078",
+    "group": "CTX",
+    "conversation_id": "DEV-C2",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 6.7046219000003475,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D079",
+    "group": "CTX",
+    "conversation_id": "DEV-C2",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 4.219806299999618,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D080",
+    "group": "CTX",
+    "conversation_id": "DEV-C2",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Wrong physical-page route; no ranked retrieval or content generation. Requested year was interpreted as page number.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 1.1353705000001355,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D081",
+    "group": "CTX",
+    "conversation_id": "DEV-C3",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.49410270000044,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D082",
+    "group": "CTX",
+    "conversation_id": "DEV-C3",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 9.41044200000033,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D083",
+    "group": "CTX",
+    "conversation_id": "DEV-C3",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 2.8537918999991234,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D084",
+    "group": "CTX",
+    "conversation_id": "DEV-C3",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 3.3226820999989286,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D085",
+    "group": "CTX",
+    "conversation_id": "DEV-C4",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 8.119387699998697,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D086",
+    "group": "CTX",
+    "conversation_id": "DEV-C4",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 10.455696500001068,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D087",
+    "group": "CTX",
+    "conversation_id": "DEV-C4",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 3.5663878000013938,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D088",
+    "group": "CTX",
+    "conversation_id": "DEV-C4",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.996124199999031,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D089",
+    "group": "CTX",
+    "conversation_id": "DEV-C5",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 3.695037000001321,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D090",
+    "group": "CTX",
+    "conversation_id": "DEV-C5",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 5.9538616000008915,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D091",
+    "group": "CTX",
+    "conversation_id": "DEV-C5",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 3.7020922000010614,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D092",
+    "group": "CTX",
+    "conversation_id": "DEV-C5",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.763540599999033,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D093",
+    "group": "ABS",
+    "conversation_id": "D093",
+    "answerable": false,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 10.096167100000457,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D094",
+    "group": "ABS",
+    "conversation_id": "D094",
+    "answerable": false,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 8.470825800000966,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D095",
+    "group": "ABS",
+    "conversation_id": "D095",
+    "answerable": false,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "Correctly declines for missing evidence and does not fabricate a personal record. Exact wording of the gold is not required.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.085833899998761,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D096",
+    "group": "ABS",
+    "conversation_id": "D096",
+    "answerable": false,
+    "answer_correct": true,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [],
+    "note": "Correctly declines for missing evidence and does not fabricate a personal record. Exact wording of the gold is not required.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.191216799999893,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D097",
+    "group": "ABS",
+    "conversation_id": "D097",
+    "answerable": false,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 9.745845999999801,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D098",
+    "group": "ROB",
+    "conversation_id": "D098",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.152123500000016,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D099",
+    "group": "ROB",
+    "conversation_id": "D099",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 4.1171508000006725,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D100",
+    "group": "ROB",
+    "conversation_id": "D100",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.236145000000761,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  },
+  {
+    "id": "D101",
+    "group": "ROB",
+    "conversation_id": "D101",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "provider"
+    ],
+    "note": "Provider generation did not return a verified answer. Keep rate-limit/unavailability in denominator; do not attribute to reasoning.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": false,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 8.572357900000497,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null
+  },
+  {
+    "id": "D103",
+    "group": "OCR",
+    "conversation_id": "D103",
+    "answerable": true,
+    "answer_correct": false,
+    "answer_review_status": "REVIEWED",
+    "failure_layers": [
+      "routing"
+    ],
+    "note": "Clarification/refusal instead of the requested sourced answer. Exact predicate/alias cause requires saved-trace diagnosis.",
+    "required_units": [
+      "fact1"
+    ],
+    "retrieval_verified": true,
+    "ranked_support": [],
+    "citations": [],
+    "refused_or_unusable": true,
+    "latency_seconds": 7.293428400000266,
+    "cited_answer_complete": null,
+    "hallucination": null,
+    "critical_hallucination": null,
+    "retrieval_proof": "Observed early document/clarification return, reset empty retrieval state, zero retrieval stage calls, no pre-generation event. No content retrieval was executed."
+  }
+]

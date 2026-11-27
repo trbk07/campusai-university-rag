@@ -1,0 +1,152 @@
+{
+  "turns": 100,
+  "answer_accuracy": {
+    "correct": 22,
+    "total": 100,
+    "unknown": 0,
+    "status": "VERIFIED",
+    "percent": 22.0
+  },
+  "recall_at_k": {
+    "1": {
+      "correct": 0,
+      "total": 95,
+      "unknown": 50,
+      "status": "NOT_VERIFIED",
+      "percent": null
+    },
+    "3": {
+      "correct": 0,
+      "total": 95,
+      "unknown": 50,
+      "status": "NOT_VERIFIED",
+      "percent": null
+    },
+    "5": {
+      "correct": 0,
+      "total": 95,
+      "unknown": 50,
+      "status": "NOT_VERIFIED",
+      "percent": null
+    }
+  },
+  "conditional_generation_accuracy": {
+    "correct": 0,
+    "total": 0,
+    "unknown": 0,
+    "status": "NOT_VERIFIED",
+    "percent": null
+  },
+  "conditional_retrieval_unknown": 50,
+  "semantic_citation_precision": {
+    "correct": 0,
+    "total": 29,
+    "unknown": 29,
+    "status": "NOT_VERIFIED",
+    "percent": null
+  },
+  "complete_cited_answer_coverage": {
+    "correct": 0,
+    "total": 95,
+    "unknown": 95,
+    "status": "NOT_VERIFIED",
+    "percent": null
+  },
+  "false_rejection_rate": {
+    "correct": 71,
+    "total": 95,
+    "unknown": 0,
+    "status": "VERIFIED",
+    "percent": 74.73684210526316
+  },
+  "latency": {
+    "observed": 100,
+    "missing": 0,
+    "p50_seconds": 7.2898184999994555,
+    "p95_seconds": 26.429131900000357,
+    "method": "nearest_rank_all_observed_attempts",
+    "status": "VERIFIED"
+  },
+  "group_accuracy": {
+    "ABS": {
+      "correct": 2,
+      "total": 5,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 40.0
+    },
+    "CROSS": {
+      "correct": 1,
+      "total": 10,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 10.0
+    },
+    "CTX": {
+      "correct": 0,
+      "total": 20,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 0.0
+    },
+    "FACT": {
+      "correct": 8,
+      "total": 20,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 40.0
+    },
+    "NAT": {
+      "correct": 8,
+      "total": 15,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 53.333333333333336
+    },
+    "OCR": {
+      "correct": 2,
+      "total": 15,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 13.333333333333334
+    },
+    "REA": {
+      "correct": 1,
+      "total": 10,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 10.0
+    },
+    "ROB": {
+      "correct": 0,
+      "total": 5,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 0.0
+    }
+  },
+  "whole_multiturn_accuracy": {
+    "correct": 0,
+    "total": 5,
+    "unknown": 0,
+    "status": "VERIFIED",
+    "percent": 0.0
+  },
+  "multiturn_sessions": {
+    "DEV-C1": false,
+    "DEV-C2": false,
+    "DEV-C3": false,
+    "DEV-C4": false,
+    "DEV-C5": false
+  },
+  "hallucination": {
+    "count": 0,
+    "unknown": 100,
+    "status": "NOT_VERIFIED"
+  },
+  "critical_hallucination": {
+    "count": 0,
+    "unknown": 100,
+    "status": "NOT_VERIFIED"
+  }
+}

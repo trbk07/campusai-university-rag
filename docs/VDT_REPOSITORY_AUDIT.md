@@ -45,16 +45,22 @@ a specific repeat. See the [protocol](VDT_EVALUATION_PLAN.md).
 Four proposed-source PDFs have verified byte hashes: UEL109pages, NTU30pages,
 TLU24pages and UEB37pages. NTU/TLU have no native text layer. DLU was unavailable
 and was replaced before any benchmark questions or predictions, not after a
-score. The20 development proposals are incomplete, source-text-bound drafts;
-visual review and one explicit GOLD_REVIEW remain. No holdout outcome has been
-accessed and no VDT question has been sent to a model.
+score. The bank now contains100 development turns and60 holdout turns, committed
+by separate question/gold hashes before prediction. Original pages supporting
+the current facts were visually reviewed; three authoring drafts remain
+quarantined outside the frozen bank. No holdout outcome has been accessed.
 
 Offline OCR of all54 scanned NTU/TLU pages is available solely as an authoring
 aid. It has not been approved as ground truth or used to score extraction.
 NTU pages26/28 emitted Tesseract region warnings and need image verification.
 The original PDF byte hashes remain unchanged. No user index was written.
 
-Not yet verified: all160 gold items, source-disjointness against all retained
-history, stable complete-session collection at cohort scale, relevance judgments
+Retained-history audit checked85 journals and1749 requests: none selects one of
+the four new source hashes. Exact question-lock checks passed for160 turns.
+This does not establish independence from provider pretraining or constitute an
+external human review. The evaluation helpers have32 passing controls covering
+source pins, inference-field separation, session order and authoring integrity.
+
+Not yet verified: stable complete-session collection at cohort scale, relevance judgments
 for ablations, latency under sustained load, independent holdout reproducibility,
 and every acceptance threshold. No item is marked complete from this document.

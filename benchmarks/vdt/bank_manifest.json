@@ -1,0 +1,35 @@
+{
+  "status": "FROZEN_BEFORE_FIRST_VDT_PREDICTION",
+  "production_baseline_commit": "ab199ca3ba97d6f0c66b2d9077d55d9577635fcc",
+  "development": {
+    "questions": 100,
+    "conversations": 85,
+    "questions_file": "bank/development-v1.questions.jsonl",
+    "gold_file": "bank/development-v1.gold.jsonl",
+    "questions_sha256": "fc088987e7098805f39496f669adcd945128bad1a7f6f6028bea65d07e536e8b",
+    "gold_sha256": "a9ac3641e85fc0adee45b9677f5771e1f183e21cfbf43e55d1c5d7d8bd387015"
+  },
+  "holdout": {
+    "questions": 60,
+    "conversations": 52,
+    "content_publication": "After final candidate collection; authoring is not outcome access",
+    "questions_sha256": "4b9e8c99104ebe30e232e0b6f5d18cd41ca475f9bb6a7cc6a46f9b20d44ef43d",
+    "gold_sha256": "d078baf58e72b53a1b04661d8986618de9c10d26ef0fe9f93401226c0273eeb8",
+    "outcomes_opened": false
+  },
+  "source_manifest_sha256": "04665f285027fedbc286d63ac42ca0430d6c23bd0eb0354d767e8cb2fd33f1fb",
+  "source_review_sha256": "d4f16444d4b0a5f3fcfae8f9b2674edd9f5036eedd19f069194594f42d8d7668",
+  "question_lock_preflight_sha256": "3cc27164f2d98ab6295139f359a39bc2d0b497b5462821fba9be470462523ff3",
+  "source_history_audit_sha256": "a5e63eef1ee89c3b26ced39d763dc5dedede0755ce78899c7e8e014fe8ac5dcb",
+  "source_history_retained_journals": 85,
+  "source_history_retained_requests": 1749,
+  "excluded_pre_prediction_drafts": [
+    "D013",
+    "D040",
+    "D102"
+  ],
+  "provider_requests_before_freeze": 0,
+  "evidence_relevance": "Page-span locators are not chunk relevance judgments; rank metrics require actual ordered chunks supporting required facts.",
+  "reviewer": "Codex source-page inspection, no separate human reviewer claimed",
+  "acceptance": "NOT_MEASURED"
+}

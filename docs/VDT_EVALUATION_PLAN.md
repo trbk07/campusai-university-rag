@@ -1,6 +1,7 @@
 # VDT evaluation protocol
 
-Status: preparation. No VDT accuracy or acceptance result has been measured.
+Status:100-turn development baseline collected; frozen-rubric answers22/100.
+Retrieval/citation review, ablations and independent acceptance remain pending.
 This protocol implements the owner's updated checklist. Historical evaluations
 remain separate; successful unit tests are not answer-accuracy measurements.
 

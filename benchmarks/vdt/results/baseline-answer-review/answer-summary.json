@@ -1,0 +1,35 @@
+{
+  "kind": "BASELINE_COLLECTION_AND_ANSWER_REVIEW_ONLY",
+  "turns": 100,
+  "passed": 22,
+  "failed": 78,
+  "percent": 22,
+  "production_commit": "ab199ca3ba97d6f0c66b2d9077d55d9577635fcc",
+  "production_changes": 0,
+  "holdout_outcomes_opened": false,
+  "response_routes": {
+    "unsupported_claim": 11,
+    "published_answer": 24,
+    "ambiguous_question": 24,
+    "invalid_citation": 3,
+    "page_scope_unavailable": 22,
+    "page_count": 1,
+    "contradicted_claim": 1,
+    "provider_abstention": 12,
+    "no_evidence_found": 2
+  },
+  "remaining_review": [
+    "ranked source relevance",
+    "semantic citation audit",
+    "raw-draft/packing/validator inner root causes"
+  ],
+  "gold_review": [
+    "D047"
+  ],
+  "same_candidate_partial_collection": true,
+  "authorized_pre_app_D001_harness_recovery": true,
+  "raw_trace_sha256": "66bd881b29c74019c7257c9412471ba19101bcc013ad25f7aa8b18db3c56217b",
+  "baseline_complete_for_production_collection": true,
+  "acceptance": "NOT_ACHIEVED",
+  "video_target_gaps": "Some Edge segments captured sync dialog. Do not claim full-session video coverage; actual screenshots/HTTP traces retained."
+}

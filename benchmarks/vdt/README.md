@@ -1,14 +1,29 @@
 # CampusAI VDT benchmark
 
-**Preparation only. No benchmark accuracy has been measured.**
+**Development baseline:22/100 under the frozen rubric. Acceptance is not met.**
 
 The planned bank contains 160 questions: 100 development and 60 independent
 holdout questions, separated by university and original PDF. Questions, gold
 answers, source evidence and results will be published after verification.
-Currently **20 development proposals** have separate question/gold files with
-literal source-span bindings; visual review is pending and D013 is explicitly
-flagged in [gold review](gold_review.json). These are not a frozen 160-question
-benchmark. No VDT questions have been sent to a model.
+The authored bank now contains **100 development turns in 85 conversations** and
+**60 holdout turns in 52 conversations**. The [bank commitment](bank_manifest.json)
+pins questions and gold separately, before the first prediction. The current
+development files are [questions](bank/development-v1.questions.jsonl) and
+[offline gold](bank/development-v1.gold.jsonl). Holdout content remains local
+until the final candidate is collected; its hashes are already committed.
+Three pre-inference authoring drafts were quarantined in
+[gold review](gold_review.json): ambiguous negation, a wrong table column and
+damaged text encoding. No measured failure was removed or relabeled.
+
+[Saved baseline outputs](results/baseline-answer-review/results.csv) and the
+[compressed, identifier-redacted trace](results/baseline-answer-review/trace.jsonl.gz)
+contain all100 actual web answers from production ab199ca3. Their
+[publication receipt](results/baseline-answer-review/publication.json) binds the
+unchanged local originals. Rank/citation labels still marked NOT VERIFIED are
+unfinished judgments, not failed retrieval inferred from a final citation.
+D047 is a post-collection GOLD_REVIEW and remains FAIL under the frozen rubric.
+The [baseline report](../../docs/VDT_BASELINE_20261127.md) explains the one explicitly
+authorized pre-inference harness recovery, provider errors and video limitations.
 
 See the [evaluation protocol](../../docs/VDT_EVALUATION_PLAN.md) for the order of
 work, acceptance thresholds, fixed denominators, question locks, video retention
@@ -18,11 +33,20 @@ The NTU and TLU files are scanned documents with no native text layer. Original
 PDFs remain unchanged and local. Gold answers/evidence and group labels must
 never be application inference inputs.
 
-The native evidence entries contain physical page, character offsets and hashes
-of the exact source span under the specified PyMuPDF version. They can be
-reconstructed from the pinned PDF without storing long source quotations.
-The [seed](development.seed.json) is an unfinished authoring artifact; the
-collector must read only the separate questions file for inference.
+Evidence entries bind physical pages, character offsets and extracted-text
+hashes. Scan transcriptions are explicitly marked as OCR authoring views, with
+render and transcript hashes; relevant original pages were visually inspected.
+A page locator is **not** a relevant-chunk judgment. Rank metrics must check
+whether actual ordered chunks support the required facts and conditions.
+The original [seed](development.seed.json), proposal files and quarantined
+drafts are authoring history, never an alternate scoring bank. The collector
+reads only the separate questions file for inference. All questions in each
+split select both source PDFs, without a gold-source selection oracle.
+
+Preflight checked 85 retained journals containing 1,749 requests: no selected
+document hash matches these four PDFs. Exact question-lock checks passed for all
+160 turns. This establishes retained-history disjointness, not independence from
+model pretraining or an external human review.
 
 Download and verify sources:
 
@@ -30,8 +54,18 @@ Download and verify sources:
 .venv\Scripts\python.exe -m scripts.evaluation.download_sources --manifest benchmarks/vdt/source_manifest.json --directory .local_artifacts/vdt-20261127/sources --receipt .local_artifacts/vdt-20261127/download-check.json
 ```
 
-Reproduce the current draft into a fresh output prefix without overwriting it:
+Reproduce the current development bank into a fresh prefix without overwriting:
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.evaluation.build_native_bank --seed benchmarks/vdt/development.seed.json --manifest benchmarks/vdt/source_manifest.json --sources .local_artifacts/vdt-20261127/sources --output-prefix .tmp/vdt-draft/development
+.venv\Scripts\python.exe -m scripts.evaluation.assemble_bank --additional benchmarks/vdt/development.additional.reviewed.json --sources .local_artifacts/vdt-20261127/sources --ocr .local_artifacts/vdt-20261127/ocr-pages --split development --include-prior --output-prefix .tmp/vdt-bank/development
 ```
+
+Reconstruct scan authoring views with `scripts.evaluation.extract_scan_pages`.
+Engine/version and language-model hashes must match the evidence bindings.
+`scripts.evaluation.collect_browser_bank` drives actual upload and chat controls,
+starts fresh independent conversations, preserves multi-turn sessions, records
+ranked pre-generation events, actual prompts, drafts, validation, finals and
+stage timings, and saves screenshots plus local video. It has no gold argument,
+checks the frozen production files before requests, and never retries a question.
+Videos remain ignored by Git until owner review; raw traces are not an accuracy
+score until source-based offline grading is complete.

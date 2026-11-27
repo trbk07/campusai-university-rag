@@ -1,0 +1,432 @@
+{
+  "kind": "RETAINED_ATTEMPT_REQUEST_DOCUMENT_HASH_AUDIT",
+  "journals": [
+    {
+      "journal": "data\\operations\\rag95-development200-semantic-20261109\\native-final\\attempts.sqlite3",
+      "rows": 232,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\results\\vdt-20261127\\development-ingestion\\attempts.sqlite3",
+      "rows": 0,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\results\\goal95-20261126\\source-duration-arithmetic\\native\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\results\\goal95-20261125\\source-identity-grammar\\native\\attempts.sqlite3",
+      "rows": 5,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\results\\goal95-20261125\\prose-grade-proof\\native\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\results\\goal95-20261125\\local-reference-table-proof\\native\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\multi-provider-20261126\\native\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\campusai-current-accuracy-20261126\\native\\attempts.sqlite3",
+      "rows": 24,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\campusai-current-accuracy-20261125\\native\\attempts.sqlite3",
+      "rows": 24,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\campusai-current-accuracy-20261124\\native\\attempts.sqlite3",
+      "rows": 24,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\0175bdb2b83c7d41daf4\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\018166e162ffb7795e25\\attempts.sqlite3",
+      "rows": 4,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\0184475e9e97b89c2006\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\02b78e142d4149a3362e\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\06513a4113f7adcf30cb\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\08f99ab7a338029d8731\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\0affafb0b117ae4090d6\\attempts.sqlite3",
+      "rows": 38,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\10d6c1f2c286899395e3\\attempts.sqlite3",
+      "rows": 90,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\128f6f5b262673c3baa1\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\141df88724bf4e60f52f\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\150b35d78d4bda736e17\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\1825eeb21bd9aba498a7\\attempts.sqlite3",
+      "rows": 38,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\1b33105a223657f086fd\\attempts.sqlite3",
+      "rows": 64,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\1ef76d07549c1daabf47\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\1f2e85ff25e8fab4f4a1\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\28ff99946217d7b61ad8\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\294c9114912124727b3e\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\2a0eaf656bdde7e1af96\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\2c74e10151dbf00c32ea\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\2fa5428411f618f58293\\attempts.sqlite3",
+      "rows": 30,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\374d988d0743c8e586c8\\attempts.sqlite3",
+      "rows": 0,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\37c8eae15e5edf8ba0e4\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\3f8ba8694288e673da88\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\40c60a0600d983f6404f\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\452a8d8aeed66fb0be0d\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\4e2b78179d42f8e50580\\attempts.sqlite3",
+      "rows": 0,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\4e8b1685d84a5175fbeb\\attempts.sqlite3",
+      "rows": 48,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\4f8b2410c39ee69913e1\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\5afabfbb01c0857d797e\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\5dbe71be4670c6dde3ba\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\5f2bd41725642d4cbef3\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\63a259514ce818e9c5db\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\6795bb8a64f53ee104b3\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\6998d64a86c647aa35ad\\attempts.sqlite3",
+      "rows": 10,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\6d9bf899384598192735\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\762ce4fc7c4f6d27ed04\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\7b24306b83d26a314892\\attempts.sqlite3",
+      "rows": 29,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\83bebddabe617447b325\\attempts.sqlite3",
+      "rows": 38,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\863d846d05a6a317245a\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\8ab1a6ccd5189e177c49\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\8bdc4554074d6b984686\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\8c666575738c3a97cdf3\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\8cca972c488fd1966916\\attempts.sqlite3",
+      "rows": 89,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\8cd8598fa83d35b6ed8c\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\8fd1f109a7e993791fb3\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\9183800b5eae524546e1\\attempts.sqlite3",
+      "rows": 83,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\93c83af37811cdb4fd41\\attempts.sqlite3",
+      "rows": 38,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\9449761af063cce5d696\\attempts.sqlite3",
+      "rows": 32,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\982d9710621b7f4364e4\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\a3da56de0b3a46ee7258\\attempts.sqlite3",
+      "rows": 3,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\a7afa75cde335227d08d\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\abeaef666a728c26c531\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\ad6e29d575620ded9b76\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\b3b4b3e3ebef597a7909\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\b4503d7e77670bf4a793\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\b6cd2d4a74b8a6bf535c\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\b84ca789fdc2345a4387\\attempts.sqlite3",
+      "rows": 30,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\bf27a9dd62f0f326195a\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\c4f7d2b589dea96616df\\attempts.sqlite3",
+      "rows": 0,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\c9765e4400cb57dab178\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\cfaec7d66b64c3143076\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\d033fde3c6300c670bb3\\attempts.sqlite3",
+      "rows": 6,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\d061dbb6f045b1b2dbf1\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\d195bcf0eec049479d5f\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\d5649b9d7f3cb8b345d3\\attempts.sqlite3",
+      "rows": 3,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\d7bf263c8aee91846963\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\de2fc7ca5b0279020f90\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\e11bb6ce6e95cdc7966d\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\e7120933c03134ca3a97\\attempts.sqlite3",
+      "rows": 40,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\e8c73a9dab281fb8a5d1\\attempts.sqlite3",
+      "rows": 73,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\ea2fd95fa47144d41f99\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\ed69a9af6aa2eb1de0bc\\attempts.sqlite3",
+      "rows": 2,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\faf3ed0147413555abf1\\attempts.sqlite3",
+      "rows": 1,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\fb85f1c1aeca740d53d6\\attempts.sqlite3",
+      "rows": 3,
+      "matching_new_source_hashes": []
+    },
+    {
+      "journal": "evaluation\\archive\\journals\\fe8edc089dfc959dc06b\\attempts.sqlite3",
+      "rows": 3,
+      "matching_new_source_hashes": []
+    }
+  ],
+  "no_previous_attempt_has_selected_source": true,
+  "limitations": "Source-hash checks cover retained requests with document IDs; no claim of an external human blind review or independence from model pretraining."
+}

@@ -8,14 +8,25 @@ import time
 from urllib.request import urlopen
 
 
+def page_target(targets,target_id=None):
+    pages=[target for target in targets if target['type']=='page']
+    if target_id is not None:
+        return next(target for target in pages if target['id']==target_id)
+    local=[target for target in pages if target.get('url','').startswith('http://127.0.0.1:')]
+    if len(local)==1:return local[0]
+    if len(pages)!=1:raise ValueError('ambiguous_video_browser_target')
+    return pages[0]
+
+
 class BrowserVideo:
-    def __init__(self, output, fps=15):
+    def __init__(self, output, fps=15,target_id=None):
         if type(fps) is not int or not 1<=fps<=30:raise ValueError('invalid_video_fps')
         self.output = Path(output)
         self.folder = self.output / 'videos'
         self.folder.mkdir(exist_ok=False)
         self.path = self.folder / 'web-session.mp4'
         self.fps = fps
+        self.target_id=target_id
         self.stop_event = threading.Event()
         self.error = None
         self.frames = []
@@ -31,7 +42,8 @@ class BrowserVideo:
             from websockets.sync.client import connect
             port = (self.output / 'browser-profile/DevToolsActivePort').read_text().splitlines()[0]
             with urlopen(f'http://127.0.0.1:{port}/json') as response:
-                target = next(t for t in json.load(response) if t['type'] == 'page')
+                target = page_target(json.load(response),self.target_id)
+                self.recorded_target=dict(id=target['id'],url=target.get('url'))
             with connect(target['webSocketDebuggerUrl'], proxy=None, max_size=20*1024*1024) as ws:
                 start = time.perf_counter()
                 written = 0
@@ -83,6 +95,7 @@ class BrowserVideo:
         if self.thread.is_alive():
             raise RuntimeError('video_recorder_not_stopped')
         result = dict(started_utc=self.started_utc, ended_utc=datetime.now(timezone.utc).isoformat(),
+                      browser_target=getattr(self,'recorded_target',None),
                       actual_browser_viewport=True, capture='Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4',
                       path=self.path.name, fps=self.fps, frames=self.frames, error=self.error,
                       encoded_frames=getattr(self,'written',0), elapsed_seconds=getattr(self,'duration',None),
