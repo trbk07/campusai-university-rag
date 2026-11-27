@@ -1,0 +1,65 @@
+{
+  "kind": "FRESH_NATIVE_COMPONENT_NOT_FULL_ACCURACY",
+  "pass_count": 1,
+  "fail_count": 0,
+  "latency_seconds": 4.737151799999992,
+  "complete_witness_rank": 1,
+  "citation_source_sha256": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+  "citation_physical_page": 5,
+  "stages": {
+    "routing": 0.006399999620043673,
+    "corpus_identity": 7.663400000637921,
+    "source_table_lookup": 5.17889999991894,
+    "retrieval": 188.43740000011167,
+    "table_geometry_binding": 0.493800000185729,
+    "citation_page_binding": 1.7777000002752175,
+    "provider_inference_attempt_project.GEMINI_API_KEY_4": 0.0,
+    "provider_inference": 3081.8293000002086,
+    "provider_inference_success": 0.0,
+    "provider_inference_project.GEMINI_API_KEY_4": 0.0,
+    "provider_model.gemini-3.5-flash-lite": 0.0,
+    "llm": 3096.882700000606,
+    "citation_validation": 58.388199999171775,
+    "grounding": 3236.5977999997995,
+    "serialization": 0.07819999973435188
+  },
+  "provider_events": [
+    {
+      "event": "ai_router_attempt",
+      "monotonic_ns": 6392377471000,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "event": "ai_router_success",
+      "monotonic_ns": 6395467558600,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 3090.1584000002913
+    }
+  ],
+  "before_regressions": {
+    "failed": 3,
+    "passed": 6
+  },
+  "after_regressions": {
+    "failed": 0,
+    "passed": 9
+  },
+  "focused_passed": 58,
+  "maintained_passed": 3345,
+  "source_pin_sha256": "08660c9453c3bd614ed15472aafd7db2f94438edf99e666af6029bd598ef7b06",
+  "question_retries": 0,
+  "video": {
+    "bytes": 740681,
+    "sha256": "9f280d391cfa33a311d8475b5851c32c180f8c9c28117590aae94c06349a092d",
+    "decoded_frames": 39,
+    "encoded_frames": 39,
+    "elapsed_seconds": 7.781498299999839,
+    "error": null,
+    "final_frame_visually_verified": true,
+    "retained": true
+  },
+  "full_postfix_accuracy": "NOT_MEASURED",
+  "independent_holdout": "UNOPENED"
+}

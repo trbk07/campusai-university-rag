@@ -230,6 +230,20 @@ def has_local_topic_reference(question: str) -> bool:
     if _listed_reference(question) is True:return True
     parts=[part.strip() for part in re.split(r'[?;!](?:\s+|$)|\.(?:\s+|$)',_fold(question)) if part.strip()]
     if len(parts)>1:
+        pair=re.search(r'\b(?:ghi|neu|liet ke|quy dinh|cho biet)\s+([^?;!]{3,160}?)\s+'
+                       r'(?:la gi|nhu the nao)$',parts[0])
+        reference=r'\bhai\s+muc\s+(?:nay|do)\b'
+        rest=' '.join(parts[1:])
+        if pair and re.search(reference,rest):
+            fields=[field.strip() for field in re.split(r'\bva\b',pair[1])]
+            if (len(fields)==2 and len(set(fields))==2
+                    and not any(re.search(r'\b(?:nay|kia|no|chung)\b|'
+                        r'\b(?:noi dung|thong tin|loai|muc|cai)\s+do\b',field) for field in fields)
+                    and all(len(field.split())>=2 and not depends_on_previous_topic(field) for field in fields)
+                    and not depends_on_previous_topic(parts[0])
+                    and not depends_on_previous_topic(re.sub(reference,'local categories',rest))):
+                return True
+    if len(parts)>1:
         # A challenge can point to a proposition stated earlier in this same
         # request. Treat the proposition as user input to check, never evidence.
         stated=re.match(r'^(?:(?:toi|minh|em|i)\s+)?(?:khang dinh|cho rang|nghe noi|duoc biet|'
