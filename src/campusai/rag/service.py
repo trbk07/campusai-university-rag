@@ -198,7 +198,10 @@ class CampusAIQueryService:
         turns=[(role,rewrite(text) if role=='user' else text) for role,text in turns]
         rewritten=rewrite(question)
         request=resolve_institution_request(rewritten,documents,turns)
-        if not request.needs_clarification:return request
+        from ..retrieval.document_owner import document_owner_hint
+        optional_reference=(document_owner_hint(rewritten) if not request.needs_clarification
+                            and not request.doc_ids and len(candidates)>1 else '')
+        if not request.needs_clarification and not optional_reference:return request
         llm=self.answer_generator.llm
         if not candidates or len(candidates)>16 or not callable(getattr(llm,'generate_json',None)):
             return request
@@ -303,6 +306,8 @@ class CampusAIQueryService:
                                 and (len(proposed.split())<=6 or predicate_candidate and folded(proposed)==folded(history_name))
                                 and re.search(r'(?<!\w)'+re.escape(proposed)+r'(?!\w)',identity_input,re.I)
                                 and set(folded(proposed).split())-(_GENERIC|_ACADEMIC))
+                            if optional_reference:
+                                valid=valid and folded(proposed)==folded(optional_reference)
                             if valid:reference=proposed
                         candidate=next((c for c in candidates if c['candidate_id']==result['candidate_id']),None) if valid else None
                         if predicate_candidate and candidate:
@@ -338,7 +343,7 @@ class CampusAIQueryService:
                     return replace(decision,question=rewritten)
                 return request
             return resolve_institution_request(rewritten,documents,turns)
-        return replace(request,alias_check_unavailable=unavailable)
+        return request if optional_reference else replace(request,alias_check_unavailable=unavailable)
 
     def _calibration_cache_identity(self):
         from .calibration import calibration_payload_sha256

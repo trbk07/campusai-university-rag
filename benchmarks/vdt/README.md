@@ -84,3 +84,7 @@ The scorer has no provider or application call path. It applies published manual
 judgments to the captured final answers and actual rank order; it does not
 perform a new automatic semantic review. The [reproduction receipt](results/baseline-answer-review/reproduction.json)
 binds every input and deterministic output. Expected answers stay offline.
+
+The [document-owner identity repair](../../docs/VDT_DOCUMENT_OWNER_IDENTITY_20261127.md)
+publishes separate initial/final native diagnostic traces and source-reviewed
+results. These narrow probes are not a new full-benchmark accuracy measurement.

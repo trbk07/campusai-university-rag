@@ -25,9 +25,11 @@ development turns and 60 holdout turns, split by university and PDF.
 [Questions, offline gold and hash commitments](benchmarks/vdt/README.md) are
 separate from inference. Original source pages were reviewed before prediction.
 The first real-web development baseline scored **22/100 (22%)** under the frozen
-rubric. Retrieval/citation review and the independent holdout remain pending.
-A source-name/page-routing repair has a new web PASS; post-fix benchmark accuracy
-has not been measured. See the [baseline and repair report](docs/VDT_BASELINE_20261127.md).
+rubric. Offline source review measured strict Recall@5 **35/95 (36.84%)** and
+conditional final accuracy **19/35 (54.29%)**. The independent holdout and full
+post-fix benchmark accuracy remain unmeasured. See the
+[baseline report](docs/VDT_BASELINE_20261127.md) and
+[latest source-identity repair with actual web evidence](docs/VDT_DOCUMENT_OWNER_IDENTITY_20261127.md).
 
 [Web demo](#using-the-web-app) · [Capabilities](#capabilities) · [Quick start](#quick-start-windows) ·
 [Architecture](#how-it-works) · [Docker](#docker) ·

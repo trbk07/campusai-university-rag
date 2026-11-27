@@ -1,0 +1,26 @@
+# Verify document-owner abbreviations before source selection
+
+The saved discipline-code failure searched both selected PDFs because an institution abbreviation following a curriculum label did not trigger the existing identity verifier. The abbreviation was absent from literal source text. The full filename was not a valid substitute for the institution's printed identity.
+
+`src/campusai/retrieval/document_owner.py` now supplies a bounded identity-check hint for a single uppercase abbreviation following a curriculum label. It does not select a document. `src/campusai/rag/service.py` invokes the existing source-bounded institution verifier when several institution candidates remain and normal parsing has not selected one. Only an exact, explicitly mentioned reference confirmed against an authorized printed-name candidate can narrow retrieval. Existing identity prompts, cache, Free Tier router and generation checks remain in use. Unknown, ambiguous, malformed and unavailable checks preserve the original unresolved scope. Known source names, technical labels, quoted examples and coordinated abbreviation lists do not activate this optional path. Arbitrary filenames never establish an institution.
+
+Regression file: `tests/test_document_owner_identity.py`. Initial15 controls:8FAIL/7PASS before production edits, then15PASS. Two further coordinated-list controls exposed2FAIL/15PASS in the first candidate; the final guard passes all17. Focused institution tests250PASS; maintained suite3377PASS in38.35s. Final wheel build exited0 and its helper, service and bundled UI exactly match source; private artifacts are absent. No new code comments, PDF/gold/index changes or production model/provider changes.
+
+An offline real-hybrid component replay holds the current query-topic projection fixed in both arms and reuses a saved, confirmed identity from the new native diagnostic. It does not ask a provider. Before this scope repair, the relevant cover field is rank4 across two PDFs; after confirmation it is rank2 within its owner PDF. The original failed native request predates query projection, so these ranks do not reproduce that older query. Model loading and warm-cache effects differ between arms; their timings are not a speed comparison. Replay is not a recovered answer or benchmark score. Original index/input hashes remain unchanged. Local script and complete replay: `evaluation/results/vdt-20261127/document-owner-identity/replay.py` and `hybrid-replay.json`.
+
+Two distinct, genuinely unasked questions were each frozen with an offline source rubric and submitted once through the actual Edge app. Both original PDFs were byte-verified through the web, independent conversations were used, and no gold was loaded by the collector. Results belong to separate candidate pins:
+
+| Candidate | New diagnostic | Result | First complete source | Citation | HTTP latency |
+|---|---|---|---:|---|---:|
+| Initial optional identity check | PO2 objective | PASS | rank2 table | physical1 |22.300s|
+| Final coordinated-list guard | PO3 project activities | PASS, all five activities | rank2 table; rank3 narrative | physical1–2 |22.051s|
+
+![Final candidate, actual web answer and source](media/vdt-document-owner-identity-final.png)
+
+The observed router tried Groq, received `provider_unavailable`, then succeeded with Gemini. The first diagnostic also required grounding repair. These22-second requests are not evidence of a smooth low-latency experience. Do not infer quota exhaustion or an exact inner provider cause from the generic failure category.
+
+Initial candidate: [results](../benchmarks/vdt/results/document-owner-identity/results.csv), [trace](../benchmarks/vdt/results/document-owner-identity/trace.jsonl.gz), [verification](../benchmarks/vdt/results/document-owner-identity/verification.json). Final candidate: [results](../benchmarks/vdt/results/document-owner-identity-final/results.csv), [trace](../benchmarks/vdt/results/document-owner-identity-final/trace.jsonl.gz), [verification](../benchmarks/vdt/results/document-owner-identity-final/verification.json). Raw traces contain actual pre-generation ranks, packed context, drafts, validation, citations and stage timings. Public trace export checks identifier redactions; original local traces remain unchanged.
+
+Actual videos remain local and Git-ignored under `evaluation/results/vdt-20261127/document-owner-identity/{native,native-final}/recording-000/videos/web-session.mp4`. Initial:126/126 decodable frames,25.135s elapsed,1405115bytes. Final:125/125 frames; metadata records elapsed time and hash. Both final frames were visually inspected and show the rendered answer. The owner waived personal viewing conditionally on the app working well;22-second latency and unmet overall quality gates mean that cleanup condition is not established, so neither video was deleted.
+
+The frozen100-turn baseline remains22% Answer Accuracy,36.84% strict source-factRecall@5 and54.29% conditional final accuracy. These two diagnostic PASSes are not pooled into a new score. Full post-fix accuracy, lower-case/document-label coverage, MRR/nDCG, complete ablations and independent holdout remain OPEN. The95% acceptance criteria have not been met.
