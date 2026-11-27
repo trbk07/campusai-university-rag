@@ -1,5 +1,7 @@
 # CampusAI — Roadmap local
 
+27 November - CI repair: published run had46 missing-cv2 failures on Ubuntu and Windows because dev-only installation omitted OpenCV. Added explicit dev dependency while preserving locked version; isolated frozen dev-only environment3187PASS/8SKIP. README prose now entirely English and demo media uses real university PDFs from a retained actual session, without resending locked questions. GitHub verification pending.
+
 27 November - Owner explicitly requested cleanup and GitHub push now, with an Improve-style commit and illustrated README. Release source has3254 passing maintained/historical tests and a real-web form-identifier check with correct page1 citation (2.022s). README includes actual UI screenshots and a compact GIF. Current full accuracy/independent95% remain NOT VERIFIED; this authorized push is not goal completion. [Release details](docs/RELEASE_IMPROVEMENTS.md).
 
 27 November - Source-bound duration completion and multi-category validation fixed in2 RAG files; same48 regressions39PASS/9FAIL ->48PASS, maintained/historical3246PASS.45 frozen first drafts replayed with identical prompts:3 corrected,42 unchanged,0 provider calls. Two earlier distinct web candidates remain0/1 and0/1; final candidate passes1/1 on a new synthetic PDF with exact monthly products and page1 citation,5.069s. No pooling, current full accuracy/independent95% NOT VERIFIED. Screenshots and3 new videos retained pending review. [Report](evaluation/results/goal95-20261126/duration-completion/report.md). No push; full goal OPEN.

@@ -20,34 +20,47 @@ and representative quality evaluation remain in progress. See the
 [quality overview](docs/PROJECT_OVERVIEW.md) and [roadmap](plan.md) for measured
 results, limitations, and remaining work.
 
-[Web demo](#sử-dụng-web-app) · [Capabilities](#capabilities) · [Quick start](#quick-start-windows) ·
+[Web demo](#using-the-web-app) · [Capabilities](#capabilities) · [Quick start](#quick-start-windows) ·
 [Architecture](#how-it-works) · [Docker](#docker) ·
 [Development](#development) · [Documentation](#documentation)
 
-## Sử dụng web app
+## Using the web app
 
-Luồng sử dụng thực tế: **tải PDF → chọn nguồn → đặt câu hỏi → mở trích dẫn**.
+**Upload PDFs -> select your sources -> ask a question -> inspect the citations.**
 
-![CampusAI tải PDF, nhập câu hỏi và hiển thị câu trả lời có nguồn](docs/images/campusai-demo.gif)
+![Recorded CampusAI session with real university PDFs](docs/images/campusai-demo.gif)
 
-**1. Tải PDF và chọn nguồn.** Sau khi khởi động app theo hướng dẫn bên dưới,
-mở [http://127.0.0.1:8000](http://127.0.0.1:8000). Nhấn **Tải tài liệu mới**,
-chọn PDF và chờ xử lý. Có thể tải tối đa 5 file mỗi lượt. Trong **Tài liệu của tôi**,
-chọn những tài liệu bạn muốn hỏi; nguồn đã chọn xuất hiện cạnh ô chat.
+The recording above uses actual university documents: academic regulations and
+an exam-review procedure from **Quy Nhon University**, plus a curriculum from
+**Quang Binh University**. It shows real questions, responses and source excerpts;
+it is not a mockup or a synthetic document. The captured interface and original
+PDF content are in Vietnamese. The GIF preserves the original 2 FPS recording
+cadence and is a workflow illustration, not a performance or accuracy benchmark.
 
-![PDF đã được tải và chọn làm nguồn cho cuộc trò chuyện](docs/images/campusai-upload.png)
+**1. Upload and select your PDFs.** Start the app using the instructions below,
+then open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use the blue upload
+button at the top left, choose up to five PDFs per batch, and wait for processing.
+Select the documents to use in the library. Selected sources appear above the
+message box, as shown below.
 
-**2. Đặt câu hỏi.** Chọn ngôn ngữ, nhập câu hỏi vào ô chat rồi nhấn nút gửi.
-Có thể hỏi tiếp trong cùng cuộc trò chuyện; dùng **Cuộc trò chuyện mới** khi đổi chủ đề.
+![Three real university PDFs selected for a conversation](docs/images/campusai-upload.png)
 
-**3. Kiểm tra câu trả lời.** Nhấn số nguồn bên dưới câu trả lời để xem tên PDF,
-trang và đoạn trích trong khung **Nguồn tham khảo**. Mở trang nguồn để đối chiếu
-nội dung gốc. Khi app báo thiếu bằng chứng, kiểm tra lại tài liệu đã chọn hoặc làm rõ câu hỏi.
+**2. Ask a question.** Choose the response language, enter your question and
+press Send. Follow up in the same conversation or start a new conversation when
+changing topics. For example, the recording asks what happens when a partner
+institution cannot meet the quality requirements for a course or programme.
 
-![Câu trả lời kèm mã biểu mẫu và trích dẫn đúng trang tài liệu](docs/images/campusai-answer.png)
+**3. Verify the answer.** Click a numbered source below the answer to open the
+reference panel. Check the PDF name, physical page and quoted passage, then
+open the original page when needed. In the example below, CampusAI cites the
+university regulation supporting the requirement to transfer students back to
+the university to continue their studies.
 
-GIF và ảnh được lấy từ phiên web app thật, dùng PDF tổng hợp để minh họa thao tác.
-Đây là minh họa sử dụng, không phải kết quả benchmark hay cam kết độ chính xác cho mọi PDF.
+![Answer supported by a real Quy Nhon University regulation and page citation](docs/images/campusai-answer.png)
+
+If the app reports insufficient evidence, check your document selection and
+clarify the question. A successful demonstration does not establish accuracy
+for every document or question.
 
 ## Capabilities
 

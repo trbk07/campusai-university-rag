@@ -99,6 +99,7 @@ dependencies = [
 
 [package.optional-dependencies]
 dev = [
+    { name = "opencv-python" },
     { name = "pytest" },
     { name = "pytest-cov" },
 ]
@@ -133,6 +134,7 @@ requires-dist = [
     { name = "docling", marker = "extra == 'feasibility'", specifier = ">=2.0,<3.0" },
     { name = "fastembed", marker = "extra == 'feasibility'", specifier = ">=0.3,<1.0" },
     { name = "numpy", marker = "extra == 'ocr'", specifier = ">=2.0,<3.0" },
+    { name = "opencv-python", marker = "extra == 'dev'", specifier = ">=4.10,<6.0" },
     { name = "pandas", specifier = ">=2.2,<3.0" },
     { name = "pdfplumber", specifier = ">=0.11,<1.0" },
     { name = "pikepdf", marker = "extra == 'pdf-repair'", specifier = ">=9.0,<11.0" },
