@@ -186,6 +186,12 @@ def _refresh_cached_metadata(document: Document, parsed_path: Path) -> Document 
 
 def _rechunk_cached_source(document: Document, parsed_path: Path) -> Document | None:
     """Apply a chunk-only upgrade to complete cached text, never repeat OCR."""
+    # Text-only caches do not retain the original per-page diagram geometry.
+    # Rebuilding from them would silently erase course/semester relations.
+    # Return to ordinary source ingestion so those proofs are reconstructed
+    # from the PDF instead of guessed from an old chunk's page range.
+    if any(chunk.metadata.get('diagram_semester_groups') for chunk in document.chunks):
+        return None
     try:
         text=parsed_path.read_text(encoding='utf-8')
     except (OSError,UnicodeError):
@@ -283,7 +289,10 @@ def ingest_document(
         chunk_only_upgrade = (
             document.status=='succeeded'
             and parser_version in {'pymupdf-text-v1','rapidocr-onnx-v1','tesseract-vie-eng-v1','vietocr-vgg-seq2seq-v1'}
-            and document.metadata.get('chunker_version')=='structure-v9-source-body-syntax'
+            and document.metadata.get('chunker_version') in {
+                'structure-v9-source-body-syntax', 'structure-v10-running-header-continuity',
+                'structure-v11-literal-clock-rows','structure-v12-captioned-numeric-rows',
+                'structure-v13-literal-section-ownership'}
             and document.metadata.get('table_extractor_version')==TABLE_EXTRACTOR_VERSION
             and document.metadata.get('text_coverage_version')==TEXT_COVERAGE_VERSION)
         cache_versions_current = cache_versions_current or chunk_only_upgrade
@@ -462,6 +471,18 @@ def ingest_document(
             if symbol_reviews or previous_symbols:
                 by_page = {audit['page']:audit for audit in [*previous_symbols,*symbol_reviews]}
                 ocr_info['symbol_reviews'] = [by_page[number] for number in sorted(by_page)]
+            relation_reviews = [{'page':page['page'],'review':page['relation_review']}
+                                for page in ocr_result.pages if page.get('relation_review')]
+            previous_relations = (resumed_ocr or {}).get('relation_reviews',[]) if allow_partial else []
+            if relation_reviews or previous_relations:
+                by_page = {audit['page']:audit for audit in [*previous_relations,*relation_reviews]}
+                ocr_info['relation_reviews'] = [by_page[number] for number in sorted(by_page)]
+            cell_reviews = [{'page':page['page'],'review':page['grade_cell_review']}
+                            for page in ocr_result.pages if page.get('grade_cell_review')]
+            previous_cells = (resumed_ocr or {}).get('grade_cell_reviews',[]) if allow_partial else []
+            if cell_reviews or previous_cells:
+                by_page = {audit['page']:audit for audit in [*previous_cells,*cell_reviews]}
+                ocr_info['grade_cell_reviews'] = [by_page[number] for number in sorted(by_page)]
             unread_pages = [number for number in unread_pages if number not in recognized]
             report_progress('ocr', 1.0)
         except (OCRLimitExceeded, OCRUnavailable) as error:

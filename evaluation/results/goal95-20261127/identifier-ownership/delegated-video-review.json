@@ -1,0 +1,19 @@
+{
+  "authorization": "Owner delegated video assessment and allowed deletion after responsiveness verification; replaced 2 FPS capture with verified 15 FPS recording.",
+  "assessment": {
+    "ui_frame_p95_ms": 16.7,
+    "browser_errors": 0,
+    "verified_encoded_and_decoded_frames": 126,
+    "actual_capture_fps": 10.5925,
+    "visual_review": "Eight actual session frames inspected; upload, typing, waiting and correct final answer visible. Public compact GIF retained."
+  },
+  "deleted": [
+    {
+      "path": "evaluation/results/goal95-20261127/identifier-ownership/native/videos/web-session.mp4",
+      "bytes": 1725752,
+      "sha256": "9db4eeaecb7da282f40bcd62e97635823174b50fba9a01c96a75decd825ec96d"
+    }
+  ],
+  "screenshots_traces_metadata_retained": true,
+  "gif": "docs/images/campusai-demo.gif"
+}

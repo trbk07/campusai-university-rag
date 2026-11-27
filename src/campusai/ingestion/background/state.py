@@ -57,7 +57,8 @@ def normalize_options(options):
     return result
 
 
-def _producer_identity(digest, options, *, current, chunker_version=None, metadata_version=None, symbol_policy=True):
+def _producer_identity(digest, options, *, current, chunker_version=None, metadata_version=None, symbol_policy=True,
+                       render_policy=None):
     options = {k:v for k,v in options.items() if k != 'progressive_ocr' or v}
     payload={'source_sha256':digest,'options':options,'text_coverage_version':TEXT_COVERAGE_VERSION,
              'table_extractor_version':TABLE_EXTRACTOR_VERSION}
@@ -72,8 +73,9 @@ def _producer_identity(digest, options, *, current, chunker_version=None, metada
         payload['ocr_numeric_policy'] = NUMERIC_TABLE_POLICY
     if options.get('enable_ocr') and options.get('ocr_backend') == 'tesseract':
         from ..tesseract_worker import RENDER_POLICY
-        payload['ocr_render_policy'] = RENDER_POLICY
-        if current and symbol_policy and chunker_version is None and metadata_version is None:
+        payload['ocr_render_policy'] = render_policy or RENDER_POLICY
+        if current and symbol_policy and metadata_version in (None,'source-labelled-v5-numbered-institution',
+                                                              'source-labelled-v6-wrapped-issuer'):
             from ..ocr_symbols import SYMBOL_POLICY
             payload['ocr_symbol_policy']=SYMBOL_POLICY
     return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode()).hexdigest()
@@ -98,8 +100,66 @@ def accepted_job_identities(digest, options):
         variants.append({k:v for k,v in options.items() if k not in {'ocr_backend','ocr_data_dir'}})
     identities = {function(digest,variant) for variant in variants
                   for function in (job_identity,legacy_job_identity)}
+    # Exact pre-numbered-institution producer used scalar grade-label review.
+    # Read its ledger rows unchanged; new work still uses job_identity above.
+    if options.get('enable_ocr') and options.get('ocr_backend')=='tesseract':
+        for variant in variants:
+            previous={'source_sha256':digest,
+                'options':{k:v for k,v in variant.items() if k!='progressive_ocr' or v},
+                'text_coverage_version':4,'table_extractor_version':'table-v7-vertical-numeric-grid',
+                'chunker_version':'structure-v10-running-header-continuity',
+                'metadata_detector_version':'source-labelled-v3-field-provenance',
+                'ocr_render_policy':'gray-small-print-symbol-v4',
+                'ocr_symbol_policy':'raster-grade-label-v2-scalar-fields'}
+            identities.add(hashlib.sha256(json.dumps(previous,sort_keys=True,separators=(',',':')).encode()).hexdigest())
+    # Exact previously current producer: retain readable v7 job history while
+    # new OCR requests use v8 and invalidate its cached source text normally.
+    identities.update(_producer_identity(digest,variant,current=True,
+        chunker_version='structure-v14-indexed-table-rows',
+        metadata_version='source-labelled-v6-wrapped-issuer',
+        render_policy='gray-small-print-grade-cells-v7') for variant in variants)
+    identities.update(_producer_identity(digest,variant,current=True,chunker_version=chunker,
+        metadata_version='source-labelled-v5-numbered-institution',symbol_policy=symbols,render_policy=render)
+        for variant in variants for chunker in ('structure-v10-running-header-continuity',
+            'structure-v11-literal-clock-rows','structure-v12-captioned-numeric-rows')
+        for symbols in (False,True) for render in (None,'gray-small-print-tail-v5',
+            'gray-small-print-tail-relations-v6','gray-small-print-grade-cells-v7'))
     identities.update(_producer_identity(digest, variant, current=False) for variant in variants)
     identities.update(_producer_identity(digest,variant,current=True,symbol_policy=False) for variant in variants)
+    identities.update(_producer_identity(digest,variant,current=True,
+        chunker_version='structure-v12-captioned-numeric-rows',symbol_policy=symbols,render_policy=render)
+        for variant in variants for symbols in (False,True)
+        for render in (None,'gray-small-print-tail-v5','gray-small-print-tail-relations-v6','gray-small-print-grade-cells-v7'))
+    identities.update(_producer_identity(digest,variant,current=True,
+        chunker_version='structure-v13-literal-section-ownership',symbol_policy=symbols,render_policy=render)
+        for variant in variants for symbols in (False,True)
+        for render in (None,'gray-small-print-tail-v5','gray-small-print-tail-relations-v6','gray-small-print-grade-cells-v7'))
+    identities.update(_producer_identity(digest, variant, current=True,
+        chunker_version='structure-v10-running-header-continuity', symbol_policy=symbols)
+        for variant in variants for symbols in (False, True))
+    identities.update(_producer_identity(digest,variant,current=True,
+        chunker_version='structure-v11-literal-clock-rows',symbol_policy=symbols,render_policy=render)
+        for variant in variants for symbols in (False,True)
+        for render in (None,'gray-small-print-tail-v5'))
+    identities.update(_producer_identity(digest,variant,current=True,
+        chunker_version=version,symbol_policy=symbols,render_policy='gray-small-print-tail-relations-v6')
+        for variant in variants for symbols in (False,True)
+        for version in ('structure-v11-literal-clock-rows','structure-v12-captioned-numeric-rows'))
+    identities.update(_producer_identity(digest, variant, current=current,
+        chunker_version=chunker, metadata_version=metadata, symbol_policy=symbols,
+        render_policy=render)
+        for variant in variants for current in (False, True)
+        for chunker, metadata in ((CHUNKER_VERSION, METADATA_VERSION),
+            ('structure-v11-literal-clock-rows', None),
+            ('structure-v10-running-header-continuity', None),
+            ('structure-v7-diagram-semester-scope', 'source-labelled-v2'),
+            ('structure-v8-embedded-table-headers', 'source-labelled-v2'),
+            ('structure-v9-article-boundaries', 'source-labelled-v2'),
+            ('structure-v7-diagram-semester-scope', 'source-labelled-v3-field-provenance'),
+            ('structure-v8-piece-page-provenance', 'source-labelled-v3-field-provenance'),
+            ('structure-v9-source-body-syntax', 'source-labelled-v3-field-provenance'))
+        for symbols in (False, True)
+        for render in ('gray-small-print-symbol-v4', 'gray-small-print-v3'))
     # Read historical producer-bound ledgers without reusing their identity for
     # new uploads. The owner restored the v7 code after v8/v9 had produced jobs.
     identities.update(_producer_identity(digest,variant,current=True,

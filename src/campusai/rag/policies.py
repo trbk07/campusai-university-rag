@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from itertools import combinations
 
 from ..retrieval.hybrid import RetrievalResult
 from ..retrieval.source_context_inputs import source_body
@@ -126,15 +127,48 @@ def has_conflicting_numeric_evidence(results: list[RetrievalResult], question: s
         if table_rows is not None:
             for code, value, _row in table_rows:
                 if value is not None and (not requested_codes or code in requested_codes):
-                    values[("course_credits", code)][result.doc_id].add((value,))
+                    values[("course_credits", code)][result.doc_id].add((None, (value,)))
             continue
         # Complete assertions retain all numeric positions. Course identifiers
         # are words, not standalone numeric values. Identical multi-number
         # sentences therefore agree, and unrelated sentences do not merge.
         body = source_body({"content": result.content}, decode_tables=False)
+        grading_scale = None
+        parent_scope = None
         for sentence in re.split(r"\n+|[.!?](?:\s+|$)", body):
             text = re.sub(r"\bcredits?\b", "tin chi", folded(sentence))
+            if re.fullmatch(r'\s*(?:dieu\s+)?\d+\s*', text):
+                parent_scope = None
+            # Only a literal, number-free enumerated heading can own an
+            # explicitly dependent assertion. Do not scope independent facts
+            # or fabricate the parent of a chunk starting mid-paragraph.
+            sibling = re.match(r'^\s*[a-zđ]\)\s*(.*)$', text)
+            if sibling:
+                heading, separator, _tail = sibling[1].partition(':')
+                heading = heading.strip()
+                parent_scope = (heading if separator
+                    and not re.search(r'\d', heading)
+                    and len(re.findall(r'\w+', heading)) >= 2 else None)
+            # Classification ranges on two explicitly printed scales describe
+            # different quantities. Preserve that local heading only for
+            # range-to-label rows; it must never exempt unrelated policy
+            # amounts or two contradictory ranges on the SAME scale.
+            scale_heading = re.fullmatch(r'\s*(?:[a-z]\)\s*)?(?:theo\s+)?thang diem\s+(\d+)\s*:\s*', text)
+            grade_range = re.fullmatch(r'\s*(?:tu\s+\d+(?:[.,]\d+)?\s+den(?:\s+can)?\s+\d+(?:[.,]\d+)?|'
+                                      r'(?:duoi|tren)\s+\d+(?:[.,]\d+)?)\s*:\s*[^:;\d]+;?\s*', text)
+            if scale_heading:
+                grading_scale = scale_heading[1]
+            elif not grade_range and len(re.findall(r'\b[a-z]{3,}\b', text)) >= 3:
+                grading_scale = None
             numbers = tuple(v.replace(",", ".") for v in number.findall(text))
+            # A standalone range cell assigns no fact to a subject. In
+            # particular accent folding turns "cận" into "can", which must
+            # not be interpreted as the "cần" requirement relation below.
+            # Labelled assertions and ranges inside prose still undergo the
+            # existing contradiction check.
+            if re.fullmatch(r'\s*(?:tu\s+)?\d+(?:[.,]\d+)?\s+den\s+can\s+'
+                            r'\d+(?:[.,]\d+)?\s*',text):
+                continue
             # A flattened table value or numbered course title has no numeric
             # assertion by itself. Generated source headers are never facts.
             if requested_codes and credit_intent and not any(
@@ -143,10 +177,18 @@ def has_conflicting_numeric_evidence(results: list[RetrievalResult], question: s
             relation = re.search(r'\b(?:has|have|requires?|required|needs?|must|is|are|carries|worth|co|can|phai|la|yeu cau)\b', text)
             if numbers and relation and (not query_tokens or query_tokens & _tokens(sentence)):
                 signature = _numeric_assertion_signature(text, number)
-                values[("assertion", signature)][result.doc_id].add(numbers)
+                if grade_range and grading_scale is not None:
+                    signature = 'grading_scale:' + grading_scale + ':' + signature
+                scope = parent_scope if re.match(r'^\s*(?:trong do|of which)\s*:', text) else None
+                values[("assertion", signature)][result.doc_id].add((scope, numbers))
     for documents in values.values():
-        if any(len(items) > 1 for items in documents.values()):
-            return True
-        if not explicit_comparison and len(set().union(*documents.values())) > 1:
-            return True
+        observations = [(owner, scope, numbers) for owner, items in documents.items()
+                        for scope, numbers in items]
+        for (left_owner, left_scope, left), (right_owner, right_scope, right) in combinations(observations, 2):
+            if explicit_comparison and left_owner != right_owner:
+                continue
+            # Unknown ownership is a wildcard, not an exemption. Different
+            # fully printed parent subjects alone may have different values.
+            if left != right and (left_scope is None or right_scope is None or left_scope == right_scope):
+                return True
     return False

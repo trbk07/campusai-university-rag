@@ -955,7 +955,7 @@ def test_ocr_coloured_regions_keep_the_original_rgb_pixels_and_resolution():
         assert pix.samples==original.samples
 
 
-@pytest.mark.parametrize('legacy_policy',[None,'gray-small-print-v3'])
+@pytest.mark.parametrize('legacy_policy',[None,'gray-small-print-v3','gray-small-print-symbol-v4','gray-small-print-tail-v5','gray-small-print-tail-relations-v6','gray-small-print-grade-cells-v7'])
 def test_new_ocr_policy_reprocesses_legacy_checkpoints_then_reuses_current_results(tmp_path,monkeypatch,legacy_policy):
     import json,hashlib
     from campusai.ingestion import pipeline
@@ -1025,10 +1025,14 @@ def test_progressive_ocr_keeps_all_image_audits_and_averages_all_completed_pages
     monkeypatch.setattr(pipeline,'extract_tables',lambda *a,**k:[])
     symbol_review={'policy':'raster-grade-label-v1','status':'unavailable',
                    'model_identity':None,'corrections':[]}
+    relation_review={'policy':'raster-comparison-v1','checked_glyphs':2,'corrections':[]}
+    cell_review={'policy':'raster-grade-cell-v1','status':'unavailable','checked_cells':1,'model_identity':None,'corrections':[]}
     def recognize(*a,**options):
         number=options['page_numbers'][0];confidence=.8 if number==1 else 1.
         return OCRDocument([{'page':number,'text':f'Recognized source paragraph on physical page {number}.',
             'confidence':confidence,**({'symbol_review':symbol_review} if number==1 else {}),
+            **({'relation_review':relation_review} if number==1 else {}),
+            **({'grade_cell_review':cell_review} if number==1 else {}),
             **({'image_audit':[{'bbox':[0,0,10,10],'outcome':'recognized'}]}
                                       if number==1 or second_audit else {})}],
             'tesseract-vie-eng',confidence,.1,{'render_policy':RENDER_POLICY})
@@ -1040,6 +1044,8 @@ def test_progressive_ocr_keeps_all_image_audits_and_averages_all_completed_pages
     assert complete.metadata['ocr']['page_numbers']==[1,2]
     assert [row['page'] for row in complete.metadata['ocr']['image_audits']]==([1,2] if second_audit else [1])
     assert complete.metadata['ocr']['symbol_reviews']==[{'page':1,'review':symbol_review}]
+    assert complete.metadata['ocr']['relation_reviews']==[{'page':1,'review':relation_review}]
+    assert complete.metadata['ocr']['grade_cell_reviews']==[{'page':1,'review':cell_review}]
     assert complete.metadata['ocr']['average_confidence']==.9
 
 

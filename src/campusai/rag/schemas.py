@@ -119,7 +119,7 @@ def validate_release_response(payload: object) -> tuple[bool, tuple[str, ...]]:
     if not isinstance(citations, list):
         return False, tuple(dict.fromkeys(errors))
     citation_ids = set()
-    allowed_citation_fields = {"chunk_id", "doc_id", "page", "page_range", "quote", "section_path", "source_name", "table_id"}
+    allowed_citation_fields = {"chunk_id", "doc_id", "page", "page_range", "quote", "section_path", "source_name", "table_id", "support_quote"}
     for index, citation in enumerate(citations):
         if not isinstance(citation, dict):
             continue
@@ -139,6 +139,11 @@ def validate_release_response(payload: object) -> tuple[bool, tuple[str, ...]]:
         for field in ("section_path", "table_id"):
             if field in citation and not isinstance(citation[field], str):
                 errors.append(f"citation_{index}_{field}_invalid")
+        if 'support_quote' in citation:
+            anchor=citation['support_quote'];quote=citation.get('quote')
+            if (not isinstance(anchor,str) or not anchor.strip() or not isinstance(quote,str)
+                    or ' '.join(anchor.split()) not in ' '.join(quote.split())):
+                errors.append(f"citation_{index}_support_quote_invalid")
         page_range = citation.get("page_range")
         if (not isinstance(page_range, list) or len(page_range) != 2
                 or not all(type(value) is int and value >= 1 for value in page_range)

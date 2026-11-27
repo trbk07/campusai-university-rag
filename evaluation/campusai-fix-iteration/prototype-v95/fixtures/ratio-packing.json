@@ -1,0 +1,2281 @@
+{
+  "question": "Ở kỳ không phải cuối khóa, khung tín chỉ tối thiểu và tối đa theo tỷ lệ khối lượng trung bình của Trường Đại học Công nghệ GTVT và Trường Đại học Sư phạm Hà Nội 2 có cùng tỷ lệ không?",
+  "results": [
+    {
+      "effective_rank": 1,
+      "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p7_s25_c1",
+      "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+      "page": 7,
+      "content": "[Document type: regulation | Academic years: 2021, 2024 | Institution: TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT | Section: Điều 7. Tổ chức đăng ký học tập | Pages: 7-8]\n\nĐiều 7. Tổ chức đăng ký học tập\n1. Trước khi bắt đầu mỗi học kỳ, phòng Đào tạo hướng dẫn sinh viên đăng ký\nhọc tập trên trên trang  https://utt.edu.vn/daotao, thông báo lịch trình học dự kiến cho\ntừng chương trình đào tạo.\n2. Tùy theo khả năng và điều kiện học tập của bản thân, người học tự đăng ký\ncác học phần cho từng học kỳ bằng hình thức trực tuyến hoặc trực tiếp. Các học phần\n8\nđăng ký chỉ được coi là hợp lệ khi đảm bảo được các điều kiện tiên quyết của từng học\nphần, trình tự học tập của mỗi chương trình và khối lượng đăng ký học tập của người\nhọc trong mỗi học kỳ nhưng phải đảm bảo:\na) Khối lượng tối thiểu không ít hơn 5/6 khối lượng trung bình một học kỳ theo\nkế hoạch học tập chuẩn (trừ học kỳ cuối khóa);\nb) Khối lượng tối đa không vượt quá 7/6 khối lượng trung bình một học kỳ theo\nkế hoạch học tập chuẩn.\nc) Sinh viên chính quy muốn xét, cấp học bổng khuyến khích học tập phải đảm\nbảo số tín chỉ tối thiểu theo quy định của Trường.\n3. Rút bớt học phần đã đăng ký\na) Người học muốn rút bớt học phần đã đăng ký phải viết đơn gửi phòng Đào\ntạo, khoa Đào tạo tại chức (đối với hình thức đại học VLVH, ĐHLT) của Trường xin\nrút bớt học phần đã đăng ký trong phạm vi 02 tuần kể từ khi bắt đầu học kỳ chính, 01\ntuần kể từ khi bắt đầu học kỳ phụ. Nếu được chấp thuận, sinh viên sẽ được hủy kết quả\nđăng ký các học phần xin rút, riêng đối với học kỳ phụ, sinh viên không được hoàn trả\nkinh phí đào tạo cho các học phần xin rút. Ngoài thời hạn quy định, kết quả đăng ký\nvẫn được giữ nguyên, nếu sinh viên không đi học sẽ được xem như tự ý bỏ học và phải\nnhận điểm F;\nb) Khối lượng học tập sau khi rút bớt không được phép nhỏ hơn khối lượng tối\nthiểu quy định tại khoản 2 điều này;\nc) Người học chỉ được phép nghỉ học đối với học phần xin rút bớt sau khi được\nphòng Đào tạo, khoa Đào tạo tại chức (đối với hình thức đại học VLVH, ĐHLT) chấp\nthuận và huỷ kết quả đăng ký của học phần đó.\n4. Học vượt: nếu sinh viên muốn rút ngắn thời gian học thì có thể đăng ký học vượt\ncác học phần của các lớp khóa trên trong các học kỳ chính đảm bảo quy định khối lượng tối\nđa trong một kỳ học theo điểm b, khoản 2, Điều 7 nêu trên.",
+      "content_type": "text",
+      "score": 1.0,
+      "retriever": "source_registration_fields",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          2021,
+          2024
+        ],
+        "years": [
+          2021,
+          2024
+        ],
+        "semesters": [],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+            "confidence": 0.9,
+            "evidence": "## Page 1\n1\nBỘ GIAO THÔNG VẬN TẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nVề việc ban hành Quy chế đào tạo trình độ đại học\nHIỆU TRƯỞNG\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nCăn cứ Quy c",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "ẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nV",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "## Page 1\n1\nBỘ GIAO THÔNG VẬN TẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "ẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nV",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            2021,
+            2024
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "utt-credit-regulations.pdf",
+        "source_hash": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+        "parser_version": "pymupdf-text-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "coverage_complete": true,
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 47,
+          "chunks_over_limit": [],
+          "chunk_count": 78
+        },
+        "warnings": [],
+        "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+        "page": 7,
+        "page_range": [
+          7,
+          8
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 7. Tổ chức đăng ký học tập"
+        ],
+        "section_index": 25,
+        "citation": {
+          "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p7_s25_c1",
+          "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+          "page": 7,
+          "page_range": [
+            7,
+            8
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+          "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p1_s3_c1",
+          "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+          "page": 1,
+          "quote": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT"
+        }
+      },
+      "rank": 1,
+      "raw_score": null,
+      "fusion_score": null,
+      "confidence_score": null,
+      "confidence_features": null,
+      "retriever_ranks": null,
+      "retriever_sources": [],
+      "deduplicated": false,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1"
+    },
+    {
+      "effective_rank": 2,
+      "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p8_s16_c3",
+      "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+      "page": 8,
+      "content": "[Document type: regulation | Academic years: 2019, 2023 | Institution: TRƯỜNG ĐHSP HÀ NỘI | Section: Điều 7. Tổ chức đăng ký học tập | Pages: 8-9]\n\nhần đó theo quy định\ncủa Nhà trường.\n\nCách thức đăng ký học tập: Sinh viên thực hiện đăng ký bằng phiếu đăng\nký học tập, sổ đăng ký học tập (đã được cố vấn học tập ký duyệt) đồng thời đăng\nký trực tuyến (có cùng nội dung với phiếu đăng ký).\n\nPhiếu đăng ký có chữ ký\ncủa cố vấn học tập là bản đăng ký học tập chính thức của sinh viên; sinh viên\nnộp 01 phiếu cho đơn vị đào tạo lưu giữ trong mỗi học kỳ trước khi đăng ký trực\ntuyến (trừ học kỳ đầu tiên của khóa học).\nb) Rút bớt học phần đã đăng ký\nViệc rút bớt học phần trong khối lượng học tập đã đăng ký đối với năm\nhọc có 02 học kỳ chính, được thực hiện sau 2 tuần kể từ đầu học kỳ chính và\nkhông muộn quá 5 tuần, sau 1 tuần kể từ đầu học kỳ phụ và không muộn quá 2\ntuần; đối với năm học có 03 học kỳ chính, được thực hiện sau 1 tuần kể từ đầu\nhọc kỳ chính và không muộn quá 3 tuần.\n\nNgoài thời hạn trên học phần vẫn được\ngiữ trong phiếu đăng ký học và nếu sinh viên không đi học sẽ được xem như tự\ný bỏ học và phải nhận điểm 0.\n\nĐiều kiện để sinh viên rút bớt các học phần đã đăng ký:\n- Không vi phạm điểm c, khoản 4 Điều 7 của Quy định này;\n- Được cố vấn học tập chấp thuận;\n9\nSinh viên phải tự viết đơn theo mẫu quy định của Trường, nộp đơn đã có\nký duyệt của cố vấn học tập về Phòng Đào tạo và chỉ được phép nghỉ học đối\nvới học phần xin rút bớt sau khi có thông báo chấp thuận của Phòng Đào tạo gửi\nđến giảng viên giảng dạy học phần và sinh viên.\n\nKhi chưa được sự đồng ý của\nPhòng Đào tạo mà sinh viên tự ý nghỉ học thì sinh viên phải nhận điểm 0 cho\nhọc phần đó.\nc) Khối lượng học tập của sinh viên trong mỗi học kỳ nằm trong khung\nnhư sau\n- Khối lượng tối thiểu không ít hơn 5/6 khối lượng trung bình một học kỳ\ntheo kế hoạch học tập chuẩn;\n- Khối lượng tối đa không vượt quá 7/6 khối lượng trung bình một học kỳ\ntheo kế hoạch học tập chuẩn.",
+      "content_type": "text",
+      "score": 1.0,
+      "retriever": "source_registration_fields",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 4,
+        "academic_years": [
+          2019,
+          2023
+        ],
+        "years": [
+          2019,
+          2023
+        ],
+        "semesters": [],
+        "units": [
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐHSP HÀ NỘI 2",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐHSP HÀ NỘI",
+            "confidence": 0.9,
+            "evidence": "## Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO T",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "o hoặc tại cơ sở\nphối hợp đào tạo theo quy định liên kết đào tạo tại Điều 5 của Quy chế này,\n\n## Page 5\n5\nriêng những hoạt động thực hành, thực tập, trải nghiệm thực t",
+            "source_page": 4
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO TẠO TRÌNH ĐỘ ĐẠI HỌC\n(Ban hành k",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "## Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO T",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO TẠO TRÌNH ĐỘ ĐẠI HỌC\n(Ban hành k",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐHSP HÀ NỘI",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            2019,
+            2023
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "hpu2-credit-regulations-2023.pdf",
+        "source_hash": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+        "parser_version": "pymupdf-text-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "coverage_complete": true,
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 35,
+          "chunks_over_limit": [],
+          "chunk_count": 71
+        },
+        "warnings": [],
+        "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+        "page": 8,
+        "page_range": [
+          8,
+          9
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 7. Tổ chức đăng ký học tập"
+        ],
+        "section_index": 16,
+        "citation": {
+          "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p8_s16_c3",
+          "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+          "page": 8,
+          "page_range": [
+            8,
+            9
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐHSP HÀ NỘI 2",
+          "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p1_s3_c1",
+          "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+          "page": 1,
+          "quote": "TRƯỜNG ĐHSP HÀ NỘI 2"
+        }
+      },
+      "rank": 2,
+      "raw_score": null,
+      "fusion_score": null,
+      "confidence_score": null,
+      "confidence_features": null,
+      "retriever_ranks": null,
+      "retriever_sources": [],
+      "deduplicated": false,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1"
+    },
+    {
+      "effective_rank": 3,
+      "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p15_t1",
+      "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+      "page": 15,
+      "content": "[Document type: regulation | Academic years: 2019, 2023 | Institution: TRƯỜNG ĐHSP HÀ NỘI | Section: Điều 9. Đánh giá và tính điểm học phần | Page: 15]\nTable headers: a) Tổng số tín chỉ không đạt trong học kỳ vượt quá 50% khối lượng đã\n\n{\"headers\": [\"a) Tổng số tín chỉ không đạt trong học kỳ vượt quá 50% khối lượng đã\"], \"rows\": [[\"đăng ký học trong học kỳ, hoặc tổng số tín chỉ nợ đọng từ đầu khóa học vượt quá 24;\"], [\"b) Điểm trung bình học kỳ (theo thang điểm 4) đạt dưới 0,8 đối với học\"], [\"kỳ đầu của khóa học, dưới 1,0 đối với các học kỳ tiếp theo;\"]]}",
+      "content_type": "table",
+      "score": 0.6111111111111112,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 4,
+        "academic_years": [
+          2019,
+          2023
+        ],
+        "years": [
+          2019,
+          2023
+        ],
+        "semesters": [],
+        "units": [
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐHSP HÀ NỘI 2",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐHSP HÀ NỘI",
+            "confidence": 0.9,
+            "evidence": "## Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO T",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "o hoặc tại cơ sở\nphối hợp đào tạo theo quy định liên kết đào tạo tại Điều 5 của Quy chế này,\n\n## Page 5\n5\nriêng những hoạt động thực hành, thực tập, trải nghiệm thực t",
+            "source_page": 4
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO TẠO TRÌNH ĐỘ ĐẠI HỌC\n(Ban hành k",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "## Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO T",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO TẠO TRÌNH ĐỘ ĐẠI HỌC\n(Ban hành k",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐHSP HÀ NỘI",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            2019,
+            2023
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "hpu2-credit-regulations-2023.pdf",
+        "source_hash": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+        "parser_version": "pymupdf-text-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "coverage_complete": true,
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 35,
+          "chunks_over_limit": [],
+          "chunk_count": 71
+        },
+        "warnings": [],
+        "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+        "page": 15,
+        "page_range": [
+          15,
+          15
+        ],
+        "pages": [
+          15
+        ],
+        "content_type": "table",
+        "table_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p15_t1",
+        "table_part": 1,
+        "heading_path": [
+          "Điều 9. Đánh giá và tính điểm học phần"
+        ],
+        "table_scope": null,
+        "table_scope_provenance": null,
+        "table_row_indices": [
+          0,
+          1,
+          2
+        ],
+        "citation": {
+          "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p15_t1",
+          "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+          "page": 15,
+          "page_range": [
+            15,
+            15
+          ],
+          "content_type": "table",
+          "table_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p15_t1"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐHSP HÀ NỘI 2",
+          "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p1_s3_c1",
+          "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+          "page": 1,
+          "quote": "TRƯỜNG ĐHSP HÀ NỘI 2"
+        }
+      },
+      "rank": 3,
+      "raw_score": null,
+      "fusion_score": 0.6111111111111112,
+      "confidence_score": 0.682642,
+      "confidence_features": {
+        "lexical_overlap": 0.6216216216216216,
+        "dense_cosine": 0.6878566230172068,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.16666666666666666,
+        "dense_reciprocal_rank": 1.0,
+        "fusion_margin": 0.02825396825396831,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 6,
+        "body_bm25": 2,
+        "dense": 1
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1"
+    },
+    {
+      "effective_rank": 4,
+      "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p3_s18_c2",
+      "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+      "page": 3,
+      "content": "[Document type: regulation | Academic years: 2021, 2024 | Institution: TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT | Section: Điều 2. Chương trình đào tạo và thời gian học tập | Pages: 3-4]\n\ninh viên học liên thông đã được miễn trừ khối lượng tín chỉ tích lũy, thời gian tối đa\nđể sinh viên hoàn thành khóa học được xác định trên cơ sở thời gian theo kế hoạch học\ntập chuẩn toàn khoá giảm tương ứng với khối lượng được miễn trừ.\n6.\n\nHọc phần và tín chỉ học tập\na) Khái niệm:\nHọc phần là một tập hợp hoạt động giảng dạy và học tập được thiết kế nhằm\nthực hiện một số mục tiêu học tập cụ thể, trang bị cho người học những kiến thức, kỹ\nnăng thuộc một phạm vi chuyên môn hẹp trong chương trình đào tạo.\n\nMột học phần\nthông thường được tổ chức giảng dạy, học tập trong một học kỳ.\n- Tín chỉ là đơn vị được sử dụng để tính khối lượng học tập, tích luỹ của sinh\nviên.\n+ Một tín chỉ được tính tương đương 50 giờ học tập định mức của người học,\nbao gồm cả thời gian dự giờ giảng, giờ học có hướng dẫn, tự học, nghiên cứu, trải\nnghiệm và dự kiểm tra, đánh giá;\n+ Đối với hoạt động dạy học trên lớp, một tín chỉ yêu cầu thực hiện tối thiểu 15\ngiờ giảng hoặc 30 giờ thực hành, thí nghiệm, thảo luận trong đó một giờ trên lớp được\ntính bằng 50 phút.\nb) Các loại học phần\n* Học phần bắt buộc, học phần tự chọn\n- Học phần bắt buộc: là học phần chứa đựng những nội dung kiến thức chính\nyếu của mỗi chương trình đào tạo và bắt buộc sinh viên phải tích luỹ.\n- Học phần tự chọn: là học phần chứa đựng những nội dung cần thiết nhưng\n4\nsinh viên được tự chọn theo hướng dẫn của Trường nhằm đa dạng hoá hướng chuyên\nmôn hoặc tích luỹ đủ số tín chỉ quy định cho mỗi chương trình.\n* Học phần thay thế, học phần tương đương\n- Học phần thay thế: là học phần được sử dụng để thay thế một học phần khác\ntrước đây có trong chương trình đào tạo nhưng nay không còn tổ chức đào tạo nữa.\n- Học phần tương đương: là học phần thuộc chương trình đào tạo của một khoá,\nngành khác đang tổ chức đào tạo tại Trường được phép tích luỹ để thay thế cho học\nphần trong chương trình đào tạo của ngành đào tạo.\n* Học phần tiên quyết, học phần học trước\n- Học phần tiên quyết: học phần A được gọi là tiên quyết của học phần B khi\nmuốn đăng ký học phần B thì trước đó phải học và đạt học phần A.\n- Học phần học trước: học phần A được gọi là học trước học phần B khi muốn\nđăng ký học phần B thì trước đó phải đã đăng ký học phần A.",
+      "content_type": "text",
+      "score": 0.55,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          2021,
+          2024
+        ],
+        "years": [
+          2021,
+          2024
+        ],
+        "semesters": [],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+            "confidence": 0.9,
+            "evidence": "## Page 1\n1\nBỘ GIAO THÔNG VẬN TẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nVề việc ban hành Quy chế đào tạo trình độ đại học\nHIỆU TRƯỞNG\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nCăn cứ Quy c",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "ẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nV",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "## Page 1\n1\nBỘ GIAO THÔNG VẬN TẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "ẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nV",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            2021,
+            2024
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "utt-credit-regulations.pdf",
+        "source_hash": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+        "parser_version": "pymupdf-text-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "coverage_complete": true,
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 47,
+          "chunks_over_limit": [],
+          "chunk_count": 78
+        },
+        "warnings": [],
+        "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+        "page": 3,
+        "page_range": [
+          3,
+          4
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 2. Chương trình đào tạo và thời gian học tập"
+        ],
+        "section_index": 18,
+        "citation": {
+          "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p3_s18_c2",
+          "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+          "page": 3,
+          "page_range": [
+            3,
+            4
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+          "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p1_s3_c1",
+          "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+          "page": 1,
+          "quote": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT"
+        }
+      },
+      "rank": 4,
+      "raw_score": null,
+      "fusion_score": 0.55,
+      "confidence_score": 0.750586,
+      "confidence_features": {
+        "lexical_overlap": 0.7567567567567568,
+        "dense_cosine": 0.669626695323145,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.2,
+        "dense_reciprocal_rank": 1.0,
+        "fusion_margin": 0.0452380952380953,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 5,
+        "body_bm25": 5,
+        "dense": 1
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1"
+    },
+    {
+      "effective_rank": 5,
+      "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p22_t1",
+      "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+      "page": 22,
+      "content": "[Document type: regulation | Academic years: 2019, 2023 | Institution: TRƯỜNG ĐHSP HÀ NỘI | Section: Điều 18. Học cùng lúc hai chương trình | Page: 22]\nTable headers: - Nếu điểm trung bình tích luỹ của chương trình thứ nhất đạt dưới điểm\n\n{\"headers\": [\"- Nếu điểm trung bình tích luỹ của chương trình thứ nhất đạt dưới điểm\"], \"rows\": [[\"trung bình hoặc thuộc diện cảnh báo kết quả học tập thì phải dừng học chương\"], [\"trình thứ hai ở học kỳ tiếp theo; sinh viên sẽ bị loại khỏi danh sách đã đăng ký\"], [\"học chương trình thứ hai.\"], [\"4. Thời gian tối đa được phép học đối với sinh viên học cùng lúc hai\"], [\"chương trình là thời gian tối đa quy định cho chương trình thứ nhất, quy định tại\"], [\"khoản 5 Điều 2 của Quy định này. Khi học chương trình thứ hai, sinh viên được\"], [\"công nhận kết quả của những học phần có nội dung và khối lượng kiến thức\"], [\"tương đương có trong chương trình thứ nhất.\"], [\"5. Sinh viên chỉ được xét tốt nghiệp chương trình thứ hai, nếu có đủ điều\"], [\"kiện tốt nghiệp ở chương trình thứ nhất và đã đăng ký muộn nhất 02 năm trước\"], [\"thời điểm xét tốt nghiệp chương trình thứ hai.\"], [\"6. Trường chỉ tổ chức đào tạo chương trình thứ hai cho sinh viên khi đáp\"], [\"ứng các yêu cầu bảo đảm chất lượng về chỉ tiêu tuyển sinh, năng lực đào tạo;\"], [\"đồng thời có quy định chi tiết về quy trình, thủ tục, điều kiện đăng ký học và cấp\"], [\"bằng tốt nghiệp chương trình thứ hai.\"]]}",
+      "content_type": "table",
+      "score": 0.5828571428571429,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 4,
+        "academic_years": [
+          2019,
+          2023
+        ],
+        "years": [
+          2019,
+          2023
+        ],
+        "semesters": [],
+        "units": [
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐHSP HÀ NỘI 2",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐHSP HÀ NỘI",
+            "confidence": 0.9,
+            "evidence": "## Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO T",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "o hoặc tại cơ sở\nphối hợp đào tạo theo quy định liên kết đào tạo tại Điều 5 của Quy chế này,\n\n## Page 5\n5\nriêng những hoạt động thực hành, thực tập, trải nghiệm thực t",
+            "source_page": 4
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO TẠO TRÌNH ĐỘ ĐẠI HỌC\n(Ban hành k",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "## Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO T",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO TẠO TRÌNH ĐỘ ĐẠI HỌC\n(Ban hành k",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐHSP HÀ NỘI",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            2019,
+            2023
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "hpu2-credit-regulations-2023.pdf",
+        "source_hash": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+        "parser_version": "pymupdf-text-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "coverage_complete": true,
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 35,
+          "chunks_over_limit": [],
+          "chunk_count": 71
+        },
+        "warnings": [],
+        "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+        "page": 22,
+        "page_range": [
+          22,
+          22
+        ],
+        "pages": [
+          22
+        ],
+        "content_type": "table",
+        "table_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p22_t1",
+        "table_part": 1,
+        "heading_path": [
+          "Điều 18. Học cùng lúc hai chương trình"
+        ],
+        "table_scope": null,
+        "table_scope_provenance": null,
+        "table_row_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "citation": {
+          "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p22_t1",
+          "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+          "page": 22,
+          "page_range": [
+            22,
+            22
+          ],
+          "content_type": "table",
+          "table_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p22_t1"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐHSP HÀ NỘI 2",
+          "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p1_s3_c1",
+          "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+          "page": 1,
+          "quote": "TRƯỜNG ĐHSP HÀ NỘI 2"
+        }
+      },
+      "rank": 5,
+      "raw_score": null,
+      "fusion_score": 0.5828571428571429,
+      "confidence_score": 0.697944,
+      "confidence_features": {
+        "lexical_overlap": 0.6756756756756757,
+        "dense_cosine": 0.6466350514925749,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.5,
+        "dense_reciprocal_rank": 0.5,
+        "fusion_margin": 0.02825396825396831,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 2,
+        "body_bm25": 4,
+        "dense": 2
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1"
+    },
+    {
+      "effective_rank": 6,
+      "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p2_s18_c1",
+      "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+      "page": 2,
+      "content": "[Document type: regulation | Academic years: 2021, 2024 | Institution: TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT | Section: Điều 2. Chương trình đào tạo và thời gian học tập | Pages: 2-3]\n\nĐiều 2.\n\nChương trình đào tạo và thời gian học tập\n1.\n\nChương trình đào tạo được xây dựng theo đơn vị tín chỉ, cấu trúc từ các môn\nhọc hoặc học phần (sau đây gọi chung là học phần), trong đó phải có đủ các học phần\nbắt buộc và đáp ứng chuẩn chương trình đào tạo theo quy định hiện hành của Bộ Giáo\ndục và Đào tạo.\n\nTrong trường hợp đào tạo song ngành hoặc ngành chính - ngành phụ,\nchương trình đào tạo phải thể hiện rõ khối lượng học tập chung và riêng theo từng\nngành.\n2.\n\nNội dung, chuẩn đầu ra của chương trình đào tạo áp dụng chung đối với các\nhình thức, phương thức tổ chức đào tạo và đối tượng người học khác nhau.\n\nĐối với\nngười đã tốt nghiệp trình độ khác hoặc ngành khác, khối lượng học tập thực tế được\n3\nxác định trên cơ sở công nhận, hoặc chuyển đổi tín chỉ đã tích lũy và miễn trừ học\nphần trong chương trình đào tạo trước.\n3.\n\nChương trình đào tạo được công khai đối với người học trước khi tuyển sinh\nvà khi bắt đầu khóa học; những thay đổi, điều chỉnh liên quan đến chương trình đào\ntạo được thực hiện theo quy định hiện hành và công bố trước khi áp dụng.\n4.\n\nChương trình đào tạo cần cung cấp kế hoạch học tập chuẩn toàn khoá để định\nhướng cho sinh viên.\na) Thời gian theo kế hoạch học tập chuẩn toàn khoá đối với hình thức đào tạo\nchính quy phải phù hợp với thời gian quy định trong Khung cơ cấu hệ thống giáo dục\nquốc dân, đồng thời đảm bảo đa số sinh viên hoàn thành chương trình đào tạo.\nb) Thời gian theo kế hoạch học tập chuẩn toàn khoá đối với hình thức đào tạo\nvừa làm vừa học dài hơn tối thiểu 20% so với hình thức đào tạo chính quy của cùng\nchương trình đào tạo.\n5.\n\nThời gian tối đa để sinh viên hoàn thành khoá học không vượt quá 02 lần thời\ngian theo kế hoạch học tập chuẩn toàn khoá đối với mỗi hình thức đào tạo.\n\nĐối với\nsinh viên học liên thông đã được miễn trừ khối lượng tín chỉ tích lũy, thời gian tối đa\nđể sinh viên hoàn thành khóa học được xác định trên cơ sở thời gian theo kế hoạch học\ntập chuẩn toàn khoá giảm tương ứng với khối lượng được miễn trừ.\n6.",
+      "content_type": "text",
+      "score": 0.5047619047619047,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          2021,
+          2024
+        ],
+        "years": [
+          2021,
+          2024
+        ],
+        "semesters": [],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+            "confidence": 0.9,
+            "evidence": "## Page 1\n1\nBỘ GIAO THÔNG VẬN TẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nVề việc ban hành Quy chế đào tạo trình độ đại học\nHIỆU TRƯỞNG\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nCăn cứ Quy c",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "ẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nV",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "## Page 1\n1\nBỘ GIAO THÔNG VẬN TẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "ẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nV",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            2021,
+            2024
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "utt-credit-regulations.pdf",
+        "source_hash": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+        "parser_version": "pymupdf-text-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "coverage_complete": true,
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 47,
+          "chunks_over_limit": [],
+          "chunk_count": 78
+        },
+        "warnings": [],
+        "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+        "page": 2,
+        "page_range": [
+          2,
+          3
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 2. Chương trình đào tạo và thời gian học tập"
+        ],
+        "section_index": 18,
+        "citation": {
+          "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p2_s18_c1",
+          "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+          "page": 2,
+          "page_range": [
+            2,
+            3
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+          "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p1_s3_c1",
+          "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+          "page": 1,
+          "quote": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT"
+        }
+      },
+      "rank": 6,
+      "raw_score": null,
+      "fusion_score": 0.5047619047619047,
+      "confidence_score": 0.759891,
+      "confidence_features": {
+        "lexical_overlap": 0.7837837837837838,
+        "dense_cosine": 0.6537438127480377,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.3333333333333333,
+        "dense_reciprocal_rank": 0.25,
+        "fusion_margin": 0.0452380952380953,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 3,
+        "body_bm25": 3,
+        "dense": 4
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1"
+    },
+    {
+      "effective_rank": 7,
+      "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p21_s29_c1",
+      "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+      "page": 21,
+      "content": "[Document type: regulation | Academic years: 2019, 2023 | Institution: TRƯỜNG ĐHSP HÀ NỘI | Section: Điều 18. Học cùng lúc hai chương trình | Pages: 21-22]\n\nĐiều 18. Học cùng lúc hai chương trình\n1. Đối với phương thức đào tạo theo tín chỉ, sinh viên có thể đăng ký học\nthêm các học phần của một chương trình khác, ngành khác khi điều kiện của\nTrường cho phép, nhưng chỉ được hưởng các quyền lợi chính thức và được xem\nxét công nhận tốt nghiệp chương trình thứ hai khi đã đăng ký thành công học\nchương trình thứ hai theo quy định tại khoản 2 Điều này.\n2. Sinh viên được đăng ký học chương trình thứ hai sớm nhất khi đã được\nxếp trình độ năm thứ hai của chương trình thứ nhất. Tại thời điểm đăng ký, sinh\nviên phải đáp ứng 01 trong 02 điều kiện sau và các điều kiện khác của Trường:\na) Học lực tính theo điểm trung bình tích lũy xếp loại khá trở lên và đáp ứng\nngưỡng bảo đảm chất lượng của chương trình thứ hai trong năm tuyển sinh;\nb) Học lực tính theo điểm trung bình tích lũy xếp loại trung bình và đáp\nứng điều kiện trúng tuyển của chương trình thứ hai trong năm tuyển sinh.\n3. Trong quá trình sinh viên học cùng lúc hai chương trình:\n22\n- Nếu điểm trung bình tích luỹ của chương trình thứ nhất đạt dưới điểm\ntrung bình hoặc thuộc diện cảnh báo kết quả học tập thì phải dừng học chương\ntrình thứ hai ở học kỳ tiếp theo; sinh viên sẽ bị loại khỏi danh sách đã đăng ký\nhọc chương trình thứ hai.\n4. Thời gian tối đa được phép học đối với sinh viên học cùng lúc hai\nchương trình là thời gian tối đa quy định cho chương trình thứ nhất, quy định tại\nkhoản 5 Điều 2 của Quy định này. Khi học chương trình thứ hai, sinh viên được\ncông nhận kết quả của những học phần có nội dung và khối lượng kiến thức\ntương đương có trong chương trình thứ nhất.\n5. Sinh viên chỉ được xét tốt nghiệp chương trình thứ hai, nếu có đủ điều\nkiện tốt nghiệp ở chương trình thứ nhất và đã đăng ký muộn nhất 02 năm trước\nthời điểm xét tốt nghiệp chương trình thứ hai.\n6. Trường chỉ tổ chức đào tạo chương trình thứ hai cho sinh viên khi đáp\nứng các yêu cầu bảo đảm chất lượng về chỉ tiêu tuyển sinh, năng lực đào tạo;\nđồng thời có quy định chi tiết về quy trình, thủ tục, điều kiện đăng ký học và cấp\nbằng tốt nghiệp chương trình thứ hai.",
+      "content_type": "text",
+      "score": 0.4011904761904762,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 4,
+        "academic_years": [
+          2019,
+          2023
+        ],
+        "years": [
+          2019,
+          2023
+        ],
+        "semesters": [],
+        "units": [
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐHSP HÀ NỘI 2",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐHSP HÀ NỘI",
+            "confidence": 0.9,
+            "evidence": "## Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO T",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "o hoặc tại cơ sở\nphối hợp đào tạo theo quy định liên kết đào tạo tại Điều 5 của Quy chế này,\n\n## Page 5\n5\nriêng những hoạt động thực hành, thực tập, trải nghiệm thực t",
+            "source_page": 4
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO TẠO TRÌNH ĐỘ ĐẠI HỌC\n(Ban hành k",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "## Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO T",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "Page 1\n1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO\nTRƯỜNG ĐHSP HÀ NỘI 2\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nQUY ĐỊNH ĐÀO TẠO TRÌNH ĐỘ ĐẠI HỌC\n(Ban hành k",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐHSP HÀ NỘI",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            2019,
+            2023
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "hpu2-credit-regulations-2023.pdf",
+        "source_hash": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+        "parser_version": "pymupdf-text-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "coverage_complete": true,
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 35,
+          "chunks_over_limit": [],
+          "chunk_count": 71
+        },
+        "warnings": [],
+        "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+        "page": 21,
+        "page_range": [
+          21,
+          22
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 18. Học cùng lúc hai chương trình"
+        ],
+        "section_index": 29,
+        "citation": {
+          "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p21_s29_c1",
+          "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+          "page": 21,
+          "page_range": [
+            21,
+            22
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐHSP HÀ NỘI 2",
+          "chunk_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab_p1_s3_c1",
+          "doc_id": "046add90019fd0b37672bcc3a346691417429bac9084ebfdba7edb83c3dca3ab",
+          "page": 1,
+          "quote": "TRƯỜNG ĐHSP HÀ NỘI 2"
+        }
+      },
+      "rank": 7,
+      "raw_score": null,
+      "fusion_score": 0.4011904761904762,
+      "confidence_score": 0.717565,
+      "confidence_features": {
+        "lexical_overlap": 0.7297297297297297,
+        "dense_cosine": 0.6177532686121798,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.25,
+        "dense_reciprocal_rank": 0.16666666666666666,
+        "fusion_margin": 0.02825396825396831,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 4,
+        "body_bm25": 5,
+        "dense": 6
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1"
+    },
+    {
+      "effective_rank": 8,
+      "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p22_s33_c2",
+      "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+      "page": 22,
+      "content": "[Document type: regulation | Academic years: 2021, 2024 | Institution: TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT | Section: Điều 11. Xử lý kết quả học tập theo tín chỉ | Pages: 22-23]\n\nđộ đào tạo khác, một\nngành đào tạo hoặc một chương trình đào tạo khác, một khóa học khác hoặc từ một cơ\n23\nsở đào tạo khác được Nhà trường xem xét công nhận, chuyển đổi sang tín chỉ của\nnhững học phần trong chương trình đào tạo theo học.\n2.\n\nHội đồng chuyên môn của Nhà trường xem xét công nhận, chuyển đổi tín chỉ\ntrên cơ sở đối sánh chuẩn đầu ra, nội dung và khối lượng học tập, cách thức đánh giá\nhọc phần và các điều kiện bảo đảm chất lượng thực hiện chương trình theo các cấp độ:\na) Công nhận, chuyển đổi theo từng học phần;\nb) Công nhận, chuyển đổi theo từng nhóm học phần;\nc) Công nhận, chuyển đổi theo cả chương trình đào tạo.\n3.\n\nNhà trường công khai quy định việc công nhận kết quả học tập và chuyển đổi\ntín chỉ, thông báo các học phần mà thí sinh dự tuyển được công nhận chuyển đổi và số\nhọc phần phải học theo chương trình đào tạo.\n\nKhối lượng tối đa được công nhận,\nchuyển đổi không vượt quá 50% khối lượng học tập tối thiểu của chương trình đào tạo\ntheo học.",
+      "content_type": "text",
+      "score": 0.4857142857142857,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          2021,
+          2024
+        ],
+        "years": [
+          2021,
+          2024
+        ],
+        "semesters": [],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+            "confidence": 0.9,
+            "evidence": "## Page 1\n1\nBỘ GIAO THÔNG VẬN TẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nVề việc ban hành Quy chế đào tạo trình độ đại học\nHIỆU TRƯỞNG\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nCăn cứ Quy c",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "ẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nV",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "## Page 1\n1\nBỘ GIAO THÔNG VẬN TẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "ẢI\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT\nSố: 1710/QĐ-ĐHCNGTVT\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 12 tháng 3 năm 2024\nQUYẾT ĐỊNH\nV",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            2021,
+            2024
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "utt-credit-regulations.pdf",
+        "source_hash": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+        "parser_version": "pymupdf-text-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "coverage_complete": true,
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 47,
+          "chunks_over_limit": [],
+          "chunk_count": 78
+        },
+        "warnings": [],
+        "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+        "page": 22,
+        "page_range": [
+          22,
+          23
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 11. Xử lý kết quả học tập theo tín chỉ"
+        ],
+        "section_index": 33,
+        "citation": {
+          "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p22_s33_c2",
+          "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+          "page": 22,
+          "page_range": [
+            22,
+            23
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT",
+          "chunk_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde_p1_s3_c1",
+          "doc_id": "afdfa86d31047621e7c4ed654deae5c5bba9fd3ab621507ea926917d33b4acde",
+          "page": 1,
+          "quote": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GTVT"
+        }
+      },
+      "rank": 8,
+      "raw_score": null,
+      "fusion_score": 0.4857142857142857,
+      "confidence_score": 0.717109,
+      "confidence_features": {
+        "lexical_overlap": 0.7027027027027027,
+        "dense_cosine": 0.6589204754957483,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.25,
+        "dense_reciprocal_rank": 0.3333333333333333,
+        "fusion_margin": 0.0452380952380953,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 4,
+        "body_bm25": 4,
+        "dense": 3
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1"
+    }
+  ]
+}

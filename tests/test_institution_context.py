@@ -37,6 +37,33 @@ def test_role_title_is_not_an_unknown_school_name(schools):
     assert unknown.needs_clarification and unknown.unknown_name
 
 
+@pytest.mark.parametrize('question,expected',[
+    ('Hội đồng đại học mà quy chế tổ chức và hoạt động của Đại học Sao Bắc dẫn chiếu là ai?', 'north'),
+    ('Trường mà hội đồng và Đại học Sao Bắc nhắc đến có quy chế gì?', 'north'),
+    ('Which institute that the policy and Western Institute of Meteorology mention issued this rule?', 'west'),
+    ('The university whose rules and Đại học Sao Bắc are cited has what deadline?', 'north'),
+])
+def test_institution_relative_clauses_preserve_actual_source_identity(schools,question,expected):
+    result=resolve_institution_request(question,schools)
+    assert not result.needs_clarification and not result.unknown_name
+    assert result.doc_ids=={expected}
+    # Existing alias canonicalization may expand the actual school name;
+    # the relative clause and substantive question must remain intact.
+    canonical=question.replace('Đại học Sao Bắc','TRƯỜNG ĐẠI HỌC SAO BẮC').replace(
+        'Western Institute of Meteorology','WESTERN INSTITUTE OF METEOROLOGY')
+    assert result.question==canonical
+
+
+@pytest.mark.parametrize('question',[
+    'Trường mà Đại học Sao Bắc và Trường Đại học Mây Trắng nhắc đến có quy chế gì?',
+    'University that Western Institute of Meteorology and University Silver Meadow mention has what deadline?',
+    'Đại học Mà Xanh có quy chế gì?',
+])
+def test_relative_clauses_do_not_hide_separate_unknown_proper_names(schools,question):
+    result=resolve_institution_request(question,schools)
+    assert result.needs_clarification and result.unknown_name
+
+
 @pytest.mark.parametrize('query',[
     'ZX987654 có bao nhiêu tín chỉ?',
     'HK7 ngành Điều khiển thông minh có mấy tín?',

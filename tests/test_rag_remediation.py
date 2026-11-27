@@ -2774,3 +2774,64 @@ def test_hybrid_literal_percentage_ranking_keeps_real_source_scope_and_values(tm
     results=retriever.search('Which eligible holders receive a 37% discount?',doc_ids=['manual'],top_k=2,mode='hybrid')
     assert results[0].chunk_id=='precise' and {r.chunk_id for r in results}=={'generic','precise'}
     assert results[0].content==precise and results[0].page==2
+
+
+def accent_course_records():
+    import json
+    return {key:{'chunk_id':key,'doc_id':'catalog','page':page,
+        'content_type':'table','metadata':{},'content':json.dumps({
+            'headers':['Course code','Course name','Credits'],
+            'rows':[[code,name,credits]]},ensure_ascii=False)}
+        for key,page,code,name,credits in [
+            ('tone-a',1,'ZX12345','Hóa học 1','3'),
+            ('tone-b',2,'ZX23456','Hòa học 1','4'),
+            ('other',3,'ZX34567','Cơ học 2','2')]}
+
+
+@pytest.mark.parametrize('query,expected',[
+    ('Hóa học 1 bao nhiêu tín chỉ?',{'tone-a'}),
+    ('HÒA HỌC 1 bao nhiêu tín chỉ?',{'tone-b'}),
+    ('Hoa hoc 1 bao nhieu tin chi?',set()),
+    ('Co hoc 2 bao nhieu tin chi?',{'other'}),
+    ('So sánh Hóa học 1 và Hòa học 1',{'tone-a','tone-b'}),
+    ('So sánh Hóa học 1 và Cơ học 2',{'tone-a','other'}),
+])
+def test_named_course_identity_preserves_accents_and_unique_fallback(query,expected):
+    import unicodedata
+    from campusai.retrieval.table_links import named_table_sources,linked_table_sources
+    records=accent_course_records()
+    for form in ('NFC','NFD'):
+        question=unicodedata.normalize(form,query)
+        assert set(named_table_sources(question,records))==expected
+        linked=set(linked_table_sources(question,records,10,include_named_curriculum=True,named_exact_only=True))
+        # Every folded rival is excluded; unrelated lexical candidates may
+        # remain for recall, so they are not asserted to be final answers.
+        assert (linked & {'tone-a','tone-b'})==(expected & {'tone-a','tone-b'})
+
+
+def test_explicit_code_retains_its_source_even_when_course_name_is_ambiguous():
+    from campusai.retrieval.table_links import linked_table_sources
+    records=accent_course_records()
+    assert linked_table_sources('ZX23456 Hoa hoc 1 credits?',records,10)[0]=='tone-b'
+
+
+def test_exact_course_spelling_keeps_duplicate_programme_rows_and_source_bytes():
+    import copy
+    from campusai.retrieval.table_links import named_table_sources
+    records=accent_course_records()
+    records['another-programme']={**records['tone-a'],'page':9,'doc_id':'another-catalog'}
+    original=copy.deepcopy(records)
+    assert set(named_table_sources('Hóa học 1 credits?',records))=={'tone-a','another-programme'}
+    assert records==original
+
+
+def test_real_local_retrieval_prefers_exact_course_spelling(tmp_path):
+    from campusai.retrieval.bm25_index import BM25Index
+    from campusai.retrieval.hybrid import HybridRetriever
+    records=accent_course_records()
+    BM25Index(list(records.values())).save(tmp_path/'catalog'/'bm25.json')
+    retriever=HybridRetriever(tmp_path)
+    for name,expected in [('Hóa học 1','tone-a'),('Hòa học 1','tone-b')]:
+        results=retriever.search(name+' bao nhiêu tín chỉ?',doc_ids=['catalog'],top_k=3,mode='hybrid')
+        assert results[0].chunk_id==expected
+        assert results[0].content==records[expected]['content']

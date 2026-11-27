@@ -20,7 +20,7 @@ from .schemas import SCHEMA_VERSION
 
 
 PROMPT_VERSION = "grounding-context-v15"
-GROUNDING_POLICY_VERSION = "grounding-v75"
+GROUNDING_POLICY_VERSION = "grounding-v98"
 ABSTENTION_POLICY_VERSION = "grounding-v3"
 
 
@@ -126,6 +126,7 @@ class RAGAnswerCache:
                 page_range=tuple(item.get("page_range", [item["page"], item["page"]])),
                 table_id=str(item.get("table_id", "")),
                 source_hash=str(item.get("source_hash", "")),
+                support_quote=str(item.get('support_quote','')),
             ) for item in payload.get("citations", []))
             return GroundedAnswer(
                 answer=str(payload["answer"]),

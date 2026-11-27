@@ -8,6 +8,8 @@ import json
 from .routing import detected_course_codes
 from .tokenizer_vi import source_body
 
+_PERSONAL_OWNER = r'cua\s+(?:(?:ca nhan|ban than|rieng)\s+){0,2}(?:minh|em|toi|t)'
+
 
 def _fold(text: str) -> str:
     value = unicodedata.normalize('NFKD', text.casefold().replace('đ', 'd'))
@@ -308,6 +310,85 @@ def curriculum_scope_records(query: str, records: dict[str, dict]) -> dict[str, 
     return scoped
 
 
+def _supplied_grade_application(question: str) -> bool:
+    """A user-provided grade can be an input to a published rule.
+
+    This only admits retrieval, never verifies the value or the conclusion.
+    A scale number, student ID or an open request for one's marks cannot
+    substitute for a value attached to a grade field.
+    """
+    if not re.search(r'\b(?:xep loai|thuoc loai|doi chieu|so sanh|classif\w*|compare)\b', question):
+        return False
+    grade = r'(?:gpa|diem (?:trung binh|tich luy)|grade point average)'
+    number = r'\d+(?:[.,]\d+)?(?![\d/])'
+    # Keep the assignment in the same clause as its grade field. Do not take
+    # an unrelated number in a following sentence as a personal GPA.
+    for field in re.finditer(r'\b'+grade+r'\b', question):
+        tail = question[field.end():field.end()+180]
+        tail = re.split(r'[?!;]|\.(?!\d)', tail, maxsplit=1)[0]
+        assigned = re.search(r'(?:\b(?:la|bang|duoc|dat|is|of)\b|[=:])\s*'+number, tail)
+        if assigned and re.search(r'\b(?:ma (?:so|sinh vien|lop)|student (?:id|number)|bao nhieu|how much)\b',
+                                  tail[:assigned.start()]):
+            assigned = None
+        adjacent = re.match(r'\s*(?:(?:'+_PERSONAL_OWNER+r'|of mine|of myself)\s+)?'+number, tail)
+        if assigned or adjacent:
+            return True
+    return False
+
+
+def _exam_schedule_policy(question: str, bodies: list[str]) -> bool:
+    """Look for an actual schedule policy, not a personal appointment.
+
+    Publication deadlines and approval authority need policy text, rather
+    than a calendar date. A generic reference to regulations is insufficient.
+    """
+    action = r'\b(?:cong bo|phe duyet|thay doi|doi lich|publish\w*|publication|approv\w*|changes?)\b'
+    policy_request = r'\b(?:ai|bao lau|bao nhieu tuan|it nhat|toi thieu|quy trinh|thu tuc|tham quyen|moc|thoi han|who|how long|how far|procedure|authority|deadline)\b'
+    if not re.search(action, question) or not re.search(policy_request, question):
+        return False
+    # A mixed request for an exact calendar appointment still needs one.
+    if re.search(r'\b(?:ngay (?:va )?gio|ngay nao|gio nao|ngay thi thuc te|exact (?:date|time)|what (?:date|time))\b', question):
+        return False
+    subject = r'\b(?:lich thi|exam(?:ination)? schedule)\b'
+    return any(re.search(action, passage)
+        for body in bodies for passage in re.split(r'[!?;]|\.(?!\d)', body)
+        if re.search(subject, passage))
+
+
+def _completed_registration_input(question: str, registration: str) -> bool:
+    """Recognize supplied completed workload, not permission to enrol.
+
+    Every registration mention must belong to an explicit completed numeric
+    assignment, followed by a separate request about another academic outcome.
+    Ambiguous anaphoric permission requests remain subject to the normal gate.
+    This only chooses which relationship to retrieve; it verifies no answer.
+    """
+    # A joined Vietnamese denominator label ("trong28 tín chỉ") still
+    # introduces a workload count, while arbitrary identifier prefixes do not.
+    number = r'(?<![\w.,])(?:trong\s*)?\d+(?:[.,]\d+)?'
+    units = r'(?:tin(?: chi)?|tc|credits?)\b'
+    amount = number + r'\s*' + units
+    completed = list(re.finditer(
+        r'(?:' + amount + r'\s+da\s+dang k[yi]\b'
+        r'|\bda\s+dang k[yi]\s+' + amount
+        + r'|\bcompleted\s+registration\s+(?:for|of)\s+' + amount
+        + r'|\bregistration\s+(?:for|of)\s+' + amount + r'\s+(?:was|has been)\s+completed\b)',
+        question))
+    mentions = list(re.finditer(registration, question))
+    if not mentions or not all(any(f.start() <= m.start() and m.end() <= f.end()
+                                  for f in completed) for m in mentions):
+        return False
+    # A number supplied as background must precede a distinct asked outcome;
+    # "is that registration valid?" must not disappear with its antecedent.
+    tail = question[max(f.end() for f in completed):]
+    if re.search(r'\b(?:hop le|chap nhan|duoc phep|valid|allow\w*|permit\w*|accept\w*)\b', tail):
+        return False
+    outcome = r'\b(?:canh bao hoc (?:tap|vu)|academic warning|cbhv|xep loai|classif\w*|hoc bong|scholarships?|tot nghiep|graduat\w*)\b'
+    request = r'\b(?:khong|chua|gi|nao|bao nhieu|what|which|whether|how|is|am|will|would|does|do|can|should)\b'
+    return any(re.search(outcome, clause) and re.search(request, clause)
+               for clause in re.split(r'[?!;]|\.(?!\d)', tail))
+
+
 def unsupported_source_reason(query: str, records: dict[str, dict]) -> str | None:
     """Reject absent subjects using the actual selected and filtered sources.
 
@@ -319,8 +400,8 @@ def unsupported_source_reason(query: str, records: dict[str, dict]) -> str | Non
     question = _fold(raw)
     bodies = [_fold(source_body(item)) for item in records.values()]
     personal_grade = re.search(r'\b(?:gpa|diem thi|diem (?:trung binh|tich luy)|exam score|grades?)\b', question)
-    personal_owner = re.search(r'\b(?:cua (?:minh|em|toi|t)|my|of mine)\b', question)
-    if personal_grade and personal_owner:
+    personal_owner = re.search(r'\b(?:'+_PERSONAL_OWNER+r'|my|of mine|of myself)\b', question)
+    if personal_grade and personal_owner and not _supplied_grade_application(question):
         # Institutional rules cannot reveal a student's current grades.
         # A source must actually be a grade report/transcript, rather than a
         # curriculum containing course credit numbers.
@@ -358,13 +439,13 @@ def unsupported_source_reason(query: str, records: dict[str, dict]) -> str | Non
             re.search(calendar, passage[max(0, match.start()-160):match.end()+160])
             for body in bodies for passage in re.split(r'[!?;]|\.(?!\d)', body)
             for match in re.finditer(exam_marker, passage))
-        if not supported:
+        if not supported and not _exam_schedule_policy(question, bodies):
             return 'exam_schedule_not_in_selected_sources'
     subjects = (
         (r'\b(?:scholarships?|hoc bong|hb|kkht|ho tro hoc tap)\b',
          r'\b(?:scholarships?|hoc bong|ho tro hoc tap)\b'),
-        (r'\b(?:academic warning|canh bao hoc vu|cbhv)\b',
-         r'\b(?:academic warning|canh bao hoc vu)\b'),
+        (r'\b(?:academic warning|canh bao hoc (?:vu|tap)|cbhv)\b',
+         r'\b(?:academic warning|canh bao hoc (?:vu|tap))\b'),
         (r'\b(?:gpa|diem (?:trung binh|tich luy)|grade point average)\b',
          r'\b(?:gpa|diem (?:trung binh|tich luy)|grade point average)\b'),
         (r'\b(?:hoc cai thien|grade replacement|replace.*grade)\b',
@@ -388,6 +469,8 @@ def unsupported_source_reason(query: str, records: dict[str, dict]) -> str | Non
         ((grade, registration, credit_field), 'grade_registration_rule_not_in_selected_sources'),
     )
     for fields, reason in relationships:
+        if fields[1] == registration and _completed_registration_input(question, registration):
+            continue
         if all(re.search(field, question) for field in fields):
             if not any(
                 all(re.search(field, passage[max(0, match.start()-160):match.end()+160])

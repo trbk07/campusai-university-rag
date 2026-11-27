@@ -1,0 +1,5 @@
+{
+  "question": "Phiếu mượn máy đo có mã biểu mẫu nào? Ghi đầy đủ mã của phiếu.",
+  "notice": "TÀI LIỆU TỔNG HỢP KIỂM TRA CHỨC NĂNG CAMPUSAI\nKhông phải quy định của một trường đại học thực tế.\n\nMã hiệu quy trình: PR.LAB.31\nQUY TRÌNH QUẢN LÝ YÊU CẦU THỰC HÀNH\n\nDanh sách biểu mẫu\nPhiếu mượn máy đo: FM.LAB.06/X.09\nPhiếu sửa lịch đo: FM.LAB.06/X.13\n\nMỗi mã biểu mẫu thuộc phiếu ghi trên cùng dòng. Mã quy trình ở đầu tài liệu xác định quy trình, không thay thế mã của từng phiếu.",
+  "language": "vi"
+}

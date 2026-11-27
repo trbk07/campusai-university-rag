@@ -18,7 +18,7 @@ CLAIM_STATUSES = {"supported", "partial", "partially_supported", "unsupported", 
 
 STOPWORDS = {"the", "and", "are", "is", "of", "to", "a", "an", "what", "how", "là", "và", "của", "là", "cần", "phải"}
 CODE_RE = re.compile(r"\b[A-Z]{2,}[A-Z0-9]*\d{2,}\b", re.I)
-NUMBER_RE = re.compile(r"(?<!\w)\d+(?:[.,]\d+)?\s*(?:%|credits?|tín\s*chỉ|tc\b|ngày|năm)?", re.I)
+NUMBER_RE = re.compile(r"(?<!\w)\d+(?:[.,]\d+)?\s*(?:%|credits?|t[ií]n\s*ch[iỉ]|tc\b|ngày|năm)?", re.I)
 YEAR_RE = re.compile(r"\b(?:19|20)\d{2}\b")
 DATE_RE = re.compile(r"\b(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})\b")
 POSITIVE_POLARITY_RE = re.compile(
@@ -28,8 +28,22 @@ NEGATIVE_POLARITY_RE = re.compile(
     r"\b(?:not\s+(?:require(?:d|s)?|mandatory|required)|không\s+(?:bắt\s+buộc|bat\s+buoc|cần)|khong\s+(?:bat\s+buoc|can))\b",
     re.I,
 )
+
+
+def _mixed_diacritic_words(phrase: str) -> str:
+    """Canonical words or their ASCII spelling, without guessing other accents."""
+    patterns = []
+    for word in phrase.split():
+        plain = ''.join(c for c in unicodedata.normalize('NFD', word.replace('đ', 'd'))
+                        if not unicodedata.combining(c))
+        variants = tuple(dict.fromkeys((word, plain)))
+        patterns.append('(?:' + '|'.join(map(re.escape, variants)) + ')')
+    return r'\s+'.join(patterns)
+
+
 MINIMUM_QUALIFIER_RE = re.compile(
-    r"\b(?:at\s+least|minimum|min\.?|tối\s+thiểu|ít\s+nhất|it\s+nhat|"
+    r"\b(?:at\s+least|minimum|min\.?|" + _mixed_diacritic_words('tối thiểu') + '|' +
+    _mixed_diacritic_words('ít nhất') + '|' +
     r"từ\s+\d+(?:[.,]\d+)?\s*%(?:\s+[^\W\d_]+){0,6}\s+trở\s+lên)\b", re.I
 )
 MAXIMUM_QUALIFIER_RE = re.compile(r"\b(?:at\s+most|maximum|max\.?|không\s+quá|khong\s+qua|no\s+more\s+than)\b", re.I)
@@ -151,17 +165,21 @@ def extract_claims(answer: str, supplied: Iterable[dict] | None = None) -> list[
     return result
 
 
-def _exact_markers(text: str) -> set[str]:
+def _exact_markers(text: str, *, include_numeric_quantities=False) -> set[str]:
+    from .quantity_tokens import bound_spacing
     normalized = normalize_text(text)
     def quantity_marker(item):
         value=normalize_text(item)
-        return re.sub(r'\s*(?:tc|tín\s*chỉ)$',' tín chỉ',value)
+        return re.sub(r'\s*(?:tc|t[ií]n\s*ch[iỉ])$',' tín chỉ',value)
     markers = (
         {f"code:{normalize_text(item)}" for item in CODE_RE.findall(text)}
-        | {f"value:{quantity_marker(item)}" for item in NUMBER_RE.findall(semester_spacing(text))}
+        | {f"value:{quantity_marker(item)}" for item in NUMBER_RE.findall(bound_spacing(semester_spacing(text)))}
         | {f"year:{item}" for item in YEAR_RE.findall(text)}
         | {f"date:{normalize_text(item)}" for item in DATE_RE.findall(text)}
     )
+    from .word_quantities import quantity_markers,spelled_quantity_markers
+    typed=quantity_markers(text) if include_numeric_quantities else spelled_quantity_markers(text)
+    markers |= {f'quantity:{value}:{unit}' for value,unit in typed}
     markers |= {'grade:' + match.casefold() for match in re.findall(
         r'\b(?:grade|điểm)\s+([ABCDF][+-]?)(?!\w)', text, re.I)}
     if NEGATIVE_POLARITY_RE.search(normalized):
@@ -178,13 +196,48 @@ def _exact_markers(text: str) -> set[str]:
 
 
 def _markers_match(claim_markers: set[str], evidence_markers: set[str]) -> bool:
-    """Compare exact markers without inventing polarity from terse evidence."""
+    """Terse evidence may imply a requirement, never an unprinted waiver."""
     required = set(claim_markers)
     claim_polarity = {item for item in claim_markers if item.startswith("polarity:")}
     evidence_polarity = {item for item in evidence_markers if item.startswith("polarity:")}
-    if claim_polarity and not evidence_polarity:
+    if claim_polarity == {"polarity:positive"} and not evidence_polarity:
         required -= claim_polarity
     return required <= evidence_markers
+
+
+def _metadata_markers(text: str) -> set[str]:
+    """Metadata facts cannot supply an unprinted numeric rule's operator."""
+    return {m for m in _exact_markers(text, include_numeric_quantities=True)
+            if not m.startswith('qualifier:')}
+
+
+def _requirement_clauses(value: str) -> list[str]:
+    return [part.strip() for part in re.split(
+        r'(?<=[.!?。！？])\s+|[;；\n]+|,(?!\d)|\s+(?:but|whereas|nhưng)\s+', value, flags=re.I)
+        if part.strip()]
+
+
+def _requirement_support_clauses(claim: str, evidence: str) -> list[str]:
+    """Find local candidates before a modal word can affect another rule.
+
+    This is a conservative lexical/marker check, not general entailment.
+    Metadata and an unrelated clause cannot supply a waiver or its values.
+    """
+    modal_words = {'not', 'required', 'requires', 'require', 'mandatory', 'must',
+                   'is', 'không', 'khong', 'cần', 'can', 'bắt', 'bat', 'buộc', 'buoc', 'phải'}
+    tokens = _tokens(claim) - modal_words
+    markers = {m for m in _exact_markers(claim) if not m.startswith('polarity:')}
+    return [part for part in _requirement_clauses(evidence)
+            if tokens and len(tokens & (_tokens(part) - modal_words)) / len(tokens) >= 0.55
+            and markers <= _exact_markers(part, include_numeric_quantities=True)]
+
+
+def _negative_requirements_bound(claim: str, evidence: Iterable[str]) -> bool:
+    sources = tuple(evidence)
+    return all(any(NEGATIVE_POLARITY_RE.search(normalize_text(part))
+                   for source in sources for part in _requirement_support_clauses(clause, source))
+               for clause in _requirement_clauses(claim)
+               if NEGATIVE_POLARITY_RE.search(normalize_text(clause)))
 
 
 def _literal_polarity(value: str) -> tuple[tuple[str, ...], int]:
@@ -227,6 +280,23 @@ def align_claims(claims: Iterable[Claim], registry: EvidenceRegistry, citation_m
         if not evidence:
             aligned.append(claim)
             continue
+        if claim.claim_type=='table_category':
+            from .table_category import claim_support as category_support
+            supported=bool(ids) and not missing_requested_evidence and all(
+                item.content_type=='table' and original_registry is not None
+                and (original:=original_registry.get(item.chunk_id)) is not None
+                and category_support(claim.text,item.content,original.content,original.table_cell_lineage,question)
+                for item in evidence)
+            aligned.append(Claim(claim.claim_id,claim.text,claim.claim_type,claim.required_citations,
+                ids,'supported' if supported else 'contradicted',1.0 if supported else 0.0,
+                tuple(item.chunk_id for item in evidence),not supported))
+            continue
+        from .symbolic_relations import relations_bound,comparison_view,single_chain_conflict
+        if (not relations_bound(claim.text,[item.content for item in evidence])
+                or ids and any(single_chain_conflict(claim.text,item.content) for item in evidence)):
+            aligned.append(Claim(claim.claim_id,claim.text,claim.claim_type,claim.required_citations,
+                ids,'unsupported',0.0,tuple(item.chunk_id for item in evidence),True))
+            continue
         from .year_cells import binding
         invalid_cell = False
         typed_cells = []
@@ -256,6 +326,22 @@ def align_claims(claims: Iterable[Claim], registry: EvidenceRegistry, citation_m
                 1.0 if supported else 0.0, tuple(typed_cells), False))
             continue
         from .grade_ranges import column_quote
+        from .table_projection import claim_support as projection_support
+        from .vertical_table_projection import claim_support as vertical_support
+        projections=[]
+        for item in evidence:
+            original=original_registry.get(item.chunk_id) if original_registry is not None else item
+            vertical=(vertical_support(claim.text,item.content,original.content,question,original.table_cell_lineage)
+                      if item.content_type=='table' and original is not None else None)
+            verdict=(vertical if vertical is not None else projection_support(claim.text,item.content,original.content if original is not None else '',question)
+                     if item.content_type=='table' else None)
+            projections.append(verdict)
+        if any(verdict is not None for verdict in projections):
+            supported=not missing_requested_evidence and all(v is True for v in projections)
+            aligned.append(Claim(claim.claim_id,claim.text,claim.claim_type,claim.required_citations,
+                ids,'supported' if supported else 'contradicted',1.0 if supported else 0.0,
+                tuple(item.chunk_id for item in evidence),not supported))
+            continue
         columns = [item.chunk_id for item in evidence if item.content_type=='table'
                    and column_quote(item.content,[claim.text],question) is not None
                    and (original_registry is None or (original_registry.get(item.chunk_id) is not None
@@ -275,6 +361,15 @@ def align_claims(claims: Iterable[Claim], registry: EvidenceRegistry, citation_m
             aligned.append(Claim(claim.claim_id, claim.text, claim.claim_type, claim.required_citations,
                 used_ids if supported else ids, 'supported' if supported else 'unsupported',
                 1.0 if supported else 0.0, tuple(item.chunk_id for item in evidence), False))
+            continue
+        from .registration_totals import claim_support as registration_total_support
+        annual = registration_total_support(claim.text,evidence,question)
+        if annual is not None:
+            correct,used_ids=annual
+            supported=correct and not missing_requested_evidence
+            aligned.append(Claim(claim.claim_id,claim.text,'calculation',claim.required_citations,
+                used_ids if supported else ids,'supported' if supported else 'unsupported',
+                1.0 if supported else 0.0,tuple(item.chunk_id for item in evidence),False))
             continue
         calculation = scoped_calculation_support(claim.text, evidence)
         scoped = calculation is not None
@@ -305,14 +400,34 @@ def align_claims(claims: Iterable[Claim], registry: EvidenceRegistry, citation_m
                 'supported' if supported else 'contradicted', 1.0 if supported else 0.0,
                 tuple(item.chunk_id for item in evidence), not supported))
             continue
+        from .grade_clauses import assignment_support
+        original_evidence=[original_registry.get(item.chunk_id) for item in evidence] if original_registry is not None else []
+        original_evidence=[item for item in original_evidence if item is not None]
+        assigned=assignment_support(claim.text,evidence,original_evidence=original_evidence)
+        if assigned is not None:
+            correct,used_ids=assigned
+            supported=correct and not missing_requested_evidence
+            aligned.append(Claim(claim.claim_id,claim.text,claim.claim_type,claim.required_citations,
+                used_ids if supported else ids,'supported' if supported else 'unsupported',
+                1.0 if supported else 0.0,tuple(item.chunk_id for item in evidence),False))
+            continue
+        from .word_quantities import word_quantities_bound
+        if any(not word_quantities_bound(claim.text,item.content) for item in evidence):
+            aligned.append(Claim(claim.claim_id,claim.text,claim.claim_type,claim.required_citations,
+                ids,'unsupported',0.0,tuple(item.chunk_id for item in evidence),False))
+            continue
         normalized_claim = normalize_text(claim.text)
         page_markers = {int(match[1]) for match in PAGE_LOCATOR_RE.finditer(normalized_claim)}
         # Physical coordinates prove a locator, not the assertion next to it.
         # Strip ONLY the locator span before checking the remaining factual
         # text; a second occurrence of that number is still a factual marker.
         fact_text = PAGE_LOCATOR_RE.sub(' ', normalized_claim) if page_markers else claim.text
-        claim_tokens = _tokens(fact_text)
-        markers = _exact_markers(fact_text)
+        claim_tokens = _tokens(comparison_view(fact_text))
+        markers = _exact_markers(comparison_view(fact_text))
+        if not _negative_requirements_bound(fact_text, (item.content for item in evidence)):
+            aligned.append(Claim(claim.claim_id, claim.text, claim.claim_type, claim.required_citations,
+                ids, 'unsupported', 0.0, tuple(item.chunk_id for item in evidence), False))
+            continue
         location_only = bool(page_markers and not markers
                              and claim_tokens <= _LOCATION_ONLY_WORDS)
         if any(_literal_negation_conflict(fact_text, item.content) for item in evidence):
@@ -344,12 +459,18 @@ def align_claims(claims: Iterable[Claim], registry: EvidenceRegistry, citation_m
                 continue
             if page_markers and not all(item.page_range[0] <= p <= item.page_range[1] for p in page_markers):
                 continue
-            evidence_tokens = _tokens(" ".join((item.content, item.doc_id, item.source_name,
+            evidence_tokens = _tokens(" ".join((comparison_view(item.content), item.doc_id, item.source_name,
                                                   *item.heading_path, *item.metadata_tokens)))
             overlap = len(claim_tokens & evidence_tokens) / max(1, len(claim_tokens))
-            evidence_markers = _exact_markers(item.content)
+            evidence_markers = _exact_markers(comparison_view(item.content),include_numeric_quantities=True)
             metadata_text = normalize_text(" ".join(item.metadata_tokens))
-            evidence_markers |= _exact_markers(metadata_text)
+            evidence_markers |= _metadata_markers(metadata_text)
+            if any(marker.startswith('polarity:') for marker in markers):
+                scoped = _requirement_support_clauses(fact_text, item.content)
+                if scoped:
+                    evidence_markers = {m for m in evidence_markers if not m.startswith('polarity:')}
+                    evidence_markers |= {m for part in scoped for m in _exact_markers(part)
+                                         if m.startswith('polarity:')}
             marker_ok = not markers or _markers_match(markers, evidence_markers)
             if markers and evidence_markers and not marker_ok and overlap >= 0.35:
                 if claim.claim_type == "numeric_fact":
@@ -388,7 +509,7 @@ def align_claims(claims: Iterable[Claim], registry: EvidenceRegistry, citation_m
                 item_tokens = _tokens(" ".join((item.content, item.doc_id, item.source_name,
                                                   *item.heading_path, *item.metadata_tokens)))
                 overlap = len(claim_tokens & item_tokens) / max(1, len(claim_tokens))
-                item_markers = _exact_markers(item.content) | _exact_markers(" ".join(item.metadata_tokens))
+                item_markers = _exact_markers(item.content,include_numeric_quantities=True) | _metadata_markers(" ".join(item.metadata_tokens))
                 if overlap >= 0.2 or (markers & item_markers):
                     ranked_support.append((overlap, item))
             ranked_support.sort(key=lambda value: (-value[0], value[1].chunk_id))
@@ -397,7 +518,7 @@ def align_claims(claims: Iterable[Claim], registry: EvidenceRegistry, citation_m
             covered_markers: set[str] = set()
             for _overlap, item in ranked_support:
                 item_tokens = _tokens(item.content)
-                item_markers = _exact_markers(item.content) | _exact_markers(" ".join(item.metadata_tokens))
+                item_markers = _exact_markers(item.content,include_numeric_quantities=True) | _metadata_markers(" ".join(item.metadata_tokens))
                 if (item_tokens - covered_tokens) or (item_markers & markers - covered_markers):
                     combined.append(item)
                     covered_tokens |= item_tokens

@@ -370,9 +370,69 @@ def percentage_application_completion(answer, question, evidence, *, language='v
 def user_application_view(answer, supported, question, *, evidence=()):
     """Use identical typed premise proofs at presentation and owner checks."""
     visible=answer
+    from .contact_workload import application_view as contact_workload_view
+    workload=contact_workload_view(visible,supported,question,evidence=evidence)
+    if workload is False:return False
+    if isinstance(workload,str):visible=workload
+    from .result_age import application_view as result_age_view
+    age=result_age_view(visible,supported,question,evidence=evidence)
+    if age is False:return False
+    if isinstance(age,str):visible=age
+    from .fixed_component_scores import application_view as fixed_component_view
+    fixed=fixed_component_view(visible,supported,question,evidence=evidence)
+    if fixed is False:return False
+    if isinstance(fixed,str):visible=fixed
+    from .proportional_credit_caps import application_view as proportional_cap_view
+    proportional=proportional_cap_view(visible,supported,question,evidence=evidence)
+    if proportional is False:return False
+    if isinstance(proportional,str):visible=proportional
+    from .online_workload_caps import application_view as online_cap_view
+    online=online_cap_view(visible,supported,question,evidence=evidence)
+    if online is False:return False
+    if isinstance(online,str):visible=online
+    from .relative_duration_minimum import application_view as duration_minimum_view
+    duration=duration_minimum_view(visible,supported,question,evidence=evidence)
+    if duration is False:return False
+    if isinstance(duration,str):visible=duration
+    from .standard_duration_caps import application_view as duration_cap_view
+    duration_cap=duration_cap_view(visible,supported,question,evidence=evidence)
+    if duration_cap is False:return False
+    if isinstance(duration_cap,str):visible=duration_cap
+    from .replacement_fields import application_view as replacement_field_view
+    replacement=replacement_field_view(visible,supported,question,evidence=evidence)
+    if replacement is False:return False
+    if isinstance(replacement,str):visible=replacement
+    from .weighted_scores import application_view as weighted_score_view
+    weighted=weighted_score_view(visible,supported,question,evidence=evidence)
+    if weighted is False:return False
+    if isinstance(weighted,str):visible=weighted
+    from .course_failure_scores import application_view as course_failure_view
+    course_failure=course_failure_view(visible,supported,question,evidence=evidence)
+    if course_failure is False:return False
+    if isinstance(course_failure,str):visible=course_failure
     for proof in (gpa_application_view,percentage_application_view,registration_application_view):
         applied=(proof(visible,supported,question,evidence=evidence)
                  if proof is registration_application_view else proof(visible,supported,question))
+        if applied is False:return False
+        if isinstance(applied,str):visible=applied
+    from .registration_totals import application_view as annual_registration_view
+    annual=annual_registration_view(visible,supported,question,evidence=evidence)
+    if annual is False:return False
+    if isinstance(annual,str):visible=annual
+    from .necessary_bounds import accumulated_credit_application_view,absence_application_view
+    for proof in (accumulated_credit_application_view,absence_application_view):
+        applied=proof(visible,supported,question,evidence=evidence)
+        if applied is False:return False
+        if isinstance(applied,str):visible=applied
+    from .typed_numeric import attendance_application_view,coefficient_contrast_view
+    for proof in (attendance_application_view,coefficient_contrast_view):
+        applied=(proof(visible,supported,question,evidence=evidence)
+                 if proof is attendance_application_view else proof(visible,supported,question))
+        if applied is False:return False
+        if isinstance(applied,str):visible=applied
+    from .score_applications import conduct_application_view,warning_application_view,local_term_comparison_view
+    for proof in (conduct_application_view,warning_application_view,local_term_comparison_view):
+        applied=proof(visible,supported,question,evidence=evidence)
         if applied is False:return False
         if isinstance(applied,str):visible=applied
     return visible

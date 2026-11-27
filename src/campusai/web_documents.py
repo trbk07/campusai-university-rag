@@ -153,6 +153,8 @@ class WebDocuments:
             defaults=self.application.ingestion_defaults
             doc_id=record.get('doc_id','')
             if defaults.get('ocr_backend')!='tesseract' or not re.fullmatch('[0-9a-f]{64}',doc_id):return False
+            if record.get('status')=='succeeded' and self._needs_ocr_upgrade(record):
+                return True
             from .ingestion.cached_symbols import needs_cached_symbol_upgrade
             try:parsed=contained(self.store,self.store/doc_id/'parsed.md')
             except WebError:return False
@@ -175,6 +177,9 @@ class WebDocuments:
                                 and latest['state'] not in {'succeeded', 'review_required'}):
                             break
                         source = self.source(doc_id, {})
+                        if self._needs_ocr_upgrade(record):
+                            from .ingestion.cache_refresh import backup_ocr_refresh
+                            backup_ocr_refresh(record,self.store,self.index,source)
                         self.application.jobs.submit(source, expected_sha256=doc_id,
                             reprocess_review=True, **self.application.ingestion_defaults)
                     break

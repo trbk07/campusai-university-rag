@@ -289,7 +289,7 @@ def test_project_503_failover_preserves_quota_skip_and_failure_telemetry(tmp_pat
     with capture_request() as trace:
         assert client._send(project_request(client))['ok']
     assert [key for key,_ in calls]==['unit-secret-1','unit-secret-2']
-    assert 0<calls[1][1]<=10 and calls[0][1]==60
+    assert [timeout for _,timeout in calls]==[60,60]
     assert trace['stage_calls']['provider_inference_attempt_project.KEY_1']==1
     assert trace['stage_calls']['provider_inference_attempt_project.KEY_2']==1
     assert trace['stage_calls']['provider_inference_project.KEY_2']==1
@@ -330,20 +330,57 @@ def test_project_failover_does_not_replay_auth_or_other_errors(tmp_path,monkeypa
     client.close()
 
 
-def test_project_503_window_expiration_and_legacy_global_cooldown(tmp_path,monkeypatch):
+def test_project_503_recovery_window_starts_after_initial_failure(tmp_path,monkeypatch):
     from campusai.llm import client as provider
     clock=[0.]
     monkeypatch.setattr(provider.time,'monotonic',lambda:clock[0])
     client=project_client(tmp_path/'bounded')
-    calls=project_transport(monkeypatch,[503],before_error=lambda:clock.__setitem__(0,11.))
-    with pytest.raises(provider.LLMProviderError):client._send(project_request(client))
-    assert len(calls)==1 and client.overload_circuit.remaining_seconds()==0
+    calls=project_transport(monkeypatch,[503,200],before_error=lambda:clock.__setitem__(0,55.))
+    assert client._send(project_request(client))['ok']
+    assert [timeout for _,timeout in calls]==[60,60]
+    assert client.overload_circuit.remaining_seconds()==0
     client.close()
     legacy=project_client(tmp_path/'legacy',overload=False)
     calls=project_transport(monkeypatch,[503])
     with pytest.raises(provider.LLMProviderError):legacy._send(project_request(legacy))
     assert len(calls)==1 and legacy.overload_circuit.remaining_seconds()>0
     legacy.close()
+
+
+def test_project_recovery_admission_wait_does_not_shorten_socket_timeout(tmp_path,monkeypatch):
+    from campusai.llm import client as provider
+    clock=[0.]
+    monkeypatch.setattr(provider.time,'monotonic',lambda:clock[0])
+    client=project_client(tmp_path)
+    original=client.quota_governor.reserve
+    reservations=[]
+    def reserve(*args,**kwargs):
+        reservations.append(1)
+        if len(reservations)==2:clock[0]+=9
+        return original(*args,**kwargs)
+    monkeypatch.setattr(client.quota_governor,'reserve',reserve)
+    calls=project_transport(monkeypatch,[503,200])
+    assert client._send(project_request(client))['ok']
+    assert [timeout for _,timeout in calls]==[60,60]
+    client.close()
+
+
+def test_project_recovery_window_expiration_stops_before_alternate_http(tmp_path,monkeypatch):
+    from campusai.llm import client as provider
+    clock=[0.]
+    monkeypatch.setattr(provider.time,'monotonic',lambda:clock[0])
+    client=project_client(tmp_path)
+    original=client.quota_governor.reserve
+    reservations=[]
+    def reserve(*args,**kwargs):
+        reservations.append(1)
+        if len(reservations)==2:clock[0]+=11
+        return original(*args,**kwargs)
+    monkeypatch.setattr(client.quota_governor,'reserve',reserve)
+    calls=project_transport(monkeypatch,[503])
+    with pytest.raises(provider.LLMProviderError):client._send(project_request(client))
+    assert len(calls)==1
+    client.close()
 
 
 def test_project_429_still_uses_independent_project_without_global_cooldown(tmp_path,monkeypatch):

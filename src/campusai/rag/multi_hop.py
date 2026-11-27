@@ -46,6 +46,26 @@ def _names(documents):
     return result
 
 
+def _prerequisite_eligibility_policy(text):
+    """Generic pass/enrol sequencing has no concrete course-graph subject.
+
+    A subsequent course is a policy role here. Keep named prerequisite
+    targets, requested chains/lists, and source ambiguity on their proof path.
+    The caller must already have a single source and no course IDs/credit hop.
+    """
+    if re.search(r'\b(?:cac|tat ca|chuoi|lien tiep|mon nao|hoc phan nao|ma mon|ma hoc phan|'
+                 r'all|which|chain|links|consecutive|dependents)\b', text):
+        return False
+    generic = re.search(r'\b(?:(?:mon|hoc phan)\s+tien quyet(?!\s+(?:cua|cho)\b)|'
+                        r'prerequisite(?!\s+(?:course\s+)?(?:of|for)\b)(?:\s+course)?)\b', text)
+    next_course = re.search(r'\b(?:(?:mon|hoc phan)\s+(?:sau|tiep theo|ke tiep)|'
+                           r'(?:next|subsequent|following)\s+course)\b', text)
+    registration = re.search(r'\b(?:dang ky|hoc tiep|enroll?|register|study|take)\b', text)
+    completion = re.search(r'\b(?:chua dat|khong dat|chua qua|chua dau|hoc xong|'
+                          r'passed|pass|completed)\b', text)
+    return bool(generic and next_course and registration and completion)
+
+
 def plan_request(question, documents):
     """Resolve explicit sources first; never substitute an unavailable source.
 
@@ -103,6 +123,8 @@ def plan_request(question, documents):
     if len(roles) >= 2 and re.search(r'\b(?:cong nhan thay the|tu dong duoc cong nhan|transferable|automatic equivalence)\b', text):
         return MultiHopRequest('unsupported_relation', tuple(roles), problem='recognition_rule_not_established')
     if prerequisite and roles:
+        if len(roles) == 1 and not codes and not credit and _prerequisite_eligibility_policy(text):
+            return MultiHopRequest()
         if (len(roles) == 1 and not codes and not credit
                 and re.search(r'\b(?:hoc phan|mon)\s+[a-z]\s+(?:la\s+)?(?:hoc phan\s+)?tien quyet\s+cho\s+[a-z]\b', text)):
             # Single-letter placeholders describe a policy, not graph nodes.

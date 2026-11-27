@@ -30,10 +30,14 @@ class StreamCapture:
             raise StreamCancelled()
 
     def select_protocol(self, protocol):
-        if self.calls and self.protocol != protocol:
+        if self.calls and self.protocol != protocol and not getattr(self,'provider_switch_allowed',False):
             from .client import LLMResponseError
             raise LLMResponseError('provider protocol changed inside one capture')
         self.protocol = protocol
+        self.provider_switch_allowed = False
+
+    def allow_provider_switch(self):
+        self.provider_switch_allowed = True
 
     def begin(self, model, protocol='gemini-sse'):
         self.check()

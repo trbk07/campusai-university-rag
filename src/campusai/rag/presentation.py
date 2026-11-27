@@ -15,13 +15,15 @@ from .claims import CODE_RE, normalize_text
 from .course_credits import COURSE_CODE, course_code_key
 
 NUMBER = re.compile(r'(?<!\w)\d+(?:[.,]\d+)?')
-UNIT = re.compile(r'(?<!\w)(\d+(?:[.,]\d+)?)\s*(%|percent\b|phan tram\b|credits?\b|tin chi\b|tc\b|vnd\b|usd\b|dollars?\b|dong\b)')
+UNIT = re.compile(r'(?<!\w)(\d+(?:[.,]\d+)?)\s*(%|percent\b|phan tram\b|credits?\b|tin chi\b|tc\b|vnd\b|usd\b|dollars?\b|dong\b|years?\b|nam\b|months?\b|thang\b|weeks?\b|tuan\b)')
 NEGATION = re.compile(r'\b(?:not|khong)\b')
 COURSE_MARKER = re.compile(r'(?<!\w)' + COURSE_CODE + r'(?!\w)', re.I)
 LOCATION_VALUE = r'[0-9]+(?:\.[0-9]+)*(?:\([a-z]\))?'
 LOCATION = re.compile(r'\b(article|dieu|section|muc|chapter|chuong|page|trang)\s+('+LOCATION_VALUE+r')(?![\w(]|\.\d)')
 VISIBLE_LOCATION = re.compile(r'\b(article|điều|dieu|section|mục|muc|chapter|chương|chuong|page|trang)\s+('+LOCATION_VALUE+r')(?![\w(]|\.\d)',re.I)
-SEMESTER_LOCATION = re.compile(r'\b(?:semester|hk|(?:học\s+)?k[ỳì]|(?:hoc\s+)?k[yi])\s*'
+CLAUSE_REFERENCE = re.compile(r'\b(?:khoản|khoan|clause|paragraph)\s+(\d+)\s+'
+    r'(?:(?:of|của|cua)\s+)?(?:điều|dieu|article)\s+('+LOCATION_VALUE+r')(?!\w|\.\d)', re.I)
+SEMESTER_LOCATION = re.compile(r'\b(?:semesters?|hk|(?:học\s+)?k[ỳì]|(?:hoc\s+)?k[yi])\s*'
                                r'(?:(?:thứ|thu)\s*)?(\d{1,2})\b',re.I)
 CALENDAR_DATE = re.compile(r'(?<!\w)(?:(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})/(\d{1,2})/(\d{4}))(?!\w)')
 CLOCK_TIME = re.compile(r'(?<!\w)([0-9]{1,2})(?::|h)([0-9]{2})(?!\w)', re.I)
@@ -76,6 +78,10 @@ def location_key(kind, value):
     return ({'dieu':'article','muc':'section','chuong':'chapter','trang':'page'}.get(kind,kind),value)
 
 
+def _clause_key(clause, article):
+    return ('clause_article', str(int(clause))+':'+re.sub(r'\d+',lambda m:str(int(m[0])),article))
+
+
 def location_proofs(citations, registry):
     """Actual cited page and explicit source headings, not arbitrary numbers."""
     from ..retrieval.tokenizer_vi import source_body
@@ -84,10 +90,45 @@ def location_proofs(citations, registry):
         proven.add(('page',str(citation.page)))
         record=registry.get(citation.chunk_id)
         if record is None:continue
+        if record.content_type != 'table':
+            # Citation validation already bound this visible prose to the
+            # original source. A quoted cross-reference or term label is a
+            # locator even when a short verification claim omits it. Never
+            # collect these from unquoted neighbouring text or table cells.
+            proven.update(_clause_key(m[1],m[2]) for m in CLAUSE_REFERENCE.finditer(citation.quote))
+            for term in SEMESTER_LOCATION.finditer(citation.quote):
+                proven.add(('semester',str(int(term[1]))))
+                # A shared heading can govern an explicit list: "học kỳ 1;
+                # 2; học kỳ phụ". A following amount with its own unit is
+                # not a continuation of that list.
+                tail=citation.quote[term.end():]
+                while (next_term:=re.match(r'\s*(?:[,;]|và\b|va\b|and\b|or\b|hoặc\b)\s*'
+                        r'(\d{1,2})(?!\d|[.,]\d)(?=\s*(?:[,;.!?]|và\b|va\b|and\b|or\b|hoặc\b|$))',tail,re.I)):
+                    proven.add(('semester',str(int(next_term[1]))))
+                    tail=tail[next_term.end():]
         body=source_body({'content':record.content},decode_tables=False)
-        for line in body.splitlines():
+        article = None
+        markers=[]
+        offset=0
+        for line in body.splitlines(keepends=True):
             match=LOCATION.match(folded(line))
-            if match:proven.add(location_key(*match.groups()))
+            if match:
+                key=location_key(*match.groups())
+                proven.add(key)
+                article=key[1] if key[0]=='article' else None
+                markers.append((offset,None))
+            clause=re.match(r'^\s*(\d+)[.)](?!\d)\s+',line)
+            if article is not None and clause:
+                markers.append((offset,_clause_key(clause[1],article)))
+            offset+=len(line)
+        compact=lambda value:' '.join(unicodedata.normalize('NFC',value).casefold().split())
+        quoted=compact(citation.quote)
+        for index,(start,key) in enumerate(markers):
+            if key is None:continue
+            end=markers[index+1][0] if index+1<len(markers) else len(body)
+            paragraph=compact(body[start:end])
+            if quoted and paragraph and (quoted in paragraph or paragraph in quoted):
+                proven.add(key)
         if record.content_type=='table':
             try:
                 quoted=json.loads(citation.quote)
@@ -134,12 +175,18 @@ def prose(text):
 
 
 def quantity_spacing(text):
-    """Separate joined quantity predicates without breaking course IDs."""
+    """Separate explicit quantity/bound words without changing source values.
+
+    OCR sometimes joins a bound word to its operand. Keep technical/course
+    identifiers intact; this is a comparison view, never a source-text repair.
+    """
     codes=[m.span() for m in COURSE_MARKER.finditer(text)]
     def separate(match):
         if any(a<=match.start()<b for a,b in codes):return match[0]
         return match[0]+' '
-    return re.sub(r'\b(?:có|co|với|voi|là|la|phí|phi|has|with|is)(?=\d)',separate,text,flags=re.I)
+    from .quantity_tokens import bound_spacing
+    return bound_spacing(re.sub(r'\b(?:có|co|với|voi|là|la|phí|phi|has|with|is)(?=\d)',
+                               separate,text,flags=re.I))
 
 
 def quantities(text):
@@ -148,7 +195,10 @@ def quantities(text):
     for value, unit in UNIT.findall(folded(text)):
         unit = ('credits' if unit in {'credit', 'credits', 'tin chi', 'tc'} else
                 'percent' if unit in {'%', 'percent', 'phan tram'} else
-                'vnd' if unit in {'dong', 'vnd'} else 'usd')
+                'vnd' if unit in {'dong', 'vnd'} else
+                'years' if unit in {'nam','year','years'} else
+                'months' if unit in {'thang','month','months'} else
+                'weeks' if unit in {'tuan','week','weeks'} else 'usd')
         result[number(value)].add(unit)
     # A printed range shares its explicit trailing unit with both bounds.
     # Do not infer intermediate values or propagate another occurrence's unit.
@@ -208,6 +258,14 @@ def missing_per_term_duration(question, answer, quotes):
     term=r'(?:hoc\s+k[yi](?:\s+chinh)?|semester|term)'
     duration=r'(?:tuan|weeks?|ngay|days?|gio|hours?)'
     query=' '.join(folded(question).split())
+    # A calendar request can mention both semesters and weeks without asking
+    # for the duration of one semester. Keep the annual subject in scope;
+    # a year appearing only as document metadata is not an annual subject.
+    annual_scope = re.search(r'\b(?:(?:moi|mot|hang|tung)\s+nam|'
+        r'(?:each|every|per|a|one)\s+(?:(?:academic|school)\s+)?year|annually)\b',query)
+    individual_scope = re.search(r'\b(?:moi|mot|tung|each|every|a|one)\s+'+term+r'\b',query)
+    if annual_scope and not individual_scope:
+        return False
     if (not re.search(r'\b'+term+r'\b',query)
             or not re.search(r'\b'+duration+r'\b',query)
             or not re.search(r'\b(?:bao nhieu|keo dai|how (?:many|long)|duration|length)\b',query)
@@ -321,6 +379,9 @@ def canonical_code_spacing(text, compact_anchors):
         key = course_code_key(value)
         prefix = re.split(r'\d', value, maxsplit=1)[0].strip()
         explicit = re.search(r'\b(?:course|code|mon|hoc phan)\s*$', folded(text[:match.start()]))
+        suffix=re.fullmatch(r'[A-Za-z]{2,5}\s+((?:19|20|21)\d{2})',value)
+        if suffix and not explicit and key.casefold() not in compact_anchors and int(suffix[1]) in _scoped_years(text):
+            return value
         if not re.search(r'\s', value) or prefix.isupper() or key.casefold() in compact_anchors or explicit:
             return key
         return value
@@ -358,6 +419,33 @@ def omit_unverified_context(answer,claims,question):
         if m and re.search(r'(?<!\w)'+re.escape(m['id'])+r'(?!\w)',q) and number(m['id']) not in {number(v) for v in NUMBER.findall(support)}:
             answer=answer[:m.start('id')]+answer[m.end('id'):]
     return re.sub(r'\s+([.!?,;])',r'\1',re.sub(r'[ \t]{2,}',' ',answer)).strip()
+
+
+def omit_unverified_clause_intro(answer, locations, question):
+    """Omit one optional opening locator, never correct or whitelist it.
+
+    Called only after claim/citation verification. The remaining factual text
+    still undergoes every presentation, numeric and source-scope check. A
+    requested locator or a reference used inside a legal condition stays strict.
+    """
+    query=folded(str(question or ''))
+    if re.search(r'\b(?:(?:which|what)\s+(?:clause|paragraph)|(?:khoan)\s+(?:nao|may))\b',query):
+        return answer
+    intro=re.match(r'^\s*(Theo|According to|Pursuant to)\s+',answer,re.I)
+    if intro is None:return answer
+    locator=CLAUSE_REFERENCE.match(answer,intro.end())
+    if (locator is None or len(list(CLAUSE_REFERENCE.finditer(answer)))!=1
+            or _clause_key(locator[1],locator[2]) in set(locations)):
+        return answer
+    tail=answer[locator.end():].lstrip()
+    if tail.startswith(','):
+        return tail[1:].lstrip()
+    # Keep the source title if present; no arbitrary condition or expression
+    # after the locator may be rewritten into a different legal statement.
+    title=re.sub(r'^(?:của|cua|of)\s+','',tail,flags=re.I)
+    if re.match(r'(?:quy chế|quy che|văn bản|van ban|regulation|document)\b',title,re.I):
+        return intro[1]+' '+title
+    return answer
 
 
 def _threshold_premise_view(answer, supported, question):
@@ -422,6 +510,8 @@ def institution_names_supported(answer, results):
         institution=result.metadata.get('institution')
         if isinstance(institution,str):evidence.append(institution)
     allowed=' '.join(folded('\n'.join(evidence)).split())
+    source_labels={label for result in results for label in re.findall(
+        r'(?<![A-Za-z])[A-Z]{2,8}(?![A-Za-z])',str(result.metadata.get('source_name','')))}
     prefixes=list(re.finditer(r'\b(?:Trường\s+)?Đại\s+học\s+',answer,re.I))
     for i,match in enumerate(prefixes):
         end=prefixes[i+1].start() if i+1<len(prefixes) else len(answer)
@@ -432,7 +522,14 @@ def institution_names_supported(answer, results):
                       r'dành cho|đối với|cung cấp|học kỳ|học kì|sinh viên)\b',
                       tail,maxsplit=1,flags=re.I)[0]
         name=re.sub(r'\s+và\s*$','',name,flags=re.I).strip()
-        if not re.search(r'(?<!\w)'+re.escape('dai hoc '+' '.join(folded(name).split()))+r'(?!\w)',allowed):return False
+        def supported(value):
+            return re.search(r'(?<!\w)'+re.escape('dai hoc '+' '.join(folded(value).split()))+r'(?!\w)',allowed)
+        if not supported(name):
+            coordinated=re.fullmatch(r'(.+?)\s+(?:và|and)\s+([A-Z]{2,8})',name)
+            # A literal selected-document label following a conjunction is a
+            # second source, not an invented expansion of the first name.
+            if not (coordinated and coordinated[2] in source_labels and supported(coordinated[1])):
+                return False
     return True
 
 
@@ -443,12 +540,19 @@ def conditional_labels_supported(assertion, quotes):
     ranking or school-specific rule. An incomplete cross-page condition cannot
     borrow the preceding complete rule's outcome.
     """
-    condition=r'\b(?:ky luat (?:muc|hinh thuc)|disciplinary (?:level|sanction))\s+([^,.;!?]{1,70}?)\s*(?:,|\bkhi\b)'
+    condition=(r'\b(?:ky luat (?:muc|hinh thuc)|disciplinary (?:level|sanction))\s+'
+               r'([^,.;!?]{1,70}?)\s*(?:,|\b(?:khi|thi|then)\b|(?=\b(?:khong|cannot|must|shall|will|can|may|se)\b))')
     cap=r'\b(?:khong (?:duoc )?vuot qua loai|must not exceed (?:class|category))\s+([^.;!?]{1,70})'
     value=' '.join(folded(assertion).split())
     subject=re.search(condition,value);outcome=re.search(cap,value)
     if not subject or not outcome:return True
-    label=outcome[1].strip()
+    def label_text(match):
+        # A consequence explains the cap; it is not part of the categorical
+        # label. Keep other comma-separated text intact so an additional or
+        # different category cannot disappear from this source comparison.
+        return re.split(r',\s*(?:do do|vi vay|nen|therefore|thus|so)\b',
+                        match[1],maxsplit=1)[0].strip()
+    label=label_text(outcome)
     # Keep printed paragraph/list boundaries. Adjacent source fragments may
     # complete the same condition, but a new condition cannot close it.
     source='\n'.join(quotes)
@@ -461,8 +565,21 @@ def conditional_labels_supported(assertion, quotes):
             if match[1].strip()!=subject[1].strip():continue
             continuation=re.split(r'[.;!?]',text[match.end():end],maxsplit=1)[0][:300]
             permitted=re.search(cap,continuation)
-            if permitted and permitted[1].strip()==label:return True
+            if permitted and label_text(permitted)==label:return True
     return False
+
+
+def _printed_grading_scales(texts):
+    from .grade_ranges import header_scales
+    scales=set()
+    for text in texts:
+        scales.update(re.findall(r'\b(?:thang\s+diem|diem\s+he|scale)\s+(\d+)\b',folded(str(text))))
+        try:
+            table=json.loads(str(text)[str(text).index('{"headers"'):])
+        except (ValueError,TypeError):continue
+        if isinstance(table,dict) and isinstance(table.get('headers'),list):
+            scales.update(header_scales(table['headers']))
+    return scales
 
 
 def source_ownership_conflicts(answer, claims, citations, results, question=''):
@@ -503,7 +620,9 @@ def source_ownership_conflicts(answer, claims, citations, results, question=''):
                     allowed[citation.doc_id][number(str(credits))].add('credits')
     view=quantity_spacing(answer)
     for clause in re.split(r'[;!?\n]+|\.(?:\s+|$)',view):
-        value=folded(clause);words=list(re.finditer(r'\w+',value));mentions=[]
+        from .symbolic_relations import relations_bound,folded_offsets
+        value,fold_positions=folded_offsets(clause)
+        words=list(re.finditer(r'\w+',value));mentions=[]
         refs=_references(clause,list(documents.values()))
         for index,word in enumerate(words):
             candidates=[(word[0],word.start(),word.end())]
@@ -523,6 +642,16 @@ def source_ownership_conflicts(answer, claims, citations, results, question=''):
             else:merged.append((start,end,owner))
         for index,(_start,end,owner) in enumerate(merged):
             segment=value[end:merged[index+1][0] if index+1<len(merged) else len(value)]
+            stop=merged[index+1][0] if index+1<len(merged) else len(value)
+            literal_start=fold_positions[end] if end<len(fold_positions) else len(clause)
+            literal_stop=fold_positions[stop] if stop<len(fold_positions) else len(clause)
+            if not relations_bound(clause[literal_start:literal_stop],
+                [citation.quote for citation in citations if citation.doc_id==owner]):return True
+            # A column's scale belongs to the same named source as its row.
+            # A matching number/header in another cited PDF cannot label it.
+            stated_scales=set(re.findall(r'\b(?:thang diem|diem he|he|scale)\s+(\d+)\b',segment))
+            if stated_scales-_printed_grading_scales(c.quote for c in citations if c.doc_id==owner):
+                return True
             # A user's hypothetical quantity is not a policy scalar borrowed
             # from another PDF. Prove it against THIS owner's claims/quotes;
             # a valid premise from one source cannot exempt another owner.
@@ -589,8 +718,22 @@ def restore_claim_conditions(claims, citations):
         if len(core.split())>=5 and refs and len({ref.doc_id for ref in refs})==1:
             for ref in refs:
                 quote=' '.join(ref.quote.split())
-                for match in re.finditer(r'(?<!\w)'+re.escape(core)+r'(?!\w)',quote,re.I):
-                    tail=quote[match.end():]
+                spans=[match.span() for match in re.finditer(r'(?<!\w)'+re.escape(core)+r'(?!\w)',quote,re.I)]
+                if not spans:
+                    # OCR accents can differ from a supported diagnostic
+                    # claim. Preserve original offsets/text; all extended
+                    # claims still go through normal source alignment.
+                    from .footnotes import _fold_with_offsets
+                    view,offsets=_fold_with_offsets(quote)
+                    spans=[(offsets[m.start()],offsets[m.end()-1]+1)
+                           for m in re.finditer(r'(?<!\w)'+re.escape(folded(core))+r'(?!\w)',view)]
+                for start,stop in spans:
+                    tail=quote[stop:]
+                    if COORDINATED_OBLIGATION.search(core):
+                        sibling=_following_list_exception(tail,0)
+                        if sibling and re.fullmatch(r'\s*(?:\([^)]{0,200}\))?\s*[.;]?\s*',tail[:sibling[0]]):
+                            full=quote[start:stop+sibling[2]].strip()
+                            if len(full)<=1200:candidates.add(full)
                     condition=MATERIAL_CONDITION.match(folded(tail.lstrip(' ,(:')))
                     if not condition:
                         obligation=COORDINATED_OBLIGATION.match(tail)
@@ -599,22 +742,22 @@ def restore_claim_conditions(claims, citations):
                             boundary=re.search(r'[;!?]|\.(?:\s+|$)',remainder)
                             base_end=obligation.start()+(boundary.end() if boundary else len(remainder))
                             exception=_following_list_exception(tail,base_end)
-                            end=match.end()+(exception[2] if exception else base_end)
-                            full=quote[match.start():end].strip()
+                            end=stop+(exception[2] if exception else base_end)
+                            full=quote[start:end].strip()
                             if len(full)<=1200:
                                 candidates.add(full)
                         separator=re.match(r'^\.\s+',tail)
                         if separator:
                             from .source_citations import attached_exception_end
-                            begin=match.end()+separator.end()
+                            begin=stop+separator.end()
                             end=attached_exception_end(quote,begin,core)
-                            if end>begin:candidates.add(quote[match.start():end].strip())
+                            if end>begin:candidates.add(quote[start:end].strip())
                         continue
                     # Sentence stops exclude decimal punctuation. A directly
                     # attached parenthesis or comma condition stays in place.
                     boundary=re.search(r'[;!?]|\.(?:\s+|$)',tail)
-                    end=match.end()+(boundary.end() if boundary else len(tail))
-                    full=quote[match.start():end].strip()
+                    end=stop+(boundary.end() if boundary else len(tail))
+                    full=quote[start:end].strip()
                     if len(full)<=1200:
                         candidates.add(full)
         restored.append(replace(claim,text=next(iter(candidates))) if len(candidates)==1 else claim)
@@ -647,12 +790,14 @@ def complete_coordinated_obligations(answer, claims, citations):
         if exception:
             suffix+=' '+claim.text[exception[1]:exception[2]].strip()
         def tokens(text):
-            return [folded(item.group()) for item in re.finditer(r'\w+',text)]
+            return [folded(item.group()) for item in re.finditer(r'\w+',text)
+                    if item.group().casefold() not in {'thì','then'}]
         prefix_tokens=tokens(prefix)
         suffix_tokens=tokens(suffix)
         if len(prefix_tokens)<5 or not suffix_tokens:
             continue
-        answer_spans=list(re.finditer(r'\w+',completed))
+        answer_spans=[item for item in re.finditer(r'\w+',completed)
+                      if item.group().casefold() not in {'thì','then'}]
         answer_tokens=[folded(item.group()) for item in answer_spans]
         starts=[index for index in range(len(answer_tokens)-len(prefix_tokens)+1)
                 if answer_tokens[index:index+len(prefix_tokens)]==prefix_tokens]
@@ -699,8 +844,10 @@ def complete_material_conditions(answer, claims, citations, language='vi'):
         if not refs or len({ref.doc_id for ref in refs})!=1:
             continue
         text=claim.text;normalized=folded(text)
-        for match in MATERIAL_CONDITION.finditer(normalized):
-            anchor=words(normalized[:match.start()])
+        starts={m.start() for m in MATERIAL_CONDITION.finditer(normalized)}
+        starts.update(len(folded(text[:m.start()])) for m in COORDINATED_OBLIGATION.finditer(text))
+        for start in sorted(starts):
+            anchor=words(normalized[:start])
             if len(anchor)<4:
                 continue
             matching=[]
@@ -711,10 +858,10 @@ def complete_material_conditions(answer, claims, citations, language='vi'):
                     matching.append(part+' '+clauses[index+1])
             if not matching:
                 continue
-            condition=words(normalized[match.start():])
+            condition=words(normalized[start:])
             def covers(part):
                 available=words(part)
-                numbers={number(v) for v in NUMBER.findall(normalized[match.start():])}
+                numbers={number(v) for v in NUMBER.findall(normalized[start:])}
                 return (numbers <= {number(v) for v in NUMBER.findall(part)}
                     and all(neg not in condition or neg in available for neg in ('khong','not','__exception__'))
                     and len(condition & available)/max(1,len(condition))>=.8)
@@ -782,13 +929,45 @@ def presentation_conflicts(answer, claims, *, locations=(), question=None, sourc
     if applied is False:return True
     visible=applied
     visible = _threshold_premise_view(visible,supported,question)
+    # A clause number is a coordinate, not a factual quantity. Admit only its
+    # actual parent article from the same cited source, never a bare number.
+    for match in CLAUSE_REFERENCE.finditer(visible):
+        key=_clause_key(match[1],match[2])
+        if key not in locations:
+            if diagnostics is not None:diagnostics.append({'code':'unverified_clause_reference'})
+            return True
+    visible=CLAUSE_REFERENCE.sub(' ',visible)
     # A requested scale label is context, not an extra output quantity. Mask
     # that label only; the same digit used as the converted value still needs
     # ordinary claim support. This does not authorize changing the scale.
-    if re.search(r'\b(?:diem|score|grade|quy doi)\b',folded(str(question or ''))):
-        scales=set(re.findall(r'\b(?:thang(?: diem)?|diem he|scale)\s+(\d+)\b',folded(str(question or ''))))
-        visible=re.sub(r'\b(?:thang(?: điểm)?|thang(?: diem)?|hệ|he|scale)\s+(\d+)\b',
-            lambda m:' ' if m[1] in scales else m[0],visible,flags=re.I)
+    from .grade_ranges import requested_scales,scale_mentions,requested_grade_ranges_supported
+    if not requested_grade_ranges_supported(answer,application_evidence,question):
+        if diagnostics is not None:diagnostics.append({'code':'requested_grade_scale_column_mismatch'})
+        return True
+    asked_scales=requested_scales(str(question or ''))
+    # The row claim need not repeat its table header, but the cited text must
+    # actually print that grading scale. An unrelated source number or a
+    # calendar month cannot prove a scale invented by the user or the model.
+    source_scales=_printed_grading_scales(application_evidence or supported)
+    scales=asked_scales & source_scales
+    for label in reversed(list(scale_mentions(visible))):
+        if label['value'] in scales:
+            visible=visible[:label.start()]+' '*(label.end()-label.start())+visible[label.end():]
+    # Only the exact printed short column label, in a cited grading grid.
+    # Ordinary prose "điểm N" still needs numeric claim support.
+    from .grade_ranges import header_scales
+    short_scale_labels=set()
+    for evidence in application_evidence or ():
+        try:table=json.loads(str(evidence)[str(evidence).index('{"headers"'):])
+        except (ValueError,TypeError):continue
+        if not isinstance(table,dict) or not isinstance(table.get('headers'),list):continue
+        proved=header_scales(table['headers']) & asked_scales
+        short_scale_labels.update(str(header) for header in table['headers']
+            if (m:=re.fullmatch(r'diem\s+(\d+)',folded(str(header)))) and m[1] in proved)
+    for label in short_scale_labels:
+        # Requiring an ensuing copula distinguishes the header from a bare
+        # observed mark; the following converted value remains unmasked.
+        visible=re.sub(r'(?<!\w)'+re.escape(label)+r'(?=\s+(?:là|la|is)\b)',' ',visible,flags=re.I)
     shared_scope_numbers = _question_scope_numbers(question) & _question_scope_numbers(visible)
     # Remove only a proved location label. Its number must never become an
     # allowable factual quantity elsewhere in the sentence (e.g.9 credits).
@@ -809,6 +988,10 @@ def presentation_conflicts(answer, claims, *, locations=(), question=None, sourc
     if visible_calendar - set().union(*(markers for _, markers in canonical_supported)):
         return True
     supported = [text for text, _ in canonical_supported]
+    from .word_quantities import quantity_markers,spelled_quantity_markers
+    if spelled_quantity_markers(visible)-set().union(*(quantity_markers(text) for text in supported)):
+        if diagnostics is not None:diagnostics.append({'code':'visible_word_quantities_not_in_verified_claims'})
+        return True
     if locations:
         supported = [SEMESTER_LOCATION.sub(lambda m:' ' if ('semester',str(int(m[1]))) in locations else m[0],text)
                      for text in supported]
@@ -831,7 +1014,10 @@ def presentation_conflicts(answer, claims, *, locations=(), question=None, sourc
         if diagnostics is not None:diagnostics.append({'code':'visible_identifiers_not_in_verified_claims'})
         return True
     visible_numbers = {number(v) for v in NUMBER.findall(visible)}
-    supported_numbers = {number(v) for v in NUMBER.findall(support)}
+    # Apply the same bounded spacing view to already source-verified claims.
+    # A copied OCR token such as "Từ27" must prove the same number as "Từ 27";
+    # arbitrary adjacent digits/IDs and uncited source numbers are excluded.
+    supported_numbers = {number(v) for v in NUMBER.findall(quantity_spacing(support))}
     ungrounded_numbers = visible_numbers - supported_numbers - {number(str(year)) for year in allowed_scope_years}
     if ungrounded_numbers:
         if diagnostics is not None:

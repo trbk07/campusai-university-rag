@@ -24,6 +24,7 @@ class EvidenceRecord:
     metadata_tokens: tuple[str, ...] = ()
     effective_date: str | None = None
     numeric_cell_policy: str | None = None
+    table_cell_lineage: dict | None = None
 
     @classmethod
     def from_result(cls, result: RetrievalResult) -> "EvidenceRecord":
@@ -48,7 +49,7 @@ class EvidenceRecord:
                    result.content, result.content_type, metadata.get("table_id"), metadata.get("source_hash"),
                    str(metadata.get("source_name", "")), tuple(metadata.get("heading_path", [])),
                    metadata.get("version"), metadata_values, metadata.get("effective_date"),
-                   metadata.get('numeric_cell_policy'))
+                   metadata.get('numeric_cell_policy'),metadata.get('table_cell_lineage'))
 
 
 class EvidenceRegistry:

@@ -91,6 +91,9 @@ def normalize_retrieval_query(text: str) -> str:
     for pattern, expansion in academic_aliases:
         if re.search(pattern, folded):
             aliases.append(expansion)
+    from .recognition_age import expansion as recognition_age_expansion
+    if recognition_age := recognition_age_expansion(original):
+        aliases.append(recognition_age)
     # Vietnamese "ai" asks who; accent folding also turns consent/payment
     # words into "dong". Expand only explicit technical/closing contexts.
     if (re.search(r'(?<!\w)AI(?!\w)',value)

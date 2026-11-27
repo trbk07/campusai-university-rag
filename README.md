@@ -20,9 +20,34 @@ and representative quality evaluation remain in progress. See the
 [quality overview](docs/PROJECT_OVERVIEW.md) and [roadmap](plan.md) for measured
 results, limitations, and remaining work.
 
-[Capabilities](#capabilities) · [Quick start](#quick-start-windows) ·
+[Web demo](#sử-dụng-web-app) · [Capabilities](#capabilities) · [Quick start](#quick-start-windows) ·
 [Architecture](#how-it-works) · [Docker](#docker) ·
 [Development](#development) · [Documentation](#documentation)
+
+## Sử dụng web app
+
+Luồng sử dụng thực tế: **tải PDF → chọn nguồn → đặt câu hỏi → mở trích dẫn**.
+
+![CampusAI tải PDF, nhập câu hỏi và hiển thị câu trả lời có nguồn](docs/images/campusai-demo.gif)
+
+**1. Tải PDF và chọn nguồn.** Sau khi khởi động app theo hướng dẫn bên dưới,
+mở [http://127.0.0.1:8000](http://127.0.0.1:8000). Nhấn **Tải tài liệu mới**,
+chọn PDF và chờ xử lý. Có thể tải tối đa 5 file mỗi lượt. Trong **Tài liệu của tôi**,
+chọn những tài liệu bạn muốn hỏi; nguồn đã chọn xuất hiện cạnh ô chat.
+
+![PDF đã được tải và chọn làm nguồn cho cuộc trò chuyện](docs/images/campusai-upload.png)
+
+**2. Đặt câu hỏi.** Chọn ngôn ngữ, nhập câu hỏi vào ô chat rồi nhấn nút gửi.
+Có thể hỏi tiếp trong cùng cuộc trò chuyện; dùng **Cuộc trò chuyện mới** khi đổi chủ đề.
+
+**3. Kiểm tra câu trả lời.** Nhấn số nguồn bên dưới câu trả lời để xem tên PDF,
+trang và đoạn trích trong khung **Nguồn tham khảo**. Mở trang nguồn để đối chiếu
+nội dung gốc. Khi app báo thiếu bằng chứng, kiểm tra lại tài liệu đã chọn hoặc làm rõ câu hỏi.
+
+![Câu trả lời kèm mã biểu mẫu và trích dẫn đúng trang tài liệu](docs/images/campusai-answer.png)
+
+GIF và ảnh được lấy từ phiên web app thật, dùng PDF tổng hợp để minh họa thao tác.
+Đây là minh họa sử dụng, không phải kết quả benchmark hay cam kết độ chính xác cho mọi PDF.
 
 ## Capabilities
 
@@ -34,7 +59,7 @@ results, limitations, and remaining work.
 | Multi-document reasoning | Compare source-specific rules while keeping citations and supported values attached to their documents. |
 | Conversation context | Carry the topic into follow-up questions and resolve source changes; request clarification when the intended source is unclear. |
 | Grounding | Check claims, citations, numeric values, and supported conditions before presenting an answer. Explain insufficient evidence rather than infer an unsupported fact. |
-| Provider management | Automatically rotate across configured independent Gemini projects, or use one project when only one credential is configured. Quota and cooldown state persist locally. |
+| Provider management | Gemini works with one key or configured independent projects. Add Groq/OpenRouter keys to enable free-provider routing with bounded fallback, shared quota accounting and persistent cooldowns. |
 
 There is no fixed 100-question session limit. Available provider quota,
 cooldowns, document coverage, and workload determine how many requests can be
@@ -79,6 +104,11 @@ configured projects; adjust its bindings when using a different count. Set
 `CAMPUSAI_LLM_CONFIG` only if you want to explicitly override profile selection.
 See the [multi-project setup](docs/operations/local-install.md)
 for credential-file support and quota behavior.
+
+To enable free-provider routing, optionally add `GROQ_API_KEY` and
+`OPENROUTER_API_KEY` to the same backend `.env` and restart the app.
+Use free accounts; see [provider setup and remaining limits](docs/MULTI_PROVIDER.md).
+Keep all keys out of screenshots, frontend code and Git.
 
 ### 3. Install local model assets
 

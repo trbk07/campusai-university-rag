@@ -1,7 +1,7 @@
 import {$, esc, icon, pdfIcon, state, events, notify, toast} from '../scripts/shared.js';
 import {post, postQuery, errorText} from '../scripts/api.js';
 import {readySelected, preview, hasPendingAttachments} from './documents.js';
-import {excerptFallback, excerptSources, excerptBody, excerptCopy} from './excerpts.js';
+import {excerptFallback, excerptSources, excerptBody, excerptCopy, providerRetryUntil} from './excerpts.js';
 
 let messages = [], activeSources = null, epoch = 0;
 const topicMemory = new Map();
@@ -127,6 +127,10 @@ function updateComposer() {
 function updateWait() {
   clearTimeout(waitTimer);
   updateComposer();
+  document.querySelectorAll('[data-provider-wait]').forEach(notice => {
+    const seconds = Math.max(0,Math.ceil((Number(notice.dataset.providerWait)-Date.now())/1000));
+    notice.textContent = seconds > 0 ? ` Có thể thử lại sau ${seconds} giây. App không tự gửi lại câu hỏi.` : ' Đã hết thời gian chờ. App không tự gửi lại câu hỏi.';
+  });
   document.querySelectorAll('[data-retry]').forEach(button => {
     const message = messages[Number(button.dataset.retry)];
     const seconds = Math.max(0,Math.ceil(((message?.retryUntil || 0)-Date.now())/1000));
@@ -165,6 +169,9 @@ async function send(question, docIds = readySelected().map(doc => doc.doc_id), l
     $('#query-status').textContent = '';
     if (answer.abstained) { answer.citations = []; answer.claims = []; }
     const fallback = excerptFallback(response);
+    const retryUntil = providerRetryUntil(response.provider_status);
+    providerWaitUntil = Math.max(providerWaitUntil,retryUntil);
+    if (fallback) fallback.retryUntil = retryUntil;
     if (fallback || response.partial) userMessage.failed = true;
     const message = {role:'assistant',answer,fallback,question,docIds:[...docIds],language,coverage:response.source_coverage,failed:!!response.partial,scopeKey,responseId:response.responseId,time:new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})};
     messages.push(message);
@@ -172,8 +179,7 @@ async function send(question, docIds = readySelected().map(doc => doc.doc_id), l
   } catch (error) {
     userMessage.failed = true;
     if (generation === epoch) $('#query-status').textContent = '';
-    if (['provider_overloaded','provider_rate_limited','provider_busy'].includes(error.code) && error.retryAfterSeconds)
-      providerWaitUntil = Math.max(providerWaitUntil,Date.now()+error.retryAfterSeconds*1000);
+    providerWaitUntil = Math.max(providerWaitUntil,providerRetryUntil({error_code:error.code,retry_after_seconds:error.retryAfterSeconds}));
     if (generation === epoch) messages.push({role:'assistant',error:errorText(error),question,docIds,language,
       retryUntil:Date.now()+(error.retryAfterSeconds || 0)*1000});
   } finally {

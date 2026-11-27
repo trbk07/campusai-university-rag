@@ -8,6 +8,7 @@ llm:
   independent_projects: true
   project_quota_failover: true
   project_overload_failover: true
+  project_timeout_failover: true
   project_failover_window_seconds: 10
   local_key_names:
     GEMINI_API_KEY: key_1

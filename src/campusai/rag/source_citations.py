@@ -159,7 +159,50 @@ def relocate_literal_page_references(payload, results):
                       if isinstance(c, dict) else c for c in citations]}
 
 
+def _claim_spans(source, text):
+    """Locate a whole literal clause, with a unique diacritic-only fallback.
+
+    This selects original text; it does not prove or rewrite the claim. Keep
+    punctuation, values, operators and every word, including negation. An
+    accent collision cannot choose between differently named source objects.
+    """
+    pattern=r'\s+'.join(re.escape(part) for part in
+        ' '.join(unicodedata.normalize('NFC',text).split()).split())
+    if not pattern:return []
+    exact=[m.span() for m in re.finditer(pattern,source,re.I)]
+    if exact:return exact
+    from .footnotes import _fold_with_offsets
+    view,offsets=_fold_with_offsets(source)
+    needle,_=_fold_with_offsets(unicodedata.normalize('NFC',text))
+    pattern=r'\s+'.join(re.escape(part) for part in needle.split())
+    matches=list(re.finditer(pattern,view))
+    if len(matches)!=1:return []
+    m=matches[0]
+    return [(offsets[m.start()],offsets[m.end()-1]+1)]
+
+
+def source_quote_anchor(result, claims, quote):
+    """Literal support inside a wider quote that retains governing context."""
+    texts=[c['text'] for c in claims if isinstance(c,dict) and isinstance(c.get('text'),str)
+        and result.chunk_id in c.get('citation_ids',[])]
+    if result.content_type!='text' or not texts:return None
+    matches=[_claim_spans(quote,text) for text in texts]
+    if any(len(spans)!=1 for spans in matches):
+        from .paraphrase_anchors import material_page_anchor
+        return material_page_anchor(result,claims,quote)
+    start=min(spans[0][0] for spans in matches);end=max(spans[0][1] for spans in matches)
+    return quote[start:end]
+
+
 def source_quote(result, claims, question=''):
+    quote=_source_quote(result,claims,question)
+    if quote is not None and result.content_type=='table':
+        from .table_category import expand_quote
+        return expand_quote(result,quote,question) or quote
+    return quote
+
+
+def _source_quote(result, claims, question=''):
     texts = [c['text'] for c in claims if isinstance(c, dict) and isinstance(c.get('text'), str)
              and result.chunk_id in c.get('citation_ids', [])]
     if not texts:
@@ -185,7 +228,17 @@ def source_quote(result, claims, question=''):
         headers = table.get('headers', [])
         if not isinstance(headers, list) or any(not isinstance(header, str) for header in headers):
             return None
+        from .prose_headers import quote as prose_header_quote
+        applicable,quote=prose_header_quote(table,texts)
+        if applicable:return quote
+        from .vertical_table_projection import projection_quote as vertical_quote
+        applicable,quote=vertical_quote(result,texts,question)
+        if applicable:return quote
         from .grade_ranges import column_quote
+        from .table_projection import projection_quote
+        projected, quote = projection_quote(body, texts, question)
+        if projected:
+            return quote
         converted = column_quote(body, texts, question)
         if converted is not None:
             return converted
@@ -291,6 +344,7 @@ def source_quote(result, claims, question=''):
         # Bind a visible row to its physical semester scope when the PDF
         # provides one. Keep row boundaries in JSON; never paraphrase cells.
         scope = result.metadata.get('table_scope')
+        markers = []
         selected_scopes = {scopes[i][0] for i in selected if i in scopes}
         if scopes and len(selected_scopes) == 1 and len(selected & scopes.keys()) == len(selected):
             start = next(iter(selected_scopes))
@@ -304,7 +358,6 @@ def source_quote(result, claims, question=''):
         elif scope and result.metadata.get('table_scope_provenance') == 'explicit_pdf_marker':
             quote = json.dumps({'scope': str(scope), 'headers': headers, 'rows': ordered}, ensure_ascii=False)
         else:
-            markers = []
             for index, row in enumerate(rows):
                 text = ' '.join(cell for cell in row if cell.strip()).strip()
                 match = re.fullmatch(r'(?i)semester\s+(\d+)', text)
@@ -329,6 +382,16 @@ def source_quote(result, claims, question=''):
                     quote = json.dumps(ordered[0] if len(ordered) == 1 else ordered, ensure_ascii=False)
             else:
                 quote = json.dumps(ordered[0] if len(ordered) == 1 else ordered, ensure_ascii=False)
+        # Grade mappings need their original column labels as well as the
+        # selected row. Otherwise a verified scale label in the answer looks
+        # like a new unsupported output number after row-only projection.
+        from .grade_ranges import header_scales,requested_scales,requested_grade_ranges_supported
+        if header_scales(headers) & requested_scales(question) and not scope and not markers:
+            quote=json.dumps({'headers':headers,'rows':ordered},ensure_ascii=False)
+            from .grade_statements import literal_rows_supported
+            literal=literal_rows_supported(texts,quote,question)
+            if literal is False:return None
+            if literal is None and not requested_grade_ranges_supported(' '.join(texts),[quote],question):return None
         # Preserve every selected whole row or reject; never drop a claim's
         # evidence or stitch cells together to fit the public quote limit.
         return quote if len(quote) <= 1200 else None
@@ -337,26 +400,29 @@ def source_quote(result, claims, question=''):
     # hide the actual supporting condition from the public citation.
     compact=lambda value:' '.join(unicodedata.normalize('NFC',value).split())
     source=unicodedata.normalize('NFC',body)
+    from .subsection_citations import repeated_scope_quote
+    scoped,quote=repeated_scope_quote(source,texts,question,_claim_spans,attached_exception_end)
+    if scoped:return quote
     boundaries=list(re.finditer(r'[.!?](?:\s+|$)',source))
     question_ids = set(re.findall(r'\b[A-Z][A-Z0-9]{1,11}\b', question))
-    def sentence_bounds(match):
-        left=max((m.end() for m in boundaries if m.end()<=match.start()),default=0)
-        right=next((m.end() for m in boundaries if m.end()>=match.end()),len(source))
+    def sentence_bounds(span):
+        left=max((m.end() for m in boundaries if m.end()<=span[0]),default=0)
+        right=next((m.end() for m in boundaries if m.end()>=span[1]),len(source))
         right=attached_exception_end(source,right,source[left:right])
         return left,right
     matches=[]
     for text in texts:
-        candidates=list(re.finditer(r'\s+'.join(re.escape(part) for part in compact(text).split()),source,re.I))
+        candidates=_claim_spans(source,text)
         # Repeated clauses can describe different entities in the same chunk.
         # Prefer the occurrence whose own source sentence names the requested
         # identifier; a SAT question must not quote an identical HSA condition.
-        def occurrence_rank(match):
-            left,right=sentence_bounds(match)
+        def occurrence_rank(span):
+            left,right=sentence_bounds(span)
             present=set(re.findall(r'\b[A-Z][A-Z0-9]{1,11}\b',source[left:right]))
-            return len(question_ids & present),-match.start()
+            return len(question_ids & present),-span[0]
         matches.append(max(candidates,key=occurrence_rank) if candidates else None)
     if all(matches):
-        start=min(m.start() for m in matches);end=max(m.end() for m in matches)
+        start=min(m[0] for m in matches);end=max(m[1] for m in matches)
         left=max((m.end() for m in boundaries if m.end()<=start),default=0)
         right=next((m.end() for m in boundaries if m.end()>=end),len(source))
         original_right=right
@@ -368,6 +434,11 @@ def source_quote(result, claims, question=''):
         if headings and not source[headings[-1].end():left].strip():
             if right - headings[-1].start() <= 1200:
                 left = headings[-1].start()
+        from .source_list_context import governing_list_start
+        parent=governing_list_start(source,left)
+        if parent is not None:
+            if right-parent>1200:return None
+            left=parent
         quote=source[left:right].strip()
         if len(quote)>1200:
             if right>original_right:return None  # Never drop the discovered exception to fit.

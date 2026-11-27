@@ -1,0 +1,24 @@
+{
+  "tests": {
+    "pass": 3254,
+    "fail": 0
+  },
+  "identifier_regression_before": {
+    "pass": 4,
+    "fail": 2
+  },
+  "identifier_regression_after": {
+    "pass": 6,
+    "fail": 0
+  },
+  "actual_web_functional_pass": true,
+  "not_full_accuracy": true,
+  "latency_seconds": 2.021717800000033,
+  "ui_frame_p95_ms": 16.700000000000728,
+  "recording_fps": 15,
+  "actual_sampled_fps": 10.59251808791482,
+  "encoded_frames": 126,
+  "decoded_frames": 126,
+  "browser_errors": 0,
+  "goal": "OPEN"
+}

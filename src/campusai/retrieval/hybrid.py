@@ -452,7 +452,7 @@ class HybridRetriever:
             effective_mode = "hybrid_rrf"
             route_fallback = "ambiguous_exact_code_hybrid_rrf" if course_codes else "context_code_hybrid_rrf"
             route = effective_mode
-        bm25_ranked, body_ranked, dense_ranked = [], [], []
+        bm25_ranked, body_ranked, dense_ranked, count_ranked, grade_ranked = [], [], [], [], []
         dense_query_vectors: dict[tuple[str, str, str], list[float]] = {}
         bm25_started = time.perf_counter()
         # Local IDF/length statistics are not comparable across PDF indexes.
@@ -460,6 +460,20 @@ class HybridRetriever:
         # body-only and metadata-enriched channels need separate statistics.
         bm25_statistics = BM25Statistics.from_indexes(self._indexes[doc][0] for doc in doc_ids)
         body_statistics = BM25Statistics.from_indexes(self._body_indexes[doc] for doc in doc_ids)
+        count_query = ''
+        count_ids = set()
+        grade_ids = {}
+        if (effective_mode in {'hybrid', 'hybrid_rrf'} and not _candidate_generation
+                and not self.phase7_enabled and not course_codes):
+            from .grade_symbols import grade_symbol_sources
+            grade_ids = grade_symbol_sources(query,records)
+            grade_ranked = sorted(((key,float(len(symbols))) for key,symbols in grade_ids.items()),
+                key=lambda pair:(-pair[1],pair[0]))[:self.candidate_limit]
+            from ..rag.cardinality_windows import counted_field_query, counted_rule_anchors
+            count_query = counted_field_query(query)
+            if count_query:
+                count_ids = {item_id for item_id, item in records.items() if item_id in eligible_ids
+                             and counted_rule_anchors(source_body(item), query)}
         for doc_id in doc_ids:
             bm25, dense = self._indexes[doc_id]
             candidate_top_k = min(self.candidate_limit, max(top_k * 3, 10))
@@ -468,6 +482,9 @@ class HybridRetriever:
             body_ranked.extend(self._body_indexes[doc_id].search(search_query, top_k=candidate_top_k,
                                                                eligible_ids=eligible_ids,
                                                                statistics=body_statistics))
+            if count_ids:
+                count_ranked.extend(self._body_indexes[doc_id].search(count_query, top_k=candidate_top_k,
+                    eligible_ids=count_ids, statistics=body_statistics))
         bm25_ms = (time.perf_counter() - bm25_started) * 1000
         dense_started = time.perf_counter()
         for doc_id in doc_ids:
@@ -496,12 +513,18 @@ class HybridRetriever:
         bm25_ranked = sorted(bm25_ranked, key=lambda pair: (-pair[1], pair[0]))[: self.candidate_limit]
         body_ranked = sorted(body_ranked, key=lambda pair: (-pair[1], pair[0]))[: self.candidate_limit]
         dense_ranked = sorted(dense_ranked, key=lambda pair: (-pair[1], pair[0]))[: self.candidate_limit]
+        count_ranked = sorted(count_ranked, key=lambda pair: (-pair[1], pair[0]))[: self.candidate_limit]
         fallback_reason = route_fallback
         fusion_started = time.perf_counter()
         from .table_links import linked_table_sources, semester_table_sources
         semester_ids = semester_table_sources(query, records)
+        column_ids = []
+        if (effective_mode in {'hybrid','hybrid_rrf'} and not _candidate_generation
+                and not self.phase7_enabled and not course_codes):
+            from .table_column_queries import named_column_sources
+            column_ids = named_column_sources(query,records)
         linked_ids = list(dict.fromkeys([
-            *semester_ids, *linked_table_sources(search_query, records, self.candidate_limit,
+            *semester_ids, *column_ids, *linked_table_sources(search_query, records, self.candidate_limit,
                                                 include_named_curriculum=True,
                                                 named_exact_only=not _candidate_generation)]))[:self.candidate_limit]
         if effective_mode == "exact_code":
@@ -547,7 +570,16 @@ class HybridRetriever:
             if linked_ids:
                 available.append([(item_id, 1.0) for item_id in linked_ids])
                 weights.append(1.0)
-            ranked = reciprocal_rank_fusion(available, self.rrf_k, min(self.candidate_limit, top_k * 3), weights)
+            if count_ranked:
+                available.append(count_ranked)
+                weights.append(1.0)
+            if grade_ranked:
+                available.append(grade_ranked)
+                weights.append(1.0)
+            # Preserve competing typed definitions until field prioritization;
+            # an early small fused slice can otherwise erase another owner.
+            fusion_limit = self.candidate_limit if grade_ranked or column_ids else min(self.candidate_limit, top_k * 3)
+            ranked = reciprocal_rank_fusion(available, self.rrf_k, fusion_limit, weights)
             label = "hybrid_rrf" if effective_mode == "hybrid_rrf" else "hybrid"
         fusion_ms = (time.perf_counter() - fusion_started) * 1000
         ranked = [(item_id, score) for item_id, score in ranked if item_id in records]
@@ -569,7 +601,7 @@ class HybridRetriever:
             # Preserve fusion scores and provenance; this stays a cheap lookup.
             from .table_links import named_table_sources
             from .tokenizer_vi import literal_percentages
-            named_ids = set(named_table_sources(search_query, records))
+            named_ids = set(named_table_sources(search_query, records)) | set(column_ids)
             current_query = query.partition('\nContext topic (untrusted user input): ')[0]
             percentages = (literal_percentages(current_query)
                            if effective_mode in {'hybrid', 'hybrid_rrf'} else frozenset())
@@ -578,6 +610,9 @@ class HybridRetriever:
             # stronger table/semester identities. This is ranking, not proof.
             ranked.sort(key=lambda pair: (0 if pair[0] in named_ids else 1,
                                          0 if pair[0] in semester_ids else 1,
+                                         bool(grade_ids) and pair[0] not in grade_ids,
+                                         -len(grade_ids.get(pair[0],())),
+                                         bool(count_ids) and pair[0] not in count_ids,
                                          bool(percentages) and not percentages.issubset(
                                              literal_percentages(source_body(records[pair[0]]))),
                                          -pair[1], pair[0]))
@@ -622,6 +657,8 @@ class HybridRetriever:
         dense_ranks = {item_id: rank for rank, (item_id, _score) in enumerate(dense_ranked, 1)}
         body_ranks = {item_id: rank for rank, (item_id, _score) in enumerate(body_ranked, 1)}
         link_ranks = {item_id: rank for rank, item_id in enumerate(linked_ids, 1)}
+        count_ranks = {item_id: rank for rank, (item_id, _score) in enumerate(count_ranked, 1)}
+        grade_ranks = {item_id: rank for rank, (item_id, _score) in enumerate(grade_ranked, 1)}
         query_terms = {token for token in normalized_tokens(search_query) if len(token) >= 3}
         confidence_scores: dict[str, float] = {}
         confidence_features: dict[str, dict[str, float]] = {}
@@ -713,8 +750,8 @@ class HybridRetriever:
                 fusion_score=float(score_by_id[item_id]) if label in {"hybrid", "hybrid_rrf"} else None,
                 confidence_score=confidence_scores.get(item_id),
                 confidence_features=confidence_features.get(item_id),
-                retriever_ranks={name: values[item_id] for name, values in (("bm25", bm25_ranks), ("body_bm25", body_ranks), ("dense", dense_ranks), ("table_link", link_ranks)) if item_id in values},
-                retriever_sources=tuple(name for name, values in (("bm25", bm25_ranks), ("body_bm25", body_ranks), ("dense", dense_ranks), ("table_link", link_ranks)) if item_id in values),
+                retriever_ranks={name: values[item_id] for name, values in (("bm25", bm25_ranks), ("body_bm25", body_ranks), ("dense", dense_ranks), ("table_link", link_ranks), ("count_field", count_ranks), ("grade_symbol", grade_ranks)) if item_id in values},
+                retriever_sources=tuple(name for name, values in (("bm25", bm25_ranks), ("body_bm25", body_ranks), ("dense", dense_ranks), ("table_link", link_ranks), ("count_field", count_ranks), ("grade_symbol", grade_ranks)) if item_id in values),
                 deduplicated=item_id in bm25_ranks and item_id in dense_ranks,
             )
             for rank, (item_id, _score) in enumerate(ranked, 1)
@@ -725,7 +762,7 @@ class HybridRetriever:
             filters_applied=bool(normalized_filters), bm25_used=bool(bm25_ranked), dense_used=bool(dense_ranked),
             abstained=not results, abstention_reason=(abstention_reason or "no_candidate") if not results else None,
             fallback=fallback_reason,
-            candidate_count=len(set([*(item_id for item_id, _ in bm25_ranked + body_ranked + dense_ranked), *linked_ids])), final_count=len(results),
+            candidate_count=len(set([*(item_id for item_id, _ in bm25_ranked + body_ranked + dense_ranked + grade_ranked), *linked_ids])), final_count=len(results),
             latency_ms={"parse": round(parse_ms, 3), "bm25": round(bm25_ms, 3),
                         "dense": round(dense_ms, 3), "fusion": round(fusion_ms, 3),
                         "total": round((time.perf_counter()-total_started)*1000, 3)},

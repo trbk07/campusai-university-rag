@@ -197,7 +197,7 @@ def _sleep_backoff(attempt: int, retry_after: float | None = None) -> None:
 
 def _request_json(request, timeout: int, limiter, max_retries: int, *, retry_only_503=False,
                   retry_min_wait_seconds=30.0, retry_max_wait_seconds=60.0,
-                  response_reader=None) -> dict:
+                  response_reader=None, response_observer=None) -> dict:
     """Issue a bounded retry request and classify provider failures."""
 
     transient = {408, 429, 500, 502, 503, 504}
@@ -211,6 +211,7 @@ def _request_json(request, timeout: int, limiter, max_retries: int, *, retry_onl
     for attempt in range(max_retries + 1):
         try:
             with transport(request, timeout=timeout) as response:
+                if response_observer is not None:response_observer(response.headers)
                 data = response_reader(response) if response_reader else json.load(response)
                 if not isinstance(data, dict):
                     raise LLMResponseError("provider response must be a JSON object")
@@ -452,12 +453,15 @@ class OpenAICompatibleClient:
                 headers={
                     "Content-Type": "application/json",
                     "Authorization": f"Bearer {self.api_key}",
+                    "User-Agent": "CampusAI/0.1",
+                    "Accept": "text/event-stream" if stream is not None else "application/json",
                 },
             )
             data = _request_json(request, self.timeout, self.limiter, self.max_retries,
                                  retry_only_503=self.retry_only_503,
                                  retry_min_wait_seconds=self.retry_min_wait_seconds,
                                  retry_max_wait_seconds=self.retry_max_wait_seconds,
+                                 **({'response_observer':self.observe_headers} if callable(getattr(self,'observe_headers',None)) else {}),
                                  **({'response_reader': lambda response: read_openai_stream(response, stream, self.timeout)}
                                     if stream is not None else {}))
             try:
@@ -543,6 +547,7 @@ class GeminiClient(OpenAICompatibleClient):
         project_router=None,
         project_quota_failover: bool = False,
         project_overload_failover: bool = False,
+        project_timeout_failover: bool = False,
         project_failover_window_seconds: float = 10.0,
         **kwargs: Any,
     ) -> None:
@@ -590,6 +595,9 @@ class GeminiClient(OpenAICompatibleClient):
                 or not 0 < project_failover_window_seconds <= 30):
             raise ValueError('project failover window must be finite and between 0 and 30 seconds')
         self.project_overload_failover = project_overload_failover
+        if type(project_timeout_failover) is not bool or (project_timeout_failover and project_router is None):
+            raise ValueError('project timeout failover requires explicit independent project routing')
+        self.project_timeout_failover = project_timeout_failover
         self.project_failover_window_seconds = project_failover_window_seconds
         self.overload_circuit = (OverloadCircuit(overload_circuit_path, _safe_endpoint(endpoint))
                                  if overload_circuit_path else None)
@@ -619,28 +627,34 @@ class GeminiClient(OpenAICompatibleClient):
 
     def _send(self, request, *, token_budget=None, stream=None):
         excluded = set()
-        deadline = time.monotonic() + self.project_failover_window_seconds
+        deadline = None
+        bounded_failover = self.project_overload_failover or self.project_timeout_failover
         while True:
             try:
                 return self._send_once(request, token_budget=token_budget, stream=stream, excluded=excluded,
-                    recovery_deadline=deadline if excluded and self.project_overload_failover else None)
+                    recovery_deadline=deadline if excluded and bounded_failover else None)
             except LLMError as error:
                 cause = error.__cause__
                 reference = getattr(error, 'project_reference', None)
-                # A failed HTTP response can move to a different authorized
-                # project once. Never replay auth errors, malformed output,
-                # timeouts, or a stream that has already produced text.
+                transport_timeout = (self.project_timeout_failover and isinstance(error, LLMProviderError)
+                    and getattr(error, 'transport_attempted', False)
+                    and (isinstance(cause, TimeoutError) or isinstance(cause, urllib.error.URLError)
+                         and isinstance(cause.reason, TimeoutError)))
                 eligible = (isinstance(cause, urllib.error.HTTPError) and (
                     cause.code == 429 and self.project_quota_failover
-                    or cause.code == 503 and self.project_overload_failover))
+                    or cause.code == 503 and self.project_overload_failover)) or transport_timeout
                 partial_stream = (stream is not None and (stream.cancelled()
                     or any(call.get('text_characters', 0) for call in stream.calls)))
                 if (not eligible or not reference or partial_stream
                         or getattr(error, 'shared_provider_cooldown', False)):
                     raise
                 excluded.add(reference)
+                # The recovery window starts at the first eligible failure,
+                # not while the initial request is still being processed.
+                if deadline is None:
+                    deadline = time.monotonic() + self.project_failover_window_seconds
                 if (len(excluded) >= self.project_router.project_count
-                        or self.project_overload_failover and time.monotonic() >= deadline):
+                        or bounded_failover and time.monotonic() >= deadline):
                     raise
 
     def _send_once(self, request, *, token_budget=None, stream=None, excluded=(), recovery_deadline=None):
@@ -691,8 +705,10 @@ class GeminiClient(OpenAICompatibleClient):
             elif self.limiter is not None:
                 self.limiter.wait()
             check_admission()
-            request_timeout = (min(self.timeout, max(.001, recovery_deadline - time.monotonic()))
-                if recovery_deadline is not None else self.timeout)
+            # The recovery deadline bounds admission of alternate projects.
+            # Once admitted, give that request its configured socket timeout;
+            # quota waits must not silently reduce a 60s call to a few seconds.
+            request_timeout = self.timeout
             reader = None
             if stream is not None:
                 from .streaming import read_gemini_stream
@@ -733,6 +749,11 @@ class GeminiClient(OpenAICompatibleClient):
         except (sqlite3.Error, QuotaStateError):
             raise LLMProviderError("provider admission state unavailable; request stopped") from None
         except LLMError as error:
+            error.transport_attempted = attempted
+            if attempted:
+                from .failures import public_provider_failure
+                failure_code = public_provider_failure(error)['error_code']
+                record_stage(operation + '_failure.' + failure_code, 0.)
             if project is not None:
                 error.project_reference = project.reference
             cause = error.__cause__

@@ -6,7 +6,7 @@ import re
 import unicodedata
 from datetime import datetime
 
-METADATA_VERSION = 'source-labelled-v3-field-provenance'
+METADATA_VERSION = 'source-labelled-v6-wrapped-issuer'
 
 _FIELD_LABELS = {
     'institution': r'institution|university|school|trường(?:[ \t]+đại[ \t]+học)?|đơn vị',
@@ -35,19 +35,47 @@ def _labelled_value(labels: str, text: str, value_pattern: str = r'[^\n,;]+', *,
 
 
 def _institution_name(text: str) -> str | None:
+    # OCR may join the school's left-hand header and the opposing civil motto
+    # into one line. Only the complete dashed motto establishes this boundary;
+    # a university legitimately named "Độc Lập" must keep its name intact.
+    motto=(r'\b(?:độc|doc)[ \t]+(?:lập|lap)[ \t]*[-–—][ \t]*'
+           r'(?:tự|tu)[ \t]+do[ \t]*[-–—][ \t]*(?:hạnh|hanh)[ \t]+(?:phúc|phuc)\b[^\r\n]*')
+    text=re.sub(motto,lambda m:' '*len(m[0]),text,flags=re.I)
+    text=re.sub(
+        r'^[ \t]*(?:đơn vị(?: tính)?|don vi(?: tinh)?)[ \t]*:[ \t]*'
+        r'(?:(?:nghìn|ngàn|triệu|tỷ|nghin|ngan|trieu|ty)[ \t]+)?'
+        r'(?:đồng|dong|vnđ|vnd|usd|eur)(?:[ \t]*/[ \t]*[^\r\n]+)?[ \t]*$',
+        lambda m:' '*len(m[0]),text,flags=re.I|re.M)
     labelled = _labelled_value(
         r'institution|university|school|trường(?:[ \t]+đại[ \t]+học)?|đơn vị', text)
     if labelled:
         return labelled
+    from ..retrieval.institution_scope import wrapped_member_issuer
+    handled,issuer=wrapped_member_issuer(text.splitlines())
+    if handled:return issuer[1] if issuer is not None else None
     # Prefer a literal header name. Capitalized name words stop before a
     # lowercase prose predicate; no acronym-to-school dictionary is used.
     word = r'[A-ZÀ-ỸĐ][\wÀ-ỹ.-]*'
-    prefix = r'(?i:trường[ \t]+(?:đại[ \t]+học|đh[A-ZĐ]*)|đại[ \t]+học|học[ \t]+viện)'
-    pattern = r'(?<!\w)(' + prefix + r'(?:[ \t]+' + word + r'){1,14})'
+    prefix = (r'(?i:(?:trường|truong)[ \t]+(?:(?:đại|dai)[ \t]+(?:học|hoc)|[đd]h[A-ZĐ]*)'
+              r'|(?:đại|dai)[ \t]+(?:học|hoc)|(?:học|hoc)[ \t]+(?:viện|vien))')
+    pattern = r'(?<!\w)(' + prefix + r'(?:[ \t]+' + word + r'){1,14}(?:[ \t]+\d+(?!\w))?)'
     matches = list(re.finditer(pattern, text))
     headers = [m[1] for m in matches if not text[text.rfind('\n', 0, m.start())+1:m.start()].strip()]
     if headers:
-        return headers[0].strip()
+        first=headers[0].strip();base=_fold(first)
+        # Never reconstruct a wrapped location from prose or a filename. A
+        # complete owner heading can supply its own literal longer name, but
+        # competing extensions or names mentioned in prose cannot choose one.
+        owners={}
+        for match in matches:
+            line_start=text.rfind('\n',0,match.start())+1
+            line_end=text.find('\n',match.end())
+            before=text[line_start:match.start()]
+            after=text[match.end():line_end if line_end>=0 else len(text)]
+            if (_fold(match[1]).startswith(base+' ') and _fold(before).strip()=='hieu truong'
+                    and not after.strip(' \t\r.:;')):
+                owners.setdefault(_fold(match[1]),match[1].strip())
+        return next(iter(owners.values())) if len(owners)==1 else first
     if matches:
         return matches[0][1].strip()
     english = re.search(r'^([A-Z][\w.-]*(?:[ \t]+[A-Z][\w.-]*){0,6}[ \t]+'
@@ -353,7 +381,7 @@ def detect_metadata(text: str) -> dict:
         }
     temporal_dates = _temporal_date_fields(text)
     temporal_block = {"schema_version": 1, "dates": temporal_dates}
-    cohorts = re.finditer(r'(?:áp dụng|applies).{0,90}?(?:từ\s+khóa(?:\s+tuyển\s+sinh)?(?:\s+năm)?|(?:các\s+)?khóa\s+tuyển\s+sinh\s+từ\s+năm|from\s+(?:cohort|intake))\s*(?:QH[-\s]*)?((?:19|20|21)\d{2})', text, re.I | re.S)
+    cohorts = re.finditer(r'(?:áp dụng|applies).{0,90}?(?:từ\s+khóa(?:\s+tuyển\s+sinh)?(?:\s+năm)?|(?:các\s+)?khóa\s+tuyển\s+sinh\s+từ\s+năm|from\s+(?:cohorts?|intakes?)|(?:intake\s+)?cohorts?\s+from)\s*(?:QH[-\s]*)?((?:19|20|21)\d{2})', text, re.I | re.S)
     cohort = next((match for match in cohorts if not re.search(
         r'\b(?:khong|chua|not|never)\s+(?:(?:duoc|con)\s+)?$',
         _fold(text[max(0,match.start()-40):match.start()])) and not re.search(

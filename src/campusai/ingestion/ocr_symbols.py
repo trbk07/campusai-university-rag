@@ -161,11 +161,11 @@ class RasterLabelVerifier:
         return [{'text':text,'confidence':float(score),'bbox':box}
                 for (text,score),box in zip(output,valid)]
 
-    def refine(self,page,text,lines):
+    def refine(self,page,text,lines,*,excluded_texts=()):
         candidates=[r for r in lines if isinstance(r.get('text'),str)
                     and _SUSPECT.match(r['text']) and _numeric_field(r['text'])
                     and _valid_box(r.get('bbox')) and len(r['text'])<=512
-                    and text.count(r['text'])==1]
+                    and text.count(r['text'])==1 and r['text'] not in excluded_texts]
         if not candidates:return text,lines,None
         audit={'policy':SYMBOL_POLICY,'status':'budget_exhausted','model_identity':None,'corrections':[]}
         selected=candidates[:min(4,self.remaining)]

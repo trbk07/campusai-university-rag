@@ -15,6 +15,33 @@ def _phrase(value: str) -> str:
     return " " + " ".join(tokenize(value.encode("ascii", "ignore").decode("ascii"))) + " "
 
 
+def _literal_phrase(value: str) -> str:
+    return " " + " ".join(tokenize(unicodedata.normalize('NFC', value))) + " "
+
+
+def _explicit_name_matches(query: str, names: list[str]) -> set[str]:
+    """Prefer source spelling; folded matching must identify a unique name.
+
+    Group by folded phrase so one exact name cannot suppress a different
+    course also explicitly requested in a comparison. Repeated rows from
+    different pages/programmes remain available; this does not choose scope.
+    """
+    literal_query, folded_query = _literal_phrase(query), _phrase(query)
+    groups: dict[str, set[str]] = {}
+    for name in names:
+        folded_name, literal_name = _phrase(name), _literal_phrase(name)
+        if folded_name.strip() and folded_name in folded_query:
+            groups.setdefault(folded_name, set()).add(literal_name)
+    matches = set()
+    for variants in groups.values():
+        exact = {name for name in variants if name in literal_query}
+        if exact:
+            matches.update(exact)
+        elif len(variants) == 1:
+            matches.update(variants)
+    return matches
+
+
 def outcome_namespace_sources(query: str, records: dict[str, dict]) -> tuple[list[str], list[str]] | None:
     """Keep explicitly requested PO/PLO labels separate using source definitions."""
     namespaces = set(re.findall(r'\b(PLO|PO)\b', query))
@@ -36,8 +63,7 @@ def outcome_namespace_sources(query: str, records: dict[str, dict]) -> tuple[lis
 
 def named_table_sources(query: str, records: dict[str, dict]) -> list[str]:
     """Find explicit subject columns containing a complete requested name."""
-    query_phrase = _phrase(query)
-    matches = []
+    rows = []
     for chunk, item in records.items():
         start = item.get("content", "").find('{"headers"')
         if start < 0:
@@ -50,10 +76,10 @@ def named_table_sources(query: str, records: dict[str, dict]) -> list[str]:
             if not isinstance(cells, list) or any(not isinstance(cell, str) for cell in cells):
                 continue
             named = _named_curriculum_row(cells, table.get("headers", []))
-            if named is not None and _phrase(" ".join(named[1])) in query_phrase:
-                matches.append(chunk)
-                break
-    return matches
+            if named is not None:
+                rows.append((chunk, " ".join(named[1])))
+    matching = _explicit_name_matches(query, [name for _, name in rows])
+    return list(dict.fromkeys(chunk for chunk, name in rows if _literal_phrase(name) in matching))
 
 
 def primary_course_tables(code: str, records: dict[str, dict]) -> set[str]:
@@ -108,8 +134,8 @@ def _named_curriculum_row(cells: list[str], headers: list[str]) -> tuple[set[str
                if " ".join(tokenize(header)) in name_headers]
     if len(columns) != 1 or columns[0] >= len(cells):
         return None
-    name = cells[columns[0]]
-    sequence = tokenize(name)
+    name = unicodedata.normalize('NFC', cells[columns[0]])
+    sequence = tokenize(unicodedata.normalize('NFC', name))
     # Section markers and totals are not subject identities.
     if (len(name.strip()) < 5 or not sequence
             or " ".join(sequence) in {"compulsory subjects", "elective subjects", "credits per semester"}
@@ -129,6 +155,11 @@ def semester_table_sources(query: str, records: dict[str, dict]) -> list[str]:
         return []
     normalized = unicodedata.normalize('NFKD', query.casefold().replace('đ', 'd'))
     folded_query = ''.join(char for char in normalized if not unicodedata.combining(char))
+    registration_policy=bool(re.search(r'\b(?:dang k[yi]|register|registration)\b',folded_query)) and not bool(
+        re.search(r'\b(?:mon nao|mon gi|hoc phan nao|hoc phan gi|nhung mon|cac mon nao|danh sach|'
+                  r'(?:which|what) (?:courses?|subjects?|modules?))\b',folded_query))
+    limits_requested=bool(re.search(r'\b(?:tin chi|tc|credits?)\b',folded_query) and
+        re.search(r'\b(?:toi da|toi thieu|gioi han|max(?:imum)?|min(?:imum)?|limits?)\b',folded_query))
     selection = re.search(r'\b(?:nhom\s+)?(?:chon|choose)\s*(\d{1,2})\s*/\s*(\d{1,2})\b',
                           folded_query)
     matches = {}
@@ -152,6 +183,13 @@ def semester_table_sources(query: str, records: dict[str, dict]) -> list[str]:
             table = json.loads(item['content'][start:])
         except (ValueError, TypeError):
             continue
+        if registration_policy:
+            headers=table.get('headers',[])
+            header_text=_phrase(' '.join(h for h in headers if isinstance(h,str))) if isinstance(headers,list) else ''
+            registration_header=bool(re.search(r'\b(?:dang k[yi]|register|registration)\b',header_text))
+            credit_limit_header=bool(limits_requested and re.search(r'\b(?:tin chi|tc|credits?)\b',header_text)
+                and re.search(r'\b(?:toi da|toi thieu|gioi han|max(?:imum)?|min(?:imum)?|limits?)\b',header_text))
+            if not registration_header and not credit_limit_header:continue
         cells = [cell for row in [table.get('headers', []), *table.get('rows', [])]
                  if isinstance(row, list) for cell in row if isinstance(cell, str)]
         present = {semester for cell in cells for semester in requested_semesters(cell)}
@@ -193,6 +231,7 @@ def linked_table_sources(query: str, records: dict[str, dict], cap: int,
                          *, include_named_curriculum: bool = False,
                          named_exact_only: bool = False) -> list[str]:
     """Use source row names/codes only, preserving actual chunk provenance."""
+    query = unicodedata.normalize('NFC', query)
     rows = []
     query_phrase = _phrase(query)
     for chunk, item in records.items():
@@ -210,10 +249,10 @@ def linked_table_sources(query: str, records: dict[str, dict], cap: int,
             for column, cell in enumerate(cells[:-1]):
                 code = re.sub(r"\s+", "", cell)
                 if re.fullmatch(r"[A-Z]{2,5}\d{3,5}[A-Z]?", code) and len(cells[column + 1]) >= 5:
-                    names = {t for t in normalized_tokens(cells[column + 1]) if len(t) >= 3}
+                    names = {t for t in normalized_tokens(unicodedata.normalize('NFC', cells[column + 1])) if len(t) >= 3}
                     codes = re.findall(r"\b[A-Z]{2,5}\s*\d{3,5}[A-Z]?\b", " ".join(cells))
                     rows.append((chunk, item, names, [re.sub(r"\s+", "", c) for c in codes],
-                                 tokenize(cells[column + 1])))
+                                 tokenize(unicodedata.normalize('NFC', cells[column + 1]))))
                     coded_row = True
             if include_named_curriculum and not coded_row:
                 named = _named_curriculum_row(cells, table.get("headers", []))
@@ -223,9 +262,16 @@ def linked_table_sources(query: str, records: dict[str, dict], cap: int,
                         rows.append((chunk, item, names, [], sequence))
     terms = set(normalized_tokens(query))
     frequencies = Counter(t for _, _, names, _, _ in rows for t in names)
-    query_sequence = " " + " ".join(tokenize(query)) + " "
+    query_sequence = _literal_phrase(query)
+    explicit_names = _explicit_name_matches(query, [" ".join(row[4]) for row in rows])
     matches = []
     for chunk, item, names, codes, sequence in rows:
+        name = " ".join(sequence)
+        # Accent folding improves recall but must not promote a rival source
+        # identity when two complete names differ only by diacritics.
+        if (_phrase(name) in query_phrase and _literal_phrase(name) not in explicit_names
+                and not any(c.casefold() in terms for c in codes[:1])):
+            continue
         overlap = names & terms
         rare_hit = any(len(t) >= 5 and frequencies[t] <= 2 for t in overlap)
         name_match = len(overlap) >= 2 and len(overlap) / max(1, len(names)) >= .25
@@ -236,7 +282,7 @@ def linked_table_sources(query: str, records: dict[str, dict], cap: int,
         # A named course phrase is more specific than separate words such as
         # "applications" or the program name elsewhere in a long question.
         for width in range(min(8, len(sequence)), 1, -1):
-            if any(" " + " ".join(sequence[i:i + width]) + " " in query_sequence
+            if any(_literal_phrase(" ".join(sequence[i:i + width])) in query_sequence
                    for i in range(len(sequence) - width + 1)):
                 score += 5 * width * width
                 break

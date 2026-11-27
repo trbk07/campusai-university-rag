@@ -207,6 +207,30 @@ def _recognize_one(path, selected, *, data_dir, scale, timeout_seconds, progress
                         or not math.isfinite(confidence) or not 0 <= confidence <= 1):
                     raise OCRUnavailable('invalid local OCR page result')
                 result = {'page': message['page'], 'text': text, 'confidence': confidence}
+                if 'grade_cell_review' in message:
+                    from .ocr_grade_cells import validate_cell_review
+                    try:
+                        if backend!='tesseract':raise ValueError('unexpected grade cell backend')
+                        result['grade_cell_review']=validate_cell_review(message['grade_cell_review'],
+                            (page_bounds or {}).get(message['page']),text)
+                    except ValueError as error:
+                        raise OCRUnavailable('invalid local grade cell result') from error
+                if 'relation_review' in message:
+                    from .ocr_relations import validate_relation_review
+                    try:
+                        if backend!='tesseract':raise ValueError('unexpected OCR relation backend')
+                        result['relation_review']=validate_relation_review(message['relation_review'],
+                            (page_bounds or {}).get(message['page']),text)
+                    except ValueError as error:
+                        raise OCRUnavailable('invalid local OCR relation result') from error
+                if 'line_review' in message:
+                    from .ocr_line_tails import validate_line_review
+                    try:
+                        if backend != 'tesseract': raise ValueError('unexpected OCR line-tail backend')
+                        result['line_review'] = validate_line_review(message['line_review'],
+                            (page_bounds or {}).get(message['page']), text)
+                    except ValueError as error:
+                        raise OCRUnavailable('invalid local OCR line-tail result') from error
                 if 'symbol_review' in message:
                     from .ocr_symbols import validate_symbol_review
                     try:

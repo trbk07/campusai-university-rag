@@ -13,21 +13,43 @@ _GENERIC = set('truong dai hoc dh vien hocvien university college institute nati
 _ACADEMIC = {'gpa','cpa','tc','ects','pdf','cntt','ielts','toefl','api','ai','ocr','llm','url','http','https'}
 _NAME_FILLERS = {'do','khac','chinh','dao','vua','tu','thac','tien','nhu','the','hop'}
 _CONTEXT = '\nContext topic (untrusted user input): '
+_LAST_SOURCE = re.compile(r'\b(?:truong (?:vua noi|vua de cap|vua nhac|vua hoi|dang hoi|do|nay)|'
+    r'(?:last mentioned|previously mentioned|that|this) (?:school|university|institution))\b')
 
 
 def _identity_text(raw,documents=()):
-    from .identity_nouns import mask_generic_institution_prefixes
-    raw = mask_generic_institution_prefixes(raw,
-        (name for doc in documents for name in institution_headers(doc.get("items", []))))
+    from .identity_nouns import mask_academic_roles, mask_generic_institution_prefixes,mask_school_predicates
+    def names():
+        return (name for doc in documents for name in institution_headers(doc.get("items", [])))
+    raw = mask_generic_institution_prefixes(raw,names())
+    raw = mask_academic_roles(raw,names())
+    raw = mask_school_predicates(raw,names())
     # User annotations and quoted technical labels are not institution names.
     # Keep the original question intact for generation/auditing.
     raw=re.sub(r'^\s*(?:\[[^\]\n]{1,60}\]\s*)+', ' ', raw)
+    # Role titles and award levels are common nouns, not school-name
+    # prefixes. This is an identity-only view; the complete original question
+    # still reaches retrieval/generation. A separately following school name
+    # remains visible ("Hiệu trưởng Trường Đại học ...").
+    raw=re.sub(r'\b(?:hiệu trưởng|hieu truong|trưởng nhóm|nhóm trưởng)\b', ' ', raw, flags=re.I)
+    raw=re.sub(r'\b(?:cấp trường|cap truong)\b', ' ', raw, flags=re.I)
+    # These lower-case predicates are explicit deictic references, not new
+    # proper school names. History resolution still requires an unambiguous
+    # prior USER choice; a following independently named school stays intact.
+    raw=re.sub(r'\b(?:[Tt]rường|[Tt]ruong)\s+(?:đang hỏi|dang hoi|vừa nhắc|vua nhac|vừa hỏi|vua hoi)\b', ' ', raw)
     if documents:
         from .source_scope import source_filename_references
         references,_unknown=source_filename_references(raw,documents)
         visible=list(raw)
         for start,end,_name,_owners in references:visible[start:end]=' '*(end-start)
         raw=''.join(visible)
+    # A relative clause describes an institution; its first word is not a
+    # new proper name. Keep the clause and any actual names it contains.
+    # Match the relative word case-sensitively so a name such as "Mà ..."
+    # is not erased. This view is used only for identity, never generation.
+    raw=re.sub(r'\b(?:[Tt]rường(?: [Đđ]ại học)?|[Đđ]ại học|'
+               r'[Uu]niversity|[Cc]ollege|[Ii]nstitute)\s+'
+               r'(?=mà\b|which\b|that\b|where\b|whose\b)', ' ', raw)
     # "trường dữ liệu" is a field, not a school named "Dữ liệu". Keep
     # proper names and explicit university prefixes intact; only ordinary
     # lower-case noun phrases are removed from institution interpretation.
@@ -36,11 +58,13 @@ def _identity_text(raw,documents=()):
         if re.search(r'\b(?:truong|dai hoc|university|college|institute)\s*$',before):
             return match[0]
         return ' source term '
-    return re.sub(r'\b(?:[Tt]rường (?:dữ liệu|thông tin|nhập liệu|bắt buộc|tùy chọn)|'
+    raw=re.sub(r'\b(?:[Tt]rường (?:dữ liệu|thông tin|nhập liệu|bắt buộc|tùy chọn)|'
                   r'[Mm]ôi trường|[Tt]hị trường|[Đđ]iện trường|[Tt]ừ trường)\b',common_noun,raw)
+    from .identity_anchors import mask_reference_tokens
+    return mask_reference_tokens(raw,documents,names())
 
 
-def _institution_label(line):
+def _institution_label(line,*,labelled=False):
     """Trim source prose predicates/role prefixes from a literal name label."""
     words=list(re.finditer(r'[^\W_]+',line))
     if not words:return ''
@@ -49,14 +73,48 @@ def _institution_label(line):
     if values[:2]==['hieu','truong']:start=2
     if values[start:start+4]==['dai','hoc','cua','truong']:start+=3
     text=' '.join(values[start:])
-    stop=re.search(r'\b(?:ban hanh|tu hao|la truong|theo nghi quyet|quy dinh|phe duyet|cung cap|duoc thanh lap|doc lap|cong hoa)\b',text)
+    stop=re.search(r'\b(?:ban hanh|tu hao|la truong|theo nghi quyet|quy dinh|phe duyet|cung cap|duoc thanh lap|ve viec|'
+                   r'doc lap tu do hanh phuc|cong hoa xa hoi chu nghia viet nam)\b',text)
+    predicate=re.search(r'\b(?:cu the la|specifically|namely|in particular)\b',text)
+    if predicate:
+        index=start+len(text[:predicate.start()].split())
+        finish=index+len(predicate[0].split())
+        if finish<len(words) and (any(words[i][0].islower() for i in range(index,finish)) or words[finish][0].islower()):
+            if stop is None or predicate.start()<stop.start():stop=predicate
     count=len(text[:stop.start()].split()) if stop else len(values)-start
     if not count:return ''
+    prefix=values[start:start+count]
+    size=(3 if prefix[:3]==['truong','dai','hoc'] else
+          2 if prefix[:2] in [['dai','hoc'],['hoc','vien']]
+               or len(prefix)>1 and prefix[0]=='truong' and prefix[1].startswith('dh') else
+          1 if prefix and prefix[0].startswith('dh') else None)
+    if size is not None:
+        if count<=size:return ''
+        # A degree-level paragraph is not a school label just because it starts
+        # with "đại học". Infer names from a proper-name opening; explicitly
+        # labelled metadata can retain lowercase source names. Do not require
+        # every word to be capitalized (e.g. "Khoa học Tự nhiên").
+        first=words[start+size][0]
+        if not labelled and values[:2]!=['hieu','truong'] and not first[0].isupper():
+            if not (first.isdigit() and count>size+1 and words[start+size+1][0][0].isupper()):return ''
     label=line[words[start].start():words[start+count-1].end()].strip()
     value=folded(label);compact=value.replace(' ','')
     if not (re.match(r'^(?:truong)?(?:daihoc|dh|hocvien)',compact)
             or re.search(r'\b(?:university|college|institute)\b',value)):
         return ''
+    if size is None and not labelled:
+        # Unlabelled English names need name-like casing as well; ordinary
+        # "university level education" text must not manufacture source aliases.
+        connectors={'of','the','and','for','in','at','a','an'}
+        kinds={'university','college','institute'}
+        named=False
+        for index in range(start,start+count):
+            token=words[index][0];folded_token=values[index]
+            if folded_token in connectors|kinds:continue
+            if folded_token=='s' and index>start and line[words[index-1].end():words[index].start()] in {"'",'’'}:continue
+            if not token[0].isupper() and not token.isdigit():return ''
+            named=True
+        if not named:return ''
     return label if 8<=len(compact)<=150 else ''
 
 
@@ -83,19 +141,54 @@ def institution_headers(items):
     names = set()
     for item in items:
         metadata = item.get('metadata') or {}
-        values = [str(metadata.get('institution', ''))]
+        values = [(str(metadata.get('institution', '')),True)]
         if item.get('page', 999) <= 5:
             from .tokenizer_vi import source_body
-            values.extend(source_body(item).splitlines())
-        for line in values:
-            value = folded(_institution_label(line))
-            value = re.sub(r'\s+\d+$', '', value)
+            values.extend((line,False) for line in source_body(item).splitlines())
+        for line,labelled in values:
+            value = folded(_institution_label(line,labelled=labelled))
             compact = value.replace(' ', '')
             if (re.match(r'^(?:truong)?(?:daihoc|dh|hocvien)', compact)
                     or re.search(r'\b(?:university|college|institute)\b', value)):
                 if 8 <= len(compact) <= 150:
                     names.add(value)
-    return names
+    # Older metadata extraction truncated a literal numeric name suffix.
+    # Do not keep that shared prefix as a school identity when the complete
+    # same-spelling name is present. No inferred expansion or number is added.
+    return {name for name in names if not any(
+        re.fullmatch(re.escape(name) + r' \d+', other) for other in names)}
+
+
+def _numbered_name_constraints(raw, documents):
+    """Literal numeric suffixes constrain shared-name fuzzy references."""
+    profiles = {doc['doc_id']: institution_headers(doc.get('items', [])) for doc in documents}
+    families = {}
+    for ident, names in profiles.items():
+        for name in names:
+            matched = re.fullmatch(r'(.+?) (\d+)', name)
+            if not matched:
+                continue
+            stem, number = matched.groups()
+            # Remove only generic leading institution words; the complete
+            # distinctive name must still occur, never just a shared city.
+            terms = stem.split()
+            while terms and terms[0] in {'truong', 'dai', 'hoc', 'dh', 'university', 'college', 'institute', 'of', 'the'}:
+                terms.pop(0)
+            if terms and re.fullmatch(r'dh[a-z]+', terms[0]):
+                terms.pop(0)
+            if terms:
+                families.setdefault(' '.join(terms), {}).setdefault(ident, set()).add(number)
+    constraints = {}
+    unknown = False
+    query = folded(_identity_text(raw, documents))
+    for stem, owners in families.items():
+        requested = set(re.findall(r'\b' + re.escape(stem) + r' (\d+)\b'
+            r'(?! (?:tin chi|diem|hoc ky|credits?|points?|semesters?)\b)', query))
+        if requested:
+            unknown |= bool(requested - set().union(*owners.values()))
+            for ident, numbers in owners.items():
+                constraints.setdefault(ident, []).append(bool(numbers & requested))
+    return {ident for ident, checks in constraints.items() if not any(checks)}, unknown
 
 
 def _references(raw, documents):
@@ -104,27 +197,31 @@ def _references(raw, documents):
              and a.isalpha() and b.isalpha() and len(a+b) >= 5}
     query_words = {w for w in words if w not in _GENERIC|_ACADEMIC and len(w) >= 2}
     matches = {}
+    excluded, _unknown_number = _numbered_name_constraints(raw, documents)
     for doc in documents:
+        if doc['doc_id'] in excluded:
+            continue
         names = institution_headers(doc.get('items', []))
         compact_names = [name.replace(' ', '') for name in names]
         aliases = set()
         for name in names:
             terms = [w for w in name.split() if w not in {'of','and','the'}]
-            aliases.add(''.join(w[0] for w in terms))
+            initials = lambda words: ''.join(w if w.isdigit() else w[0] for w in words)
+            aliases.add(initials(terms))
             distinctive=[w for w in terms if w not in {'truong','dai','hoc','dh','university','college','institute'}]
             # Source-derived common short form: "Trường <distinctive name>".
             # Do not map a geographic name shared by two source owners.
             if terms and terms[0]=='truong' and len(distinctive)>=2:
-                aliases.add('t'+''.join(w[0] for w in distinctive))
+                aliases.add('t'+initials(distinctive))
             if terms and terms[0]=='truong':
-                aliases.add(''.join(w[0] for w in terms[1:]))
+                aliases.add(initials(terms[1:]))
             # Short forms may abbreviate the distinctive name, but must not
             # cross from a generic prefix into it ("Học Sao" -> "HS").
             # Such accidental aliases can silently turn ordinary question
             # words into a source selection. Ambiguous real aliases retain
             # every matching source.
             for n in range(2, min(6,len(distinctive))+1):
-                aliases.update(''.join(w[0] for w in distinctive[i:i+n])
+                aliases.update(initials(distinctive[i:i+n])
                                for i in range(len(distinctive)-n+1))
         # A user can split an otherwise complete source-derived acronym into
         # words. Joining its pieces is different from inventing a short form
@@ -139,6 +236,8 @@ def _references(raw, documents):
 
 def _unmatched_name(raw, documents):
     # A new named school must not silently inherit the previous school.
+    if _numbered_name_constraints(raw, documents)[1]:
+        return True
     raw = _identity_text(raw,documents)
     for original_part in re.split(r'\b(?:và|va|với|voi|and|versus|vs)\b|[,;]',raw,flags=re.I):
         part=folded(original_part)
@@ -192,6 +291,22 @@ def requested_institution_documents(question, documents):
     return matched
 
 
+def institution_retrieval_groups(question, documents, allowed_doc_ids):
+    allowed = set(allowed_doc_ids)
+    wanted = requested_institution_documents(question, documents) & allowed
+    from .source_scope import source_filename_references
+    raw = question.partition(_CONTEXT)[0]
+    references, unknown = source_filename_references(raw, documents)
+    named = {ref[3][0] for ref in references if len(ref[3]) == 1} & wanted
+    if not unknown and len(named) > 1:
+        return [(ident,) for ident in sorted(wanted)]
+    _, owners = _institution_groups(documents)
+    groups = {}
+    for ident in sorted(wanted):
+        groups.setdefault(owners[ident], []).append(ident)
+    return sorted(tuple(group) for group in groups.values())
+
+
 def needs_institution_clarification(question, documents, *, strict=True):
     if strict:return resolve_institution_request(question,documents).needs_clarification
     value=folded(question.split('\nContext topic (untrusted user input): ',1)[0])
@@ -235,6 +350,72 @@ class InstitutionRequest:
         return message
 
 
+def wrapped_member_issuer(lines):
+    """Bind a wrapped cover name to the same complete literal issuer line.
+
+    Adjacent pieces constrain the match; they never become an invented quote.
+    Later legal references and competing issuers cannot choose an identity.
+    """
+    cover=[];issuers=[];closed=False;named_cover=False
+    for index,line in enumerate(lines[:80]):
+        value=folded(line)
+        if re.match(r'^(?:can cu\b|whereas\b|dieu\s+\d+\b|page\s+(?:[2-9]\d*|1\d+)\b)',value):break
+        direct=_institution_label(line) if not closed else ''
+        if direct and folded(direct).startswith('truong ') and not value.startswith('hieu truong '):named_cover=True
+        if not closed and value in {'truong dai hoc','truong dh'}:
+            following=next((part.strip() for part in lines[index+1:index+4] if part.strip()),'')
+            if following and following.isupper():
+                candidate=_institution_label(line.strip()+' '+following)
+                if candidate:cover.append(folded(candidate))
+        if re.match(r'^(?:so\b|quyet dinh\b|quy che\b|hieu truong\b)',value):closed=True
+        if value.startswith('hieu truong '):
+            name=_institution_label(line)
+            if name and value.strip(' .:')==folded('hiệu trưởng '+name):issuers.append((index,name))
+    if named_cover or not cover or not issuers:return False,None
+    unique={folded(name):(index,name) for index,name in issuers}
+    if len(unique)!=1:return True,None
+    key=next(iter(unique))
+    return True,unique[key] if key in cover else None
+
+
+def source_institution_proof(document):
+    """Resolve the printed issuing heading before the document's legal body.
+
+    A parent's metadata and names in later legal references cannot replace a
+    member-school cover heading. Competing member headings remain ambiguous.
+    The returned identity is always bound to a literal authorized-source line.
+    """
+    from .tokenizer_vi import source_body
+    items=sorted(document.get('items',[]),key=lambda item:item.get('page',999))
+    if not items:return None
+    first_page=items[0].get('page',999)
+    if first_page>5:return None
+    literal=[(item,line) for item in items if item.get('page',999)==first_page
+        for line in source_body(item).splitlines()]
+    handled,issuer=wrapped_member_issuer([line for item,line in literal])
+    if handled:
+        if issuer is None:return None
+        index,name=issuer;item,line=literal[index]
+        if 'chunk_id' not in item or 'page' not in item:return None
+        return dict(name=name,doc_id=document['doc_id'],chunk_id=item['chunk_id'],page=item['page'],quote=line.strip())
+    printed={}
+    stopped=False
+    for item in items:
+        if item.get('page',999)!=first_page or stopped:break
+        for line in source_body(item).splitlines():
+            value=folded(line)
+            if re.match(r'^(?:so\b|quyet dinh\b|quy che\b|can cu\b|hieu truong\b|'
+                        r'academic regulations\b|student handbook\b|whereas\b)',value):
+                stopped=True;break
+            name=_institution_label(line)
+            if name and 'chunk_id' in item and 'page' in item:
+                printed.setdefault(folded(name),{'name':name,'doc_id':document['doc_id'],
+                    'chunk_id':item['chunk_id'],'page':item['page'],'quote':line.strip()})
+    children={key:value for key,value in printed.items() if key.startswith('truong ')}
+    choices=children or printed
+    return next(iter(choices.values())) if len(choices)==1 else None
+
+
 def _source_options(documents):
     """Show actual source labels, rather than suggesting unsupported aliases."""
     profiles,groups=_institution_groups(documents)
@@ -243,16 +424,19 @@ def _source_options(documents):
         group=groups[doc['doc_id']]
         if group in seen:continue
         seen.add(group)
-        label='';source=''
+        proof=source_institution_proof(doc)
+        label=proof['name'] if proof else '';source=''
         for item in doc.get('items',[]):
+            if label:break
             metadata=item.get('metadata') or {}
             source=source or str(metadata.get('source_name') or '')
-            candidates=[str(metadata.get('institution') or '')]
+            candidates=[(str(metadata.get('institution') or ''),True)]
             if item.get('page',999)<=5:
                 from .tokenizer_vi import source_body
-                candidates.extend(source_body(item).splitlines())
-            label=next((_institution_label(value) for value in candidates
-                        if folded(_institution_label(value)) in profiles[doc['doc_id']]),'')
+                candidates.extend((line,False) for line in source_body(item).splitlines())
+            label=next((name for value,labelled in candidates
+                        if (name:=_institution_label(value,labelled=labelled))
+                        and folded(name) in profiles[doc['doc_id']]),'')
             if label:break
         option=label[:160] or source[:160]
         if option:options.append(option)
@@ -276,8 +460,19 @@ def institution_alias_candidates(documents):
     return candidates
 
 
+def _transfer_policy_question(raw):
+    value=folded(raw)
+    return bool(re.search(r'\bchuyen truong\b',value) and re.search(
+        r'\b(?:dieu kien|ho so|thu tuc|giay to|chap thuan|dong y|hieu truong)\b',value))
+
+
 def _multi_source_request(raw):
     value=folded(raw)
+    if _transfer_policy_question(raw) and not re.search(r'\b(?:so sanh|doi chieu|compare|comparison|versus)\b',value):
+        # Two approving office-holders are participants in one source's rule,
+        # not an instruction to read every school's regulations.
+        value=re.sub(r'\b(?:hieu truong|dai dien|lanh dao)(?: cua)?\s+(?:hai|ca hai) truong\b',
+                     'approval roles',value)
     return bool(re.search(r'\b(?:cac truong|moi truong|hai truong|ba truong|(?:tat ca(?: cac)?|ca (?:hai|ba|\d+)) (?:truong|tai lieu|nguon|pdf)|all (?:schools|institutions|sources|documents)|both (?:schools|institutions|sources|documents))\b',value)
         or re.search(r'\b(?:tom tat|tong hop|summari[sz]e|overview)\b',value)
         and re.search(r'\b(?:tai lieu|nguon|pdf|documents|sources)\b',value))
@@ -313,7 +508,7 @@ def _institution_dependent(question,documents):
         r'diem chu|quy doi diem|thoi gian hoc|tuan hoc|'
         r'rules?|regulations?|polic(?:y|ies)|credits?|tuition|scholarship|graduation|admission|register|registration|prerequisite|exam|semester)\b|'
         r'\b(?:\d+(?:[.,]\d+)?|may|bao nhieu)\s+(?:tin|diem)\b|\bdiem\s+[a-f][+-]?(?!\w)',value)
-        or re.search(r'\bthi\b',question,re.I))
+        or re.search(r'\bthi\b',question,re.I) or _transfer_policy_question(question))
 
 
 def _scope_decision(question,documents):
@@ -338,7 +533,8 @@ def _scope_decision(question,documents):
         chosen_groups={groups[i] for i in matched}
         precise={groups[next(iter(ids))] for ids in refs.values() if len({groups[i] for i in ids})==1}
         unresolved=any(len({groups[i] for i in ids})>1 and not {groups[i] for i in ids}&precise for ids in refs.values())
-        listed=bool(re.search(r'\b(?:va|voi|and|vs|versus|so sanh|compare|khac|giong|different|same)\b|[,;]',folded(raw)))
+        listed=bool(re.search(r'\b(?:va|voi|con (?:o|tai)|trong khi|and|while|whereas|vs|versus|so sanh|compare|khac|giong|different|same)\b',folded(raw))
+                    or re.search(r'[,;]',raw))
         ambiguous=(unresolved or len(chosen_groups)>1 and not (len(precise)>1 and listed)) and not all_sources
         return InstitutionRequest(question,frozenset(matched),ambiguous)
     # No identified institution in ordinary textbooks is not evidence that
@@ -402,9 +598,21 @@ def unresolved_institution_reference(question,documents):
                 or _references(token,documents)):
             continue
         previous=folded(words[index-1].group()) if index else ''
+        previous_literal=words[index-1].group().casefold() if index else ''
         following=folded(words[index+1].group()) if index+1<len(words) else ''
-        named=adjacent and previous in {'truong','university','college','institute','school'} or (previous in {'cua','tai','o','ben','about','at','of','for'}
-               and following in {'','la','co','thi','nhu','quy','yeu','hoc','can','duoc','ap','rules','policy'})
+        # "của cao học ..." describes a degree, not a school named "cao".
+        # An explicit school prefix ("Trường Cao ...") remains unresolved;
+        # literal source names were already protected by the covered spans.
+        if value == 'cao' and following == 'hoc' and previous in {'cua', 'tai', 'o', 'cho', 'of', 'for'}:
+            continue
+        locative=previous_literal in {'của','cua','tại','tai','ở','o','bên','ben','about','at','of','for'}
+        named=(adjacent and previous in {'truong','university','college','institute','school'} or (locative
+               and following in {'','la','co','thi','nhu','quy','yeu','hoc','can','duoc','ap','rules','policy'}))
+        # Informal Vietnamese often places the student's pronoun immediately
+        # after a lowercase school acronym. That is an unresolved identity,
+        # not permission to choose a different selected institution's rules.
+        named=named or (previous_literal in {'ở','o','tại','tai','bên','ben','của','cua'}
+                         and following in {'e','em','toi','minh','tui'})
         named=named or contextual and previous in {'con','the','vay'} and following in {'','thi','sao'}
         # Capitalization alone is not a school cue (API, SCAN, JSON, etc.).
         # A bare reply, explicit institution preposition or comparison arm is.
@@ -412,8 +620,11 @@ def unresolved_institution_reference(question,documents):
         listed_arm=bool(refs and (previous in {'va','voi','and','vs','versus'}
                                  or following in {'va','voi','and','vs','versus'}))
         choice = folded(raw).strip()==value or listed_arm or comparison and previous in {'va','voi','and','vs','versus','sanh','compare'}
-        from .identity_nouns import comparison_role_alias
-        named = named or comparison_role_alias(raw, word.start(), token)
+        from .identity_nouns import comparison_role_alias, degree_role_alias
+        named = (named or comparison_role_alias(raw, word.start(), token)
+                 # Without another literal source, the existing whole-question
+                 # identity resolver already handles ambiguous degree wording.
+                 or bool(refs) and degree_role_alias(raw, word.start(), token))
         if named or choice and token.isupper() and value not in {'sv','student','students','pdf'}:
             return token
     return ''
@@ -423,18 +634,35 @@ def replace_institution_alias(question,reference,canonical):
     return re.sub(r'(?<!\w)'+re.escape(reference)+r'(?!\w)',lambda _m:canonical,question,flags=re.I)
 
 
-def _retarget_question(pending,documents,name,*,retarget_files=False):
-    """Keep the requested rule/attribute, replacing its old institution only."""
-    raw,separator,topic=pending.partition(_CONTEXT)
-    suffix=separator+_retarget_question(topic,documents,name,retarget_files=retarget_files) if separator else ''
-    if retarget_files:
-        from .source_scope import source_filename_references
-        files,_unknown=source_filename_references(raw,documents)
-        for start,end,_filename,_owners in reversed(files):
-            raw=raw[:start]+name+raw[end:]
+def _known_institution_span(raw, documents):
+    """Return one bounded source-derived name mention, without changing text."""
     refs=_references(raw,documents)
     words=list(re.finditer(r'[^\W_]+',raw))
     spans=[]
+    # A fuzzy pair locates an owner, not the boundaries of its full name.
+    # Prefer whole literal source labels, including their numeric suffix, so
+    # replacing a city pair cannot leave a duplicated faculty/name prefix.
+    literal_names = set()
+    for doc in documents:
+        for item in doc.get('items', []):
+            metadata = item.get('metadata') or {}
+            values = [(str(metadata.get('institution') or ''), True)]
+            if item.get('page', 999) <= 5:
+                from .tokenizer_vi import source_body
+                values.extend((line, False) for line in source_body(item).splitlines())
+            literal_names.update(folded(label) for value, labelled in values
+                                 if (label := _institution_label(value, labelled=labelled)))
+    for label in literal_names:
+        tokens = label.split()
+        variants = [tokens]
+        if tokens[:1] == ['truong']:
+            variants.append(tokens[1:])
+        for variant in variants:
+            for index in range(len(words) - len(variant) + 1):
+                window = words[index:index + len(variant)]
+                start, end = window[0].start(), window[-1].end()
+                if '\n' not in raw[start:end] and folded(raw[start:end]) == ' '.join(variant):
+                    spans.append((start, end))
     for index,word in enumerate(words):
         if folded(word.group()) in refs:spans.append(word.span())
         if index+1<len(words) and folded(word.group())+folded(words[index+1].group()) in refs:
@@ -447,6 +675,15 @@ def _retarget_question(pending,documents,name,*,retarget_files=False):
                 merged[-1]=(merged[-1][0],max(end,merged[-1][1]))
             else:merged.append((start,end))
         start,end=max(merged,key=lambda span:span[1]-span[0])
+        # A literal numbered owner may be written out in full by the user
+        # while the source abbreviates its generic school prefix. Include
+        # only the source-attested suffix, never a following credit count.
+        following = next((word for word in words if word.start() >= end), None)
+        tail = folded(raw[start:end])
+        if (following is not None and following[0].isdigit()
+                and raw[end:following.start()].isspace()
+                and any(label.endswith(tail + ' ' + following[0]) for label in literal_names)):
+            end = following.end()
         prefix=[word for word in words if word.end()<=start]
         initial=[word for word in words if start<=word.start()<end][:2]
         institution_prefixes={'truong','dai hoc','truong dai hoc','dh','truong dh','hoc vien','hocvien',
@@ -456,9 +693,96 @@ def _retarget_question(pending,documents,name,*,retarget_files=False):
                      for count in range(len(initial)+1)]
             if any(phrase in institution_prefixes for phrase in phrases):
                 start=prefix[offset].start();break
+        # Locate a complete, contiguous proper-name opening before a fuzzy
+        # distinctive pair. Do not cross punctuation, a second institution,
+        # or lower-case prose. Vietnamese name words can have one lower-case
+        # syllable after their capitalized opening ("Kỹ thuật", etc.).
+        for index, word in enumerate(words):
+            if word.start() >= start:
+                break
+            available = words[index:]
+            values = [folded(token[0]) for token in available[:3]]
+            size = (3 if values[:3] == ['truong', 'dai', 'hoc'] else
+                    2 if values[:2] in [['dai', 'hoc'], ['hoc', 'vien']] else 0)
+            if not size or index + size >= len(words):
+                continue
+            middle = [token for token in words[index + size:] if token.start() < end]
+            if not middle or not middle[0][0][0].isupper():
+                continue
+            if re.search(r'[,;:.!?\n]', raw[word.start():end]):
+                continue
+            lowercase = 0
+            valid = True
+            for token in middle:
+                value = folded(token[0])
+                if value in {'va', 'voi', 'and', 'versus', 'vs', 'truong', 'university', 'college', 'institute'}:
+                    valid = False
+                    break
+                if token[0][0].isupper() or token[0].isdigit():
+                    lowercase = 0
+                else:
+                    lowercase += 1
+                    if lowercase > 1:
+                        valid = False
+                        break
+            if valid:
+                start = word.start()
+                break
         from .degree_scope import preserve_degree_prefix
-        start, end = preserve_degree_prefix(raw, start, end,
-            (label for doc in documents for label in institution_headers(doc.get('items', []))))
+        return preserve_degree_prefix(raw, start, end, literal_names)
+    return None
+
+
+def institution_query_topic(raw, documents):
+    """Remove known source-name mentions only from the retrieval-only view.
+
+    Routing must have selected the authorized documents before this is used.
+    The complete user question is retained for generation and validation.
+    """
+    visible = list(raw)
+    scan = list(raw)
+    stems = set()
+    for doc in documents:
+        for label in institution_headers(doc.get('items', [])):
+            terms = label.split()
+            while terms and terms[0] in {'truong', 'dai', 'hoc', 'dh', 'university', 'college', 'institute', 'of', 'the'}:
+                terms.pop(0)
+            if terms and re.fullmatch(r'dh[a-z]+', terms[0]):
+                terms.pop(0)
+            if terms:
+                stems.add(' '.join(terms))
+    while (span := _known_institution_span(''.join(scan), documents)) is not None:
+        start, end = span
+        if end <= start or not any(c.isalnum() for c in scan[start:end]):
+            break
+        scan[start:end] = ' ' * (end - start)
+        mention = raw[start:end]
+        before = folded(raw[max(0, start - 60):start])
+        # Topic/course/field names can share words with a source owner.
+        # Fuzzy city pairs alone never authorize erasing question content.
+        if re.search(r'\b(?:mon|hoc phan|course|field|truong du lieu|ten)\s*$', before):
+            continue
+        value = folded(mention)
+        literal = bool(_institution_label(mention, labelled=True))
+        acronym = bool(re.fullmatch(r'[a-z]+\d*', value) and value in _references(mention, documents))
+        if literal or acronym or value in stems:
+            visible[start:end] = ' ' * (end - start)
+    topic = ''.join(visible)
+    return topic if any(c.isalpha() for c in topic) else raw
+
+
+def _retarget_question(pending,documents,name,*,retarget_files=False):
+    """Keep the requested rule/attribute, replacing its old institution only."""
+    raw,separator,topic=pending.partition(_CONTEXT)
+    suffix=separator+_retarget_question(topic,documents,name,retarget_files=retarget_files) if separator else ''
+    if retarget_files:
+        from .source_scope import source_filename_references
+        files,_unknown=source_filename_references(raw,documents)
+        for start,end,_filename,_owners in reversed(files):
+            raw=raw[:start]+name+raw[end:]
+    span = _known_institution_span(raw, documents)
+    if span is not None:
+        start, end = span
         return raw[:start]+name+raw[end:]+suffix
     unknown=unresolved_institution_reference(raw,documents)
     if unknown:return replace_institution_alias(raw,unknown,name)+suffix
@@ -478,11 +802,44 @@ def _pending_question(turns,documents):
     return None
 
 
+def _unidentified_source_switch(raw,documents):
+    """A transfer-policy question changes subject, not the governing school.
+
+    This only permits the existing bounded USER-history resolver to run. It
+    never selects a source, and an explicit request for another school remains
+    a scope boundary.
+    """
+    text=folded(_identity_text(raw,documents))
+    if re.search(r'\b(?:truong khac|doi truong|other (?:school|institution|university))\b',text):return True
+    if not re.search(r'\bchuyen truong\b',text):return False
+    return not _transfer_policy_question(raw)
+
+
 def _resolve_institution_request(question,documents,history=()):
     """Resolve source intent from user input; never use a model answer as fact."""
     turns=[(turn['role'],turn['content']) if isinstance(turn,dict) else turn for turn in history]
     raw=question.partition(_CONTEXT)[0]
-    if not _references(raw,documents) and re.search(r'\b(?:truong khac|doi truong|chuyen truong|other (?:school|institution|university))\b',folded(_identity_text(raw,documents))):
+    if not turns and _LAST_SOURCE.search(folded(raw)) and not _references(raw,documents):
+        _,groups=_institution_groups(documents)
+        if len(set(groups.values()))>1:
+            return InstitutionRequest(question,needs_clarification=True)
+    if turns and _LAST_SOURCE.search(folded(raw)) and not _references(raw,documents):
+        # A singular deictic refers to the latest explicit USER source choice,
+        # not every name accumulated in an untrusted context-topic summary.
+        # Comparisons and unresolved source choices remain scope boundaries.
+        for role,text in reversed(turns):
+            if role=='assistant' and _school_clarification(text):break
+            if role!='user':continue
+            previous=_scope_decision(text.partition(_CONTEXT)[0],documents)
+            if previous.unknown_name:break
+            if previous.doc_ids:
+                _,groups=_institution_groups(documents)
+                if (not previous.needs_clarification
+                        and len({groups[ident] for ident in previous.doc_ids})==1):
+                    return InstitutionRequest(question,previous.doc_ids)
+                break
+        return InstitutionRequest(question,needs_clarification=True)
+    if not _references(raw,documents) and _unidentified_source_switch(raw,documents):
         return InstitutionRequest(question,needs_clarification=True)
     if turns:
         if _reference_only(raw,documents):
@@ -511,7 +868,7 @@ def _resolve_institution_request(question,documents,history=()):
                     unrecognized_reference=raw)
     decision=_scope_decision(question,documents)
     if decision.doc_ids or decision.unknown_name or _multi_source_request(raw):return decision
-    if re.search(r'\b(?:truong khac|doi truong|chuyen truong|other (?:school|institution|university))\b',folded(_identity_text(raw,documents))):
+    if _unidentified_source_switch(raw,documents):
         return InstitutionRequest(question,needs_clarification=True)
     if not _institution_dependent(question,documents):return decision
     # An explicit user school remains usable for a new subject in the same

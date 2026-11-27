@@ -193,6 +193,10 @@ def _page_packet(page, doc_id, page_number):
                         'edges':sorted({float(cell[i]) for cell in physical.cells for i in (0, 2)}),
                         'bbox': [min(c[0] for c in physical.cells), min(c[1] for c in physical.cells),
                                  max(c[2] for c in physical.cells), max(c[3] for c in physical.cells)]})
+        from ..table_cells import from_rectangles
+        lineage=from_rectangles(rows,[row.cells for row in physical.rows])
+        if lineage is not None:
+            records[-1]['proof']={'table_cell_lineage':lineage}
     def collapsed(record):
         return any(row[1:] and all(len(cell.splitlines()) > 1 and
             all(_NUMBER.fullmatch(value.strip()) for value in cell.splitlines())

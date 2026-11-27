@@ -141,13 +141,26 @@ def requested_credit_value_present(question, answer):
     the number, unit and subject. Years and article numbers do not count.
     """
     current=folded(question.partition('\nContext topic (untrusted user input): ')[0])
-    if not re.search(r'\b(?:how many(?: [a-z-]+){0,4} credits|bao nhieu tin chi|so tin chi.{0,80}bao nhieu)\b',current):
+    if not re.search(r'\b(?:how many(?: [a-z-]+){0,4} credits|(?:bao nhieu|may) tin chi|so tin chi.{0,80}(?:bao nhieu|may))\b',current):
         return True
     text=folded(answer).strip()
     value=r'[0-9]{1,6}(?:[.,][0-9]{1,3})?'
     unit=r'(?:credits?|tin chi|tc)'
-    return bool(re.fullmatch(value+r'[.!]?',text) or re.search(
-        r'(?<![\w.])'+value+r'\s*'+unit+r'\b|\b'+unit+r'\s*[:=]\s*'+value+r'(?!\w)',text))
+    if re.fullmatch(value+r'[.!]?',text) or re.search(
+            r'(?<![\w./+-])'+value+r'\s*'+unit+r'\b|\b'+unit+r'\s*[:=]\s*'+value+r'(?![\w%/])',text):
+        return True
+    # A policy ceiling can be a relative quantity rather than an absolute
+    # credit count. Require a ceiling/ratio request, a credit subject, a
+    # literal bound and an explicit workload denominator in the SAME clause.
+    # This is value presence only: ordinary claim/source alignment must still
+    # verify the quantity, subject, denominator and all governing conditions.
+    if (not re.search(r'\b(?:co tran|tran (?:ty le|bao nhieu)|toi da|gioi han|ty le|phan tram|'
+            r'(?:under|within) (?:the )?(?:cap|limit)|ceilings?|maximum|ratios?|percentages?)\b',current)
+            or re.search(r'\b(?:cu the|chinh xac|exact(?:ly)?|specific(?:ally)?)\b',current)
+            or re.search(value+r'\s*'+unit+r'\b',current)):
+        return False
+    from .relative_quantities import workload_caps
+    return bool(workload_caps(text))
 
 
 def personal_event_requires_record(question, results):
@@ -172,6 +185,16 @@ def personal_event_requires_record(question, results):
     policy_question = re.search(r'\b(?:must|should|required|requirements|minimum|'
         r'eligible|eligibility|procedure|procedures|can i|may i|how do i|'
         r'can phai|can duoc|phai lam|dieu kien|thu tuc|yeu cau|tieu chuan|toi thieu|co duoc)\b', current)
+    if not credential and re.search(r'\b(?:quy doi|quy ra|cach tinh|convert|letter grade)\b',current):
+        realized=re.search(r'\b(?:assigned|appointed|received|credited|recorded|approved|enrolled|'
+            r'transferred|mailed|completed|outcome|serial number|tracking number|actual|personally|'
+            r'da (?:duoc|nhan|nop|chuyen|ghi|cham|duyet)|duoc phan cong|ket qua thuc te|'
+            r'quyet dinh ca nhan|chap nhan dang|bang diem|hoc ba|transcript|ho so|'
+            r'giang vien|giao vien|huong dan|phan cong|hoi dong|van bang|chung chi|chung nhan|'
+            r'advisor|supervisor|instructor|certificate)\b',current)
+        if not realized:
+            from .grade_ranges import score_input
+            if score_input(question) is not None:return False
     if (not credential and (not personal or not event or policy_question)) or not results:
         return False
     by_doc = {}

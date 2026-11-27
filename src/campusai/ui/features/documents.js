@@ -215,11 +215,11 @@ export async function preview(id, page = 1, citation = null) {
     let located = null;
     if (citation?.quote) {
       const interval = citation.page_range?.length === 2 && citation.page_range[0] > 0 ? citation.page_range : [physicalPage,physicalPage];
-      located = await post(`/api/documents/${encodeURIComponent(id)}/locate`, {quote:citation.quote,page_range:interval});
-      physicalPage = located.page;
+      located = await post(`/api/documents/${encodeURIComponent(id)}/locate`, {quote:citation.support_quote || citation.quote,page_range:interval});
+      if (located.matched) physicalPage = located.page;
     }
     const url = `/api/documents/${encodeURIComponent(id)}/file#page=${physicalPage}`;
-    $('#preview-title').textContent = doc.name; $('#preview-page').textContent = `Trang ${physicalPage} / ${doc.page_count} · ${located ? located.matched ? 'Đã tìm thấy đoạn trích trên trang này' : 'Mở trang đầu của nguồn; chưa xác định được vị trí đoạn trích' : 'Số trang vật lý trong PDF'}`;
+    $('#preview-title').textContent = doc.name; $('#preview-page').textContent = `Trang ${physicalPage} / ${doc.page_count} · ${located ? located.matched ? 'Đã tìm thấy đoạn trích trên trang này' : 'Mở trang được trích dẫn; chưa đánh dấu được đoạn trích' : 'Số trang vật lý trong PDF'}`;
     $('#preview-external').href = url;
     const frame = document.createElement('iframe'); frame.title = `PDF ${doc.name}, trang ${physicalPage}`; frame.src = url;
     $('#preview-body').replaceChildren(frame);

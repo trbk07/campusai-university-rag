@@ -11,12 +11,15 @@ from fractions import Fraction
 
 from .course_credits import folded
 from .policies import explicit_comparison_request, sanitize_evidence_text
-from .source_citations import sparse_prose_quote, sparse_prose_text
+from .source_citations import sparse_prose_quote, sparse_prose_text, wrapped_prose
 from ..retrieval.tokenizer_vi import source_body
 
 
 def _compact(text):
-    return ' '.join(unicodedata.normalize('NFC', text).casefold().split()).strip(' .;')
+    text = unicodedata.normalize('NFC', text).casefold()
+    # These are equivalent mathematical spellings, not fuzzy claim matches.
+    text = text.replace('≥', '>=').replace('≤', '<=')
+    return ' '.join(text.split()).strip(' .;')
 
 
 def _words(text):
@@ -34,14 +37,53 @@ def _covered(text, answer):
             and len(words & available) / max(1, len(words)) >= .8)
 
 
+def _basis_scope(text):
+    """A complete literal opening, never an inferred prerequisite."""
+    match=re.match(r'^(?:tren co so|on the basis of)\s+([^,;.!?]{3,400}),\s*\S',folded(text))
+    if (not match or len(_words(match[1]))<2 or re.search(
+            r'\b(?:vi du|gia su|example|illustration)\b',match[1])):
+        return None
+    return match[1]
+
+
 def _missing_qualifier(text, answer):
     norm=folded(text)
+    basis=_basis_scope(text)
+    if basis is not None and not _words(basis)<=_words(answer):
+        return True
     if (len(re.findall(r'\b(?:danh cho|ap dung|doi voi|provided that|eligible|applies to)\b',norm))!=1
             or re.search(r'\b(?:trong khi|whereas)\b',norm)):
         return False
     qualifiers=re.findall(r'\b(?:danh cho|doi voi|ap dung cho|applies to|provided that)\s+'
         r'(.+?)(?=\bva (?:duoc|phai|co the)\b|[.;]|$)',norm)
     return any(not _words(scope)<=_words(answer) for scope in qualifiers)
+
+
+def basis_denial_conflict(answer, claims, citations):
+    """Veto a literal denial of an anchored same-owner source basis.
+
+    Appending a correct quote cannot repair an explicitly contrary summary.
+    Multiple owners, paraphrases and quoted explanatory denials keep their
+    existing verification paths rather than guessing a negation's scope.
+    """
+    if len({citation.doc_id for citation in citations}) != 1:
+        return False
+    visible = ' '.join(folded(answer).split())
+    for citation in citations:
+        related = [claim for claim in claims if claim.status == 'supported'
+                   and claim.citation_ids == (citation.chunk_id,)]
+        if not any(_compact(claim.text) in _compact(citation.quote) for claim in related):
+            continue
+        quote = re.sub(r'^\d+[.)]\s+', '', ' '.join(citation.quote.split()))
+        basis = _basis_scope(quote)
+        if basis is None:
+            continue
+        denied = (r'\b(?:khong (?:can|bat buoc|yeu cau)|khong dua tren|'
+            r'without|no need for|not based on|does not require)\s+(?:su\s+|the\s+)?'
+            + re.escape(basis) + r'(?=[,.;!?]|$|\s+(?:de|for|to)\b)')
+        if re.search(denied, visible):
+            return True
+    return False
 
 
 def _bounds(text):
@@ -107,6 +149,14 @@ def _prose_runs(result):
         headers, rows = table['headers'], table['rows']
     except (ValueError, KeyError, TypeError):
         return
+    if (len(headers)==1 and rows and all(isinstance(row,list) and len(row)==1
+            and isinstance(row[0],str) for row in rows) and wrapped_prose(rows)):
+        # Some extractors serialize line-wrapped paragraphs as a one-column
+        # table, even with a nonempty header from the preceding paragraph.
+        # Closed policy markers still establish scope; never flatten a
+        # populated multi-column relationship through this path.
+        yield '\n'.join(row[0] for row in rows), table
+        return
     # Never flatten populated table relationships into neighbouring prose.
     for column, header in enumerate(headers):
         if not isinstance(header, str) or header.strip(): continue
@@ -121,6 +171,25 @@ def _prose_runs(result):
                 prose = sparse_prose_text(table, run) if run else None
                 if prose is not None: yield prose, table
                 run = []
+
+
+def _policy_quote(table, text):
+    """Bind a prose policy span to unique, contiguous original table rows."""
+    if len(table.get('headers',[]))!=1:
+        return sparse_prose_quote(table,[text])[1]
+    rows=table.get('rows',[])
+    if not rows or not all(isinstance(row,list) and len(row)==1
+                           and isinstance(row[0],str) for row in rows):return None
+    pieces=[' '.join(row[0].split()) for row in rows]
+    joined=' '.join(pieces);target=' '.join(text.split())
+    matches=list(re.finditer(re.escape(target),joined)) if target else []
+    if len(matches)!=1:return None
+    begin,end=matches[0].span();selected=[];offset=0
+    for row,piece in zip(rows,pieces):
+        if offset+len(piece)>begin and offset<end:selected.append(row)
+        offset+=len(piece)+1
+    quote=json.dumps(selected,ensure_ascii=False)
+    return quote if selected and len(quote)<=1200 else None
 
 
 def _closed_star_criteria(body):
@@ -138,6 +207,26 @@ def _closed_star_criteria(body):
                 and not re.search(r'\b(?:ví dụ|giả sử|example|illustration)\b',quoted,re.I)
                 and not re.search(r'(?:^|[.:;!?])\s*(?:vi du|gia su)\b',folded(quoted))):
             yield quoted,quoted
+
+
+def _retained_prose_quote(body, previous, addition, anchors):
+    """Expand a literal quote without dropping old proof or changing branch.
+
+    A repeated claim in a later sibling cannot move the accepted anchor. The
+    selected closed item must contain its occurrence inside the old quote.
+    """
+    body=unicodedata.normalize('NFC',body)
+    def occurrences(text):
+        parts=unicodedata.normalize('NFC',text).split()
+        return list(re.finditer(r'\s+'.join(re.escape(p) for p in parts),body)) if parts else []
+    old,new=occurrences(previous),occurrences(addition)
+    if len(old)!=1 or len(new)!=1:return None
+    left,right=max(old[0].start(),new[0].start()),min(old[0].end(),new[0].end())
+    if left>=right or not any(left<=m.start() and m.end()<=right
+        for claim in anchors for m in occurrences(claim.text)):
+        return None
+    quote=body[min(old[0].start(),new[0].start()):max(old[0].end(),new[0].end())].strip()
+    return quote if len(quote)<=1200 else None
 
 
 def policy_item_context(question, answer, claims, citations, results, language):
@@ -161,24 +250,43 @@ def policy_item_context(question, answer, claims, citations, results, language):
             # one child's quote would silently drop the other claims' proof.
             items=[(quoted,item) for quoted,item in _closed_items(body,leaf_only=False)
                    if all(_compact(claim.text) in _compact(item) for claim in related)]
+            # A separate lookup fact can share this citation without sharing
+            # the governing policy leaf. Bind a policy to its already quoted
+            # anchor, retaining the complete old quote for the other facts.
+            partial_anchors=not items and table is None
+            if partial_anchors:
+                items=[(quoted,item) for quoted,item in _closed_items(body)
+                       if any(_compact(claim.text) in _compact(item) for claim in related)]
             shortest=min((len(quoted) for quoted,_ in items),default=None)
             for quoted, item in items:
-                if len(quoted)!=shortest:continue
+                if not partial_anchors and len(quoted)!=shortest:continue
                 compact = _compact(item)
-                if any(_compact(claim.text) not in compact for claim in related): continue
+                anchored=[claim for claim in related if _compact(claim.text) in compact]
+                if not anchored:continue
+                if partial_anchors:
+                    retained=_retained_prose_quote(body,citation.quote,quoted,anchored)
+                    if retained is None:continue
                 # Do not translate a source sentence by guessing. Other
                 # languages continue through the ordinary generation path.
                 vietnamese = bool(re.search(r'[ăâđêôơưáàảãạấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]', item, re.I))
                 if vietnamese != language.startswith('vi'): continue
-                sentences = re.split(r'(?<=[.!?;])\s+(?=[A-ZÀ-Ỹ])', ' '.join(item.split()))
-                anchor = ' '.join(claim.text for claim in related)
+                scopes = [item]
+                if re.search(r'(?m)^\s*(?:\d+|[a-zđ])[.)]\s*', item):
+                    # The common parent keeps every existing citation proof,
+                    # but its children have different governing subjects.
+                    # Never join a sentence tail from one child to the next.
+                    scopes = [leaf for _,leaf in _closed_items(quoted)
+                              if any(_compact(claim.text) in _compact(leaf) for claim in anchored)]
+                sentences = [sentence for scope in scopes for sentence in re.split(
+                    r'(?<=[.!?;])\s+(?=[A-ZÀ-Ỹ])', ' '.join(scope.split()))]
+                anchor = ' '.join(claim.text for claim in anchored)
                 denied = bool(re.search(r'\b(?:khong (?:duoc|giai quyet|cho phep)|cannot|not permitted)\b', folded(anchor)))
                 permission_cue=r'duoc dang k[yi]|duoc phep' if language.startswith('vi') else r'may|can'
                 grants_permission=bool(re.search(r'\b(?:'+permission_cue+r')\b',folded(anchor))) and not denied
                 def action_related(sentence):
                     shared=(_words(anchor)&_words(sentence))-{'may','can','must','not','khong','phai'}
                     short_action=(grants_permission and all(len(word)>=3 for word in shared)
-                        and not shared&{'nguoi','hoc','sinh','vien','person','student','visitor','people'})
+                        and not shared&{'nguoi','sinh','vien','person','student','visitor','people'})
                     return len(shared)>=3 or len(shared)==2 and (all(len(word)>=5 for word in shared) or short_action)
                 extras = []
                 for sentence in sentences:
@@ -186,8 +294,9 @@ def policy_item_context(question, answer, claims, citations, results, language):
                     # Keep an eligibility qualifier in the very sentence
                     # containing the accepted fact. A short copied suffix
                     # (e.g. a deadline) must not drop its governing subject.
-                    same_sentence=(all(_compact(claim.text) in _compact(sentence) for claim in related)
-                        and len(re.findall(r'\b(?:danh cho|ap dung|doi voi|provided that|eligible|applies to)\b',norm))==1
+                    same_sentence=(all(_compact(claim.text) in _compact(sentence) for claim in anchored)
+                        and (len(re.findall(r'\b(?:danh cho|ap dung|doi voi|provided that|eligible|applies to)\b',norm))==1
+                             or _basis_scope(sentence) is not None)
                         and not re.search(r'\b(?:trong khi|whereas)\b',norm))
                     missing_scope=same_sentence and _missing_qualifier(sentence,answer)
                     condition = re.search(r'\b(?:tuy nhien|voi dieu kien|can dam bao|chi ap dung|provided that|subject to|only applies)\b', norm)
@@ -201,16 +310,17 @@ def policy_item_context(question, answer, claims, citations, results, language):
                 # Outcomes and exclusions may follow an accepted fact in the
                 # same short closed leaf. Preserve the whole item verbatim;
                 # never borrow an adjacent sibling or invent a summary.
-                if (2<=len(sentences)<=3 and len(item)<=650
-                        and not re.search(r'(?m)^\s*(?:\d+|[a-zđ])[.)]\s*',item)
+                leaf = scopes[0] if len(scopes)==1 else None
+                if (leaf and 2<=len(sentences)<=3 and len(leaf)<=650
+                        and not re.search(r'(?m)^\s*(?:\d+|[a-zđ])[.)]\s*',leaf)
                         and all(action_related(sentence) for sentence in sentences if not _words(sentence)<=_words(answer))
-                        and (not _covered(item,answer) or not _words(item)<=_words(answer))):
-                    extras=[' '.join(item.split())]
+                        and (not _covered(leaf,answer) or not _words(leaf)<=_words(answer))):
+                    extras=[' '.join(leaf.split())]
                 if len(extras) != 1: continue
                 if table is not None:
-                    _, quote = sparse_prose_quote(table, [quoted])
+                    quote = _policy_quote(table, quoted)
                 else:
-                    quote = quoted
+                    quote = retained if partial_anchors else quoted
                 if not quote or len(quote) > 1200: continue
                 identities = {claim.claim_id for claim in claims}; index = 1
                 while 'policy_context_' + str(index) in identities: index += 1
@@ -221,6 +331,40 @@ def policy_item_context(question, answer, claims, citations, results, language):
                 updated = tuple(replace(ref, quote=quote) if ref.chunk_id == citation.chunk_id else ref for ref in citations)
                 candidates.append((expanded, updated, [extra]))
     return candidates[0] if len(candidates) == 1 else None
+
+
+def closed_obligation_context(question, answer, claims, citations, results, language):
+    """Keep a later conditional obligation in the same cited, closed leaf.
+
+    Punctuation and OCR accents may differ in the already verified anchor,
+    but its complete word sequence must occur in one source item. A sibling
+    item cannot supply a consequence, and the original quote is never narrowed.
+    """
+    sequence=lambda text:' '.join(re.findall(r'\w+',folded(text)))
+    candidates=[]
+    for citation in citations:
+        source=next((r for r in results if r.chunk_id==citation.chunk_id),None)
+        related=[c for c in claims if c.citation_ids==(citation.chunk_id,) and c.status=='supported']
+        if source is None or source.content_type=='table' or not related:continue
+        for _,item in _closed_items(citation.quote):
+            anchors=[claim for claim in related if sequence(claim.text) in sequence(item)]
+            if not anchors:continue
+            for sentence in re.split(r'(?<=[.!?;])\s+(?=[A-ZÀ-Ỹ])',' '.join(item.split())):
+                norm=folded(sentence)
+                if (not re.match(r'^(?:sau khi|neu|after|if)\b',norm)
+                        or not re.search(r'\b(?:neu|if)\b',norm)
+                        or not re.search(r'\b(?:phai|must|shall|required)\b',norm)
+                        or len(sentence)>600 or _covered(sentence,answer)):
+                    continue
+                if not any(len(_words(claim.text)&_words(sentence))>=3 for claim in anchors):continue
+                vietnamese=bool(re.search(r'[ăâđêôơưáàảãạấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]',sentence,re.I))
+                if vietnamese!=language.startswith('vi'):continue
+                identities={claim.claim_id for claim in claims};index=1
+                while 'obligation_context_'+str(index) in identities:index+=1
+                extra=dict(claim_id='obligation_context_'+str(index),text=sentence,citation_ids=[citation.chunk_id])
+                prefix='Related rule in the same source item' if language.startswith('en') else 'Quy định cùng mục'
+                candidates.append((answer+'\n\n'+prefix+': '+sentence,citations,[extra]))
+    return candidates[0] if len(candidates)==1 else None
 
 
 def verified_field_context(question, answer, claims, citations, language):
@@ -405,9 +549,13 @@ def criterion_scope_context(question, answer, claims, citations, results, langua
             # A closed, explicitly headed requirements group can expose its
             # other criteria, not just an unspecified caveat. This is source
             # text, not a personal eligibility conclusion or a new rule.
-            if starred:
+            simultaneous = bool(re.search(
+                r'\b(?:dap ung du cac dieu kien|eligibility conditions|all (?:of the following )?(?:conditions|requirements))\b',
+                folded(heading)))
+            if starred or simultaneous and len(quoted) <= 1000:
                 others=[child.strip() for child in children if child not in matches]
-                if (0<len(others)<=2 and all(len(child)<=500 and child.endswith(('.', ';'))
+                if (0<len(others)<=3 and sum(map(len, others))<=800
+                        and all(len(child)<=500 and child.endswith(('.', ';'))
                         for child in others)):
                     identities={claim.claim_id for claim in claims};index=1
                     for text in others:
@@ -420,12 +568,135 @@ def criterion_scope_context(question, answer, claims, citations, results, langua
     return candidates[0] if len(candidates) == 1 else None
 
 
+def _context_excluded(question):
+    return bool(re.search(r'\b(?:chi (?:can|muon|neu|tra loi|xet)|only|do not add|khong can|khong neu|khong them|dung neu|dung them)\b',folded(question)))
+
+
+def comparison_permission_result_context(question, answer, claims, citations, results, language):
+    """Keep one linked result of a literal permission in its own closed item.
+
+    The comparison still never combines rules across sources. Repeating the
+    accepted permission beside its source result identifies which rule owns
+    the addition without manufacturing an institution or filename label.
+    """
+    if not explicit_comparison_request(question) or _context_excluded(question):return None
+    candidates=[]
+    permission=re.compile(r'\b(?:co the|duoc phep|duoc dang k[yi]|may|can)\b')
+    for citation in citations:
+        related=[c for c in claims if citation.chunk_id in c.citation_ids]
+        source=next((r for r in results if r.chunk_id==citation.chunk_id),None)
+        if (source is None or not related or any(c.status!='supported' or c.citation_ids!=(citation.chunk_id,) for c in related)):
+            continue
+        for body,table in _prose_runs(source):
+            for quoted,item in _closed_items(body):
+                sentences=re.split(r'(?<=[.!?;])\s+(?=[A-ZÀ-Ỹ])',' '.join(item.split()))
+                if len(sentences)!=2 or len(item)>650:continue
+                first,following=sentences
+                if not all(_compact(c.text)==_compact(first) for c in related):continue
+                if (not permission.search(folded(first)) or re.search(r'\b(?:khong|chua|not|cannot|never)\b',folded(first))
+                        or permission.search(folded(following)) or _covered(following,answer)):
+                    continue
+                shared=(_words(first)&_words(following))-{'may','can','must','nguoi','sinh','vien','student','person'}
+                if not (len(shared)>=3 or len(shared)==2 and all(len(w)>=5 for w in shared)):continue
+                vietnamese=bool(re.search(r'[ăâđêôơưáàảãạấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]',item,re.I))
+                if vietnamese!=language.startswith('vi'):continue
+                quote=_policy_quote(table,quoted) if table is not None else quoted
+                if not quote:continue
+                updated=tuple(replace(c,quote=quote) if c.chunk_id==citation.chunk_id else c for c in citations)
+                identities={c.claim_id for c in claims};index=1
+                while 'permission_result_'+str(index) in identities:index+=1
+                extra={'claim_id':'permission_result_'+str(index),'text':following,'citation_ids':[citation.chunk_id]}
+                prefix='From the same cited permission' if language.startswith('en') else 'Quy định đi liền với quyền đã trích dẫn'
+                candidates.append((answer+'\n\n'+prefix+': '+first+' '+following,updated,[extra]))
+    return candidates[0] if len(candidates)==1 else None
+
+
+def definition_contrast_context(question, answer, claims, citations, results, language):
+    """Distinguish one source-defined counterpart with the SAME arguments.
+
+    Both definitions must be children of one closed parent, have source labels,
+    and explicitly contrast a parenthetical predicate. No equivalence between
+    relations or new eligibility decision is inferred.
+    """
+    if explicit_comparison_request(question) or _context_excluded(question):return None
+    candidates=[]
+    variables=lambda text:set(re.findall(r'(?<!\w)[A-Z](?!\w)',text))
+    negation=re.compile(r'\b(?:khong|chua|not|never)\b')
+    fillers=set('voi muc diem co the phai may can must have has be been not khong chua never'.split())
+    def predicate(text):
+        groups=re.findall(r'\(([^()]{1,180})\)',text)
+        if len(groups)!=1:return None
+        group=folded(groups[0]);negative=list(negation.finditer(group))
+        if len(negative)>1:return None
+        words={w for w in _words(group)-fillers if len(w)>=3}
+        return bool(negative),words
+    for citation in citations:
+        related=[c for c in claims if citation.chunk_id in c.citation_ids]
+        source=next((r for r in results if r.chunk_id==citation.chunk_id),None)
+        if source is None or not related or any(c.status!='supported' or c.citation_ids!=(citation.chunk_id,) for c in related):continue
+        for body,table in _prose_runs(source):
+            for quoted,parent in _closed_items(body,leaf_only=False):
+                if not all(_compact(c.text) in _compact(parent) for c in related):continue
+                children=[item for _,item in _closed_items(quoted)]
+                definitions=[]
+                for item in children:
+                    match=re.match(r'^([^:\n]{3,80}):\s*(.+)',item,re.S)
+                    if match:definitions.append((match[1],match[2],item))
+                anchors=[d for d in definitions if all(_compact(c.text) in _compact(d[1]) for c in related)]
+                if len(anchors)!=1:continue
+                label,anchor,_item=anchors[0];arguments=variables(anchor);scope=predicate(anchor)
+                terms=_words(label)-{'hoc','phan','module','course','subject','relation','dinh','nghia'}
+                shared=terms&_words(question)
+                if (len(arguments)<2 or scope is None or scope[0] or not scope[1]
+                        or not (len(shared)>=2 or any(len(w)>=5 for w in shared))):continue
+                contrasts=[]
+                for other_label,other,item in definitions:
+                    opposite=predicate(other)
+                    if (other_label!=label and variables(other)==arguments and opposite is not None
+                            and opposite[0] and scope[1]&opposite[1]):
+                        contrasts.append(item)
+                if len(contrasts)!=1:continue
+                text=' '.join(contrasts[0].split())
+                # Lexical coverage cannot establish a definition contrast:
+                # opposite qualifiers can otherwise share nearly every word.
+                # Resolve all alternatives before checking for an exact repeat.
+                if _compact(text) in _compact(answer):continue
+                vietnamese=bool(re.search(r'[ăâđêôơưáàảãạấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]',text,re.I))
+                if vietnamese!=language.startswith('vi'):continue
+                quote=_policy_quote(table,quoted) if table is not None else quoted
+                if not quote:continue
+                updated=tuple(replace(c,quote=quote) if c.chunk_id==citation.chunk_id else c for c in citations)
+                identities={c.claim_id for c in claims};index=1
+                while 'definition_contrast_'+str(index) in identities:index+=1
+                extra={'claim_id':'definition_contrast_'+str(index),'text':text,'citation_ids':[citation.chunk_id]}
+                prefix='Distinct definition in the same source' if language.startswith('en') else 'Phân biệt thuật ngữ trong cùng nguồn'
+                candidates.append((answer+'\n\n'+prefix+': '+text,updated,[extra]))
+    return candidates[0] if len(candidates)==1 else None
+
+
 def complete_policy_context(question, answer, claims, citations, results, language):
-    if explicit_comparison_request(question) or re.search(
+    if explicit_comparison_request(question):
+        return comparison_permission_result_context(question,answer,claims,citations,results,language)
+    if re.search(
             r'\b(?:chi (?:can|muon)|only|do not add|khong can|khong neu|dung neu)\b', folded(question)):
         return None
-    return (policy_item_context(question, answer, claims, citations, results, language)
+    primary = (closed_obligation_context(question, answer, claims, citations, results, language)
+            or policy_item_context(question, answer, claims, citations, results, language)
             or application_checklist_context(question, answer, claims, citations, results, language)
             or verified_field_context(question, answer, claims, citations, language)
-            or grade_family_context(question, answer, claims, citations, language)
-            or criterion_scope_context(question, answer, claims, citations, results, language))
+            or definition_contrast_context(question,answer,claims,citations,results,language)
+            or grade_family_context(question, answer, claims, citations, language))
+    scope = criterion_scope_context(question, answer, claims, citations, results, language)
+    if primary is None: return scope
+    if scope is None: return primary
+    # A restored leaf rule must not suppress the independently proved reminder
+    # that its parent contains other criteria. Preserve both only when the
+    # parent citation still contains every existing literal source proof.
+    parent = {citation.chunk_id: citation for citation in scope[1]}
+    if (set(parent) == {citation.chunk_id for citation in primary[1]}
+            and all(_compact(citation.quote) in _compact(parent[citation.chunk_id].quote)
+                    for citation in primary[1])):
+        expanded = primary[0] + scope[0][len(answer):]
+        if len(expanded) <= 1600:
+            return expanded, scope[1], [*primary[2], *scope[2]]
+    return primary

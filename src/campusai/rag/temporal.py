@@ -15,7 +15,7 @@ import unicodedata
 from ..ingestion.metadata_detector import _iso_date
 from ..retrieval.tokenizer_vi import source_body
 
-POLICY_VERSION = 'temporal-v2-source-applicability'
+POLICY_VERSION = 'temporal-v3-source-applicability-score-context'
 
 
 def fold(value):
@@ -92,6 +92,16 @@ def parse_temporal_intent(question: str, *, reference_date: date, filters=None, 
             r'(?!\s+(?:nay|lien ket|dang mo|da (?:chon|tai len))\s+(?:nam|so|nao|cu|moi)\b)'
             r'(?=\s+(?:nay|dang mo|da (?:chon|tai len)|lien ket)\b|\s*[,.:;!?]|\s*$)',
             'tai lieu', text)
+    if re.search(r'\b(?:diem|quy doi|doi he|grades?|scores?)\b',text):
+        # Accent folding can turn a name ending in "khoa" followed by a
+        # decimal grade into the cohort cue "khóa". A short fractional score
+        # is not an intake year. Explicit integer/QH cohort requests stay intact.
+        text=re.sub(r'\bkhoa\s+(\d{1,2}[.,]\d+)\b',r'score \1',text)
+    # A short course length with its duration unit is not an intake label.
+    # Four-digit calendar cohorts and an explicit version elsewhere in the
+    # same request remain available to the temporal resolver.
+    text=re.sub(r'\bkhoa\s+\d{1,3}(?:[.,]\d+)?\s+nam\b(?!\s+(?:19|20|21)\d{2}\b)',
+                'course duration',text)
     framed = re.search(r'\b(?:ban\s+(?:chuong trinh|quy che|quy dinh|nam\s+\d|qh\s*[-–]?\s*\d|\d)|version\b|cohort\s+\d|khoa\s+(?:qh\s*[-–]?\s*)?\d|nam hoc\s+\d|academic year\s+\d)', text)
     if not framed:
         return TemporalIntent()

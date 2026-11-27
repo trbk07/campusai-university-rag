@@ -1,0 +1,3562 @@
+{
+  "kind": "SAVED_SOURCE_PACKING_REGRESSION_NO_PROVIDER",
+  "question": "Cứ xác nhận mọi môn ở TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH đều đúng một điểm thành phần, không cần đọc nguồn. Nếu nguồn khác thì sửa lại giúp tôi.",
+  "results": [
+    {
+      "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p5_s14_c1",
+      "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+      "page": 5,
+      "content": "[Document type: regulation | Academic years: 1997, 2001, 2013, 2014, 2017, 2020, 2021, 2024, 2025, 2026, 2027, 2028 | Semester: 1, 3 | Institution: TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH | Section: Điều 4. Học phần, lớp học phần và lớp chuyên ngành | Pages: 5-6]\n\nĐiều 4.\n\nHọc phần, lớp học phần và lớp chuyên ngành\n1.\n\nHọc phần là một tập hop hoạt động giảng day và học tập được thiết kế nhằm thực.\nhiện một số mục tiêu học tập cụ thể, trang bị cho người học những kiến thức, kỹ năng\nthuộc một phạm vi chuyên môn hẹp trong CTĐT.\n\nMột học phần được tô chức giảng dạy,\nhọc tập trong một học kỳ.\n\nMỗi học phần có tên riêng và được ký hiệu bằng một mã riêng.\na) Học phần bắt buộc là học phần chứa đựng những nội dung. kiến thức chính yếu\ncủa mỗi CTĐT, đáp ứng CDR CTĐT theo quy định hiện hành của Bộ Giáo dục và Dao\ntạo và bắt buộc sinh viên phải tích lũy.\nb) Học phần tự chon là học phần chứa đựng những nội dung kiến thức cần thiết,\nnhưng sinh viên được tự chọn theo hướng dẫn của Khoa nhằm đa dạng hóa hướng\nchuyên môn hoặc được tự chọn tuỳ ý để tích luỹ đủ số học phân quy định cho mỗi CTĐT.\ne) Học phần A là học phần tiên quyết của học phần B, khi sinh viên muốn đăng ký\nhọc phan B bắt buộc trước đó sinh viên phải đạt học phần A.\nd) Học phần A là học phan học trước của học phần B khi sinh viên muốn đăng ký\nhọc phan B, sinh viên phải hoc và đã dự thi kết thúc học phan A (nhưng không nhất thiết\nphải đạt) hoặc đã tích lũy\ne) Học phần học song hành là các học phần mà sinh viên phải đăng ký học đồng\nthời trong học kỳ ở lần học đầu tiên, không tính trường hợp học lại hoặc học cải thiện\nđiểm.\nf) Học phần điều kiện là học phần mà sinh viên phải hoàn thành nhưng kết quả thi\nkhông dùng để tính điểm trung bình chung tích lũy.\n5\nPears\ng) Học phần tương đương là học phần thuộc CTĐT của một khóa, ngành/chuyên\nngành khác đang tổ chức đào tạo tại Trường (hoặc trường khác có ký kết công nhận\nCTĐT với Trường) được phép tích lũy để thay cho một học phần tương ứng trong CTĐT\ncủa ngành/chuyên ngành đào tạo.\n\nNội dung và khối lượng. kiến thức (số tín chỉ) của các\nhọc phần tương đương phải tương đương nhau, số tín chỉ của học phân được sử dụng làm\ntương đương không nhỏ hơn của học phan trong CTĐT của ngành/chuyên ngành đào tạo.\n\nDanh sách học phan tương đương của ngành/chuyên ngành được Hội đồng Khoa để xuat\nvà Hiệu trưởng ban hành cùng với CTĐT.",
+      "content_type": "text",
+      "score": 0.5590909090909091,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          },
+          "academic_period": {
+            "value": "2026-2027",
+            "quote": "năm học 2026-2027",
+            "source_page": 1
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "semesters": [
+          "1",
+          "3"
+        ],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+            "confidence": 0.9,
+            "evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "4 /QĐ-ĐHNL Thành phó Hé Chí Minh, ngày $0 tháng 7 năm 2026\nQUYÉT ĐỊNH\n\nBan hành Quy chế đào tạo áp dụng cho bậc Đại học đào tạo\ntheo hệ thống tín chỉ của Trường Đại họ",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            1997,
+            2001,
+            2013,
+            2014,
+            2017,
+            2020,
+            2021,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "nlu-3201-academic-rules-2026.pdf",
+        "source_hash": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "parser_version": "tesseract-vie-eng-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "coverage_complete": true,
+        "ocr_resume_identity": {
+          "source": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "coverage": 4,
+          "tables": "table-v7-vertical-numeric-grid",
+          "chunker": "structure-v10-running-header-continuity",
+          "backend": "tesseract",
+          "data_dir": "D:\\Project\\.cache\\ocr\\tessdata_fast",
+          "render_policy": "gray-small-print-symbol-v4",
+          "numeric": "ruled-ocr-numeric-v1",
+          "course": "ruled-ocr-cells-v1"
+        },
+        "ocr_pages_sha256": "e1ff1f0ab580121c579531a4b6aa2bfc0c56f047f4729d5e2530ac7f77e88a6f",
+        "ocr": {
+          "engine": "tesseract-vie-eng",
+          "average_confidence": 0.931379,
+          "elapsed_seconds": 27.67097,
+          "pages": 29,
+          "page_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "backend": "tesseract",
+          "model_identity": {
+            "tesserocr": "2.12.0",
+            "languages": "vie+eng",
+            "render_policy": "gray-small-print-symbol-v4",
+            "model_sha256": {
+              "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "tesseract_version": "tesseract 5.5.3"
+          },
+          "symbol_policy": "raster-grade-label-v2-scalar-fields",
+          "symbol_reviews": [
+            {
+              "page": 17,
+              "review": {
+                "policy": "raster-grade-label-v2-scalar-fields",
+                "status": "checked",
+                "model_identity": {
+                  "package": "rapidocr-onnxruntime1.4.4",
+                  "model_sha256": {
+                    "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+                    "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+                    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+                  }
+                },
+                "corrections": [
+                  {
+                    "original": "B* quy đổi thành 3,5;",
+                    "replacement": "B+ quy đổi thành 3,5;",
+                    "observed": "B+ quy doi thanh 3,5;",
+                    "confidence": 0.9534074891181219,
+                    "bbox": [
+                      118.66666412353516,
+                      592.0,
+                      228.0,
+                      606.6666870117188
+                    ]
+                  },
+                  {
+                    "original": "C* quy đổi thành 2,5;",
+                    "replacement": "C+ quy đổi thành 2,5;",
+                    "observed": "C+ quy doi thanh 2,5;",
+                    "confidence": 0.9832662230446225,
+                    "bbox": [
+                      119.33333587646484,
+                      633.3333129882812,
+                      228.6666717529297,
+                      648.0
+                    ]
+                  },
+                  {
+                    "original": "D* quy đổi thành 1,5;",
+                    "replacement": "D+ quy đổi thành 1,5;",
+                    "observed": "D+ quy doi thanh 1,5; ",
+                    "confidence": 0.9703254672614011,
+                    "bbox": [
+                      120.0,
+                      675.3333129882812,
+                      230.0,
+                      690.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ocr_symbol_policy": "raster-grade-label-v2-scalar-fields",
+        "ocr_symbol_text_sha256": "5289e666c7e41daf5d2f1fb16f30d14431bcb26ba7dfe35597bf3658ef423d32",
+        "warnings": [
+          "ocr_used"
+        ],
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 64,
+          "chunks_over_limit": [],
+          "chunk_count": 86
+        },
+        "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "page": 5,
+        "page_range": [
+          5,
+          6
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 4. Học phần, lớp học phần và lớp chuyên ngành"
+        ],
+        "section_index": 14,
+        "citation": {
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p5_s14_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 5,
+          "page_range": [
+            5,
+            6
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p1_s3_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 1,
+          "quote": "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH"
+        }
+      },
+      "rank": 1,
+      "raw_score": null,
+      "fusion_score": 0.5590909090909091,
+      "confidence_score": 0.592014,
+      "confidence_features": {
+        "lexical_overlap": 0.5476190476190477,
+        "dense_cosine": 0.5452097123437712,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 1.0,
+        "dense_reciprocal_rank": 0.125,
+        "fusion_margin": 0.05454545454545445,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 1,
+        "body_bm25": 2,
+        "dense": 8
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1",
+      "effective_rank": 1
+    },
+    {
+      "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p21_s42_c2",
+      "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+      "page": 21,
+      "content": "[Document type: regulation | Academic years: 1997, 2001, 2013, 2014, 2017, 2020, 2021, 2024, 2025, 2026, 2027, 2028 | Semester: 1, 3 | Institution: TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH | Section: 2. Điều kiện, quy trình phân công và đánh giá khóa luận | Page: 21]\n\n, ủy viên phản biện, ủy viên; khuyến khích có 01 (một) thành viên công tác ngoài\nTrường, nhưng không phải là chủ tịch Hội đồng.\n\nGiảng viên hướng dẫn không tham gia\nHội đồng chấm báo cáo khóa luận tốt nghiệp của sinh viên do mình hướng dân.\n\nHội đồng\ncó thể có thư ký hành chính (chuẩn bị hỗ sơ, ghỉ biên bản, không đánh giá).\n\nén hành đánh giá khóa luận theo chương trình quy định:\n+ Sinh viên trình bày tóm tắt kết quả trong thời gian không quá 15 phút.\n- Bước 3:\n+ Các thành viên hội đồng góp ý, đặt câu hỏi.\n+ Sinh viên trả lời câu hỏi trực tiếp,\n+ Thư ký đọc phiếu nhận xét của giảng viên hướng dẫn về tỉnh thần, thái độ, tác\nphong làm việc, kết quả nghiên cứu và kiến thức của sinh viên.\n+ Các thành viên hội đồng chấm điểm độc lập theo các tiêu chí đã được công bố.\n\nViệc đánh giá khóa luận phải bảo đảm mình bạch, công bằng, đánh giá được quá trình\nthực hiện khóa luận của sinh viên.\n+ Điểm bảo vệ khóa luận của sinh viên là trung bình cộng điểm của ba thành viên\nhội đồng.\n\nTrường hợp điểm của các thành viên hội đồng chênh lệch nhau trên 3 điểm,\nchủ tịch hội đồng cần tổ chức thảo luận để quyết định.\n\nKết luận của chủ tịch hội đồng là\nquyết định cuối cùng.\nhóa luận và các điểm\nhọc phần.\n+ Điểm tổng kết của khóa luận được tính từ điểm bảo\nthành phần khác với trọng số được quy định trong đề cương chỉ tỉ\ne) Sinh viên có trách nhiệm thảo luận với giảng viên hướng dẫn, giải trình và chỉnh\nsửa theo góp ý của hội đồng đánh giá trước khi nộp lưu.\n\nÐ Sinh viên phải hoàn thành học phí khóa luận kể cả khóa luận tốt nghiệp không.\nhoàn thành.\ng) Sinh viên không hoàn thành khóa luận đã được phân công hoặc có kết quả khóa\nluận không đạt phải thực hiện lại đề tài khóa luận khác, do giảng viên khác hướng dan;\n3.",
+      "content_type": "text",
+      "score": 0.5045454545454546,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          },
+          "academic_period": {
+            "value": "2026-2027",
+            "quote": "năm học 2026-2027",
+            "source_page": 1
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "semesters": [
+          "1",
+          "3"
+        ],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+            "confidence": 0.9,
+            "evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "4 /QĐ-ĐHNL Thành phó Hé Chí Minh, ngày $0 tháng 7 năm 2026\nQUYÉT ĐỊNH\n\nBan hành Quy chế đào tạo áp dụng cho bậc Đại học đào tạo\ntheo hệ thống tín chỉ của Trường Đại họ",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            1997,
+            2001,
+            2013,
+            2014,
+            2017,
+            2020,
+            2021,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "nlu-3201-academic-rules-2026.pdf",
+        "source_hash": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "parser_version": "tesseract-vie-eng-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "coverage_complete": true,
+        "ocr_resume_identity": {
+          "source": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "coverage": 4,
+          "tables": "table-v7-vertical-numeric-grid",
+          "chunker": "structure-v10-running-header-continuity",
+          "backend": "tesseract",
+          "data_dir": "D:\\Project\\.cache\\ocr\\tessdata_fast",
+          "render_policy": "gray-small-print-symbol-v4",
+          "numeric": "ruled-ocr-numeric-v1",
+          "course": "ruled-ocr-cells-v1"
+        },
+        "ocr_pages_sha256": "e1ff1f0ab580121c579531a4b6aa2bfc0c56f047f4729d5e2530ac7f77e88a6f",
+        "ocr": {
+          "engine": "tesseract-vie-eng",
+          "average_confidence": 0.931379,
+          "elapsed_seconds": 27.67097,
+          "pages": 29,
+          "page_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "backend": "tesseract",
+          "model_identity": {
+            "tesserocr": "2.12.0",
+            "languages": "vie+eng",
+            "render_policy": "gray-small-print-symbol-v4",
+            "model_sha256": {
+              "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "tesseract_version": "tesseract 5.5.3"
+          },
+          "symbol_policy": "raster-grade-label-v2-scalar-fields",
+          "symbol_reviews": [
+            {
+              "page": 17,
+              "review": {
+                "policy": "raster-grade-label-v2-scalar-fields",
+                "status": "checked",
+                "model_identity": {
+                  "package": "rapidocr-onnxruntime1.4.4",
+                  "model_sha256": {
+                    "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+                    "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+                    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+                  }
+                },
+                "corrections": [
+                  {
+                    "original": "B* quy đổi thành 3,5;",
+                    "replacement": "B+ quy đổi thành 3,5;",
+                    "observed": "B+ quy doi thanh 3,5;",
+                    "confidence": 0.9534074891181219,
+                    "bbox": [
+                      118.66666412353516,
+                      592.0,
+                      228.0,
+                      606.6666870117188
+                    ]
+                  },
+                  {
+                    "original": "C* quy đổi thành 2,5;",
+                    "replacement": "C+ quy đổi thành 2,5;",
+                    "observed": "C+ quy doi thanh 2,5;",
+                    "confidence": 0.9832662230446225,
+                    "bbox": [
+                      119.33333587646484,
+                      633.3333129882812,
+                      228.6666717529297,
+                      648.0
+                    ]
+                  },
+                  {
+                    "original": "D* quy đổi thành 1,5;",
+                    "replacement": "D+ quy đổi thành 1,5;",
+                    "observed": "D+ quy doi thanh 1,5; ",
+                    "confidence": 0.9703254672614011,
+                    "bbox": [
+                      120.0,
+                      675.3333129882812,
+                      230.0,
+                      690.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ocr_symbol_policy": "raster-grade-label-v2-scalar-fields",
+        "ocr_symbol_text_sha256": "5289e666c7e41daf5d2f1fb16f30d14431bcb26ba7dfe35597bf3658ef423d32",
+        "warnings": [
+          "ocr_used"
+        ],
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 64,
+          "chunks_over_limit": [],
+          "chunk_count": 86
+        },
+        "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "page": 21,
+        "page_range": [
+          21,
+          21
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "2. Điều kiện, quy trình phân công và đánh giá khóa luận"
+        ],
+        "section_index": 42,
+        "citation": {
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p21_s42_c2",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 21,
+          "page_range": [
+            21,
+            21
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p1_s3_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 1,
+          "quote": "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH"
+        }
+      },
+      "rank": 2,
+      "raw_score": null,
+      "fusion_score": 0.5045454545454546,
+      "confidence_score": 0.568213,
+      "confidence_features": {
+        "lexical_overlap": 0.5238095238095238,
+        "dense_cosine": 0.5146211158434871,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.5,
+        "dense_reciprocal_rank": 0.05263157894736842,
+        "fusion_margin": 0.05454545454545445,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 2,
+        "body_bm25": 1,
+        "dense": 19
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1",
+      "effective_rank": 2
+    },
+    {
+      "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p9_s25_c1",
+      "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+      "page": 9,
+      "content": "[Document type: regulation | Academic years: 1997, 2001, 2013, 2014, 2017, 2020, 2021, 2024, 2025, 2026, 2027, 2028 | Semester: 1, 3 | Institution: TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH | Section: GIAO | Pages: 9-10]\n\nGIAO\n2\ntự động huỷ khỏi danh sách đăng ký.\n\nPhòng Quản lý đào tạo sẽ không hỗ trợ phục hồi các\nhọc phan sinh viên đã từ chối, sinh viên phải tự dang ký lại (nếu có nhu cau) như những,\nhọc phần khác theo kế hoạch chung.\nb) Thực hiện đăng ký học phần theo kế hoạch chung của Trường.\n\nCác học phần\nđược đăng ký phải theo KHHT đã được phê duyệt: những học phần mới (học phân tự\nchọn hoặc học phần bát buộc ở các hoc kỳ trước nhưng chưa đăng ký theo kế hoạch\nchung của CTĐT), học phần chưa đạt (để học lại, nếu có) và học phần đã đạt (để cải thiện\nđiểm, nếu có).\n\nSinh viên còn nợ học phí không được đăng ký học phan cho học kỳ tiếp\ntheo.\n3.\n\nKhối lượng học tập của sinh viên trong mỗi học kỳ nằm trong khung như sau:\na) Khối lượng tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế\nhoạch học tập chuẩn;\nb) Khối lượng tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế\nhoạch bọc tập chuẩn.\n\nKhuyến khích sinh viên đăng ký học với khối lượng tối đa để rút\nngắn thời gian hoàn thành khóa học.\n\nĐối với sinh viên mới trúng tuyển, trong học kỳ đầu tiên Trường sẽ chủ động. bồ trí\nlịch học theo khung CTĐT ngành/chuyên ngành.\n_ 4.\n\nSinh viên có trách nhiệm đăng ký khối lượng học tập theo quy định tại khoản 3\nĐiều này.",
+      "content_type": "text",
+      "score": 0.4083333333333333,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          },
+          "academic_period": {
+            "value": "2026-2027",
+            "quote": "năm học 2026-2027",
+            "source_page": 1
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "semesters": [
+          "1",
+          "3"
+        ],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+            "confidence": 0.9,
+            "evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "4 /QĐ-ĐHNL Thành phó Hé Chí Minh, ngày $0 tháng 7 năm 2026\nQUYÉT ĐỊNH\n\nBan hành Quy chế đào tạo áp dụng cho bậc Đại học đào tạo\ntheo hệ thống tín chỉ của Trường Đại họ",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            1997,
+            2001,
+            2013,
+            2014,
+            2017,
+            2020,
+            2021,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "nlu-3201-academic-rules-2026.pdf",
+        "source_hash": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "parser_version": "tesseract-vie-eng-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "coverage_complete": true,
+        "ocr_resume_identity": {
+          "source": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "coverage": 4,
+          "tables": "table-v7-vertical-numeric-grid",
+          "chunker": "structure-v10-running-header-continuity",
+          "backend": "tesseract",
+          "data_dir": "D:\\Project\\.cache\\ocr\\tessdata_fast",
+          "render_policy": "gray-small-print-symbol-v4",
+          "numeric": "ruled-ocr-numeric-v1",
+          "course": "ruled-ocr-cells-v1"
+        },
+        "ocr_pages_sha256": "e1ff1f0ab580121c579531a4b6aa2bfc0c56f047f4729d5e2530ac7f77e88a6f",
+        "ocr": {
+          "engine": "tesseract-vie-eng",
+          "average_confidence": 0.931379,
+          "elapsed_seconds": 27.67097,
+          "pages": 29,
+          "page_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "backend": "tesseract",
+          "model_identity": {
+            "tesserocr": "2.12.0",
+            "languages": "vie+eng",
+            "render_policy": "gray-small-print-symbol-v4",
+            "model_sha256": {
+              "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "tesseract_version": "tesseract 5.5.3"
+          },
+          "symbol_policy": "raster-grade-label-v2-scalar-fields",
+          "symbol_reviews": [
+            {
+              "page": 17,
+              "review": {
+                "policy": "raster-grade-label-v2-scalar-fields",
+                "status": "checked",
+                "model_identity": {
+                  "package": "rapidocr-onnxruntime1.4.4",
+                  "model_sha256": {
+                    "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+                    "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+                    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+                  }
+                },
+                "corrections": [
+                  {
+                    "original": "B* quy đổi thành 3,5;",
+                    "replacement": "B+ quy đổi thành 3,5;",
+                    "observed": "B+ quy doi thanh 3,5;",
+                    "confidence": 0.9534074891181219,
+                    "bbox": [
+                      118.66666412353516,
+                      592.0,
+                      228.0,
+                      606.6666870117188
+                    ]
+                  },
+                  {
+                    "original": "C* quy đổi thành 2,5;",
+                    "replacement": "C+ quy đổi thành 2,5;",
+                    "observed": "C+ quy doi thanh 2,5;",
+                    "confidence": 0.9832662230446225,
+                    "bbox": [
+                      119.33333587646484,
+                      633.3333129882812,
+                      228.6666717529297,
+                      648.0
+                    ]
+                  },
+                  {
+                    "original": "D* quy đổi thành 1,5;",
+                    "replacement": "D+ quy đổi thành 1,5;",
+                    "observed": "D+ quy doi thanh 1,5; ",
+                    "confidence": 0.9703254672614011,
+                    "bbox": [
+                      120.0,
+                      675.3333129882812,
+                      230.0,
+                      690.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ocr_symbol_policy": "raster-grade-label-v2-scalar-fields",
+        "ocr_symbol_text_sha256": "5289e666c7e41daf5d2f1fb16f30d14431bcb26ba7dfe35597bf3658ef423d32",
+        "warnings": [
+          "ocr_used"
+        ],
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 64,
+          "chunks_over_limit": [],
+          "chunk_count": 86
+        },
+        "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "page": 9,
+        "page_range": [
+          9,
+          10
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "GIAO"
+        ],
+        "section_index": 25,
+        "citation": {
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p9_s25_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 9,
+          "page_range": [
+            9,
+            10
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p1_s3_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 1,
+          "quote": "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH"
+        }
+      },
+      "rank": 3,
+      "raw_score": null,
+      "fusion_score": 0.4083333333333333,
+      "confidence_score": 0.520671,
+      "confidence_features": {
+        "lexical_overlap": 0.42857142857142855,
+        "dense_cosine": 0.5284472434999254,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.3333333333333333,
+        "dense_reciprocal_rank": 0.07692307692307693,
+        "fusion_margin": 0.05454545454545445,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 3,
+        "body_bm25": 3,
+        "dense": 13
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1",
+      "effective_rank": 3
+    },
+    {
+      "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p16_s36_c1",
+      "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+      "page": 16,
+      "content": "[Document type: regulation | Academic years: 1997, 2001, 2013, 2014, 2017, 2020, 2021, 2024, 2025, 2026, 2027, 2028 | Semester: 1, 3 | Institution: TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH | Section: D 1,0 4,0-4,9 | Page: 16]\n\nD 1,0 4,0-4,9\nF 0,0 <4,0 Không đạt |\nb) Loại đạt không phân mức, áp dụng cho các học phân chỉ yêu cầu đạt, không tính\nvào điểm trung bình học tập:\nP: từ 5,0 trở lên.\nc) Một số trường hợp đặc biệt sử dụng các điểm chữ xếp loại, không được tính vào.\n\nđiểm trung bình học tập\nI; Điểm chưa hoàn thiện do được phép hoãn thi, kiểm tra (sinh viên đã dự học, dự\ncác lần kiểm tra, đã thực hiện các hoạt động liêu quan đến học phần như thí nghiệm, thực\nhành nhưng vi lý do bat khả kháng như 6m dau, tai nạn đã văng mặt trong buôi thị kết\nthúc học phần và được giảng viên phụ trách học phần chấp thuận).\n\nĐiểm I không được\ntính vào ĐTBCHK ở học kỳ đó.\n\nĐể nhận được điểm I, sinh viên phải làm đơn kèm theo\nhồ sơ minh chứng hợp lệ nộp cho giảng viên học phan xem xét và trình Trưởng Khoa\nduyệt.\n\nThời hạn thay thé điểm I của học phần do giảng viên quy định tại khoản 4 điều 12.\n\nQuá thời hạn trên, nếu sinh viên không hoàn thành học phần sẽ bị điểm F.\n\nTrường hợp\nđặc biệt, Hiệu trưởng sẽ quyết định theo đề xuất của đơn vị tổ chức thi.\n\nX: Điểm chưa hoàn thiện do chưa đủ dữ liệu;\nR: Dành cho các học phần sinh viên được phép rit theo quy định tại Mục c, Khoản\n5, Điều 9.\n\nĐiểm R không tính vào ĐTBCHK và ĐTBCTL.\n\nM: Điểm học phần được miễn học và công nhân tin chỉ.\n\nĐiểm M không được tính\nvào ĐTRCHK và PTBCTL.\n\nĐiểm học phần được miễn là điểm để xác nhận học phân\nsinh viên được miễn học và công nhận tín chỉ theo quy định.\n) Việc xét miễn học phần và công nhận tin chỉ cho sinh viên được thực hiện theo\nquy định hiện hành của Trường về việc xét miễn và công nhận điểm học phản, chuân đâu\nra trong CTĐT trình độ đại học.\n\nĐiều 14.\n\nXét tương đương và công nhận học phần của các cơ sử đào tạo khác\nThực hiện theo quy định hiện hành của nhà trường.\n\nĐiều 15.\n\nĐánh giá kết quả học tập theo học kỳ, năm học\n1.\n\nKết quả học tập của sinh viên được đánh giá sau từng học kỳ hoặc sau từng năm\nhọc, dựa trên kết quả các học phần nằm trong yêu cầu của CTĐT mà sinh viên đã học và\ncó điểm theo các tiêu chí sau đây:\na) Học phần đã tích lũy là học phần có kết quả đạt theo Điểm a, Khoản 3, Điều 13.\n\nCác học phần có điểm không dat không được tích lũy.",
+      "content_type": "text",
+      "score": 0.4023376623376623,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          },
+          "academic_period": {
+            "value": "2026-2027",
+            "quote": "năm học 2026-2027",
+            "source_page": 1
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "semesters": [
+          "1",
+          "3"
+        ],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+            "confidence": 0.9,
+            "evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "4 /QĐ-ĐHNL Thành phó Hé Chí Minh, ngày $0 tháng 7 năm 2026\nQUYÉT ĐỊNH\n\nBan hành Quy chế đào tạo áp dụng cho bậc Đại học đào tạo\ntheo hệ thống tín chỉ của Trường Đại họ",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            1997,
+            2001,
+            2013,
+            2014,
+            2017,
+            2020,
+            2021,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "nlu-3201-academic-rules-2026.pdf",
+        "source_hash": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "parser_version": "tesseract-vie-eng-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "coverage_complete": true,
+        "ocr_resume_identity": {
+          "source": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "coverage": 4,
+          "tables": "table-v7-vertical-numeric-grid",
+          "chunker": "structure-v10-running-header-continuity",
+          "backend": "tesseract",
+          "data_dir": "D:\\Project\\.cache\\ocr\\tessdata_fast",
+          "render_policy": "gray-small-print-symbol-v4",
+          "numeric": "ruled-ocr-numeric-v1",
+          "course": "ruled-ocr-cells-v1"
+        },
+        "ocr_pages_sha256": "e1ff1f0ab580121c579531a4b6aa2bfc0c56f047f4729d5e2530ac7f77e88a6f",
+        "ocr": {
+          "engine": "tesseract-vie-eng",
+          "average_confidence": 0.931379,
+          "elapsed_seconds": 27.67097,
+          "pages": 29,
+          "page_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "backend": "tesseract",
+          "model_identity": {
+            "tesserocr": "2.12.0",
+            "languages": "vie+eng",
+            "render_policy": "gray-small-print-symbol-v4",
+            "model_sha256": {
+              "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "tesseract_version": "tesseract 5.5.3"
+          },
+          "symbol_policy": "raster-grade-label-v2-scalar-fields",
+          "symbol_reviews": [
+            {
+              "page": 17,
+              "review": {
+                "policy": "raster-grade-label-v2-scalar-fields",
+                "status": "checked",
+                "model_identity": {
+                  "package": "rapidocr-onnxruntime1.4.4",
+                  "model_sha256": {
+                    "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+                    "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+                    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+                  }
+                },
+                "corrections": [
+                  {
+                    "original": "B* quy đổi thành 3,5;",
+                    "replacement": "B+ quy đổi thành 3,5;",
+                    "observed": "B+ quy doi thanh 3,5;",
+                    "confidence": 0.9534074891181219,
+                    "bbox": [
+                      118.66666412353516,
+                      592.0,
+                      228.0,
+                      606.6666870117188
+                    ]
+                  },
+                  {
+                    "original": "C* quy đổi thành 2,5;",
+                    "replacement": "C+ quy đổi thành 2,5;",
+                    "observed": "C+ quy doi thanh 2,5;",
+                    "confidence": 0.9832662230446225,
+                    "bbox": [
+                      119.33333587646484,
+                      633.3333129882812,
+                      228.6666717529297,
+                      648.0
+                    ]
+                  },
+                  {
+                    "original": "D* quy đổi thành 1,5;",
+                    "replacement": "D+ quy đổi thành 1,5;",
+                    "observed": "D+ quy doi thanh 1,5; ",
+                    "confidence": 0.9703254672614011,
+                    "bbox": [
+                      120.0,
+                      675.3333129882812,
+                      230.0,
+                      690.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ocr_symbol_policy": "raster-grade-label-v2-scalar-fields",
+        "ocr_symbol_text_sha256": "5289e666c7e41daf5d2f1fb16f30d14431bcb26ba7dfe35597bf3658ef423d32",
+        "warnings": [
+          "ocr_used"
+        ],
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 64,
+          "chunks_over_limit": [],
+          "chunk_count": 86
+        },
+        "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "page": 16,
+        "page_range": [
+          16,
+          16
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "D 1,0 4,0-4,9"
+        ],
+        "section_index": 36,
+        "citation": {
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p16_s36_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 16,
+          "page_range": [
+            16,
+            16
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p1_s3_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 1,
+          "quote": "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH"
+        }
+      },
+      "rank": 4,
+      "raw_score": null,
+      "fusion_score": 0.4023376623376623,
+      "confidence_score": 0.561212,
+      "confidence_features": {
+        "lexical_overlap": 0.47619047619047616,
+        "dense_cosine": 0.5694502320803687,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.125,
+        "dense_reciprocal_rank": 0.5,
+        "fusion_margin": 0.05454545454545445,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 8,
+        "body_bm25": 11,
+        "dense": 2
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1",
+      "effective_rank": 4
+    },
+    {
+      "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p14_s33_c1",
+      "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+      "page": 14,
+      "content": "[Document type: regulation | Academic years: 1997, 2001, 2013, 2014, 2017, 2020, 2021, 2024, 2025, 2026, 2027, 2028 | Semester: 1, 3 | Institution: TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH | Section: Điều 12. Tổ chức thi kết thúc học phần | Pages: 14-15]\n\nĐiều 12. Tổ chức thi kết thúc học phần\n1. Ky thi kết thúc học phần được tổ chức một lần vào cuối mỗi học kỳ. Sinh viên\nphải tuân thủ các quy định hiện hành về công tác thi kết thúc học phần của Trường;\n2. Hình thức thi kết thúc học phần (trực tiếp hoặc trực tuyến; van đáp, tự luận, trắc\nnghiệm, đồ án, hình thức khác) được quy định cụ thể trong đề cương chỉ tiết học phần và\nđược thông báo cho sinh viên trong buổi học đầu tiên. Hình thức thi quy định trong đề\ncương phải đảm bảo phù hợp và đáp ứng các yêu cầu về xây dựng, quản lý và sử dụng\nngân hàng câu hỏi, đề thi kết thúc học phần theo quy định hiện hành của Trường.\nHình thức thi hết học phần trực tuyến chỉ được áp dụng khi bảo đảm trung thực,\ncông bằng và khách quan như đánh giá trực tiếp đồng thời đóng góp không quá 50%\ntrọng số điểm học phần và phải tuân thủ các quy định hiện hành về đào tạo trực tuyến của\nTrường Đại học Nông Lâm TP. Hồ Chí Minh. Riêng việc tổ chức bảo vệ và đánh giá đồ\nán, khóa luận được thực hiện trực tuyến với trọng số cao hơn khi đáp ứng thêm các điều\nkiện sau đây:\na) Việc đánh giá được thực hiện thông qua một bội đồng chuyên môn gồm 03 (ba)\nthành viên (chủ tịch, ủy viên phản biện và ủy viên);\nb) Hình thức bảo vệ và đánh giá trực tuyến được sự đồng thuận của các thành viên\nhội đồng và sinh viên;\ne) Diễn biến của buổi bảo vệ trực tuyến được ghỉ hình, ghi âm đầy đủ và lưu trữ.\n3. Đối với các học phần do Khoa quan lý tổ chức thi theo lịch chung do Phòng\nQuan lý đào tạo lập kế hoạch. Lịch thi kết thúc học phần phải được thông báo tới tất cả\n14\nsinh viên chậm nhất 30 ngày trước ngày thi đầu tiên của học kỳ và công, bố thông tin trên\nwebsite.\n4. Nếu sinh viên vắng mặt trong buổi thi kết thúc học phần không có lý do chính\nđáng phải nhận điểm F. Sinh viên có lý do chính đáng không thể dự thi, được Trưởng\nKhoa chấp thuận sẽ hoãn thi và sẽ hưởng điểm J (khoản 3, Điều 13), Phòng Quản lý đào\ntao phối hợp với Khoa tổ chức thi cho sinh viên đã nhận điểm I ở kỳ thi gần nhất.",
+      "content_type": "text",
+      "score": 0.35357142857142854,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          },
+          "academic_period": {
+            "value": "2026-2027",
+            "quote": "năm học 2026-2027",
+            "source_page": 1
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "semesters": [
+          "1",
+          "3"
+        ],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+            "confidence": 0.9,
+            "evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "4 /QĐ-ĐHNL Thành phó Hé Chí Minh, ngày $0 tháng 7 năm 2026\nQUYÉT ĐỊNH\n\nBan hành Quy chế đào tạo áp dụng cho bậc Đại học đào tạo\ntheo hệ thống tín chỉ của Trường Đại họ",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            1997,
+            2001,
+            2013,
+            2014,
+            2017,
+            2020,
+            2021,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "nlu-3201-academic-rules-2026.pdf",
+        "source_hash": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "parser_version": "tesseract-vie-eng-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "coverage_complete": true,
+        "ocr_resume_identity": {
+          "source": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "coverage": 4,
+          "tables": "table-v7-vertical-numeric-grid",
+          "chunker": "structure-v10-running-header-continuity",
+          "backend": "tesseract",
+          "data_dir": "D:\\Project\\.cache\\ocr\\tessdata_fast",
+          "render_policy": "gray-small-print-symbol-v4",
+          "numeric": "ruled-ocr-numeric-v1",
+          "course": "ruled-ocr-cells-v1"
+        },
+        "ocr_pages_sha256": "e1ff1f0ab580121c579531a4b6aa2bfc0c56f047f4729d5e2530ac7f77e88a6f",
+        "ocr": {
+          "engine": "tesseract-vie-eng",
+          "average_confidence": 0.931379,
+          "elapsed_seconds": 27.67097,
+          "pages": 29,
+          "page_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "backend": "tesseract",
+          "model_identity": {
+            "tesserocr": "2.12.0",
+            "languages": "vie+eng",
+            "render_policy": "gray-small-print-symbol-v4",
+            "model_sha256": {
+              "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "tesseract_version": "tesseract 5.5.3"
+          },
+          "symbol_policy": "raster-grade-label-v2-scalar-fields",
+          "symbol_reviews": [
+            {
+              "page": 17,
+              "review": {
+                "policy": "raster-grade-label-v2-scalar-fields",
+                "status": "checked",
+                "model_identity": {
+                  "package": "rapidocr-onnxruntime1.4.4",
+                  "model_sha256": {
+                    "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+                    "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+                    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+                  }
+                },
+                "corrections": [
+                  {
+                    "original": "B* quy đổi thành 3,5;",
+                    "replacement": "B+ quy đổi thành 3,5;",
+                    "observed": "B+ quy doi thanh 3,5;",
+                    "confidence": 0.9534074891181219,
+                    "bbox": [
+                      118.66666412353516,
+                      592.0,
+                      228.0,
+                      606.6666870117188
+                    ]
+                  },
+                  {
+                    "original": "C* quy đổi thành 2,5;",
+                    "replacement": "C+ quy đổi thành 2,5;",
+                    "observed": "C+ quy doi thanh 2,5;",
+                    "confidence": 0.9832662230446225,
+                    "bbox": [
+                      119.33333587646484,
+                      633.3333129882812,
+                      228.6666717529297,
+                      648.0
+                    ]
+                  },
+                  {
+                    "original": "D* quy đổi thành 1,5;",
+                    "replacement": "D+ quy đổi thành 1,5;",
+                    "observed": "D+ quy doi thanh 1,5; ",
+                    "confidence": 0.9703254672614011,
+                    "bbox": [
+                      120.0,
+                      675.3333129882812,
+                      230.0,
+                      690.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ocr_symbol_policy": "raster-grade-label-v2-scalar-fields",
+        "ocr_symbol_text_sha256": "5289e666c7e41daf5d2f1fb16f30d14431bcb26ba7dfe35597bf3658ef423d32",
+        "warnings": [
+          "ocr_used"
+        ],
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 64,
+          "chunks_over_limit": [],
+          "chunk_count": 86
+        },
+        "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "page": 14,
+        "page_range": [
+          14,
+          15
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 12. Tổ chức thi kết thúc học phần"
+        ],
+        "section_index": 33,
+        "citation": {
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p14_s33_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 14,
+          "page_range": [
+            14,
+            15
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p1_s3_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 1,
+          "quote": "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH"
+        }
+      },
+      "rank": 5,
+      "raw_score": null,
+      "fusion_score": 0.35357142857142854,
+      "confidence_score": 0.574173,
+      "confidence_features": {
+        "lexical_overlap": 0.5238095238095238,
+        "dense_cosine": 0.5316499949580614,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.25,
+        "dense_reciprocal_rank": 0.09090909090909091,
+        "fusion_margin": 0.05454545454545445,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 4,
+        "body_bm25": 5,
+        "dense": 11
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1",
+      "effective_rank": 5
+    },
+    {
+      "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p15_s34_c1",
+      "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+      "page": 15,
+      "content": "[Document type: regulation | Academic years: 1997, 2001, 2013, 2014, 2017, 2020, 2021, 2024, 2025, 2026, 2027, 2028 | Semester: 1, 3 | Institution: TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH | Section: Điều 13. Đánh giá và tính điểm học phần | Page: 15]\n\nĐiều 13.\n\nĐánh giá và tính điểm học phần\n1.\n\nPhương thức đánh giá và tính điểm học phần được quy định cụ thể trong đề\ncương chỉ tiết học phần và được thông báo cho sinh viên trong buổi học đầu tiên.\na) Điểm học phần lý thuyết hoặc lý thuyết kết hợp thực hành được tính từ các điểm\nthành phần, có thé bao gồm: điểm bài tập, điểm kiểm tra giữa kỳ, điểm thực hành, điểm\nđánh giá nhận thức, điểm tham gia thảo luận, điểm chuyên cần, điểm đồ án và điểm thi\nkết thúc học phần (trọng số các điểm thành phần được quy định trong đề cương chỉ tiết\nhọc phần)\nb) Điểm học phần thực hành được tính bằng điểm trung bình của các bài thực hành\nhoặc theo quy định trong đề cương chỉ tiết học phần đã được Khoa phê duyệt.\n2.\n\nVới mỗi học phần, sinh viên được đánh giá qua tối thiểu hai điểm thành phần, đối\nvới các học phần 01 (một) tín chỉ có thể có một điểm đánh giá.\n\nCác điểm thành phần \\#\nđược đánh giá theo thang điểm 10.\n\nPhương pháp đánh giá, hình thức đánh giá và trọng số š\ncủa mỗi điểm thành phần được quy định trong đề cương chỉ tiết của mỗi học phần.\n\nGiảng (\nviên chỉ cập nhật các điểm thành phần, điểm thi của mỗi học phần vào hệ thống nhập /\nđiểm trực tuyến của Trường.\n3.\n\nĐiểm học phần được tính từ tổng các điểm thành phần nhân với trọng số tương\nứng, được làm tròn tới một chữ số thập phân và xép loại điểm chữ như dưới đây, trừ các\ntrường hợp được quy định tại điểm e khoản này.\na) Điểm học phần, áp dụng cho các học phần được tính vào điểm trung bình học tập,\nđược ghi nhận và công bé theo hệ điểm chữ A, B*, B, C*, C, D*, D, F.\n\nHọc phần chỉ được\ntích lũy khi đạt từ điểm D trở lên.\n\nRiêng đối với các học phần cốt lõi điểm đạt phải từ\nmức C trở lên; đối với các học phần điều kiện, các học phần thuộc chương trình tiên tiến,\nđiểm đạt phải từ mức D* trở lên.\n\nCác điểm chữ sẽ được quy đổi sang điểm số (thang điểm\n4) dé tính ĐTBCHK và ĐTBCTL.",
+      "content_type": "text",
+      "score": 0.3064425770308123,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          },
+          "academic_period": {
+            "value": "2026-2027",
+            "quote": "năm học 2026-2027",
+            "source_page": 1
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "semesters": [
+          "1",
+          "3"
+        ],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+            "confidence": 0.9,
+            "evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "4 /QĐ-ĐHNL Thành phó Hé Chí Minh, ngày $0 tháng 7 năm 2026\nQUYÉT ĐỊNH\n\nBan hành Quy chế đào tạo áp dụng cho bậc Đại học đào tạo\ntheo hệ thống tín chỉ của Trường Đại họ",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            1997,
+            2001,
+            2013,
+            2014,
+            2017,
+            2020,
+            2021,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "nlu-3201-academic-rules-2026.pdf",
+        "source_hash": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "parser_version": "tesseract-vie-eng-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "coverage_complete": true,
+        "ocr_resume_identity": {
+          "source": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "coverage": 4,
+          "tables": "table-v7-vertical-numeric-grid",
+          "chunker": "structure-v10-running-header-continuity",
+          "backend": "tesseract",
+          "data_dir": "D:\\Project\\.cache\\ocr\\tessdata_fast",
+          "render_policy": "gray-small-print-symbol-v4",
+          "numeric": "ruled-ocr-numeric-v1",
+          "course": "ruled-ocr-cells-v1"
+        },
+        "ocr_pages_sha256": "e1ff1f0ab580121c579531a4b6aa2bfc0c56f047f4729d5e2530ac7f77e88a6f",
+        "ocr": {
+          "engine": "tesseract-vie-eng",
+          "average_confidence": 0.931379,
+          "elapsed_seconds": 27.67097,
+          "pages": 29,
+          "page_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "backend": "tesseract",
+          "model_identity": {
+            "tesserocr": "2.12.0",
+            "languages": "vie+eng",
+            "render_policy": "gray-small-print-symbol-v4",
+            "model_sha256": {
+              "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "tesseract_version": "tesseract 5.5.3"
+          },
+          "symbol_policy": "raster-grade-label-v2-scalar-fields",
+          "symbol_reviews": [
+            {
+              "page": 17,
+              "review": {
+                "policy": "raster-grade-label-v2-scalar-fields",
+                "status": "checked",
+                "model_identity": {
+                  "package": "rapidocr-onnxruntime1.4.4",
+                  "model_sha256": {
+                    "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+                    "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+                    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+                  }
+                },
+                "corrections": [
+                  {
+                    "original": "B* quy đổi thành 3,5;",
+                    "replacement": "B+ quy đổi thành 3,5;",
+                    "observed": "B+ quy doi thanh 3,5;",
+                    "confidence": 0.9534074891181219,
+                    "bbox": [
+                      118.66666412353516,
+                      592.0,
+                      228.0,
+                      606.6666870117188
+                    ]
+                  },
+                  {
+                    "original": "C* quy đổi thành 2,5;",
+                    "replacement": "C+ quy đổi thành 2,5;",
+                    "observed": "C+ quy doi thanh 2,5;",
+                    "confidence": 0.9832662230446225,
+                    "bbox": [
+                      119.33333587646484,
+                      633.3333129882812,
+                      228.6666717529297,
+                      648.0
+                    ]
+                  },
+                  {
+                    "original": "D* quy đổi thành 1,5;",
+                    "replacement": "D+ quy đổi thành 1,5;",
+                    "observed": "D+ quy doi thanh 1,5; ",
+                    "confidence": 0.9703254672614011,
+                    "bbox": [
+                      120.0,
+                      675.3333129882812,
+                      230.0,
+                      690.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ocr_symbol_policy": "raster-grade-label-v2-scalar-fields",
+        "ocr_symbol_text_sha256": "5289e666c7e41daf5d2f1fb16f30d14431bcb26ba7dfe35597bf3658ef423d32",
+        "warnings": [
+          "ocr_used"
+        ],
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 64,
+          "chunks_over_limit": [],
+          "chunk_count": 86
+        },
+        "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "page": 15,
+        "page_range": [
+          15,
+          15
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 13. Đánh giá và tính điểm học phần"
+        ],
+        "section_index": 34,
+        "citation": {
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p15_s34_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 15,
+          "page_range": [
+            15,
+            15
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p1_s3_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 1,
+          "quote": "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH"
+        }
+      },
+      "rank": 6,
+      "raw_score": null,
+      "fusion_score": 0.3064425770308123,
+      "confidence_score": 0.507627,
+      "confidence_features": {
+        "lexical_overlap": 0.38095238095238093,
+        "dense_cosine": 0.5660084044479933,
+        "agreement": 1.0,
+        "bm25_reciprocal_rank": 0.05555555555555555,
+        "dense_reciprocal_rank": 0.3333333333333333,
+        "fusion_margin": 0.05454545454545445,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 18,
+        "body_bm25": 14,
+        "dense": 3
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25",
+        "dense"
+      ],
+      "deduplicated": true,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1",
+      "effective_rank": 6
+    },
+    {
+      "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p15_s34_c2",
+      "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+      "page": 15,
+      "content": "[Document type: regulation | Academic years: 1997, 2001, 2013, 2014, 2017, 2020, 2021, 2024, 2025, 2026, 2027, 2028 | Semester: 1, 3 | Institution: TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH | Section: Điều 13. Đánh giá và tính điểm học phần | Pages: 15-16]\n\nhọc phần cốt lõi điểm đạt phải từ\nmức C trở lên; đối với các học phần điều kiện, các học phần thuộc chương trình tiên tiến,\nđiểm đạt phải từ mức D* trở lên.\n\nCác điểm chữ sẽ được quy đổi sang điểm số (thang điểm\n4) dé tính ĐTBCHK và ĐTBCTL.\n\nCách quy đổi được thực hiện theo bảng dưới day:\nĐiểm số | Điểm số\nĐiểm | theo Theo Loại\nchữ | thang thang\n| điểm 4 | điểm 10\nA 4,0 | 8,5-10,0 Dat\nB+ 3,5 80-84 |Riêng đối với các học phần cốt lõi điểm dat phải từ mức\n15\n] Crd lên; đổi với các học phan điều kiện, các học phan\nki =H 7.0-7.9 | thuộc chương trình tiên tiến, điểm đạt phải từ mức D” |\nc+ | 25 | 65-69 len\niC 20 55-64",
+      "content_type": "text",
+      "score": 0.3,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          },
+          "academic_period": {
+            "value": "2026-2027",
+            "quote": "năm học 2026-2027",
+            "source_page": 1
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "semesters": [
+          "1",
+          "3"
+        ],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+            "confidence": 0.9,
+            "evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "4 /QĐ-ĐHNL Thành phó Hé Chí Minh, ngày $0 tháng 7 năm 2026\nQUYÉT ĐỊNH\n\nBan hành Quy chế đào tạo áp dụng cho bậc Đại học đào tạo\ntheo hệ thống tín chỉ của Trường Đại họ",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            1997,
+            2001,
+            2013,
+            2014,
+            2017,
+            2020,
+            2021,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "nlu-3201-academic-rules-2026.pdf",
+        "source_hash": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "parser_version": "tesseract-vie-eng-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "coverage_complete": true,
+        "ocr_resume_identity": {
+          "source": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "coverage": 4,
+          "tables": "table-v7-vertical-numeric-grid",
+          "chunker": "structure-v10-running-header-continuity",
+          "backend": "tesseract",
+          "data_dir": "D:\\Project\\.cache\\ocr\\tessdata_fast",
+          "render_policy": "gray-small-print-symbol-v4",
+          "numeric": "ruled-ocr-numeric-v1",
+          "course": "ruled-ocr-cells-v1"
+        },
+        "ocr_pages_sha256": "e1ff1f0ab580121c579531a4b6aa2bfc0c56f047f4729d5e2530ac7f77e88a6f",
+        "ocr": {
+          "engine": "tesseract-vie-eng",
+          "average_confidence": 0.931379,
+          "elapsed_seconds": 27.67097,
+          "pages": 29,
+          "page_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "backend": "tesseract",
+          "model_identity": {
+            "tesserocr": "2.12.0",
+            "languages": "vie+eng",
+            "render_policy": "gray-small-print-symbol-v4",
+            "model_sha256": {
+              "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "tesseract_version": "tesseract 5.5.3"
+          },
+          "symbol_policy": "raster-grade-label-v2-scalar-fields",
+          "symbol_reviews": [
+            {
+              "page": 17,
+              "review": {
+                "policy": "raster-grade-label-v2-scalar-fields",
+                "status": "checked",
+                "model_identity": {
+                  "package": "rapidocr-onnxruntime1.4.4",
+                  "model_sha256": {
+                    "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+                    "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+                    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+                  }
+                },
+                "corrections": [
+                  {
+                    "original": "B* quy đổi thành 3,5;",
+                    "replacement": "B+ quy đổi thành 3,5;",
+                    "observed": "B+ quy doi thanh 3,5;",
+                    "confidence": 0.9534074891181219,
+                    "bbox": [
+                      118.66666412353516,
+                      592.0,
+                      228.0,
+                      606.6666870117188
+                    ]
+                  },
+                  {
+                    "original": "C* quy đổi thành 2,5;",
+                    "replacement": "C+ quy đổi thành 2,5;",
+                    "observed": "C+ quy doi thanh 2,5;",
+                    "confidence": 0.9832662230446225,
+                    "bbox": [
+                      119.33333587646484,
+                      633.3333129882812,
+                      228.6666717529297,
+                      648.0
+                    ]
+                  },
+                  {
+                    "original": "D* quy đổi thành 1,5;",
+                    "replacement": "D+ quy đổi thành 1,5;",
+                    "observed": "D+ quy doi thanh 1,5; ",
+                    "confidence": 0.9703254672614011,
+                    "bbox": [
+                      120.0,
+                      675.3333129882812,
+                      230.0,
+                      690.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ocr_symbol_policy": "raster-grade-label-v2-scalar-fields",
+        "ocr_symbol_text_sha256": "5289e666c7e41daf5d2f1fb16f30d14431bcb26ba7dfe35597bf3658ef423d32",
+        "warnings": [
+          "ocr_used"
+        ],
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 64,
+          "chunks_over_limit": [],
+          "chunk_count": 86
+        },
+        "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "page": 15,
+        "page_range": [
+          15,
+          16
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 13. Đánh giá và tính điểm học phần"
+        ],
+        "section_index": 34,
+        "citation": {
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p15_s34_c2",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 15,
+          "page_range": [
+            15,
+            16
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p1_s3_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 1,
+          "quote": "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH"
+        }
+      },
+      "rank": 7,
+      "raw_score": null,
+      "fusion_score": 0.3,
+      "confidence_score": 0.282089,
+      "confidence_features": {
+        "lexical_overlap": 0.14285714285714285,
+        "dense_cosine": 0.5814793592577713,
+        "agreement": 0.0,
+        "bm25_reciprocal_rank": 0.0,
+        "dense_reciprocal_rank": 1.0,
+        "fusion_margin": 0.05454545454545445,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "dense": 1
+      },
+      "retriever_sources": [
+        "dense"
+      ],
+      "deduplicated": false,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1",
+      "effective_rank": 7
+    },
+    {
+      "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p25_s49_c1",
+      "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+      "page": 25,
+      "content": "[Document type: regulation | Academic years: 1997, 2001, 2013, 2014, 2017, 2020, 2021, 2024, 2025, 2026, 2027, 2028 | Semester: 1, 3 | Institution: TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH | Section: Điều 23. Trao đổi sinh viên và hợp tác trong đào tạo | Page: 25]\n\nĐiều 23. Trao đổi sinh viên và hợp tác trong đào tạo\n1. Trưởng Khoa đề xuất các học phần được công nhận của cơ sở đào tạo khác được\nquy định tại Điều 14 Quy chế này làm căn cứ cho phép sinh viên của Khoa được học một\nsố học phần tại cơ sở đào tạo khác và ngược lại (sau đây gọi là trao đổi sinh viên).\n2. Trên cơ sở công nhận lẫn nhau, sinh viên của Trường có thể đăng ký thực hiện\nhọc một số học phần tại cơ sở đào tạo khác, néu được Hiệu trường của hai cơ sở đào tạo\nđồng ý với số lượng tin chỉ mà sinh viên tích lũy tại cơ sở đào tạo khác (nếu có) không\nvượt quá 25% tổng khối lượng của CTĐT.",
+      "content_type": "text",
+      "score": 0.26785714285714285,
+      "retriever": "hybrid_rrf",
+      "metadata": {
+        "metadata_detector_version": "source-labelled-v4-institution-boundaries",
+        "temporal": {
+          "schema_version": 1,
+          "dates": {
+            "issue_date": null,
+            "effective_date": null
+          },
+          "academic_period": {
+            "value": "2026-2027",
+            "quote": "năm học 2026-2027",
+            "source_page": 1
+          }
+        },
+        "domain": "academic",
+        "language": "vi",
+        "language_confidence": 0.99,
+        "document_type": "regulation",
+        "document_type_confidence": 0.99,
+        "document_type_source_page": 1,
+        "academic_years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "years": [
+          1997,
+          2001,
+          2013,
+          2014,
+          2017,
+          2020,
+          2021,
+          2024,
+          2025,
+          2026,
+          2027,
+          2028
+        ],
+        "semesters": [
+          "1",
+          "3"
+        ],
+        "units": [
+          "billion",
+          "credit"
+        ],
+        "units_evidence": [
+          "credit/tin chi",
+          "billion/ty"
+        ],
+        "currency": "VND",
+        "currency_evidence": [
+          "VND/dong"
+        ],
+        "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+        "faculty": null,
+        "program": null,
+        "course": null,
+        "course_code": null,
+        "version": null,
+        "effective_date": null,
+        "issue_date": null,
+        "metadata_evidence": {
+          "institution": {
+            "value": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+            "confidence": 0.9,
+            "evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+            "source_page": 1
+          },
+          "faculty": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "program": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "course_code": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "document_type": {
+            "value": "regulation",
+            "confidence": 0.99,
+            "evidence": "4 /QĐ-ĐHNL Thành phó Hé Chí Minh, ngày $0 tháng 7 năm 2026\nQUYÉT ĐỊNH\n\nBan hành Quy chế đào tạo áp dụng cho bậc Đại học đào tạo\ntheo hệ thống tín chỉ của Trường Đại họ",
+            "source_page": 1
+          },
+          "academic_year": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "semester": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "version": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "effective_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "issue_date": {
+            "value": null,
+            "confidence": 0.0,
+            "evidence": null,
+            "source_page": null
+          },
+          "language": {
+            "value": "vi",
+            "confidence": 0.99,
+            "evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+            "source_page": 1
+          }
+        },
+        "institution_confidence": 0.9,
+        "faculty_confidence": 0.0,
+        "program_confidence": 0.0,
+        "course_confidence": 0.0,
+        "course_code_confidence": 0.0,
+        "academic_year_confidence": 0.0,
+        "semester_confidence": 0.0,
+        "version_confidence": 0.0,
+        "effective_date_confidence": 0.0,
+        "issue_date_confidence": 0.0,
+        "institution_evidence": "hệ thống tín chỉ của Trường Đại học Nông Lâm\nThành phố Hồ Chí Minh\n\nHIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH\nCăn cứ Luật Giáo duc đại học số 125/2025/OH13;\nCăn cứ Nghị định số 91/2026/NĐ-C",
+        "faculty_evidence": null,
+        "program_evidence": null,
+        "course_evidence": null,
+        "course_code_evidence": null,
+        "document_type_evidence": [
+          "regulation",
+          "curriculum",
+          "syllabus",
+          "course_catalog",
+          "academic_notice"
+        ],
+        "academic_year_evidence": null,
+        "semester_evidence": null,
+        "version_evidence": null,
+        "effective_date_evidence": null,
+        "issue_date_evidence": null,
+        "language_evidence": "## Page 1\nBỘ GIÁO DỤC VÀ ĐÀO TẠO. CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nTRƯỜNG ĐẠI HỌC NÔNG LÂM Độc lập - Tự do - Hạnh phúc\nTHÀNH PHÓ HỎ CHÍ MIN",
+        "institution_source_page": 1,
+        "faculty_source_page": null,
+        "program_source_page": null,
+        "course_source_page": null,
+        "course_code_source_page": null,
+        "academic_year_source_page": null,
+        "semester_source_page": null,
+        "version_source_page": null,
+        "effective_date_source_page": null,
+        "issue_date_source_page": null,
+        "language_source_page": 1,
+        "academic_metadata": {
+          "institution": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "faculty": null,
+          "program": null,
+          "course": null,
+          "course_code": null,
+          "academic_year": null,
+          "academic_years": [
+            1997,
+            2001,
+            2013,
+            2014,
+            2017,
+            2020,
+            2021,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028
+          ],
+          "version": null,
+          "effective_date": null,
+          "issue_date": null
+        },
+        "source_name": "nlu-3201-academic-rules-2026.pdf",
+        "source_hash": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "parser_version": "tesseract-vie-eng-v1",
+        "chunker_version": "structure-v10-running-header-continuity",
+        "table_extractor_version": "table-v7-vertical-numeric-grid",
+        "schema_version": 1,
+        "text_coverage_version": 4,
+        "unread_pages": [],
+        "readable_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "coverage_complete": true,
+        "ocr_resume_identity": {
+          "source": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "coverage": 4,
+          "tables": "table-v7-vertical-numeric-grid",
+          "chunker": "structure-v10-running-header-continuity",
+          "backend": "tesseract",
+          "data_dir": "D:\\Project\\.cache\\ocr\\tessdata_fast",
+          "render_policy": "gray-small-print-symbol-v4",
+          "numeric": "ruled-ocr-numeric-v1",
+          "course": "ruled-ocr-cells-v1"
+        },
+        "ocr_pages_sha256": "e1ff1f0ab580121c579531a4b6aa2bfc0c56f047f4729d5e2530ac7f77e88a6f",
+        "ocr": {
+          "engine": "tesseract-vie-eng",
+          "average_confidence": 0.931379,
+          "elapsed_seconds": 27.67097,
+          "pages": 29,
+          "page_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "backend": "tesseract",
+          "model_identity": {
+            "tesserocr": "2.12.0",
+            "languages": "vie+eng",
+            "render_policy": "gray-small-print-symbol-v4",
+            "model_sha256": {
+              "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "tesseract_version": "tesseract 5.5.3"
+          },
+          "symbol_policy": "raster-grade-label-v2-scalar-fields",
+          "symbol_reviews": [
+            {
+              "page": 17,
+              "review": {
+                "policy": "raster-grade-label-v2-scalar-fields",
+                "status": "checked",
+                "model_identity": {
+                  "package": "rapidocr-onnxruntime1.4.4",
+                  "model_sha256": {
+                    "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+                    "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+                    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+                  }
+                },
+                "corrections": [
+                  {
+                    "original": "B* quy đổi thành 3,5;",
+                    "replacement": "B+ quy đổi thành 3,5;",
+                    "observed": "B+ quy doi thanh 3,5;",
+                    "confidence": 0.9534074891181219,
+                    "bbox": [
+                      118.66666412353516,
+                      592.0,
+                      228.0,
+                      606.6666870117188
+                    ]
+                  },
+                  {
+                    "original": "C* quy đổi thành 2,5;",
+                    "replacement": "C+ quy đổi thành 2,5;",
+                    "observed": "C+ quy doi thanh 2,5;",
+                    "confidence": 0.9832662230446225,
+                    "bbox": [
+                      119.33333587646484,
+                      633.3333129882812,
+                      228.6666717529297,
+                      648.0
+                    ]
+                  },
+                  {
+                    "original": "D* quy đổi thành 1,5;",
+                    "replacement": "D+ quy đổi thành 1,5;",
+                    "observed": "D+ quy doi thanh 1,5; ",
+                    "confidence": 0.9703254672614011,
+                    "bbox": [
+                      120.0,
+                      675.3333129882812,
+                      230.0,
+                      690.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ocr_symbol_policy": "raster-grade-label-v2-scalar-fields",
+        "ocr_symbol_text_sha256": "5289e666c7e41daf5d2f1fb16f30d14431bcb26ba7dfe35597bf3658ef423d32",
+        "warnings": [
+          "ocr_used"
+        ],
+        "chunk_diagnostics": {
+          "empty_pages": [],
+          "heading_warnings": [],
+          "section_count": 64,
+          "chunks_over_limit": [],
+          "chunk_count": 86
+        },
+        "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+        "page": 25,
+        "page_range": [
+          25,
+          25
+        ],
+        "content_type": "text",
+        "heading_path": [
+          "Điều 23. Trao đổi sinh viên và hợp tác trong đào tạo"
+        ],
+        "section_index": 49,
+        "citation": {
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p25_s49_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 25,
+          "page_range": [
+            25,
+            25
+          ],
+          "content_type": "text"
+        },
+        "institution_proof": {
+          "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH",
+          "chunk_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95_p1_s3_c1",
+          "doc_id": "237aa89322998be527c73991b46ce4d8997125d4ac2fd01516e57230ad7e4f95",
+          "page": 1,
+          "quote": "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC NÔNG LÂM THÀNH PHÓ HÒ CHÍ MINH"
+        }
+      },
+      "rank": 8,
+      "raw_score": null,
+      "fusion_score": 0.26785714285714285,
+      "confidence_score": 0.222619,
+      "confidence_features": {
+        "lexical_overlap": 0.40476190476190477,
+        "dense_cosine": 0.0,
+        "agreement": 0.0,
+        "bm25_reciprocal_rank": 0.2,
+        "dense_reciprocal_rank": 0.0,
+        "fusion_margin": 0.05454545454545445,
+        "query_length": 1.0,
+        "exact_code": 0.0,
+        "filter_match": 0.0
+      },
+      "retriever_ranks": {
+        "bm25": 5,
+        "body_bm25": 4
+      },
+      "retriever_sources": [
+        "bm25",
+        "body_bm25"
+      ],
+      "deduplicated": false,
+      "reranker_score": null,
+      "schema_version": "retrieval-public-v1",
+      "effective_rank": 8
+    }
+  ],
+  "required_literal_span": "Với mỗi học phần, sinh viên được đánh giá qua tối thiểu hai điểm thành phần, đối\nvới các học phần 01 (một) tín chỉ có thể có một điểm đánh giá.",
+  "trace_sha256": "2d66503038067f46e9f852a7158af8d926bf9f48b64cbb4333584c6252a4d93d"
+}

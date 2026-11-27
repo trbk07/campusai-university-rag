@@ -18,6 +18,15 @@ outputs that are no longer needed by the project or phase. Check references and
 artifact bindings first. Retain source, configuration, tests and evidence needed
 to reproduce or audit a result, including historical baseline artifacts.
 
+# Web test evidence and video retention
+
+For subsequent live web tests and accuracy measurements, retain actual browser
+session video together with screenshots and trace evidence in the report. Keep
+video files local and excluded from Git. After delivering the report, ask the
+owner whether they have reviewed the video; delete videos only after the owner
+explicitly confirms review. Keep compact results, recording metadata and audit
+evidence after authorized video cleanup.
+
 # Evaluation question reuse
 
 The owner has locked previously attempted evaluation questions, including PASS,

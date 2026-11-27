@@ -84,6 +84,13 @@ class RegisteredDocumentScopeReader:
             raise DocumentScopeUnavailable("source_outside_authorized_roots")
         return resolved
 
+    def bind_citation_pages(self, results):
+        from .citation_pages import bind_page_windows
+        from .table_lineage_source import bind_native_lineage
+        from ..request_timings import stage
+        with stage('table_geometry_binding'):
+            return bind_native_lineage(bind_page_windows(results,self),self)
+
     def read(self, doc_ids):
         import pymupdf
         from .grounding import _context_block, build_context

@@ -206,6 +206,9 @@ def create_llm(
     overload_failover = config.get('project_overload_failover', False)
     if type(overload_failover) is not bool or (overload_failover and not project_keys):
         raise ValueError('project_overload_failover requires explicit independent project routing')
+    timeout_failover = config.get('project_timeout_failover', False)
+    if type(timeout_failover) is not bool or (timeout_failover and not project_keys):
+        raise ValueError('project_timeout_failover requires explicit independent project routing')
     failover_window = config.get('project_failover_window_seconds', 10.0)
     if (isinstance(failover_window, bool) or not isinstance(failover_window, (int, float))
             or not math.isfinite(failover_window) or not 0 < failover_window <= 30):
@@ -291,6 +294,7 @@ def create_llm(
                 credentials, health_path=overload_path, model=model)
             gemini_options['project_quota_failover'] = quota_failover
             gemini_options['project_overload_failover'] = overload_failover
+            gemini_options['project_timeout_failover'] = timeout_failover
             gemini_options['project_failover_window_seconds'] = failover_window
         if governor is not None:
             gemini_options['quota_governor'] = governor
@@ -298,8 +302,20 @@ def create_llm(
             gemini_options["overload_circuit_path"] = overload_path
         if config.get("endpoint"):
             gemini_options["endpoint"] = _endpoint(str(config["endpoint"]), "endpoint")
-        return GeminiClient(api_key, model=model, generation_config=generation_config,
-                            json_mode=json_mode, allow_pdf_scope=allow_pdf_scope, **gemini_options)
+        multi = str(env.get('CAMPUSAI_MULTI_PROVIDER', '')).lower()
+        if multi not in {'','true','false'}:
+            raise ValueError('CAMPUSAI_MULTI_PROVIDER must be true or false')
+        enabled = multi == 'true' or multi != 'false' and any(env.get(name) for name in ('GROQ_API_KEY','OPENROUTER_API_KEY'))
+        if enabled:
+            gemini_options['max_retries']=0
+            for name in ('project_quota_failover','project_overload_failover','project_timeout_failover'):
+                gemini_options[name]=False
+        gemini = GeminiClient(api_key, model=model, generation_config=generation_config,
+                              json_mode=json_mode, allow_pdf_scope=allow_pdf_scope, **gemini_options)
+        if enabled:
+            from .smart_router import SmartAIRouter
+            return SmartAIRouter(gemini,env,state_root or env.get('CAMPUSAI_STATE_ROOT') or Path(config_path).resolve().parent.parent)
+        return gemini
 
     endpoint = str(
         config.get("endpoint")

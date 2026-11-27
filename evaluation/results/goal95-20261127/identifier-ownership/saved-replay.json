@@ -1,0 +1,57 @@
+{
+  "provider_calls": 0,
+  "before_actual_final": {
+    "answer": "Trong tài liệu phúc tra của Trường Đại học Quy Nhơn, phiếu đề nghị điều chỉnh điểm học phần có mã hiệu là QT.KTBĐCL.12.",
+    "citations": [
+      {
+        "chunk_id": "92759b9bf386b3838f84a0567451ef859045464d11574a2d9cfef97ebe779782_p5_s23_c1",
+        "doc_id": "92759b9bf386b3838f84a0567451ef859045464d11574a2d9cfef97ebe779782",
+        "page": 5,
+        "page_range": [
+          5,
+          6
+        ],
+        "quote": "Mã hiệu: QT.KTBDCL.12\n„ QUY TRÌNH Lần ban hành: 01\nPHÚC TRA DIEM THI Ngày ban hành: 10/5/2024\nTrang: 6/6\nTT Lưu đồ công việc Trách nhiệm Diễn giải/Biểu mẫu",
+        "section_path": "- P.KTBĐCL",
+        "source_name": "exam-review-process.pdf",
+        "table_id": ""
+      }
+    ],
+    "confidence": "high",
+    "abstained": false,
+    "claims": [
+      {
+        "claim_id": "c1",
+        "text": "Mã hiệu: QT.KTBĐCL.12",
+        "type": "fact",
+        "citation_ids": [
+          "92759b9bf386b3838f84a0567451ef859045464d11574a2d9cfef97ebe779782_p5_s23_c1"
+        ]
+      }
+    ],
+    "schema_version": "grounding-public-v2"
+  },
+  "after_offline_same_draft": {
+    "answer": "Mình chưa xác minh đầy đủ câu trả lời từ các đoạn nguồn hiện có. Bạn có thể chỉ rõ mục/trang cần tra cứu hoặc bổ sung tài liệu liên quan.",
+    "citations": [],
+    "confidence": "low",
+    "abstained": true,
+    "reason": "unsupported_claim",
+    "abstention_reason": "unsupported_claim",
+    "cache_hit": false,
+    "claims": [],
+    "evidence_status": "found",
+    "confidence_score": null,
+    "raw_confidence_score": null,
+    "schema_version": "grounding-internal-v2",
+    "confidence_policy_version": "grounding-v1"
+  },
+  "feedback": [
+    [
+      {
+        "code": "identifier_owner_not_supported"
+      }
+    ]
+  ],
+  "original_fixture_not_changed": true
+}

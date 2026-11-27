@@ -12,10 +12,13 @@ PROGRAM_CODE_RE = re.compile(r"(?<![\w])(?:CNTT|KHMT|ĐTVT|DTVT|CTĐT\d{2}|CTDT\
 
 
 def detected_codes(query: str) -> tuple[str, ...]:
+    from .numeric_labels import joined_numeric_label
     matches = [match for pattern in (COURSE_CODE_RE, PROGRAM_CODE_RE) for match in pattern.finditer(query)]
     values: list[str] = []
     seen: set[str] = set()
     for match in sorted(matches, key=lambda item: (item.start(), item.end())):
+        if joined_numeric_label(query, match.start(), match.end()):
+            continue
         value = match.group(0).upper()
         if value not in seen:
             seen.add(value)

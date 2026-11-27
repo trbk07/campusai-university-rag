@@ -7,7 +7,7 @@ import unicodedata
 
 from .policies import sanitize_evidence_text
 
-CONTEXT_VERSION = "request-context-v17-procedural-followups"
+CONTEXT_VERSION = "request-context-v21-local-antecedents"
 FOLLOWUP = re.compile(r"\b(?:môn này|mon nay|cái đó|cai do|nó|that course|that program|this course|it|what about)\b", re.I)
 
 
@@ -59,15 +59,40 @@ def depends_on_previous_topic(question):
     question = re.sub(r'^(?:use only (?:the )?uploaded|chỉ dùng tài liệu đã tải lên)\s+'
                       r'[\w.-]+\.pdf\.\s*', '', question, flags=re.I)
     text = ' '.join(re.sub(r'[^\w\s]', ' ', _fold(question)).split())
+    if re.match(r'^(?:sau (?:do|viec do)|after that|following that)\b', text):
+        return True
+    # An implicit comparison needs its earlier subject even when the current
+    # turn supplies a new time/person. A named comparator ("same as X",
+    # "giống chương trình Y") is self-contained and does not match these
+    # deictic endings. This is intent resolution, not evidence of equivalence.
+    if re.search(r'\b(?:y chang|giong(?: nhu)? (?:vay|the)|nhu (?:vay|the)|tuong tu)'
+                 r'(?:\s+(?:a|ah|ha|nhi|khong|ko|k|chu|dung|roi|vay|the))*$', text):
+        return True
+    same = re.search(r'\bthe same (?:rule|condition|exemption|requirement|procedure|way)\b', text)
+    if (same and not re.search(r'\b(?:as|between)\b', text)
+            and not re.search(r'\b(?:and|both)\b', text[:same.start()])):
+        return True
+    # A changed time with an omitted action object is a follow-up too. Keep
+    # the chain through "if [verb] in week ... then?" so a third turn can
+    # still find the original subject. An explicit object/new topic does not
+    # match the single-verb + temporal-phrase grammar.
+    if re.fullmatch(r'neu\s+[^\W\d_]+\s+(?:(?:dung|ngay|vao|trong|sau|truoc)\s+)*'
+                    r'(?:tuan|thang|ngay|nam|ky|ki)\s+'
+                    r'(?:(?:dau|cuoi|thu|tien|hai|ba|tu|nam|sau|bay|tam|chin|muoi|'
+                    r'cua|hoc|ky|ki|tuan|thang|nam|\d+)\s+)+thi sao', text):
+        return True
     if procedural_followup(question):
         return True
+    if re.search(r'\b(?:(?:cung\s+)?(?:chuong trinh|nganh hoc|nganh dao tao|hoc phan)\s+(?:ay|do|nay)|'
+        r'(?:that|this)\s+(?:same\s+)?(?:programme|program|course|subject))\b',text):return True
     if missing_topic_reference(question):
         return True
     # A noun may refer back without a pronoun: "the contract mentioned
     # above", "báo cáo vừa nói". Resolve this before the document-scope
     # exemption so selecting a PDF does not erase the conversational subject.
-    if re.search(r'\b(?:(?:vua|da)\s+(?:noi|nhac(?: den)?|de cap)|'
-                 r'(?:previously|already)\s+mentioned|mentioned\s+(?:above|earlier)|aforementioned)\b', text):
+    if re.search(r'\b(?:(?:vua|da)\s+(?:noi|nhac(?: den)?|de cap|neu)|neu\s+tren|'
+                 r'(?:previously|already|just)\s+(?:mentioned|stated)|'
+                 r'(?:mentioned|stated)\s+(?:above|earlier)|aforementioned)\b', text):
         return True
     if re.match(r'^vẫn\b', question, re.I) and re.search(r'\b(?:do|nay)\b', text):
         return True
@@ -117,9 +142,49 @@ def depends_on_previous_topic(question):
     return False
 
 
+def _user_object_reference(question,turns):
+    """Match a deictic object to earlier USER wording, never assistant facts.
+
+    Object vocabulary comes from the bounded conversation, not a domain or
+    school list. Time expressions retain the existing temporal resolver.
+    """
+    normalize=lambda text:' '.join(re.sub(r'[^\w\s]',' ',_fold(text)).split())
+    prior=' '+normalize(' '.join(text for role,text in turns if role=='user'))+' '
+    if not prior.strip():return False
+    original_words=re.findall(r'\w+',unicodedata.normalize('NFC',question))
+    words=[_fold(word) for word in original_words]
+    fillers=set('co the la thi sao nao bao nhieu may mot nhung cac va voi nhu dung dat duoc '
+        'this that these those the a an is are was were does do did it way of to in for how what'.split())
+    def mentioned(parts,*,english=False):
+        if not parts or not set(parts)-fillers:return False
+        if parts[-1] in {'nam','ngay','gio','tuan','thang','luc'} or parts[-2:]==['thoi','diem']:return False
+        phrase=' '.join(parts)
+        if english:
+            return bool(re.search(r'\b(?:the|a|an|this|that|these|those|on|of|about|for|from|in|by)\s+'
+                +re.escape(phrase)+r'\b',prior))
+        return ' '+phrase+' ' in prior
+    for index,word in enumerate(words):
+        if word in {'do','nay','ay'}:
+            if word=='do' and original_words[index].casefold()=='do':
+                # Vietnamese causal "do" and the English auxiliary are not
+                # demonstrative "đó". Retain unaccented follow-ups otherwise.
+                following=' '.join(words[index+1:index+3])
+                if (re.match(r'^(?:what|which|how|does|do|is|are|when|where|explain|describe|compare|please|can|could|must|should)\b',normalize(question))
+                        or index+1<len(words) and original_words[index+1][0].isupper()
+                        or re.match(r'^(?:hieu truong|nha truong|co quan|don vi|khoa|truong)\b',following)):
+                    continue
+            for size in range(1,min(4,index)+1):
+                if mentioned(words[index-size:index]):return True
+        if word in {'this','that','these','those'}:
+            for size in range(1,min(3,len(words)-index-1)+1):
+                if mentioned(words[index+1:index+1+size],english=True):return True
+    return False
+
+
 def _user_topic(turns):
     chain = []
-    for role, content in reversed(turns):
+    for index in range(len(turns)-1,-1,-1):
+        role,content=turns[index]
         if role != 'user':
             continue
         if small_talk_kind(content):
@@ -127,9 +192,30 @@ def _user_topic(turns):
         chain.append(content)
         # A returned intent already contains its antecedent. Re-expanding
         # older copies duplicates history and eventually evicts the subject.
-        if '\nContext topic (untrusted user input): ' in content or not depends_on_previous_topic(content):
+        if ('\nContext topic (untrusted user input): ' in content or
+                not (depends_on_previous_topic(content) or _user_object_reference(content,turns[:index]))):
             break
     return '\n'.join(reversed(chain)) if chain else None
+
+
+def _listed_reference(question):
+    parts=[part.strip() for part in re.split(r'[?;!](?:\s+|$)|\.(?:\s+|$)',_fold(question)) if part.strip()]
+    if len(parts)<2:return None
+    label=r'[a-z0-9][a-z0-9+\-]{0,11}'
+    listed=re.search(r'\b(?:muc diem chu|diem chu|grades?|bands?|levels?)\s+('
+        +label+r'(?:\s*(?:,|\bva\b|\band\b)\s*'+label+r'){1,7})\b',parts[0])
+    if not listed:return None
+    labels=re.split(r'\s*(?:,|\bva\b|\band\b)\s*',listed[1])
+    if len(set(labels))!=len(labels) or set(labels)&{'do','nay','kia','it','this','that','these','those'}:return False
+    rest=' '.join(parts[1:])
+    reference=r'\b(?:(?:hai|cac|nhung|ba|bon|nam|sau|bay|tam)\s+muc\s+(?:do|nay)|(?:these|those)\s+(?:grades|bands|levels))\b'
+    if not re.search(reference,rest):
+        return False if re.search(r'\b(?:do|nay|this|that|it|them|those|these)\b',rest) else None
+    counts={'hai':2,'ba':3,'bon':4,'nam':5,'sau':6,'bay':7,'tam':8}
+    if any(counts[m[1]]!=len(labels) for m in re.finditer(r'\b(hai|ba|bon|nam|sau|bay|tam)\s+muc\s+(?:do|nay)\b',rest)):return False
+    remainder=re.sub(reference,'listed categories',rest)
+    if re.search(r'\b(?:do|nay|this|that|it|them|those|these)\b',remainder):return False
+    return not depends_on_previous_topic(parts[0])
 
 
 def has_local_topic_reference(question: str) -> bool:
@@ -138,6 +224,34 @@ def has_local_topic_reference(question: str) -> bool:
     This is a grammar rule, not a list of known courses or benchmark answers.
     A pronoun-only object still requires conversational context.
     """
+    # A single explicit quantity question supplies the antecedent of a later
+    # "this threshold" in the SAME request. Do not inherit an unrelated old
+    # conversation or treat a file choice/multiple quantities as that proof.
+    if _listed_reference(question) is True:return True
+    parts=[part.strip() for part in re.split(r'[?;!](?:\s+|$)|\.(?:\s+|$)',_fold(question)) if part.strip()]
+    if len(parts)>1:
+        # A challenge can point to a proposition stated earlier in this same
+        # request. Treat the proposition as user input to check, never evidence.
+        stated=re.match(r'^(?:(?:toi|minh|em|i)\s+)?(?:khang dinh|cho rang|nghe noi|duoc biet|'
+            r'claim|assert|believe|think|have heard)\s+(?:rang\s+|that\s+)?(.+)$',' '.join(parts[:-1]))
+        local_claim=stated[1] if stated else ''
+        if (local_claim and len(local_claim.split())>=3
+                and not re.match(r'^(?:it|this|that|them|no|cai (?:nay|do)|viec (?:nay|do)|dieu (?:nay|do))\b',local_claim)
+                and not re.match(r'^(?:the|a)\s+(?:course|subject|program|programme|rule|policy)\s+'
+                    r'(?:is|are|has|have|will|can|does|requires?)\b',local_claim)
+                and not depends_on_previous_topic(' '.join(parts[:-1]))
+                and re.search(r'\b(?:nhu (?:vay|the)|that way|is (?:that|this) (?:really )?(?:true|correct))\b',parts[-1])):
+            return True
+        magnitude=re.compile(r'\b(?:muc|nguong|gioi han|toi thieu|toi da|thoi han|ty le|'
+                             r'minimum|maximum|threshold|limit|amount|duration|percentage)\b')
+        ask=re.compile(r'\b(?:bao nhieu|may|how much|how many|what is)\b')
+        quantities=[i for i,part in enumerate(parts) if magnitude.search(part) and ask.search(part)]
+        reference=re.search(r'\b(?:(?:muc|nguong|gia tri|gioi han)\s+(?:nay|do)|'
+                            r'(?:this|that)\s+(?:threshold|value|limit)|(?:meet|meeting)\s+it)\b',' '.join(parts[1:]))
+        if (quantities==[0] and reference and len(parts[0].split())>=5
+                and not re.search(r'\b(?:va|hoac|and|or)\b',parts[0])
+                and not depends_on_previous_topic(parts[0])):
+            return True
     # An explicitly named prerequisite subject also resolves the same-sentence
     # "it"; a lone pronoun or two possible course subjects still need context.
     from .course_credits import COURSE_CODE
@@ -323,7 +437,8 @@ def resolve_query(question: str, *, history: list[dict] | None = None,
         raise ValueError("selected_text must contain 1-4000 characters")
     raw = question.strip()
     local_topic = has_local_topic_reference(raw)
-    contextual = requires_context or (not local_topic and depends_on_previous_topic(raw))
+    contextual = requires_context or _listed_reference(raw) is False or (not local_topic and
+        (depends_on_previous_topic(raw) or _user_object_reference(raw,turns)))
     # Assistant output and selected text never become trusted source evidence.
     # Follow-up chains keep their nearest explicit user topic; a fresh question
     # starts a new topic. Older turns remain in cache identity.

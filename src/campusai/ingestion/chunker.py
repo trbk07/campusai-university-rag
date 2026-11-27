@@ -8,13 +8,34 @@ import unicodedata
 from typing import Any
 
 from ..schemas import Chunk
+from .table_rows import indexed_numeric_row, numeric_table_lines
 
-CHUNKER_VERSION = "structure-v10-running-header-continuity"
+CHUNKER_VERSION = "structure-v14-indexed-table-rows"
 _MAX_CHARS = 2400
 _OVERLAP_CHARS = 240
 _NUMBERED_HEADING = re.compile(r"^(?:\d+(?:\.\d+){0,4}|[IVXLC]+)[.)]?\s+\S+")
 _SENTENCE_SPLIT = re.compile(r"\n{2,}|(?<=[.!?])\s+(?=[A-ZÀ-ỸĐ])")
 _ARTICLE_HEADING = re.compile(r"^(?:điều|article|chương|chapter|mục|section)\s+[\w.-]+(?:\s*[:.-].*)?$", re.IGNORECASE)
+_CLOCK = r'(?:[01]?\d|2[0-3]):[0-5]\d'
+_CLOCK_ROW = re.compile(
+    r'^(?:(?:[^\W\d_][\w.]*|§)\s+){0,3}(?:\d{1,3}\s+)?'
+    + _CLOCK + r'\s*[-–—~]\s*' + _CLOCK + r'(?:\s+.*)?$')
+
+
+def _clock_row_lines(lines: list[str]) -> set[int]:
+    """Keep literal clock-range rows together, without reconstructing cells.
+
+    An isolated bare-number note is body only when immediately between two
+    clock rows. Explicit article or punctuated section headings never qualify.
+    Neither missing session labels nor corrupt row numbers are filled in.
+    """
+    rows = {i for i, line in enumerate(lines)
+            if len(line.split()) <= 12 and _CLOCK_ROW.fullmatch(line)}
+    bridges = {i for i in range(1, len(lines)-1)
+               if i-1 in rows and i+1 in rows
+               and re.fullmatch(r'\d{1,3}\s+[^\W\d_][\w ]{0,48}', lines[i])
+               and len(lines[i].split()) <= 5}
+    return rows | bridges
 
 
 class HeadingPath(list[str]):
@@ -75,6 +96,8 @@ def _looks_like_heading(line: str, layout: dict[str, Any] | None = None) -> tupl
     stripped = line.strip()
     if not stripped:
         return False, 0, ""
+    if indexed_numeric_row(stripped):
+        return False, 0, ""
     if stripped.startswith("#"):
         level = len(stripped) - len(stripped.lstrip("#"))
         return True, max(1, min(level, 6)), stripped.lstrip("#").strip()
@@ -95,6 +118,19 @@ def _looks_like_heading(line: str, layout: dict[str, Any] | None = None) -> tupl
                     r'(?:credits?|tín\s+chỉ|tin\s+chi|ects|tc)[.!]?',
                     unicodedata.normalize('NFC', stripped), re.I):
         return False,0,''
+    legal=re.fullmatch(r'(?:điều|article|chương|chapter|mục|section)\s+'
+        r'(?:\d+[a-z]?|[ivxlc]+)[.:]\s+(?P<title>\S.*)',stripped,re.I)
+    if legal:
+        # Contents leaders point to a section; they do not establish it here.
+        if re.search(r'\.{3,}|…',legal['title']):return False,0,''
+        title=legal['title']
+        structured=(title[0].isupper() and len(stripped)<=240 and len(stripped.split())<=40
+            and not stripped.endswith((';',',','?','!'))
+            and not re.search(r'\.\s+\S',title))
+        if structured:
+            if layout is not None and not (layout.get('is_larger_font') or layout.get('bold')):
+                return False,0,''
+            return True,1,stripped
     numbered_or_article = bool(_ARTICLE_HEADING.match(stripped) or _NUMBERED_HEADING.match(stripped))
     ends_with_sentence_punct = stripped.endswith((".", ";", ",", "?", "!")) and not stripped.endswith("...")
     if numbered_or_article:
@@ -212,13 +248,16 @@ def _sectionize(pages: list[dict[str, Any]], *, page_spans=None) -> tuple[list[t
         next_lines = normalized_pages[index + 1][1] if index + 1 < len(normalized_pages) else []
         next_metas = normalized_pages[index + 1][2] if index + 1 < len(normalized_pages) else []
         position = 0
+        numeric_table_indexes=numeric_table_lines(lines)
         while position + 1 < len(lines):
             first, continuation = lines[position], lines[position + 1]
             numbered = re.match(r"^(?:\d+(?:\.\d+){0,4}|[IVXLC]+)[.)]?\s+\S+$", first)
             continuation_is_title = continuation.isupper() or (
                 len(continuation.split()) <= 2 and not continuation.endswith((".", ";", ","))
             )
-            if (numbered and len(first.split()) <= 5
+            if (numbered and position not in numeric_table_indexes and position+1 not in numeric_table_indexes
+                    and not _NUMBERED_HEADING.match(continuation) and not _ARTICLE_HEADING.match(continuation)
+                    and not _CLOCK_ROW.fullmatch(first) and len(first.split()) <= 5
                     and len(continuation.split()) <= 8 and continuation_is_title):
                 lines[position:position + 2] = [f"{first} {continuation}"]
                 merged = [metas[position], metas[position + 1]]
@@ -226,17 +265,19 @@ def _sectionize(pages: list[dict[str, Any]], *, page_spans=None) -> tuple[list[t
                     "is_larger_font": any(bool(item and item.get("is_larger_font")) for item in merged),
                     "bold": any(bool(item and item.get("bold")) for item in merged),
                 }]
+                numeric_table_indexes=numeric_table_lines(lines)
             else:
                 position += 1
         while lines:
             first = lines[-1]
             is_heading, _level, _heading = _looks_like_heading(first)
             numbered = re.match(r"^(?:\d+(?:\.\d+){0,4}|[IVXLC]+)[.)]?\s+\S+$", first)
-            if not (is_heading and numbered and len(first.split()) <= 5):
+            if not (is_heading and numbered and len(first.split()) <= 5) or len(lines)-1 in numeric_table_indexes:
                 break
-            continuation = next_lines[0] if next_lines else (lines[1] if len(lines) > 1 else "")
+            continuation = next_lines[0] if next_lines else ""
             if not continuation or len(continuation.split()) > 8:
                 break
+            if _NUMBERED_HEADING.match(continuation) or _ARTICLE_HEADING.match(continuation):break
             continuation_is_title = continuation.isupper() or (
                 len(continuation.split()) <= 2 and not continuation.endswith((".", ";", ","))
             )
@@ -245,8 +286,6 @@ def _sectionize(pages: list[dict[str, Any]], *, page_spans=None) -> tuple[list[t
                 if next_lines and continuation == next_lines[0]:
                     next_lines.pop(0)
                     next_metas.pop(0)
-                elif len(lines) > 1:
-                    lines.pop(-2)
                 break
             # No continuation was consumed. Repeating the same last heading
             # forever prevents ingestion from reaching its cancellation checkpoint.
@@ -257,8 +296,12 @@ def _sectionize(pages: list[dict[str, Any]], *, page_spans=None) -> tuple[list[t
             empty_pages.append(page_number)
             continue
         list_run_indexes = _numbered_list_run_lines(lines)
+        clock_row_indexes = _clock_row_lines(lines)
+        numeric_table_indexes=numeric_table_lines(lines)
         for line_index, line in enumerate(lines):
             is_heading, level, heading = _looks_like_heading(line, metas[line_index])
+            if line_index in clock_row_indexes or line_index in numeric_table_indexes:
+                is_heading = False
             header_key = (line_index, line)
             if (header_key in running_headers
                     and page_number != first_headers[header_key]):
@@ -269,6 +312,14 @@ def _sectionize(pages: list[dict[str, Any]], *, page_spans=None) -> tuple[list[t
                 is_heading = False
             if is_heading:
                 flush()
+                # A numbered clause inside a legal article is subordinate to
+                # that article. Cached text has no font hints; treating its
+                # short clause title as another level-one article loses the
+                # actual governing parent even when the grid is aligned.
+                if re.match(r'^\d+(?:\.\d+)*[.)]?\s+',heading):
+                    parents=[i for i,title in enumerate(heading_path)
+                             if re.match(r'^(?:điều|article)\s+\d+',title,re.I)]
+                    if parents:level=parents[-1]+1+level
                 if level > len(heading_path) + 1:
                     heading_warnings.append(f"heading_level_jump:p{page_number}:{heading}")
                 heading_path[:] = heading_path[: max(0, level - 1)]
@@ -445,6 +496,23 @@ def _diagram_scopes_for_piece(pages, start_page, end_page, piece):
     return attached
 
 
+def _table_section_headings(table,sections):
+    """Use one literal grid witness, never the first overlapping page section.
+
+    Repeated/unalignable tables on a multi-section page keep an unknown parent.
+    No values, cells or section names are reconstructed.
+    """
+    first=table.pages[0]
+    candidates=[(content,list(headings)) for content,headings,start,end in sections if start<=first<=end]
+    compact=lambda text:' '.join(unicodedata.normalize('NFC',str(text)).split())
+    grid=compact(' '.join([*table.headers,*(cell for row in table.rows for cell in row)]))
+    matched=[headings for content,headings in candidates if grid and grid in compact(content)]
+    if len(matched)==1:return matched[0]
+    if matched:return []
+    paths={tuple(headings) for _content,headings in candidates}
+    return list(next(iter(paths))) if len(paths)==1 else []
+
+
 def make_chunks(pages, doc_id, metadata, tables=None, diagnostics: dict[str, Any] | None = None):
     """Build text/table units and return diagnostics for acceptance reports."""
     chunks: list[Chunk] = []
@@ -504,11 +572,7 @@ def make_chunks(pages, doc_id, metadata, tables=None, diagnostics: dict[str, Any
     for table in tables or []:
         first_page = table.pages[0]
         page_range = (min(table.pages), max(table.pages))
-        table_headings: list[str] = []
-        for _section_content, section_headings, section_start, section_end in sections:
-            if section_start <= first_page <= section_end:
-                table_headings = list(section_headings)
-                break
+        table_headings = _table_section_headings(table,sections)
         table_header = _context_header(metadata, table_headings, first_page, page_range)
         # Keep a human-readable header line in addition to the lossless JSON
         # payload. JSON escapes embedded newlines, which makes multi-line PDF
@@ -560,6 +624,11 @@ def make_chunks(pages, doc_id, metadata, tables=None, diagnostics: dict[str, Any
                     "table_id": table.table_id,
                 },
             }
+            from ..table_cells import owners
+            lineage=table.schema.get('table_cell_lineage')
+            if (len(batches)==1 and json.loads(payload)==dict(headers=table.headers,rows=table.rows)
+                    and owners(dict(headers=table.headers,rows=table.rows),lineage) is not None):
+                chunk_metadata['table_cell_lineage']=lineage
             chunks.append(Chunk(table_chunk_id, doc_id, first_page, content, "table", HeadingPath(table_headings), chunk_metadata, page_range))
     report["chunks_over_limit"] = [chunk.chunk_id for chunk in chunks if len(chunk.content) > _MAX_CHARS]
     report["chunk_count"] = len(chunks)

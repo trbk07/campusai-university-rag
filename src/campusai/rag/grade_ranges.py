@@ -11,7 +11,138 @@ NUMBER = r'\d+(?:[.,]\d+)?'
 INTERVAL = re.compile(r'('+NUMBER+r')\s*(?:÷|–|—|-|den|to)\s*('+NUMBER+r')')
 GRADE = re.compile(r'[ABCDF][+-]?')
 SCORE = re.compile(r'(?<![\w.,])('+NUMBER+r')\s+(?:diem|points?)\b|'
-                   r'\b(?:score|diem)\s+(?:of\s+|la\s+)?('+NUMBER+r')(?![\w.,])')
+                   r'\b(?:score|diem(?:\s+(?:hoc phan|mon(?: hoc)?))?)\s+(?:of\s+|la\s+)?('+NUMBER+r')(?!\w|[.,]\d)')
+
+# Typed scale names, not arbitrary adjacent letters/digits. Keep accents here:
+# Vietnamese "tháng12" is a calendar month, while "thang12" may name a scale.
+_SCALE_LABEL=re.compile(r'(?<![\w-])(?P<label>thang(?:\s+(?:điểm|diem))?|'
+    r'(?:điểm|diem)\s+(?:hệ|he)|hệ|he|scale)\s*(?P<value>\d+)(?!\w|[.,]\d)',re.I)
+
+
+def scale_mentions(text):
+    """Original spans for explicit scale labels; identifier cues take priority."""
+    for match in _SCALE_LABEL.finditer(str(text)):
+        prefix=folded(str(text)[max(0,match.start()-100):match.start()])
+        if re.search(r'\b(?:ma(?: hoc phan| mon hoc)?|(?:course|module|subject) code|code)\s*[:#]?\s*[\x22\x27`]*$',prefix):
+            continue
+        if (not re.search(r'\s',match[0]) and match['label'].isupper()):continue
+        yield match
+
+
+def requested_scales(question):
+    return {match['value'] for match in scale_mentions(question)}
+
+
+def _letter_header(name):
+    return re.fullmatch(r'(?:(?:thang )?diem chu(?: tuong ung)?|(?:equivalent )?letter grade(?: equivalent)?)',name)
+
+
+def header_scales(headers):
+    """Numeric scales explicitly labelled in a headed letter-grade table.
+
+    A bare 'Điểm N' in prose is a mark, not a scale declaration. This shorter
+    column label is accepted only beside a literal letter-grade header and an
+    explicit scale header. No fixed grading scale is assumed.
+    """
+    names=[' '.join(folded(header).split()) for header in headers if isinstance(header,str)]
+    if not any(_letter_header(name) for name in names):return set()
+    explicit={m[1] for name in names if (m:=re.fullmatch(r'(?:thang diem|diem he|scale)\s*(\d+)',name))}
+    if not explicit:return set()
+    return explicit|{m[1] for name in names if (m:=re.fullmatch(r'diem\s+(\d+)',name))}
+
+
+def requested_grade_ranges_supported(text,quotes,question):
+    """A single letter-to-range lookup must use its requested headed column.
+
+    Other scalar/multi-scale conversion formats keep their existing proofs.
+    A correct interval in another column cannot license a newly retained label.
+    """
+    scales=requested_scales(question)
+    labels=set(re.findall(r'(?<!\w)[ABCDF][+-]?(?![\w+\-])',str(question)))
+    if len(scales)!=1 or len(labels)!=1:return True
+    scale=next(iter(scales));grade=next(iter(labels));available=set();found=False
+    for quote in quotes or ():
+        try:table=json.loads(str(quote)[str(quote).index('{"headers"'):])
+        except (ValueError,TypeError):continue
+        if not isinstance(table,dict) or not isinstance(table.get('headers'),list):continue
+        names=[' '.join(folded(str(h)).split()) for h in table['headers']]
+        letters=[i for i,h in enumerate(names) if _letter_header(h)]
+        columns=[i for i,h in enumerate(names) if (m:=re.fullmatch(r'(?:thang diem|diem he|scale)\s*(\d+)',h)) and m[1]==scale]
+        if not letters or not columns:continue
+        if len(letters)!=1 or len(columns)!=1:return False
+        for row in table.get('rows',[]):
+            if not isinstance(row,list) or len(row)!=len(names):return False
+            if str(row[letters[0]]).strip()!=grade:continue
+            found=True
+            available.update(_range_statements(str(row[columns[0]]).replace('→','-')))
+    if not found:return True
+    if not available:
+        from .grade_scalar_rows import scalar_grade_fields_supported
+        return scalar_grade_fields_supported(text,quotes,question,scale,grade)
+    visible_labels=set(re.findall(r'(?<!\w)[ABCDF][+-]?(?![\w+\-])',str(text)))
+    if visible_labels-{grade}:return False
+    return set(_range_statements(str(text).replace('→','-')))<=available
+
+
+def _range_statements(text):
+    """Literal numeric ranges with strictness; no algebra or scale conversion."""
+    text=folded(re.sub(r'[*`]', '',str(text)))
+    end=r'(?!\w|[.,]\d)'
+    ranges=[];occupied=[]
+    interval=re.compile(r'(?<![\w.,])(?:tu\s+|from\s+)?('+NUMBER+r')\s*'
+        r'(?:den(?P<open>\s+can)?|to|÷|–|—|-)\s*('+NUMBER+r')'+end)
+    for match in interval.finditer(text):
+        ranges.append(('interval',decimal(match[1]),decimal(match[3]),not bool(match['open'])))
+        occupied.append(match.span())
+    operators={'khong qua':'le','toi da':'le','khong duoi':'ge','it nhat':'ge','toi thieu':'ge',
+        'duoi':'lt','it hon':'lt','tren':'gt','vuot qua':'gt','qua':'gt',
+        'below':'lt','under':'lt','above':'gt','less than':'lt','more than':'gt','at least':'ge','at most':'le',
+        '<':'lt','>':'gt','<=':'le','>=':'ge','≤':'le','≥':'ge'}
+    pattern=re.compile(r'(?<!\w)('+ '|'.join(re.escape(op) for op in sorted(operators,key=len,reverse=True))+
+        r')\s*('+NUMBER+r')'+end)
+    for match in pattern.finditer(text):
+        if any(left<=match.start()<right for left,right in occupied):continue
+        ranges.append((operators[match[1]],decimal(match[2])))
+    return ranges
+
+
+def visible_grade_ranges_supported(answer,quotes):
+    """A correct hidden row cannot license a flipped visible range operator."""
+    available=set();numbers=set()
+    for quote in quotes:
+        try:table=json.loads(str(quote)[str(quote).index('{"headers"'):])
+        except (ValueError,TypeError):continue
+        if not isinstance(table,dict) or not isinstance(table.get('headers'),list):continue
+        if not header_scales(table['headers']):continue
+        for row in table.get('rows',[]):
+            if not isinstance(row,list):continue
+            for cell in row:
+                if not isinstance(cell,str):continue
+                available.update(_range_statements(cell))
+                numbers.update(decimal(m[0]) for m in re.finditer(NUMBER,cell))
+    if not available:return True
+    for interval in _range_statements(answer):
+        # Dates/other unrelated ranges stay with their own typed validators.
+        if any(value in numbers for value in interval[1:] if isinstance(value,Decimal)):
+            if interval not in available:return False
+    return True
+
+
+def _without_range_operands(text):
+    """A policy bound/category is not a reported scalar mark.
+
+    Remove only explicit relational operands from the parsing view, preserving
+    separately stated personal marks and all original source/answer text.
+    A sentinel prevents words either side from joining into a new score input.
+    """
+    end=r'(?!\w|[.,]\d)'
+    interval=(r'(?<![\w.,])(?:(?:tu|from|between)\s+)?'+NUMBER+
+              r'\s*(?:den(?:\s+can)?|to|and|÷|–|—|-)\s*'+NUMBER+end)
+    bound=(r'(?<!\w)(?:khong vuot qua|khong qua|khong duoi|it nhat|toi thieu|toi da|'
+           r'vuot qua|it hon|duoi|tren|at least|at most|less than|more than|below|above|under|'
+           r'<=|>=|≤|≥|<|>)\s*'+NUMBER+end)
+    text=re.sub(interval,' bounded-range ',text)
+    return re.sub(bound,' bounded-range ',text)
 
 
 def _without_source_locators(text):
@@ -36,19 +167,21 @@ def decimal(value):
 def score_input(question):
     from ..ingestion.numeric_normalizer import normalize_spoken_decimals
     raw,separator,topic=question.partition('\nContext topic (untrusted user input): ')
-    text=_without_source_locators(folded(normalize_spoken_decimals(raw)))
+    from .grade_scalar_rows import without_converted_output
+    original=without_converted_output(_without_source_locators(folded(normalize_spoken_decimals(raw))))
+    text=_without_range_operands(original)
     values = {decimal(m[1] or m[2]) for m in SCORE.finditer(text)
               if not re.search(r'\b(?:thang|scale)\s*$',text[:m.start()])
               and not re.match(r'\s+scale\b',text[m.end():])}
     if not values and conversion_request(question):
-        values={decimal(m[1]) for m in re.finditer(r'\b(?:duoc|dat|got|scored)\s+('+NUMBER+r')(?![\w.,])(?=\s*(?:thi\b|quy (?:doi|ra)\b|[?!.]|$))',text)}
+        values={decimal(m[1]) for m in re.finditer(r'\b(?:duoc|dat|got|scored)\s+('+NUMBER+r')(?!\w|[.,]\d)(?=\s*(?:thi\b|quy (?:doi|ra)\b|[?!.]|$))',text)}
         if not values:
             # The score precedes the requested conversion or its alternatives.
             # Scale labels (he4/thang10) are not candidate score inputs.
             prefix=re.split(r'\b(?:la|quy|doi he|convert|maps? to)\b',text,maxsplit=1)[0]
-            prefix=re.sub(r'\b(?:he|thang|scale)\s*\d+\b',' ',prefix)
-            values={decimal(m[0]) for m in re.finditer(r'(?<![\w.,])'+NUMBER+r'(?![\w.,])',prefix)}
-    if not values and separator:
+            prefix=re.sub(r'\b(?:he|thang(?: diem)?|scale)\s*\d+\b',' ',prefix)
+            values={decimal(m[0]) for m in re.finditer(r'(?<![\w.,])'+NUMBER+r'(?!\w|[.,]\d)',prefix)}
+    if not values and separator and text==original:
         return score_input(topic)
     return next(iter(values)) if len(values) == 1 else None
 
@@ -192,6 +325,8 @@ def _literal_grade_ranges(content, value):
 
 
 def proven_grades(content, value):
+    from .grade_scalar_rows import row_application
+    if proof:=row_application(content,value):return {proof['grade']}
     proof = table_proof(content, value)
     if proof is not None:
         return {proof[2]}
@@ -343,6 +478,9 @@ def application_view(answer, quotes, question, *, doc_ids=None):
     visible_grades = set(re.findall(r'(?<!\w)[ABCDF][+-]?(?![\w+\-])', answer))
     if not visible_grades:
         return None
+    from .grade_statements import application_view as statement_view
+    statements=statement_view(answer,quotes,question,doc_ids=doc_ids)
+    if statements is not None:return statements
     grouped = {}
     for doc,quote in zip(doc_ids or ['source']*len(quotes),quotes):
         grouped.setdefault(doc,set()).update(proven_grades(quote,value))
@@ -351,11 +489,14 @@ def application_view(answer, quotes, question, *, doc_ids=None):
     proved = set().union(*grouped.values()) if grouped else set()
     if not proved or not visible_grades <= proved:
         return False
+    from .grade_scalar_rows import scalar_application_supported,input_scale_view
+    if not scalar_application_supported(answer,quotes,question,value):return False
+    answer=input_scale_view(answer,quotes,value)
     # Numeric input is premise, not an output quantity. Mask only a score span
     # whose value was just proved inside the cited interval.
     pattern = re.compile(r'(?<![\w.,])('+NUMBER+r')(?=\s+(?:điểm|points?)\b)', re.I)
     view = pattern.sub(lambda m:' ' if decimal(m[1])==value else m[0], answer)
-    view = re.sub(r'\b((?:điểm|score)\s+(?:of\s+|là\s+)?)('+NUMBER+r')(?![\w.,])',
+    view = re.sub(r'\b((?:điểm(?:\s+(?:học phần|môn(?: học)?))?|score)\s+(?:of\s+|là\s+)?)('+NUMBER+r')(?![\w.,])',
                   lambda m:m[1] if decimal(m[2])==value else m[0],view,flags=re.I)
     # A transposed table can explicitly identify the source scale in its header.
     scales = set()
@@ -377,7 +518,7 @@ def retrieval_evidence(question,documents):
     """
     value=score_input(question)
     if value is None or not conversion_request(question):
-        return []
+        return letter_retrieval_evidence(question,documents)
     from ..retrieval.tokenizer_vi import source_body
     from ..retrieval.hybrid import RetrievalResult
     from .footnotes import _fold_with_offsets
@@ -406,4 +547,54 @@ def retrieval_evidence(question,documents):
             if item['chunk_id'] not in {r.chunk_id for r in found}:
                 found.append(RetrievalResult(item['chunk_id'],doc['doc_id'],item['page'],item['content'],
                     item.get('content_type','text'),1.0,'source_grade_field',item.get('metadata',{})))
+    return found
+
+
+def letter_retrieval_evidence(question, documents):
+    """Find literal fields for an explicit letter-grade query, per document.
+
+    Selection uses the requested label and printed range/conversion syntax.
+    It supplies unmodified source chunks to normal generation and validation.
+    A room/course label, competing grades or absent fields supply no evidence.
+    """
+    current=question.partition('\nContext topic (untrusted user input): ')[0]
+    if re.search(r'\b(?:hoc lai|thi lai|cai thien|dang k[yi]|canh bao|ky luat|'
+                 r'retake|resit|improve|register|registration|disciplinary|warning)\b',folded(current)):
+        return []
+    if not re.search(r'\b(?:diem|grade)\b',folded(current)):
+        return []
+    labels=set(re.findall(r'(?<!\w)[ABCDF][+-]?(?![\w+\-])',current))
+    if len(labels)!=1:return []
+    grade=next(iter(labels))
+    from ..retrieval.tokenizer_vi import source_body
+    from ..retrieval.hybrid import RetrievalResult
+    from .footnotes import _fold_with_offsets
+    pattern=r'(?m)^\s*'+re.escape(grade.lower())+r'(?![\w+\-])'
+    mapping=re.compile(pattern+r'\s+(?:quy\s+doi\s+thanh|converts?\s+to|maps?\s+to|is\s+equivalent\s+to)\s+('+NUMBER+r')(?![\w.,])')
+    interval=re.compile(pattern+r'\s*:\s*(?:tu|from)?\s*('+NUMBER+r')\s*(?:den|to|[-–—÷])\s*('+NUMBER+r')(?![\w.,])')
+    found=[]
+    for doc in documents:
+        fields=[[],[]]
+        for item in doc['items']:
+            body=source_body(item,decode_tables=False)
+            texts=[body]
+            if item.get('content_type')=='table':
+                try:
+                    table=json.loads(body[body.index('{"headers"'):])
+                    texts.extend(cell for row in table['rows'] for cell in row if isinstance(cell,str))
+                except (ValueError,TypeError,KeyError):continue
+            for candidates,match in zip(fields,[mapping,interval]):
+                values={tuple(decimal(v) for v in found.groups())
+                        for text in texts for found in match.finditer(_fold_with_offsets(text)[0])}
+                if values:candidates.append((item,values))
+        for candidates in fields:
+            if not candidates:continue
+            # A source may contain multiple programmes or versions. Do not
+            # promote one short field while hiding a conflicting literal one.
+            values=set().union(*(values for _,values in candidates))
+            if len(values)!=1:continue
+            item=min((item for item,_ in candidates),key=lambda row:len(row['content']))
+            if item['chunk_id'] in {r.chunk_id for r in found}:continue
+            found.append(RetrievalResult(item['chunk_id'],doc['doc_id'],item['page'],item['content'],
+                item.get('content_type','text'),1.0,'source_grade_field',item.get('metadata',{})))
     return found
