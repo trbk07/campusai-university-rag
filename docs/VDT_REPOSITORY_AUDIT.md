@@ -33,6 +33,23 @@ cost. Their size alone does not prove a particular failure or justify a rewrite.
 | Measurement |Historical banks mix different questions/candidates if naively compared; latest complete old cohort15/24=62.5% predates current candidate|No current VDT baseline, MRR, nDCG or independent acceptance result|
 | Web evidence transport |One new harness control connection expired during long ingestion; journal proves no question sent|Periodic browser activity keeps control connection alive; corrected run completed, both videos retained|
 
+## Current measured status
+
+The100-turn frozen development baseline is now complete:22PASS/78FAIL, before
+production repairs. Source-relevance/citation review and ablations remain
+incomplete.45 answerable requests returned before content retrieval; no final
+citation is being used as evidence of pre-generation rank. See the
+[baseline report](VDT_BASELINE_20261127.md).
+
+Source-name page parsing was repaired with regressions and a different new web
+PASS. Routing commit `aadf51ac` passed all6CI jobs. A subsequent issue-month
+presentation guard repair retains D001's saved correct draft offline;38 saved
+first drafts were replayed,37 unchanged. Two fresh web probes still FAIL,
+one in local-reference resolution and one with missing source evidence across
+all8 pre-generation results. Full post-fix accuracy remains unmeasured. See the
+[follow-up report](VDT_ISSUE_MONTH_SCOPE_20261127.md). The earlier observations
+above are historical findings, not current acceptance claims.
+
 ## Baseline boundary
 
 Finish the already-started citation phase, record its source candidate and CI,

@@ -61,4 +61,5 @@
 /src/campusai/rag/year_cells.py -text whitespace=cr-at-eol
 /src/campusai/ingestion/ocr_numeric_tables.py -text whitespace=cr-at-eol
 /configs/free_llm.yaml -text whitespace=cr-at-eol
+/benchmarks/vdt/** -text whitespace=cr-at-eol
 /src/campusai/ingestion/background/progressive.py -text whitespace=cr-at-eol

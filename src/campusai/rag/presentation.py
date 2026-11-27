@@ -901,6 +901,27 @@ def _source_identifier_view(answer, question, evidence):
     return answer
 
 
+def _source_issue_month_view(answer, question, evidence):
+    passages={text for text in evidence if isinstance(text,str) and text.strip()}
+    if len(passages)!=1:return answer
+    source=unicodedata.normalize('NFC',next(iter(passages)))
+    headers=list(re.finditer(r'^\s*\((?:Ban hành kèm theo|Ban hanh kem theo)\b([^()]{1,800})\)',
+                            source,re.I|re.M))
+    if len(headers)!=1:return answer
+    _,markers=calendar_presentation(headers[0][1])
+    if len(markers)!=1:return answer
+    kind,value=next(iter(markers))
+    if kind!='date':return answer
+    year,month,_=map(int,value.split('-'))
+    scope=re.compile(r'\b(?:ban hành|ban hanh)\s+(?:(?:trong|vào|vao)\s+)?'
+        r'(?:tháng|thang)\s+(\d{1,2})\s*(?:/|(?:năm|nam)\s+)(\d{4})(?![\w/.-])',re.I)
+    asked={(int(match[1]),int(match[2])) for match in scope.finditer(
+        unicodedata.normalize('NFC',str(question or '')))}
+    if (month,year) not in asked:return answer
+    return scope.sub(lambda match:' '*(match.end()-match.start())
+        if (int(match[1]),int(match[2]))==(month,year) else match[0],answer)
+
+
 def presentation_conflicts(answer, claims, *, locations=(), question=None, source_scope_codes=(),application_evidence=(), source_names=(), diagnostics=None):
     """Only supported claims supply allowable visible markers, not random source numbers."""
     supported = [claim.text for claim in claims if claim.status == 'supported']
@@ -920,6 +941,7 @@ def presentation_conflicts(answer, claims, *, locations=(), question=None, sourc
             if name in allowed:
                 answer=answer[:start]+' '*(end-start)+answer[end:]
     answer = _source_identifier_view(answer, question, application_evidence)
+    answer = _source_issue_month_view(answer, question, application_evidence)
     visible = quantity_spacing(prose(answer))
     table_semesters={value for kind,value in locations if kind=='semester'}
     if table_semesters and any(str(int(m[1])) not in table_semesters for m in SEMESTER_LOCATION.finditer(visible)):

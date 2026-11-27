@@ -1,0 +1,247 @@
+{
+  "kind": "SOURCE_ISSUE_MONTH_COMPONENT_NOT_NEW_ACCURACY",
+  "provider_calls": 0,
+  "replayed": 38,
+  "input_receipt_sha256": "df1efea9bd42d9b8b607e8f254db3fc06f8751225afa0b6f88aa861cf2436f69",
+  "before_presentation_sha256": "a2f0c91cbdd80393f42e7fd1467c92c7c7bfada16ba7b5de03bfca374250c996",
+  "after_presentation_sha256": "28bebc43d5e5217830e8f08863898b57bb78ad8f6cb7e3276fbffdaa2ba1e845",
+  "prompts_identical_to_native": true,
+  "rows": [
+    {
+      "id": "D001",
+      "before_abstained": true,
+      "after_abstained": false,
+      "changed": true
+    },
+    {
+      "id": "D002",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D003",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D004",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D005",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D007",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D008",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D009",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D011",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D012",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D014",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D015",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D016",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D017",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D018",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D021",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D030",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D039",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D042",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D043",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D045",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D046",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D047",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D048",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D049",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D051",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D054",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D056",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D060",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D061",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D062",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D064",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D065",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D066",
+      "before_abstained": false,
+      "after_abstained": false,
+      "changed": false
+    },
+    {
+      "id": "D067",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D068",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D069",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    },
+    {
+      "id": "D070",
+      "before_abstained": true,
+      "after_abstained": true,
+      "changed": false
+    }
+  ],
+  "live_web_probes": {
+    "turns": 2,
+    "passed": 0,
+    "failed": 2,
+    "first_stop": "context_resolution",
+    "second_stop": "retrieval",
+    "full_postfix_accuracy": "NOT_MEASURED"
+  }
+}

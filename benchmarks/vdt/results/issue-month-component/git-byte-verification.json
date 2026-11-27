@@ -1,0 +1,58 @@
+{
+  "kind": "GIT_EOL_PRESERVATION_RESTORES_ORIGINAL_PINS",
+  "files": [
+    {
+      "path": "benchmarks/vdt/source_manifest.json",
+      "sha256": "04665f285027fedbc286d63ac42ca0430d6c23bd0eb0354d767e8cb2fd33f1fb",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/audit/source-review.json",
+      "sha256": "d4f16444d4b0a5f3fcfae8f9b2674edd9f5036eedd19f069194594f42d8d7668",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/audit/question-lock-preflight-final.json",
+      "sha256": "3cc27164f2d98ab6295139f359a39bc2d0b497b5462821fba9be470462523ff3",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/audit/source-history-audit.json",
+      "sha256": "a5e63eef1ee89c3b26ced39d763dc5dedede0755ce78899c7e8e014fe8ac5dcb",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/bank/development-v1.questions.jsonl",
+      "sha256": "fc088987e7098805f39496f669adcd945128bad1a7f6f6028bea65d07e536e8b",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/bank/development-v1.gold.jsonl",
+      "sha256": "a9ac3641e85fc0adee45b9677f5771e1f183e21cfbf43e55d1c5d7d8bd387015",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/results/baseline-answer-review/results.csv",
+      "sha256": "57469194b56fa5bdccce97b3bc55680032dcf524d7ea5e3d308abe79ad85315c",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/results/baseline-answer-review/trace.jsonl.gz",
+      "sha256": "edce0407006d0b804ea5b7479d468d0bced06477a06044f861af3a7b6f98d23f",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/results/issue-month-component/results.csv",
+      "sha256": "3aef231d11f87c92e578fed783f8577f3031f97d697c54126bdd88419d7ad795",
+      "working_tree_and_git_blob_match": true
+    },
+    {
+      "path": "benchmarks/vdt/results/issue-month-component/trace.jsonl.gz",
+      "sha256": "00d0330e828c64134d43307ddf151ee5c9fc95122e2861819a2d01fb9767222c",
+      "working_tree_and_git_blob_match": true
+    }
+  ],
+  "facts_questions_predictions_changed": false,
+  "model_calls": 0,
+  "prior_normalization": "Git auto text conversion changed CRLF to LF; original working files and all original pins were unchanged."
+}

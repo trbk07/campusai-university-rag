@@ -51,7 +51,6 @@ def publish(trace,csv_input,output):
             result={}
             for key,value in row.items():
                 if key=='Trace File' and value==trace.name:value='trace.jsonl.gz'
-                if key=='Trace File' and value==trace.name:value='trace.jsonl.gz'
                 parsed=None
                 if value.startswith(('[','{')):
                     try:parsed=json.loads(value)

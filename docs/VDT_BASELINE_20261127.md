@@ -82,3 +82,9 @@ was not reconstructed. Videos stay local, ignored by Git, until owner review.
 Next: finish source-relevance/citation review and ablations; repair verified
 grounding/alias/packing/completeness causes; then freeze and independently test
 the final candidate. No post-fix100-turn score or95% claim is made here.
+
+Follow-up: [source-proved issue-month repair](VDT_ISSUE_MONTH_SCOPE_20261127.md)
+retains the frozen correct D001 draft offline. Two separate new web failures
+expose context-reference and retrieval problems before that predicate; both
+remain counted in their diagnostic report. Routing commit `aadf51ac` passed
+all six [CI jobs](https://github.com/trbk07/campusai-university-rag/actions/runs/45979285677).

@@ -1,0 +1,54 @@
+{
+  "kind": "SAVED_RESULTS_PUBLICATION_WITH_IDENTIFIER_REDACTIONS",
+  "turns": 2,
+  "original_trace_sha256": "7c3d5272f7bd9b9a907c16be19255625bbcb95e77c9be657bc75752f1a4d0a1a",
+  "original_csv_sha256": "61856d1a93627940dce18042fbaa1551b8631c6be445742cc0d8297b5206d43c",
+  "public_trace_sha256": "00d0330e828c64134d43307ddf151ee5c9fc95122e2861819a2d01fb9767222c",
+  "public_csv_sha256": "3aef231d11f87c92e578fed783f8577f3031f97d697c54126bdd88419d7ad795",
+  "original_files_changed": false,
+  "model_calls": 0,
+  "redactions": [
+    {
+      "path": "trace/1/trace/events/0/results/3/content",
+      "reason": "identity_document_fields",
+      "original_string_sha256": "f55f4322d4f83a2f79ca72143e0628606093c4b6d3775f915412825a0ce90097"
+    },
+    {
+      "path": "trace/1/trace/events/1/prompt",
+      "reason": "identity_document_fields",
+      "original_string_sha256": "27ef1360b1f69e5ab8e562d1850bfac6ea0d5c96399d0981001e1b114bc6ed02"
+    },
+    {
+      "path": "trace/1/trace/events/1/packed_context",
+      "reason": "identity_document_fields",
+      "original_string_sha256": "8344a63ccc723e7b377809f8984e7987739caa27dc5a831e49238eec69c76ad3"
+    },
+    {
+      "path": "trace/1/trace/retrieval_after_answer_not_rank_evidence/3/content",
+      "reason": "identity_document_fields",
+      "original_string_sha256": "f55f4322d4f83a2f79ca72143e0628606093c4b6d3775f915412825a0ce90097"
+    },
+    {
+      "path": "trace/1/events/0/results/3/content",
+      "reason": "identity_document_fields",
+      "original_string_sha256": "f55f4322d4f83a2f79ca72143e0628606093c4b6d3775f915412825a0ce90097"
+    },
+    {
+      "path": "trace/1/events/1/prompt",
+      "reason": "identity_document_fields",
+      "original_string_sha256": "27ef1360b1f69e5ab8e562d1850bfac6ea0d5c96399d0981001e1b114bc6ed02"
+    },
+    {
+      "path": "trace/1/events/1/packed_context",
+      "reason": "identity_document_fields",
+      "original_string_sha256": "8344a63ccc723e7b377809f8984e7987739caa27dc5a831e49238eec69c76ad3"
+    },
+    {
+      "path": "csv/1/Top5/3/content",
+      "reason": "identity_document_fields",
+      "original_string_sha256": "f55f4322d4f83a2f79ca72143e0628606093c4b6d3775f915412825a0ce90097"
+    }
+  ],
+  "policy": "Conservatively redact9-13 digit numeric identifiers and text/table metadata containing identity-document fields; retain numeric telemetry and provenance hashes. Original source-bound traces remain local.",
+  "grading": "Publication is not an automatic quality judgment. Preserve unresolved labels."
+}
