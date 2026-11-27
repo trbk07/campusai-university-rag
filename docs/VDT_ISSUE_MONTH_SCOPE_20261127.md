@@ -82,11 +82,12 @@ retrieval failures; it does not justify blaming LLM reasoning.
 Both actual browser videos include the rendered final and have been decoded
 and visually checked:16/16frames,3.200s,398531bytes;68/68frames,13.557s,900793bytes.
 They remain local and Git-ignored under `calendar-scope/native/recording-000/videos/`
-and `calendar-scope/native-code/recording-000/videos/`. Owner review is pending;
-no video deletion is authorized. Earlier baseline video gaps remain disclosed
+and `calendar-scope/native-code/recording-000/videos/`. The owner later authorized agent assessment and deletion only when the app
+works well. Both probes failed, so that condition is not met and both videos
+remain retained; owner viewing is not required for these two videos. Earlier baseline video gaps remain disclosed
 in the baseline report.
 
-Next priorities remain complete baseline source/citation judgments and
-ablations, then general repairs to local references and source-aware retrieval.
+Baseline source/citation judgments are now published in the baseline report.
+Next priorities are ablations and general repairs to local references and source-aware retrieval.
 Independent holdout outcomes remain unopened. All acceptance thresholds are
 OPEN; no95% claim is made.

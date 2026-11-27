@@ -15,12 +15,16 @@ Three pre-inference authoring drafts were quarantined in
 [gold review](gold_review.json): ambiguous negation, a wrong table column and
 damaged text encoding. No measured failure was removed or relabeled.
 
-[Saved baseline outputs](results/baseline-answer-review/results.csv) and the
+[Reviewed baseline outputs](results/baseline-answer-review/results-reviewed.csv) and the
 [compressed, identifier-redacted trace](results/baseline-answer-review/trace.jsonl.gz)
 contain all100 actual web answers from production ab199ca3. Their
 [publication receipt](results/baseline-answer-review/publication.json) binds the
-unchanged local originals. Rank/citation labels still marked NOT VERIFIED are
-unfinished judgments, not failed retrieval inferred from a final citation.
+unchanged local originals. Latest [metrics](results/baseline-answer-review/baseline-reviewed-metrics.json)
+are source-fact Recall@5=35/95=36.84%, conditional final accuracy=19/35=54.29%,
+emitted semantic citation precision=29/29=100%, and complete cited-answer
+coverage=20/95=21.05%. Original first-pass CSV and partial review files are
+historical. Relevance comes from ordered pre-generation chunks and original
+source inspection, never from a final citation's presence.
 D047 is a post-collection GOLD_REVIEW and remains FAIL under the frozen rubric.
 The [baseline report](../../docs/VDT_BASELINE_20261127.md) explains the one explicitly
 authorized pre-inference harness recovery, provider errors and video limitations.
@@ -69,3 +73,14 @@ stage timings, and saves screenshots plus local video. It has no gold argument,
 checks the frozen production files before requests, and never retries a question.
 Videos remain ignored by Git until owner review; raw traces are not an accuracy
 score until source-based offline grading is complete.
+
+Reproduce reviewed baseline metrics offline into a fresh output directory:
+
+```powershell
+.venv\Scripts\python.exe -m scripts.evaluation.score_saved_bank --trace benchmarks/vdt/results/baseline-answer-review/trace.jsonl.gz --questions benchmarks/vdt/bank/development-v1.questions.jsonl --gold benchmarks/vdt/bank/development-v1.gold.jsonl --reviews benchmarks/vdt/results/baseline-answer-review/judgments.json --output .tmp/vdt-offline-score
+```
+
+The scorer has no provider or application call path. It applies published manual
+judgments to the captured final answers and actual rank order; it does not
+perform a new automatic semantic review. The [reproduction receipt](results/baseline-answer-review/reproduction.json)
+binds every input and deterministic output. Expected answers stay offline.

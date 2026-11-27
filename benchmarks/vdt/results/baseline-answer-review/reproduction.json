@@ -1,0 +1,15 @@
+{
+  "kind": "OFFLINE_SAVED_BANK_SCORING",
+  "provider_calls": 0,
+  "automatic_semantic_judging": false,
+  "input_sha256": {
+    "trace": "edce0407006d0b804ea5b7479d468d0bced06477a06044f861af3a7b6f98d23f",
+    "questions": "fc088987e7098805f39496f669adcd945128bad1a7f6f6028bea65d07e536e8b",
+    "gold": "a9ac3641e85fc0adee45b9677f5771e1f183e21cfbf43e55d1c5d7d8bd387015",
+    "reviews": "f5b1a3d72f7da191533a82bcca2c75cbf26a41843f20c2467a99645afe9a9c54"
+  },
+  "output_sha256": {
+    "metrics.json": "051243272c02f572421c4faa063272dae4878a29aca26a12631e30cfbc431a55",
+    "results.csv": "daaa88f3b805f73400a58e42f09c10c5af5e1f0bb5f9db492b1ce3b100d3099f"
+  }
+}

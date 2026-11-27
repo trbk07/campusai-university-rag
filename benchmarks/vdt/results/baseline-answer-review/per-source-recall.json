@@ -1,0 +1,825 @@
+{
+  "kind": "REVIEWED_PER_QUESTION_SOURCE_RECALL",
+  "definition": "One question/source pair is recalled only if all required premises from that institution are present in actual topK; merely retrieving a chunk from the document is insufficient.",
+  "provider_calls": 0,
+  "source_hashes": {
+    "uel-information-systems-2025": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+    "ntu-academic-rules-2025": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+    "tlu-academic-rules-2025": "4829a6ce29512be68195e3563e9eac22416bc56bfaade1df11e95aaf529561ec",
+    "ueb-troy-handbook-2024": "be767a30f4c7568dad385230b6711bfc2b26186b228d9f5df5d04478c9a73dac"
+  },
+  "judgments": [
+    {
+      "id": "D001",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D002",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D003",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D004",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D005",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 3
+      }
+    },
+    {
+      "id": "D006",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D007",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 4
+      }
+    },
+    {
+      "id": "D008",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D009",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D010",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D011",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 3
+      }
+    },
+    {
+      "id": "D012",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 3
+      }
+    },
+    {
+      "id": "D014",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D015",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 2
+      }
+    },
+    {
+      "id": "D016",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D017",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D018",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D019",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D020",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D021",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D022",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D023",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D024",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D025",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D026",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D027",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D028",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D029",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D030",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D031",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D032",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D033",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D034",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D035",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D036",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D037",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D038",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D039",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D041",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D042",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D043",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 3
+      }
+    },
+    {
+      "id": "D044",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D045",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 2
+      }
+    },
+    {
+      "id": "D046",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 2
+      }
+    },
+    {
+      "id": "D047",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 2
+      }
+    },
+    {
+      "id": "D048",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D049",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 2
+      }
+    },
+    {
+      "id": "D050",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D051",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D052",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D053",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D054",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D055",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D056",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D057",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D058",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D059",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D060",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D061",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D062",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D063",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D064",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1,
+        "uel-information-systems-2025": 2
+      }
+    },
+    {
+      "id": "D065",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 2
+      }
+    },
+    {
+      "id": "D066",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1,
+        "uel-information-systems-2025": 2
+      }
+    },
+    {
+      "id": "D067",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D068",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D069",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 2
+      }
+    },
+    {
+      "id": "D070",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D071",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 2
+      }
+    },
+    {
+      "id": "D072",
+      "required_sources": [
+        "ntu-academic-rules-2025",
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D073",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D074",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 2
+      }
+    },
+    {
+      "id": "D075",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D076",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D077",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "uel-information-systems-2025": 1
+      }
+    },
+    {
+      "id": "D078",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D079",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D080",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D081",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D082",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D083",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D084",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D085",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D086",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D087",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D088",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D089",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D090",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D091",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {
+        "ntu-academic-rules-2025": 1
+      }
+    },
+    {
+      "id": "D092",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D098",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D099",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D100",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D101",
+      "required_sources": [
+        "uel-information-systems-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    },
+    {
+      "id": "D103",
+      "required_sources": [
+        "ntu-academic-rules-2025"
+      ],
+      "first_complete_source_premise_rank": {}
+    }
+  ],
+  "recall_at_k": {
+    "1": {
+      "correct": 27,
+      "total": 105,
+      "percent": 25.714285714285715,
+      "by_source": {
+        "ntu-academic-rules-2025": {
+          "correct": 17,
+          "total": 60,
+          "percent": 28.333333333333332
+        },
+        "uel-information-systems-2025": {
+          "correct": 10,
+          "total": 45,
+          "percent": 22.22222222222222
+        }
+      }
+    },
+    "3": {
+      "correct": 42,
+      "total": 105,
+      "percent": 40.0,
+      "by_source": {
+        "ntu-academic-rules-2025": {
+          "correct": 23,
+          "total": 60,
+          "percent": 38.333333333333336
+        },
+        "uel-information-systems-2025": {
+          "correct": 19,
+          "total": 45,
+          "percent": 42.22222222222222
+        }
+      }
+    },
+    "5": {
+      "correct": 43,
+      "total": 105,
+      "percent": 40.95238095238095,
+      "by_source": {
+        "ntu-academic-rules-2025": {
+          "correct": 23,
+          "total": 60,
+          "percent": 38.333333333333336
+        },
+        "uel-information-systems-2025": {
+          "correct": 20,
+          "total": 45,
+          "percent": 44.44444444444444
+        }
+      }
+    }
+  }
+}

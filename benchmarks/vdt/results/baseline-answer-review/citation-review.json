@@ -1,0 +1,477 @@
+{
+  "kind": "OFFLINE_EMITTED_CITATION_SEMANTIC_REVIEW",
+  "reviewer": "Codex original-source inspection; no independent human review claimed",
+  "original_trace_sha256": "66bd881b29c74019c7257c9412471ba19101bcc013ad25f7aa8b18db3c56217b",
+  "original_source_bytes_unchanged": true,
+  "provider_calls": 0,
+  "definition": "Semantic support of each emitted citation for associated visible answer facts, not an answer-correctness point or a retrieval-rank observation. Report complete cited-answer coverage separately.",
+  "locator_scope": "Recorded source hash and page range checked. Ranges may span pages; first-page hyperlink precision is not a separately measured metric.",
+  "original_page_review": "Previously inspected source pages plus added UEL26 and NTU22/23 original renders. OCR/native text is an aid, not substituted for the original PDF.",
+  "native_literal_checks": {
+    "checked": 14,
+    "matched": 14,
+    "normalization": "NFC and whitespace only; a mismatch is not automatically a semantic failure"
+  },
+  "citations": [
+    {
+      "id": "D002",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s4_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "quote_sha256": "35819b240ee565f11979b8e1d8c15e19e5c0f18077f3fadc7e397af94958133c",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D003",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s4_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "quote_sha256": "35819b240ee565f11979b8e1d8c15e19e5c0f18077f3fadc7e397af94958133c",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D004",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s4_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "quote_sha256": "35819b240ee565f11979b8e1d8c15e19e5c0f18077f3fadc7e397af94958133c",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D005",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s4_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "quote_sha256": "35819b240ee565f11979b8e1d8c15e19e5c0f18077f3fadc7e397af94958133c",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D007",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_s21_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "quote_sha256": "0e274759d6c758d6f2feeaaba6a286a1c60d4b3354d44d8f40b875f617dc4ecf",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D008",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p4_s24_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "quote_sha256": "3d411e0e3d991c9c42eb9eec89eb4b217d0056840d5aad8ee17a73fb57b45d86",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D011",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s28_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 5,
+      "page_range": [
+        5,
+        5
+      ],
+      "quote_sha256": "a3c77f1d60083146ccb6255e1cd26f66fe3613f84b9106811ef7f046a1cb0b03",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D012",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p26_s65_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 26,
+      "page_range": [
+        26,
+        27
+      ],
+      "quote_sha256": "d7d62c5fe321663b4dada66efbf41d374ca36742bf158a5076c2ffd9d3c17c6b",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D015",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 5,
+      "page_range": [
+        5,
+        5
+      ],
+      "quote_sha256": "71b95701a93eeec5e5aa6cc54fc555ecc94e7f70940e4ceb978a385f1a0b9d2f",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D015",
+      "citation_index": 2,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_s21_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "quote_sha256": "3e4f01032cf241653486e19a3187ba5fc2dea6ffcd08fdbbd631de9f9c78830b",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D021",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p1_s6_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "quote_sha256": "8c5c618ed07b7c84781654749e9cd886547011e689a016f4f5887bdfba09fc00",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D021",
+      "citation_index": 2,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p23_s97_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 23,
+      "page_range": [
+        23,
+        24
+      ],
+      "quote_sha256": "114350e6d24181ccdf9e96716358eedbcbc7466d4953e49dea64512ac3ae1ced",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D030",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s76_c2",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 18,
+      "page_range": [
+        18,
+        18
+      ],
+      "quote_sha256": "351f58ddcc6d8ac1210afaff64b99a6134d7c29236b0d82b50bacf1b2523188c",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D039",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p12_s48_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 12,
+      "page_range": [
+        12,
+        14
+      ],
+      "quote_sha256": "1eac1d28c3838f61137be63c50c18ee67a8fd72c985828ceb93289d804397680",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D042",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p12_s48_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 12,
+      "page_range": [
+        12,
+        14
+      ],
+      "quote_sha256": "b1565130b028207891236c7822415a19981daa04f094794c83fc7f5e623216c1",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D045",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 10,
+      "page_range": [
+        10,
+        10
+      ],
+      "quote_sha256": "9821fd8215038ade3d3f2e69c958a87ee408802864918896e30346e0acfc4c97",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D045",
+      "citation_index": 2,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p5_s39_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 5,
+      "page_range": [
+        5,
+        5
+      ],
+      "quote_sha256": "75ae28701b17eddd9616237a5c0bb85b5e19a8179c3a4cc78d90c0e009c06946",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D046",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 10,
+      "page_range": [
+        10,
+        10
+      ],
+      "quote_sha256": "608ce1a6d586e58df49cfe98376f43b63ee742d9c29a7f52d701b98526e6ab3f",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D047",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p22_s93_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 22,
+      "page_range": [
+        22,
+        23
+      ],
+      "quote_sha256": "b2a8cbc1f41a8cd714d8cdb7c3bb214815e242955f8aeefd0302ea8bf1601f9d",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. D047 cites the real one-week illness provision; the other required theory-absence procedure is missing, so answer remains FAIL/GOLD_REVIEW."
+    },
+    {
+      "id": "D048",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 13,
+      "page_range": [
+        13,
+        14
+      ],
+      "quote_sha256": "c16d4ca066855bb54d4d2ac59a7f701ea4113d7f582f39b7175001e8f67a6361",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D049",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p6_s44_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 6,
+      "page_range": [
+        6,
+        6
+      ],
+      "quote_sha256": "0971193cf00b2e326f28420bdfa72cb1606f4fdfbb3d83a5abd6fb7ebffad8f9",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D051",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s84_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 19,
+      "page_range": [
+        19,
+        19
+      ],
+      "quote_sha256": "202731f76fef62ac0744da5ea3b902357686a64a4d67850f07f993a0013f5d48",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D054",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s84_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 19,
+      "page_range": [
+        19,
+        19
+      ],
+      "quote_sha256": "0749c1f841680d5fafcd66892c46f94cc7bef2a690d4ea288479a25c78889509",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D056",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p9_s54_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 9,
+      "page_range": [
+        9,
+        10
+      ],
+      "quote_sha256": "31052e5055d52b911d5b4e45570f02ed4b513f32d070f51819c09f3f28f8ebb2",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D060",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s81_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 18,
+      "page_range": [
+        18,
+        19
+      ],
+      "quote_sha256": "5aafda7e71864fd1064037cf9753178340cadfe266429aa14a8c17cb31e2298a",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D064",
+      "citation_index": 1,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 5,
+      "page_range": [
+        5,
+        5
+      ],
+      "quote_sha256": "71b95701a93eeec5e5aa6cc54fc555ecc94e7f70940e4ceb978a385f1a0b9d2f",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D064",
+      "citation_index": 2,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s38_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 4,
+      "page_range": [
+        4,
+        5
+      ],
+      "quote_sha256": "81afba8a7d7a6cec612a17810e63761ea0a20dad6602ef4da63d2509a12fba7a",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D066",
+      "citation_index": 1,
+      "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p29_s111_c1",
+      "doc_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "page": 29,
+      "page_range": [
+        29,
+        30
+      ],
+      "quote_sha256": "d6e53b527271b7138444abb450851b0cf18aebe6cff9ab5802f49713b86f0b1e",
+      "semantic_support": true,
+      "native_literal_match": null,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    },
+    {
+      "id": "D066",
+      "citation_index": 2,
+      "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_s21_c1",
+      "doc_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "page": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "quote_sha256": "0e274759d6c758d6f2feeaaba6a286a1c60d4b3354d44d8f40b875f617dc4ecf",
+      "semantic_support": true,
+      "native_literal_match": true,
+      "review": "Emitted citation supports its associated facts in the actual final. Complete requested-answer coverage is scored separately. "
+    }
+  ],
+  "semantic_citation_precision": {
+    "correct": 29,
+    "total": 29,
+    "unknown": 0,
+    "status": "VERIFIED",
+    "percent": 100.0
+  },
+  "complete_cited_answer_coverage": {
+    "correct": 20,
+    "total": 95,
+    "unknown": 0,
+    "status": "VERIFIED",
+    "percent": 21.05263157894737
+  },
+  "answer_accuracy": {
+    "correct": 22,
+    "total": 100,
+    "unknown": 0,
+    "status": "VERIFIED",
+    "percent": 22.0
+  },
+  "gold_review": [
+    "D047"
+  ],
+  "hallucinations": "NOT VERIFIED; citation review alone cannot establish zero hallucinations."
+}

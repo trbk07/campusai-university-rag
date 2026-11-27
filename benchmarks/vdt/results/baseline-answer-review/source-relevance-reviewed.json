@@ -1,0 +1,2309 @@
+{
+  "kind": "REVIEWED_BASELINE_SOURCE_FACT_RECALL",
+  "reviewer": "Codex original-source review; no independent human review claimed",
+  "raw_trace_sha256": "66bd881b29c74019c7257c9412471ba19101bcc013ad25f7aa8b18db3c56217b",
+  "prior_partial_judgments_sha256": "2e8b9fdcf7c8f76fe74819a37cf497456090102afac21a78a96eb5918bcb40c9",
+  "rank_source": "actual pre_generation_retrieval event order only",
+  "required_units_policy": "All source premises, conditions and roles required to answer; derived arithmetic and question-supplied operands are assessed in generation, not required verbatim in source chunks.",
+  "source_fact_vs_context": "A source-bound row may support source-fact recall after original table/branch verification even if continuation headers are absent from the retrieved serialization. This is not a claim of generator-ready packed context completeness; those omissions are recorded separately. A page match or final citation alone is never rank evidence.",
+  "original_questions_gold_predictions_unchanged": true,
+  "live_provider_calls": 0,
+  "answerable_turns": 95,
+  "reviewed_ranked_turns": 50,
+  "verified_no_content_retrieval": 45,
+  "pending_ranked_turns": [],
+  "manual_ranked_judgments": [
+    {
+      "id": "D001",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s4_c1",
+          "content_sha256": "1ec90cad119870a403c2c1a31a47108d92aafb6b3b3a4a13e73b6e27741648ee",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p4_s27_c1",
+          "content_sha256": "c6906da4ec3e4ee1eeffda80c925ab8d50cd29a7ea15862ede35c5375486cc81",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p10_t1",
+          "content_sha256": "26dbf792ae4a069910fc8f6f4c318b2ed42f463e88cdc95c19a2e81a77e75abb",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p10_s41_c1",
+          "content_sha256": "5990d03990c5758d28071442b2f8726469ec31b77d8fdada82c89a4c75558203",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s38_c1",
+          "content_sha256": "0f61872ddbcf72920eb646da43a0959a9f555035273cdabe3b6899c6dcee9645",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D002",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s4_c1",
+          "content_sha256": "1ec90cad119870a403c2c1a31a47108d92aafb6b3b3a4a13e73b6e27741648ee",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p69_t1_part3",
+          "content_sha256": "937c251a11367f97a6180494d39db3037053bf8e6ae21997eb4fbbc47fd7e0c5",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p2_s10_c1",
+          "content_sha256": "6848293ab620dcacb8899cd0559a3d41e68a09fccf7c89bebfa0fde55e5becc2",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p69_t1_part4",
+          "content_sha256": "0c2644edc2fa955b267757526376a548e44e2540ddb85af6e370d6309ed3cedd",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p69_t1_part5",
+          "content_sha256": "4dfe5234c21312bfb635823558f23fa7d602e2c56cd7186330b67fc46ff5a044",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D003",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s4_c1",
+          "content_sha256": "1ec90cad119870a403c2c1a31a47108d92aafb6b3b3a4a13e73b6e27741648ee",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_t1",
+          "content_sha256": "d21f66a6b53e46fb08a6f047032ba31aee828981648c20c04840072d08e2bb0c",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p2_s10_c1",
+          "content_sha256": "6848293ab620dcacb8899cd0559a3d41e68a09fccf7c89bebfa0fde55e5becc2",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p107_s218_c1",
+          "content_sha256": "2b446d6d1dfb533ba45de71bca0058679dac84031b4bdbadc6579d28c6a81659",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_s21_c1",
+          "content_sha256": "2207fe79a836a5f229b483d934be8fffd66b663df90b60fcf4c485dcef3d6cd6",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D004",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_t1",
+          "content_sha256": "d21f66a6b53e46fb08a6f047032ba31aee828981648c20c04840072d08e2bb0c",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p80_s161_c1",
+          "content_sha256": "22ad280f9682cf90ed40c63246c049997eec14036747b49b4323e93f981baa72",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p10_s41_c1",
+          "content_sha256": "5990d03990c5758d28071442b2f8726469ec31b77d8fdada82c89a4c75558203",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s5_c1",
+          "content_sha256": "0fa8c639df4199422e108927ca27de5bebcc1c38fd9f22aff10d82ae7acff14c",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p2_s10_c1",
+          "content_sha256": "6848293ab620dcacb8899cd0559a3d41e68a09fccf7c89bebfa0fde55e5becc2",
+          "units": []
+        }
+      ],
+      "review": "All five chunks contain objectives, career roles or the first specialisation curriculum; none names the second specialisation. Its correct final citation is not top5 rank evidence.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D005",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p59_s138_c1",
+          "content_sha256": "32e19a008505b3044049541e0964f54195c856837f6ee96749dfa83e90b80483",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p2_s10_c1",
+          "content_sha256": "6848293ab620dcacb8899cd0559a3d41e68a09fccf7c89bebfa0fde55e5becc2",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s4_c1",
+          "content_sha256": "1ec90cad119870a403c2c1a31a47108d92aafb6b3b3a4a13e73b6e27741648ee",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p51_s113_c1",
+          "content_sha256": "067132c903aed12d0e55385854c6cba5c5b545fdb551e7f10f2233ca06cf352b",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_t1",
+          "content_sha256": "d21f66a6b53e46fb08a6f047032ba31aee828981648c20c04840072d08e2bb0c",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 3.",
+      "complete_by_rank": 3
+    },
+    {
+      "id": "D007",
+      "required_units": [
+        "fact1",
+        "fact2"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p53_s121_c1",
+          "content_sha256": "a4bbcd5c4724f56fa28dad1ed6efb706bc7fbc918b8c2c4007e9e27064065565",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p10_s41_c1",
+          "content_sha256": "5990d03990c5758d28071442b2f8726469ec31b77d8fdada82c89a4c75558203",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p52_s120_c1",
+          "content_sha256": "b82e947976e565db7d0dc48f2f8e50138b27e05c822f2da8d080da699cb3d6ba",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_s21_c1",
+          "content_sha256": "2207fe79a836a5f229b483d934be8fffd66b663df90b60fcf4c485dcef3d6cd6",
+          "units": [
+            "fact1",
+            "fact2"
+          ]
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p53_s121_c2",
+          "content_sha256": "2cbc35e389f7bc7befca5a3d3a408f84e8623179e103331cf34a60c0edc47966",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 4.",
+      "complete_by_rank": 4
+    },
+    {
+      "id": "D008",
+      "required_units": [
+        "fact1",
+        "fact2"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p4_s24_c1",
+          "content_sha256": "bbe9d220774fcdbed935eda32e0c8eb59dd04b5e46dac8866f848e84d38f4c99",
+          "units": [
+            "fact1",
+            "fact2"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p10_s41_c1",
+          "content_sha256": "5990d03990c5758d28071442b2f8726469ec31b77d8fdada82c89a4c75558203",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+          "content_sha256": "1beb56201ed2f313dc06676d5b6810b47311b6469afdc1fe7cdeb8c68e01e285",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p8_s38_c1",
+          "content_sha256": "40d4e00f03a354564906cfcc1bf11b44f8065922a4daf4633894ef1c51b425c2",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p6_t1",
+          "content_sha256": "4a2bfdf733df7ce8b7989e17407b2ec21240f733da83b2df93fc3ae1237178c7",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D009",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+          "content_sha256": "1beb56201ed2f313dc06676d5b6810b47311b6469afdc1fe7cdeb8c68e01e285",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p59_s138_c1",
+          "content_sha256": "32e19a008505b3044049541e0964f54195c856837f6ee96749dfa83e90b80483",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p4_s27_c1",
+          "content_sha256": "c6906da4ec3e4ee1eeffda80c925ab8d50cd29a7ea15862ede35c5375486cc81",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p51_s113_c1",
+          "content_sha256": "067132c903aed12d0e55385854c6cba5c5b545fdb551e7f10f2233ca06cf352b",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p55_s125_c1",
+          "content_sha256": "388cea2461ec901b5d7e29cd9dbe0bd74255899fce588dbf74586705bbaee889",
+          "units": []
+        }
+      ],
+      "review": "Graduation conditions, accounting/business-system course descriptions and legal bases omit the 7.2 ten-semester statement.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D011",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p15_t2",
+          "content_sha256": "173989990a1b2c022b12b45fae3cfdaf8c52dce075a13a60eccbe60157d5d6d3",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p61_s143_c1",
+          "content_sha256": "23901424105d2ff63462a2043b58d72e0565d4c7147becd306fbfb4005a6412a",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s28_c1",
+          "content_sha256": "63ae56bf5cd9d28dc20b2e3ac0f1cae38b46f7bd3f1805ed6d5b48aa00a7ab91",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p79_s159_c1",
+          "content_sha256": "78e99e79693314c14097bf18fbce182642d445e04c517ccce065c4e17362a152",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p14_s48_c2",
+          "content_sha256": "51b4c868469bf08e458e3b2ad972721af3666ee58f3904f2433f64efc484c9e6",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 3.",
+      "complete_by_rank": 3
+    },
+    {
+      "id": "D012",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p15_t2",
+          "content_sha256": "173989990a1b2c022b12b45fae3cfdaf8c52dce075a13a60eccbe60157d5d6d3",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p61_s143_c1",
+          "content_sha256": "23901424105d2ff63462a2043b58d72e0565d4c7147becd306fbfb4005a6412a",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p26_s65_c1",
+          "content_sha256": "8c1c0a79eb7a2665614b4f7cc0eb81a7fee6cfa6024afb9cf10e5b0e5c8e6bb0",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p42_t1",
+          "content_sha256": "39f46d9a541dcebfd1d4712d7f5a5789c46f61d81bec9242e28126a7dafabe7a",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p62_s145_c1",
+          "content_sha256": "4f2b90a085014b2c30a0592181d315fedfeff2dadca622ab8309d0ea1eecfb37",
+          "units": []
+        }
+      ],
+      "review": "Rank1 replacement heading lacks the named alternative topics. Rank3 contains the thesis and replacement-topic rows with both topic names.",
+      "complete_by_rank": 3
+    },
+    {
+      "id": "D014",
+      "required_units": [
+        "source_rule_with_required_conditions"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+          "content_sha256": "1beb56201ed2f313dc06676d5b6810b47311b6469afdc1fe7cdeb8c68e01e285",
+          "units": [
+            "source_rule_with_required_conditions"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p58_s135_c1",
+          "content_sha256": "ef224d29e63b059e9410c561b6184aa809ce8d0af199c1848b50faa64c5e37f0",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p93_t1_part1",
+          "content_sha256": "be944c420f09e22849e4f2a07df14d357df3eecaca9be0ce3c6a2e26e4f9d083",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p62_s145_c1",
+          "content_sha256": "4f2b90a085014b2c30a0592181d315fedfeff2dadca622ab8309d0ea1eecfb37",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_s21_c1",
+          "content_sha256": "2207fe79a836a5f229b483d934be8fffd66b663df90b60fcf4c485dcef3d6cd6",
+          "units": []
+        }
+      ],
+      "review": "Only the source maximum is retrieved; the hypothetical duration is question input. Applying the comparison belongs to generation, not retrieval.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D015",
+      "required_units": [
+        "source_standard_duration",
+        "source_maximum_duration"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+          "content_sha256": "1beb56201ed2f313dc06676d5b6810b47311b6469afdc1fe7cdeb8c68e01e285",
+          "units": [
+            "source_maximum_duration"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_s21_c1",
+          "content_sha256": "2207fe79a836a5f229b483d934be8fffd66b663df90b60fcf4c485dcef3d6cd6",
+          "units": [
+            "source_standard_duration"
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s5_c1",
+          "content_sha256": "0fa8c639df4199422e108927ca27de5bebcc1c38fd9f22aff10d82ae7acff14c",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p62_s145_c1",
+          "content_sha256": "4f2b90a085014b2c30a0592181d315fedfeff2dadca622ab8309d0ea1eecfb37",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p67_s154_c1",
+          "content_sha256": "fee8a7ca5b9d7111d3d7358efe30f97e351c54eb0afea8c989f8cce35baf18ae",
+          "units": []
+        }
+      ],
+      "review": "Rank1 contains maximum6; rank2 contains standard4. The derived ratio is not a retrievable source unit and is judged only in final-answer accuracy.",
+      "complete_by_rank": 2
+    },
+    {
+      "id": "D016",
+      "required_units": [
+        "fact1",
+        "fact2"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p9_t2",
+          "content_sha256": "b5e90120fb9fcce347f1bbcbade7033e276b85a262578f4e5a4734f133488ffd",
+          "units": [
+            "fact1",
+            "fact2"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p16_t2",
+          "content_sha256": "07dd95d95124817a3db04fa683beb60ddc81cb757d6ed29585a9483b12aec010",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p9_s39_c1",
+          "content_sha256": "2a11e78ab1956f286154b49abd68fc583717b2c43efcc57000b384bead7c21de",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p16_s53_c1",
+          "content_sha256": "b67a5843c68c420722c0f4e0ae7b93b92dd643d745dc01dda2851e1b43115f52",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p104_t1_part1",
+          "content_sha256": "f55cc021ad4897b6de1f43772cebd90548e89c552544d5278c6708e78e2c6e59",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D017",
+      "required_units": [
+        "fact1",
+        "fact2"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p8_s38_c1",
+          "content_sha256": "40d4e00f03a354564906cfcc1bf11b44f8065922a4daf4633894ef1c51b425c2",
+          "units": [
+            "fact1",
+            "fact2"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p9_s39_c1",
+          "content_sha256": "2a11e78ab1956f286154b49abd68fc583717b2c43efcc57000b384bead7c21de",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p10_s41_c1",
+          "content_sha256": "5990d03990c5758d28071442b2f8726469ec31b77d8fdada82c89a4c75558203",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p6_s34_c1",
+          "content_sha256": "8323059d13645d190547645c6eb00811bf3b38b34deb2b1509331830f4aa4dd6",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p8_t2",
+          "content_sha256": "6b299fa737b53a342110ee3ae00e47b61287ef4f19174bbae83a14f8375e10fa",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D018",
+      "required_units": [
+        "fact1",
+        "fact2"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p5_s43_c1",
+          "content_sha256": "2fc6df54150d802657d1f612d1063108f7d3028d0877ed086d9f0e9cc4921780",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s37_c1",
+          "content_sha256": "4ec609bafa457a44f574d2a49bef19ee884b41426453d3d8a438bf4c780a22f7",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p17_s76_c1",
+          "content_sha256": "b75e1395a8dd5d128975507bd76ab49c0bba4f65388dab4a11b61f3cdd9b484d",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p12_s63_c1",
+          "content_sha256": "e6aa7ad531cb58e6bc101d9be9afedfa8aa8660bbe4b696a4e59ee3aaca28709",
+          "units": []
+        }
+      ],
+      "review": "Every actual top5 chunk is from NTU; the required UEL PLO record is absent.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D021",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p1_s6_c1",
+          "content_sha256": "1596edddf7e2b39144a02fc968d21593f2f42d44e5761170828f52a170b1a161",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p23_s97_c1",
+          "content_sha256": "b0af23d24360a22589fedda33b220452df9298e742919600c9802dca5f0fd83b",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s85_c1",
+          "content_sha256": "327ebd7745c5c901d83a0434fb79a1659f74dab813f48a0820e587c6a872029f",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s48_c1",
+          "content_sha256": "ee2a59c61ae4a966eb35eefc1a8ae8b738b9c04c16ce872ce964bf343dddb340",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s36_c1",
+          "content_sha256": "68eb401fdd4d277669160cb7ab883d51b18cbe802b0b042c91b24497a5bb6513",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D030",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s76_c2",
+          "content_sha256": "56b137c80d32d1a2244dcf79b5d0fd0403369a428628496c21bde63ec046a866",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p17_s76_c1",
+          "content_sha256": "b75e1395a8dd5d128975507bd76ab49c0bba4f65388dab4a11b61f3cdd9b484d",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s85_c1",
+          "content_sha256": "327ebd7745c5c901d83a0434fb79a1659f74dab813f48a0820e587c6a872029f",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s81_c1",
+          "content_sha256": "4ba8f79563558731198ca987c07c443be298723ea490cb2ac74c3589588fd9dc",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s38_c1",
+          "content_sha256": "0f61872ddbcf72920eb646da43a0959a9f555035273cdabe3b6899c6dcee9645",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D039",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p12_s48_c1",
+          "content_sha256": "8b7c820f1c1f16dd8b79dd3448f70975e9ff54abdf085ae2e90d4f7b968018e0",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p12_t1",
+          "content_sha256": "3a8872767821d781192a632f11052d7f37afd497b8d74b7041665de4b17d906b",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p33_s73_c1",
+          "content_sha256": "674c0bb48f6f375427b13c35fd42031aaf4866a6d34b0cd62479282e69540206",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p33_t1",
+          "content_sha256": "91ac9245c634f63d921bfa8245baf7f75f05a1911be90c90824fc749a9741791",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p96_s195_c1",
+          "content_sha256": "c09ef0150c854cd47b413573efcd809816776f121f0ff0ac518d120de6c403a8",
+          "units": []
+        }
+      ],
+      "complete_by_rank": 1,
+      "review": "The literal BIE5061 row in rank1 matches original physical12; original10 supplies the continuing total/LT/integrated-practice column layout under HTTT. Count source-fact recall; continuation headers remain absent at the beginning of the chunk, so generator-ready context completeness is a separate concern.",
+      "context_self_contained": false,
+      "original_page_renders": [
+        {
+          "physical_page": 10,
+          "render_sha256": "181b557286a59c6d6f004add46a8749eb9d3f4e7833429d9f379c5db3a2cca1f"
+        },
+        {
+          "physical_page": 11,
+          "render_sha256": "622c72d4689e082d7e4c6996d1d86e77afe5279e2ef30a82a9cfe4a5dd46f5fa"
+        },
+        {
+          "physical_page": 12,
+          "render_sha256": "0ba5e9e23b096a3354a8f089a3aa4b8241d8d3ebfa9716891416e9c29e681327"
+        }
+      ]
+    },
+    {
+      "id": "D042",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p12_s48_c1",
+          "content_sha256": "8b7c820f1c1f16dd8b79dd3448f70975e9ff54abdf085ae2e90d4f7b968018e0",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p105_s217_c2",
+          "content_sha256": "1bf5481b67c491d8ba68cbba6391be3c362f9fc348017bb1b345bc3d6b21d72c",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p106_t1",
+          "content_sha256": "c2a83098b99ab577fa059947dd85570f6648397b5b45792d087a17567a66984a",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p14_t1",
+          "content_sha256": "90f6a5c927b867a105e2a782d1c903d91b89e4a45a487d34eeca215976eaab58",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p41_s83_c1",
+          "content_sha256": "d3e26a1910af008187c9ac41594893f1c6cca28f0c28022cac70103686030e47",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D043",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p100_t1",
+          "content_sha256": "f94cfad1aad02524c3979fd2695f13f3e18e8132fe0b60c4364436ee598d8da6",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p101_t1_part1",
+          "content_sha256": "c2b08d6b2a153135db34aa7b3edd3d8a1dd60dedfc1a3f0e5d54e1b3a7afe3f6",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p22_t1",
+          "content_sha256": "a99468ae5e17a7388011cb39e58f0ef7c294879d4496647ef94af372dc0b61c8",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p30_t1",
+          "content_sha256": "43f7b88c79c991aa300e22650f986ddf4aed73fc57ef2eb5794f7f3def514648",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p38_t1",
+          "content_sha256": "3ccac66c7ad2e9f6d36f3253211dc89f7d7741183274a27c1dc86fa05a7f0752",
+          "units": []
+        }
+      ],
+      "complete_by_rank": 3,
+      "review": "Actual rank3 table includes semester4 total14, mandatory12, elective2 and choose1. Original19/22 confirm the HTTT plan and total-credit column. Other programme or equipment rows do not establish this answer. This source-fact witness does not establish that continuation headers were packed.",
+      "context_self_contained": false,
+      "original_page_renders": [
+        {
+          "physical_page": 19,
+          "render_sha256": "f468e20c35b8602d9176740a1080d3cb39bec4d68661322ac74c50544aebbcd4"
+        },
+        {
+          "physical_page": 20,
+          "render_sha256": "ea6b10222f6cabe2a85f1037a7db558e97c5aa89fd9ed4c172a1dae90b35c8f5"
+        },
+        {
+          "physical_page": 22,
+          "render_sha256": "8eba1575bbe4f2d49a93a2f1b569d7e2d8dba73ba1c2b1b1fb0c5ec0a1bb6005"
+        }
+      ]
+    },
+    {
+      "id": "D045",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p6_s45_c1",
+          "content_sha256": "0fc5d709b2b1c714395ade4a2d5333bbfbefd56941311086b6b2f78ba45f414e",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+          "content_sha256": "00e11d3ebecd57ae09a508992bc91186ee6b678354bc682b0ea05e464bb71560",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p5_s39_c1",
+          "content_sha256": "85a061f3e4c691ad722400ef593f2ad7ba2442974ccabcc89a7d8d52f48ff2a7",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p8_s53_c1",
+          "content_sha256": "51eac5f22c8f5a32a58b2ea5e43a4dd50e35d4761b4060c4da60e7b269e7d82f",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p16_s75_c1",
+          "content_sha256": "bf2634775488ce72526f9c6672f6a13701bf81e132e4f9f5003fcaead859f33d",
+          "units": []
+        }
+      ],
+      "review": "Rank2 Article11 explicitly states both repeat and alternative-course options. The rank1 replacement definition alone is not the complete alternative rule.",
+      "complete_by_rank": 2
+    },
+    {
+      "id": "D046",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p21_s90_c1",
+          "content_sha256": "465c549bf316a75162ccde7f696577da7a2eee6658fb31bdcff7722b76b81779",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+          "content_sha256": "00e11d3ebecd57ae09a508992bc91186ee6b678354bc682b0ea05e464bb71560",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s67_c1",
+          "content_sha256": "673e74bb002068e84c463218014cc2d70cf7831c778d1976df42658dd7860420",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s52_c1",
+          "content_sha256": "2d3a993977f71f6e7a9bd9aaf33900ce803bba04cf191ae1043bda56a84c6131",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s66_c1",
+          "content_sha256": "25a1700ae3d9e363a7b814ffcf59967313215d3112ce0978e21ff9ca477f5317",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 2.",
+      "complete_by_rank": 2
+    },
+    {
+      "id": "D047",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p22_s93_c1",
+          "content_sha256": "834e3f93ca58fa12ae611a4b4648a15e1376b839e8475a89c297eb48176298cc",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s84_c1",
+          "content_sha256": "2887f024ad92cf8a816cbeb006912be4af5e2197bb61a31814ebdbab371588d5",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p16_s75_c2",
+          "content_sha256": "3dffb25929068143c432bdff35bb18918d29234db27d5bc54dbe8bc6f0866a24",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p23_s97_c1",
+          "content_sha256": "b0af23d24360a22589fedda33b220452df9298e742919600c9802dca5f0fd83b",
+          "units": []
+        }
+      ],
+      "review": "Rank2 includes form03, evidence, faculty recipient and three-working-day deadline counted from absence start. Final uses a different illness procedure; GOLD_REVIEW remains FAIL.",
+      "complete_by_rank": 2
+    },
+    {
+      "id": "D048",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+          "content_sha256": "00e11d3ebecd57ae09a508992bc91186ee6b678354bc682b0ea05e464bb71560",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s84_c1",
+          "content_sha256": "2887f024ad92cf8a816cbeb006912be4af5e2197bb61a31814ebdbab371588d5",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p16_s75_c2",
+          "content_sha256": "3dffb25929068143c432bdff35bb18918d29234db27d5bc54dbe8bc6f0866a24",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p8_s53_c1",
+          "content_sha256": "51eac5f22c8f5a32a58b2ea5e43a4dd50e35d4761b4060c4da60e7b269e7d82f",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D049",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p6_s45_c1",
+          "content_sha256": "0fc5d709b2b1c714395ade4a2d5333bbfbefd56941311086b6b2f78ba45f414e",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p6_s44_c1",
+          "content_sha256": "14c78020d1203d692d2146c537d82b30b04cb5ef80a8161ecdd8f53c0e0629b5",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s49_c1",
+          "content_sha256": "950bbcc70dddb19776d82c9223eca8518eb8674001e4d84e218b83811c0f9f18",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p8_s53_c1",
+          "content_sha256": "51eac5f22c8f5a32a58b2ea5e43a4dd50e35d4761b4060c4da60e7b269e7d82f",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+          "content_sha256": "00e11d3ebecd57ae09a508992bc91186ee6b678354bc682b0ea05e464bb71560",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 2.",
+      "complete_by_rank": 2
+    },
+    {
+      "id": "D051",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s84_c1",
+          "content_sha256": "2887f024ad92cf8a816cbeb006912be4af5e2197bb61a31814ebdbab371588d5",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p2_s24_c1",
+          "content_sha256": "5e32f6fb53dc68431694cce42ff1f2333a75569476dee18745cc25de52c8a967",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s52_c1",
+          "content_sha256": "2d3a993977f71f6e7a9bd9aaf33900ce803bba04cf191ae1043bda56a84c6131",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p21_s91_c1",
+          "content_sha256": "9778b9bf377bad0587d9511e9ab1d1062cfae5d4a3d287314e7b9e89ce5492e6",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D054",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s84_c1",
+          "content_sha256": "2887f024ad92cf8a816cbeb006912be4af5e2197bb61a31814ebdbab371588d5",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p22_s93_c1",
+          "content_sha256": "834e3f93ca58fa12ae611a4b4648a15e1376b839e8475a89c297eb48176298cc",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p15_s74_c1",
+          "content_sha256": "b4ba4d1c438cfe230e593bdf225a0dc77ef20b18be84bafd949cb55ca74996b5",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p2_s24_c1",
+          "content_sha256": "5e32f6fb53dc68431694cce42ff1f2333a75569476dee18745cc25de52c8a967",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D056",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p9_s54_c1",
+          "content_sha256": "64aabc46a9c75a19fe3289adb580efb4d2102707d65125ac3b7b8b7a327dcb7c",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+          "content_sha256": "00e11d3ebecd57ae09a508992bc91186ee6b678354bc682b0ea05e464bb71560",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p21_s88_c1",
+          "content_sha256": "8ff9a2a2525eb10db8750246f7e2f31df789e4842c4545ffb9246f63985d7e71",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p14_s69_c1",
+          "content_sha256": "1052a0bd814d22e54fe9d9137a7e33434a489a855276769dcb929eb651db26ce",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D060",
+      "required_units": [
+        "source_rule_with_required_conditions"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s81_c1",
+          "content_sha256": "4ba8f79563558731198ca987c07c443be298723ea490cb2ac74c3589588fd9dc",
+          "units": [
+            "source_rule_with_required_conditions"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+          "content_sha256": "00e11d3ebecd57ae09a508992bc91186ee6b678354bc682b0ea05e464bb71560",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p12_s65_c1",
+          "content_sha256": "d97a6552c50b1e8d6149ce9caf049a7815ff8425773937225b834c4ded315a65",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p12_s63_c1",
+          "content_sha256": "e6aa7ad531cb58e6bc101d9be9afedfa8aa8660bbe4b696a4e59ee3aaca28709",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p21_s88_c1",
+          "content_sha256": "8ff9a2a2525eb10db8750246f7e2f31df789e4842c4545ffb9246f63985d7e71",
+          "units": []
+        }
+      ],
+      "review": "Rank1 states the strict greater-than5% threshold and separate disciplinary criterion. The operands come from the question, so their ratio is assessed in generation only.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D061",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p8_s38_c1",
+          "content_sha256": "40d4e00f03a354564906cfcc1bf11b44f8065922a4daf4633894ef1c51b425c2",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p10_s41_c1",
+          "content_sha256": "5990d03990c5758d28071442b2f8726469ec31b77d8fdada82c89a4c75558203",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p14_s48_c2",
+          "content_sha256": "51b4c868469bf08e458e3b2ad972721af3666ee58f3904f2433f64efc484c9e6",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p9_s39_c1",
+          "content_sha256": "2a11e78ab1956f286154b49abd68fc583717b2c43efcc57000b384bead7c21de",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p6_s34_c1",
+          "content_sha256": "8323059d13645d190547645c6eb00811bf3b38b34deb2b1509331830f4aa4dd6",
+          "units": []
+        }
+      ],
+      "review": "The required BIE5061 row is absent; the BIE5028 row alone cannot prove the requested two-course credit sum.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D062",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p15_s70_c1",
+          "content_sha256": "732f0f0b6783c419b14d03143c5cfd23b9a3800e3f51e7365f95a85938448dac",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p2_s20_c1",
+          "content_sha256": "87e7f9847b14c58f3b6e23a9e0d5f6bf4301bb71945a0906110d0a92732f08f1",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p14_s69_c1",
+          "content_sha256": "1052a0bd814d22e54fe9d9137a7e33434a489a855276769dcb929eb651db26ce",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p21_s90_c1",
+          "content_sha256": "465c549bf316a75162ccde7f696577da7a2eee6658fb31bdcff7722b76b81779",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p12_s65_c1",
+          "content_sha256": "d97a6552c50b1e8d6149ce9caf049a7815ff8425773937225b834c4ded315a65",
+          "units": []
+        }
+      ],
+      "review": "Rank1 is only the Article19 heading/introduction; none of the other four contains the year/credit interval rows.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D064",
+      "required_units": [
+        "uel_maximum",
+        "ntu_standard_and_multiplier"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s38_c1",
+          "content_sha256": "0f61872ddbcf72920eb646da43a0959a9f555035273cdabe3b6899c6dcee9645",
+          "units": [
+            "ntu_standard_and_multiplier"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+          "content_sha256": "1beb56201ed2f313dc06676d5b6810b47311b6469afdc1fe7cdeb8c68e01e285",
+          "units": [
+            "uel_maximum"
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s76_c2",
+          "content_sha256": "56b137c80d32d1a2244dcf79b5d0fd0403369a428628496c21bde63ec046a866",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p62_s145_c1",
+          "content_sha256": "4f2b90a085014b2c30a0592181d315fedfeff2dadca622ab8309d0ea1eecfb37",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p9_s54_c1",
+          "content_sha256": "64aabc46a9c75a19fe3289adb580efb4d2102707d65125ac3b7b8b7a327dcb7c",
+          "units": []
+        }
+      ],
+      "review": "Rank1 NTU standard4 and maximum2x; rank2 UEL maximum6. Applying 2x4 is a generation requirement.",
+      "complete_by_rank": 2
+    },
+    {
+      "id": "D065",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s85_c1",
+          "content_sha256": "327ebd7745c5c901d83a0434fb79a1659f74dab813f48a0820e587c6a872029f",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+          "content_sha256": "1beb56201ed2f313dc06676d5b6810b47311b6469afdc1fe7cdeb8c68e01e285",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s76_c2",
+          "content_sha256": "56b137c80d32d1a2244dcf79b5d0fd0403369a428628496c21bde63ec046a866",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s28_c1",
+          "content_sha256": "63ae56bf5cd9d28dc20b2e3ac0f1cae38b46f7bd3f1805ed6d5b48aa00a7ab91",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p8_s53_c1",
+          "content_sha256": "51eac5f22c8f5a32a58b2ea5e43a4dd50e35d4761b4060c4da60e7b269e7d82f",
+          "units": []
+        }
+      ],
+      "review": "Rank2 supplies UEL GPA5, but the NTU chunks are transfer, graduation timing and class rules, not the required NTU graduation GPA5.50.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D066",
+      "required_units": [
+        "uel_certificate_rule",
+        "ntu_score_rule"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p29_s111_c1",
+          "content_sha256": "914adedfbf8500fb847f3e94ccf42d8b8c2bf7aabf3cfc4470ffff0e8fe93ad5",
+          "units": [
+            "ntu_score_rule"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_s21_c1",
+          "content_sha256": "2207fe79a836a5f229b483d934be8fffd66b663df90b60fcf4c485dcef3d6cd6",
+          "units": [
+            "uel_certificate_rule"
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s67_c1",
+          "content_sha256": "673e74bb002068e84c463218014cc2d70cf7831c778d1976df42658dd7860420",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p52_s120_c1",
+          "content_sha256": "b82e947976e565db7d0dc48f2f8e50138b27e05c822f2da8d080da699cb3d6ba",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p21_s90_c1",
+          "content_sha256": "465c549bf316a75162ccde7f696577da7a2eee6658fb31bdcff7722b76b81779",
+          "units": []
+        }
+      ],
+      "review": "Rank1 NTU MOS score sum uses2of3 modules; rank2 UEL MOS certification requires2of3 named applications. The roles remain source-separated.",
+      "complete_by_rank": 2
+    },
+    {
+      "id": "D067",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p12_s63_c1",
+          "content_sha256": "e6aa7ad531cb58e6bc101d9be9afedfa8aa8660bbe4b696a4e59ee3aaca28709",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p2_s16_c1",
+          "content_sha256": "94dd3b53b5e82fc151b1bda0e033e840cdf67a76c8da42739e3b966384a7ad04",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p5_s43_c1",
+          "content_sha256": "2fc6df54150d802657d1f612d1063108f7d3028d0877ed086d9f0e9cc4921780",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s76_c2",
+          "content_sha256": "56b137c80d32d1a2244dcf79b5d0fd0403369a428628496c21bde63ec046a866",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": []
+        }
+      ],
+      "review": "All top5 chunks are NTU; required UEL thesis/topic choice missing.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D068",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s36_c1",
+          "content_sha256": "68eb401fdd4d277669160cb7ab883d51b18cbe802b0b042c91b24497a5bb6513",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p5_s42_c1",
+          "content_sha256": "436fa231c02f9bd11df9553fe64431b0a77a8d65a7af10c80d456ddddac79074",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s38_c1",
+          "content_sha256": "0f61872ddbcf72920eb646da43a0959a9f555035273cdabe3b6899c6dcee9645",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s37_c1",
+          "content_sha256": "4ec609bafa457a44f574d2a49bef19ee884b41426453d3d8a438bf4c780a22f7",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s48_c1",
+          "content_sha256": "ee2a59c61ae4a966eb35eefc1a8ae8b738b9c04c16ce872ce964bf343dddb340",
+          "units": []
+        }
+      ],
+      "review": "All top5 chunks are NTU; required UEL programme form missing.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D069",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p80_t2",
+          "content_sha256": "c2e885efef55a82f1eedfd21c4d24fd617cf197cac310e17f2f6f96e818403d4",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p18_s54_c1",
+          "content_sha256": "a321d7017e8b62c9a3814d045928a39c55e32479fcfa61c403180f901d275697",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p103_s217_c1",
+          "content_sha256": "4c6853d12028b56ca459f64208bc374939cc10f87b3a30753bf674afc18cea1b",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p80_s162_c1",
+          "content_sha256": "9577ffb3b178b77cafafe31efd9fe81334e4741dc67d34f725ceb99e8fc63df2",
+          "units": []
+        }
+      ],
+      "review": "All four actual returned chunks are UEL; NTU15-hour rule missing. Do not invent a fifth returned chunk.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D070",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s49_c1",
+          "content_sha256": "950bbcc70dddb19776d82c9223eca8518eb8674001e4d84e218b83811c0f9f18",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p58_s135_c1",
+          "content_sha256": "ef224d29e63b059e9410c561b6184aa809ce8d0af199c1848b50faa64c5e37f0",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s81_c1",
+          "content_sha256": "4ba8f79563558731198ca987c07c443be298723ea490cb2ac74c3589588fd9dc",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p1_s5_c1",
+          "content_sha256": "0fa8c639df4199422e108927ca27de5bebcc1c38fd9f22aff10d82ae7acff14c",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s38_c1",
+          "content_sha256": "0f61872ddbcf72920eb646da43a0959a9f555035273cdabe3b6899c6dcee9645",
+          "units": []
+        }
+      ],
+      "review": "Rank1 NTU3semesters/year; UEL chunks are an AI course and general objectives, not the whole-course10-semester statement.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D071",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p1_s3_c1",
+          "content_sha256": "65128fadb9638a9daeb20844a7f13b531837004021d00fceeb097e77439fb219",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p23_s97_c1",
+          "content_sha256": "b0af23d24360a22589fedda33b220452df9298e742919600c9802dca5f0fd83b",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s37_c1",
+          "content_sha256": "4ec609bafa457a44f574d2a49bef19ee884b41426453d3d8a438bf4c780a22f7",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p1_s6_c1",
+          "content_sha256": "1596edddf7e2b39144a02fc968d21593f2f42d44e5761170828f52a170b1a161",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p1_s1_c1",
+          "content_sha256": "062c48027b3fbb0d7b3e1cf1704a36a666dea28f9ddf762aa815871b4ed6b5e6",
+          "units": []
+        }
+      ],
+      "review": "All top5 chunks are NTU; UEL issue date missing. NTU effective-year statements alone are incomplete.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D074",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p14_s69_c1",
+          "content_sha256": "1052a0bd814d22e54fe9d9137a7e33434a489a855276769dcb929eb651db26ce",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p6_s45_c1",
+          "content_sha256": "0fc5d709b2b1c714395ade4a2d5333bbfbefd56941311086b6b2f78ba45f414e",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s67_c1",
+          "content_sha256": "673e74bb002068e84c463218014cc2d70cf7831c778d1976df42658dd7860420",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s76_c2",
+          "content_sha256": "56b137c80d32d1a2244dcf79b5d0fd0403369a428628496c21bde63ec046a866",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s81_c1",
+          "content_sha256": "4ba8f79563558731198ca987c07c443be298723ea490cb2ac74c3589588fd9dc",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 2.",
+      "complete_by_rank": 2
+    },
+    {
+      "id": "D075",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p6_s45_c1",
+          "content_sha256": "0fc5d709b2b1c714395ade4a2d5333bbfbefd56941311086b6b2f78ba45f414e",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s67_c1",
+          "content_sha256": "673e74bb002068e84c463218014cc2d70cf7831c778d1976df42658dd7860420",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p14_s69_c1",
+          "content_sha256": "1052a0bd814d22e54fe9d9137a7e33434a489a855276769dcb929eb651db26ce",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p21_s90_c1",
+          "content_sha256": "465c549bf316a75162ccde7f696577da7a2eee6658fb31bdcff7722b76b81779",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p12_s65_c1",
+          "content_sha256": "d97a6552c50b1e8d6149ce9caf049a7815ff8425773937225b834c4ded315a65",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D076",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p6_s45_c1",
+          "content_sha256": "0fc5d709b2b1c714395ade4a2d5333bbfbefd56941311086b6b2f78ba45f414e",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p21_s90_c1",
+          "content_sha256": "465c549bf316a75162ccde7f696577da7a2eee6658fb31bdcff7722b76b81779",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s67_c1",
+          "content_sha256": "673e74bb002068e84c463218014cc2d70cf7831c778d1976df42658dd7860420",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p14_s69_c1",
+          "content_sha256": "1052a0bd814d22e54fe9d9137a7e33434a489a855276769dcb929eb651db26ce",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s57_c1",
+          "content_sha256": "00e11d3ebecd57ae09a508992bc91186ee6b678354bc682b0ea05e464bb71560",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D077",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p27_t1",
+          "content_sha256": "4ec3c8dc45377a1a30d87697df6be5b842d444ee045627382fa5e5ae0825f8d4",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p35_t1",
+          "content_sha256": "af3f3647cbb354aefc8f7dcec7a9995966fa86401340b5fea0ccd422a50801cb",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p19_t2",
+          "content_sha256": "6d906982f985da427938815985353908f5628bdb4b56021a9c1b4f9fc11b5344",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p100_t2",
+          "content_sha256": "49e3f9fce79e9989a68739d4a8ee1b67c2afa9aba7a98044df83efc4727733fa",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p72_t2",
+          "content_sha256": "9b6fc3dd9608d13dea9e64a10da994806a009f1f2413bcff17e57b40b6be6906",
+          "units": []
+        }
+      ],
+      "complete_by_rank": 1,
+      "review": "Rank1 is the HTTT cooperative plan with full total-credit headers and semester1 mandatory15, independently confirmed from original26/27 before the other-specialisation heading35. The question does not restrict standard versus cooperative; both HTTT plans print15. Rank3 also contains the canonical standard-plan witness19. Rank2 belongs to a different specialisation despite coincidentally printing15 and is not used.",
+      "context_self_contained": true,
+      "original_page_renders": [
+        {
+          "physical_page": 19,
+          "render_sha256": "f468e20c35b8602d9176740a1080d3cb39bec4d68661322ac74c50544aebbcd4"
+        },
+        {
+          "physical_page": 26,
+          "render_sha256": "421fe69fadd37836b05ecf39f25c49c7e6a56d2dd85595ba27a9180cdf7e27d3"
+        },
+        {
+          "physical_page": 27,
+          "render_sha256": "4c27753a042efc6752536b9240d9d5c68dac05f8afaf3ec547873a0dbb9a2986"
+        },
+        {
+          "physical_page": 35,
+          "render_sha256": "715db4d39e76187ea4f2cbba436615336d8ab6df58e335027c63b430d5fe62cf"
+        }
+      ]
+    },
+    {
+      "id": "D084",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s85_c1",
+          "content_sha256": "327ebd7745c5c901d83a0434fb79a1659f74dab813f48a0820e587c6a872029f",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p20_s87_c1",
+          "content_sha256": "ceeee68baa2d0602f3b7c5ef9b0e04309ffc0c23eba0d4fcf344412d49f3e2e7",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p5_s42_c1",
+          "content_sha256": "436fa231c02f9bd11df9553fe64431b0a77a8d65a7af10c80d456ddddac79074",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p20_s86_c1",
+          "content_sha256": "28dc65c7daa53550a8c35803cb2dec798bc1772ec2f4dcc9e0fae7f0a154555a",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s52_c1",
+          "content_sha256": "2d3a993977f71f6e7a9bd9aaf33900ce803bba04cf191ae1043bda56a84c6131",
+          "units": []
+        }
+      ],
+      "review": "Chunks discuss ordinary major/institution/form transfer and administrative classes. The forced-withdrawal-specific right and application route are absent.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D087",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p10_s41_c1",
+          "content_sha256": "5990d03990c5758d28071442b2f8726469ec31b77d8fdada82c89a4c75558203",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s52_c1",
+          "content_sha256": "2d3a993977f71f6e7a9bd9aaf33900ce803bba04cf191ae1043bda56a84c6131",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p2_s10_c1",
+          "content_sha256": "6848293ab620dcacb8899cd0559a3d41e68a09fccf7c89bebfa0fde55e5becc2",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p83_t1",
+          "content_sha256": "0a18e2c6cdb5b27076b635265903284d707bc25afedf27ec5530c7d86240311c",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p3_t2",
+          "content_sha256": "1c9467f80be734bcd0b9a5ec913a3eea5bbd129030f3e31b4f89281b3ef73f55",
+          "units": []
+        }
+      ],
+      "review": "UEL compulsory-course opening rows, career text, semester4/5 teaching assignments and broad credit blocks omit BIM5006 elective membership.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D089",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p2_s18_c1",
+          "content_sha256": "6f69844d4cb458417786bb1b417bbe95245a719f038b644c003cfec56d829c6c",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s66_c1",
+          "content_sha256": "25a1700ae3d9e363a7b814ffcf59967313215d3112ce0978e21ff9ca477f5317",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p10_s58_c1",
+          "content_sha256": "696201ddf942014ed9581c22efd9f3def12798482854627067c9ee072fe1a873",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p16_s75_c2",
+          "content_sha256": "3dffb25929068143c432bdff35bb18918d29234db27d5bc54dbe8bc6f0866a24",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D090",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p5_s43_c1",
+          "content_sha256": "2fc6df54150d802657d1f612d1063108f7d3028d0877ed086d9f0e9cc4921780",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p11_s59_c1",
+          "content_sha256": "9fd4ddbcabc557e512010333d6df4c174fe00958a7daa65c2b82c36f1927e8af",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p8_s53_c1",
+          "content_sha256": "51eac5f22c8f5a32a58b2ea5e43a4dd50e35d4761b4060c4da60e7b269e7d82f",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s84_c1",
+          "content_sha256": "2887f024ad92cf8a816cbeb006912be4af5e2197bb61a31814ebdbab371588d5",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D091",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s68_c1",
+          "content_sha256": "b4924dd17131291fcdc6858efc1bdf0909b040a5660f4a687a802c0c0b5c44ec",
+          "units": [
+            "fact1"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p18_s76_c2",
+          "content_sha256": "56b137c80d32d1a2244dcf79b5d0fd0403369a428628496c21bde63ec046a866",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p22_s93_c1",
+          "content_sha256": "834e3f93ca58fa12ae611a4b4648a15e1376b839e8475a89c297eb48176298cc",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p19_s84_c1",
+          "content_sha256": "2887f024ad92cf8a816cbeb006912be4af5e2197bb61a31814ebdbab371588d5",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p17_s76_c1",
+          "content_sha256": "b75e1395a8dd5d128975507bd76ab49c0bba4f65388dab4a11b61f3cdd9b484d",
+          "units": []
+        }
+      ],
+      "review": "Required facts and limiting conditions were reviewed in the original source and actual ordered chunk; earliest complete witness rank is 1.",
+      "complete_by_rank": 1
+    },
+    {
+      "id": "D092",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p5_s43_c1",
+          "content_sha256": "2fc6df54150d802657d1f612d1063108f7d3028d0877ed086d9f0e9cc4921780",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p7_s52_c1",
+          "content_sha256": "2d3a993977f71f6e7a9bd9aaf33900ce803bba04cf191ae1043bda56a84c6131",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p4_s37_c1",
+          "content_sha256": "4ec609bafa457a44f574d2a49bef19ee884b41426453d3d8a438bf4c780a22f7",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p16_s75_c1",
+          "content_sha256": "bf2634775488ce72526f9c6672f6a13701bf81e132e4f9f5003fcaead859f33d",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p6_s45_c1",
+          "content_sha256": "0fc5d709b2b1c714395ade4a2d5333bbfbefd56941311086b6b2f78ba45f414e",
+          "units": []
+        }
+      ],
+      "review": "All top5 chunks are NTU despite the new turn explicitly switching to UEL.",
+      "complete_by_rank": null
+    },
+    {
+      "id": "D101",
+      "required_units": [
+        "fact1"
+      ],
+      "ranked_support": [
+        {
+          "rank": 1,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p5_s30_c1",
+          "content_sha256": "1beb56201ed2f313dc06676d5b6810b47311b6469afdc1fe7cdeb8c68e01e285",
+          "units": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s66_c1",
+          "content_sha256": "25a1700ae3d9e363a7b814ffcf59967313215d3112ce0978e21ff9ca477f5317",
+          "units": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p15_s74_c1",
+          "content_sha256": "b4ba4d1c438cfe230e593bdf225a0dc77ef20b18be84bafd949cb55ca74996b5",
+          "units": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2_p2_s16_c1",
+          "content_sha256": "814800702a144a46b6c0dbc3d45b96fe84e7291b48a4f5975b3113189d560d49",
+          "units": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8_p13_s67_c1",
+          "content_sha256": "673e74bb002068e84c463218014cc2d70cf7831c778d1976df42658dd7860420",
+          "units": []
+        }
+      ],
+      "review": "The only UEL chunk is graduation conditions; remaining NTU grade/procedure records do not supply UEL PLO06.",
+      "complete_by_rank": null
+    }
+  ],
+  "metrics": {
+    "turns": 100,
+    "answer_accuracy": {
+      "correct": 22,
+      "total": 100,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 22.0
+    },
+    "recall_at_k": {
+      "1": {
+        "correct": 22,
+        "total": 95,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 23.157894736842106
+      },
+      "3": {
+        "correct": 34,
+        "total": 95,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 35.78947368421053
+      },
+      "5": {
+        "correct": 35,
+        "total": 95,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 36.8421052631579
+      }
+    },
+    "conditional_generation_accuracy": {
+      "correct": 19,
+      "total": 35,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 54.285714285714285
+    },
+    "conditional_retrieval_unknown": 0,
+    "semantic_citation_precision": {
+      "correct": 29,
+      "total": 29,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 100.0
+    },
+    "complete_cited_answer_coverage": {
+      "correct": 20,
+      "total": 95,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 21.05263157894737
+    },
+    "false_rejection_rate": {
+      "correct": 71,
+      "total": 95,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 74.73684210526316
+    },
+    "latency": {
+      "observed": 100,
+      "missing": 0,
+      "p50_seconds": 7.2898184999994555,
+      "p95_seconds": 26.429131900000357,
+      "method": "nearest_rank_all_observed_attempts",
+      "status": "VERIFIED"
+    },
+    "group_accuracy": {
+      "ABS": {
+        "correct": 2,
+        "total": 5,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 40.0
+      },
+      "CROSS": {
+        "correct": 1,
+        "total": 10,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 10.0
+      },
+      "CTX": {
+        "correct": 0,
+        "total": 20,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 0.0
+      },
+      "FACT": {
+        "correct": 8,
+        "total": 20,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 40.0
+      },
+      "NAT": {
+        "correct": 8,
+        "total": 15,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 53.333333333333336
+      },
+      "OCR": {
+        "correct": 2,
+        "total": 15,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 13.333333333333334
+      },
+      "REA": {
+        "correct": 1,
+        "total": 10,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 10.0
+      },
+      "ROB": {
+        "correct": 0,
+        "total": 5,
+        "unknown": 0,
+        "status": "VERIFIED",
+        "percent": 0.0
+      }
+    },
+    "whole_multiturn_accuracy": {
+      "correct": 0,
+      "total": 5,
+      "unknown": 0,
+      "status": "VERIFIED",
+      "percent": 0.0
+    },
+    "multiturn_sessions": {
+      "DEV-C1": false,
+      "DEV-C2": false,
+      "DEV-C3": false,
+      "DEV-C4": false,
+      "DEV-C5": false
+    },
+    "hallucination": {
+      "count": 0,
+      "unknown": 100,
+      "status": "NOT_VERIFIED"
+    },
+    "critical_hallucination": {
+      "count": 0,
+      "unknown": 100,
+      "status": "NOT_VERIFIED"
+    }
+  },
+  "still_unmeasured": [
+    "Per-source/fact detailed coverage",
+    "MRR/nDCG on ablation union pool",
+    "Independent holdout",
+    "Post-fix full accuracy",
+    "Hallucination audit"
+  ]
+}

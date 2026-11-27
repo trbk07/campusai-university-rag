@@ -1,0 +1,37 @@
+{
+  "kind": "OFFLINE_SCORING_OF_ONE_FROZEN_BASELINE_CANDIDATE",
+  "production_commit": "ab199ca3ba97d6f0c66b2d9077d55d9577635fcc",
+  "turns": 100,
+  "answerable_turns": 95,
+  "answers_pass": 22,
+  "answers_fail": 78,
+  "complete_top5": 35,
+  "raw_local_trace_sha256": "66bd881b29c74019c7257c9412471ba19101bcc013ad25f7aa8b18db3c56217b",
+  "reviewed_csv_sha256": "daaa88f3b805f73400a58e42f09c10c5af5e1f0bb5f9db492b1ce3b100d3099f",
+  "metrics_sha256": "051243272c02f572421c4faa063272dae4878a29aca26a12631e30cfbc431a55",
+  "source_judgments_sha256": "6da544d2fa4bedeaa9f97a32eb17222fd74caf761f458805ec612c4a51f8d4ad",
+  "citation_judgments_sha256": "3df30371673b5d8d7fba47fb32eee4c2d4509eef5a97682b9139876d3dd4cb88",
+  "per_source_judgments_sha256": "5aa28a453e751f0f0e2d4bd5bf838d3a3d05fa8f2aca5cd99946f194db6ed99f",
+  "public_raw_archive_sha256": "edce0407006d0b804ea5b7479d468d0bced06477a06044f861af3a7b6f98d23f",
+  "predictions_changed": false,
+  "gold_changed": false,
+  "provider_calls": 0,
+  "failure_final_status_counts": {
+    "unsupported_claim": 11,
+    "ambiguous_question": 24,
+    "published_incomplete_or_wrong": 4,
+    "invalid_citation": 3,
+    "page_scope_unavailable": 22,
+    "page_count": 1,
+    "contradicted_claim": 1,
+    "provider_abstention": 12
+  },
+  "limitations": [
+    "Original/public first-pass CSV and partial-review snapshots are historical. This compact reviewed CSV links the same original raw archive.",
+    "Continuation-row source-fact recall is verified against original table columns and programme scope, not claimed to prove complete packed-context headers.",
+    "D047 remains FAIL/GOLD_REVIEW. High precision among emitted citations does not imply high complete-answer coverage.",
+    "MRR/nDCG, ablations, detailed per-fact coverage and independent holdout remain unmeasured. No post-fix full accuracy."
+  ],
+  "judgments_sha256": "f5b1a3d72f7da191533a82bcca2c75cbf26a41843f20c2467a99645afe9a9c54",
+  "scorer_source_sha256": "2c232ab96282638ccb433cf03466426abe2547b57da7cfb464b4c5bbb37d3e00"
+}

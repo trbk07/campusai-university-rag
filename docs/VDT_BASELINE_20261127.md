@@ -12,35 +12,44 @@ achieved, and this bank cannot be compared directly with earlier banks.
 | False rejection or unusable answer, answerable turns |71/95=74.74%|
 | Whole multi-turn scenarios |0/5|
 | HTTP latency p50 / nearest-rank p95 |7.290s /26.429s|
-| Recall@1/@3/@5, conditional generation |NOT VERIFIED; source relevance review pending|
-| Citation Accuracy, hallucination |NOT VERIFIED; independent source audit pending|
+| Source-fact Recall@1 /@3 /@5, strict all sources |22/95=23.16% /34/95=35.79% /35/95=36.84%|
+| Conditional final accuracy given complete top5 source facts |19/35=54.29%|
+| Semantic precision of emitted citations |29/29=100%|
+| Complete cited-answer coverage, answerable turns |20/95=21.05%|
+| Hallucination / critical hallucination |NOT VERIFIED; separate audit pending|
 | MRR, nDCG and ablations |PENDING|
 
 FACT8/20, OCR2/15, NAT8/15, REA1/10, CROSS1/10, CTX0/20, ABS2/5, ROB0/5.
 Latency includes failed HTTP attempts but excludes between-turn provider
 cooldowns; browser visible-answer p95 was not separately measured.
 
-Source review has now covered47 of the50 answerable ranked requests, in
-addition to45 verified early returns without content retrieval.32 turns have
-complete source witnesses in actual top5. Three continuation/plan-scope cases
-remain unresolved: D039, D043 and D077. The strict Recall@5 count is therefore
-bounded by32..35 out of95 answerable turns, **not a finalized score**. Among
-the32 currently established eligible turns,18 finals pass; that56.25% is only
-a known subset and is not the complete conditional generation metric. The
-[partial relevance judgments](../benchmarks/vdt/results/baseline-answer-review/source-relevance-partial.json)
-bind actual ordered chunk IDs and content hashes. Per-source/fact metrics,
-citation judgments and ablations remain incomplete.
+Source review covers all50 answerable ranked requests plus45 verified early
+returns without content retrieval. The35 complete top5 source witnesses are
+judged from actual ordered chunks, not final citations or historical arrays.
+Continuation rows are checked against original table columns and programme
+scope. Source-fact recall does not assert that continuation headers or all
+conditions were preserved in packed context. The three previously pending
+cases are adjudicated with original-page evidence in the
+[reviewed relevance judgments](../benchmarks/vdt/results/baseline-answer-review/source-relevance-reviewed.json).
+The earlier partial file is retained as review history.
 
-Source review has now covered47 of the50 answerable ranked requests, in
-addition to45 verified early returns without content retrieval.32 turns have
-complete source witnesses in actual top5. Three continuation/plan-scope cases
-remain unresolved: D039, D043 and D077. The strict Recall@5 count is therefore
-bounded by32..35 out of95 answerable turns, **not a finalized score**. Among
-the32 currently established eligible turns,18 finals pass; that56.25% is only
-a known subset and is not the complete conditional generation metric. The
-[partial relevance judgments](../benchmarks/vdt/results/baseline-answer-review/source-relevance-partial.json)
-bind actual ordered chunk IDs and content hashes. Per-source/fact metrics,
-citation judgments and ablations remain incomplete.
+[Per-question/source Recall@5](../benchmarks/vdt/results/baseline-answer-review/per-source-recall.json)
+is43/105=40.95%: NTU23/60=38.33%, UEL20/45=44.44%. A question/source pair counts
+only when that source's required premises are present; a document hit alone
+is insufficient. The [citation review](../benchmarks/vdt/results/baseline-answer-review/citation-review.json)
+checks all29 emitted citations against original sources. Their100% precision
+coexists with only21.05% complete cited-answer coverage. It is not a95% answer
+accuracy or independent acceptance result. Page ranges are retained; the
+precision of the first-page viewer link is not scored separately. Review was
+performed by Codex; no separate human reviewer is claimed.
+
+The weakest observed path is before generation:45/95 answerable questions stop
+before content retrieval, and another15/50 searched questions lack complete
+top5 source facts. Of the35 with complete top5 facts,16 finals still fail:
+7provider abstentions,3invalid-citation rejections,2unsupported-claim rejections
+and4incomplete or wrong answers. D001 has a verified false rejection; the
+correctness of other discarded drafts and exact inner predicates require
+further diagnosis. These counts do not establish a model-only reasoning score.
 
 All100 turns remain counted, including12 provider abstentions. D047 is flagged
 GOLD_REVIEW and stays FAIL: the PDF has a three-working-day faculty procedure
@@ -85,7 +94,7 @@ one-turn development diagnostic, not independent acceptance.
 
 The [bank](../benchmarks/vdt/README.md), [source pins](../benchmarks/vdt/source_manifest.json),
 [hash commitment](../benchmarks/vdt/bank_manifest.json),
-[100-row outputs](../benchmarks/vdt/results/baseline-answer-review/results.csv)
+[100-row reviewed outputs](../benchmarks/vdt/results/baseline-answer-review/results-reviewed.csv)
 and [raw trace archive](../benchmarks/vdt/results/baseline-answer-review/trace.jsonl.gz)
 are separate from inference. The trace preserves actual ranked pre-generation
 events, prompts, contexts, drafts, validation, finals and timing. Publication
@@ -101,8 +110,8 @@ but ends before the final answer; the actual final screenshot is shown above.
 Future collection now holds the final screen before closing video. Old footage
 was not reconstructed. Videos stay local, ignored by Git, until owner review.
 
-Next: finish source-relevance/citation review and ablations; repair verified
-grounding/alias/packing/completeness causes; then freeze and independently test
+Next: finish detailed per-fact judgments and ablations; repair verified
+routing/retrieval/grounding/packing/completeness causes; then freeze and independently test
 the final candidate. No post-fix100-turn score or95% claim is made here.
 
 Follow-up: [source-proved issue-month repair](VDT_ISSUE_MONTH_SCOPE_20261127.md)
@@ -110,3 +119,11 @@ retains the frozen correct D001 draft offline. Two separate new web failures
 expose context-reference and retrieval problems before that predicate; both
 remain counted in their diagnostic report. Routing commit `aadf51ac` passed
 all six [CI jobs](https://github.com/trbk07/campusai-university-rag/actions/runs/45979285677).
+
+Offline scoring can be reproduced without app requests or a provider using
+`scripts.evaluation.score_saved_bank` with the stored trace, questions, offline
+gold and published manual judgments. See the [benchmark instructions](../benchmarks/vdt/README.md).
+The scorer rejects changed questions/sessions, rank-order mismatches, missing
+rank observations and citation-count mismatches. A separate offline process
+reproduced the metrics from the public archive; this is not an independent
+holdout or independent semantic review.
