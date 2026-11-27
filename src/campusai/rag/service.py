@@ -52,7 +52,8 @@ def choose_query_mode(question: str, *, reranker_available: bool) -> str:
 
 def retrieval_query(question: str, *, documents=()) -> str:
     """Prefer an explicit topic anchor while retaining page/scope markers."""
-    raw = str(question).strip()
+    from .query_presentation import retrieval_topic_view
+    raw = retrieval_topic_view(str(question).strip())
     if documents:
         from ..retrieval.source_scope import source_filename_references
         references,_unknown=source_filename_references(raw,documents)

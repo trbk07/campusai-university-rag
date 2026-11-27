@@ -1,0 +1,13 @@
+{
+  "kind": "SAVED_RESULTS_PUBLICATION_WITH_IDENTIFIER_REDACTIONS",
+  "turns": 1,
+  "original_trace_sha256": "e1a8324f222fb7114125ff734cd8d5a29e89389c80b42468b965d09f46a080e3",
+  "original_csv_sha256": "96a68562f2070adddd38d24c18c40d3eb689bffb7cea82ecdb60ac4e413aeb31",
+  "public_trace_sha256": "94b158ae2bfe44aa0a2c2eb3aa63d805e4b60c90e00b8dbe4bfe0e5784062096",
+  "public_csv_sha256": "96a68562f2070adddd38d24c18c40d3eb689bffb7cea82ecdb60ac4e413aeb31",
+  "original_files_changed": false,
+  "model_calls": 0,
+  "redactions": [],
+  "policy": "Conservatively redact9-13 digit numeric identifiers and text/table metadata containing identity-document fields; retain numeric telemetry and provenance hashes. Original source-bound traces remain local.",
+  "grading": "Publication is not an automatic quality judgment. Preserve unresolved labels."
+}

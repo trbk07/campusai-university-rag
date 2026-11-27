@@ -1,0 +1,59 @@
+{
+  "kind": "FRESH_NATIVE_QUERY_PROJECTION_COMPONENT_NOT_FULL_ACCURACY",
+  "passed": 1,
+  "failed": 0,
+  "latency_seconds": 3.574868300000162,
+  "complete_source_rank": 1,
+  "citation_physical_page": 4,
+  "original_output_directive_in_actual_generation": true,
+  "projection_event": {
+    "event": "retrieval_topic_projection",
+    "monotonic_ns": 7068064592800,
+    "question": "Quy chế TRUONG ĐẠI HỌC NHA TRANG ghi thời gian học tập chuẩn toàn khóa của chương trình kỹ sư là bao lâu? Hãy trả lời ngắn gọn, đừng liệt kê tên giảng viên.",
+    "retrieval_topic": "Quy chế TRUONG ĐẠI HỌC NHA TRANG ghi thời gian học tập chuẩn toàn khóa của chương trình kỹ sư là bao lâu?"
+  },
+  "stages_ms": {
+    "routing": 0.00399999953515362,
+    "corpus_identity": 5.479100000229664,
+    "source_table_lookup": 6.0222000001886045,
+    "retrieval": 236.50120000002062,
+    "table_geometry_binding": 0.4859000000578817,
+    "citation_page_binding": 1.781200000550598,
+    "provider_inference_attempt_project.GEMINI_API_KEY_4": 0.0,
+    "provider_inference": 1504.6171000003596,
+    "provider_inference_success": 0.0,
+    "provider_inference_project.GEMINI_API_KEY_4": 0.0,
+    "provider_model.gemini-3.5-flash-lite": 0.0,
+    "llm": 1519.5712000004278,
+    "citation_validation": 89.39530000043305,
+    "grounding": 1689.9138999997376,
+    "serialization": 0.06070000017643906
+  },
+  "baseline_regressions": {
+    "failed": 3,
+    "passed": 11
+  },
+  "final_focused_passed": 46,
+  "final_maintained_passed": 3360,
+  "original_saved_baseline_queries_unchanged": 100,
+  "wheel": {
+    "status": "PASS",
+    "new_helper_and_service_exact": true,
+    "bundled_ui": true,
+    "private_artifacts_packaged": false,
+    "wheel_sha256": "773cbff9a7924e7bd0c51271df512591a1e42c5498c254e582e58d59f1e18251"
+  },
+  "video": {
+    "bytes": 611641,
+    "sha256": "a1af310c896eeb02fd498fae9b5baee37b99b04cc42f20abe789ad075176bc44",
+    "encoded_frames": 33,
+    "decoded_frames": 33,
+    "elapsed_seconds": 6.538232099999732,
+    "error": null,
+    "final_frame_visually_verified": true,
+    "retained_locally": true
+  },
+  "source_alias_resolution": "OPEN",
+  "full_postfix_accuracy": "NOT_MEASURED",
+  "holdout": "UNOPENED"
+}
