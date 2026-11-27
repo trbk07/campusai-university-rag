@@ -179,6 +179,8 @@ def projection_quote(content,texts,question):
     from .headed_record_rows import quote as record_quote
     record=record_quote(data,texts,question)
     if record is not None:return True,record
+    from .headed_record_rows import identified
+    if any(identified(data,text) for text in texts):return True,None
     proofs=[_project(data,text,question) for text in texts]
     if not any(p is not None for p in proofs):
         return False,None

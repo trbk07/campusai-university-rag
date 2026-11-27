@@ -20,6 +20,12 @@ and representative quality evaluation remain in progress. See the
 [quality overview](docs/PROJECT_OVERVIEW.md) and [roadmap](plan.md) for measured
 results, limitations, and remaining work.
 
+The [VDT evaluation](docs/VDT_EVALUATION_PLAN.md) is being prepared with a planned
+160-question development/holdout split and retrieval/grounding ablations.
+[Benchmark preparation](benchmarks/vdt/README.md) currently contains20 draft
+development questions with source bindings, pending review. No VDT baseline or
+95% acceptance result has been measured.
+
 [Web demo](#using-the-web-app) · [Capabilities](#capabilities) · [Quick start](#quick-start-windows) ·
 [Architecture](#how-it-works) · [Docker](#docker) ·
 [Development](#development) · [Documentation](#documentation)

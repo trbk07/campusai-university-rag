@@ -1,0 +1,45 @@
+{
+  "status": "BYTES_PINNED_QUESTIONS_NOT_AUTHORED",
+  "sources": [
+    {
+      "id": "uel-information-systems-2025",
+      "university": "University of Economics and Law",
+      "split": "development",
+      "filename": "uel-information-systems-2025.pdf",
+      "url": "https://is.uel.edu.vn/Resources/Docs/SubDomain/is/academy/09.25/CT%C4%90T_HTTT_%C4%90H_2025.pdf",
+      "sha256": "e5bd268ff1db37d17c41f5e8bd848a9b7ee1788ff9a99df05826658882d472f2",
+      "pages": 109,
+      "native_text_pages": 106
+    },
+    {
+      "id": "ntu-academic-rules-2025",
+      "university": "Nha Trang University",
+      "split": "development",
+      "filename": "ntu-academic-rules-2025.pdf",
+      "url": "https://trungtamdtbd.ntu.edu.vn/uploads/40/files/Quy%20%C4%91%E1%BB%8Bnh%20%C4%91%C3%A0o%20t%E1%BA%A1o%20NTU/259-Quyet%20dinh%201052%20%2817-7-2025%29%20ban%20hanh%20quy%20che%20dao%20tao%20trinh%20do%20dai%20hoc%20cua%20Truong%20DHNT.pdf",
+      "sha256": "21efd7fa7b5e72892b39b2ef419e3d58c8b19cf2467225566381827c6a7f69e8",
+      "pages": 30,
+      "native_text_pages": 0
+    },
+    {
+      "id": "tlu-academic-rules-2025",
+      "university": "Thuyloi University",
+      "split": "holdout",
+      "filename": "tlu-academic-rules-2025.pdf",
+      "url": "https://cms.tlu.edu.vn/wp-content/uploads/2026/10/5341-6338_1.3326QD-DHTL_QCDT_DaiHoc.pdf",
+      "sha256": "4829a6ce29512be68195e3563e9eac22416bc56bfaade1df11e95aaf529561ec",
+      "pages": 24,
+      "native_text_pages": 0
+    },
+    {
+      "id": "ueb-troy-handbook-2024",
+      "university": "VNU University of Economics and Business",
+      "split": "holdout",
+      "filename": "ueb-troy-handbook-2024.pdf",
+      "url": "https://site.ueb.edu.vn/Uploads/Article/tungndx/2024_9/files/2024_09_11_%20STUDENT%20HANDBOOK%202024-2025_BSBA%20TROY%20%28updated%29.pdf",
+      "sha256": "be767a30f4c7568dad385230b6711bfc2b26186b228d9f5df5d04478c9a73dac",
+      "pages": 37,
+      "native_text_pages": 36
+    }
+  ]
+}

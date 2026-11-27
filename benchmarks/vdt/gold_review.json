@@ -1,0 +1,14 @@
+{
+  "status": "PRE_FREEZE_REVIEW_NOT_MODEL_SCORING",
+  "model_predictions_seen": 0,
+  "items": [
+    {
+      "id": "D013",
+      "status": "GOLD_REVIEW",
+      "reason": "The original condition prints two separate negations joined by 'hoặc'. The draft reference answer does not preserve the second negation explicitly. Resolve the wording from physical page5 before freezing or scoring; do not treat this draft as verified gold.",
+      "original_draft_retained": true
+    }
+  ],
+  "all_rows_visual_review": "PENDING",
+  "benchmark_frozen": false
+}

@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--trace',type=Path,required=True)
     parser.add_argument('--case-id',action='append',required=True)
     parser.add_argument('--source-root',type=Path)
+    parser.add_argument('--first-draft-only',action='store_true')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     if args.source_root:sys.path.insert(0,str(args.source_root.resolve()/'src'))
@@ -52,7 +53,7 @@ def main():
 
         provider=SavedPayload();events=[];attempts=[]
         generator=GroundedAnswerGenerator(provider,max_context_chars=8000,balanced_context=True,
-            source_citations=True,compact_citation_ids=True,repair_invalid_answers=True,
+            source_citations=True,compact_citation_ids=True,repair_invalid_answers=not args.first_draft_only,
             diagnostic_hook=attempts.append)
         unassigned=bool((record['trace'].get('context_resolution') or {}).get('source_choice_required'))
         with source_options() if unassigned else nullcontext():
@@ -63,7 +64,7 @@ def main():
             prompt_matches_native=provider.prompt_matches,answer=answer.to_dict(),events=events,attempts=attempts))
     assert {r['case_id'] for r in diagnostics}==set(args.case_id)
     packet=dict(kind='SAVED_PAYLOAD_COMPONENT_REPLAY_NOT_NATIVE_ANSWER_ACCURACY',
-        live_provider_calls=0,policy=GROUNDING_POLICY_VERSION,
+        live_provider_calls=0,first_draft_only=args.first_draft_only,policy=GROUNDING_POLICY_VERSION,
         trace_sha256=hashlib.sha256(args.trace.read_bytes()).hexdigest(),diagnostics=diagnostics)
     (out/'replay.json').write_text(json.dumps(packet,ensure_ascii=False,indent=2)+'\n','utf-8')
     print(json.dumps(dict(policy=GROUNDING_POLICY_VERSION,live_provider_calls=0,
