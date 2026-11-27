@@ -20,6 +20,28 @@ FACT8/20, OCR2/15, NAT8/15, REA1/10, CROSS1/10, CTX0/20, ABS2/5, ROB0/5.
 Latency includes failed HTTP attempts but excludes between-turn provider
 cooldowns; browser visible-answer p95 was not separately measured.
 
+Source review has now covered47 of the50 answerable ranked requests, in
+addition to45 verified early returns without content retrieval.32 turns have
+complete source witnesses in actual top5. Three continuation/plan-scope cases
+remain unresolved: D039, D043 and D077. The strict Recall@5 count is therefore
+bounded by32..35 out of95 answerable turns, **not a finalized score**. Among
+the32 currently established eligible turns,18 finals pass; that56.25% is only
+a known subset and is not the complete conditional generation metric. The
+[partial relevance judgments](../benchmarks/vdt/results/baseline-answer-review/source-relevance-partial.json)
+bind actual ordered chunk IDs and content hashes. Per-source/fact metrics,
+citation judgments and ablations remain incomplete.
+
+Source review has now covered47 of the50 answerable ranked requests, in
+addition to45 verified early returns without content retrieval.32 turns have
+complete source witnesses in actual top5. Three continuation/plan-scope cases
+remain unresolved: D039, D043 and D077. The strict Recall@5 count is therefore
+bounded by32..35 out of95 answerable turns, **not a finalized score**. Among
+the32 currently established eligible turns,18 finals pass; that56.25% is only
+a known subset and is not the complete conditional generation metric. The
+[partial relevance judgments](../benchmarks/vdt/results/baseline-answer-review/source-relevance-partial.json)
+bind actual ordered chunk IDs and content hashes. Per-source/fact metrics,
+citation judgments and ablations remain incomplete.
+
 All100 turns remain counted, including12 provider abstentions. D047 is flagged
 GOLD_REVIEW and stays FAIL: the PDF has a three-working-day faculty procedure
 and a separate one-week illness provision. The latter was cited, while the

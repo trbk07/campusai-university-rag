@@ -76,3 +76,12 @@ def test_string_judgments_cannot_be_counted_as_verified_non_failures():
     record=row('malformed',True);record['refused_or_unusable']='N'
     with pytest.raises(ValueError,match='review_judgment_must_be_boolean_or_unknown'):
         summarize([record])
+
+
+def test_unknown_retrieval_membership_prevents_a_verified_conditional_score():
+    rows=[row('known',True),row('unknown',False)]
+    rows[1]['retrieval_verified']=False
+    result=summarize(rows)
+    assert result['conditional_generation_accuracy']['status']=='NOT_VERIFIED'
+    assert result['conditional_generation_accuracy']['percent'] is None
+    assert result['conditional_generation_accuracy']['known_eligible_subset']['percent']==100

@@ -50,6 +50,9 @@ def summarize(rows):
             len(answerable),len(answerable)-len(known))
     recalled=[r for r in known if complete_recall(r['required_units'],r['ranked_support'],5)]
     conditional=answers(recalled) if recalled else proportion(0,0)
+    if len(known)!=len(answerable):
+        conditional=dict(status='NOT_VERIFIED',percent=None,
+            eligibility_unknown=len(answerable)-len(known),known_eligible_subset=conditional)
     citation_values=[c['correct'] for r in rows for c in r['citations']]
     if any(v is not None and type(v) is not bool for v in citation_values):raise ValueError('citation_grade_must_be_boolean_or_unknown')
     citations=proportion(sum(v is True for v in citation_values),len(citation_values),sum(v is None for v in citation_values))
