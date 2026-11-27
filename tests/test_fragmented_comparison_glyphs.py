@@ -82,6 +82,7 @@ def test_previous_current_producer_ledger_is_readable_but_not_current():
     from campusai.ingestion.background import state
     options=state.normalize_options(dict(enable_ocr=True,ocr_backend='tesseract'))
     previous=state._producer_identity('e'*64,options,current=True,
+        chunker_version='structure-v14-indexed-table-rows',
         render_policy='gray-small-print-grade-cells-v7')
     assert previous!=state.job_identity('e'*64,options)
     assert previous in state.accepted_job_identities('e'*64,options)

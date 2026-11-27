@@ -42,3 +42,19 @@ def test_document_identity_question_can_still_use_its_process_header():
     result=generate(HEADER,'PR.ADMIN.42','Mã hiệu: PR.ADMIN.42',
         question='Quy trình này có mã hiệu nào?',answer='Quy trình có mã hiệu là PR.ADMIN.42.')
     assert not result.abstained
+
+
+@pytest.mark.parametrize('owner',['Biên bản kiểm kê thiết bị','Sổ theo dõi thiết bị'])
+def test_wrapped_register_or_record_owner_has_its_own_following_literal_identifier(owner):
+    row=owner+'\n'+FORM+'\n7 năm sau tốt nghiệp'
+    question='Chép mã biểu mẫu của '+owner.lower()+'.'
+    result=generate('DANH SÁCH BIỂU MẪU\n'+row,FORM,row,question=question,
+        answer=owner+' có mã biểu mẫu là '+FORM+'.')
+    assert not result.abstained
+
+
+@pytest.mark.parametrize('intervening',[OTHER,'QUY TRÌNH QUẢN LÝ'])
+def test_wrapped_identifier_never_borrows_a_previous_form_across_another_owner(intervening):
+    body=TARGET+'\n'+intervening+'\n'+FORM
+    result=generate(body,FORM,FORM)
+    assert result.abstained

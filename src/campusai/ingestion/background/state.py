@@ -100,6 +100,11 @@ def accepted_job_identities(digest, options):
         variants.append({k:v for k,v in options.items() if k not in {'ocr_backend','ocr_data_dir'}})
     identities = {function(digest,variant) for variant in variants
                   for function in (job_identity,legacy_job_identity)}
+    identities.update(_producer_identity(digest,variant,current=True,
+        chunker_version=version,
+        metadata_version='source-labelled-v6-wrapped-issuer',
+        render_policy='gray-small-print-grade-cells-relations-v8') for variant in variants
+        for version in ('structure-v14-indexed-table-rows','structure-v15-identifier-values'))
     # Exact pre-numbered-institution producer used scalar grade-label review.
     # Read its ledger rows unchanged; new work still uses job_identity above.
     if options.get('enable_ocr') and options.get('ocr_backend')=='tesseract':

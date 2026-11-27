@@ -10,10 +10,11 @@ from typing import Any
 from ..schemas import Chunk
 from .table_rows import indexed_numeric_row, numeric_table_lines
 
-CHUNKER_VERSION = "structure-v14-indexed-table-rows"
+CHUNKER_VERSION = "structure-v16-duration-values"
 _MAX_CHARS = 2400
 _OVERLAP_CHARS = 240
 _NUMBERED_HEADING = re.compile(r"^(?:\d+(?:\.\d+){0,4}|[IVXLC]+)[.)]?\s+\S+")
+_DURATION_VALUE = re.compile(r'^\d+(?:[.,]\d+)?\s+(?:năm|nam|tháng|thang|tuần|tuan|ngày|ngay|years?|months?|weeks?|days?)\b[^\n:;.!?]{0,100}$',re.I)
 _SENTENCE_SPLIT = re.compile(r"\n{2,}|(?<=[.!?])\s+(?=[A-ZÀ-ỸĐ])")
 _ARTICLE_HEADING = re.compile(r"^(?:điều|article|chương|chapter|mục|section)\s+[\w.-]+(?:\s*[:.-].*)?$", re.IGNORECASE)
 _CLOCK = r'(?:[01]?\d|2[0-3]):[0-5]\d'
@@ -111,6 +112,10 @@ def _looks_like_heading(line: str, layout: dict[str, Any] | None = None) -> tupl
     # of a section boundary. Keep spaced codes and dotted namespaces intact.
     if re.fullmatch(r'(?:(?:[A-Z]{2,5})\.)?[A-Z]{2,5}\s*\d{3,5}[A-Z]?',stripped,re.I):
         return False,0,''
+    if (re.fullmatch(r'[^\W\d_]\w*(?:[./_-]\w+)+',stripped)
+            and any(char.isdigit() for char in stripped)):
+        return False,0,''
+    if _DURATION_VALUE.fullmatch(stripped):return False,0,''
     # A standalone credit quantity belongs to the preceding label, even when
     # bold or printed in a larger font. Treating it as a numbered heading
     # attaches that value to the next curriculum block instead.
@@ -256,6 +261,7 @@ def _sectionize(pages: list[dict[str, Any]], *, page_spans=None) -> tuple[list[t
                 len(continuation.split()) <= 2 and not continuation.endswith((".", ";", ","))
             )
             if (numbered and position not in numeric_table_indexes and position+1 not in numeric_table_indexes
+                    and not _DURATION_VALUE.fullmatch(first)
                     and not _NUMBERED_HEADING.match(continuation) and not _ARTICLE_HEADING.match(continuation)
                     and not _CLOCK_ROW.fullmatch(first) and len(first.split()) <= 5
                     and len(continuation.split()) <= 8 and continuation_is_title):

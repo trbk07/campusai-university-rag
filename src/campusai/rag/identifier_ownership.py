@@ -3,7 +3,7 @@ from .course_credits import folded
 
 
 _CODE=re.compile(r'(?<!\w)(?:[a-z][a-z0-9]*(?:[./_-][a-z0-9]+)+|[a-z]{2,}\d{2,})(?!\w)')
-_ENTITY=re.compile(r'\b(?:phieu|don)\b')
+_ENTITY=re.compile(r'\b(?:phieu|don|bien ban|so theo doi)\b')
 
 
 def _codes(text):
@@ -15,7 +15,7 @@ def _targets(text):
     positions=list(_ENTITY.finditer(text));names=[]
     for i,position in enumerate(positions):
         end=positions[i+1].start() if i+1<len(positions) else len(text)
-        name=re.split(r'\b(?:co ma|mang ma|ma bieu mau|ma hieu|la gi|nao)\b|[?:;.!]',text[position.start():end],maxsplit=1)[0]
+        name=re.split(r'\b(?:co ma|mang ma|ma bieu mau|ma hieu|la gi|nao|va thoi gian)\b|[?:;.!]',text[position.start():end],maxsplit=1)[0]
         name=re.sub(r'\s+va\s*$','',name).strip()
         if 2<=len(name.split())<=30:names.append(name)
     return names
@@ -29,6 +29,9 @@ def _bound(code,target,text):
             if match[0]!=code:continue
             prefix=line[:match.start()]
             if re.search(r'\b(?:ma (?:hieu )?quy trinh|process code)\b',prefix):continue
+            if target and line==code and i>0:
+                preceding=' '.join(lines[max(0,i-3):i])
+                if preceding.endswith(target) and not any('quy trinh' in v for v in lines[i+1:i+3]):return True
             owner=prefix.rfind(target) if target else -1
             if owner>=0:
                 later=[m.start() for m in _ENTITY.finditer(prefix) if m.start()>owner]
