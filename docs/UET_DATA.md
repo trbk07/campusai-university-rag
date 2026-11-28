@@ -23,7 +23,7 @@ Tên website hiển thị năm 2026 cả trên một số bài cũ. Xác định
 | 2020 | [Phương thức và nguyên tắc xét tuyển](https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/phuong-thuc-tuyen-sinh-va-nguyen-tac-xet-tuyen-dh-chinh-quy-nam-2020-2/) | Điều kiện theo nhóm chương trình, thời hạn chứng chỉ và ngưỡng. |
 | 2020 | [Điểm chuẩn UET](https://uet.vnu.edu.vn/truong-dai-hoc-cong-nghe-cong-bo-diem-chuan-dai-hoc-chinh-quy-nam-2020/) | Điểm trúng tuyển theo kết quả thi THPT và hướng dẫn nhập học được liên kết. |
 | 2021 | [Đề án tuyển sinh](https://tuyensinh.uet.vnu.edu.vn/tra-cuu/de-an-tuyen-sinh-nam-2021/) | Điều kiện mùa 2021 và số liệu tham chiếu có năm áp dụng riêng. |
-| 2022 | [Đề án tuyển sinh](https://tuyensinh.uet.vnu.edu.vn/tra-cuu/de-an-tuyen-sinh-nam-2022/) | Học phí theo chương trình và năm học. |
+| 2022 | [Đề án tuyển sinh](https://tuyensinh.uet.vnu.edu.vn/tra-cuu/de-an-tuyen-sinh-nam-2022/) | Học phí theo chương trình và năm học. Bảng tổng kết có cột năm 2020 riêng, dùng để đối chiếu ảnh điểm chuẩn năm 2020. |
 | 2024 | [Đề án tuyển sinh](https://tuyensinh.uet.vnu.edu.vn/wp-content/images/QHI_De-an-TS-DHCQ-nam-2024.pdf) | Chỉ tiêu tuyển sinh và số đã nhập học được ghi ở các cột riêng. |
 | 2027 | [Định hướng HSA tại hội nghị ngày 31/07/2026](https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html) | ĐHQGHN xác nhận các nội dung về kỳ thi HSA 2027 đang được nghiên cứu và lấy ý kiến. Gắn với phạm vi kỳ thi HSA và trạng thái dự kiến. |
 
@@ -33,3 +33,7 @@ Tên website hiển thị năm 2026 cả trên một số bài cũ. Xác định
 
 - Quyết định 659/QĐ-ĐHCN có 11 trang vật lý. Cả 11 trang đọc được chữ gốc; bảng học phí ở trang 10–11 cần đối chiếu các ô gộp theo bố cục PDF. SHA-256 `f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b`.
 - Bảng HTML điểm trúng tuyển 2026 có 20 dòng chương trình và sáu cột. Bộ đọc giữ nhóm ngành gộp ba dòng và các ghi chú về tiêu chí phụ. Đã đối chiếu vị trí mã CN4 và giá trị 26,13 sau khi mở rộng ô gộp. SHA-256 `3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487`.
+- Đề án 2020 và thông báo điểm chuẩn 2020 đã có bản HTML gốc trong snapshot. Thông báo điểm chuẩn nhúng bảng dưới dạng ảnh. SHA-256 của đề án là `6b4cbe5f322d4d310820fb6eab9c86afbe58e41fe8943181d18f06868156eaa7`; của thông báo điểm chuẩn là `726cc468ac4f562300248e7bd68071117d142f285c4110c50a42be83797093a2`.
+- Đã đối chiếu trực tiếp 11 dòng trong [ảnh bảng thứ nhất](https://uet.vnu.edu.vn/wp-content/uploads/2020/10/cats-1.jpg) và [ảnh bảng chương trình chất lượng cao](https://uet.vnu.edu.vn/wp-content/uploads/2020/10/Dc-1.jpg). Dữ liệu đã chép và băm nguồn nằm trong `data/uet/review/2020-cutoff.json`, gồm mã nhóm ngành, điểm và điều kiện tiếng Anh khi được nêu.
+- Bảng 2 trong đề án 2022 có 17 cột sau khi mở rộng ô gộp. Đã kiểm riêng tiêu đề cột THPT của năm 2020 và 2021 cùng dòng CN1. SHA-256 của bản HTML là `d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe`.
+- Bản gốc bài ĐHQGHN về định hướng HSA 2027 đã lưu với SHA-256 `adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687`. Nguồn này chỉ hỗ trợ nội dung về kỳ thi HSA dự kiến.

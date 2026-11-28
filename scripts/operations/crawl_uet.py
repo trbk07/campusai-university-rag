@@ -31,6 +31,7 @@ AGENT = "CampusAI-UET"
 LIMIT = 32 * 1024 * 1024
 FILES = {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".png", ".jpg", ".jpeg", ".webp"}
 ARCHIVE = f"https://{MAIN}/category/tuyen-sinh/dai-hoc/"
+UET_IMAGE_CACHE = "2679558515.e.cdneverest.net"
 HISTORICAL_SEEDS = (
     f"https://{PORTAL}/uncategorized/de-an-tuyen-sinh-nam-2020/",
     f"https://{MAIN}/truong-dai-hoc-cong-nghe-cong-bo-diem-chuan-dai-hoc-chinh-quy-nam-2020/",
@@ -119,6 +120,10 @@ def links_from_html(raw, url, archive):
         target = urldefrag(
             urljoin(url, node.get("href") or node.get("src") or node.get("data"))
         ).url
+        target_parts = urlsplit(target)
+        if target_parts.netloc == UET_IMAGE_CACHE and target_parts.path.startswith("/uet.edu.vn/"):
+            upload_path = target_parts.path.removeprefix("/uet.edu.vn/")
+            target = f"https://{MAIN}/wp-content/uploads/{upload_path}"
         if not official_url(target):
             continue
         path = urlsplit(target).path

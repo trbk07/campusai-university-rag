@@ -34,13 +34,28 @@ def test_source_scope_allows_legacy_wp_article_and_specific_vnu_source():
     <div class="content-inside">
       <a href="/?p=123">Admissions archive</a>
       <a href="/attachment/notice/">File landing page</a>
+      <img src="https://2679558515.e.cdneverest.net/uet.edu.vn/2020/10/cats-1.jpg">
       <a href="https://example.org/private.pdf">External</a>
       <a href="/wp-json/?rest_route=secret">API</a>
     </div>
     """
-    assert links_from_html(raw, origin, False)[1] == [
+    assert set(links_from_html(raw, origin, False)[1]) == {
         f"https://{PORTAL}/?p=123",
         f"https://{PORTAL}/attachment/notice/",
-    ]
+        "https://uet.vnu.edu.vn/wp-content/uploads/2020/10/cats-1.jpg",
+    }
     assert official_url(HSA_OUTLOOK)
     assert not official_url("https://vnu.edu.vn/another-page")
+
+
+def test_mixed_year_table_keeps_year_and_method_headers_over_numeric_cells():
+    raw = b"""
+    <article><div class="article-body"><table>
+      <tr><td rowspan="2">Major</td><td colspan="2">2021</td><td colspan="2">2020</td></tr>
+      <tr><td>SAT</td><td>THPT</td><td>SAT</td><td>THPT</td></tr>
+      <tr><td>CN1</td><td>1440</td><td>28.75</td><td>1360</td><td>28.1</td></tr>
+    </table></div></article>
+    """
+    rows = table_grid(article_blocks(raw)[0].rows)
+    assert [row[2].text for row in rows] == ["2021", "THPT", "28.75"]
+    assert [row[4].text for row in rows] == ["2020", "THPT", "28.1"]

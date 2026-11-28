@@ -48,7 +48,8 @@ def table_grid(rows: tuple[tuple[TableCell, ...], ...]) -> tuple[tuple[TableCell
 
 def article_content(soup: BeautifulSoup) -> Tag | None:
     return (
-        soup.select_one(".content-inside, .entry-content, .post-content")
+        soup.select_one(".article-body")
+        or soup.select_one(".content-inside, .entry-content, .post-content")
         or soup.select_one("article, main")
     )
 
