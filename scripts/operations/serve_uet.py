@@ -1,0 +1,46 @@
+"""Run the read-only UET backend over the existing loopback server."""
+
+import argparse
+import os
+from pathlib import Path
+
+from campusai.deployment.local_server import make_local_server
+from campusai.llm.factory import create_llm
+from campusai.retrieval.bm25_index import BM25Index
+from campusai.retrieval.dense_index import DenseIndex
+from campusai.retrieval.model_runtime import retrieval_runtime
+from campusai.uet_web import make_uet_wsgi_app
+
+from .encoder_assets import configure_encoder, verify_encoder
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("index", type=Path)
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[2]
+    env = dict(os.environ)
+    env.setdefault("CAMPUSAI_MODEL_CACHE", str(root / "models"))
+    configure_encoder(root, env)
+    encoder = verify_encoder(env)
+    model = env["CAMPUSAI_DENSE_MODEL"]
+    revision = env["CAMPUSAI_DENSE_REVISION"]
+    bm25 = BM25Index.load(args.index / "bm25.json")
+    dense = DenseIndex.load(args.index / "dense.json", expected_model_name=model,
+                            expected_model_revision=revision)
+    retrieval_runtime().register_encoder_snapshot(
+        model, revision, encoder, env["CAMPUSAI_DENSE_MANIFEST_SHA256"]
+    )
+    llm = create_llm(root / "configs" / "free_llm.yaml")
+    try:
+        app = make_uet_wsgi_app(bm25, dense, llm)
+        with make_local_server("127.0.0.1", args.port, app) as server:
+            print(f"CampusAI UET listening on http://127.0.0.1:{args.port}", flush=True)
+            server.serve_forever()
+    finally:
+        llm.close()
+
+
+if __name__ == "__main__":
+    main()

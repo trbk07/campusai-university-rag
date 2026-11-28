@@ -18,4 +18,16 @@ The initial working-tree baseline passed 3,382 tests with `.venv/Scripts/python.
 
 Offline checks against the 170-record pilot exercised tuition for academic year 2026–2027, 2020 cutoffs, the provisional 2027 HSA outlook, a missing 2027 tuition source and an ambiguous multi-year cutoff request.
 
-`answer_uet` uses the existing structured LLM client to select evidence. The server validates the selection against the request-local IDs, renders the selected excerpts and derives citations from index metadata. Queries with an explicit programme code exclude rows for other codes on cutoff, threshold and tuition topics. The offline test exercises source binding, physical PDF pages, missing evidence and invalid selections using a test double. Live provider relevance, answer quality and integration into the web runtime remain unverified.
+`answer_uet` uses the existing structured LLM client to select evidence. The server validates the selection against the request-local IDs, renders the selected excerpts and derives citations from index metadata. Queries with an explicit programme code exclude rows for other codes on cutoff, threshold and tuition topics.
+
+## Read-only HTTP backend
+
+With the pinned encoder, a built UET index and the existing free-tier provider credential configured, start the local backend with:
+
+```powershell
+uv run --no-sync python -m scripts.operations.serve_uet data/uet/index-pilot-tuition
+```
+
+It exposes `GET /health`, `GET /ready` and `POST /api/query`. The query body accepts `question` and optional `admission_year`. The adapter bounds request size and concurrent queries and maps provider failures to public error codes. Requests to legacy document and metrics routes return 404.
+
+Offline WSGI tests exercised the citation response, request validation and route allowlist with a test provider. The command is a loopback backend. The UET frontend, live provider relevance and deployment controls still need verification.
