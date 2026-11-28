@@ -98,6 +98,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+crawl = [
+    { name = "beautifulsoup4" },
+]
 dev = [
     { name = "opencv-python" },
     { name = "pytest" },
@@ -131,6 +134,7 @@ pdf-repair = [
 
 [package.metadata]
 requires-dist = [
+    { name = "beautifulsoup4", marker = "extra == 'crawl'", specifier = ">=4.13,<5.0" },
     { name = "docling", marker = "extra == 'feasibility'", specifier = ">=2.0,<3.0" },
     { name = "fastembed", marker = "extra == 'feasibility'", specifier = ">=0.3,<1.0" },
     { name = "numpy", marker = "extra == 'ocr'", specifier = ">=2.0,<3.0" },
@@ -153,7 +157,7 @@ requires-dist = [
     { name = "torch", marker = "extra == 'feasibility'", specifier = ">=2.2,<3.0" },
     { name = "torch", marker = "extra == 'ocr-vietnamese'", specifier = ">=2.2,<3.0" },
 ]
-provides-extras = ["dev", "ocr", "ocr-vietnamese", "pdf-repair", "parquet", "feasibility"]
+provides-extras = ["crawl", "dev", "ocr", "ocr-vietnamese", "pdf-repair", "parquet", "feasibility"]
 
 [[package]]
 name = "certifi"
