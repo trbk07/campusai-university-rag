@@ -1,5 +1,18 @@
 {
-  "snapshot_id": "uet-index-pilot-2020-2027-procedures",
+  "snapshot_id": "uet-index-pilot-2020-2027-tuition",
+  "reviewed_tuition_tables": [
+    {
+      "file": "2026-admissions-659.pdf",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
+      "sha256": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b",
+      "year": 2026,
+      "academic_year": "2026-2027",
+      "groups": [
+        {"page": 10, "amount": "44.000.000", "codes": ["CN1", "CN2", "CN3", "CN4", "CN5", "CN6", "CN7", "CN8", "CN9", "CN13", "CN14", "CN15", "CN17", "CN10", "CN11"]},
+        {"page": 11, "amount": "38.000.000", "codes": ["CN12", "CN18", "CN19", "CN20", "CN21"]}
+      ]
+    }
+  ],
   "reviewed_image_tables": [
     {"file": "2020-cutoff.json", "sha256": "9f374cfa85bd5bcf87f80481e967a5818a19eb2a6f22fbc64ce7558f28106d98"}
   ],

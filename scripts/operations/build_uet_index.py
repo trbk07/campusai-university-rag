@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
+import pdfplumber
+
 from campusai.ingestion.uet_html import article_blocks, table_grid
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
@@ -21,6 +23,52 @@ IMAGE_COLUMNS = {
     "score_scale": "Thang điểm",
     "min_english_exam_score": "Điểm thi tiếng Anh tối thiểu",
 }
+
+
+def tuition_records(source, attachments_dir):
+    path = attachments_dir / source["file"]
+    url = source["url"]
+    digest = source["sha256"]
+    if not official_url(url) or sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError("Tuition source provenance mismatch")
+    items = []
+    academic_year = source["academic_year"]
+    with pdfplumber.open(path) as pdf:
+        for group in source["groups"]:
+            page = group["page"]
+            headers = ["STT", "Mã tuyển sinh", "Ngành/chương trình", f"Học phí năm học {academic_year}"]
+            tables = [
+                table for table in pdf.pages[page - 1].extract_tables()
+                if [" ".join((cell or "").split()) for cell in table[0]] == headers
+            ]
+            if len(tables) != 1:
+                raise ValueError(f"Expected one reviewed tuition table on page {page}")
+            rows = tables[0][1:]
+            if ([row[1] for row in rows] != group["codes"]
+                    or [row[3] for row in rows] != [group["amount"], *([None] * (len(rows) - 1))]):
+                raise ValueError(f"Reviewed merged tuition layout changed on page {page}")
+            for ordinal, code, programme, _ in rows:
+                items.append({
+                    "chunk_id": f"{digest}:tuition:{page}:{ordinal}",
+                    "doc_id": digest,
+                    "page": page,
+                    "content_type": "table_row",
+                    "heading_path": ["10.2. Học phí"],
+                    "content": (
+                        f"Mã tuyển sinh: {code} | Ngành/chương trình: {' '.join(programme.split())}"
+                        f" | Học phí năm học {academic_year}: {group['amount']} đồng"
+                    ),
+                    "metadata": {
+                        "canonical_url": url,
+                        "source_sha256": digest,
+                        "admission_year": source["year"],
+                        "academic_year": academic_year,
+                        "status": "official",
+                        "topic": "tuition",
+                        "row_index": int(ordinal),
+                    },
+                })
+    return items
 
 
 def image_table_records(review_path, attachment_dir, raw_dir, expected_hash):
@@ -147,6 +195,8 @@ def main():
         items.extend(image_table_records(
             args.review_dir / review["file"], args.attachments_dir, args.raw_dir, review["sha256"]
         ))
+    for source in manifest.get("reviewed_tuition_tables", []):
+        items.extend(tuition_records(source, args.attachments_dir))
     if len({item["chunk_id"] for item in items}) != len(items):
         raise ValueError("Duplicate evidence IDs")
     model_raw = args.model_manifest.read_bytes()
