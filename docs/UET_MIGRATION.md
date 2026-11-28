@@ -11,3 +11,9 @@ Commit `4eba88241c7fe4d2742d1c84d472ec0a3c59786c` identifies the legacy runtime 
 | `evaluation/`, `benchmarks/`, retained journals | Preserve historical evidence for reproducibility and question locks. Evaluate UET using its own question bank. |
 
 The initial working-tree baseline passed 3,382 tests with `.venv/Scripts/python.exe -m pytest -q tests -p no:cacheprovider --basetemp .tmp/pytest-uet-d1`. The secret scan passed. Those results describe the existing runtime. Source collection sent no inference requests.
+
+## Query scope
+
+`collect_uet_evidence` resolves the admissions year and topic before invoking BM25 and BGE-M3. A year in the question takes precedence over the UI selection. Tuition requests for an academic year such as 2026–2027 use its starting admissions year. Multiple independent years or ambiguous topics return a clarification status. The HSA outlook requires an explicit exam topic and 2027 scope.
+
+Offline checks against the 170-record pilot exercised tuition for academic year 2026–2027, 2020 cutoffs, the provisional 2027 HSA outlook, a missing 2027 tuition source and an ambiguous multi-year cutoff request. The evidence layer is ready for integration into the UET request path. The current web runtime still uses the legacy answer service.
