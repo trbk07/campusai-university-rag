@@ -1,0 +1,141 @@
+[
+  {
+    "id": "uet-diagnostic-01",
+    "question": "Điểm chuẩn THPT của chương trình Robot và Máy tính CN2 năm 2020 là bao nhiêu?",
+    "topic": "cutoff",
+    "year": 2020,
+    "required_evidence": [
+      {
+        "chunk_id": "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4:2020:2",
+        "span": "27.25"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-02",
+    "question": "Điểm trúng tuyển CN1 theo kết quả thi phổ thông năm 2021?",
+    "topic": "cutoff",
+    "year": 2021,
+    "required_evidence": [
+      {
+        "chunk_id": "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe:2021:27:3",
+        "span": "28.75"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-03",
+    "question": "Nam 2022 diem chuan CN8 theo SAT la bao nhieu?",
+    "topic": "cutoff",
+    "year": 2022,
+    "required_evidence": [
+      {
+        "chunk_id": "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:8",
+        "span": "SAT: 27.7"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-04",
+    "question": "Năm 2023 Trí tuệ nhân tạo của UET lấy điểm chuẩn THPT bao nhiêu?",
+    "topic": "cutoff",
+    "year": 2023,
+    "required_evidence": [
+      {
+        "chunk_id": "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:4",
+        "span": "27.2"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-05",
+    "question": "Tiêu chí phụ và điểm trúng tuyển của CN8 trong đợt 2026 là gì?",
+    "topic": "cutoff",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14",
+        "span": "NV<=1"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-06",
+    "question": "Học phí Khoa học máy tính năm học 2026–2027 theo thông báo tuyển sinh?",
+    "topic": "tuition",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:tuition:10:8",
+        "span": "44.000.000"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-07",
+    "question": "Cho em hỏi tiền học phí năm học 2026-2027 của ngành CN12.",
+    "topic": "tuition",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:tuition:11:16",
+        "span": "38.000.000"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-08",
+    "question": "Ngưỡng đầu vào CN1 kỳ tuyển sinh năm 2026 là mấy điểm?",
+    "topic": "entry_threshold",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:1",
+        "span": "Ngưỡng đầu vào: 24"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-09",
+    "question": "Em trúng tuyển bằng SAT năm 2026 thì hồ sơ nhập học cần nộp minh chứng nào?",
+    "topic": "enrolment",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+        "span": "Phiếu điểm SAT/HSA"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-10",
+    "question": "Trang nào để đăng ký hồ sơ xét tuyển UET năm 2026?",
+    "topic": "applications",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+        "span": "dkytuyensinh.uet.edu.vn"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-11",
+    "question": "ĐHQGHN đã chốt phương án tổ chức kỳ thi HSA 2027 chưa?",
+    "topic": "hsa_exam",
+    "year": 2027,
+    "required_evidence": [
+      {
+        "chunk_id": "adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687:2027:3:None",
+        "span": "chưa phải phương án chính thức"
+      }
+    ]
+  },
+  {
+    "id": "uet-diagnostic-12",
+    "question": "Học phí ngành CN12 trong mùa tuyển sinh 2027 là bao nhiêu?",
+    "topic": "tuition",
+    "year": 2027,
+    "required_evidence": []
+  }
+]

@@ -46,4 +46,6 @@ Offline checks with the pinned model retrieved the 2026 CN4 entry threshold, the
 
 The tuition check retrieved CN1 and CN12 in the top three for their respective queries, with VND 44,000,000 on page 10 and VND 38,000,000 on page 11. A tuition query scoped to the 2027 admissions cycle returned no records.
 
+The offline development diagnostic returned every required evidence row in the top five for 11 of 11 answerable turns and returned insufficient evidence on the 2027 tuition turn. The run used the serving retrieval path and made zero provider calls. [Diagnostic and reproduction command](../benchmarks/uet/README.md) · [Per-turn receipt](../evaluation/results/uet-pilot/retrieval-diagnostic.json)
+
 The application announcement gives two different closing years in its body. The index includes only the portal address, pending independent confirmation of the deadline. The release corpus still needs broader reviewed coverage for programmes, admissions methods, tuition and procedures. [University announcement](https://uet.vnu.edu.vn/mo-cong-dang-ky-ho-so-xet-tuyen-dai-hoc-chinh-quy-nam-2026/) · [Admissions portal announcement](https://tuyensinh.uet.vnu.edu.vn/ket-qua-xet-tuyen/dang-ky-xet-tuyen/thong-bao-thoi-gian-mo-cong-dang-ky-ho-so-xet-tuyen-dhcq-nam-2026/)
