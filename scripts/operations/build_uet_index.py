@@ -40,14 +40,22 @@ def records(sources, raw_dir):
             if block.rows:
                 grid = table_grid(block.rows)
                 headers = selection["columns"]
-                if list(headers) != [cell.text if cell else "" for cell in grid[0]]:
+                indexes = selection.get("column_indexes", list(range(len(grid[0]))))
+                header_row = selection.get("header_row", 0)
+                if headers != [grid[header_row][index].text for index in indexes]:
                     raise ValueError(f"Reviewed headers changed for {url}, block {block_number}")
+                for index in selection.get("season_columns", []):
+                    if grid[0][index].text != f"Năm {source['year']}":
+                        raise ValueError(f"Reviewed season changed for {url}, block {block_number}")
+                first_row = header_row + 1
+                excluded = set(selection.get("excluded_rows", []))
                 rows = [
                     (row_number, " | ".join(
-                        f"{label}: {cell.text}" for label, cell in zip(headers, row)
+                        f"{label}: {cell.text}" for label, cell in zip(headers, (row[i] for i in indexes))
                         if cell and cell.text
                     ))
-                    for row_number, row in enumerate(grid[1:], start=1)
+                    for row_number, row in enumerate(grid[first_row:], start=first_row)
+                    if row_number not in excluded
                 ]
             else:
                 if block.text != selection["expected_text"] and not block.text.startswith(
@@ -58,7 +66,7 @@ def records(sources, raw_dir):
             for row_number, content in rows:
                 if content:
                     result.append({
-                        "chunk_id": f"{digest}:{block_number}:{row_number}",
+                        "chunk_id": f"{digest}:{source['year']}:{block_number}:{row_number}",
                         "doc_id": digest,
                         "content": content,
                         "heading_path": list(block.headings),

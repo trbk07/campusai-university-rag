@@ -1,8 +1,11 @@
+from hashlib import sha256
+
 import pytest
 
 pytest.importorskip("bs4")
 
 from campusai.ingestion.uet_html import article_blocks, table_grid
+from scripts.operations.build_uet_index import records
 from scripts.operations.crawl_uet import HSA_OUTLOOK, PORTAL, links_from_html, official_url
 
 
@@ -59,3 +62,24 @@ def test_mixed_year_table_keeps_year_and_method_headers_over_numeric_cells():
     rows = table_grid(article_blocks(raw)[0].rows)
     assert [row[2].text for row in rows] == ["2021", "THPT", "28.75"]
     assert [row[4].text for row in rows] == ["2020", "THPT", "28.1"]
+
+
+def test_manifest_projects_reviewed_year_and_rejects_wrong_season(tmp_path):
+    raw = """<article><table>
+      <tr><th rowspan="2">Code</th><th>Năm 2021</th><th>Năm 2020</th></tr>
+      <tr><th>THPT</th><th>THPT</th></tr>
+      <tr><td>CN1</td><td>28.75</td><td>28.1</td></tr>
+    </table></article>""".encode()
+    digest = sha256(raw).hexdigest()
+    (tmp_path / digest).write_bytes(raw)
+    source = {
+        "url": f"https://{PORTAL}/example/",
+        "year": 2021, "status": "official", "topic": "cutoff", "sha256": digest,
+        "blocks": [{"index": 0, "header_row": 1, "column_indexes": [0, 1],
+                    "season_columns": [1], "columns": ["Code", "THPT"]}],
+    }
+    row, = records([source], tmp_path)
+    assert row["content"] == "Code: CN1 | THPT: 28.75"
+    assert row["metadata"]["row_index"] == 2
+    with pytest.raises(ValueError, match="Reviewed season changed"):
+        records([{**source, "year": 2020}], tmp_path)

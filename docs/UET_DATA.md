@@ -42,10 +42,10 @@ Snapshot ngày 28/11/2026 có 711 URL trong nhật ký sau hai lượt thu thậ
 
 ## Chỉ mục thử nghiệm
 
-`configs/uet_index_pilot.json` chọn hai bảng điểm chuẩn 2025–2026 và hai đoạn về định hướng HSA 2027 theo URL, mã băm bản gốc và vị trí trong tài liệu. Chỉ mục thử nghiệm có 42 bản ghi và vector BGE-M3 1.024 chiều. Mã băm corpus là `3fb48c9d89c12c0be819f76b263b1ce75c2a4e1f6475a029f8a4875b1c603e1c`.
+`configs/uet_index_pilot.json` chọn nguồn điểm chuẩn 2021–2026 và hai đoạn về định hướng HSA 2027 theo URL, mã băm bản gốc và vị trí trong tài liệu. Với 2021, trình dựng dùng riêng cột THPT dưới tiêu đề năm 2021 trong Bảng 2 của đề án 2022. Dòng CN1 đã được kiểm lại và chỉ chứa điểm THPT 2021 là 28,75. Chỉ mục có 112 bản ghi và vector BGE-M3 1.024 chiều. Mã băm corpus là `b9c487ac7b589232f0cf50db37f60fca3dab670584397b270124a2c374cf8bad`.
 
 ```powershell
-uv run --extra crawl --extra feasibility python -m scripts.operations.build_uet_index configs/uet_index_pilot.json data/uet/crawl-20261128/raw data/uet/index-pilot --model models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181
+uv run --extra crawl --extra feasibility python -m scripts.operations.build_uet_index configs/uet_index_pilot.json data/uet/crawl-20261128/raw data/uet/index-pilot-historical --model models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181
 ```
 
-Kiểm tra offline trên chỉ mục thật đã tìm được CN4 trong top 3 cho cả hai năm được hỏi, mỗi lượt chỉ trả nguồn của năm đó. Bộ lọc 2027 trả hai đoạn cho chủ đề HSA và không trả dữ liệu cho chủ đề điểm chuẩn. Chỉ mục này mới phục vụ kiểm tra đường lập chỉ mục và truy xuất, chưa bao phủ kho dữ liệu phát hành.
+Kiểm tra offline trên chỉ mục đời đầu đã tìm được CN4 trong top 3 cho 2025 và 2026, mỗi lượt chỉ trả nguồn của năm đó. Bộ lọc 2027 trả nguồn cho chủ đề HSA và không trả dữ liệu cho chủ đề điểm chuẩn. Các kiểm tra này phục vụ phát triển; phạm vi các chủ đề và nguồn ảnh 2020 vẫn cần hoàn thiện trước khi phát hành.

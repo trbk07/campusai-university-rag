@@ -1,6 +1,46 @@
 {
-  "snapshot_id": "uet-index-pilot-20261128",
+  "snapshot_id": "uet-index-pilot-historical-20261128",
   "sources": [
+    {
+      "year": 2021,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/tra-cuu/de-an-tuyen-sinh-nam-2022/",
+      "sha256": "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe",
+      "blocks": [{"index": 27, "header_row": 1, "column_indexes": [0, 1, 9], "season_columns": [9], "excluded_rows": [2, 13], "columns": ["Mã tuyển sinh", "Ngành đào tạo", "THPT"]}]
+    },
+    {
+      "year": 2022,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://uet.vnu.edu.vn/diem-trung-tuyen-vao-dai-hoc-chinh-quy-nam-2022-theo-cac-phuong-thuc/",
+      "sha256": "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59",
+      "blocks": [
+        {"index": 0, "columns": ["Mã ngành", "Tên ngành", "SAT", "ĐGNL", "IELTS", "THPT"]},
+        {"index": 2, "expected_text": "Điểm chuẩn trúng tuyển được công bố"},
+        {"index": 9, "expected_text": "Với các chương trình đào tạo chất lượng cao"}
+      ]
+    },
+    {
+      "year": 2023,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://uet.vnu.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-theo-ket-qua-thi-thpt-nam-2023/",
+      "sha256": "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8",
+      "blocks": [{"index": 1, "columns": ["Mã ngành", "Tên ngành/chương trình đào tạo", "Điểm chuẩn"]}]
+    },
+    {
+      "year": 2024,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+      "sha256": "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286",
+      "blocks": [
+        {"index": 0, "columns": ["Mã tuyển sinh", "Tên ngành", "Điểm chuẩn THPT"]},
+        {"index": 8, "expected_text": "– Đối với thí sinh bằng điểm xét tuyển"},
+        {"index": 10, "expected_text": "– Điểm chuẩn trúng tuyển vào các ngành"}
+      ]
+    },
     {
       "year": 2025,
       "status": "official",
