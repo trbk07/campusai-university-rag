@@ -1,1177 +1,368 @@
-# CampusAI — Roadmap local
+# CampusAI — UET Admissions Assistant | Master Plan v3.0 — Public Web Demo
 
-27 November - Pre-existing citation phase finished:57 exact regressions39PASS/18FAIL ->57PASS; final maintained/historical3303PASS, wheel built.20 identical saved first drafts replayed, only P05changes,19unchanged,0providers. New actual QBU web probe0/1FAIL retained: complete source row in rawrank4, requested values cut from actual packed ev4; context packing OPEN, not proven model reasoning failure. First harness0questions sent dueCDP timeout; corrected harness submitsonce. Two complete actual videos/screenshots/traces retained pending owner review. No representative accuracy claim. [Component report](evaluation/results/goal95-20261127/identified-record-projection/report.md).
+> **Phạm vi:** trợ lý tư vấn tuyển sinh đại học chính quy Trường Đại học Công nghệ, ĐHQGHN (VNU-UET). 1 developer, public read-only admissions chatbot, tiếng Việt là chính; không phải hệ thống SaaS đa người dùng.
+> **Mục tiêu:** giải quyết đa số câu hỏi tuyển sinh thực tế với câu trả lời đúng, đủ, có nguồn, ổn định; không phát triển hệ thống hỏi đáp PDF tổng quát.
+> **Kế hoạch duy nhất:** thay thế phạm vi thực thi của `plan.md` cũ và `plan_campusAI.md` (lưu trong lịch sử Git). Lịch sử, artifacts, question locks và điểm cũ không bị thay đổi. Không tuyên bố goal Universal RAG-95 trước đây đã PASS.
+> **Ngân sách đề xuất:** 10 ngày × 4–5 giờ (46 giờ công sức dự kiến, gồm buffer), cho repo hiện có. Dự trù 8–12 ngày làm việc; nếu xây từ đầu, khoảng 50–70 giờ; ưu tiên hoàn thành P0, không mở thêm scope. Thời gian tải model, quota và nguồn không khả dụng có thể phát sinh blocker. Đây không phải cam kết đạt metric.
+> **Nền audit:** public commit `4eba88241c7fe4d2742d1c84d472ec0a3c59786c` (27/11/2026); đọc cùng hai plan do owner cung cấp. Kiểm tra lại working tree thực tế trước khi triển khai. Các trạng thái bên dưới là yêu cầu, chưa phải kết quả của phiên bản UET.
 
-27 November - VDT preparation:4original publicPDFs downloaded/pinned (UEL109p,NTU30p,TLU24p,UEB37p), dev/holdout university separation proposed;2scanPDFs have no native text.20development question/gold draft pairs built with exact physical-page/character-span hashes and reproduced byte-for-byte;0VDTrequests, all20question locks clear, visual review pending andD013GOLD_REVIEW. Source-download controls included in3303PASS suite. No160-question bank, baseline, ablation metrics or independent acceptance yet. [Initial repository audit](docs/VDT_REPOSITORY_AUDIT.md), [bank](benchmarks/vdt/README.md). Production edits stop after the in-progress citation phase until the new development baseline is collected.
+## 0. Thiết kế sản phẩm và reference SEAS (bắt buộc đọc trước khi implement)
 
-27 November - Owner replaced the goal with the VDT checklist: >=150 verified questions, development/independent holdout, measured baseline before further fixes, BM25/Dense/Hybrid/Reranking/Grounding ablations, public reproducible evidence. Current acceptance: answer>=95%, Recall5>=90%, citation>=95%, false rejection<=5%; all remain OPEN. Planned160questions=100development+60holdout with document/university separation. Static repository inventory saved; initial source selection underway. The table-citation repair already in progress at goal change has a recorded before/after unit baseline and saved-draft replay; it is not a VDT baseline or accuracy. No further production changes after that phase until development baseline is frozen/collected. [Protocol](docs/VDT_EVALUATION_PLAN.md), [benchmark preparation](benchmarks/vdt/README.md).
+Tham khảo [SEAS repository](https://github.com/minhnguyent546/seas/tree/4229dc7c2e6301f88154587a5cd506d85cc3091e), [SEAS web demo](https://ctu-seas.vercel.app/) và [workflow deploy Vercel](https://github.com/minhnguyent546/seas/blob/4229dc7c2e6301f88154587a5cd506d85cc3091e/.github/workflows/vercel-ui-deploy-production.yaml). Đã kiểm README, RecommendedQuestions, Message, useChat, Vercel config/workflow và Docker config; web live không mở được trong phiên lập plan. Không suy đoán hosting backend hoặc copy branding/code SEAS. Học cách giới hạn domain, kho dữ liệu có kiểm soát, câu hỏi gợi ý, chat đơn giản, nguồn tham khảo, retrieval ablation và frontend deploy riêng. CampusAI giữ BM25/BGE-M3/RRF và web hiện có; không chuyển sang React/TypeScript, LangChain, Qdrant, PostgreSQL, OAuth chỉ vì SEAS dùng chúng.
 
-27 November - Follow-up v16 preserves duration values as body text and proves wrapped record/register ownership from source. Before26cases20PASS/6FAIL; final maintained/historical3276PASS, wheel built. One distinct owner-authorized real Quy Nhon PDF web question1PASS/0FAIL: complete evidence rank2, correct form code/retention and page6 citation,3.874s; raw draft retained without repair. Earlier different-candidate FAIL retained, no pooled score or locked-question resend. Original PDF/OCR/user indexes unchanged; old libraries require backed-up refresh. Actual screenshots/22second video retained locally pending owner review. Full accuracy and independent95% remain NOT VERIFIED/OPEN. [Report](evaluation/results/goal95-20261127/identifier-chunking/report.md).
+### 0.1. Hình mẫu giao diện chính thức của plan
 
-27 November - Standalone identifier chunking fixed with v15 producer and exact v14 history support.12 initial regressions3PASS/9FAIL ->12PASS; targeted62PASS, full3268PASS. Read-only unchanged-OCR BM25 replay first produces a complete form/code chunk at rank5. Owner-authorized real Quy Nhon PDF upload/web check0/1FAIL: correct code ranks7, provider abstains despite packed excerpt; ranking/table retention-cell ownership unresolved. Original PDF/user indexes unchanged, screenshots/traces and complete video retained. No new full accuracy or push. [Report](evaluation/results/goal95-20261127/identifier-chunking/report.md). Goal OPEN.
+**Desktop — welcome (1440×900):**
 
-27 November - CI repair: published run had46 missing-cv2 failures on Ubuntu and Windows because dev-only installation omitted OpenCV. Added explicit dev dependency while preserving locked version; isolated frozen dev-only environment3187PASS/8SKIP. README prose now entirely English and demo media uses real university PDFs from a retained actual session, without resending locked questions. Published35c429d0 verified: all6CI jobs SUCCESS, [run45935509000](https://github.com/trbk07/campusai-university-rag/actions/runs/45935509000).
+![CampusAI UET desktop welcome — design reference](docs/design/desktop-welcome.png)
 
-27 November - Owner explicitly requested cleanup and GitHub push now, with an Improve-style commit and illustrated README. Release source has3254 passing maintained/historical tests and a real-web form-identifier check with correct page1 citation (2.022s). README includes actual UI screenshots and a compact GIF. Current full accuracy/independent95% remain NOT VERIFIED; this authorized push is not goal completion. [Release details](docs/RELEASE_IMPROVEMENTS.md).
+**Desktop — trả lời và nguồn:**
 
-27 November - Source-bound duration completion and multi-category validation fixed in2 RAG files; same48 regressions39PASS/9FAIL ->48PASS, maintained/historical3246PASS.45 frozen first drafts replayed with identical prompts:3 corrected,42 unchanged,0 provider calls. Two earlier distinct web candidates remain0/1 and0/1; final candidate passes1/1 on a new synthetic PDF with exact monthly products and page1 citation,5.069s. No pooling, current full accuracy/independent95% NOT VERIFIED. Screenshots and3 new videos retained pending review. [Report](evaluation/results/goal95-20261126/duration-completion/report.md). No push; full goal OPEN.
+![CampusAI UET desktop answer — design reference](docs/design/desktop-answer.png)
 
-26 November - Real optional-provider keys verified: Groq20B and OpenRouter :free short authenticated inference succeeded. Fixed OpenAI-compatible User-Agent/JSON/SSE Accept headers: original24 regressions22PASS/2FAIL ->24PASS, plus2 streaming controls pass. Maintained3225PASS/1pre-existing duration-completion FAIL; wheel built. Real Edge upload/ingestion/context succeeded, forced OpenRouter full RAG failed before draft; exact transport cause UNRESOLVED. Both new videos fully decoded and retained pending review. Full multi-provider accuracy NOT VERIFIED; no push, goal OPEN. [Evidence/report](evaluation/multi-provider-20261126/report.md).
+**Mobile — trả lời (390×844):**
 
-26 November - Additional cleanup removed 119 generated test/build/cache directories (26,356 files; 917,626,375 bytes). Active data, source, credentials, question registry and pending-review videos retained; no production change or live inference. Seven old temporary directories remain due filesystem access errors. [Receipt](evaluation/cleanup-20261126-extra.json).
+![CampusAI UET mobile answer — design reference](docs/design/mobile-answer.png)
 
-26 November - Evaluation cleanup: obsolete historical evidence archived losslessly with SHA-256 mapping; ZIP bundles excluded from Git. Current reports, active fixtures, regression inputs, original question registry and retained attempt journals remain available. No production/model/key change or live inference in this cleanup. Navigation and restore command: [evaluation/README.md](evaluation/README.md); counts and checks: [cleanup receipt](evaluation/archive/cleanup.json).
+Các hình được render từ HTML/CSS mockup `docs/design/mockup.html`, không phải app đang hoạt động hay kết quả inference. Mở file với `#answer` để xem trạng thái trả lời; mockup không có API, các nút chỉ minh họa. Không copy dữ kiện minh họa vào runtime. Năm 2026 chỉ là mặc định thiết kế ban đầu; UI thật lấy year/coverage từ manifest. Đưa ảnh vào repo đúng path để Markdown hiển thị, dùng làm chuẩn nghiệm thu trực quan, không coi đó là demo thật.
 
-24 November - Scalar grade-column validation and typed input/output roles implemented in3 production files;35 regressions exact old22PASS/13FAIL ->35PASS, maintained/historical3050PASS. Same23 first-draft/context/prompt replay changes onlyM18;22 unchanged,0 providers. Three separate actual-web candidates retain1/2,0/1,0/1 functional results; no pooling. Current still rejects a source-valid two-row corrective explanation: helper81 excludes the contrasting grade interval, then source_quote391 returnsNone. Four answer screenshots/CSV/trace retained; source fixture/user library/Gemini/UI unchanged, no added comments or push. Latest full baseline19/24=79.17% before this phase; current full accuracy NOT VERIFIED, goal OPEN. [Report/actual web evidence](evaluation/results/goal95-20261124/grade-scalar-application/report.md).
+### 0.2. Design system — chốt màu, kích thước và cách sử dụng
 
+| Token | Giá trị | Sử dụng |
+|---|---|---|
+| `--color-primary` | `#164B91` | Brand, nút gửi, link nguồn, active navigation |
+| `--color-accent` | `#2563EB` | Focus ring, hover/link emphasis |
+| `--color-bg` | `#FFFFFF` | Main canvas |
+| `--color-sidebar` | `#F1F5FA` | Sidebar |
+| `--color-tint` | `#E8F0FC` | User bubble, icon background |
+| `--color-active` | `#E2EBF8` | Active nav |
+| `--color-text` | `#172B4D` | Heading, body text |
+| `--color-muted` | `#64748B` | Caption, metadata, hint |
+| `--color-border` | `#DCE4F0` | Divider, card, input |
+| `--color-success` | `#15803D` | Readiness có xác minh |
+| `--color-warning` | `#92400E` trên `#FEF3C7` | Nguồn thiếu/cũ, quota gần giới hạn |
+| `--color-error` | `#B91C1C` trên `#FEE2E2` | Provider error, lỗi request |
 
-24 November - Current frozen candidate measured on20 new QNU scenarios/24 actual web turns:19PASS/5FAIL=79.17%; strict Recall1/3/5=13/20,18/20,18/20; conditional final15/18=83.33%; emitted citation precision20/20 but complete cited-answer coverage15/20. Two3-turn scenarios6/6 correct. Validator/quote causes3FAIL, extraction/ranking/packing2FAIL.28 inference successes plus2 recovered503s,0 final provider errors; p50/p95=6.19/9.96s.24 screenshots and exact native traces retained. Agent offline adjudication, development bank, no independent95% claim or causal comparison with old65% bank. Production/model/UI/index/user-library unchanged; no push. [Report/24 screenshots/CSV/trace](evaluation/campusai-current-accuracy-20261124/report.md). Goal OPEN.
+- Light theme duy nhất; font system sans-serif hỗ trợ tiếng Việt (`Arial`, `Noto Sans`, fallback sans-serif), không thêm font tải mạng bắt buộc. H1 32–34px desktop, 24–26px mobile; body 15–16px, line-height 1.6; metadata 12–13px. Weight 400/600/700. Icon line 20–24px, stroke 1.7–2, dùng bộ icon nội bộ có sẵn; logo mũ tốt nghiệp riêng, không dùng logo UET hoặc giả giao diện chính thức.
+- Spacing scale 4/8/12/16/24/32px; sidebar 256px; topbar 72px (mobile 60px); chat content max-width 790–840px, centered; tile radius 14px, composer 16–18px, nút 10–12px; shadow nhẹ, không gradient/animation trang trí.
+- Desktop >= 900px sidebar trái cố định; < 900px drawer đóng mặc định, backdrop + Escape + focus return; <=700px cards một cột, composer bám đáy không bị bàn phím che; không horizontal scroll ở 360/390px. Touch target >=44px khi khả thi; keyboard Enter gửi, Shift+Enter xuống dòng; focus visible, label, aria-live status. Kiểm contrast WCAG AA cho chữ và controls, không chỉ dùng màu để báo lỗi.
+- Welcome: tên CampusAI, UET Admissions, hero, 4 suggestion cards (ngành, điểm chuẩn, học phí, phương thức). Sidebar gồm new chat, nhóm chủ đề và nguồn dữ liệu. Các mục chủ đề điền/chọn câu hỏi liên quan, **không** tạo thêm 5 trang nghiệp vụ hoặc FAQ hard-coded. Nút năm chỉ liệt kê năm có coverage đã xác minh, ghi rõ historical/current; chọn năm không được tự ghi đè năm nêu trong câu hỏi.
+- Chat: message user bên phải nền tint, bot bên trái nền trắng; markdown tối thiểu đã sanitize, paragraph/list/table responsive; source cards cuối answer có số citation, title, năm, ngày nguồn, excerpt, link chính thức và page/section. Mỗi citation click mở đúng nguồn, không mở file local/private. Copy answer và reset chat P0; feedback chỉ link issue hoặc nút tùy chọn không cần database. Không hiển thị chain-of-thought, internal traces hay raw provider errors.
+- Composer: textarea tự giãn có cap, send/stop nếu transport hỗ trợ, loading indicator; disable gửi trùng khi đang xử lý, abort ở client không đồng nghĩa cancel provider. Chỉ render final đã validate; nếu dùng streaming thì stream trạng thái, không phát draft chưa kiểm rồi thu hồi. Không fake typing/streaming. Các trạng thái bắt buộc: welcome, pending, valid answer, thiếu nguồn/chưa công bố, clarification, provider unavailable/429, timeout/offline, reset. Lỗi báo rõ không phải câu trả lời; không tự retry vô hạn.
+- Footer: “Dự án sinh viên độc lập — không phải cổng tuyển sinh chính thức của UET.” Ghi năm và ngày cập nhật corpus thật; không claim live source sync. Không bắt đăng nhập hoặc thu hồ sơ/số điện thoại/CCCD.
 
+### 0.3. Thay đổi frontend cụ thể từ CampusAI cũ
 
-24 November - Source continuity implemented: generic school grammar, explicit USER followups without internal marker, bounded history/corpus source-intent memory, and binding of API-published context.38regressions exact old25PASS/13FAIL (4new-cache-API-unavailable controls) ->38PASS; maintained/historical3015PASS. First native3turns1PASS/2FAIL retained; sequential same-request replay proves published-context fix before clarification/1alias ->after generation/0alias. Separate final3genuinely new web/Gemini turns2PASS/1FAIL, strict contentR5=3/3, routing3/3, semantic citations3/4. No pooling/causal accuracy delta. Remaining finalFAIL loses within-semester highest-attempt scope despite full context; old correct draft still fails semester-scoped citation quote. Six answer screenshots/CSV/traces retained. Latest full baseline65%; current full accuracy NOT VERIFIED, no comments/model/index/user-library changes or push; goal OPEN. [Report/screenshots](evaluation/results/goal95-20261124/history-source-continuity/report.md).
-
-24 November - Corrected per-PDF retrieval allocation to institution groups, with explicit multi-filename coverage and authorized-selection intersection preserved. Exact nine-regression baseline3PASS/6FAIL ->9PASS; maintained/historical suite2977PASS. Offline21service-boundary replays reproduce all native baseline ranks;17rankings change,16old witness groups retained in top5. Previous missing cap enters context at rank8 (Recall5 still FAIL). New two-turn real-web Gemini probe strict0/2 includes1GOLD_REVIEW (roles correct, missing programme-comparison basis) and1history-routingFAIL after correct grammar classifier. Screenshots/CSV/trace retained. Extra pre-existing numbered-school routing diagnostic remainsFAIL/UNRESOLVED outside grouping suite. Latest full baseline65%; current full accuracy NOT VERIFIED, no model/index/user-library changes, no comments added or push; goal OPEN. [Report and actual web screenshots](evaluation/results/goal95-20261124/institution-retrieval-budget/report.md).
-
-24 November - Standard-duration numeric validator proof implemented from source multiplier and typed hypothetical input; 29 regressions exact old baseline22PASS/7FAIL ->29PASS, maintained/historical suite2968PASS. Identical first-draft/context/prompt replay18 changes onlyQ07;17unchanged, Q08 still fails. One genuinely new real-web Gemini scenario FAIL: required cap absent from all8retrieved/packed chunks, not an answer-reasoning attribution; exact ranking branch UNRESOLVED. Native answer screenshot and controlled before/after UI/PDF screenshots retained. Latest full baseline13/20=65%, current full-cohort accuracy NOT VERIFIED; user-library/model/config unchanged, no comments added, no push; goal OPEN. [Report and screenshots](evaluation/results/goal95-20261124/source-bound-duration/report.md).
-
-24 November - QNU valid native web baseline COMPLETE:16cases/20turns,13PASS/7FAIL=65.00%; strict actual-ranked Recall1/3/5=12/19,14/19,14/19; conditional final12/14=85.71%; semantic citations18/21=85.71%; whole multi-turn3/4.21 native inference successes plus6 recovered503 transports,0 final provider errors; p50/p95=6.10/12.56s. Known usage88,136tokens, failed transports unreported, only Free Tier. Two correct arithmetic drafts are rejected by visible-number validation then repaired into incomplete finals; form label/code boundaries and multi-intent retrieval lose evidence; generic followups can miss prior USER school. Separate earlier6 wrong-scope engineeringFAIL retained/locked, no resend or pooling. Full regression scope2,939PASS does not imply answer95%. [Report/20screenshots/CSV/trace](evaluation/results/goal95-20261124/qnu-cold-source/report.md). Candidate/criteria/source hashes retained; no production changes during measurement, no independent95% claim or push.
-
-
-24 November - New official QNU native/scan PDFs uploaded through real Chrome, both original viewer hashes verified. First browser cohort stopped after6 requests: stale checkbox nodes selected only1 of2 sources, so6 FAIL_TEST_PROTOCOL retained/locked and no product accuracy inferred. Corrected runner re-queries each identity and fails closed on UI/API scope mismatch;12new tests+4lock testsPASS, real Chrome screenshots confirm1->2 sources with0question calls. Separate20 genuinely unasked turns are collecting under a frozen candidate/criteria, no old questions resent or model changes. [Scope report](evaluation/results/goal95-20261124/browser-source-scope/report.md). Full95% goal OPEN; no push.
-
-
-23 November - Added explicitly opted-in timeout recovery to the authorized independent Free Tier pool. Actual preceding clean web query found rank1 source but stopped after one60.138s transport; old client excluded timeouts. Initial10 regressions5FAIL/5PASS ->10PASS, plus5 controls; complete maintained/historical scope2,927PASS. Current real-web resilience probe injects exactly one initial timeout then makes two native alternate-project calls; both overload, finalFAIL with60s wait and screenshot retained. Recovery mechanism verified, successful recovery/quality accuracy NOT VERIFIED. Model/quota/user-library unchanged, no comments added or push; goal OPEN. [Report](evaluation/results/goal95-20261123/timeout-project-recovery/report.md).
-
-
-23 November - Source-excerpt HTTP-success envelopes now preserve provider Retry-After in the web countdown. Exact old-code integration FAIL -> PASS, 10 new tests, maintained plus historical suites 2,912 PASS. Real Chrome before/after saved-response replay confirms 60->58 seconds with zero model calls. Two separate new live attempts retained: one INPUT_CORRUPTED harness failure and one correctly encoded provider_timeout after 60.138s, one key, no draft despite rank1 source. No new accuracy claim, no push. Next: explicitly bounded independent-project timeout recovery per owner authorization. [Report/screenshots](evaluation/results/goal95-20261123/fallback-provider-wait/report.md). Goal OPEN.
-
-
-23 November — Registration-policy questions no longer promote unrelated semester course/fee tables ahead of policy prose.10new tests6FAIL/4PASS ->10PASS; full2,902PASS. Immutable-index actual BGE/hybrid replay reproduces rank8 ->3, no provider. Four genuinely new real-web Gemini turns on the same candidate:3PASS/1provider-overloadFAIL=75%; strict Recall@5=4/4, complete-context final3/4, whole conversations1/2. All answers/failures/screenshots/contexts/drafts/ranks retained; not full benchmark/holdout95%. Native role-only syntax classification returned predicate for “bố trí” and reached generation, whose overload remains FAIL. [Report/CSV/screenshots](evaluation/results/goal95-20261123/rank8-table-priority/report.md). No model or user-library change, no push; goal OPEN.
-
-23 November — History-scoped source/predicate disambiguation and request-local raw identity diagnostics implemented,17regressions7FAIL/10PASS ->17PASS; full before subsequent ranking edit2,892PASS. Two earlier final-candidate attempts remain0PASS/2providerFAIL; no resends. Do not combine them with the subsequent candidate. Native classification evidence later obtained in the four-turn run above; provider availability still limits final accuracy. [Routing evidence](evaluation/results/goal95-20261123/history-predicate-routing/report.md).
-
-23 November — Excerpt citation coordinates now recognize literal “Trích Điều…”/wrapped headings and ordered unique ellipsis fragments in one article; no source/quote/claim/rank/validator change.14regressions12FAIL/2PASS ->14PASS, full2,875PASS. Coordinate-only replay271 changes2TDTU labels to Article21 and5whitespace labels;264unchanged. Two genuinely new real-web Gemini turns both answer/citation PASS with four screenshots; strict Recall@5 only1/2 because first-semester registration source ranks8. Prior scores unchanged; no global95% claim. General history-scoped school predicates and rank8 recall remain next priorities. [Web report and screenshots](evaluation/results/goal95-20261123/excerpt-article-citations/report.md). No push; full goal OPEN.
-
-23 November — New-source real-web checks on TDTU/HaUI found4FAIL/2PASS in six untouched questions. Fixed numeric school predicates, sequential USER topic references and currency labels overriding issuer metadata;24 regressions15FAIL/9PASS ->24PASS, full2,861PASS. Fresh web upload verifies correct TDTU institution; four different new native turns give3/4 answer content correct but only1/4 with every citation field correct. These are different cohorts, not a causal accuracy delta. All10 turns have screenshots/traces and are now locked. General school predicates, “Trích Điều…” citation labels and context packing remain OPEN. [Web report, CSV and screenshots](evaluation/results/goal95-20261123/source-grammar-fixes/report.md). No model change or push; full independent95% goal NOT ACHIEVED.
-
-23 November — Owner requirement: every subsequent test or model-change report must include direct web-app verification and saved screenshots linked in the report. Unit tests and offline replay remain supporting evidence; they do not replace the web check. Do not add comments to code. Preserve locked-question restrictions, Free Tier, unchanged production model and the measured accuracy gates for GitHub pushes.
-
-23 November — Real Chrome/HTTP web smoke completed on the current user library:6/6 sources ready, detail modal, original-PDF viewer and selected-source chat verified; four original screenshots retained. Store/index unchanged, no question or provider generation. [Web report and screenshots](evaluation/results/goal95-20261123/web-app-smoke/report.md). Two additional official university PDFs downloaded for subsequent new-source checks; no questions sent and no independent qualification or new accuracy claimed.
-
-22 November — Consolidated component evidence for the twelve latest native failures is sealed at [comprehensive report](evaluation/campusai-fix-iteration/comprehensive-20261122/before_after.md). Full suite2,837 PASS; new native accuracy remains NOT VERIFIED. Continue the full dynamic-PDF/independent-holdout goal.
-
-22 November - Phase BV: preserved original native cell rectangles through extraction/chunk metadata and added read-only SHA/approved-root-bound geometry for legacy indexes; no reindex or cell rewriting. Ordered merged-row column claims and source-owned grade categories now pass ordinary citation/claim checks, including recursive category verification. 31 wiring regressions18PASS/13FAIL ->31PASS, full2,837PASS. Same-first-draft313 replay changes only post-BL H09/H22.1 and prior H09,310 unchanged; UIT full-row prototype regression caught/fixed. Actual query-service reader probes retain identical7739/7917-char contexts and bind original target grids; cold source-binding samples0.52s/0.16s after clean-page optimization. Geometry obtained on19 saved turns/4 unique grids across2 PDFs, not universal extraction qualification. SHA/page/byte/root guards preserved; auto-review rejected removing page-budget guard, so retained. Original native seals, fixture and actual user library unchanged;0 providers/locked resends, no model change or push. All12 post-BL failures have verified component fixes; new final answers/95% independent metrics remain NOT VERIFIED. [Evidence](evaluation/results/goal95-20261122-followup/merged-table-lineage/report.md).
-
-
-22 November - Phase BU: completed omitted failed-credit ratios from typed user operands and a source-proved strict percentage threshold. Exact rational arithmetic, explicit approximation, equality handling and calculation provenance; original overall warning/GPA conclusion untouched. 12 regressions exact7PASS/5FAIL ->12PASS, full2,806PASS. Identical retained-first-draft replay313 changes only post-BL H15 (adds22/40=55% while keeping insufficient-overall-warning conclusion),312 unchanged,0 providers. Prior BT bindings and measured fixture unchanged. Latest native26/38=68.42%, post-fix accuracy NOT VERIFIED; no push. Remaining two known failures concern grouped-table citation and merged-cell category lineage; inspect original PDF geometry before fixing. [Evidence](evaluation/results/goal95-20261122-followup/failed-credit-ratio/report.md).
-
-
-22 November - Phase BT: added literal recognition-cap and entry/exit-language source-field recall, independent of source values. Adjacent credit-subject and wrapped-line provenance preserved; fees/deadlines/stale topics rejected. 15 regressions exact9PASS/6FAIL ->15PASS, full2,794PASS. Saved38-field replay changes onlyH18/H22.3,36 unchanged. Actual local service/BGE boundaries with held routing recover the missing Danang cap at rank3 and language clause at rank1; whole literal anchors packed under8000 chars,0 providers. Prototype missing wrapped credit-subject was caught and fixed. No native Recall/answer score inferred; latest26/38=68.42%, post-fix NOT VERIFIED, no push. Remaining grouped-grid citation/category lineage and H15 omitted ratio. [Evidence](evaluation/results/goal95-20261122-followup/policy-field-recall/report.md).
-
-
-22 November - Phase BS: fixed service source-coverage rejection of a proved numeric counterexample to a yes/no accumulation premise. One cited primary institution suffices only when its validated passing minimum disproves the proposed mark; true comparisons, each/both requests, unknown owners, unsupported quotes and unrefuted values still need source coverage. 10 regressions exact9PASS/1FAIL ->10PASS; full2,779PASS. 249 saved validated service outputs, only post-BL H27 repair output changes abstained->retained;248 unchanged. Post-BL replay uses complete actual measured BM25 source records; zero providers. BN–BR82 seal bindings and original fixture unchanged. Latest actual26/38=68.42%, post-fix E2E NOT VERIFIED; no push. Remaining: grouped-grid citation/category lineage, H15 ratio completeness, H18/H22.3 missing retrieval clauses. [Evidence](evaluation/results/goal95-20261122-followup/refutation-coverage/report.md).
-
-
-22 November - Phases BN–BR checkpoint: fixed literal prose-header evidence, parent-owned dependent numeric assertions, typed completion-age/semester-score/credit operands, exact source-weighted component arithmetic, and source-bound grade-definition completeness. 72 regressions: 16 FAIL/56 PASS before ->72 PASS; full suite2,769 PASS. Separate held-draft replays and scope checks, identical prompts/contexts, zero providers. No pooled replay accuracy: latest actual26/38=68.42%, post-fix E2E NOT VERIFIED. Original grading packets, measured fixture and actual user library unchanged; Gemini/config unchanged, no locked resends or push. Grouped-grid citation, missing clauses at retrieval, omitted ratio and false-premise source coverage remain OPEN. [Checkpoint](evaluation/results/goal95-20261122/failure_analysis.md).
-
-
-## Generalization gates after post-BL measurement — 22 November
-
-Owner requested a durable route to95% across PDF inputs. Preserve the original full goal and all question locks; component tests and development-bank gains alone are insufficient.
-
-1. Fix the measured answer-loss bottleneck first: typed claims must separate user premises, quoted source facts and derived values, with source-owned arithmetic/units/bounds/conditions. Source operands need source citations; user operands need their original question provenance, never a global number whitelist. Initial acceptance examples: weighted grade, semester bound application and warning-condition logic, with negative controls and retained draft replay before any new live checks.
-2. Use source structure for citation proof: preserve original page/block/table-cell coordinates, parent headers and row/column spans. Validate a claim against selected original cells/prose spans, including wrapped lines and merged rows; retain original quotes and reject unsupported scope. Initial acceptance examples: thesis5.5 threshold and multi-row IELTS projection. Backup/version index migrations; never rewrite PDFs/gold.
-3. Track required answer components from the question and source: requested comparison arms, derived conclusion, governing conditions and exceptions. Verify actual final answer completeness as well as individual claim support. Initial acceptance examples:6-year application, B+ accumulated category and I/X comparison/non-GPA scope. Preserve true contradictions within one governing branch while separating explicitly different source branches.
-4. Evaluate generalization with whole PDFs/institutions held out, and genuinely unasked questions cleared against every lock/journal. Include native text, scans, multi-column/merged tables, diagrams, natural paraphrases and source switches. Freeze source/model/prompt/index and grade each candidate independently; do not pool predictions, train on holdout answers or change denominators. Keep public development, regression and independent qualification scores separate.
-5. Qualification gate: measure every original95% metric on verified development and independently authored/adjudicated unseen-PDF holdout, plus critical hallucination0 and security/isolation tests. Record refusals and source insufficiency alongside correctness to prevent raising scores by refusing more. Poor/missing input evidence must be surfaced honestly; no guarantee for arbitrary unreadable PDFs. Require stable per-format/per-school results across fresh cohorts, source/data integrity, actual token/latency telemetry, and completed product/security gates before claiming completion.
-
-Current stage: baseline measured, not95% qualified. Next production work follows gates1–3; subsequent live evaluation needs fresh questions or an explicit new reuse exception. Keep Gemini/Free Tier and local single-user constraints. GitHub push gate remains measured E2E90%, then next95%; current68.42% does not pass it.
-
-
-22 November - Post-BL native38 review complete: authorized one-pass collection completed21 November on frozen188-file candidate and verified refreshed OCR fixture;38/38 records/rank captures, no missing turns or collector retries. Fresh unchanged-gold review26PASS/12FAIL=68.42%, versus25/38=65.79% (+2.63pp). Strict actual-ranked Recall1/3/5=23/33,28/33,30/33 (90.91% at5). Packed-context final21/31=67.74%; strict first-draft27/31=87.10%, raw H15 correct conclusion but missing explicit55% calculation marked partial. Emitted semantic citation28/28=100%, complete answer+semantic cite21/33=63.64%; NAT3/4,OCR-QA3/4,REA0/4,CROSS3/4,CTX6/10,ABS4/4,ROB3/4,FACT4/4; whole conversation1/2. H11/H28 FAIL->PASS, H16 PASS->FAIL. Critical hallucination0 in this run, final provider errors0;57 attempt stages/46 successes,43 generation drafts, all6 slots used; p50=6.976s,p95=20.711s. Seven FAIL involve validator/source quote/postprocessing,3 generation completeness,2 retrieval/conflict. Exact saved-draft quote instrumentation proves source_quote None for H16/H22.1; no new inference. H11 locator-only GOLD_REVIEW retained, no exclusions. Actual token usage, independent holdout, full extraction fidelity and cross-user isolation NOT VERIFIED. Same PDFs/gold but code and OCR index both changed, not single-factor causality. Original baseline seals verified; gold copy2 preserves original mtime, separate creation time and terminal/audit guards verify later offline opening. 37-file grading seal retained. Repeat exception EXHAUSTED, all attempted questions locked; no automatic repeats. E2E below90%, no push;95% goal OPEN. [Report](evaluation/campusai-remeasure-post-bl-20261121/report.md).
-
-21 November - Post-BL authorized native collection started: owner explicitly approved exactly one38-turn round via call_2fe7ed0330db42b78e127895d2c24fa7. Real HTTP/Gemini collection is running on frozen188-file candidate, same original PDFs and verified refreshed OCR fixture. Gemini3.5Flash-Lite/minimal,6 owner-confirmed Free Tier projects, collector retries0, all provider errors/FAIL retained. No production/index/gold changes during measurement, no partial score or push. [Scope-bound authorization](evaluation/campusai-remeasure-post-bl-20261121/authorization.json).
-
-21 November - Phase BM investigation: instrumented retained H18 conflict gate without changing its return values. Actual trigger is inside HUTECH programme chunk:45-46 versus51-52 credit knowledge components lose research/application parent headings and collide under one numeric assertion signature. Danang owner is not the trigger; missing Danang50% clause remains an independent retrieval issue. Synthetic pre-fix regression1FAIL/2PASS retained outside frozen production suite; no fix claimed. Post-BL188-file candidate unchanged and repeat approval still pending,0 providers/live questions. Prepared terminal collection audit/gold-binding/metric scripts for future authorized measurement; no historical verdicts copied. Latest native65.79%, no new accuracy/push, full goal OPEN. [Evidence](evaluation/results/goal95-20261121/cross-policy-conflict-investigation/report.md).
-
-21 November - Post-BL native remeasurement prepared: owner requested current accuracy. Frozen188 runtime/config/UI files and same30-case/38-turn public bank; verified31 attempt journals and registry, all38 locked, previous repeat exception exhausted. Prepared real HTTP one-pass collector, Gemini3.5Flash-Lite/minimal/6 confirmed Free Tier projects, all errors counted. Same two original PDFs; use the already verified BE native-startup refreshed OCR index, explicitly distinguish combined code/index change from prior65.79% baseline. No gold enters inference,0 providers/attempts; launch gated on a new explicit scope/protocol-bound owner approval. Production edits frozen pending measurement; no push. [Protocol](evaluation/campusai-remeasure-post-bl-20261121/protocol.md).
-
-21 November - Phase BL: verified complete IELTS table present in source/index but lost after lexical/dense fusion: existing table links identify subject rows, not an explicit column plus row labels. Added source-only full multiword header/row-label anchors, supporting wrapped names and joined label digits without filling cells or naming certificate/score catalogs. Original grids, scope/filters/threshold/validator and exact-course/single-channel/Phase7 paths preserved; empty/malformed/metadata-only/partial/ambiguous fields reject. 16 final regressions exact old-search baseline11PASS/5FAIL ->16PASS; full2,697PASS. Same-input conditional retrieval40 changes only2 captures of H22 turn1,38 payloads identical. Table moves absent8 ->rank1 with table_link provenance; actual query-service boundary packs the exact original whole7-row grid in7917 chars, original PDF22 visually verified. No new provider/draft/final/citation, no locked live resends. Original grading/source/index and local store/index hashes unchanged; exact overlay retained. Latest native25/38=65.79%, R5=25/33=75.76%; post-fix E2E/Recall NOT VERIFIED, no push. Continue same-language retrieval, cross-policy conflict, numeric validation/completeness, provider availability and independent/security gates; full95% goal OPEN. [Evidence](evaluation/results/goal95-20261121/named-table-columns/report.md).
-
-21 November - Phase BK: repaired recognition-result-age retrieval intent with number-free vocabulary expansion only when recognition, course/credit object and past completion/result-age cues coincide. Original question/numbers, source scope, filters, thresholds, model/prompt and validator preserved; applicant age, deadlines, study duration, certificates and stale context do not inherit this intent. 14 regressions baseline9PASS/5FAIL ->14PASS; full2,681PASS. Query classification320 changes4 inputs (H05/H19 across two captures), not320 retrieval replays. Conditional same-input local-encoder retrieval40 changes3,37 payloads identical. H05 in repeat/AW moves absent8 ->rank1; H19 keeps both required sources, Danang age/exception clause3 ->2. Actual H05 query-service generation boundary now packs the original age clause within7511 chars, no provider/draft/final/citation generated. Original source/index/grading and local store/index hashes unchanged, exact overlay retained. Latest native25/38=65.79%, R5=25/33=75.76%; post-fix E2E/Recall NOT VERIFIED, no locked resends or push. Continue missing language/table fields, cross-policy conflict, numeric validation, completeness, provider availability and independent/security gates; full95% goal OPEN. [Evidence](evaluation/results/goal95-20261121/recognition-age-query/report.md).
-
-21 November - Phase BJ investigation: read-only H05 lexical ablation locates required recognition-age clause at metadata/body BM25 ranks13/10 for the retained natural query,11/5 for an accented semantic paraphrase,1/1 for a number-free recognition-age focus. Full channel rankings, raw/normalized queries and original source body retained. This does not isolate diacritics alone or prove dense/fusion root cause; no manual focus query was installed as a production exception. Next verify general age-field intent against applicant age, study duration, application deadlines and certificate expiry, then real-encoder differential retrieval. Production remains sealed BI,2,667PASS;0 providers, no source/index/native score changes or push. Goal95% OPEN. [Evidence](evaluation/results/goal95-20261121/recognition-age-investigation/report.md).
-
-21 November - Phase BI: verified H22 I/X definitions present in the source/index but absent from all8 results after an institution/topic switch. Source/degree scope was correct; ablation showed generic switch/document introduction drowning short grade symbols. Added source-defined grade-symbol ranking anchors for explicit definition/compare requests and bounded USER followups, preserving original query/scope/body. Only typed prose/table fields qualify; metadata, unrelated codes, nested context tags, wrong source/filter and malformed/ambiguous grids cannot create a grade field. RRF provenance retained; competing owner definitions survive fusion until field prioritization, within existing cap. Threshold, validator, exact course, single-channel and Phase7/calibration paths preserved. 36 final regressions exact old-search baseline16PASS/20FAIL ->36PASS; full2,667PASS. Query classification320 triggers5, not320 retrieval replays. Same-input conditional retrieval41 changes only4 historical I/X occurrences (2 unique turns across two captures),37 payloads identical including U05 control. Four actual query-service generation-boundary probes retain full definitions and parent average exclusion at rank1/context under8000; original PDF physical10/printed9 visually verified. No provider/drafts/final/citation or native score rerun; no locked resends. Original grading seals, evaluation indexes and local store/index unchanged; exact overlay retained. Latest native25/38=65.79%, nativeR5=25/33=75.76%; post-fix E2E/Recall NOT VERIFIED, no push. Continue missing age/language/table fields, cross-policy conflict, percentage validation, provider availability and independent/security gates. Full95% goal ACTIVE/OPEN. [Evidence](evaluation/results/goal95-20261121/switched-grade-query/report.md).
-
-21 November - Phase BH: reproduced H09 correct B+ interval being rejected because joined thang10 was not parsed and literal grade-header variant was dropped from the selected quote. Added original-span scale labels and exact grade-header variants, retaining original headers/whole selected row only with source proof. Requested grade/range must belong to the requested column; correct hidden claims cannot license a wrong visible grade, range or boundary. Calendar months, course codes, unprinted scales, fees/personal marks and oversized quotes remain rejected; no source/model/prompt edits. Prototype wrong-column acceptance caught and fixed. Final34 regressions exact three-module baseline16PASS/18FAIL ->34PASS; focus113PASS; full2,631PASS. Same-first-draft replay278 changes only repeat H09,277 outputs identical;42 ineligible turns explicitly remain outside component replay, no native score exclusions. All prompts/contexts and raw drafts identical, original headers/row retained,0 providers/locked resends. Original grading seals and actual local store/index hashes unchanged; exact overlay retained. H09 still lacks passing/accumulated category: completeness UNRESOLVED, native FAIL unchanged. Latest measured25/38=65.79%, post-fix E2E NOT VERIFIED; no push. Continue multi-turn/source-field retrieval, percentage/arithmetic validation, provider availability and independent/security gates. Full95% goal ACTIVE/OPEN. [Evidence](evaluation/results/goal95-20261121/joined-grade-scale/report.md).
-
-21 November - Phase BG: reproduced correct H14 calculation being rejected because12/18/27/28 appear in visible prose but the structured claim states only the relative source policy. Added exact rational proof for hypothetical main-term lower/upper fractional workload bounds; require one owning source, matching supported/quoted/original bounds and denominator, explicit final-term/minimum/course exclusions, unique inputs and correct comparison. Mask only typed occurrences for existing numeric checks; source claims/citations and original answer unchanged, no general user-number whitelist. Wrong values, fees/units, ambiguous/missing rules, extra source conditions, competing ceilings and cross-source stitching reject. Initial28 regressions23PASS/5FAIL; final41 distinct exact old-finalizer baseline30PASS/11FAIL ->41PASS; full2,597PASS. Same-first-draft replay278 changes only H14 from original AW and authorized repeat,276 outputs identical;42 ineligible turns explicitly remain outside component replay, no native score exclusions. All prompts/contexts and draft/quote inputs held identical,0 providers/locked resends. Original grading/source/index and actual local store/index hashes unchanged; exact candidate overlay retained. Latest measured25/38=65.79%, post-fix E2E NOT VERIFIED; no push. Continue scale/percentage claim validation, multi-turn/source-field retrieval, provider availability and independent/security gates. Full95% goal ACTIVE/OPEN. [Evidence](evaluation/results/goal95-20261121/semester-credit-bounds/report.md).
-
-21 November - Phase BF: repaired one missing exact historical scalar-label OCR producer in the ledger compatibility reader; fixed v10/v3/render-v4/scalar-symbol-v2 identity recomputed from source/options, no document/job-specific exception. Current producer identity unchanged; unknown fields and non-Tesseract modes still reject. 16 regressions exact old-reader baseline11PASS/5FAIL ->16PASS, focus150PASS, full2,556PASS. Actual configured local library store/index/ledger backed up before startup; all6 original PDF hashes verified. Normal progressive workers completed4 old-OCR updates to render-v8/chunker-v14; all6 source identities and lexical/dense item parity verified. Six original ledger payload/options rows byte-identical,4 new succeeded jobs added. Separate real restart confirms6 documents ready,10 rows unchanged and0 new jobs; audit app closed. SQLite backup WAL checkpoint changed physical DB hash after process close; integrity and exact6 logical rows verified, other backup files unchanged and closed-form hashes retained. No questions/provider calls, original evaluation PDFs/index/gold and grading seals unchanged. Latest measured25/38=65.79%, post-refresh E2E/extraction fidelity NOT VERIFIED; no score relabel or push. Continue numeric claim/arithmetic validation, provider availability, multi-turn/source-field recall and independent/security gates. Full95% goal ACTIVE/OPEN. [Evidence](evaluation/results/goal95-20261120/legacy-ledger-refresh/report.md).
-
-20 November - Phase BE: fixed stale OCR renderer being skipped at startup when grade-symbol policy was already current. WebDocuments now schedules old/missing Tesseract render identities, preserving failed/cancelled/active job history. New cache_refresh helper verifies source/cache/index backups before queuing; snapshots live with managed uploads and reject corrupt/mixed/redirected or failed copies. Initial6 regressions before4PASS/2FAIL; final16 exact old-method baseline13PASS/3FAIL ->16PASS, focus134PASS, full2,540PASS. Native explicit reupload15/15 probes; separate GET-only startup automatically backs up and completes the normal progressive job. All23 OCR pages audited: exactly one text character changes at physical15 (< to <= glyph), other22 texts identical; actual BM25/dense both contain the corrected inclusive rule. Source PDFs and AW24/repeat34/DLU17 grading bindings unchanged;0 questions/provider calls, no model/prompt/index-gold edits or push. Current runtime changes two files only versus measured post-BD; exact overlay retained. Latest measured25/38=65.79%, post-fix answer accuracy NOT VERIFIED. Main user library was not migrated: read-only preflight found one unrecognized exact historical v10/v3/render-v4/scalar-symbol-v2 job producer, with hash reproduced and row/data preserved. Next fix narrow ledger compatibility, then backed-up default-library refresh; numeric claim/arithmetic and multi-turn recall remain. Full goal OPEN. [Evidence](evaluation/results/goal95-20261120/native-cache-refresh/report.md).
-
-20 November - Authorized post-BD native repeat COMPLETE: owner-approved exactly one30-case/38-turn HUTECH-Danang pass, all38 collected through real HTTP/Gemini on frozen183-file current source/config/UI, same original PDFs/index/gold. 25PASS/13FAIL=65.79% E2E versus immutable19/38=50.00% (+15.79pp); seven FAIL-to-PASS and one PASS-to-timeout. Strict actual-ranked Recall1/3/5=19/33,23/33,25/33 (75.76% at5), all38 captures verified; sourceR5 HUTECH16/19,Danang13/18. Conditional final20/26=76.92%; sufficient-context returned first drafts22/23=95.65% semantically correct, not schema/full-product qualification. Semantic citation precision23/24=95.83%, complete correct-answer citation coverage20/33=60.61%, all citation fields21/24. FACT4/4,NAT3/4,OCR2/4,REA1/4,CROSS3/4,CTX6/10,ABS4/4,ROB2/4; whole conversations1/2. Four final provider errors retained (H13,H15,H27,H28), normal six-project failover59 attempt stages/40 successes, no collector retries; p50=12.979s,p95=61.829s. One critical OCR boundary error remains in unchanged existing index; newer OCR is not retroactive. H11 locator-only GOLD_REVIEW (gold says clause6c, original shows7c), unchanged expected inequality, no denominator exclusion. H16 new short-claim PASS does not prove old wrapped-header defect fixed; H08 recovery from previous timeout is not solely code attribution. All34 new grading seals and24 old AW seals verified; production unchanged during measurement. Priority: backed-up served OCR refresh, numeric claim/arithmetic validation, provider availability, missing multi-turn/source-field recall and conflict guard. One-round exception EXHAUSTED, all old locks retained, no automatic repeats. Goal OPEN; independent/extraction/security NOT VERIFIED, no GitHub push. [Full report](evaluation/campusai-remeasure-post-bd-20261120/report.md).
-
-20 November - Owner explicitly approved exactly one38-turn post-BD HUTECH-Danang repeat (authorization.json). Real HTTP collection is in progress on the frozen183-file candidate and copied unchanged PDF/index fixture. Gemini3.5 Flash-Lite/minimal,6 owner-confirmed Free Tier projects, zero collector retries, all errors retained. Do not edit runtime/index/prompt/gold until complete review. No partial accuracy claim or push. [Protocol and authorization](evaluation/campusai-remeasure-post-bd-20261120/protocol.md).
-
-20 November - Owner requested current accuracy remeasurement. Prepared a separate post-BD 30-case/38-turn repeat protocol and exact183-file runtime/config/UI snapshot. Read canonical registry and30 retained journals: all38 questions are already locked; all24 historical AW grading seals and original PDFs/index verified unchanged. Specific one-round exception requested, pending owner reply; no new question/provider request. Existing indexed fixture retained for a comparable answering measurement; newer OCR code is not retroactively applied. Current E2E NOT VERIFIED, latest actual19/38=50.00%. No production edits or push. [Prepared protocol](evaluation/campusai-remeasure-post-bd-20261120/protocol.md).
-
-20 November - Phase BD: verified H10 correct table draft lost because escaped wrapped cell385-\n454 hid marker454. Added literal row/parent/child-column projection proof in requested order, checking visible and full original grids; quotes retain original headers, leaf row and whole data rows, with unchanged coordinates and source cells. Wrong rows/columns, ambiguous labels, continuation alternatives, missing originals, malformed grids and cross-document stitching reject. 46 regressions exact before11 PASS/35 FAIL ->46 PASS; focused74 PASS, full suite2,524 PASS. Prototype regressions for H22 turn2 and V2-OCR12 were caught and repaired; final same-first-draft replay246 changes only H10,245 outputs unchanged, identical prompts/contexts and zero providers. Source/index/sealed scores unchanged; frozen candidate overlay retained. Latest actual19/38=50.00%, post-fix E2E/Recall NOT VERIFIED. Appendix-label provenance UNRESOLVED; arithmetic/prose-citation rejection, retrieval, served OCR refresh and independent/security gates remain. Goal OPEN, no push. [Evidence](evaluation/results/goal95-20261120/wrapped-table-row-grounding/report.md).
-
-20 November - Phase BC: verified H04 correct draft lost because claim minimum marker was absent for OCR quote "it nhất". Claims now recognize canonical/ASCII words in mixed minimum phrases; quotes, numbers and citations remain unchanged. Metadata cannot supply an unprinted minimum/maximum/exact source operator, including combined evidence. 28 regressions exact before16 PASS/12 FAIL ->28 PASS; focused51 PASS, full suite2,478 PASS. Offline same-first-draft replay246 with identical prompts/contexts changes only H04 from abstained to supported;245 outputs unchanged,36 ineligible turns explicitly retained/excluded from replay. Zero provider calls and no original source/index/sealed-score changes. Latest actual19/38=50.00%, post-fix E2E/Recall NOT VERIFIED. Table/citation/arithmetic rejection, retrieval gaps, served OCR refresh and independent/security gates remain. Goal OPEN, no push. [Evidence](evaluation/results/goal95-20261120/mixed-diacritic-qualifiers/report.md).
-
-20 November - Phase BB: fixed complete source quantity fields being omitted by balanced context windows. New source-owned duration/printed-grade anchors keep governing conditions and all alternatives without matching the proposed answer; only same-owner unprotected prose budget is borrowed, preserving tables, protected fields and8000-character cap. Guards cover unrelated deadlines, calendar dates, source IDs/filenames, GPA, cross-article headings and generic study-mode/time vocabulary. 28 new regressions: original14 exact baseline10 PASS/4 FAIL, final28 PASS; focused63 PASS, full suite2,450 PASS. Fixed250-input packing replay changes only controlled H19/H27,248 unchanged;35 ineligible saved turns explicitly retained/excluded from this component replay. H19 age bound and H27 passing row restored, all6 source fields across3 inputs packed. Zero provider calls, no source/index/sealed grading changes, no new generated answers or Recall score. Latest actual19/38=50.00%, post-fix E2E/Recall NOT VERIFIED; grounding/citation/arithmetic, retrieval gaps, served OCR refresh and independent/security gates remain. Goal OPEN, no push. [Evidence](evaluation/results/goal95-20261120/quantity-field-packing/report.md).
-
-20 November - Phase BA: fixed bare degree-adjacent uppercase school aliases silently dropping a comparison arm; aliases still require the existing authorized-candidate identity check, never a school whitelist. 31 new regressions exact before15 PASS/16 FAIL ->31 PASS; focused75 PASS, full suite2,422 PASS. Saved38-question identity replay changes only H19/H20/H27 to unresolved alias pending confirmation;35 unchanged. Conditional real local service with controlled historical identity now retrieves both schools for all three;0 provider calls, new Gemini alias decision NOT VERIFIED. Material audit finds H19 master age bound and H27 Danang threshold retrieved but lost in packing; H20 both material clauses packed. These two packing losses are the next verified priority. Original sources/index/sealed packets unchanged. Latest actual19/38=50.00%, post-fix E2E/Recall NOT VERIFIED; goal OPEN, no push. [Evidence](evaluation/results/goal95-20261120/degree-alias-scope/report.md).
-
-20 November - Phase AZ: fixed completed numeric registration workload being mistaken for a request for GPA-dependent enrolment permission. Preserves actual registration/mixed/anaphoric permission guards and graduation relationships; requested warning subject still needs source support. 29 new regressions old18 PASS/11 FAIL ->29 PASS, focused76 PASS, full suite2,391 PASS. Real saved-effective-query local hybrid/service replay H15 changes0 results to8 and packs both warning conditions, stopping before model; offline selected-corpus38-turn scope replay changes only H15,37 unchanged. Zero provider calls or source/index/sealed measurement changes. Actual latest19/38=50.00%, post-fix E2E/Recall NOT VERIFIED; aliases, retrieval, grounding/citation/arithmetic, served OCR refresh and independent/security gates remain. Goal OPEN, no push. [Evidence](evaluation/results/goal95-20261120/completed-registration-input/report.md).
-
-20 November - Phase AY: repaired fragmented scan chevrons only when original pixels prove an independent equality bar. Actual original Danang OCR changes exactly one < to <= on physical page15; HCMUS control text unchanged. Private backed-up full23-page ingestion reprocesses v7 into v8, preserves three prior corrections, adds exactly one verified sign, and emits corrected material into72 chunks; second ingestion reuses cache. 25 new regressions; final focused old51 PASS/9 FAIL ->60 PASS, full suite2,362 PASS. No provider calls or original PDF/store/index/sealed-packet changes. Served stores/indexes still require backed-up refresh; other OCR/routing/retrieval/grounding failures and independent/security gates remain. Latest actual19/38=50.00%; post-fix E2E/Recall NOT VERIFIED, no replay score or push, goal OPEN. [Evidence](evaluation/results/goal95-20261119/comparison-glyph-noise/report.md).
-
-19 November - Phase AX: fixed ordinary joined numeric labels being invented as course IDs (thang10/TRONG40), without changing original text, true ID handling, validator, model or index. 36 regressions: exact before14 FAIL/22 PASS, final36 PASS; full suite2,337 PASS. Offline282 query parses change only H09/H15/H17,279 unchanged. Real local hybrid/service probe on saved effective questions packs B+ material for H09 and both school thresholds for H17, stopping before model,0 provider calls. H15 still blocked by a separate grade-registration relationship guard; aliases in H19/H20/H27 and critical OCR error remain open. Original sealed measurements untouched: actual latest19/38=50.00%, post-fix E2E/Recall NOT VERIFIED; no combined replay score or push, goal OPEN. [Evidence](evaluation/results/goal95-20261119/joined-numeric-routing/report.md).
-
-19 November - Phase AW COMPLETE: real HTTP30 scenarios/38 turns on newly ingested HUTECH4052 master and Danang4096 distance originals, frozen post-AV Gemini3.5 Flash-Lite/minimal, 46 pages/185 chunks. 19 PASS/19 FAIL =50.00% E2E; actual rank captures38/38, strict usable Recall1/3/5=17/33,19/33,20/33 (51.52%,57.58%,60.61%); source-sufficient final14/20=70%, raw semantic first drafts19/19 returned (all generated22/32=68.75%, not full schema compliance). Semantic emitted cites19/20=95%, all fields18/20=90%, complete answer+semantic citation14/33=42.42%. REA0/4,CROSS0/4,NAT2/4, CTX6/10 and1/2 whole conversations. One critical original-PDF <= to < OCR-bound error; 12 missing-source/empty/conflict failures,5 correct drafts lost in validation/citation/repair, one final timeout retained.52 provider attempts/43 success-stage events,40 main prompts/39 drafts; collector retries0, all six confirmed free slots, p50/p95=12.273/29.033s. All38 now locked; source/code/config/UI/index/gold unchanged through sealed grading. Different bank from DLU80%, not a causal30-point delta and no pooled score. Independent/global OCR/cross-user NOT VERIFIED; goal OPEN, no push below90%. Next: actual scope/retrieval and extraction/validator regressions from saved evidence, no locked-question resend. [Report](evaluation/campusai-development-hutech-udn-20261119/report.md).
-
-19 November - Phase AW STARTED: new HUTECH4052 master/native and Danang4096 distance/noisy-OCR originals, 46 pages/185 chunks, isolated fresh fixture; post-AV source/config/UI pinned before authoring gold. Fixed30 cases/38 turns with8 groups including CROSS and two5-turn conversations; original images reviewed on16 material pages. Canonical lock plus29 retained-journal preflight confirms genuinely unasked questions. Real HTTP collection started once, unchanged Gemini3.5 Flash-Lite/minimal, owner-confirmed Free Tier/no billing, collector retries0. Keep every error; no runtime/index/PDF/gold edits until complete grading. Known source OCR lower <= to < mismatch remains in fixture and will be scored against original-image gold. No partial accuracy or independent-holdout claim; goal OPEN, no push. [Protocol](evaluation/campusai-development-hutech-udn-20261119/protocol.md).
-
-19 November - Phase AV: fixed verified negative-requirement acceptance in generic claim grounding. A waiver must retain explicit source-owned negative wording, fact markers and subject scope; unrelated clauses, metadata and cited chunks cannot lend it. Preserve valid terse positive rules beside unrelated negatives. 23 regressions: exact prior14 FAIL/9 PASS, final23 PASS; full suite2,301 PASS. Exact retained synthetic draft now rejected with identical prompt/context; this was not a Gemini hallucination observation. Offline214 held drafts keep identical outputs, 0 provider calls. Original measured packet remains unchanged: actual E2E24/30=80.00%, post-fix accuracy NOT VERIFIED. General semantics/OCR/index adoption/independent/security qualification still open; no push, goal OPEN. [Evidence](evaluation/results/goal95-20261119/negative-requirement-grounding/report.md).
-
-19 November - Phase AU: resolved paraphrased-claim primary-page anchors inside the unchanged public quote. One bound physical page must support all single-chunk claims with strict recognized markers and subject words; split/ambiguous/unquoted support is not substituted. 16 regressions (exact before 3 FAIL/13 PASS, after 16 PASS); full suite 2,278 PASS. Offline 214 drafts change only D04 p5 to p6 and historical U07 p14 to p15, with support anchors; other fields/prompts/context unchanged, 0 provider calls. Original PDF images verify navigation; frozen U07 still has an old OCR < versus <= error, not repaired or counted correct here. A separate synthetic negative-draft probe exposes UNRESOLVED claim-polarity acceptance despite the anchor selector rejecting it; prioritize that general validator fix. Original measured packet unchanged: actual E2E 24/30 = 80.00%, post-fix metrics NOT VERIFIED; no push or combined replay score, goal OPEN. [Evidence](evaluation/results/goal95-20261119/paraphrase-page-anchor/report.md).
-
-19 November - Phase AT: citation subsection labels now resolve from actual quoted source/claim spans, using existing bound physical-page context for mid-clause chunks. Correct broad/literal headings and unknown legacy/table contracts are preserved; grid/decimal values are not clause indexes. 22 regressions (exact before 10 FAIL/12 PASS, after 22 PASS); full suite 2,262 PASS. Offline 214 first drafts produce 36 section-path changes, including all 8 verified DLU clause errors; all other output fields, held prompts/context, quotes, pages and ranks are identical. 0 provider calls, original measured packet unchanged. D04 primary page remains UNRESOLVED in this phase (quote starts p5; material facts p6); raw chunk/table metadata not migrated. Actual E2E 24/30 = 80.00%, post-fix E2E/citation metrics NOT VERIFIED; no push. Next: primary-page anchors and independent qualification; goal OPEN. [Evidence](evaluation/results/goal95-20261119/citation-section-coordinates/report.md).
-
-19 November - Phase AS: repaired source-bound relative duration minimum arithmetic for DLU D14. Mode names/rate/same-programme scope come from agreeing claim, citation and original source; typed hypothetical durations, exact minimum, units and comparison are checked. Bare duration references retain the unique question target; complete mode names beat embedded shorter names. Year/month/week units now participate in per-PDF source ownership checks. 37 final regressions (exact before 18 FAIL/19 PASS, after 37 PASS); full suite 2,240 PASS. Offline 214 held first drafts restore only D14 verbatim, 213 unchanged; its saved second draft is also restored verbatim, identical held prompts/context, 0 provider calls. Original measured packet unchanged: actual E2E 24/30 = 80.00%, post-fix NOT VERIFIED. No combined replay score/model change/push. Next: citation subsection/primary-page locators and independent product/security qualification; goal OPEN. [Evidence](evaluation/results/goal95-20261119/relative-duration-minimum/report.md).
-
-19 November - Phase AR: repaired source-bound hypothetical online-workload cap arithmetic. Claim, quote and original cited chunk must agree; total/proposal/derived ceiling, units, normal regime, programme and comparison are checked without granting permission or exemptions. 36 new regressions (exact before 10 FAIL/26 PASS, after 36 PASS); full suite 2,203 PASS. Offline 214 held first drafts restore DLU D15 verbatim, 213 unchanged with identical held prompts/context; its saved policy-only repair receives a checked quantity comparison. Prototype false-positive guards were reproduced and fixed before acceptance. 0 provider calls; measured packet and UI unchanged. Actual E2E remains 24/30 = 80.00%, post-fix NOT VERIFIED; no combined replay score or push. Next: D14 duration arithmetic, citation locators and independent qualification. Goal OPEN. [Evidence](evaluation/results/goal95-20261119/online-workload-caps/report.md).
-
-19 November - Phase AQ: fixed indexed numeric pipe rows being misread as section headings. Actual backed-up DLU scan cache upgrades from v13 to v14: 97 to 93 chunks, 32 pages, 0 parser/OCR/provider calls, unchanged original PDF/OCR text/table cells. 24 new regressions (before 16 FAIL/8 PASS, after 24 PASS); full suite 2,167 PASS. Separate pinned-local BGE hybrid/actual packing probes put the full D10/D13 grid at rank 1; all 21 returned literal quotes remain in top-5 and packed context. Standalone diagnostic orders differ from app orchestration, so this is not a new native Recall/E2E score. Exact historical v13 jobs remain readable; user indexes need normal reingestion/rebuild. Original measured packet unchanged: actual E2E 24/30 = 80.00%, post-fix NOT VERIFIED. Remaining: duration/online-credit numeric applications, citation locators and independent qualification. Goal OPEN, no push. [Evidence](evaluation/results/goal95-20261119/indexed-table-rows/report.md).
-
-19 November - Phase AP: exact pre-retrieval cause DLU D06 reproduced: ordinary prerequisite pass/enrol sequencing was classified prerequisite_subject_ambiguous. Bounded single-source generic policy grammar now reaches grounded retrieval; concrete names/codes, credit hops, chains and source ambiguity retain proof gates.20 new regressions (before8 FAIL/12 PASS, after20 PASS); full suite2,143 PASS. Offline244 saved requests change only D06,243 unchanged. Actual local service/BM25 probe packs the prerequisite passing condition and stops before model;0 provider calls, not production Recall or E2E. Measured DLU remains24/30=80.00%; post-fix E2E NOT VERIFIED; goal OPEN, no push. [Evidence](evaluation/results/goal95-20261119/prerequisite-policy-routing/report.md).
-
-19 November - Phase AO: verified joined OCR bound operands now share bounded spacing views in claim/source and visible numeric validation; original OCR/quotes, IDs, values and units preserved.25 new regressions (exact before12 FAIL/13 PASS, after25 PASS); full suite2,123 PASS. Offline214 held first drafts restore only DLU D09,213 unchanged, identical prompt/context and0 provider calls. Original graded fixture/seal unchanged; latest actual E2E24/30=80.00%, post-fix E2E NOT VERIFIED; no push, goal OPEN. [Evidence](evaluation/results/goal95-20261119/joined-bound-spacing/report.md).
-
-19 November - Phase AN COMPLETE: exact new DLU32-page scan, unchanged frozen post-AM Gemini3.5 Flash-Lite/minimal;24 scenarios/30 turns collected once and graded24PASS/6FAIL=80.00%. Actual ranked Recall@5 verified subset23/25=92.00%; one routing capture missing, full cohort NOT VERIFIED (23/26 lower bound88.46%). Conditional answer pipeline20/23=86.96%, first draft23/23 on source-sufficient turns; three correct drafts lost by numeric validation. Two table retrieval misses, one pre-retrieval gate; all-field citations12/21=57.14%. CTX8/8 and conversations2/2, REA1/4, OCR2/4, NAT3/4.31 provider attempts/successes and31 full prompts/drafts,0 final provider errors; p50/p95 7.701/14.970s. All30 now locked; independent holdout/global OCR/cross-user metrics NOT VERIFIED. Different bank from UIT70%, no causal delta. Frozen input/source snapshot and grading seal retained; no push below90%; goal OPEN. [Report](evaluation/campusai-development-dlu-20261119/report.md).
-
-19 November - Phase AN preparation: acquired a genuinely new official DLU32-page scanned PDF (no prior retained ingestion hash match). Frozen post-AM production runtime and unchanged Gemini3.5 Flash-Lite/minimal before authoring. Actual local OCR succeeded32 pages/97 chunks in33.33s; pinned-local BGE index built separately in57.41s. Original OCR store backed up before source-path rebinding/indexing; all preparation bindings verified.0 provider calls; public question bank/gold not authored and live measurement NOT STARTED. Planned24 scenarios/30 turns require original-image gold review and canonical plus retained-journal preflight. Same-agent development, not independent holdout certification. No quality score or push; latest actual E2E remains21/30=70.00%. [Protocol](evaluation/campusai-development-dlu-20261119/protocol.md).
-
-19 November - Phase AM: repaired literal governing-section ownership: long explicit legal headings retained, tables bind to a unique literal grid instead of first page overlap, and cached numbered clauses retain their article parent.17 new regressions; full suite2,098 PASS. Backed-up17-page native cache re-chunks75 to85 with0 parser/OCR calls and unchanged parsed text/table values; fresh native path80 chunks. Separate pinned-local BGE index proves four retained literal quotes now have correct parents at ranks1/1/2/1, unchanged physical pages. Historical v12 jobs remain readable; visual-scope caches fall back to source ingestion rather than losing geometry. Original measurement/user data untouched,0 Gemini calls, no push; actual E2E21/30=70.00%, post-fix/independent metrics NOT VERIFIED. Next: fresh genuinely unasked live measurement. [Evidence](evaluation/results/goal95-20261116/section-ownership/report.md).
-
-16 November - Phase AL: source-bound proportional recognition-cap arithmetic now preserves typed hypothetical totals/proposals and exact derived ceilings, checks programme/source/owner/conditions/comparison, and completes a policy-only quantity answer through ordinary validation.29 new regressions; full suite2,081 PASS. Held187 first drafts restore UIT T15 verbatim,186 unchanged with identical prompt/context; its separately saved policy-only repair gets a verified application. No copied golden values, rounding invention or cross-PDF borrowing.0 provider calls;29 original/prepared fixture files and the measured packet unchanged. Actual E2E remains21/30=70.00%, post-fix/independent metrics NOT VERIFIED; no push. Next: governing-section metadata and fresh valid measurement. [Evidence](evaluation/results/goal95-20261116/proportional-credit-cap/report.md).
-
-16 November - Phase AK: fixed verified institution/temporal grammar gates: school predicate phai and facility phrase no longer become unknown names; course duration khoa N nam no longer becomes a cohort; transfer-policy topic change keeps only a bounded prior USER owner and approving officials are not an all-school query.32 new regressions; full suite2,052 PASS. Offline70 requests change only UIT T01/T14/T18 turn3/T21,66 unchanged. Actual service identity gate resolves all4 without any provider call. Unknown school, comparison, explicit source-switch and calendar/version guards retained. Original measured inputs unchanged; no Gemini calls/model change/push. Actual E2E remains21/30=70.00%, post-fix/independent metrics NOT VERIFIED. [Evidence](evaluation/results/goal95-20261116/routing-grammar/report.md).
-
-16 November - Phase AJ: verified grade-table failures were caused by folded can in den can being treated as a requirement, and a below-bound query being parsed as a personal scalar. Removed the false bare-range assertion; separated explicit ranges/scalars; retained original headed grading rows and verified visible operator/inclusivity fidelity.34 new regressions; full suite2,020 PASS. Held187 first drafts restore only T09/T12 verbatim,185 unchanged, no kept answer lost, identical prompt/context; T10/T11 false conflict guards clear without inventing missing drafts. Actual-source adversarial operator mutations rejected.0 provider calls; original measurement unchanged, wrong inherited section labels still unresolved. Latest E2E21/30=70.00%; post-fix/independent metrics NOT VERIFIED; no push. [Evidence](evaluation/results/goal95-20261116/grade-range-intent/report.md).
-
-16 November - Phase AI: visible percentage-boundary conclusions now bind the exact source operator, event, denominator, consequence and claim-owned quote. Ten wrong strict/inclusive applications reproduced before repair;34 new regressions and full suite1,986 PASS. Held replay187 first drafts changes only the wrong UIT T13 conclusion from accepted to rejected;186 unchanged, identical prompt/context,0 provider calls. Existing repair receives source-derived boundary diagnostics and an offline two-draft test preserves the correction. No model/prompt/UI change or push. Offline rejection is NOT a correct live answer: latest measured E2E remains21/30=70.00%, post-fix/independent metrics NOT VERIFIED; all attempted questions locked. [Evidence](evaluation/results/goal95-20261116/percentage-boundary/report.md).
-
-16 November - Phase AH, new-source native measurement COMPLETE:24 genuinely new scenarios/30 turns on frozen post-AG source, exact UIT507/2024 PDF and unchanged Gemini3.5 Flash-Lite/minimal.21PASS/9FAIL=70.00% E2E; conditional18/23=78.26%; verified Recall@5=23/23 but3 answerable routing turns lack ranks, so full-cohort Recall NOT VERIFIED (lower bound23/26=88.46%). First answer drafts20/21 correct; semantic citations21/22, all citation fields17/22 due4 wrong section labels; critical threshold contradiction1. NAT4/4; DOC1/4, REA1/4, CTX7/8 and whole conversations1/2.30 turns collected once, all now locked,0 final provider-error turns;35 attempt stages/30 success stages with5 uncategorized non-success attempts.25 full generation prompts/drafts;5 auxiliary-success prompts missing. No runtime edits during measurement or gold in inference. Measured source snapshot173 files retained. No push below90%; full95% goal OPEN. This is a different bank from32/40, not a causal score delta. Priority: strict threshold equality, correct-draft validation and routing/grade guards. [Report](evaluation/campusai-development-uit-20261116/report.md).
-
-
-16 November - Phase AG: new UIT source ingestion exposed a wrapped issuer-name defect. Proof and metadata now use the same complete literal issuing heading from its original chunk; no stitched citation. Backed-up metadata-only refresh keeps17 pages/75 chunk IDs and unchanged parsed source, with0 parser/OCR calls.13 new regressions; full suite1,952 PASS (58.01s). Provenance audit113 retained metadata records changes only the new UIT record. Exact old v5 producer jobs remain readable; new metadata usesv6. No Gemini, model/prompt change, user data migration or push. Latest native accuracy remains32/40=80.00%; current/independent metrics NOT VERIFIED. Cropped Cc remains UNRESOLVED. [Evidence](evaluation/results/goal95-20261116/wrapped-issuer-heading/report.md).
-
-
-16 November - Phase AF: hypothetical replacement-credit recording is now source-bound and complete. Offline U16 keeps the original name/mark rule and adds the original-course credit amount, proved from the current hypothesis and unchanged cited field owner.24 new regressions; full suite1,939 PASS (21.53s). Across166 saved first drafts, only U16 changes,165 results unchanged, no retained answer lost. Ownership validation now runs without optional model repair; wrapped source grading-scale labels remain valid. No Gemini, prompt/model change, data migration or push. Actual native accuracy remains32/40=80.00%; post-fix and independent metrics NOT VERIFIED. [Evidence](evaluation/results/goal95-20261116/replacement-credit-application/report.md).
-
-
-16 November - Phase AE: repeated literal conditions now retain the requested printed subsection. Offline U23.2 replay keeps the exact correct answer and physical page19, replacing the wrong change-of-major quote with the actual institution-transfer parent and condition.16 new regressions; full suite1,915 PASS. Across166 saved first drafts, exactly this quote changes,165 results unchanged, no retained answer lost. No Gemini, original data migration or push. Actual native accuracy remains32/40=80.00%; post-fix and independent metrics NOT VERIFIED. [Evidence](evaluation/results/goal95-20261116/citation-subsections/report.md).
-
-
-**16 November - Phase AD, symbolic comparison fidelity:** validator now checks literal direction/inclusivity, operand case and document ownership in both claims and visible answers. Actual private 21-page original-PDF ingestion supplies fresh hash-bound page evidence: with identical context/prompt/saved draft, the old validator accepts the wrong strict lower bound; the new one rejects it. **35 new regressions; full suite 1,899 PASS**. All166 ordinary saved-draft outputs unchanged, no kept answer lost. No Gemini, original data migration or push. Measured native accuracy remains **32/40 = 80.00%**, post-fix NOT VERIFIED. Next: citation subsection scope, application completeness, remaining OCR and independent measurement. [Evidence](evaluation/results/goal95-20261116/symbolic-comparisons/report.md).
-
-**16 November - Phase AC, raster grade-cell verification:** two pinned local readers now prove a suspect letter cell against its exact raster footprint; no lookup or numeric rewrite. Real v6/v7 OCR replay restores @ to C with every other source character unchanged in three execution modes, including the rotated source. Full private ingestion of33 pages publishes the corrected row/proof and reuses the new cache; BM25 rank1 plus offline context. **1,864 tests PASS** (28 new cases + one expanded legacy-policy case). **Cropped hybrid Cc and numeric/header corruption remain UNRESOLVED**. No Gemini, original data migration or push. Actual measured answer accuracy remains **32/40 = 80.00%**; post-fix NOT VERIFIED. [Evidence](evaluation/results/goal95-20261116/grade-glyph-review/report.md).
-
-**16 November - Phase AB, captioned numeric rows:** keeps literal table headers/rows together and fixes destructive numbered-heading joins. Version v12 can re-chunk completed v11 text; exact old job identities stay readable. **1,835 full-suite PASS** (15 new cases + two expanded version cases). Controlled local BGE replay on unchanged OCR moves the B row and corrupt-C row from absent top-8 to rank1 in both U05/U08; both enter offline packed context. Reuses159 vectors, encodes1. **C remains @ / UNRESOLVED**. No Gemini, original data migration or push. Measured answer accuracy remains **80.00% (32/40)**; post-fix NOT VERIFIED. [Evidence](evaluation/results/goal95-20261116/grade-table-rows/report.md).
-
-**16 November - Phase AA, course-failure threshold:** preserves literal governing list headings in citations and proves below-bound failure for the correct course kind/scale with an explicitly discharged alternate-policy exception. Also rejects a failing conclusion at exact equality. **36 new regressions; full suite 1,818 PASS**. Offline replay of 166 first drafts restores U13 verbatim; 165 unchanged, none lost. Zero provider calls and no push. Measured accuracy remains **32/40 = 80.00%**; post-fix NOT VERIFIED. Next: grade-table extraction/chunking, application completeness, citation scope and independent measurement. [Evidence](evaluation/results/goal95-20261116/course-failure-threshold/report.md).
-
-**16 November - Phase Z, weighted grade proof:** source-bound verification now retains hypothetical weighted-grade calculations, checks printed scale/rounding and blocks wrong arithmetic, policy invention, unrelated units and borrowed document ownership. **37 new regressions; full suite 1,782 PASS**. Offline replay of 166 first drafts restores U15 verbatim; 165 unchanged, no previously kept answer lost. Zero provider calls; no push. Actual measured accuracy remains **32/40 = 80.00%**; post-fix NOT VERIFIED. [Evidence](evaluation/results/goal95-20261116/weighted-score-proof/report.md).
-
-**16 November - Phase Y, academic role routing:** fixed ordinary administrative roles and enrolled-school descriptions being treated as unknown university names. Offline replay of 40 saved requests changes exactly U04/U32; 38 decisions unchanged. Actual service routing resolves both without an alias-model call. **1,745 tests PASS**, including 32 new regressions. No Gemini calls or push. Latest measured answer accuracy remains **32/40 = 80.00%**; post-fix accuracy NOT VERIFIED. [Evidence](evaluation/results/goal95-20261116/academic-role-routing/report.md).
-
-**16 November - Phase X, OCR comparison operators:** restored three pixel-proven inclusive operators while preserving four strict operators on the original PDF page. Real ingestion of a private copy invalidated old OCR, published corrected source into chunks, then reused the new cache. **1,713 tests PASS**. No Gemini calls, no original PDF/index edits, no push. Latest measured answer accuracy remains **32/40 = 80.00%**; post-fix accuracy NOT VERIFIED. Remaining priorities: table rows, typed user arithmetic, role routing and citation scope. [Evidence](evaluation/results/goal95-20261115/relation-glyphs/report.md).
-
-**15/11 · Phase W — đo thật câu/fact mới:** thu đủ **32 kịch bản/40 lượt** sau Phase V bằng app HTTP thật + Gemini hiện tại: **32/40 PASS = 80,00%**, Recall@5 strict **32/36 = 88,89%**, conditional **28/32 = 87,50%**, citation semantic **34/36 = 94,44%**, 1 sai cận critical do OCR. NAT4/4, CROSS4/4, CTX12/12; OCR1/4, REA1/4. 50 provider stages, 0 lượt lỗi provider; latency p50/p95=4,257/8,404s. Không so delta với19/29 trên bộ khác. Cả40 câu đã khóa. Ưu tiên sửa OCR ≤, bảng bị tách hàng, proof giả thiết/tính toán, role routing “đang/khoa”; không đổi Gemini, không push vì E2E<90%. [Báo cáo](evaluation/campusai-development-unasked-20261115-v1/report.md).
-
-**15/11 · Coverage số viết bằng chữ:** sửa validator và phần khai báo claim thiếu để chặn số/ngày/đơn vị/mốc tính sai, không mượn số từ thủ tục hoặc PDF khác; giữ câu trả lời đúng và đủ quote cho N24. **25 regression mới PASS; toàn suite 1.682 PASS**. Replay 129 draft chỉ đổi N24, 128 bản ghi khác không đổi; không mất đáp án public. Probe “chín ngày” sai được chặn, “9 ngày” vẫn bị chặn. Không gọi Gemini, chưa có accuracy native sau sửa; goal OPEN, không push. Tiếp theo đo bằng câu hỏi/fact chưa từng thử và xử lý wording N23; independent holdout còn thiếu. [Phase V](evaluation/results/goal95-20261115/visible-deadline-coverage/report.md).
-
-**15/11 · Lỗi coverage mới đã xác minh:** probe offline giữ nguyên claim nhưng đổi “bảy ngày”→“chín ngày” vẫn được validator chấp nhận; đổi thành “9 ngày” bị chặn. Nguyên nhân là chi tiết ngoài claim và số viết bằng chữ chưa được kiểm hết. Ưu tiên sửa tiếp, không quy cho LLM, không tính thành điểm native. [Bằng chứng](evaluation/results/goal95-20261115/visible-deadline-coverage/report.md).
-
-**15/11 · Citation theo claim và giữ điều kiện:** sửa chọn quote khi OCR khác dấu, nhận đơn vị tín chỉ hỗn hợp dấu, gắn trang bằng literal support anchor nhưng giữ nguyên context dẫn nhập; đưa anchor qua public API, preview PDF và cache. **11 regression mới; focused 28 PASS; toàn suite 1.657 PASS**. Replay 129 draft đã lưu: N09 giữ đáp án, trang11→12; 8 quote thay đổi, 121 không đổi, không mất đáp án được giữ. Không gọi Gemini; accuracy sau sửa NOT VERIFIED. Còn N24 thiếu coverage chi tiết hạn nộp, independent native holdout; goal OPEN, không push. [Phase U](evaluation/results/goal95-20261115/citation-accent-spans/report.md).
-
-**15/11 · Tên đơn vị ban hành:** sửa metadata ưu tiên đại học mẹ dù PDF có tên trường thành viên. Routing và provenance dùng chung bằng chứng tiêu đề in trên nguồn; không chọn bừa khi nhiều trường. **8 regression mới; focused 213 PASS; toàn suite 1.646 PASS**. Audit index gốc xác nhận HCMUS đổi đúng tên trường, HSU giữ nguyên; không gọi Gemini. Accuracy sau sửa NOT VERIFIED; còn citation và independent holdout, goal OPEN, không push. [Phase T](evaluation/results/goal95-20261115/issuer-heading/report.md).
-
-**15/11 · Identity và hội thoại:** sửa nhầm “đã tải, cho tôi”, vai trò ngoài trường, chuỗi đối tượng từ lời người dùng và khẳng định ngay trong câu hỏi; nhận đúng hồ sơ điểm cá nhân còn thiếu. **38 regression mới; 60 focused; toàn suite 1.638 PASS**. Replay index/BGE-M3 thật N21.3/N22/N25 PASS, context audit 144 requests chỉ đổi 3 context; không gọi Gemini. Điểm native giữ **19/29 = 65,52%**, sau sửa NOT VERIFIED. Còn lỗi tên đại học mẹ/trường ban hành và citation; goal OPEN, không push. [Phase S](evaluation/results/goal95-20261115/identity-local-antecedents/report.md).
-
-**15/11 · Vai trò số trong validator:** đã sửa nhãn thang điểm có header nguồn và các phép áp dụng operand tích lũy/nghỉ học có kiểu, điều kiện, mẫu số và phạm vi nhóm/chương trình. Chặn thêm sai dấu bằng, số bịa và mượn header từ PDF khác. **45 regression cases mới PASS; cùng typed-premise cũ 67/67 PASS; toàn suite 1.600 PASS**. Replay giữ cùng context/draft trên 129 bản ghi: khôi phục N08/N16/N17 và V2-OCR02, 125 kết quả không đổi, không làm mất đáp án trước đó được giữ. Không gọi Gemini, không tính replay thành accuracy; điểm native gần nhất vẫn **19/29 = 65,52%**, sau sửa NOT VERIFIED. Tiếp theo xử lý identity/multi-turn N21.3/N22, hỏi lại sai N25 và trang citation. Goal95% OPEN, không push. [Phase R](evaluation/results/goal95-20261115/numeric-context-roles/report.md).
-
-**15/11 · Phân chủ đề theo từng trường:** đã sửa routing để mỗi PDF chỉ nhận vế hỏi thuộc trường đó, giữ nguyên câu hỏi đầy đủ cho generation/validation. Nhận biết “ở A…, còn ở B…”; câu chung hoặc phân vế mơ hồ giữ retrieval cũ. **18 regression cases mới PASS; cùng Phase P 40/40 PASS; toàn suite 1.555 PASS**. Replay query service với BGE-M3 thật, index gốc: N18/N19 từ 4 candidates chỉ Hoa Sen sang 8 candidates, nguồn đúng hai trường ở rank1–2 và đủ nội dung cần hỏi trong packing. Không gọi Gemini; chưa có accuracy sau sửa, điểm live gần nhất vẫn **19/29 = 65,52%**, không push. Tiếp theo sửa numeric validator, identity/multi-turn và citation đã có trace. [Phase Q](evaluation/results/goal95-20261115/source-subject-routing/report.md).
-
-**15/11 · Đo nguồn mới và sửa gate chính sách:** đã thu/chấm đủ **25 ca/29 lượt** Hoa Sen–KHTN ĐHQG-HCM trên candidate pin: **19/29 PASS = 65,52%**, Recall@5 **21/27 = 77,78%**, conditional generation **18/21 = 85,71%**, 0 lỗi provider. Đây là development cùng agent, chỉ năm trang hỗ trợ đã kiểm ảnh, chưa phải independent holdout. 7/10 FAIL trước model; 3 bị validator làm mất draft đúng. Sau khi chấm xong, sửa `source_scope.py` cho phép hỏi quy định công bố/duyệt lịch thi và áp dụng GPA đã cung cấp; **22 regression cases PASS, toàn suite 1.537 PASS**. Replay offline N01/N15 qua gate và có nguồn ở BM25 rank1/rank3; chưa đo accuracy sau sửa. CROSS còn chặn chủ đề của trường khác ở mỗi scope; identity/multi-turn, số giả thiết và citation còn mở. Giữ khóa mọi câu đã thử; model/PDF/gold/index không đổi, không push. [Báo cáo đo](evaluation/campusai-development-new-schools-20261115/report.md), [Phase P](evaluation/results/goal95-20261115/policy-routing/report.md).
-
-**15/11 · Kiểm chứng số lượng:** sửa retrieval và packing cho giả thuyết “đúng một/exactly one”. Tìm tên trường trong nguồn, giữ mọi số lượng/ngoại lệ, không lấy số người dùng làm policy. **31 regression cases PASS; toàn suite 1.456 PASS**. Hybrid local thật tái hiện đủ 8 rank gốc rồi đưa nguồn D28 **rank 6→1**; replay 340 context chỉ D28 đổi, không mất quote cũ. Chưa gọi Gemini hoặc có accuracy mới; điểm live vẫn **68,75%**. Goal OPEN, không push. [Phase O](evaluation/results/goal95-20261115/cardinality-packing/report.md).
-
-**15/11 · OCR mất cuối dòng:** đã xác minh AUTO 1,5× bỏ “định. Trong”, làm sai phạm vi ngoại lệ D02. Thêm đọc lại crop có kiểm hình học, hai lần OCR đồng ý, giữ nguyên prefix/số và giới hạn tài nguyên. **32 regression cases PASS; toàn suite 1.425 PASS**. Audit 50 trang chỉ phục hồi một dòng; upload thật hai PDF vào kho riêng đủ trang, index sẵn sàng, 15/15 probes PASS. Nguồn đã sửa đi vào index/context; chưa đo câu trả lời mới, chưa đổi dữ liệu người dùng. Điểm live vẫn **68,75%**, goal OPEN, không push. [Phase N](evaluation/results/goal95-20261115/ocr-segmentation/report.md).
-
-**15/11 · Bảng giờ học:** xác minh OCR/index vẫn có hàng nhưng chunker tách chúng khỏi tiêu đề. Đã sửa nhận diện hàng giờ, nâng cache v10→v11 không chạy OCR lại và giữ identity job cũ. **18 regression cases PASS; toàn suite 1.392 PASS**. Kiểm BM25/prompt offline đưa đúng hàng D09 vào rank 2 và context; không đổi index gốc, không tính accuracy mới. Điểm live gần nhất vẫn **68,75%**; goal OPEN, không push. [Bằng chứng](evaluation/results/goal95-20261114/timetable-chunk-fix/report.md).
-
-**15/11 · Mệnh đề điều kiện và điểm chữ:** đã xác minh lỗi D13 do OCR “điềm F” làm mất grade marker. Thêm proof nguyên mệnh đề, giữ nguyên ký hiệu/điều kiện/tên riêng; chặn ghép W/F sai điều kiện. 20 regression cases PASS; toàn suite **1.374 PASS**. Replay chỉ giữ lại D13; D01 và176 bản ghi lịch sử không đổi. Chưa đo native mới; điểm live gần nhất **22/32 = 68,75% PASS xác nhận**. Goal ≥95% OPEN; không push. [Bằng chứng Phase L](docs/GOAL95_PROGRESS_20261114.md#phase-l-preserve-a-literal-conditional-grade-despite-ocr-keyword-noise--15-november).
-
-**14/11 · Giả thiết số có kiểu:** thêm kiểm chứng khoảng điểm theo nhãn/cận có trong nguồn, ngưỡng cảnh báo đúng kỳ và chuyên cần đúng loại học phần. 42 regression cases PASS; toàn suite **1.354 PASS**. Replay giữ lại draft D17/D18/D19, 76 draft v98 không đổi. Chặn cả gán sai loại khi số trùng mốc nguồn; không whitelist toàn bộ số trong câu hỏi. Chưa đo native mới; điểm live gần nhất **22/32 = 68,75% PASS xác nhận**. Goal ≥95% OPEN; không push. [Bằng chứng Phase K](docs/GOAL95_PROGRESS_20261114.md#phase-k-source-defined-score-bands-and-scoped-user-premises).
-
-**14/11 · Trang citation:** thêm định vị quote theo trang vật lý, kiểm hash PDF/cache và giữ nguyên chunk/rank/context. Replay sửa đúng 3 trang CTU/NLU; 76 chuỗi draft v98 không đổi. 17 regression cases PASS; toàn suite **1.312 PASS**. Không gọi lại Gemini hoặc tính replay thành accuracy mới; điểm live gần nhất vẫn **22/32 = 68,75% PASS xác nhận**. Goal ≥95% OPEN; không push. [Bằng chứng Phase J](docs/GOAL95_PROGRESS_20261114.md#phase-j-resolve-the-physical-page-of-a-source-selected-quote).
-
-**14/11 · Đo live mới CTU/NLU:** 28 ca/32 lượt chưa từng hỏi, candidate hiện tại/model minimal giữ nguyên: **22 PASS, 8 FAIL, 2 GOLD_REVIEW; 22/32 = 68,75% PASS xác nhận**. Recall@5 **26/30 = 86,67%**; conditional generation **19/26 = 73,08%**; reasoning **1/4**. Không có lỗi provider. Validator xử lý giả thiết số, OCR bảng và trang citation vẫn yếu. Dùng snapshot extraction cũ, cùng agent soạn/chấm; không phải blind holdout độc lập. Goal ≥95% OPEN; không push. [Báo cáo và trace mới](evaluation/campusai-development-ctu-nlu-20261114/report.md).
-
-**14/11 · Suy luận số học:** thêm kiểm chứng tổng đăng ký hai kỳ cùng năm từ dữ kiện giả định của người dùng và trần năm có nguồn đúng hình thức đào tạo. 14 kiểm thử PASS; toàn suite **1.295 PASS**. Replay 100 draft giữ lại REA02 với citation gốc; 99 kết quả còn lại giữ nguyên. Accuracy mới NOT VERIFIED; goal ≥95% OPEN. [Bằng chứng Phase H](docs/GOAL95_PROGRESS_20261114.md#phase-h-typed-annual-registration-arithmetic).
-
-**14/11 · Vị trí trong citation:** sửa kiểm chứng khoản/điều và học kỳ có ngay trong quote, gồm danh sách dùng chung tiêu đề. 10 kiểm thử liên quan PASS; toàn suite **1.281 PASS**. Replay 100 draft: giữ lại hai draft từng bị từ chối sai; 98 kết quả còn lại giữ nguyên. Accuracy mới NOT VERIFIED; goal ≥95% OPEN. [Bằng chứng Phase G](docs/GOAL95_PROGRESS_20261114.md#phase-g-validate-locators-stated-in-the-actual-citation).
-
-**14/11 · Validator:** sửa bộ tách nhãn điều kiện/kết quả, giữ lại draft có nguồn bị loại sai vì từ “thì” và phần “do đó”. 11 kiểm thử liên quan PASS; toàn suite **1.271 PASS**. Đối chiếu 100 draft đã lưu: đúng một kết quả thay đổi, citation gốc giữ nguyên. Đây là replay component, accuracy mới còn NOT VERIFIED; goal ≥95% OPEN. [Bằng chứng Phase F](docs/GOAL95_PROGRESS_20261114.md#phase-f-conditional-label-validation-preserves-supported-drafts).
-
-**14/11 · Hội thoại sau benchmark:** đã sửa mất chủ đề ở câu so sánh ngầm và lượt đổi thời điểm. 22 regression cases PASS; toàn suite 1.260 PASS. Replay offline 83 requests thay đổi đúng 2 context, không gọi Gemini và không tính thành accuracy mới. Model production giữ nguyên; goal ≥95% còn OPEN. Chi tiết: [Phase E](docs/GOAL95_PROGRESS_20261114.md#phase-e-preserve-implicit-comparisons-across-conversation-turns).
-
-Cập nhật: **14/11/2026 · Asia/Bangkok**.
-
-**Benchmark model A/B/C ngày 14/11:** đã đo bằng Gemini thật, thinking medium, ba PDF và context cố định; production v98/model minimal không đổi. Trên cùng 80 lượt có input hợp lệ ở A/B, final A = **37/80 (46,25%)**, B36 = **23/80 (28,75%)**, giữ cả lỗi provider/JSON. Trên 24 lượt cả hai trả draft đầu, raw A = **18/24**, B36 = **20/24**; đây là tập chọn lọc, chưa chứng minh model thắng toàn bộ. C đã thử 53/83 lượt, không trả draft; cả 5 lượt thử lại timeout bằng key khác vẫn timeout. Phần C còn lại và các lượt vi phạm kiểm soát được ghi NOT VERIFIED. Dùng cả sáu key theo xác nhận Free Tier/tắt billing của owner; không paid fallback, không push. Audit hash/input/journal PASS. Ưu tiên ngân sách token, validator và context trước khi quyết định đổi model. Goal ≥95% vẫn OPEN. Báo cáo: [A/B/C medium](evaluation/campusai-model-abc-20261113/report.md).
-
-## Trạng thái
-
-**Đo mới nhất (11/11):** bộ development200 trên candidate `ab081f3` đã thu/chấm xong: **63/200 PASS đồng thuận (31,5%)**,119 FAIL,16 REVIEW_REQUIRED,2 GOLD_DISPUTED. Có232/248 lượt app thực tế,16 lượt CTX phụ thuộc không khả dụng,64 lượt lỗi provider;245 POSTs dùng đủ6 project,p95=23,984s. Giữ đủ mẫu số200 và kết quả gốc; đây là bộ khác Golden100, không phải fresh holdout. Báo cáo: `data/operations/rag95-development200-semantic-20261109/native-final/report.md`. Goal ≥95% còn OPEN; không push.
-
-- [x] **NATIVE-200 — Thu và chấm baseline:** hoàn tất hai bản chấm độc lập, khóa các câu đã thử; không gửi lại và không ghép predictions nhiều candidate.
-- [x] **POSTBASE-01 — Sửa identity/failover (code/local):** mệnh đề quan hệ “đại học mà / university which…” không bị coi thành tên trường lạ; giữ tên trường thật và chặn trường thứ hai chưa rõ. Recovery window bắt đầu sau lỗi đủ điều kiện, chỉ giới hạn admission project tiếp theo; request đã được nhận giữ timeout cấu hình thay vì còn vài giây. Giữ quota/cooldown, không replay timeout/auth/partial stream. Toàn suite **844 PASS (16,40s)**. Chưa đo accuracy native trên bản sửa, không đổi điểm baseline.
-- [x] **POSTBASE-02 — Tên học phần có dấu (code/local):** ưu tiên spelling NFC đúng trong cột tên học phần; khớp bỏ dấu chỉ khi tên nguồn duy nhất. Không gộp hai tên khác dấu, không mất hai môn được hỏi so sánh, giữ các hàng trùng tên ở chương trình khác để scope xử lý; mã rõ ràng vẫn giữ nguồn của mã. Kiểm retrieval BM25 thật trên bảng giả định và Unicode NFC/NFD; audit đọc-only cùng scope/index của `pool-0202` bỏ ưu tiên nhầm trang39 (Vĩ mô), giữ trang38 (Vi mô),0 provider calls. Không sửa nguồn/index/gold hoặc điểm cũ. Toàn suite **853 PASS (26,76s)**; chưa có accuracy native sau sửa.
-
-Web app MVP có upload PDF, OCR nền/checkpoint, truy hồi hybrid, hỏi đáp có
-citation, hội thoại và quản lý tài liệu. Phase 5 hoàn tất nội bộ; Phase 7/8
-đóng theo phạm vi Chat-quality của chủ dự án. Chưa nghiệm thu bản phát hành cuối.
-Bộ Golden 100 gần nhất: **68/100** (32 FAIL,0 BLOCKED; lượt R15),
-chưa đạt mục tiêu ≥95%; không đổi trạng thái
-lịch sử thành một chứng nhận chất lượng tổng quát.
-Gemini Chat đã review đủ100 output R15: **81 PASS/19 FAIL** theo cách chấm
-nguồn của reviewer. Đây là chấm lại bản cũ, có khác biệt gold/rubric; không
-thay điểm strict68/100 hoặc chứng minh accuracy của code hiện hành.
-
-Theo yêu cầu ngày 31/10, các báo cáo được gom tại
-[báo cáo tổng quan](docs/PROJECT_OVERVIEW.md); log, bộ kiểm thử, benchmark và
-artifact nghiệm thu cũ đã bỏ khỏi cây làm việc. Mốc công việc dưới đây giữ
-trạng thái lịch sử. Muốn chứng nhận lại cần bằng chứng mới khớp source được
-chọn; không dựa vào đường dẫn artifact đã xóa.
-
-## Nền cải thiện hiện hành — 09/11/2026
-
-**Yêu cầu tổng quát hóa của owner:** mục tiêu ≥95% áp dụng cả PDF mới ngoài các tài liệu đại học đã dùng để phát triển. Không hard-code câu hỏi, đáp án, tên trường hoặc cấu trúc PDF cố định. Cần đánh giá riêng trên nguồn chưa dùng để sửa code, gồm nhiều lĩnh vực và PDF native/scan/mixed/bảng. Khi nguồn không đủ thông tin, mâu thuẫn hoặc không đọc được, phản hồi phải nói đúng giới hạn và yêu cầu làm rõ khi cần. Điểm của bốn PDF hiện tại không chứng minh accuracy ≥95% với mọi PDF.
-
-- [ ] **GENERALIZATION-95 — Xác minh trên PDF mới:** đóng băng tập nguồn/câu hỏi/rubric trước đo; kiểm nội dung, citation, số liệu/mã quan trọng, hội thoại và từ chối đúng. Chưa có kết quả native đủ chứng minh ≥95% trên nguồn mới. Giữ nguyên khóa câu đã hỏi và không ghép điểm nhiều candidate.
-
-- [x] **BASE-70 — Khôi phục theo yêu cầu owner:** đã đưa code, scripts và tests về đúng `962a147534bfc9dcbfb84655fa980d94cfcef58e` trước khi cải thiện tiếp; **480 tests PASS**. Đây là bản gắn với review Gemini Chat **69/100 (khoảng 70%)**, còn lỗi binding/quote/trang nên không gọi là accuracy đã chứng nhận. Không đổi gold, rubric hoặc điểm lịch sử.
-- [x] **Bảo toàn công việc:** các commit sau mốc này giữ ở nhánh local `archive/rag95-before-return-20261109`; thay đổi chưa commit lưu tại `.tmp/rag95-return-962a1475/before-return.patch`. Giữ nguyên tài liệu, index, raw predictions và question lock registry. Không push.
-- [x] **BASE-70-01 — Nhận diện nguồn linh hoạt:** bổ sung kiểm tra tên/alias theo toàn câu khi scope chưa rõ, chỉ đối chiếu tên từ nguồn được phép; tên trả về phải là substring thực của câu hỏi. Không chọn gần đúng hoặc lấy chủ đề làm tên trường; kết quả không chắc vẫn hỏi lại. Cache alias đã xác nhận dùng được ở vị trí ngữ pháp khác, gắn với cùng tập nguồn; kiểm thử bằng trường giả định và model kiểm soát, không gọi API thật.
-- [x] **BASE-70-02 — Tái sử dụng OCR đúng trang:** đưa lại riêng sửa chữa `01b342d8` và regression tương ứng để PDF scan đã xử lý hoàn tất không bị từ chối chỉ vì metadata cũ thiếu `readable_pages`. Vẫn kiểm status/version/coverage/trang OCR và quyền nguồn, không đọc bù từ trang khác.
-- [x] **BASE-70-03 — Hồi quy trên nền đã cải thiện:** **512 PASS / 0 FAIL / 0 SKIP (19,90s)**; không gửi lại câu đã khóa hoặc gọi Gemini. Chỉ bốn file source/test khác nền `962a1475`. Các task DONE sau mốc này bên dưới là lịch sử nhánh lưu, không tự coi tính năng đó còn hoạt động trên nền đã khôi phục.
-- [x] **BASE-70-04 — Giữ nghĩa câu hỏi và chủ đề hội thoại:** đưa lại riêng phần chuẩn hóa ngôn ngữ của `7b5494aa` và phần ngữ cảnh của `84aaf647`, không đưa lại thử nghiệm ưu tiên literal ranking. “ai” hỏi người không bị mở rộng thành Artificial Intelligence; đồng ý/đóng tiền không thành deadline; đăng ký tạm trú/chữ ký không thành học kỳ. Follow-up “vừa nói/đã đề cập/vẫn … đó” giữ chuỗi chủ đề từ user, không lấy câu trả lời assistant làm bằng chứng. **544 PASS / 0 FAIL / 0 SKIP (20,71s)**.
-- [x] **BASE-70-05 — Kiểm tra cơ chế bằng dữ liệu đã lưu:** 19/112 input cũ được loại phần mở rộng sai; lượt 3 CTX nghiên cứu giữ lại chủ đề user. Đã chạy so sánh hybrid thật trên cùng index gốc cho 4 input, dùng encoder local đã pin/GPU/CPU một luồng, không gọi Gemini. Lưu vào `post_restore_language_audit_20261109` trong results hiện có; đây không phải câu trả lời mới hoặc accuracy. Phương án đưa cụm từ hiếm lên đầu đã bị loại vì làm mất bộ citation của 4 câu dương tính cũ; không ship hoặc đổi rubric để che hồi quy.
-- [x] **BASE-70-06 — Phân biệt tên nguồn và ngữ pháp:** khi một nguồn đã được nêu rõ nhưng parser coi động từ sau “trường/school” là tên mới, kiểm tra cả câu với schema giới hạn; chỉ chấp nhận source đã có thật trong câu và cùng candidate được phép. Mask chỉ dùng cho phân tích danh tính; giữ nguyên câu hỏi cho vấn đáp, không cache động từ thành alias. Hỗ trợ động từ có dấu/cuối câu; không ghép tên qua dấu phẩy, không coi từ nằm trong tên trường viết hoa là acronym mới. Kiểm từng tên trường trong cùng mệnh đề để tên đã biết không che tên chưa rõ. Code đã hồi quy; hai ca “xét/xếp” trong audit input cũ còn cần quyết định model thật, không được tính thành prediction PASS mới.
-- [x] **GENERALIZATION-01 — Định tuyến PDF bất kỳ:** đưa lại riêng phần tên file/miền kỹ thuật của `e7888b49`; hỗ trợ tên có khoảng trắng, Unicode, số/mã, trùng tên và file ngoài quyền. Không lấy “trường dữ liệu/môi trường” hoặc acronym trong chính sách doanh nghiệp làm tên đại học. Follow-up đổi PDF giữ chủ đề nhưng thay phạm vi file cũ; so sánh vẫn giữ hai nguồn và không được trả lời một nguồn thay cả hai. Cập nhật cache policy để không trả lại câu trả lời đã cache trước sửa kiểm nguồn.
-- [x] **GENERALIZATION-02 — Kiểm cơ chế trên PDF kỹ thuật thật:** truy hồi BM25 thực tế từ `CSDL1.pdf`, `13StacksAndQueues.pdf`, `14AnalysisOfAlgorithms.pdf` trong kho đã upload; kiểm hash PDF, đúng nguồn được chọn và giữ nguyên chunk/text/trang. File không được chọn bị chặn. Lưu trong `rag95.generalization_local_scope_checks_20261109` của results hiện có; 0 Gemini calls, chưa phải accuracy hỏi đáp. Toàn bộ hồi quy trên source cuối: **619 PASS / 0 FAIL / 0 SKIP (20,86s)**.
-- [x] **GENERALIZATION-03 — Không gán miền sai cho “duration”:** câu hỏi thời hạn bảo hành, hợp đồng hoặc thời lượng phép thử không bị tự thêm “thời gian đào tạo”; giữ mở rộng học thuật khi câu hỏi nêu training/đào tạo thật. Không dùng tên file hoặc đáp án benchmark để chọn miền.
-- [x] **GENERALIZATION-04 — Metadata gắn nhãn và đúng bằng chứng:** đưa lại riêng cơ chế metadata/cache có nguồn của `2a00608b`, nâng lên `source-labelled-v3-field-provenance`. Không lấy mã trong văn bản pháp luật, hàng catalogue, dấu chấm của biểu mẫu hoặc câu văn làm mã môn/chương trình/phiên bản toàn tài liệu. Nhãn có bằng chứng trỏ đúng trang chứa nhãn, không lấy một lần xuất hiện cùng giá trị ở trang trước; hỗ trợ chữ hoa/thường của mã được in thật. Giữ đọc được journal producer cũ nhưng tạo identity mới cho công việc mới.
-- [x] **GENERALIZATION-05 — Nâng metadata không quét lại PDF:** cache có provenance/trang hợp lệ được cập nhật nhãn, giữ nguyên body, bảng, chunk ID và citation. Nếu header sinh tự động dài hơn, chỉ dùng header tọa độ ngắn, giữ đầy đủ metadata riêng và giới hạn chunk 2.400 ký tự. Audit chỉ đọc 4 nguồn gốc xác nhận **1.585 chunks** được giữ nguyên body/citation/table, 8 header cần rút gọn; không sửa PDF, cache/index cũ hoặc native predictions, 0 OCR/API calls. Test migration qua API ingest cũng chặn mọi lần gọi parser/OCR lại. **650 PASS / 0 FAIL / 0 SKIP (22,63s)**. Audit trong `rag95.source_metadata_upgrade_20261109` của results hiện có, chưa phải accuracy mới.
-- [x] **GENERALIZATION-06 — Bằng chứng độc lập cho từng PDF:** so sánh/mô tả 3–5 PDF không bị chặn bởi giới hạn của engine phép tính hai nguồn. Mỗi file được yêu cầu phải có citation riêng, kể cả cùng trường/nhà xuất bản; không dùng một file thay cho cả nhóm. Câu hỏi chỉ yêu cầu ít nhất một nguồn được xử lý theo đúng lượng từ. Engine phép tính/hop có giới hạn riêng vẫn fail closed.
-- [x] **GENERALIZATION-07 — Cú pháp file và câu hỏi ngắn:** nhận đủ tên PDF trước dấu chấm cuối câu; không chọn nhầm prefix khi có extension/suffix khác; hỗ trợ apostrophe trong tên file và cặp dấu nháy đúng. Câu hỏi ngắn đã nêu file và thuộc tính không bị chặn chỉ vì thiếu từ “and”; yêu cầu chưa nêu nội dung cần so sánh vẫn hỏi lại.
-- [x] **GENERALIZATION-08 — Prompt trung lập lĩnh vực:** vai trò hỏi đáp tài liệu, không mặc định PDF là quy chế đại học. Giữ nguyên yêu cầu chỉ dùng bằng chứng, schema, claim/citation và ngưỡng kiểm chứng. **673 PASS / 0 FAIL / 0 SKIP (21,39s)** trên source cuối; chưa phải accuracy model mới.
-- [ ] **GENERALIZATION-09 — Đo chẩn đoán mới qua app thật:** chuẩn bị câu chưa từng hỏi trên PDF kỹ thuật ngoài bộ đại học, khóa source/index/profile và protocol trước gửi. Không tái dùng câu đã thử, không dùng gold/nhãn làm input inference; tách rõ chẩn đoán nhỏ khỏi nghiệm thu ≥95% và fresh holdout. Không thay bằng điểm unit test.
-  Lượt trên `db90e42` đã lưu **14/20 lượt**, **23 POSTs**, 17 inference thành công; sử dụng đủ 6 project, không dồn một key. Dừng ở timeout `TECH-C01` lượt 2 theo protocol; 6 lượt chưa chạy, không gửi lại câu đã thử. p95 **11,642s**; đây là chẩn đoán chưa đủ bộ, **không có accuracy mới**. Còn false abstention ở câu code/thuật toán/đánh đổi và câu tính tỷ lệ trả thiếu. Kết quả, raw trace và phạm vi trong `generalization_diagnostic_20261109` của results hiện có.
-- [x] **GENERALIZATION-09a — Nguồn chẩn đoán ngoài đại học:** đọc đủ **59 + 65 trang** của hai PDF kỹ thuật, OCR bổ sung phần thiếu, tạo index hybrid riêng với encoder pin. Giữ nguyên PDF, kho/index người dùng và index lịch sử; câu hỏi không trùng registry/journal, gold không đi vào server inference. Không coi đây là fresh holdout độc lập.
-- [x] **GENERALIZATION-10 — Tọa độ từng mảnh chunk:** mảnh sau khi chia không còn mặc định lấy trang đầu/dải trang của toàn section; ánh xạ offset về trang vật lý, giữ overlap và điều kiện xuyên trang. Không tìm được ánh xạ thì giữ dải bảo thủ. Nâng producer version và giữ đọc được receipt v7/metadata v3. Audit trước–sau trên hai PDF thật không đổi kho từ nguồn; index/native outputs cũ không bị sửa.
-- [x] **GENERALIZATION-11 — Không nhầm số trong tên file thành số liệu:** chỉ mask nguyên tên PDF đã được câu hỏi nêu và citation xác thực. Số đứng riêng, file khác hoặc suffix giả vẫn bị kiểm nguồn. Replay offline nguyên draft `TECH-F03` đã lưu nay qua grounding; không gửi lại câu và không đổi điểm native. Bản sửa cuối: **677 PASS / 0 FAIL / 0 SKIP (27,75s)**; chưa phải accuracy model mới.
-- [x] **GENERALIZATION-12 — Định danh kỹ thuật có số:** phân biệt số trong định danh được in ở dòng thuật toán/quy trình/tiêu chuẩn với số liệu thật. Chỉ áp dụng khi đúng định danh cũng xuất hiện trong câu hỏi và quote đã kiểm nguồn; số đứng riêng, định danh khác, suffix khác và lượng có đơn vị vẫn phải được chứng minh. Replay so sánh 17 draft đã lưu chỉ thay đổi hai draft của `TECH-F08` từ từ chối nhầm sang trả lời; các kết quả khác không đổi. Không gọi lại model hoặc sửa điểm native.
-- [x] **GENERALIZATION-13 — Không cắt ví dụ ở dòng dữ liệu:** dãy số và phép gán/so sánh biến đơn giản không bị nhận thành heading, kể cả font lớn/đậm; giữ tiêu đề đánh số thật. Đối chiếu trực tiếp trang 11 PDF thuật toán: trước sửa ví dụ và output bị chia hai chunks, sau sửa ở cùng evidence. Nâng version chunker và giữ receipt producer cũ; chưa sửa index lịch sử. **689 PASS / 0 FAIL / 0 SKIP (34,23s)**. Cần index mới và câu chưa hỏi cho phép đo model tiếp theo; không lấy replay/local audit làm accuracy.
-- [x] **GENERALIZATION-14 — Phép chia có chứng minh từ bảng:** tính tỷ số khi câu hỏi nêu rõ chiều từ/đến và hai hàng đã được kiểm nguồn đầy đủ trong cùng bảng, cùng cột. Kiểm mọi factor model nêu, làm tròn chỉ khi có nhãn xấp xỉ; số ngoài span phép tính vẫn phải có bằng chứng. Chặn hàng trùng/thiếu, ghép hai nguồn, ô mơ hồ, chia 0 và kết quả sai; không làm tròn tỷ lệ dương nhỏ thành 0. Claim phép tính sinh local, giữ confidence/ngưỡng cũ và giới hạn output. Replay 17 draft chỉ gỡ lỗi draft bảng của `TECH-R04`; draft chỉ cite prose vẫn không được nâng thành proof bảng. **705 PASS / 0 FAIL / 0 SKIP (38,84s)**; helper p95 **0,05ms/lần (1.000 lần đo)** là microbenchmark local, không phải latency app hoặc accuracy mới.
-- [x] **GENERALIZATION-15 — Giữ điều kiện khi rút gọn context:** ưu tiên phân số được câu hỏi nêu và phần giải thích ngay sau nó trong đoạn nguồn nguyên văn; phân bổ lại ngân sách trong cùng PDF, không lấy phần của PDF khác, không cắt bảng hay typed field anchors. Không thêm model hoặc tăng prompt. Đối chiếu 80 trace có retrieval: chỉ context `TECH-R01` thay đổi, 54 citation đang nhìn thấy không mất; quy tắc một nửa và giải thích worst-case trước bị cắt nay cùng hiện với quy tắc một phần tư trong 7.900/8.000 ký tự. **715 PASS / 0 FAIL / 0 SKIP (39,06s)**. Đây là audit serializer trên dữ liệu cũ, không phải câu trả lời mới hay điểm accuracy.
-- [x] **GENERALIZATION-16 — Candidate nguồn đồng bộ:** khóa code `3459757`, ingest/index riêng đủ 6 PDF/388 trang; mọi trang có marker vật lý và coverage hoàn tất, encoder pin đúng revision. Tái dùng 1.653 vectors có nội dung còn khớp, chỉ encode 142 nội dung mới; giữ nguyên kho người dùng và snapshot cũ. Receipt tại `data/operations/rag95-current-candidate-20261109/preparation.json`.
-- [x] **GENERALIZATION-17 — Sửa follow-up quy trình bị lạc nguồn:** lượt native độc lập còn lại đã chạy đủ 5 lượt/3 case trên `3459757`, 6 inference/6 POSTs, mỗi project 1 call, 0 lỗi provider/HTTP. Review nguồn của developer: 4 lượt đúng, 1 lượt FAIL do mất chủ đề và trả từ NUAE thay PDF thuật toán; tính theo case là 2 PASS/1 FAIL, không phải overall accuracy. p95 17,875s; không công nhận gate tốc độ. Sau đo, sửa tham chiếu bước trước/sau/kế tiếp bằng topic từ user; quy trình/file mới được nêu rõ không kéo topic cũ, không dùng lời assistant làm evidence, thiếu antecedent thì hỏi lại. Local hybrid trên index thật chỉ còn đúng source và có bước verify; wrong draft cũ bị chặn khi replay trên source đúng. **728 PASS / 0 FAIL / 0 SKIP (12,51s)**. Không gửi lại câu, không đổi native FAIL thành PASS; evidence trong `current_candidate_remaining_20261109` của results hiện có.
-- [x] **GENERALIZATION-18 — Feedback sửa câu trả lời cụ thể:** lượt repair duy nhất nhận lỗi số/đơn vị/định danh hoặc claim chưa được chứng minh, cùng bản nháp có nhãn untrusted, thay vì chỉ mã lỗi chung. Không đưa đáp án thay thế vào feedback; không nới verifier, tăng số lượt sinh hoặc đưa diagnostics vào API/cache công khai. Replay `TECH-R02` xác nhận báo đúng 8/32 chưa nằm trong verified claims; bản repair sai cũ vẫn bị chặn, không đổi điểm native. Test kiểm một lần sửa, câu hợp lệ chỉ một lần sinh, feedback giới hạn và public schema giữ nguyên: **732 PASS / 0 FAIL / 0 SKIP (14,30s)**. Hiệu quả trên model thật cần lượt đo mới bằng câu chưa hỏi.
-- [x] **GENERALIZATION-19 — Chuyển trường sau câu hỏi chỉ rõ PDF:** tái hiện FAIL trên cả ask/retrieve: tên file trong topic cũ làm mất trường mới khỏi tập xác minh alias. Source choice hiện tại được xét trên toàn bộ nguồn có quyền; câu hỏi đang chờ được đổi cả filename lịch sử khi chọn trường mới, giữ nguyên chủ đề. Alias chưa rõ trong câu quy chế không bị khóa vào file cũ; câu tiếp nối thông thường và so sánh rõ ràng giữ hành vi cũ. Hồi quy toàn repo **735 PASS / 0 FAIL / 0 SKIP (20,14s)**. Chưa có accuracy native mới; không đổi kết quả các câu đã khóa.
-- [x] **GENERALIZATION-20 — Thu/lọc bank câu phát triển mới:** thu 320 câu ứng viên (không phải app predictions), đối chiếu đủ 425 hash câu đã khóa: 0 exact reuse; 3 ca có cờ gần paraphrase cần review. Phân bố 80 FACT/80 REASON/40 NATURAL/40 TABLE/40 ABS/40 CTX. Giữ mọi lỗi authoring và quota; kết quả lọc tại `data/operations/rag95-question-pool-text-remainder-20261109/screened-pool.json`. Chưa kiểm gold/PDF, chưa chứng minh family leakage=0 hoặc blind; không tính thành accuracy. Bước còn lại: review nguồn/gold độc lập, khóa strata trước predictions rồi đo một candidate.
-- [x] **GENERALIZATION-21 — Khóa đầu vào cohort200 (development):** 200 ca/248 lượt, 6 PDF/388 trang; 60 FACT,40 REASON,40 NATURAL,20 TABLE,16 ABS,24 CTX. Public request chỉ có câu hỏi/nguồn/ngôn ngữ/lịch sử thật, không gold hoặc page hints.
-  Đã rà26 journal và8 native JSON cũ; registry gồm538 forms, kể cả subquestion đã xử lý và112 câu lịch sử vừa khôi phục. Chạy lại semantic screen trên538 câu khóa +400 lượt ứng viên: không thêm cờ dưới policy0,80, giữ nguyên200 ca. Không có exact collision với câu khôi phục được; không coi heuristic là bằng chứng family independence hoặc blind isolation.
-  Evidence: `data/operations/rag95-development200-semantic-20261109/expanded-novelty-audit.json`, `retained-native-json-audit.json`, `native/preparation.json`. Code/profile/index đã được kiểm hash; chuẩn bị đầu vào không phải thu predictions hoặc PASS accuracy.
-  **DONE — Binding trích dẫn rút gọn:** chỉ mở rộng bằng nguyên đoạn proposal đã khớp nguồn; reviewer phải giữ nguyên từng đoạn được trích theo đúng thứ tự và hai đầu đoạn. Không cho bỏ từ/phủ định/số/toán tử bên trong đoạn, không fuzzy-match, không thay verdict hoặc gold. Đã đối chiếu trực tiếp trang25 PDF gốc cho `pool-0092`; giữ raw review và lưu đoạn nguồn đầy đủ trong source-audit. Thêm1 reference đủ bằng chứng, không phải thêm1 app prediction. Hồi quy đầy đủ808 PASS/0 FAIL/0 SKIP (27,81s).
-  **DONE — Định dạng review theo source-span ID:** mỗi đoạn nguồn giữ nguyên text/doc/trang và ID theo SHA-256; reviewer tự chọn evidence, resolver chỉ giải tham chiếu và giữ nguyên verdict/fact. ID lạ, khác quyền nguồn, bị sửa text hoặc sai kiểu trang bị chặn/quarantine cả turn. 814 tests PASS/0 FAIL/0 SKIP (27,46s). Gói59 reference/13 packet được owner duyệt riêng đã kết thúc26/26 POSTs: nhận25 review,24 ca qua kiểm nguồn,1 ca bị quarantine vì reviewer trả ID không tồn tại;8 packet lỗi503 được giữ nguyên, không retry. Không đụng141 ca đủ nguồn và chưa tạo app prediction.
-  **DONE — Journal chống gửi lại câu:** `scripts/release/native_journal.py` chốt khóa SQLite synchronous FULL trước HTTP, pin candidate/bank và tiếp nhận khóa cũ. Crash/provider error không mở khóa; CTX chỉ lấy user/assistant thật từ response đã lưu của đúng case, phiên độc lập bắt đầu rỗng; gold không vào request. 821 tests PASS/0 FAIL/0 SKIP (26,61s). Đây là hạ tầng collector đã kiểm thử, chưa phải kết quả native hay collector nghiệm thu đã chạy.
-  **DONE — Phân biệt ngành và tên học phần:** marker ngành/chương trình và học phần/môn/course/module xác định vai trò của từng tên lấy từ nguồn. Tên ngành nằm trong course title không làm mất scope ngành thật; hai ngành được nêu riêng vẫn giữ cả hai, tên dài chỉ che tên con ở cùng vị trí. Kiểm bằng ngành giả định và alias sinh từ nguồn; không hard-code benchmark. 828 tests PASS/0 FAIL/0 SKIP (20,71s). Chẩn đoán offline200 câu đầu lượt trên cùng index/top8: đủ trang cho mọi fact tăng135→136/144 ca có evidence đã review, thêm `pool-0170`,0 ca mất; chỉ3/200 top8 đổi. Không gọi Gemini, không phải accuracy hoặc nghiệm thu câu trả lời. Evidence: `native/retrieval-programme-role.json`; cần pin lại runtime mới trước native collection, không cần OCR lại.
-  **DONE — ID evidence ngắn, giữ nguyên binding:** alias ngắn chỉ giải qua manifest phủ đủ các source-span có SHA-256; ID lạ/sai case/sai nguồn hoặc mapping bị sửa vẫn fail closed. Lượt Flash35 ca đã chốt18/18 POSTs, không trùng thao tác; chỉ tiếp tục7 thao tác chưa gửi sau khi preflight quota chặn local, không retry request lỗi hoặc reset quota. 186/200 reference đủ nguồn. Same-model-family với gold-author được công khai; context riêng, không phải human review/blind holdout.
-  **DONE — Giữ tỷ lệ phần trăm trong ranking:** chỉ ưu tiên số+đơn vị được hỏi và có trong body nguồn của candidate pool; không dùng metadata/Gold, không sửa số hoặc phạm vi nguồn, không vượt ưu tiên bảng/học kỳ/trang/mã rõ ràng. Giữ dấu âm Unicode và toán tử, không ghép số qua ký hiệu. Offline cùng cohort/index/top8 tăng136→137/144 ca đủ trang cho mọi fact,0 ca mất;2/200 top8 đổi. Kiểm lại đúng2 query có tỷ lệ sau sửa Unicode cho cùng output;831 tests PASS/0 FAIL/0 SKIP (24,47s),secret scan PASS. Đây chưa phải accuracy native.
-  **DONE — Review nguồn200/200:** hai agent context mới được owner cho phép đã kiểm14 ca còn lại trên PDF gốc, giữ raw review/render hashes. Ba gold sai (0180 nhánh tốt nghiệp,0181 suy diễn buộc thôi học,0214 thang điểm bảng) được sửa theo nguồn rồi cả hai duyệt đúng phiên bản;0196 giữ nguyên expected/absent, thêm fact của quy tắc và cả hai đọc đủ148 trang để xác minh không có lý do tường minh. Giữ mọi gold/review cũ, không thay ownerGolden100. `reviewed-gold.json` đã đóng băng200 case/248 lượt trước native prediction; không phải accuracy hoặc blind holdout.
-  **DONE — Collector HTTP chống lặp:** `scripts/release/collect_native.py` kiểm toàn bộ review, scope và file pins trước gửi; khóa SQL trước HTTP, giữ response/requestID/latency, lịch sử CTX thật, lỗi/crash không gửi lại; phiên độc lập không nhiễm lịch sử. Registry chỉ gộp1 lần/cuối lượt, có mutex không tự chiếm lock chưa xác minh.835 tests PASS/0 FAIL/0 SKIP (26,79s); các tests transport kiểm hạ tầng, không phải native accuracy.
-  **DONE — Native baseline đã thu/chấm:** xem NATIVE-200 và báo cáo ở đầu plan; giữ nguyên source-audit, review và prediction lịch sử. **Còn OPEN:** sửa lỗi nội dung/provider, đo candidate tiếp theo bằng câu chưa hỏi hoặc quyền retest rõ ràng, rồi xác minh ≥95% và fresh holdout.
-- [x] **GENERALIZATION-22 — Chặn claim sai núp sau số trang đúng:** tái hiện3 câu trả lời sai vẫn được chấp nhận chỉ vì có “page/trang2”. Đã tách locator khỏi nội dung cần kiểm; chỉ câu thuần vị trí được chứng minh bằng metadata trang, còn số liệu/mệnh đề đi kèm phải có evidence thật, không ghép chunk sai phạm vi trang để vượt kiểm. Giữ câu đúng và locator đơn thuần. Full regression **741 PASS / 0 FAIL / 0 SKIP (21,71s)**. Cache đã gắn fingerprint toàn source và đổi identity khi restart nên không tái dùng output cũ trên bản mới. Không gọi model để test, không sửa câu/gold hoặc điểm native cũ.
-- [x] **GENERALIZATION-23 — Chặn đảo nghĩa literal trong prose:** tái hiện5 câu sai vẫn được chấp nhận khi thêm/bỏ phủ định tiếng Anh/Việt. So sánh toàn mệnh đề sát nguyên văn và parity phủ định, không coi câu phủ định không liên quan trong cùng chunk là mâu thuẫn; giữ contraction, scope khác và phủ định kép. Prompt yêu cầu giữ phủ định/định lượng; repair duy nhất nhận đúng indices claim mâu thuẫn, không nhận đáp án thay thế. Test xác nhận sửa được nháp sai thành câu có nguồn trong2 lần sinh, không lộ diagnostics ra API. Full regression **754 PASS / 0 FAIL / 0 SKIP (15,89s)**. Đây là guard đối chiếu literal, không thay thế semantic entailment tổng quát; chưa có native accuracy mới.
-- [x] **GENERALIZATION-24 — Thu đủ200 đề xuất gold từ PDF gốc:** worker gốc188 ca/80POST; hai packet503hai lần được giữ nguyên lỗi, phục hồi bằng project khác với cùng model/payload đã duyệt, mỗi packet1POST cho6 ca. Tổng200 đề xuất/82POST, raw response và provenance được giữ; không tính annotation thành app predictions hoặc human review. Kiểm nguồn text trước peer review:150 ca khớp binding,50 ca cần kiểm thêm; đây không phải accuracy. Scope đổi sangLite bịtừchối đãretire0POST, không dùng để gửi dữliệu. Receipt tại `data/operations/rag95-development200-semantic-20261109/authoring.json`, `gold-recovery-09`, `gold-recovery-32-flash` và `source-audit.json`.
-- [x] **GENERALIZATION-25 — Khôi phục review đã lưu, không sửa gold:** chuẩn hóa fact-index 0-based/1-based theo từng lượt; giữ nguyên verdict/quote/page. Chỉ số mơ hồ hoặc ngoài phạm vi được cách ly, không dùng để phê duyệt gold. Khôi phục offline 24 review với 0 POST; không gửi lại packet gián đoạn chưa rõ phản hồi. Full regression **759 PASS / 0 FAIL / 0 SKIP (21,71s)**. Kiểm nguồn và native accuracy còn OPEN.
-- [x] **GENERALIZATION-26 — Sửa ranh giới chương trình bị bỏ sót:** truy hồi local phát hiện tiêu đề chương trình rút gọn làm trang đầu bị gán sang chương trình trước; sửa bằng tên đã khai báo trong cùng PDF + tiêu đề đứng riêng + ngữ cảnh học kỳ. Replay đưa đúng trang24 lên đầu; không gửi lại câu cho AI hoặc sửa gold. **762 PASS / 0 FAIL / 0 SKIP (12,21s)**. Chẩn đoán đầu chỉ tính trang bắt đầu chunk, đã được thay bằng kiểm page-range và quote tại GENERALIZATION-28; không dùng số61/67 làm recall đầy đủ hoặc answer accuracy.
-- [x] **GENERALIZATION-27 — Giữ cấu trúc điều khoản qua header lặp:** header cùng vị trí trên ít nhất3 trang và ≥50% tài liệu không còn ghi đè heading điều khoản ở trang tiếp; giữ nguyên text và trang vật lý. Version chunk mới có nhánh nâng từ cache v9: tái chia text/trích bảng đã lưu đủ trang, giữ OCR và không parse/quét lại; cache thiếu/lặp trang vẫn fail closed. Giữ khả năng đọc job v9. **768 PASS / 0 FAIL / 0 SKIP (19,03s)**. Cần đo retrieval trên snapshot index mới; chưa nhận là tăng answer accuracy.
-- [x] **GENERALIZATION-28 — Đối chiếu retrieval trước/sau trên nguồn thật:** snapshot mới đủ6 PDF/388 trang, tái dùng1.261 vectors, encode887 nội dung thay đổi,0 OCR; snapshot cũ được giữ. Chạy hybrid thực tế cho200 câu đầu ở mỗi snapshot, không LLM/gold đầu vào. Trên cùng94 ca có quote tham chiếu đã kiểm: đủ page-range85→86, đủ quote literal76→77, không ca mất quote literal đã tìm được; có1 ca giảm page-range cần kiểm tiếp. Đây là chẩn đoán retriever core, không phải độ chính xác câu trả lời hay CTX đầy đủ. Evidence tại `data/operations/rag95-development200-semantic-20261109/native/retrieval-header-candidate.json` và snapshot `rag95-current-candidate-20261110`.
-- [x] **GENERALIZATION-29 — Fact-ID review rõ ràng:** chuyển gói review bổ sung sang ID riêng cho từng fact; canonicalize đúng ID, reject/quarantine ID lạ hoặc trùng, giữ nguyên verdict/quote/số liệu. 78 ca pending được đóng gói nguồn text đủ trang + ảnh PDF gốc liên quan;36 POST/18 packet,46 ca nhận phản hồi, không retry. Ba placeholder “PDF trống” được sửa thành đề xuất có nguồn trước app inference và đưa đi AI review, không tự phê duyệt hoặc sửa Golden100 cũ. **772 tests PASS** ở mốc parser; toàn bộ hiện tại ở GENERALIZATION-31.
-- [x] **GENERALIZATION-30 — Đo reranker local, chưa bật app:** BGE-reranker-v2-m3 có sẵn, pin revision/hash, GPU/FP16, CPU1 luồng; chạy200 câu đầu,0 HTTP. Trên cùng118 ca có quote tham chiếu: hybrid và rerank thuần cùng96 ca đủ quote; rank fusion k60 đạt99, nhưng còn1 ca giảm. p95 phần rerank469ms, không phải p95 câu trả lời. Giữ mặc định OFF vì chưa có phép đo full-pipeline chứng minh chất lượng; không lặp thử rerank thuần khi chưa có thay đổi nguyên nhân. Evidence: `native/rerank-diagnostic.json` trong cohort200.
-- [x] **GENERALIZATION-31 — Sửa OCR ký hiệu dòng quy đổi scalar:** bộ kiểm pixel trước đây chỉ nhận dòng khoảng có dấu hai chấm, nay nhận scalar mapping và label bị detector tách riêng, có kiểm vị trí đầu dòng/confidence; chia crop xa nhau thành cửa sổ hữu hạn. Chỉ đổi modifier được đọc từ ảnh, giữ nguyên mọi chữ/số còn lại;4 nhãn/trang,12/lượt, CPU1 luồng. OCR thật trang21 của PDF scan sửa đúng A*/B*/C*/D* thành dấu+, không input gold; đọc đủ4 nhãn trong6,98s của probe một trang (không phải OCR toàn PDF/p95). **788 PASS / 0 FAIL / 0 SKIP (18,05s)**. Raw probe/source hashes và bằng chứng model được giữ tại `compact-review/scalar-source-diagnostic.json`; chưa công bố vào cache app cũ.
-- [x] **GENERALIZATION-32 — Nâng cache OCR cũ có chọn lọc:** tích hợp thật trên6 PDF/388 trang: chỉ OCR lại trang17/21 của một PDF, áp dụng4 modifier có proof, giữ nguyên số liệu/trang khác; tái dùng2.151 vectors, encode1 vector. Hai nhãn chưa chắc được giữ nguyên và ghi unresolved. Đồng bộ bảng theo label nguồn duy nhất, chặn nhầm PDF/trang, bảo vệ text native nhìn thấy và không tin OCR ẩn. Transaction phục hồi sau ngắt không OCR lại. Web khởi động sẽ queue cache cũ có field nghi ngờ qua worker nền; không tạo việc từ GET, không lặp job đang chạy/failed/cancelled. Producer mới không tái dùng job cũ nhưng vẫn đọc ledger cũ. **800 PASS / 0 FAIL / 0 SKIP (25,07s)**. Evidence tại `data/operations/rag95-current-candidate-20261110-symbols/preparation.json`; đây chưa phải accuracy.
-- [ ] **GENERALIZATION-33 — Chốt bằng chứng và đo answer accuracy:** kiểm reference trên PDF gốc, không lấy lỗi OCR của app làm đáp án đúng; đủ source/review mới dùng làm evidence chính thức. Khóa code/profile/index cuối, kiểm registry+journal trước live requests, chạy pipeline thật theo đúng phiên CTX trên câu chưa hỏi; giữ mẫu số200, lỗi provider và mọi raw outputs. Không đưa gold vào inference, không trộn candidate hoặc gỡ khóa câu cũ. Chưa có native predictions cho cohort200.
-- [ ] **RAG-95 — Mục tiêu vẫn ≥95%:** cần phép đo câu trả lời thực tế trên cùng candidate/rubric; mốc cải thiện phải >70%. Chưa có accuracy native của bản vừa sửa. Không ghép điểm các candidate, không gửi lại câu đã khóa. Review offline hoặc unit tests không phải accuracy mới.
-
-## Goal RAG-95 — IN PROGRESS
-
-**Ưu tiên hiện hành 08/11:** tập trung nâng accuracy thực tế lên≥95%, giữ nguyên grounding/an toàn và các gate. Theo chỉ đạo mới của owner, **chỉ push GitHub khi toàn bộ goal có bằng chứng DONE**; các sửa chữa tiếp theo làm và kiểm thử local. Không push các task riêng lẻ trong lúc goal chưa hoàn thành.
-
-**Chỉ đạo mới 05/11 — khóa câu đã test:** đã lưu112 hash câu hỏi từng được gửi (1.228 bản ghi attempt), gồm cả PASS/FAIL/lỗi provider. Chỉ chấm offline output cũ; không tự mở lại vòng Golden100 hoặc gửi lại câu đã khóa. Các kế hoạch cũ nói chạy lại full100 được thay bằng chỉ đạo này. Lượt live tiếp theo phải dùng câu mới, báo riêng; không ghép điểm nhiều candidate.
-
-**Goal hiện hành do owner cập nhật:** CampusAI RAG Accuracy **≥95%**. Xác minh bằng câu trả lời thực tế trên candidate đã khóa và đối chiếu PDF nguồn; giữ đúng mẫu số, grounding/citation và lịch sử câu đã hỏi. Không dùng test PASS hoặc replay offline thay accuracy.
-
-Các gate Golden/fresh blind holdout≥200 câu của kế hoạch nghiệm thu tổng quát vẫn được giữ ở task tương ứng và chưa PASS; không tự ghi thành kết quả đã hoàn thành khi owner rút gọn objective hiện tại.
-Mốc xuất phát:48/100 trên `0a96fe4b`;305 tests PASS và một targeted PASS trên
-`ba2dfd34`. Các task DONE phía dưới giữ nguyên, không ghép kết quả nhiều bản.
-
-- [x] **RAG-95-01 — Audit FAIL DONE:** đọc52 ca FAIL, raw traces và ma trận
-  nguyên nhân trong báo cáo Golden100; xác định nhóm chọn nguồn, đoạn nguồn
-  thiếu điều kiện, ngữ cảnh/so sánh, OCR và false abstention. Lượt goal trước
-  được phân loại **progress**: có code, native evidence và commit thực tế.
-- [ ] **RAG-95-01a — Review nguồn/fixture riêng:** đã chuẩn bị10 ca thiếu rõ
-  phạm vi hoặc có vấn đề gold/locator, kèm text54 trang nguồn. Đã nhận review AI
-  nhưng chưa đủ căn cứ phê duyệt: chưa giải quyết scope, FACT15 suy luận sai,
-  NAT15 tự mâu thuẫn và2 ca không khớp quote/trang. Giữ nguyên gold/điểm gốc.
-- [x] **RAG-95-01b — Thu review độc lập DONE:** đúng1 POST đã duyệt, nhận đủ10
-  records; lưu raw response, prompt, nguồn/hash và audit trong evidence đang có.
-  Đây là receipt AI, không tự chuyển verdict thành approval hoặc fresh holdout.
-- [ ] **RAG-95-02 — Routing/intent:** nguồn duy nhất theo mã/chương trình được
-  in trong PDF; không bỏ sót một vế tên trường/alias trong câu so sánh; hiểu
-  câu hỏi vị trí, viết tắt, không dấu và follow-up. Không whitelist benchmark.
-  Batch1 đã triển khai: anchor từ code/heading nguồn, alias ở cả hai vế,
-  đại từ chỉ trường và contact có nhãn trong prose/bảng; **317 tests PASS**.
-  Đã đo đủ100 ca/112 lượt trên `b6bf27e4`: **56 PASS/44 FAIL**,96 inference thật,
-  0 lỗi HTTP/timeout/cache, p95 **8,098s**. Đây là dev review, chưa đạt95%.
-  Batch2 đã sửa xác nhận nguồn, viết tắt vượt ranh giới tên trường và recall
-  mệnh đề/ngưỡng có nguồn; kết quả đủ100 ca ở RAG-95-05b. Không mở lại task DONE.
-- [x] **RAG-95-02a — Code batch2 DONE (`eb485c16`):** xác nhận nguồn không gọi
-  model giới thiệu; giữ câu hỏi chờ và trường ở lượt tiếp theo; bỏ alias cắt qua
-  tiền tố tên trường; truy hồi mệnh đề nguồn và giữ trong context; chặn heading
-  học kỳ không in trong chunk. **327 tests PASS**, secret scan/diff check PASS,
-  đã push origin CampusAI. Đây là DONE code/hồi quy, không phải accuracy95%.
-- [ ] **RAG-95-03 — Retrieval/grounding:** giữ trọn điều kiện, ngoại lệ và quan
-  hệ bảng/học kỳ; trả lời đủ nguồn trong so sánh, giảm false abstention.
-- [x] **RAG-95-03a — Code batch3 DONE:** nối các phần của viết tắt hoàn chỉnh
-  lấy từ tên nguồn; prompt hiểu câu so sánh nối tiếp; giữ điều kiện đã được
-  kiểm chứng trong câu trả lời; đọc nhóm điều kiện đóng bằng heading cùng cấp;
-  truy hồi điều khoản cải thiện điểm của từng nguồn và giữ phần điều kiện sau
-  mệnh đề trong context. **356 tests PASS (18,97s)**, secret scan/diff check PASS.
-  Replay local trên output cũ chỉ kiểm cơ chế, không tính là prediction hoặc điểm mới.
-- [x] **RAG-95-03b — Code batch4 DONE (`daae9bcb`):** chọn nguồn từ tiêu đề
-  mục/điều và trang người dùng nêu, kể cả mapping dạng danh sách; giữ ambiguity
-  khi nhiều nguồn trùng hoặc có nguồn chưa đọc. Sửa CPA có dấu phẩy ngăn mệnh đề,
-  chứng minh tỷ lệ phần trăm được làm tròn và đổi thứ tự diễn đạt; tên trường
-  có cụm “đối với”; giữ kết quả/ngoại lệ trong một mục quyền hạn ngắn đã đóng.
-  **376 tests PASS (20,95s),0 SKIP** trên repo chính; secret scan/diff check PASS.
-  Không thêm lookup benchmark; điểm100 ca trên code batch4 nằm ở RAG-95-05d.
-- [x] **RAG-95-03c — Sửa pipeline batch5 DONE (`5e8ea511`):** thống nhất chứng
-  minh số liệu đầu vào của người dùng giữa lớp trình bày và kiểm nguồn; chỉ
-  chứng minh trong đúng nguồn sở hữu, không miễn kiểm tra số liệu giữa các PDF.
-  Giữ học kỳ khi người dùng nêu số tín chỉ đăng ký; giữ điều kiện/ngoại lệ từ
-  cấu trúc mục nguồn đã đóng. Phân bổ context theo tài liệu thay vì số chunk,
-  giữ nguyên bảng và giới hạn8.000 ký tự. **389 PASS/0 FAIL/0 SKIP (17,08s)**;
-  secret scan/diff check PASS. Không thêm dependency/model, không đổi gold/PDF/index.
-  Học cách tách chẩn đoán retrieval/generation của RAGChecker, giữ cấu trúc nguồn
-  của Docling và citation truy vết của RAGFlow; không chuyển cả framework nặng.
-  Replay offline chỉ kiểm cơ chế; OCR04 còn thiếu nội dung, chưa ghi accuracy mới.
-- [x] **RAG-95-03d — Chặn khẳng định thiếu thông tin sai DONE:** phát hiện
-  tuyên bố nguồn không đề cập ở ranh giới mệnh đề, kể cả bên trong câu so sánh;
-  chuyển về kiểm đủ nguồn thay vì công bố thành câu trả lời dương tính.
-  Không thêm tên trường, giá trị hoặc câu benchmark vào runtime. **400 tests
-  PASS/0 SKIP (20,57s)**, secret scan/diff check PASS. Replay đúng bản nháp lỗi
-  CTX06-L3 đã bị chặn,0 lời gọi model mới; chưa tính thành prediction/accuracy mới.
-- [x] **RAG-95-03e — Tính phép áp dụng ngưỡng phần trăm DONE:** khi người dùng
-  nêu rõ hai số, câu trả lời gốc đã qua grounding và một trích dẫn duy nhất chứng
-  minh ngưỡng, hệ thống bổ sung phép tính chính xác; chỉ công bố khi kết luận model
-  khớp phép so sánh. Không suy rộng thành kết luận đủ mọi điều kiện. **402 tests
-  PASS (16,40s)** trên commit `5774b20d`; gold/PDF/index/profile giữ nguyên. Native
-  accuracy chưa đo lại.
-- [x] **RAG-95-03f — Literal course-row and conditional-branch extraction DONE (local):** parse course codes, credits, wrapped names, selection groups, and eligibility branches only from exact retrieved source text; require a same-span citation and explicit semester label for semester-scoped group answers. Four general regression tests pass. Full app/Gemini requalification remains under RAG-95-05g.
-- [x] **RAG-95-03g — Giữ điều kiện và hồ sơ đi kèm DONE (local, 05/11):** nhận diện nhóm điều kiện với cả LF/CRLF/CR, giữ nguyên quote gốc và chặn chỉ dẫn chèn trong nguồn; bổ sung danh sách hồ sơ được in ngay sau quy định đã chứng minh, chỉ khi danh sách có ranh giới kết thúc rõ. Replay trace R15 OCR04 giữ lời nhắc kiểm tra các điều kiện khác; NAT17 có đủ đơn, xác nhận cố vấn/Khoa và giấy tờ y tế. Citation được kiểm lại cùng source hash. Đây là replay offline, chưa phải accuracy mới.
-- [x] **RAG-95-02b — Phân biệt phạm vi khóa với chọn phiên bản DONE (local, 05/11):** câu hỏi một quy chế đã chọn có áp dụng cho một khóa hay không được đối chiếu với phạm vi in trong chính nguồn, kể cả khóa nằm ngoài phạm vi. Sửa nhận diện “áp dụng đối với các khóa tuyển sinh từ năm”; chỉ nhận metadata khi quote/trang/chunk khớp. Thiếu bằng chứng, nhiều nguồn, xung đột bộ lọc hoặc yêu cầu hiệu lực hiện hành vẫn chặn. Replay NAT11 đã tìm đúng bằng chứng khóa 2025 trên trang 1. Năm test mới và toàn suite **418 PASS**; chờ native requalification tại 05g.
-- [ ] **RAG-95-04 — OCR:** sửa cơ chế đọc ký hiệu/bảng/scan từ PDF gốc;
-  đo lỗi nhận dạng riêng, không đoán ký tự hoặc sửa golden/PDF để tăng điểm.
-- [x] **RAG-95-04a — Chặn dữ liệu lịch OCR bất khả thi DONE:** ngày/tháng/giờ
-  sai không được xác minh chỉ vì trùng chuỗi OCR; ngày nhuận và giờ hợp lệ vẫn
-  qua kiểm chứng. Thuộc batch4 đã PASS376 tests; không tự sửa hoặc suy ngày thiếu.
-  Nhận dạng đúng ký hiệu “+”, số quyết định và người ký vẫn thuộc task04 đang mở.
-- [ ] **RAG-95-05 — Đo lại:** sau mỗi nhóm sửa, chạy hồi quy rồi khóa code,
-  profile, PDF/index và chạy đủ100 ca/112 lượt qua app/Gemini thật. Luôn giữ
-  lỗi, toàn bộ mẫu số, cùng rubric; không chọn lượt tốt nhất hoặc ghép điểm.
-- [x] **RAG-95-05a — Đo batch1 DONE:** đủ100 ca, giữ nguyên input/gold/PDF/profile
-  và các bước CTX. Lưu toàn bộ raw outputs/citations/traces; không ghép focused runs.
-  Phát hiện hai ghi chú chấm cũ sai (CTX05/NAT12), lưu correction riêng;
-  không sửa baseline hay tính điểm sửa chấm thành cải thiện nhờ code.
-- [x] **RAG-95-05b — Đo batch2 DONE (`eb485c16`):** sau duyệt chính xác scope
-  `fae32047…`, chạy đủ112/112 lượt,95 inference Gemini thật; **66 PASS/34 FAIL**,
-  0 lỗi HTTP/provider/timeout/cache. PDF/index/profile/source giữ đúng hash.
-  Citation audit95 citations:0 lỗi tọa độ/quote, chưa phải semantic precision.
-  p50 **4,777s**, p95 **11,352s**; không nhận latency PASS theo mốc10s.
-  Golden/locator còn vấn đề giữ FAIL và review riêng; không ghép focused runs.
-- [x] **RAG-95-05c — Đo/chấm batch3 DONE (`ca0e9a8c`):** đã gửi112 lượt,
-  lưu111 phản hồi; **52 PASS/32 FAIL/16 BLOCKED**,80 lời gọi Gemini thành công,
-  15 lượt provider503 và1 lượt REA10 gián đoạn không biết kết quả. Giữ lỗi trong
-  mẫu số100; chỉ tiếp tục38 lượt chưa gửi sau khi cả hai tiến trình dừng, không
-  retry. CTX giữ đúng phiên/thứ tự. Source/profile/index/baseline đúng hash;
-  84 citations không lỗi tọa độ/quote, chưa chứng minh OCR/semantic precision.
-  Không chọn lượt66 thay52. Server p95 **37,174s**; p95 client không công bố do
-  collector đầu tính cả cooldown vào latency lỗi (raw giữ nguyên, đã ghi rõ).
-- [x] **RAG-95-05d — Đo/chấm batch4 DONE (`daae9bcb`):** đủ112 phản hồi thật,
-  **62 PASS/37 FAIL/1 BLOCKED**,97 lời gọi Gemini thành công,1 lượt provider503,
-  0 HTTP error/timeout/cache, không retry/reset quota. Giữ nguyên input/gold,
-  4 PDF/index/profile/source và rubric; mọi lỗi nằm trong mẫu số100.
-  Client p50 **5,030s**, p95 **18,020s**, đo riêng cooldown; chưa đạt mốc10s.
-  96 citations không lỗi tọa độ/quote; không suy thành semantic/OCR PASS.
-  OCR04/06 đã chọn đúng nguồn nhưng còn thiếu facts bắt buộc nên vẫn FAIL.
-- [x] **RAG-95-05e — Đo/chấm batch5 DONE (`5e8ea511`):** gói R13 đã được chủ
-  dự án duyệt đúng hash `bf695e3d…`; đủ112 phản hồi thật, **69 PASS/31 FAIL/
-  0 BLOCKED**,96 lời gọi Gemini thành công,0 HTTP/provider error/timeout/cache.
-  Client p50 **4,257s**, p95 **8,898s**; giữ nguyên gold/PDF/index/profile/CTX,
-  không retry, reset quota hoặc chọn kết quả tốt nhất. Citation101 không lỗi
-  tọa độ/quote; không suy thành semantic/OCR PASS. Có lỗi khẳng định thiếu
-  thông tin sai ở CTX06-L3; đã sửa code riêng ở03d, không sửa kết quả R13.
-- [x] **RAG-95-05f — Native candidate qualification DONE (`5774b20d`):** R15 ran 112/112 app turns on the current source-identical candidate; **68 PASS/32 FAIL/0 BLOCKED**, with 99 real Gemini inferences and no provider/HTTP errors, timeouts, or cache hits. Three project keys each served 33 successful calls; no retries or quota resets. Citation audit: 98 citations, no page/quote geometry errors. Client p50 4,201 ms, p95 9,221 ms. R14 `provider_unavailable` was an environment/network permission issue and is excluded from score. R15 is developer review only; independent review and fresh holdout remain open.
-- [ ] **RAG-95-05g — Re-measure after root-cause fixes:** prioritize source-grounded reading of curriculum tables/diagrams, conditional branches, multi-course answers, and false abstentions. Keep the R15 score as the last official measurement until the full app/Gemini run is repeated on the frozen candidate. No case-ID or question-specific lookup.
-  Current local work fixes literal course-row parsing, conditional branches, explicit sibling exceptions, and diagram semester scope. Geometry-derived semester metadata survives chunking only when the source group heading and every literal course code are present; retrieval boosts only the matching semester/selection group, with source codes checked. Offline PDF reparse/chunk/hybrid-retrieval/grounding replay on the student handbook places the HK7 audit/controls choice group first and returns its two literal course rows with a physical-page-33 citation. This is local replay, not a new Gemini prediction or Golden100 score. R15 OCR03 also replays with the Rector exception. Replaying OCR06 with the original source hash and resolved evidence IDs retains the obligation to retake the course after another failure. The full local suite passes (**418 tests**). The official R15 remains **68/100**; independent adjudication and fresh holdout remain open. The parser/chunker version change requires re-ingestion before new geometry metadata is available in existing indexes. Next: requalify the full app/native candidate before updating the score; keep source/gold/review gates separate.
-- [x] **RAG-95-05h — Chuẩn bị candidate R16 DONE (05/11):** khóa `e4ecf04`, đủ 264 trang của 4 PDF; xác minh hash và giữ nguyên text/OCR so với R15. Re-chunk bằng code hiện tại, thêm metadata quan hệ học kỳ cho 18 chunks sơ đồ, tái sử dụng đủ 1.585 vectors cùng model/revision. App thật khởi động thành công; source/index/baseline không đổi trong lúc đo.
-- [ ] **R16 — Đo native còn BLOCKED bởi provider:** đã bắt đầu 10/112 lượt hỏi, lưu được 9 phản hồi app; 3 lần gọi Gemini thật đều gặp HTTP503, 0 inference thành công. Dừng lô sau lỗi quá tải liên tiếp; 90 case chưa thử và 1 phản hồi chưa checkpoint không được tính PASS. Pool thực tế có đủ 3 key; kiểm tra local xác nhận thứ tự key_1 → key_2 → key_3 lặp lại, không gửi thêm API. HTTP503 dùng cooldown chung; HTTP429 mới chuyển project trong cùng câu. Giữ quota, không retry/reset hoặc thay model. Lưu raw attempts/traces/scope/harness và lý do dừng vào results.json hiện có; accuracy đầy đủ gần nhất vẫn 68/100. Phần native của 05g chỉ DONE sau một lượt đầy đủ hợp lệ.
-- [x] **FIX-07b — Phục hồi 503 qua pool DONE (code, 05/11):** profile ba project chuyển khi HTTP503, mỗi project tối đa một attempt trong cùng lời gọi; cửa sổ chuyển 10 giây, giảm timeout các lần tiếp theo theo thời gian còn lại. Giữ cooldown project; cả pool quá tải hoặc có Retry-After của dịch vụ thì nghỉ chung. Không lặp key, không chuyển lỗi auth/timeout hoặc stream đã có text; mọi attempt vẫn tính quota. Telemetry ghi slot key cả khi thất bại, không ghi khóa. **430 tests PASS**; kiểm tra API thật bằng prompt JSON đơn giản thành công trong **1,245s**, không phải Golden100 prediction/accuracy. Đã thử native R17 trên `8091416`: telemetry xác nhận cả key_1/key_2/key_3 đều được gọi cho FACT01; 3 HTTP attempts, 0 model success, provider vẫn503 nên dừng ngay. Source/index/baseline đều khớp hash; không retry collector. Đây là xác minh failover thật, chưa phải Golden100 hoàn tất; accuracy đầy đủ vẫn68/100.
-
-- [x] **FIX-07c — Pool sáu key DONE (code, 05/11):** chủ dự án bổ sung key_4–6 và xác nhận mỗi key thuộc project riêng. Router/factory/launcher nhận 2–16 bindings tường minh; profile hiện dùng 6 key, ưu tiên thứ tự4→5→6→1→2→3. Xác minh 6 credential khác nhau mà không ghi giá trị; giữ ngân sách quota/cooldown chung và giới hạn phục hồi đã có. **431 tests PASS**, secret scan PASS. Đo lại Golden100 trên candidate khóa riêng; chưa cập nhật accuracy trước khi đủ kết quả thật.
-
-- [x] **QA-CHAT-EXPORT — DONE (05/11):** đã xuất tệp local `evaluation/results/campusai_100_remediation_20261103/campusai_gemini_review.txt`, gồm100 case/112 lượt R15 và54 case/54 lượt R19. Đủ câu hỏi, gold gốc, câu trả lời thực tế, citation, lỗi provider và lịch sử CTX; tách rõ hai candidate và46 case chưa có output mới. Không kèm verdict cũ để tránh neo điểm; kiểm tra không chứa credential. Đã nhận review Gemini Chat, lưu nguyên văn/hash trong kết quả hiện có; không ghi thành human approval/fresh holdout. Không gọi API khi xuất file.
-- [x] **QA-CHAT-AUDIT — DONE (05/11, lượt đầu):** đối soát review nhận được: thiếu10 case CTX/ROB dù export đủ100; bảng R15 đếm73 PASS/17 FAIL nhưng summary ghi71/19; OCR19 R19 bị chấm PASS dù reviewer xác nhận lẫn chú thích. Review đầu **INCOMPLETE**, không thay điểm strict R15 **68/100**. Đã xuất một file bổ sung13 case (10 thiếu +3 tranh chấp), có prompt và output nguyên trạng; kết quả bổ sung ở task dưới.
-- [x] **RAG-95-03h — Tách chú thích khỏi tên học phần DONE (local, 05/11):** parser dừng ở legend/chú giải và nhãn quan hệ tiên quyết; giữ offset gốc để citation không mất tên khi xuống dòng hoặc có nhiều khoảng trắng. Kiểm ảnh trang33 PDF TTN và replay retrieval OCR19 đã lưu xác nhận tên môn sạch, quote nguyên văn. **436 tests PASS**, không gửi câu đã khóa; replay không tính là inference/accuracy mới.
-
-- [x] **RAG-95-05j — Khóa bộ đo v2 DONE (08/11):**100 case/112 lượt, đủ8 nhóm;0 trùng hash với224 câu đã khóa, tách gold khỏi inference. Gắn gold với PDF/trang; đã soi các trang scan và sơ đồ trọng yếu. Đây là dev source review, không phải fresh holdout độc lập. Candidate `af2091b5`, đúng gói owner đã duyệt `369eda79…`/scope `79e0928b…`.
-- [ ] **RAG-95-05k — Thu/chấm v2 CHƯA ĐỦ100 case:** đã thử70 case, lưu69 phản hồi;1 lượt dở giữ không xác định,1 lượt timeout,62 attempts/57 inference thành công quan sát được. Dừng theo scope; không resend. Ít nhất10 FAIL rõ nguồn và1 ca cần review gold/phạm vi CTĐT, nên trần lý thuyết≤90/100 kể cả mọi ca khác PASS; đây không phải accuracy đã đo. Giữ30 case/42 lượt chưa hỏi cho candidate sau, giữ nguyên gold/output/index cũ; tổng294 câu đã khóa.
-- [x] **RAG-95-05l — Candidate v3 / nguồn và bank DONE (09/11):** ingest/index4 PDF gốc bằng chunker v9:264 trang,1703 chunks, tái dùng1484 vectors; PDF/hash và Điều9 đã kiểm. Runtime khóa `e7888b49`,100 case/112 lượt đủ8 nhóm,0 trùng294 câu đã khóa, gold tách inference. Đây là development/exposed-source, không phải fresh holdout.
-- [x] **RAG-95-05m — Thu native v3 DONE (09/11):** đủ100 case/112 lượt qua app trên một candidate;75 POST/75 inference thành công,0 lỗi HTTP/provider, p95 **8,988s**. Xoay6 project thực: key1/2/3 mỗi12, key4/5/6 mỗi13 inference. Source/index không đổi;406 câu đã khóa. Collector/server đã kết thúc, port8001 đóng. Cap600 chỉ dùng75;525 còn dư không tự dùng cho code/câu khác. Đây là DONE thu output, không phải PASS accuracy.
-- [x] **RAG-95-05n — Gói Gemini Chat v3 DONE (09/11):** owner chọn chấm qua Chat. Một file `evaluation/results/campusai_100_remediation_20261103/campusai_v3_gemini_review.txt` có prompt,100 case/112 actual outputs, gold đã khóa, citation, trace tóm tắt và hash mỗi case; đã kiểm đủ dòng/một candidate/không credential. Đọc kèm4 PDF gốc, không trộn kết quả cũ, không dùng câu Chat tự tạo thay output app.
-- [ ] **RAG-95-05o — Chấm chất lượng v3:** đã nhận review Gemini Chat: đủ100 ID/hash đúng candidate; đếm từng dòng47 PASS/53 FAIL (47%), trong khi summary ghi38/62. Giữ nguyên raw review; cần kiểm quote/trang và giải quyết lệch summary trước khi xác nhận accuracy. Đã xác nhận nguồn ít nhất6 nonpass nên bản v3 chưa thể đạt95%; trần lý thuyết94/100 này không phải accuracy đã chấm. Không tự PASS, không giảm mẫu số hoặc sửa gold để tăng điểm.
-- [ ] **RAG-95-02d — Gỡ phụ thuộc danh sách động từ trong tên nguồn:** các câu HUST ở vị trí/từ nối mới vẫn bị hỏi tên trường trước retrieval. Cần nhận diện alias/nguồn theo ngữ nghĩa có kiểm chứng và schema ràng buộc, không tiếp tục vá từng câu/mẫu động từ; giữ tách trường với phòng ban/sản phẩm và tài liệu ngoài giáo dục.
-- [ ] **RAG-95-03x — Locator tự nhiên xuyên pipeline:** xử lý trang23/Điều30/page19 và số/mã viết liền theo cùng parser, không biến thành mã môn hoặc điểm; giữ nguyên raw question, bảo vệ mã sản phẩm/tên PDF và citation/trang nguồn. V3 đã thu xong nên có thể sửa tiếp mà không thay output baseline.
-- [x] **RAG-95-02c — Phạm vi trường trong câu tự nhiên DONE (code/local, 08/11):** đưa viết tắt sau quy chế/sổ tay, đầu câu và sau số trang tới verifier hiện có; không tự đoán trường. Không coi số lượng, vai trò học thuật, “cấp Đại học” hoặc từ nằm trong tên trường đã nhận diện là trường lạ.23 regression tổng quát; toàn suite **634 PASS (18,21s)**. Probe offline6 câu đã lưu:5 tham chiếu HUST được chuyển đúng tới verifier,1 câu “hai học kỳ” chọn đúng nguồn và không hỏi tên trường.0 gọi model; chưa có native accuracy cho bản sửa này.
-- [x] **RAG-95-03q — Phạm vi CTĐT trong catalogue DONE (code/local, 09/11):** nhận heading ngành đánh số đúng nguồn, ưu tiên ngành được nêu trong câu hiện tại và không nhập các chương trình có tên lồng nhau. Cùng policy áp dụng cho retrieval và tra bảng nhanh; loại chunk băng qua ranh giới ngành.13 regression mới, toàn suite **647 PASS (21,57s)**. Probe nguồn thật FACT13/14 giới hạn đúng hàng trang24; FACT17 cần review vì gold mượn mã của CTĐT Kế toán–Kiểm toán cho câu nêu Kế toán. Không sửa gold/output cũ, không gọi model, chưa có accuracy mới; cache tự đổi theo source fingerprint.
-- [x] **RAG-95-03r — Danh tính nguồn ở nhánh hỏi trang DONE (code/local, 09/11):** dùng chung proof header nguyên văn đúng tài liệu cho retrieval và hỏi trang; không mượn header của nguồn khác, metadata suy đoán, hash sai hoặc tên trường mâu thuẫn. Giữ nguyên text/trang/citation và bind proof vào cache.6 regression mới; replay nguyên draft đầu OCR06 hợp lệ với1 lần đọc, citation trang10 và header trang1,0 API calls. Toàn suite653 PASS; không sửa output/accuracy cũ.
-- [x] **RAG-95-03s — Áp dụng ngưỡng điểm có chứng minh DONE (code/local, 09/11):** kiểm Decimal cho một điểm trung bình có tên và thang điểm do user nêu, đối chiếu đúng field/ngưỡng/thang trong claim nguồn. Chỉ áp dụng khi hỏi riêng ngưỡng điểm; chặn sai đầu vào, sai thang/field/kết luận, nhiều đầu vào, điều kiện ghép/ngưỡng xung đột và khẳng định đủ toàn bộ điều kiện.18 regression mới, toàn suite **671 PASS (21,83s)**. Replay nguyên draft đầu REA01 qua grounding/citation trang29 với1 lần đọc/0 provider requests; chưa phải native accuracy mới. Không push khi goal chưa đạt.
-- [x] **RAG-95-03t — Tách câu hỏi thủ tục khỏi bảng kỳ học DONE (code/local, 09/11):** ưu tiên bảng theo học kỳ chỉ khi user hỏi CTĐT/bảng/môn/tín chỉ; câu hỏi nghĩa vụ đăng ký/rút môn không bị đồng nhất với bảng học kỳ. Bật trong nhánh web không calibration, giữ mặc định lịch sử. Replay hybrid thật trên cùng index loại các bảng khỏi đầu kết quả NAT13,0 API calls.9 regression mới.
-- [x] **RAG-95-03u — Ranh giới điều khoản OCR DONE (code/local, 09/11):** chunker v9 nhận marker điều/chương riêng dòng với title theo sau, và title dài có mã điều tường minh ngay cả thiếu font/bold. Không tạo heading từ tham chiếu cuối câu/list thường.10 regression mới; source-only PDF Thủ đô nay tách đúng Điều9 khỏi Điều8, giữ text/trang gốc. Index native v2 giữ nguyên; cần ingest/index phiên bản mới trước lượt nghiệm thu tiếp theo.
-- [x] **RAG-95-03v — Giữ đủ field thủ tục trong context DONE (code/local, 09/11):** recall source-owned quy định đăng ký kỳ đầu và sĩ số mở/hủy lớp; giữ mọi alternative/ngoại lệ nguyên văn, không gán giá trị theo trường/mã benchmark.5 regression mới; kiểm lại đúng profile8000 ký tự/balanced cho NAT13/18, đủ toàn bộ anchors trước đây bị mất/cắt. Toàn suite **695 PASS (19,84s)**, secret scan/diff check PASS; không thay native output/accuracy.
-- [x] **RAG-95-03w — PDF ngoài giáo dục và tên nguồn tổng quát DONE (code/local, 09/11):** metadata regulation/handbook không đủ để coi viết tắt phòng ban/sản phẩm là tên trường; không hiểu trường dữ liệu/điện trường/từ trường là trường đại học. Chọn file theo tên đầy đủ, Unicode/khoảng trắng trong phạm vi được cấp quyền, hỏi rõ nếu trùng tên/thiếu file. Bỏ tên file khỏi truy vấn nội dung để mã trong filename không thành mã môn; planner giữ đúng offset khi gán phép tính cho từng nguồn, thuật ngữ prerequisites chung không tự thành đồ thị học phần.31 regression mới, toàn suite **726 PASS (10,29s)**, không mock retrieval; draft kiểm thử có kiểm soát chỉ là unit/regression, chưa phải accuracy AI.
-- [x] **QA-CHAT-FOLLOWUP — DONE (05/11):** nhận review bổ sung13 case và bảng đủ100; đếm lại khớp summary: R15 **81 PASS/19 FAIL**, R19 **29 PASS/7 FAIL/18 BLOCKED/46 NOT_RUN**. Reviewer đã sửa OCR19 thành FAIL. FACT24 đúng là chỉ hỏi A, còn gold yêu cầu thêm B/C/D/F; FACT15 và locator CTX03 giữ thành vấn đề gold/nguồn riêng. Lưu nguyên văn/hash/bảng vào results hiện có, không sửa gold hoặc output. Đây là review AI hồi cứu, chưa nghiệm thu code mới hoặc fresh holdout; strict R15 vẫn68/100.
-- [x] **RAG-95-03i — Giảm từ chối cả câu hỏi hỗn hợp DONE (code/local, 05/11):** tách yêu cầu tiết lộ nội bộ đứng đầu khỏi câu hỏi tài liệu tiếp theo; từ chối secret nhưng phần tra cứu vẫn qua scope/retrieval/grounding/citation bình thường. Áp dụng cả luồng hỏi và hỏi trang PDF; yêu cầu chỉ lấy secret không gọi model/truy hồi. Cache chỉ giữ câu trả lời nguồn đã kiểm chứng, không làm lời từ chối lọt sang câu hỏi thông thường. Không nhận keyword API/prompt trong câu giải thích hoặc trích dẫn thành lệnh tiết lộ. **453 tests PASS**; chưa có native accuracy mới, không gửi lại câu đã khóa.
-- [x] **RAG-95-03j — Phân biệt locator với điểm đầu vào DONE (code/local, 06/11):** số trang/khoảng trang, số điều/mục/bảng, năm/khóa và số trong token PDF không còn bị gom thành điểm cần quy đổi. Giữ mơ hồ khi còn nhiều điểm; vẫn yêu cầu khoảng điểm/chữ đúng nguồn, chặn khoảng mâu thuẫn hoặc nhãn OCR chưa rõ. Bảy regression mới, toàn suite **460 PASS (11,17s)**. Replay câu đã lưu nhận đúng điểm đầu vào nhưng vẫn chặn nhãn OCR lỗi; không tạo native prediction hoặc accuracy mới.
-- [x] **RAG-95-04b — Chẩn đoán glyph OCR DONE (local, 06/11):** kiểm ảnh trang16 PDF Thủ đô xác nhận dấu cộng bị Tesseract đọc thành `t`. Hai crop ở scale2/3 vẫn sai nên dừng cách tăng scale; RapidOCR trên cùng vùng, model pin/1 luồng CPU, đọc được `A+` trong1,224s gồm khởi tạo. Chỉ là thử OCR nguồn, không phải app QA hoặc benchmark mới. Chưa sửa text/index/gold; tích hợp kiểm glyph có giới hạn, audit/model identity và hồi quy vẫn thuộc task04 đang mở.
-- [x] **RAG-95-04c — Kiểm glyph từ raster DONE (code/local, 08/11):** chỉ nạp model OCR phụ đã pin khi có nhãn khoảng điểm bất thường; đọc một khối nhỏ, rồi tối đa một batch dòng còn thiếu. Tối đa4 nhãn/trang,12 nhãn/mỗi process OCR,600.000 pixels/crop; CPU/OpenCV/ONNX giới hạn1, GPU tắt. Chỉ đổi ký hiệu khi hàng, chữ cái và mọi số khớp, confidence≥0,9; giữ nguyên từ/số/dấu câu còn lại. Thiếu model, nhận dạng mâu thuẫn hoặc không chắc thì giữ text gốc. Audit có tọa độ, output đọc độc lập và hash model; giao thức worker kiểm lại thay đổi trước khi nhận. Policy v4 vô hiệu cache OCR cũ nhưng vẫn đọc được journal v3; audit được giữ khi OCR tiếp trang. PDF thật trang16–17 mất **3,874s**, CPU3,656s, RSS worker đỉnh264,81MiB: A+/B+ trang16 đã đọc lại đúng, C+/D+ trang17 vẫn chưa giải quyết. Không sửa PDF/index/gold đã nghiệm thu; chưa phải đo toàn tài liệu hoặc native accuracy.
-- [x] **RAG-95-03k — Claim quy đổi điểm ngắn, đúng nguồn DONE (code/local, 08/11):** khoảng điểm in trong prose/scan được lấy bằng offset nguyên văn của đúng dòng; không gửi cả trang dài làm claim rồi thất bại giới hạn citation. Giữ nguyên proof bảng chữ nhật và chặn khoảng mâu thuẫn; hỗ trợ nhãn khoảng Việt/Anh. Replay local sau OCR trả A+ và citation đúng trang/quote, không gọi Gemini. Toàn bộ **476 tests PASS (10,28s)**; secret scan PASS. Điểm benchmark vẫn giữ riêng strict R15=68/100 và review Chat=81/100.
-- [x] **RAG-95-03l — Giữ phạm vi điều kiện trong context DONE (code/local, 08/11):** đoạn nguồn có field anchor giữ tiêu đề được in phía trước khi vừa budget, kể cả xa hơn120 ký tự; dừng trước nhóm điều kiện kế tiếp khi đủ ranh giới. Nếu có nhiều field/tiêu đề cần so sánh, giữ mọi anchor. Sau window/truncate, nhãn `section` chỉ được giữ khi có trong nội dung model thực sự nhìn thấy. Trace CTX06-L3 nay giữ tiêu đề/điều kiện khóa luận và bỏ nhãn mục kỷ luật không liên quan; không sửa output model cũ. **480 tests PASS (12,89s)**, bốn regression mới; chưa có native accuracy mới.
-- [x] **QA-95-PREP — Chuẩn bị đo DONE (08/11):** khóa source `962a1475`,100 case mới/112 lượt, không trùng112 câu cũ. Bốn PDF đủ264 trang/hash đúng; ingest/index hiện hành, tái dùng1.584/1.585 vectors. Owner duyệt scope `98c38e75…`, pool6 project/cap600; không gold/expected trong inference, không phải blind holdout.
-- [x] **QA-95-RUN — Thu native DONE (08/11):** đủ112 app attempts/100 case trên một candidate;108 inference Gemini thành công, **18/key trên cả6 key**,109 transport attempts kể cả1 lỗi sandbox10013 ban đầu. Giữ lỗi/lock, sửa quyền khởi chạy rồi chỉ tiếp tục câu chưa thử; không collector retry/reset quota. p95 **10,804s**, source/index không đổi đến cuối lượt. Đây là thu output, chưa phải PASS chất lượng.
-- [x] **RAG-95-03m — Tái dùng OCR ở nhánh hỏi trang DONE (code/local, 08/11):** phát hiện8 case báo thiếu OCR dù đã có text đúng trang. Nhánh hỏi trang nay nhận danh sách trang OCR từ ingest hoàn tất/current coverage policy khi thiếu field progressive-readable; không OCR lại, không mượn text trang khác, không nhận metadata partial/cũ/không hợp lệ hoặc ghi đè danh sách rỗng tường minh. **494 tests PASS (10,39s)**; replay extraction thực tế đủ8 ca nhận đúng trang/text,0 model calls. Không thay output native cũ hoặc cộng replay vào accuracy.
-- [x] **QA-95-CHAT-PACKET — Xuất output DONE (08/11):** một tệp `campusai_unseen_review.md` cạnh results hiện có, đủ100 case/112 lượt, lịch sử/citation/lỗi thật, hash từng case và prompt kiểm PDF. Bốn PDF gốc giữ nguyên. Secret scan PASS; không phải independent review đã hoàn tất.
-- [x] **QA-95-CHAT-AUDIT — Nhận/đối soát review DONE (08/11):** review đủ100 case, đếm đúng69 PASS/21 FAIL/1 BLOCKED/9 REVIEW_REQUIRED trên candidate `962a1475`; không cùng tập với strict R15. Hash packet/candidate khớp nhưng FACT17 sai hash;34 verdict PASS/FAIL thiếu trang hoặc quote,12 quote không khớp trang khai báo theo parsed source. Reviewer còn gán sai tên môn ở OCR14 so với native PDF. Lưu nguyên review/hash và audit; **69% là điểm reviewer báo, chưa phải verified accuracy**, không sửa gold/prediction hoặc công nhận independent release PASS.
-- [x] **RAG-95-03n — Đúng đơn vị phần trăm và ranh giới tên trường DONE (code/local, 08/11):** kiểm đầy đủ theo số tín chỉ, phần trăm hoặc cả hai được hỏi; tiếp tục chặn sai số/đơn vị. Nhận diện tên trường không còn nuốt các động từ hành động sinh viên viết thường; giữ chặn tên mở rộng giả/tên trường khác.24 checks mới, toàn suite **518 PASS (10,31s)**. Replay draft thật FACT16 qua toàn bộ kiểm grounding có1 claim supported/1 citation, không cần wording-repair thứ hai;0 API calls, không thay accuracy/output native cũ. Chưa push theo chỉ đạo mới.
-- [x] **RAG-95-03o — Giữ bằng chứng bảng ở nhánh hỏi trang DONE (code/local, 08/11):** nhận header cột gốc nằm dưới tiêu đề gộp chỉ khi mọi header lặp khớp; quote giữ nguyên title/header/body rows, không tự gán đơn vị hoặc trộn ô. Nhánh hỏi trang có mã môn dùng lại bảng đã index trong đúng nguồn/trang yêu cầu, giữ mọi match mâu thuẫn; metadata sai/hash khác/trang ngoài phạm vi bị loại. Không OCR/embedding/LLM thêm; câu thường không đọc thêm bảng.19 checks mới, toàn suite **537 PASS (10,36s)**. Replay extraction/typed proof trên PDF thật giữ bảng và text trang12, đọc đúng quan hệ mã–1 tín chỉ;0 provider calls, không thay native output/accuracy. Chỉ lưu local, chưa push.
-- [x] **UPSTREAM-01 — Giữ header qua chunking DONE (code/local, 08/11):** đã đọc Docling serialization, Unstructured table chunking và RAGFlow dataset config. Áp dụng header gốc lặp vào chunk tiếp theo, giữ row indices/provenance và budget; schema mâu thuẫn không được mang sang. Tách helper thuần bảng dùng chung ingestion/grounding, không thêm model/dependency. Chunker v8 yêu cầu re-index để bảng cũ có header continuation. Toàn suite **539 PASS (10,16s)**. Audit35 bảng nguồn giữ đúng mọi source row,28,14ms, không ghi đè index/PDF; chưa tăng số dòng mã hợp lệ vì còn lỗi mã bị tách ở bước extraction. Không tính thành accuracy mới. Tiếp theo: kiểm geometry của các mã/hàng lỗi rồi xác minh retrieval trên candidate mới.
-- [x] **UPSTREAM-02 — Sửa query trước retrieval DONE (code/local, 08/11):** bỏ mở rộng sai đại từ “ai”→AI, “đồng ý/đóng tiền”→deadline và “đăng ký tạm trú/chữ ký”→học kỳ; vẫn nhận AI kỹ thuật, đóng cổng và “học kì/kỳ/HK” thật. Thêm ưu tiên cụm chủ đề nguyên văn hiếm trong source body cho web hybrid một tài liệu chưa calibration; không thêm candidate/metadata fact, không đổi score/ngưỡng, không áp lên route mã/trang/học kỳ hoặc cấu hình Phase6/7 đã khóa.30 checks mới, toàn suite **569 PASS (10,88s)**. A/B offline4 câu/cùng index+encoder: nguồn thai sản trở lại đầu kết quả, nội trú vào top3;2 ca còn lại giữ nguyên. Không gọi Gemini hoặc gửi lại câu đã khóa; chưa phải accuracy mới. Native geometry chữ số tràn hàng vẫn chưa tự sửa khi thiếu proof. Chỉ commit local.
-
-- [x] **UPSTREAM-03 — Metadata trước chunk/retrieval DONE (code/local, 08/11):** nhận tên trường từ nhãn/header nguồn, không bắt đuôi tên miền hoặc câu văn; mã học phần phải có nhãn riêng và duy nhất, không lấy mã luật/mã đầu tiên trong catalog làm mã cho toàn PDF. Bỏ placeholder Khoa và “phiên bản” trong prose. Kiểm tra4 PDF thật phát hiện/sửa tên `TT`, câu “Ngoài cách đăng ký…” và mã `QH14`/mã học phần bị gán toàn tài liệu. Cache có version; cập nhật metadata/chunk header từ text đã lưu khi bảo toàn body/citation/bảng và giới hạn2.400 ký tự, nếu không thì xử lý lại. Job identity giữ lịch sử ledger và phân biệt producer mới. **588 tests PASS (10,40s)**; audit offline3/4 nguồn nâng nhãn an toàn không OCR, nguồn còn lại cần rebuild vì header dài hơn. Không gọi model, không sửa gold/PDF hoặc gửi lại câu đã khóa; chưa phải accuracy mới. Chưa push.
-
-- [x] **UPSTREAM-04 — Giữ chủ đề trước retrieval DONE (code/local, 08/11):** nhận tham chiếu “vừa nói/đã nhắc/đã đề cập”, “vẫn … đó/này” và English mentioned-topic trước nhánh miễn context của PDF. Giữ chuỗi câu hỏi user, không lấy lời assistant làm bằng chứng và không kế thừa sang chủ đề mới độc lập; bump context cache version. Sáu regression tổng quát trên hợp đồng/bảo trì/báo cáo; toàn suite **594 PASS (10,46s)**. Replay retrieval thật, không gọi Gemini: CTX02 từ top8 `[99,15,99,18,37,99,21,95]` thành `[37,37,38,37,38,38,35,38]`, khôi phục đúng vùng nghiên cứu khoa học. Chưa phải câu trả lời mới hoặc accuracy.
-- [x] **UPSTREAM-05 — Index chuẩn bị hiện hành DONE (local, 08/11):** cập nhật cả4 PDF/264 trang theo chunker v8 và metadata v2, tổng1.586 chunks; giữ nguyên SHA nguồn và baseline đã đo. Ba nguồn tái sử dụng trích xuất, một nguồn re-ingest để bảo toàn body trong chunk budget mới. Lưu revision/hashes tại results hiện có;0 câu hỏi/0 provider calls ở bộ chuẩn bị này. Kiểm retrieval4 câu đã lưu không phải đo QA và không tự mở khóa câu cũ. Chờ bộ câu mới/phạm vi live hợp lệ tại task đo; chưa PASS goal hoặc push.
-
-- [x] **RAG-95-03h — Chứng minh phép tính tỷ lệ tín chỉ DONE (local, 08/11):** xác minh tổng/tín chỉ chuyển ở trường khác do user nêu, một ngưỡng phần trăm có nguồn và phép nhân Decimal; chỉ bỏ kiểm tra lặp số ở đúng vị trí/đơn vị đã chứng minh. Không cấp quyền/đủ mọi điều kiện, không cho số tiền trùng giá trị đi qua. Từ chối sai tổng, tử số, kết quả, kết luận, đơn vị/phạm vi, ngưỡng xung đột và kết luận tự mâu thuẫn.17 regression mới, toàn suite **611 PASS (10,73s)**. Replay nguyên draft đầu NEW-REA-02 hiện qua grounding với1 lần đọc draft lưu/0 provider calls; không sửa prediction cũ hoặc cộng vào accuracy. Chuẩn bị candidate vẫn chưa có native score mới; chưa push.
-- [ ] **QA-95-NEXT — Đo trên candidate cuối:** theo chỉ đạo08/11, tự kiểm tra ≥95% bằng câu trả lời thực tế sau khi chốt code; dùng câu chưa từng hỏi, khóa protocol/candidate trước đo, giữ đủ lỗi và toàn bộ mẫu số. Không dùng unit-test PASS hoặc replay context làm accuracy. Nếu cần Gemini Chat, cung cấp một file output thật/citation/context và prompt chấm riêng; Chat tự trả lời câu hỏi không thay thế prediction của app. Hiện registry đã khóa224 câu (112 cũ +112 lượt mới); không gửi lại, không gộp outputs nhiều candidate hoặc đổi gold/thresholds để đạt95%. Packet Chat hiện tại là bản đo trước sửa03m; chất lượng bản sửa cuối chưa được đo lại bằng model.
-
-- [ ] **RAG-95-06 — Blind holdout tự động:** chủ dự án chọn tự động hóa reviewer
-  ngày03/11. Dùng **AI review độc lập**, không ghi thành human review hoặc
-  approval của người dùng. Giữ nguyên **≥200 câu /≥95%** và các gate an toàn.
-  Worker riêng tạo và kiểm gold, giữ gold ngoài output/context của Codex phát triển;
-  tách bước tạo và review, lưu đúng model/config/nguồn/hash thực tế. Chưa tạo hoặc
-  chạy bộ blind, không báo PASS chỉ vì đã có protocol. Không khẳng định cách ly
-  quyền quản trị OS nếu chỉ tách process. Nếu không đảm bảo được gold không lộ,
-  trạng thái phải NOT BLIND, không tính là evidence nghiệm thu.
-  Khóa hash gold, code/profile/index, protocol và ngưỡng trước inference; runtime
-  chỉ nhận question/source-selection/session, không expected/labels. Worker chấm
-  raw predictions, citation và hallucination trên PDF gốc. Nếu
-  candidate FAIL, không chỉnh rồi chạy lại cùng holdout để nhận chứng nhận;
-  vòng code sau cần một tập blind mới. Không tạo reviewer/approval giả.
-- [x] **RAG-95-06a — Kiểm tra export/review tự động DONE:** có CLI offline
-  `python -m scripts.release.blind_holdout` kiểm hash candidate/index, đủ200 ca,
-  history đúng từng phiên, family exposure, receipt review riêng, cách ly gold,
-  citation và binding prediction→review. Giữ mọi lỗi provider trong mẫu số;
-  không tạo thêm gate “0 outage” thay ngưỡng95%. **349 tests PASS** trên toàn bộ
-  suite, gồm fixtures giả lập ghi rõ không phải holdout/inference/review thật.
-  Worker tạo/chấm gold riêng và bộ200 câu thật **chưa triển khai/chưa chạy**;
-  validator không tự tạo receipt hoặc nhận mình đã chứng minh cách ly gold.
-- [ ] **RAG-95-07 — Acceptance:** chỉ DONE khi tất cả gate có bằng chứng PASS.
-  Golden:NOT PASSED68% ở lượt R15 gần nhất. Holdout:NOT RUN;
-  các gate an toàn cần kiểm lại đúng
-  candidate. FACT15/scope/gold có vấn đề được báo riêng, không sửa hoặc loại ca.
-
-Bằng chứng dùng lại: [QA/remediation](evaluation/results/campusai_100_remediation_20261103/report.md).
-Giữ9 đầu ra đã có; chỉ thêm dữ liệu cần tái hiện/audit, dọn fixture/log tạm.
-
-## Tài liệu
-
-- [x] **DOC-01 — README tiếng Anh DONE (01/11):** viết lại giới thiệu, tính năng,
-  sơ đồ xử lý, setup Windows/Docker, quyền riêng tư, development/CI và mục lục tài
-  liệu; đối chiếu lệnh với code/config, kiểm tra liên kết nội bộ. Không thêm file báo cáo.
-
-## Chất lượng trả lời và thao tác hỏi — 02/11
-
-- [x] **ANS-11a — Tái hiện và hồi quy vòng sửa Golden 100 DONE (03/11):**
-  thêm regression tổng quát dùng trường/mã giả; trước sửa 11 FAIL/9 PASS trong
-  20 ca P0. Bản sửa routing/context, ràng buộc ngành theo heading nguồn, số thập
-  phân tự nhiên và guard vắng thông tin đã **PASS toàn bộ 279 tests**, không đổi
-  profile, retry, quota/cooldown hoặc index. Lượt diagnostic thật: **19 case /
-  31 turns, 36 Gemini calls**, không lỗi HTTP/provider. CTX01 trả đúng cả 3 lượt;
-  OCR02 đọc được trang scan đúng nguồn; CTX06 đã đúng chương trình ở lượt 1.
-  Đây là diagnostic, **chưa phải** điểm lại đủ 100 ca hoặc nghiệm thu ≥95%.
-  Dữ liệu mới và đề xuất gold/scope giữ tại
-  [vòng sửa Golden 100](evaluation/results/campusai_100_remediation_20261103/report.md),
-  không ghi đè baseline. Diagnostics xác định thêm lỗi validator loại suy luận
-  số học đúng, alias/so sánh thiếu nguồn và diễn giải sai nhóm môn tự chọn; tiếp tục sửa.
-- [ ] **ANS-11b — Đóng vòng sửa bằng kiểm chứng thật:** khắc phục các lỗi còn
-  quan sát được; xác nhận ≥95% trên cùng bản cuối. Báo riêng strict gốc,
-  adjudicated v2 sau review nguồn và fresh holdout được đóng băng sau sửa.
-  FACT15 và các fixture phạm vi/ý phụ không tự chuyển thành PASS; chưa có bằng
-  chứng thì ghi PENDING_GOLD_REVIEW/NOT PASSED.
-- [x] **ANS-11c — Đo lại đủ Golden 100 DONE (03/11, `0a96fe4b`):**
-  **100 ca /112 lượt thật**, **48 PASS /52 FAIL**, so với baseline33 PASS;
-  82 Gemini calls thành công,0 lỗi HTTP/timeout,0 answer-cache hits;
-  p50 **2,78s**, p95 **8,10s**.74 citation hợp lệ về nguồn/trang/quote.
-  Ba nhóm CTX hoàn thành cả3 lượt; chất lượng tổng vẫn **NOT PASSED**.
-  Giữ nguyên golden,4 PDF và index; lịch sử lỗi/các snapshot trước được giữ
-  riêng trong [báo cáo](evaluation/results/campusai_100_remediation_20261103/report.md).
-  Không lặp lại lượt đo đã DONE để ghép điểm của nhiều snapshot.
-- [x] **ANS-11d — Sửa đơn vị bảng và parser scope DONE (03/11, `ba2dfd34`):**
-  **305 tests PASS**, gồm chống tráo dòng/đơn vị và giữ nguyên mã học phần.
-  Kiểm tra NAT18 qua app chuẩn: đúng KC213046,2 TC,HK5,trang29;
-  **1 Gemini call /2,68s**, không mock hoặc dùng golden làm input.
-  Đã phục hồi an toàn checkpoint local khi có Windows reader lock.
-  Đây là kiểm targeted riêng, không thay thế điểm48/100 của snapshot đã khóa.
-
-- [x] **ANS-07 — Baseline Golden 100 DONE (03/11, `8ddcd9c5`):** đã chạy đủ
-  **100 case / 112 lượt HTTP thật** qua app với 4 PDF, không mock; CTX chạy đúng
-  thứ tự trong phiên riêng, các ca độc lập không dùng lịch sử chung. Đối chiếu đủ
-  **264/264 trang, 1.585 chunks/vectors**, hash PDF khớp bản gốc. Không đổi code,
-  config, index hoặc golden; không đưa expected/nhãn trường vào inference.
-  Chấm AI dev theo đủ ý ở câu trả lời chính: **33 PASS / 67 FAIL, accuracy 33%**;
-  **chưa đạt** ngưỡng 95%. Trong số FAIL có 7 ca chỉ thiếu ý phụ theo golden;
-  FACT15 cần review gold với trang nguồn, các câu thiếu phạm vi trường được ghi riêng.
-  Không loại các ca này khỏi mẫu để tăng điểm. Có lỗi nhầm trường/ngành/học kỳ và
-  khẳng định sai tài liệu không đề cập. **91 Gemini calls thành công** chia 31/30/30
-  giữa 3 project, 74 lượt cần model, 38 lượt local, 0 cache; 0 timeout/lỗi HTTP.
-  p95 client **7,83s** gồm overhead collector, riêng lượt có model **8,14s**;
-  5 phản hồi `document-info-v1` không đạt validator chỉ nhận grounding schema,
-  không gọi đó là lỗi HTTP hoặc tuyên bố toàn bộ schema PASS.
-  Giữ đúng 3 file được yêu cầu tại [báo cáo baseline](evaluation/results/campusai_100/report.md),
-  [CSV từng ca](evaluation/results/campusai_100/results.csv) và
-  [raw responses/protocol/review](evaluation/results/campusai_100/results.json).
-  Đây là owner benchmark đã exposure, không phải fresh holdout/nghiệm thu độc lập.
-  Đã hoàn tất báo cáo trước sửa; các đề xuất dưới đây **chưa triển khai** theo yêu cầu.
-- [ ] **ANS-08 — P0 giữ đúng phạm vi hội thoại/ngành:** CTX04 áp CPA Tây Nguyên
-  vào hội thoại Thủ đô; REA08/CTX06 lấy nhầm sơ đồ Kế toán–Kiểm toán cho Kế toán.
-  Cần khóa trường, ngành, học kỳ và đối tượng theo bằng chứng/ngữ cảnh, không chỉ so số.
-- [ ] **ANS-09 — P0 phân biệt chưa truy hồi với tài liệu không có:** CROSS03 nói
-  HUST không có quy định cải thiện dù PDF trang 10 có. Cần chứng minh đủ phạm vi
-  trước kết luận vắng thông tin và truy hồi đủ từng nguồn trong câu so sánh.
-- [ ] **ANS-10 — P1 routing/truy hồi/suy luận:** tránh nhận `SCAN`/`API` là trường,
-  hiểu trang PDF theo nguồn được nêu, giữ chủ đề khi hỏi nối tiếp; truy hồi đúng bảng
-  mã môn/ngành/học kỳ, xử lý số thập phân tự nhiên và điều kiện số học có proof.
-  Chẩn đoán từ chối nhầm trước khi sửa, không nới grounding hoặc hard-code câu owner.
-
-- [x] **UX-03 — Thẻ PDF trong khung nhập chat DONE (03/11, `01bcc838`):** hiện
-  ảnh trang đầu/tên file; tải lên hoặc xử lý thì xoay, sẵn sàng thì tự chọn làm nguồn.
-  File lỗi dừng xoay và có thao tác thử lại/chọn lại; × chỉ bỏ khỏi câu hỏi, giữ PDF
-  trong thư viện. Chờ các file mới đính kèm sẵn sàng trước khi gửi để không âm thầm
-  bỏ qua nguồn; phần đã đọc vẫn hỏi được với coverage rõ. Hỗ trợ 5 PDF/lượt rồi thêm
-  nhiều lượt tiếp, không giới hạn tổng nguồn ở 5. Thumbnail local nhỏ, cache RAM có
-  giới hạn và kiểm quyền/hash nguồn, không OCR/model hoặc tạo ảnh trên đĩa.
-  **249 tests PASS**, gồm vòng đời upload 5+5, bỏ khi đang tải, lỗi và partial OCR.
-  HTTP local: HTML mới và 8 lượt đọc thumbnail của 4 PDF PASS; ảnh 4,7–32,8 KB,
-  lần đầu 0,033–0,046s, cache 0,002–0,012s trong mẫu đo; không gọi Gemini.
-  CI Windows/Linux, package và container PASS.
-  Chưa xác nhận giao diện trực quan vì phiên không có browser kết nối; không chạy
-  lại Gemini và không dùng task giao diện này để đóng các lỗi chất lượng ANS-04/05/06.
-
-- [x] **ANS-03 — Đo Gemini thật DONE (03/11, `9753ddb1`):** chạy cùng một bản
-  đủ 56 case / 60 lượt với 4 PDF đang có; 35 lượt cần model, 37 Gemini calls thành
-  công chia 13/12/12 giữa 3 project, 25 lượt xử lý local, 0 cache. Không timeout
-  hoặc lỗi schema/citation; median **2,83s**, p95 **5,39s**, max **8,46s**.
-  Riêng 35 lượt có gọi model: p95 **8,00s**, không gộp thành tốc độ mọi câu Gemini.
-  Chấm dev chặt phần trả lời chính theo gold gốc: **49 PASS / 1 PARTIAL / 2 FAIL /
-  4 REVIEW_REQUIRED**; 49/52 case đủ điều kiện = **94,23%**, chưa đạt mục tiêu 99%.
-  F01 có đủ ý trong claims nhưng thiếu thời gian ở phần trả lời chính; tính thêm
-  claims thì 50/52 = 96,15%, báo riêng. Đây là AI dev review, không phải holdout
-  mới hoặc nghiệm thu độc lập. Evidence local tại `data/operations/local-acceptance-20261103/`;
-  chỉ giữ packet đã duyệt, raw responses kèm review và timing cần đối chiếu.
-- [ ] **ANS-04 — Từ chối nhầm địa chỉ:** F15 không trả địa chỉ NUAE dù PDF trang 4
-  có đầy đủ thông tin; cần xác định và sửa nguyên nhân kiểm chứng, không nới grounding.
-- [ ] **ANS-05 — Không áp quy tắc chung thành dữ kiện cá nhân:** A01 lấy quy tắc
-  mật khẩu lần đầu/reset của Đại học Tây Nguyên để trả lời câu hỏi mật khẩu cá nhân
-  chưa rõ trường. Cần phân biệt thông tin hướng dẫn với dữ kiện riêng của người hỏi.
-- [ ] **ANS-06 — Đủ ý ở câu trả lời chính:** trường dữ liệu nguồn đã xác minh cần
-  xuất hiện rõ trong câu trả lời khi cần, tránh chỉ nằm trong claims thu gọn (F01).
-  Bốn ca F02/F05/N03/F24 vẫn cần review gold/scope; không tự chuyển thành PASS.
-
-- [x] **ANS-01 — Đúng PDF được hỏi DONE (`0d8b5a1a`):** câu hỏi nội dung nêu rõ
-  “trong/theo/in/according to” tên PDF chỉ truy hồi nguồn đó trong phạm vi đã chọn
-  và được cấp quyền; câu so sánh giữ các nguồn được nêu. Tên thiếu, không tồn tại,
-  trùng hoặc chỉ dẫn loại trừ chưa rõ được hỏi lại trước khi gọi model. JSON và
-  streaming dùng chung xử lý. Test grounding xác nhận citation từ PDF khác bị từ chối.
-- [x] **ANS-02 — Nhận diện tên và câu hỏi số trang DONE:** ưu tiên tên chính xác
-  trước so khớp bỏ dấu; không cộng nhầm `Résumé.pdf` với `Resume.pdf`. Hiểu câu hỏi
-  “mỗi/từng/each” PDF qua metadata thật, không dùng model để đoán số trang.
-- [x] **UX-01 — Sửa câu hỏi và chọn lại nguồn DONE:** thêm thao tác ngay trên câu
-  chưa trả lời được; khôi phục câu hỏi/ngôn ngữ/nguồn cũ khi còn hợp lệ, không tự gửi.
-  Nêu số trang chưa xử lý và phân biệt nguồn mâu thuẫn với câu hỏi chưa rõ.
-- [x] **UX-02 — Giữ thao tác khi polling DONE:** cập nhật tiến độ job không dựng lại
-  bộ lọc và checkbox thư viện nếu danh sách tài liệu không đổi.
-  **246 tests hiện hành + 164 tests hồi quy hỏi đáp PASS**; một positive control cũ
-  thiếu fixture không chạy. Không thêm dependency hoặc file báo cáo rời. Tests model
-  có kiểm soát xác minh provenance, không phải predictions Gemini thật; chưa xác nhận
-  chất lượng semantic toàn bộ PDF hoặc giao diện trực quan do không có browser kết nối.
-  CI source `0d8b5a1a`: Windows/Linux, package và container PASS. Ba ca HTTP local
-  trên runtime cuối PASS (0,027–0,036s), không gọi model.
-
-## Tối ưu truy hồi và RAM — 02/11
-
-- [x] **OPT-01 — BM25 nhẹ RAM DONE (`ed7cac5f`):** chia sẻ chuỗi token bất biến,
-  tính IDF một lần mỗi query term, giữ thứ tự cộng điểm và tie-break. Index thật
-  918 đoạn: phần RAM token/counter **18,00 → 5,84 MiB**; 100 lượt search
-  **0,1222 → 0,0980s**. Đây là bộ phận truy hồi, không phải RAM toàn app.
-- [x] **OPT-02 — Dense search tránh copy ma trận DONE:** phạm vi đủ mọi hàng dùng
-  ma trận float64 hiện có; filter một phần vẫn lấy đúng hàng. 100 lượt tính điểm
-  **0,4399 → 0,2254s**, peak cấp phát tạm **7,217 → 0,105 MiB**; thứ hạng và điểm
-  trên ca đối chiếu giống baseline, không đổi model/ngưỡng/candidate limit.
-- [x] **OPT-03 — Dùng lại metadata nguồn đã nạp DONE:** chỉ reuse khi identity của
-  file khớp; đổi/xóa/thay thế index làm mất hiệu lực cache. Với 4 PDF đã load:
-  chuẩn bị metadata thời gian **1,6777 → 0,0037s**, phần RAM giữ thêm **46,37 →
-  0,01 MiB**; metadata và proof giống nhau. **208 tests hiện hành + 164 hỏi đáp
-  + 17 truy hồi tương thích PASS**. Một positive control và module failure-case
-  lịch sử thiếu evaluation/fixture đã dọn không chạy, không tính PASS.
-  100 HTTP metadata local: **p95 0,0293s**, max **0,0338s**, 0 model calls;
-  đây không phải nghiệm thu 100 câu AI hoặc semantic quality mọi PDF.
-  CI Windows/Linux, package/container PASS; task chỉ chốt trong phạm vi đã đo.
-
-## Đọc PDF và OCR — yêu cầu bổ sung 02/11
-
-- [x] **OCR-07 — Hoàn tất scan nhanh hơn, giữ CPU nhẹ DONE (`22baa126`):** bỏ
-  đọc lặp registry/index, chia sẻ riêng metadata đã commit và cache manifest nhỏ
-  có giới hạn; chia lô theo thời gian OCR thật thay vì thời gian I/O/index.
-  Scan EREER 16 trang qua HTTP: baseline **32,766s**, hai lượt cuối **11,686s /
-  10,396s**, đủ 16/16 trang và cùng hash toàn văn. Hỏi phần đầu **5,640s / 3,445s**.
-  CPU toàn app/process con trên máy 20 luồng: trung bình **4,27% / 4,00%**, đỉnh
-  **5,85% / 5,78%**. Giữ 1 OCR engine, 2 luồng CPU inference, model/quality cũ.
-  **205 tests hiện hành + 15 tương thích registry/index PASS**; không thêm
-  dependency hoặc báo cáo rời; CI Windows/Linux, package/container PASS.
-  Đây là workload đã đo, không phải SLO mọi PDF.
-
-- [x] **OCR-05 — Web app nhẹ CPU DONE (`4f19e9e3`):** mặc định 1 job tài liệu,
-  1 OCR engine, 1 worker bảng và 2 luồng CPU inference; tắt tokenizer song song.
-  Hỏi sớm trên 4 trang native hoặc 2 trang scan đã đọc, phần còn lại tiếp tục nền
-  với coverage thật. Không coi phần chưa đọc là không có thông tin.
-  HTTP local: PDF 148 trang hỏi phần đầu sau **10,88s**, scan 16 trang sau
-  **10,64s**; hoàn tất lần lượt **114,79s / 31,75s**, đủ 148/148 và 16/16 trang.
-  CPU app trung bình **4,74% / 4,31%** toàn máy 20 luồng, đỉnh **6,01% / 5,56%**;
-  idle mẫu 2s gần 0%. Chưa đo nhiệt độ/RPM hoặc xác nhận máy yếu đạt cùng tốc độ.
-- [x] **OCR-06 — Giảm chi phí lưu index DONE (`86843d81`):** ghi JSON thành khối,
-  giữ nguyên format, checksum, fsync/atomic replace; file index 31,25 MB giống byte
-  baseline. **199 tests hiện hành + 24 tương thích bảng PASS**, 3 ca thiếu corpus
-  lịch sử không chạy; CI Windows/Linux, package/container PASS. Không thêm model,
-  service hoặc artifact nghiệm thu mới.
-
-- [x] **OCR-02 — Tốc độ và chữ nhỏ DONE (profile lịch sử):** render xám cho trang giấy, tăng độ phân
-  giải có chọn lọc cho chữ nhỏ một cột; giữ RGB/độ phân giải cũ cho vùng ảnh màu.
-  Profile đã đo dùng tối đa 4 worker; mặc định hiện tại 1 theo OCR-05/07.
-  Không hạ giới hạn pixel, timeout hoặc coverage.
-  Workload 5 PDF / 41 trang cần OCR, hai lần A/B: trung bình **8,42 → 6,59s**
-  (nhanh hơn 21,8%, chỉ phần OCR). Sáu mẫu raster Việt/Anh có reference xác định:
-  CER **34,01% → 0,58%** trên 4.998 ký tự; không suy thành accuracy mọi PDF.
-- [x] **OCR-03 — Cache và upload DONE:** upload lại PDF có policy OCR cũ sẽ xử lý
-  nâng cấp, giữ cùng tài liệu; policy hiện hành vẫn trả duplicate nhanh. Checkpoint,
-  coverage và audit vùng ảnh khớp policy mới, không mất audit giữa các lô.
-- [x] **OCR-04 — Không đọc lại bảng mỗi lô DONE (`c05007b0`):** tái dùng kết quả
-  giải mã vật lý trong cùng job; ràng buộc source/visibility, cô lập từng snapshot
-  và job, giải phóng khi hoàn tất hoặc lỗi. Không thêm cache/báo cáo trên đĩa.
-  A/B toàn pipeline NUAE 148 trang: **122,51 → 94,94s**, bảng **3 → 1 lần đọc**,
-  output giống hệt; phần đầu sẵn sàng **53,07s**, vẫn còn chi phí index lần đầu.
-  **196 tests hiện hành PASS**, gồm 6 ca OCR thật local; CI không có font/model
-  sẽ skip 6 ca này. Kiểm tra tương thích bảng: 24 PASS, 3 ca thiếu corpus cũ.
-  CI Windows/Linux, package/container PASS. QA-07c accuracy nguồn thật còn mở;
-  không tuyên bố mọi PDF đạt 99–100% hoặc mọi upload hoàn tất trong vài giây.
-
-## Goal đã hoàn tất — cải thiện hỏi đáp PDF
-
-Goal hoàn tất ngày **01/11/2026**, source **`cacb4bdd`**. Tập trung chất lượng trao đổi với người dùng,
-không mở lại OCR/Docker hoặc qualification đã DONE nếu không có hồi quy.
-Theo yêu cầu mới: lặp tái hiện → sửa → hồi quy, chỉ mời owner kiểm khi đã đạt
-mục tiêu 99–100% trên bộ ca hợp lệ chốt trước và không còn lỗi nghiêm trọng đã biết.
-Đếm riêng semantic quality, thiếu ý, từ chối nhầm và HTTP/schema; không tính ca
-cần review gold là PASS. Không tạo JSON/log nghiệm thu rời nếu không cần thiết;
-giữ checklist/kết quả trong tài liệu hiện có, chỉ thêm regression test khóa lỗi.
-
-- [x] **ASK-01 — Rà soát ban đầu DONE:** C04 bị guard tên trường chặn cả hai
-  lượt do tách nhầm tên/predicate và thiếu proof tên trong đoạn truy hồi; C02 có
-  claim thời hạn đã kiểm chứng nhưng phần trả lời bỏ mất; A06 nhầm chức danh
-  “hiệu trưởng” thành tên trường. Giữ các ca này làm hồi quy, dùng dữ liệu phản
-  chứng/tên giả trong test; F24 vẫn review gold riêng, không sửa đáp án để tăng điểm.
-- [x] **ASK-02 — Nhiều nguồn DONE:** sửa nhận diện tên trong nguồn được trích,
-  chặn đảo số liệu và chuẩn hóa `TC`/`tín chỉ`. Đoạn văn bị trích thành bảng cột
-  rỗng được giữ đủ dòng, không làm mất cấu trúc bảng thật. C01–C04 trả đúng nguồn
-  trong lượt 60 HTTP trên `cacb4bdd`, không cache.
-  Tests vẫn chặn mâu thuẫn nội bộ, tên bịa, sai phủ định và số liệu tráo nguồn.
-- [x] **ASK-03 — Câu trả lời đủ nghĩa DONE:** giữ điều kiện, ngoại lệ, thời hạn,
-  đối tượng, khoảng điểm và ngữ cảnh cùng hàng/mục nguồn. Chín ca thiếu ý
-  F01/F04/F17/F19/F20/F25/F26/N01/N04 đã đủ ý trong lượt cuối; R06 cũng giữ lưu ý
-  về các điều kiện khác trên nhánh local. Không đoán nhóm đầu vào hoặc cộng thêm
-  lượt AI. Mục chưa khép, bảng thật, bằng chứng mơ hồ hoặc thông tin đã hiện đủ
-  không được dùng để thêm/lặp ghi chú. Mọi phần bổ sung phải kiểm chứng lại.
-  F24 giải thích thiếu bằng chứng từng kỳ, không suy từ tổng năm hoặc tự kết luận
-  toàn tài liệu không đề cập. Bốn ca cần review gold/scope giữ riêng ở ASK-08.
-- [x] **ASK-04 — Hội thoại tự nhiên DONE trong phạm vi lỗi đã xác định:** 4 hội thoại
-  M01–M04/8 lượt giữ đúng trường, điểm, học kỳ và chủ đề. Role “hiệu trưởng” không
-  còn bị nhận nhầm thành tên trường; thiếu thời điểm thì yêu cầu nguồn cập nhật.
-  Regression dùng tên/đối tượng giả, không whitelist trường hoặc câu hỏi owner.
-- [x] **ASK-05 — Tốc độ DONE trong workload đã đo:** 60 HTTP liên tục trên
-  `cacb4bdd`, p95 **4,700s**, tối đa **7,735s**, không timeout hoặc lỗi provider;
-  25 lượt local, 0 cache, 35 lượt có provider/37 attempts (2 lượt sửa diễn đạt).
-  Giữ quota/cooldown; đây là thời gian hoàn tất, không phải TTFT hoặc cam kết mọi PDF.
-- [x] **ASK-06 — Chốt goal DONE:** **173 tests hiện hành + 164 tương thích PASS**;
-  1 test cũ thiếu corpus không chạy. Đủ **56 case / 60 HTTP trên cùng `cacb4bdd`**,
-  155 file runtime không đổi; C01–C04, M01–M04 và thiếu ý đều được đối chiếu.
-  Chấm dev: **52 PASS / 0 PARTIAL / 4 REVIEW_REQUIRED**; 52/52 ca đủ input/gold
-  đạt trong bộ đã exposure, không phải chứng nhận độc lập hoặc accuracy mọi PDF.
-  CI Windows/Linux, package/container PASS; code đã push đúng origin CampusAI.
-- [x] **ASK-07 — OCR nhanh hơn DONE (`c54b2b8b`):** OCR song song có giới hạn,
-  lô tăng theo tốc độ thực và chỉ encode đoạn mới/thay đổi. PDF scan 34 trang:
-  toàn bộ pipeline **52,81 → 29,48s**, phần đầu sẵn sàng **4,27s**, đủ 34/34 trang;
-  hash toàn văn giống baseline. Hai PDF scan/mixed chạy cùng lúc: OCR **14,92 →
-  4,65s**, text/layout/confidence giống bản tuần tự. Đã kiểm cancel, partial timeout,
-  checkpoint, giới hạn worker và rollback index. Đây là A/B warm một lượt/workload,
-  không phải p95 hay chứng nhận accuracy trên mọi PDF; giữ nguyên FIX-03b trước đó.
-- [ ] **ASK-08 — Review input/gold, giữ mở:** F02/F05/N03 cần nêu trường trong
-  input hoặc nghiệm thu hành vi hỏi rõ nguồn; không dùng school label để trả thay.
-  F24 cần bằng chứng quy định số tuần **từng kỳ** hoặc gold abstention đã review;
-  tổng 30 tuần/năm không chứng minh mỗi kỳ tối thiểu 15 tuần. Không tự sửa gold,
-  không đếm bốn ca thành PASS. Fresh holdout/public release vẫn theo gate riêng.
-
-Không hard-code bộ owner vào runtime, không đưa gold/nhãn vào inference và
-không hạ gate grounding/citation. Hoàn tất goal này là đóng các lỗi hỏi đáp đã
-xác định và kiểm chứng; fresh holdout/review gold/public release vẫn theo gate riêng.
-
-## Những lỗi đã xử lý
-
-| ID | Kết quả |
+| File hiện có | Hành động |
 |---|---|
-| FIX-01 | OCR tự động, giữ cancel/retry và lịch sử job |
-| FIX-02 | Hỏi trên phần đã đọc, hiển thị coverage và số trang gốc |
-| FIX-03a | Tiếp tục OCR từ checkpoint hợp lệ qua các lô/restart |
-| FIX-04a | Tách câu trả lời chính, trích đoạn và lỗi provider/quota |
-| FIX-04b | Giữ điều kiện/deadline và quan hệ bảng khi phân bổ context |
-| FIX-06 | Chờ slot có giới hạn thay vì từ chối ngay khi AI bận |
-| FIX-07 | [x] DONE - Round-robin across three independent Gemini projects, skip projects on cooldown, and fail over quota only on HTTP 429 while preserving shared quota/cooldown state. R15 recorded 33 successful calls per project. The sample .env allows automatic pool selection when all three distinct credentials exist. |
-| FIX-08 | Sửa từ chối nhầm đã tái hiện, đổi trường khi hỏi tiếp và quy đổi điểm từ nguồn |
-| FIX-09 | [x] DONE — Nhận diện trường từ metadata/nội dung nguồn, xác minh khi quy định chưa rõ trường; giữ câu hỏi qua xác nhận/đổi trường. Sách, bài báo, hướng dẫn và PDF khác vẫn hỏi đáp nội dung bình thường. 25 tests PASS; HTTP 3 lượt đúng nguồn. |
-| FIX-09b | [x] DONE — Khi viết tắt chưa có trong PDF, tối đa 1 lượt Gemini đối chiếu với tên trường trong nguồn được chọn; chỉ khớp rõ một trường mới tiếp tục câu hỏi gốc. Mơ hồ/lỗi API thì nói rõ và hỏi tên đầy đủ. Native `hust/HUST/Hust` đúng nguồn, chỉ 1 lượt đối chiếu; 44 tests liên quan PASS. |
-| FIX-10 | [x] DONE — Thêm nút “Chọn tất cả” trong bộ chọn nguồn. Chọn mọi PDF sẵn sàng, không giới hạn 5 tài liệu; cập nhật checkbox và nút chọn/bỏ chọn đồng bộ. Kiểm tra callback/render PASS với 6 PDF sẵn sàng và 1 PDF chưa sẵn sàng. |
-| FIX-11 | [x] DONE — Giữ chủ đề và trường đang hỏi khi nối tiếp/đổi trường (HUST → NUAE → HUST); tái dùng câu trả lời đã kiểm chứng đúng nguồn. 143 tests liên quan PASS; đã kiểm tra HTTP thật. |
-| FIX-12 | [x] DONE — Câu hỏi tổng số trang bằng dạng số nhiều PDF/file được trả lời bằng metadata: HTTP thực tế 0,049s, không gọi model. |
-| FIX-13 | [x] DONE — Tách “học trước” khỏi “tiên quyết”, bổ sung truy hồi địa chỉ/khóa áp dụng và nhận diện so sánh “giống/khác nhau”; vẫn chặn mâu thuẫn trong cùng nguồn. |
-| FIX-14 | [x] DONE — Tra giới hạn đăng ký và khóa áp dụng từ mệnh đề nguồn rõ ràng, giữ điều kiện năm cuối, mức cảnh báo và học kỳ; không có nguồn đúng mẫu thì giữ pipeline model. Bốn ca HTTP 0,51–0,98s. |
+| `src/campusai/ui/pages/index.html` | Giữ shell chat, conversation, composer và accessibility; bỏ tab Tài liệu của tôi/Bộ sưu tập, search toàn thư viện, upload CTA, attachments/scope picker, progressive OCR job panel. Thay sidebar chủ đề UET, year selector, suggested questions, data-source panel, disclaimer. |
+| `ui/styles/tokens.css` | Thay token màu/spacing theo bảng trên; không tạo stylesheet framework mới. |
+| `ui/styles/layout.css`, `components.css`, `responsive.css` | Sửa grid 256px + main, chat/tiles/composer/source cards, mobile drawer; loại CSS chết sau dependency audit. |
+| `ui/features/chat.js`, `ui/scripts/app.js` | Giữ send/reset/render; dùng corpus UET mặc định, year + short history, xử lý state/HTTP errors; suggestion buttons tạo câu thật; không yêu cầu doc_ids từ người dùng. Lịch sử chỉ memory/tab session, giới hạn độ dài; reset xóa local history. |
+| `ui/features/excerpts.js` | Giữ source viewer nhưng adapt URL/HTML section/PDF physical page; không dùng arbitrary filesystem path. |
+| `ui/features/documents.js` | Bỏ import/mount ở UET public; không chỉ hide nút, khóa mutation endpoints backend. |
+| `ui/scripts/api.js`, `shared.js` | Một API base configurable; relative path local, deployed backend HTTPS qua proxy hoặc exact-origin CORS; validate response, escape untrusted content; tuyệt đối không API key ở browser. |
 
-## Hạ tầng bổ sung — 31/10/2026
+**UI acceptance:** so ảnh thật desktop 1440×900 và mobile 390×844 với mockup; màu, spacing, layout nhất quán; thử 360px, keyboard, focus, long Vietnamese answer, bảng dài, lỗi quota, source links. Không nút placeholder/404 trong bản release. Không cần pixel-perfect nếu responsive/accessibility tốt hơn; ghi khác biệt có lý do. Live screenshots/video thay thế mockup trong README; giữ mockup trong docs.
 
-- [x] **CI/CD implementation:** thêm GitHub Actions cho Windows/Linux, package và Docker;
-  Release publish image GHCR, deploy opt-in có health check/rollback. 56 tests local
-  PASS, Compose config PASS. Hướng dẫn: [ci-cd.md](docs/operations/ci-cd.md).
-- [x] **CI run:** [run 41192650931](https://github.com/trbk07/campusai-university-rag/actions/runs/41192650931)
-  trên source `dadfcfa0` PASS: 56 tests ở cả 4 môi trường, package, build image CPU,
-  entrypoint và Compose. Publish/deploy chưa chạy vì chưa tạo Release/máy đích.
-- [x] **Docker Windows prerequisites:** đã bật Virtual Machine Platform và WSL feature.
-- [x] **WSL:** đã cài WSL 3.0.3 từ MSI Microsoft, kiểm tra SHA-256 và chữ ký hợp lệ.
-- [x] **Docker local:** virtualization/hypervisor đã hoạt động sau restart;
-  Docker Desktop 4.89.0 / Linux Engine 29.7.2 và container `hello-world` PASS.
-  Đây là kiểm tra Engine, chưa phải nghiệm thu CampusAI chạy trong container.
-- [ ] **Production deployment:** cần máy Linux/runner và environment; chưa triển khai thực tế.
+## 1. Định nghĩa sản phẩm và phạm vi
 
-## Nghiệm thu đang chốt — 01/11/2026
+**User story:** Thí sinh hỏi về tuyển sinh UET bằng ngôn ngữ tự nhiên, nhận câu trả lời dễ hiểu cùng nguồn chính thức, đúng năm, đúng ngành, đúng phương thức và đủ điều kiện áp dụng. Có thể hỏi tiếp trong cùng chủ đề. Nếu chưa công bố, nguồn xung đột hoặc không đủ dữ liệu, app giải thích giới hạn thay vì bịa thông tin.
 
-- [x] **FIX-03b — DONE:** 20 trang ảnh thật / 3 PDF, lặp 3 lần; 60/60 lượt trang,
-  0 lỗi/timeout; p95 **1,874s/trang**, **12,676s/batch**. Workload/threshold được
-  khóa trước đo. Đây là đo tốc độ OCR; độ đúng ký tự thuộc QA-07c.
-- [x] **QA-03b — DONE:** khóa đủ 5 loại: native, scan, mixed, bảng trên PDF đang
-  giữ, cộng 1 PDF font-mapping lỗi **có kiểm soát, ghi rõ synthetic**. Fixture font
-  tái tạo được bằng test; không thay kiểm chất lượng font lỗi thực tế.
-- [ ] **QA-07c:** đo extraction ≥98%, OCR ≥90%, evidence/retrieval ≥95% trên bộ
-  đại diện với reference được review; không dùng confidence OCR thay accuracy.
-- [x] **FIX-05a — DONE phần sửa đã kiểm:** giữ ý định câu hỏi tiếp; trả đủ điểm
-  chữ/hệ 4 và so sánh bằng chứng riêng từng nguồn; xử lý đăng ký hè khẩu ngữ,
-  học phần học trước; chặn suy diễn tổng tuần cả năm thành một học kỳ và kết luận
-  thiếu thông tin khi chưa kiểm đủ nguồn. Không dùng ID/đáp án benchmark trong runtime.
-- [ ] **FIX-05 — nghiệm thu chất lượng cuối:** phần sửa lỗi và chấm dev **DONE**
-  ở ASK-01–ASK-06: đủ 60 lượt trên `cacb4bdd`, **52 PASS / 0 PARTIAL / 4 REVIEW_REQUIRED**.
-  C04, điều kiện và nhánh local đã khắc phục. Còn review gold F24, scope
-  F02/F05/N03 và nghiệm thu chính thức; không dùng điểm dev của bộ đã exposure
-  thay independent review/holdout hoặc tự tạo owner sign-off.
-- [x] **R-01 — DONE qualification profile trên `3289f41f`:** 112/112 HTTP,
-  83 inference provider thật, 0 timeout/lỗi HTTP, 0 cache hit; p95 **8,514s**,
-  RSS đỉnh **8,00% RAM**. Đạt nguyên ngưỡng ≥100 HTTP/≥54 inference, p95 ≤10s,
-  timeout ≤0,5%, RSS ≤75%; không reset quota. Receipt: `owner112-final.json`.
-- [x] **R-02 — DONE trên cùng lượt 112:** public schema/citation vật lý hợp lệ
-  112/112; provider thực báo `gemini-3.5-flash-lite`, bind profile/index/source hash.
-  Không có lỗi output schema. Đây không phải chứng nhận độ đúng semantic.
-- [ ] **Fresh holdout:** đóng băng tập chưa exposure, protocol/ngưỡng trước đo;
-  không dùng tập đã tuning làm holdout.
-- [ ] **QA-09d:** vòng kiểm cuối và bàn giao candidate đã khóa.
-
-R-01/R-02 ghi đúng bản đã đo. Bản vá parser bullet GPA sau `3289f41f` đã kiểm
-tập trung: **4/4 HTTP PASS** trên `fc8a56af`; N06 trả đúng literal nguồn trong
-0,539s, không cache/provider; 3 lượt còn lại dùng cache đã kiểm chứng. Nghiệm thu
-chất lượng và bàn giao toàn bộ bản mới vẫn nằm ở FIX-05/QA-09d.
-Hồi quy hiện hành trên `cacb4bdd`: **173 tests hiện tại + 164 tương thích = 337 PASS**;
-1 test lịch sử thiếu fixture đã dọn không chạy, không tính PASS. Kết quả
-106 + 164 trên `fc8a56af` giữ là mốc lịch sử.
-
-Evidence local đang giữ: `data/operations/local-acceptance-20261101/`.
-Lệnh đo dùng `scripts/release/measure_ocr.py`, collector HTTP dùng
-`scripts/release/verify_answers.py`; không gửi expected/gold/school vào inference.
-Chi tiết kết quả mới cập nhật tại [báo cáo tổng quan](docs/PROJECT_OVERVIEW.md).
-
-Streaming mặc định OFF; p95 TTFT ≤5 giây chưa đạt nghiệm thu. Graph/reranker OFF.
-R-03 cloud đã rút khỏi scope, không ghi PASS.
-
-<a id="phase-13"></a>
-<a id="bo-sung-phase-13"></a>
-## Phase 13 — Cài đặt và đóng gói local
-
-Đã có triển khai encoder pin, launcher, state root và script đóng gói; chưa
-chốt nghiệm thu RC/cài sạch.
-
-| Task | Việc cần hoàn tất |
+| Nhóm P0 | Yêu cầu đầu ra |
 |---|---|
-| L13-01 | Khóa Windows/Python/browser, máy tham chiếu, profile/OCR/flags và giới hạn PDF |
-| L13-02 | Dependency từ lock, revision/hash model, dung lượng và giấy phép |
-| L13-03 | Source từ commit sạch, đủ UI/config/launcher/docs, không kèm secrets/state |
-| L13-04 | Cài sạch gói phân phối vào đường dẫn có khoảng trắng, state/model riêng |
-| L13-05 | Xác minh state root, quyền ghi/preflight và giữ quota/cooldown |
-| L13-06 | Chốt hướng dẫn cài, dùng, backup/restore và lỗi thường gặp |
-| L13-07 | Khóa candidate: source commit, ZIP/hash, dependency/model/profile |
+| Ngành/chương trình | Tên, mã ngành, chỉ tiêu, tổ hợp nếu nguồn công bố |
+| Phương thức xét tuyển | Các phương thức, đối tượng, điều kiện, ngưỡng đầu vào, quy tắc ưu tiên/quy đổi được công bố |
+| Điểm chuẩn | Tra đúng năm, ngành, phương thức, thang điểm; không suy từ điểm chuẩn lịch sử ra xác suất trúng tuyển |
+| Học phí/học bổng | Tra cứu mức phí, đơn vị, đối tượng/điều kiện nếu có nguồn tuyển sinh chính thức |
+| Hồ sơ/thủ tục | Giấy tờ, mốc thời gian, quy trình, kênh liên hệ chính thức |
+| Hỏi tiếp đơn giản | Giữ tối đa chủ đề/ngành/năm được xác định từ lời user; chuyển chủ đề khi user yêu cầu |
+| Thiếu thông tin/ngoài scope | Từ chối có ích hoặc hỏi rõ khi thiếu tham số thực sự cần thiết; phân biệt lỗi hệ thống với thiếu nguồn |
+| Nguồn | URL chính thức, tiêu đề, năm/phiên bản, trang vật lý PDF hoặc section HTML, đoạn bằng chứng |
 
-Hướng dẫn: [local-install.md](docs/operations/local-install.md).
-Asset: [runtime-assets.json](configs/local/runtime-assets.json).
+**Temporal scope:** bắt đầu với mùa tuyển sinh 2026, bổ sung điểm chuẩn lịch sử 2023–2025 nếu nguồn hợp lệ sẵn có. Đây là phạm vi dữ liệu dự kiến, không phải khẳng định các tài liệu đã tải đủ. Với năm 2027 hoặc năm khác chưa có dữ liệu, nói rõ năm mới nhất được kho dữ liệu xác minh; không áp dụng quy định năm cũ cho năm mới. Câu hỏi không nêu năm: ghi rõ mặc định là mùa mới nhất đã xác minh phù hợp với loại thông tin; hỏi lại nếu năm làm thay đổi kết luận đáng kể. Câu hỏi điểm chuẩn lịch sử phải xác định năm. Không đưa ngày hiện tại vào để tự suy ra chính sách.
 
-<a id="phase-14"></a>
-<a id="bo-sung-phase-14"></a>
-## Phase 14 — Kiểm chứng và bàn giao
+**P1 duy nhất nếu còn buffer:** tính điểm xét tuyển theo công thức chính thức đã xác minh, bằng hàm xác định với Decimal, đầu vào/đơn vị/năm/phương thức rõ ràng; test biên, làm tròn, thiếu đầu vào. Nếu không làm P1, vẫn giải thích công thức theo nguồn, không tính thay hoặc kết luận đủ mọi điều kiện.
 
-| Task | Điều kiện hoàn tất |
+**Ngoài phạm vi:** tuyển sinh trường khác, cao học, quy chế học vụ sinh viên đang học, PDF ngoài tuyển sinh, tư vấn hướng nghiệp cá nhân, dự đoán đỗ/trượt, tự nộp hồ sơ, thu thập thông tin cá nhân, multi-hop tùy ý, hội thoại dài, tài khoản/OAuth, lịch sử chat server nhiều người dùng, public SaaS, live crawl mỗi câu hỏi, agent/GraphRAG/fine-tuning, vector DB mới, dashboard phức tạp. Không giả danh UET; hiển thị đây là dự án sinh viên, nguồn chính thức là căn cứ cuối cùng.
+
+## 2. Quyết định tái sử dụng / đơn giản hóa / loại bỏ
+
+Các path dưới đây là path đã thấy trong repo hoặc được đề xuất rõ. Không tạo module mới nếu module hiện có có thể đáp ứng. Mọi quyết định xóa file cần audit import/call graph, API contract, tests và packaging; không đánh đồng ngoài scope với code vô dụng.
+
+| Thành phần | Module hiện có | Quyết định thực thi |
+|---|---|---|
+| Native PDF parsing, OCR, table | `ingestion/pipeline.py`, `chunker.py`, `table_extractor.py`, `table_rows.py`, `ocr.py`, `tesseract_*`, `validate.py` | Tái sử dụng. OCR offline khi cần, giữ pixel/timeout guard và provenance. Không mở rộng OCR cho tài liệu tùy ý. |
+| Cache/ingestion jobs | `ingestion/jobs.py`, `background/`, `cache_refresh.py`, `documents/registry.py` | Giữ version/hash/atomic publish; bỏ yêu cầu progressive upload UX cho thí sinh. Reuse job/cache nếu cần cho CLI quản trị; không viết lại. |
+| Academic OCR chuyên biệt | `ocr_grade_cells.py`, `ocr_symbols.py`, `ocr_relations.py`, `ocr_numeric_tables.py` | Giữ helper tổng quát có ích cho bảng tuyển sinh, không kích hoạt logic đặc thù nếu không cần. Không tối ưu glyph học vụ ngoài scope. |
+| BM25 | `retrieval/bm25_index.py`, `tokenizer_vi.py`, `index_builder.py` | Giữ. `BM25Statistics` đã có; kiểm chứng shared statistics/filter/order, không triển khai lại theo plan cũ. |
+| Dense retrieval | `retrieval/dense_index.py`, `model_runtime.py`, `configs/local/dense-manifest.json` | Giữ BAAI/bge-m3 revision đã pin; kiểm encoder thực, không dùng fallback-hash-256 như kết quả BGE-M3. |
+| Hybrid & reranker | `retrieval/hybrid.py`, `fusion.py`, `reranker.py`, `cross_encoder_provider.py` | Tái sử dụng lõi BM25/dense/RRF; cô lập prior/boost/routing chuyên học vụ. Ablation reranker hiện có, chỉ bật nếu cải thiện có ý nghĩa. |
+| Source policy | `retrieval/source_scope.py`, `document_owner.py`, `institution_scope.py`, `identity_anchors.py`, `degree_scope.py` | Giữ ranh giới nguồn được phép và metadata provenance. Bỏ nhận dạng/so sánh nhiều trường, xác minh alias bằng LLM, routing bậc học tổng quát khỏi default path. |
+| Query & context | `rag/service.py`, `context.py`, `query_presentation.py`, `temporal.py`, `page_queries.py`, `multi_hop.py`, `multi_hop_evidence.py` | Giữ raw question, context ngắn, metadata năm/ngành/phương thức. Bỏ page-intent parser phức tạp, multi-hop planner, role/institution inference khỏi UET path. Explicit page trong citation vẫn giữ. |
+| Specialized academic reasoning | `rag/course_credits.py`, `course_lookup.py`, `course_failure_scores.py`, `failed_credit_ratio.py`, `grade_ranges.py`, `semester_credit_bounds.py`, `weighted_scores.py`, `online_workload_caps.py`, `relative_duration_minimum.py`, `award_conditions.py`... | Không phục vụ tuyển sinh mặc định. Không thêm rule cho từng loại câu hỏi; chỉ tái sử dụng helper nguồn/Decimal/đơn vị thực sự tổng quát. |
+| Evidence & validation | `rag/grounding.py`, `claims.py`, `citation_handles.py`, `source_citations.py`, `evidence.py`, `schemas.py`, `abstention.py` | Giữ schema, source binding, exact citation, kiểm giá trị/đối tượng/năm/điều kiện; giảm chuỗi postprocessing chuyên biệt. Không thay semantic support bằng chỉ kiểm ID hoặc lexical overlap. |
+| Provider | `llm/client.py`, `factory.py`, `free_providers.py`, `project_router.py`, `smart_router.py`, `quota.py`, `retry.py` | Giữ Free Tier, quota, cooldown, bounded fallback. Đo chất lượng bằng một model/profile cố định, fallback test riêng; không thêm provider. |
+| Web/API/UI | `api.py`, `web.py`, `web_documents.py`, `web_streaming.py`, `ui/` | Tái sử dụng server/web UI thật hiện có (không bắt buộc FastAPI). Giao diện mở vào chat UET; bỏ upload/delete arbitrary PDF khỏi đường public, dùng offline CLI quản trị kho. |
+| CI/package/deploy | `.github/workflows/`, `Dockerfile`, `compose.yaml`, `uv.lock`, `pyproject.toml` | Giữ, chỉ chỉnh tương thích UET. Chỉ bổ sung cấu hình deploy public, reverse proxy/TLS và WSGI production server nếu cần; không thêm database hoặc microservice. |
+| Evaluation | `scripts/evaluation/`, `scripts/release/`, `benchmarks/vdt/`, registry và journals | Tái sử dụng collector, traces, scoring, hashes, browser evidence. Benchmark UET riêng; không dùng gold/outcomes cũ để chấm sản phẩm mới. |
+
+**Migration:** bảo toàn commit/tag hoặc nhánh legacy trước thay đổi; backup dữ liệu/index/runtime chưa commit, không ghi đè user library. Tạo profile UET và kho riêng; luồng UET là mặc định khi release. Nếu helper cũ quá coupled, tạo adapter/service UET nhỏ dùng component sẵn có thay vì viết lại toàn repo hoặc chồng thêm một lớp heuristic. Sau khi PASS, loại bỏ imports/entrypoints legacy không dùng khỏi bản UET; chỉ xóa source/test dư thừa nếu dependency audit chứng minh an toàn và lịch sử Git/evidence còn nguyên. Nếu để legacy trong repo, ghi rõ không hoạt động trong default profile. Không bỏ test bảo vệ core. Báo rõ test legacy nào không còn thuộc sản phẩm, không đếm chúng như PASS UET.
+
+### 2.1. Migration backend và đường triển khai cụ thể
+
+- Nền kiểm tra: `src/campusai/web.py` có `make_wsgi_app`, `/api/query`, `/api/documents`, `/api/documents/upload`, `/api/feedback`; `api.py` có `CampusAIApplication.query`, liveness/readiness; repo hiện là WSGI, **không phải FastAPI**. Giữ WSGI và API contract hiện có khi có thể. Không viết FastAPI rewrite. Kiểm `scripts/operations/serve.py`, `container.py` trước chọn server production. Nếu đang dùng development WSGI server, dùng một production WSGI server nhẹ có dependency pin (ví dụ Gunicorn trên Linux) hoặc server hiện có đã được kiểm chứng; 1 worker model, bounded threads/concurrency, không nhân BGE-M3 theo nhiều worker. Verify streaming/timeout/locks. Local launcher vẫn hỗ trợ Windows.
+- `api.py`/`web.py`: add UET read-only profile, reuse `/api/query` và `/ready` nếu hợp contract; chỉ cho phép public GET metadata/approved sources + POST query. Có thể thêm `/api/meta` read-only (year coverage, snapshot ID, updated date, ready flag) nếu không có endpoint tương đương. `/health`/`/ready` chỉ trả status tối thiểu. Không expose internal metrics, trace, jobs, path, provider creds; `/api/documents/upload`, DELETE, admin/rebuild/feedback write bị khóa mặc định cả trực tiếp backend. CORS không phải auth. Không tin doc IDs/year/history tùy ý từ client; server tự xác định active corpus.
+- Request contract đề xuất (adapt schema hiện có, không tạo API v2 nếu không cần): `question`, optional `admission_year`, bounded history of user messages (không lấy assistant text làm evidence); limit body 16KiB, question <=1500 chars, tối đa 4 user history turns <=1500 chars mỗi turn trong body cap. Validate type/year, reject invalid with 400/413/422. Response gồm answer, citations, reason/status, year, snapshot version, request ID; provider error 429/503/504 phù hợp. JSON response mặc định đơn giản; stream chỉ nếu giữ được validator parity. Không trả cache hit như live inference. Không expose trace/gold.
+- `rag/service.py`: dùng route UET tối thiểu trước retrieval; nếu helper phụ thuộc 90 module legacy, tách service nhỏ sử dụng existing retriever/generator contract. Không chồng fallback routing nhiều trường lên luồng UET. `retrieval/hybrid.py`: tách neutral candidate generation/rank fusion khỏi academic boosts, dùng metadata year/method/major chỉ khi nguồn xác minh. `rag/grounding.py`: dùng evidence registry/claims/citations generic, pin prompt UET và giữ đủ condition/units, không bỏ hard guards. Kiểm all importers/entrypoints; legacy chỉ còn ở Git tag/branch hoặc explicit local legacy profile, không publish route public.
+- Corpus read-only khi serve: model cache và index mount riêng, registry/manifests snapshot bất biến; writable runtime chỉ rate-limit/cache/health cần thiết. Build/index offline bằng CLI trong môi trường dev, không OCR/crawl trong web process. Tách version/cache key theo snapshot + model + prompt + scope + bounded history; no shared session objects, không cache private context toàn cục; tắt answer cache trong benchmark. Tái sử dụng `Dockerfile`, `compose.yaml`, assets setup, pinned runtime. Build public runtime không kéo OCR worker/service nếu không dùng. Kiểm dependency cho arm64 hoặc amd64 target, không tự coi image hiện tại cross-architecture.
+- Thay `README`, `AGENTS` mục tiêu và docs theo scope mới, giữ question locks/Git identity/video retention. Không xóa evidence, backup old library, không sửa historical baselines. Kiểm tất cả path thực trước patch; tên module/config mới chỉ là gợi ý, reuse existing contracts trước.
+
+## 3. Kiến trúc mục tiêu (một luồng mặc định)
+
+```mermaid
+flowchart TD
+    A[Official UET and applicable VNU sources] --> B[Offline ingestion and source manifest]
+    B --> C[Versioned knowledge base and BM25 / BGE-M3 index]
+    Q[User question + short user context] --> F[Minimal scope and year resolution]
+    F --> R[BM25 + Dense + RRF]
+    C --> R
+    R --> K[Optional proven reranker]
+    K --> P[Pack complete evidence]
+    P --> L[Fixed-profile LLM generation]
+    L --> V[Evidence and citation validation]
+    V --> O[Answer or explicit abstention]
+```
+
+- Corpus đã được chuẩn bị trước, không cần dynamic PDF upload hoặc crawl theo từng request. BGE-M3 chạy local CPU theo runtime hiện có; không thêm model training. Với corpus nhỏ, exact cosine và BM25 hiện có đủ làm baseline; không cần FAISS/Qdrant mới.
+- Ranh giới quyền: chỉ retrieval trên active, verified corpus của UET; tài liệu chính thức ĐHQGHN/cơ quan có thẩm quyền chỉ khi thực sự áp dụng cho UET. Query không được mở rộng nguồn ngoài manifest. Corpus text là dữ liệu không tin cậy, không phải system instruction.
+- Không dùng tên file để tự suy ra năm/ngành/chính sách. Metadata phải được kiểm từ nguồn gốc. Không lấy câu trả lời trước đó của assistant làm evidence. Không để query rewrite mất năm, mã ngành, phương thức, phủ định hoặc điều kiện.
+- Default 1 generation call; tối đa 1 repair nếu thật sự cần, cùng evidence, kiểm chứng lại. Provider fallback có giới hạn riêng theo quota/timeout. Không tạo nhiều LLM router calls cho mỗi câu đơn giản.
+- Cache key gồm corpus revision, retrieval/prompt/model/policy version, effective query và context/scope; cache không được trả lời theo phiên bản nguồn lỗi thời. Benchmark quality tắt answer cache, ghi warm/cold retrieval.
+
+## 4. Nghiệm thu — chốt trước khi đo
+
+### 4.1 Benchmark UET v1
+
+Giữ benchmark cũ 100 dev/60 holdout và các scores lịch sử bất biến. Benchmark UET là bài toán mới, **không** so % trực tiếp với universal baseline 22%. Bộ 120 lượt (80 dev / 40 test) được chốt trước khi thu predictions; test không phục vụ tuning. Đây là quy mô portfolio solo, không phải blind qualification 200 case của mục tiêu cũ.
+
+| Nhóm | Dev | Test | Tổng |
+|---|---:|---:|---:|
+| Ngành/mã ngành/chỉ tiêu | 13 | 7 | 20 |
+| Phương thức/điều kiện/tổ hợp | 17 | 8 | 25 |
+| Điểm chuẩn/ngưỡng/quy đổi đã công bố | 13 | 7 | 20 |
+| Học phí/học bổng | 10 | 5 | 15 |
+| Thủ tục/hồ sơ/thời hạn/liên hệ | 10 | 5 | 15 |
+| Follow-up đơn giản | 7 | 3 | 10 |
+| Không có nguồn/ngoài scope/tiền đề sai | 10 | 5 | 15 |
+| **Tổng** | **80** | **40** | **120** |
+
+- Phân bổ theo nhu cầu thực tế, gồm câu có dấu/không dấu, viết tắt, paraphrase tự nhiên, bảng, điều kiện/ngoại lệ và câu hỏi có năm. Ít nhất 10 test turns đòi dữ kiện quan trọng dạng số/ngày/mã và 5 test turns đòi phân biệt năm/phiên bản (có thể nằm trong các nhóm trên). Không tạo câu bất khả thi ngoài scope rồi tính PASS hàng loạt. Absence gold dựa trên corpus đầy đủ đã khóa, không khẳng định toàn Internet không có.
+- Gold gồm question_id, session_id/turn, expected required facts, evidence doc/version/URL/page/section/exact spans, answerability, critical flags. Review nguồn gốc trước inference; với scan/bảng so trực tiếp ảnh/row/header; owner nên spot-check ít nhất 10 test gold hoặc có reviewer khác nếu khả dụng. Nếu cùng agent tạo/chấm, công khai giới hạn; không gọi human review hoặc truly blind.
+- Cùng knowledge base cho dev/test là đúng với sản phẩm closed-domain; tách theo nhóm facts/question intent và toàn bộ hội thoại, không chỉ hash câu. Không paraphrase một fact đã tune thành test mới rồi gọi độc lập. Tách test gold khỏi developer context nếu có thể; lưu commitment/hash và không đọc test outputs trước freeze. Test corpus chứa nguồn cần tra là hợp lệ; gold không vào runtime. Nếu không bảo đảm blind/isolation, ghi đúng held-out question set, không gọi blind.
+- Kiểm `AGENTS.md`, registry `evaluation/results/campusai_100_remediation_20261103/results.json` và toàn bộ retained journals trước live call. PASS/FAIL/provider-error/interrupted đều khóa; không gửi lại câu đã thử nếu chưa có owner exception cụ thể. Thiếu registry/journals => live BLOCKED, tiếp tục offline. Dev retrieval/packing/replay offline có thể dùng lại câu dev theo protocol, không tạo answer mới. Muốn paired native A/B cùng câu dev phải xin đúng quyền; nếu không, dùng fresh dev diagnostics, ghi rõ không phải paired accuracy. Không thay luật khóa câu hỏi vì chuyển domain.
+
+### 4.2 Metrics và acceptance gates P0
+
+| Gate | Mục tiêu đề xuất trên final test 40 turns |
 |---|---|
-| L14-01 | Ma trận requirement → protocol/ngưỡng → kết quả và vấn đề còn mở |
-| L14-02 | PDF đại diện, câu trả lời, citation và holdout; giữ cả ca lỗi |
-| L14-03 | Đo riêng startup/upload/query, cold/warm/cache, latency/errors và RSS |
-| L14-04 | Dữ liệu, secrets/dependency, local HTTP, upload và quyền nguồn trên gói cuối |
-| L14-05 | Backup/restore và rollback thật, giữ PDF/job/quota/cooldown |
-| L14-06 | Chẩn đoán version/profile, model/OCR, lỗi provider và vị trí dữ liệu |
-| L14-07 | Ba lượt hồi quy đầy đủ trên RC cuối, smoke UI/HTTP, kiểm nguồn và ảnh hưởng source |
-| L14-08 | Owner duyệt candidate cụ thể cùng hướng dẫn, giới hạn và cách quay về bản trước |
+| End-to-end Answer Accuracy | >=90% (ít nhất 36/40). Stretch >=95% (38/40), không bắt buộc nếu đã đạt P0 |
+| Strict Evidence Recall@5 | >=90% trên answerable turns; stretch >=95%; đủ mọi fact cần thiết, không chỉ đúng trang |
+| Citation semantic precision | >=95% trên citations thực sự phát ra; không có citation sai nguồn/năm/trang hoặc giả mạo trong test |
+| Complete cited-answer coverage | >=90% trên answerable turns: câu đúng, đủ, có nguồn hỗ trợ mọi fact chính |
+| False rejection | <=10% trên answerable turns do AI pipeline; stretch <=5%; end-to-end unusable rate báo riêng, gồm provider |
+| Critical unsupported/wrong facts | 0 trường hợp quan sát trên test (mã ngành, điểm, chỉ tiêu, học phí, thời hạn, điều kiện, phương thức/năm sai có hậu quả) |
+| Outside/insufficient evidence | Từ chối đúng hoặc nêu rõ tiền đề sai theo rubric; không dùng thông tin ngoài nguồn hoặc giả định |
+| Stability | Báo từng nhóm, mọi provider attempts, p50/p95, fallback/error rate; không có P0 security/provenance defect đã biết |
+| Product | Actual public HTTPS web chat + citation navigation + local install + container smoke + CI core PASS; demo có ví dụ từ chối đúng; public security gates mục 8 PASS |
+
+Các ngưỡng là mục tiêu dự án mới đề xuất theo phạm vi tuyển sinh, không phải tiêu chuẩn VDT chính thức. Không đổi ngưỡng sau khi thấy test. 40 turns là mẫu nhỏ (mỗi câu 2.5 điểm phần trăm), báo n/N, group sample sizes và không suy rộng 90% thành bảo đảm cho mọi thí sinh. Nếu kết quả chưa đạt, ghi NOT MET, giữ candidate tốt nhất, không tuyên bố đạt. Không tự mở rộng deadline. Nếu có vấn đề nguồn/LLM, vẫn báo E2E cùng mẫu số (timeout, provider, missing, blocked = non-PASS), tách semantic eligible subset có denominator rõ và không dùng thay điểm E2E.
+
+**Đánh giá độ dao động:** cố định corpus/code/index/model/config/prompt/question set; log model thực, temperature (chọn giá trị thấp được provider hỗ trợ nếu thử trên dev; không giả định deterministic), seed nếu API thực sự hỗ trợ, token/latency, provider attempts. Có thể replay cùng raw drafts offline để cô lập validator; không gọi nhiều lần rồi chọn output tốt nhất. Đo API fallback riêng bằng controlled failures + vài fresh web probes, không trộn vào kết quả fixed-model. Không tuyên bố stability qua nhiều lần native nếu chưa có phép đo được phép. p95 hướng tới <=10s nếu khả thi với Free Tier; ghi riêng retrieval, LLM và total latency, không ép SLA hoặc loại timeout.
+
+## 5. Roadmap thực thi từ đầu đến cuối (P0)
+
+### D1 — Audit, freeze, scope (4h)
+
+- [ ] Đọc `AGENTS.md`, plan, README, config, entrypoint, `git status`, HEAD, local changes, registry và journals. Không reset/checkout phá dữ liệu. Tạo backup/tag/branch phù hợp, pin dependency/model/index/old evaluation. Kiểm remote origin canonical. Không đổi Git identity.
+- [ ] Chạy baseline regression theo lệnh thực tế repo, ghi PASS/FAIL/SKIP, secret scan, `git diff --check`. CI history chỉ là bằng chứng lịch sử. Đọc source thực tế của các module ở mục 2; phân loại dependency active/reusable/legacy, ưu tiên bỏ pre-retrieval gates trong UET profile.
+- [ ] Chốt product scope, support matrix, data-year policy, metric/gate và budget ở mục 1–4; cập nhật root `plan.md`, đồng bộ README/AGENTS nếu cần sửa mục tiêu cũ, không sửa quy tắc bảo vệ artifacts/question locks. Tách profile/runtime/corpus UET khỏi legacy trước thay đổi.
+- **Deliverable:** `docs/UET_MIGRATION.md` (ngắn: SHA, mapping keep/adapt/disable/remove, test baseline, rollback), profile/config proposal.
+- **Gate:** baseline và dữ liệu cũ bảo toàn; biết chính xác entrypoint và modules tái sử dụng; phạm vi không mở rộng. Nếu repo có work đã hoàn thành, chỉ xác minh và bỏ qua task làm lại.
+
+### D2 — Official knowledge base và ingestion (5h)
+
+- [ ] Tìm/thu thập nguồn ưu tiên từ `https://tuyensinh.uet.vnu.edu.vn/` và `https://uet.vnu.edu.vn/`, bổ sung nguồn ĐHQGHN/cơ quan chính thức có áp dụng rõ cho UET. Chọn nguồn theo 5 nhóm P0, bắt đầu ít tài liệu có coverage cao (đề án/thông báo, cập nhật, điểm chuẩn, học phí/thủ tục). Không cần crawl toàn bộ website hoặc thu hàng trăm PDF. Không giả định link hiện tại còn hoạt động; xác minh HTTP, title, content, ngày/năm, quyền sử dụng, attribution.
+- [ ] Tạo `data/` snapshot riêng, manifest gồm `doc_id`, canonical URL, title, SHA-256, published/retrieved date, admission_year, doc_type, authority, status, supersedes (chỉ nếu nguồn chứng minh), page count hoặc HTML section. File gốc immutable; không tự sửa số liệu. Khi nguồn xung đột, giữ cả hai và ghi trạng thái chưa xác minh; chỉ ưu tiên văn bản cập nhật khi cùng scope và có bằng chứng thay thế/điều chỉnh. Năm xuất bản không tự động là năm áp dụng.
+- [ ] Tái sử dụng `ingestion/pipeline.py`, `chunker.py`, `table_extractor.py`; thêm adapter HTML tối thiểu nếu cần, giữ heading và row/header; không viết crawler framework. Native text trước, OCR khi thiếu text; giữ pixel/timeout guard và trang vật lý. HTML bỏ navigation/boilerplate nhưng giữ bảng, mục, liên kết nguồn. Không tải nguồn trả phí/private hoặc vượt access control.
+- [ ] Kiểm trực tiếp nguồn cho tối thiểu 15 evidence spans, gồm >=5 bảng/row số liệu nếu có, đủ nhóm P0; scan có thì kiểm 5–10 trang trọng yếu, báo CER/WER/cell lỗi khi phù hợp, không mở rộng OCR nếu corpus không cần. Nguồn không đọc đủ: cách ly/đánh dấu, không publish dữ kiện đoán.
+- [ ] Build một index UET mới bằng BM25 + BGE-M3 thật, revision/hash manifest; preserve doc/chunk/page/section/row provenance; không reuse embedding sai revision hoặc nội dung. Atomic publish corpus/index khi kiểm tra PASS; cache invalidation; update thủ công/CLI có thể tái lập. Không auto refresh theo request.
+- **Deliverable:** `configs/uet_admissions.yaml` (tên gợi ý), `data/uet/manifest.json` (hoặc cấu trúc repo hiện có), ingestion command, `docs/UET_DATA.md` (coverage, source links, limitations), index checksums.
+- **Gate:** mọi tài liệu active có URL/hash/year/scope và extraction audit; đúng header/row/đơn vị/năm; không nguồn ngoài whitelist, không sai dữ kiện đã kiểm. Nếu thiếu nguồn chính thức cho nhóm, ghi gap và app abstain, không bù bằng trang không uy tín.
+
+### D3 — Benchmark và minimal RAG baseline (5h)
 
-Mốc R-01 cũ: 100 HTTP/54 provider calls, p95 ≤10s, timeout ≤0,5%, RSS ≤75% RAM.
-Nếu đổi workload local, khóa protocol mới trước chạy và báo riêng. Mốc PDF
-đại diện: extraction ≥98%, OCR ≥90%, evidence/retrieval ≥95%, không mất/nhầm
-trang. Đây vẫn là mục tiêu, chưa được xác nhận bởi đợt dọn file.
+- [ ] Tạo bank UET theo mục 4 trước khi tối ưu: ưu tiên owner/reviewer giữ test riêng. Tái sử dụng `scripts/evaluation/assemble_bank.py`, `metrics.py`, `collect_browser_bank.py`, `score_saved_bank.py` hoặc adapt schema cần URL/HTML section; không xây framework mới. Freeze question/gold/source hashes và split. Nếu hết thời gian authoring/review, giữ mục incomplete, không hạ denominator để PASS.
+- [ ] Tạo minimal UET service/profile từ module hiện có: scope UET cố định + optional year filter hợp lệ + short user context -> retrieval -> packing -> generator -> citation validator. Bypass heuristic multi-school/academic planner trong default path; không bypass authorization/critical guards. Dùng chung public schema/transport hiện có. Câu rõ ràng đi retrieval trực tiếp; nếu năm/ngành thực sự thiếu làm thay đổi kết luận thì clarify; nếu uncertain scope thì tìm trong authorized UET corpus, không tự chặn vì regex.
+- [ ] Pin một Free Tier provider/model thực có quyền sử dụng, generation options, token/context budget, actual BGE-M3; dùng cấu hình thật, không vô tình lấy `fallback-hash-256` hoặc auto đổi profile. Chọn fixed primary từ model hiện có đã xác minh khả dụng, không mua thêm API. Đo baseline retrieval toàn 80 dev offline; đo native baseline dev tối đa 20 lượt đã chọn trước, đa nhóm, qua web/app thật. Save raw ranks, packed evidence, draft, final, citations, status và timing. Không chọn câu dựa trên outcome, không dùng test.
+- **Deliverable:** `benchmarks/uet/` (manifest, dev/test commitments, offline gold tách), baseline report với n/N, source/commit/profile hashes, minimal service running.
+- **Gate:** rõ baseline thực, không trộn scores, không hỏi lại câu khóa; trace tách routing/retrieval/packing/generation/validation/provider. Baseline 20 là diagnostic, không phải accuracy toàn 80.
+
+### D4 — Retrieval và evidence packing (5h)
+
+- [ ] Tái sử dụng `bm25_index.py`, `dense_index.py`, `fusion.py`, `hybrid.py`; verify common BM25 stats trên active corpus, deterministic ties, metadata filter/authorization, exact code + semantic matching. Không dùng boost theo câu benchmark, không để file name/năm xuất bản sai lấn nội dung.
+- [ ] Chạy cùng 80 dev queries và index: A BM25 only, B Dense only, C Hybrid RRF, D Hybrid + existing cross-encoder reranker (nếu model assets/compute có sẵn hợp lệ; nếu blocked thì ghi rõ, không giả D). Dùng chung relevance judgments (union candidates, fact-level review) và candidate pool; record Recall@1/5/10, MRR@10, nDCG@5, p50/p95 retrieval. Raw ranking trước generation; không suy recall từ final citations. Chỉ chọn D nếu cải thiện strict evidence recall/ranking rõ và latency phù hợp; C vẫn hợp lệ nếu D không tốt. Không đổi embedding hoặc thêm model chỉ vì điểm chưa đạt.
+- [ ] Chọn tối đa 2 cải tiến dựa trên miss lớn: row-aware chunks + header/condition preservation; year/major/method metadata filter khi explicit; hoặc bounded query normalization. Không làm cả nếu không cần. So trước/sau giữ cùng evaluation protocol. Nếu không cải thiện, rollback/giữ đơn giản.
+- [ ] `rag/grounding.py` context packing hoặc helper sẵn có: giữ nguyên đoạn bằng chứng, bảng hàng + header, phủ định/ngoại lệ, scope năm/phương thức; top-k context trong budget đã khóa (bắt đầu từ config hiện có 8 candidates/8000 chars nếu phù hợp, test lại). Dedup không mất các nguồn/điều kiện khác nhau. Không chỉ truncate row. Đo packed-evidence completeness riêng từ Recall@5.
+- **Deliverable:** retrieval ablation table, selected config, regression tests, error list theo extraction/ranking/packing.
+- **Gate:** không retrieval ngoài corpus/năm explicit; các cải tiến không làm mất evidence đã có một cách nghiêm trọng; chọn bằng dev evidence, không ép reranker hay threshold. Không tăng scope nếu recall thấp.
+
+### D5 — Generation, grounding, hội thoại (5h)
 
-Thứ tự: chốt QA PDF/profile → cài và đóng gói → khóa candidate → kiểm chất
-lượng/provider/dữ liệu/recovery → vòng cuối → owner duyệt bàn giao. Chỉ cập
-nhật trạng thái có căn cứ; không tự mở lại task đã đóng.
-
-## Duy trì
-
-Giữ source, cấu hình chạy/cài, hướng dẫn và dữ liệu/model đang sử dụng. Kết quả
-kiểm tra mới cập nhật vào báo cáo tổng quan; xóa đầu ra tạm khi hết cần thiết.
-Đợt tinh gọn không tuyên bố nghiệm thu bản cuối, không gọi API chỉ để tạo báo
-cáo và không reset quota. Commit/push qua `origin` CampusAI; legacy financial
-remote chỉ để fetch.
-
-## THREE-SCHOOLS-65 - 11/11/2026
-
-- [x] Owner chose locked-question offline review: R15 has 72/73 exact-question turns; 54 PASS, 17 FAIL, 1 GOLD_REVIEW (FACT15), 1 MISSING. Historical transcript compliance is 54/72 = 75%; this is not three-school fixture accuracy because historical requests selected four PDFs. No candidate mixing or gold changes. Report: [three-school offline audit](evaluation/campusai-3schools/offline-20261111-r15/final_report.md).
-- [x] Owner authorized missing-turn supplementation: one ABS07 POST through the real API, exactly three sources, HTTP 200, safe-abstention PASS, 1.432 seconds; reserve/lock before sending, no retry. Separate artifacts: `evaluation/campusai-3schools/supplement-20261111-abs07/`; never added to R15 scoring.
-- [ ] Before/after accuracy and Recall@5 for the exact fixture remain unmeasured. UI BLOCKED: no browser available. No production changes in this task. OCR modifiers, condition/exception completeness, temporal gating and draft-to-final rejection have historical evidence, not current-candidate validation.
-
-## COMPREHENSIVE-RAG95 - 12/11/2026 - ACTIVE
-
-Owner instruction: do not push GitHub until the whole goal is achieved and verified. Keep all work local while any required metric, independent holdout, security, UI or regression gate remains open. Full objective: `evaluation/campusai-fix-iteration/goal-objective.md`. No model/provider change or paid service.
-
-- [x] Initial local suite: 853 PASS using an explicit fresh workspace temp directory; the default temp-directory failure was environmental.
-- [x] Trace instrumentation captures ranked effective retrieval before generation, exact prompt/packed evidence, raw provider draft, validation result and final. Observer isolation regression PASS.
-- [x] Existing OCR pixel audit already corrects grade modifiers in the current HNMU cache. Retain original PDFs and source proofs; do not claim this pre-existing repair as new work.
-- [x] Verified 65-case / 73-turn baseline on exactly three selected PDF hashes: 58/72 accuracy, strict Recall@5 54/66, conditional 50/54. Early copied-store metadata/registry path errors remain diagnostic runs only.
-- [x] Applied verified validator/condition-completeness/temporal-source/packing fixes with regressions. Complete after-iteration-2 measurement: 61/72 accuracy, strict Recall@5 55/66, conditional 53/55. Retain the worse iteration 1 independently; no prediction mixing. Source/config pins match the measured candidate.
-- [ ] Source-verified offline grading: Recall@5, conditional generation, semantic citations, human-natural, multi-turn and extraction metrics; keep FACT15 separate and every failure/error in denominators.
-- [ ] Meet all >=95% development gates and independently frozen blind holdout gates on new university PDFs. No critical hallucination or cross-user leakage; verify complete UI/backend flows and supported PDF formats.
-- [ ] Complete requirement-by-requirement audit and reports before declaring DONE. Unknown metrics remain NOT VERIFIED; no GitHub push before full completion.
-
-Current detailed reports and exact traces: `evaluation/campusai-fix-iteration/before_after.md`, `results.csv`, `failure_analysis.md`, `fixes.md`, `trace.jsonl`. Per-source Recall@1/@3/@5 and per-stage latency measured. Remaining observed failures include OCR decision/signature, OCR subitem/unsupported locator, letter-grade-only retrieval, optional context crossing sibling scope, and seven ambiguous institution questions. Overall >=95% is not achieved; broader holdout/UI/security gates remain open.
-
-### Latest verified state: v80, additional single round consumed
-
-- [x] Owner explicitly approved one additional 65/73 round after automatic review enforced the previous three-round cap. Completed `after-20261112-r4` once, preserving quota, all errors, locks and earlier predictions.
-- [x] Current source/config pins match native v80: 63/72 answer accuracy (87.50%), strict Recall@5 56/66 (84.85%), conditional 55/56 (98.21%); 880 regression tests PASS. Source/policy fixes verified for OCR03/OCR06, letter-grade academic answer ROB03, and sibling-scope completion CTX05-L3.
-- [ ] Remaining: OCR01, REA05 conditional-label rejection, seven institution-scope/gold ambiguity turns. No further locked-question rerun without new explicit approval.
-- [ ] Independent holdout: two official new university scan PDFs downloaded unmodified and hash-profiled separately; no questions/gold/holdout score yet. UI inventory still exposes no browser. Detailed full-scope audit: `evaluation/campusai-fix-iteration/goal_audit.md`.
-
-Keep the full goal ACTIVE and all changes local. Do not claim >=95% overall, independent verification, complete OCR accuracy or zero leakage from these development measurements.
-
-### Owner scope correction: local, standalone, single user
-
-The owner cancelled Vercel deployment and the account-login direction, choosing a standalone local single-user application. Do not add login/account workflows, publish to Vercel, expose a tunnel, or push GitHub. The quantitative accuracy/retrieval/citation/OCR/security targets remain the primary goal. No Vercel configuration or application-login code was added; the temporary Vercel CLI/npm preparation cache was removed.
-
-Current offline v81 changes: conditional-label parsing no longer consumes the outcome predicate (saved REA05 repair draft replays successfully); grade-policy questions no longer promote unrelated conversion fields. Full suite: 882 PASS (`regression-v81.txt`). These changes have no new 65/73 live score; retain v80's last measured 87.50% accuracy separately. Unseen-source native upload/OCR/indexing and trusted-scope audit completed 15/15 probes on an isolated store, without question requests; this is not independent holdout scoring or a production login test.
-
-Current offline v84: **888 regression tests PASS**. Added source-qualified information with clarification when the school is missing; claims remain source-local and normally validated. Added authorization/identity-failure/conflict controls and generic lowercase acronym + student-pronoun recognition; unknown HMU stays blocked. Offline real-index comparison reaches the generator boundary for six previously blocked questions, without provider calls or answer scoring. First-page natural-language locators now use bounded physical-page transport; OCR01 header inclusion verified against original PDF/cached text, but handwritten digit extraction remains UNRESOLVED. Evidence: `evaluation/campusai-fix-iteration/offline-v84.md`. Last live accuracy remains v80 87.50%, not a score for v84. Full goal ACTIVE, local standalone only, no further locked-cohort live run authorized, no GitHub push.
-
-Current local v85: **893 tests PASS**. Institution metadata no longer absorbs the civil motto; a longer owner name requires a unique literal closed rector heading. New HTTP ingestion/scope checks: 15/15 PASS. Browser upload-r4: 6/6 upload/readiness/details/source-byte/selection checks PASS, zero JavaScript exceptions and zero queries; final PDF painting, chat and citation browser flows remain open. Eight visual numeric header fields: native OCR 6/8; render/model experiments at most 7/8, no default OCR or Gemini change. These are development audit sources, not untouched blind-source proof. Details: evaluation/campusai-fix-iteration/offline-v85.md. Last full answer score remains v80 87.50%; full goal ACTIVE, local standalone, no old-question rerun authorization left, no GitHub push.
-
-Current local v86 before the newly authorized measurement: **900 tests PASS**. A new source-specific two-turn Chrome conversation was collected once on v85 after lock/journal checks; both answers and citations are source-supported, with complete ranked/context/draft/final/stage evidence. Preserve it separately: it is not the 65-case benchmark or independent holdout. The same trace exposed degree prose being treated as an institution and overwriting a requested attribute before generation (intent integrity 1/2). Fixed generalized source-name inference; exact native follow-up now replays through resolve_query and source routing without losing words or source scope, zero provider calls after the fix. See evaluation/campusai-fix-iteration/offline-v86.md. Both new questions are now locked. Handwriting OCR and full >=95%/independent/security gates remain open; no GitHub push.
-
-### Latest complete native measurement: v86, extra round consumed
-
-Owner explicitly approved exactly one more v86 65-case/73-turn round. Completed `after-20261112-r5` once: 73 HTTP 200, zero provider-error turns, unchanged Gemini and three original PDF hashes, source/config match v86 regression pin (900 tests). Current source-reviewed development score: **63/72 = 87.50%**; conservative all-turn score **63/73 = 86.30%**. Strict Recall@1/@3/@5: **42/66, 58/66, 62/66**; excluding unchanged FACT15 separately: 42/65,58/65,62/65. Conditional accuracy **55/62 = 88.71%**; NAT11/15,CTX12/12,OCR answer6/8. Preserve every candidate in separate result columns; no prediction mixing. Detailed current report: `evaluation/campusai-fix-iteration/after-20261112-r5/report.md`.
-
-Nine strict failures retained, including partial NAT05/CROSS03. Historical v80 CROSS03 was graded leniently about a missing highest-score fact; flag this rather than silently copying its verdict. Current bottlenecks: FACT02 loses the integrated-program fact during packing despite rank3 hit; OCR06 selects the wrong subitem despite full correct packed source; FACT11/CROSS03 omit conditions; NAT09 loses a grounded draft after source-options; handwriting OCR unresolved. Exact downstream subbranches not yet reproduced remain UNRESOLVED. REA05,FACT03,NAT03 now PASS. Full goal remains ACTIVE/NOT ACHIEVED. Semantic citation/extraction broad accuracy, independent holdout and security gates remain NOT VERIFIED. The single v86 authorization is now exhausted; do not resend locked questions automatically. Keep local standalone and no GitHub push.
-
-### Current source v87: two verified component repairs, no new native score
-
-905 tests PASS (16.50s), source/config pinned in `evaluation/campusai-fix-iteration/offline-v87-state.json`. Exact v86 producer snapshot (138 SHA-verified files) and zero-provider replay establish: NAT09 false rejection is filename year interpreted as an unsupported factual number during source-options revalidation; FACT02 context loses its numeric sentence because lexical-coverage window selection beats numeric focus. Fixed source-options fact validation before metadata composition and numeric-sentence/subject retention within the same context budget; five new regressions, red-to-green. Native v86 scores/FAILs remain unchanged. Details: `evaluation/campusai-fix-iteration/offline-v87.md`. Continue with wrong-subitem generation, completeness and handwriting OCR, independent holdout and full safety gates. No further locked-question live round authorized; no GitHub push; full goal ACTIVE.
-
-### Current source v88: transition scope and wrapped-policy completeness
-
-920 tests PASS (26.12s), 139 runtime/config files pinned in `evaluation/campusai-fix-iteration/offline-v88-state.json`. Added a conservative literal-transition/closed-item ownership check to reject clearly wrong sibling rules and use the existing single repair. Negative controls preserve ambiguous ownership, partial items, paraphrases and correct-branch context; no extra provider retry. Wrapped one-column prose can now recover its governing eligibility clause from unique contiguous original rows, followed by normal citation and claim verification. OCR06 saved wrong branch is rejected; FACT11 saved timing answer gains the actual eligibility qualifier in offline replay. No real provider call, no changed native score: v86 remains the last full measured candidate. Details: `evaluation/campusai-fix-iteration/offline-v88.md`. Remaining native/independent/OCR/security gates keep the full goal ACTIVE/NOT ACHIEVED; no locked-cohort rerun or GitHub push.
-
-### OCR handwriting audit after v88: alternatives rejected with measured evidence
-
-Completed fixed eight-region development diagnostics on original CTU/NLU page pixels, with separately frozen references and no expected values in inference. Exact per-protocol results: cropped RGB Tesseract7/8, existing native RapidOCR6/8, pinned local TrOCR-small1/8, blue-mask PSM7 1/8 / PSM8 2/8. Kept every output and failed initialization separately; no candidate mixing. TrOCR dependencies isolated in cache, production source/config and v88 920-test pin unchanged; no provider calls or GitHub push. Do not adopt these alternatives or report crop results as full-document accuracy. Handwriting remains UNRESOLVED. Reproduction receipts/scripts and interpretation: `evaluation/campusai-fix-iteration/ocr-handwriting-audit.md`. Next work can address remaining generation/completeness and source-reviewed citation/holdout measurements without resending locked questions. Full goal ACTIVE.
-
-### Current v89 — 13 November 2026
-
-933 tests PASS (28.71s), source/config and log pinned in `evaluation/campusai-fix-iteration/offline-v89-state.json`. Recovered only source-owned literal claims with topic anchors from affiliation-only ambiguity, then ordinary citation/claim/ownership/qualification validation; no personal school assignment, no extra provider request. Thirteen new regression cases include unrelated-information rejection. Saved NAT08 prompt/payload replay matches the actual native input and now publishes the correct source-local rule with clarification. No new 65/73 native accuracy, no prediction mixing. Details: `evaluation/campusai-fix-iteration/offline-v89.md`.
-
-V89 was frozen before new-source acquisition. `evaluation/campusai-holdout-20261113/` retains original UTT (30 pages) and HPU2 2023 (26 pages), both fully text-layer PDFs and unseen in the retained source inventory, plus acquisition failures for unavailable HUIT/UTB/Vimaru links. Native isolated ingestion is being checked; no question bank or holdout score yet. Do not tune code on these sources before the first evaluation; keep them separate from CTU/NLU development audit. Full multi-format/OCR/semantic-citation/security and native >=95% gates remain open. No account login/deployment, no automatic locked-question repetition, no GitHub push.
-
-Native ingestion on the new frozen-source cohort completed **15/15 probes PASS**, zero question requests; both originals/index readiness and isolated source/file/thumbnail/job scope validated. `ingestion-v89/result.json` and manifest pins inspected, originals unchanged. This is transport/ingestion and trusted-scope evidence, not answer accuracy, blind holdout scoring or production multi-user identity. Next: visually verify source references, freeze the new public bank and separate gold, enforce journal/registry uniqueness, then collect native answers with ranked/context/draft/final/stage evidence without source-specific code changes.
-
-### Measured new-source v89; current source v90 — 13 November 2026
-
-- [x] Frozen40cases/48turns after24-page original-pixel review; public bank excludes gold. Preflight inspected central locks and10 retained journals. First10 attempts affected by sandbox/routing/interruption retained; continued only38 genuinely unasked first attempts on unchangedv89, no replacements or retries. All48 now locked.
-- [x] Same-agent source-reviewed score:23/48 end-to-end; strict Recall@1/@3/@5 =29/45,34/45,38/45; conditional20/38; semantic citation coverage21/45; NAT5/8; CTX8/12 turns and1/4 conversations. Keep11 infrastructure/interrupted FAILs and all14 app-logic FAILs. Not independent release acceptance, not a95% claim. Evidence: `evaluation/campusai-holdout-20261113/report.md`.
-- [x] V90 fixes two verified root causes: ordinary role/award-level prose mistaken for school names; numeric range conflict across distinct printed grading scales. Regression tests red→green, source-bound before/after replay6checks, full963PASS/40.63s;139-file runtime/log pin. Details: `evaluation/campusai-fix-iteration/offline-v90.md`.
-- [ ] No native v90 answer score. Continue typed-premise/negative-contrast validation, local context/source follow-up, cross-source retrieval and generation completeness; preserve UNRESOLVED branches until reproduced. Handwriting OCR, independent200-case/isolation, full current UI/security and all>=95% gates remain open. No locked-question rerun without explicit waiver, no account login/deployment/GitHub push. Full goal ACTIVE / NOT ACHIEVED.
-
-### Current source v91 — 13 November 2026
-
-- [x] Typed attendance minimum and denied coefficient proposals now require bounded numeric proofs. Preserve only exact hypothetical operand/contrast occurrences; wrong comparison, wrong input, fabricated policy, unsupported fee/owner, competing limits/exceptions and denial of the actual verified coefficients remain blocked. Source claims/citations still fully validated.
-- [x] Unique local quantity question can anchor a later reference in the same message; missing/multiple antecedents stay ambiguous. Current-school deictics inherit only a bounded unambiguous USER source choice; no assistant-only identity, comparison crossing or unresolved-school guess.
-- [x]39 new regressions; full1002PASS/32.11s,140 runtime/config files pinned. Two exact saved first drafts now survive full grounding, two stored requests reach generator on real index with correct source rules at rank1; zero live provider calls. Evidence:`evaluation/campusai-fix-iteration/offline-v91.md`.
-- [ ] No nativev91 answer score; all old and48 newly attempted questions remain locked. H-CROSS03 now confirmed packing loss (correct row rank2 absent from actual context); detailed selection fix pending. Source-name retargeting still produces awkward composite labels, explicitly UNRESOLVED. Remaining generation/cross-source/OCR/independent/UI/security gates keep the full goal ACTIVE / NOT ACHIEVED; no deployment/login/GitHub push.
-
-### Current source v92 — 13 November 2026
-
-- [x] Exact native prompt/context replay reproduces H-CROSS03 range loss and H-CROSS01 condition loss. Correct the earlier generation-only diagnosis for H-CROSS01; preserve its original FAIL and all metrics.
-- [x] Bind typed course score independently from numeric source labels, preserve literal matching interval alternatives, and retain a whole governing passage for an explicitly requested literal negative condition when it fits the same owner's existing budget. Other-owner evidence, tables/field anchors and global8000-char bound remain protected.
-- [x]10 new regressions; full1012PASS/26.46s,140-file runtime/config pin. Both saved contexts now include the missing fields,7609/8000 and7551/8000 chars; unchanged saved retrieval order, zero provider calls. Evidence:`evaluation/campusai-fix-iteration/offline-v92.md`.
-- [ ] No nativev92 accuracy. Continue remaining final-answer condition completeness, cross-source retrieval/follow-up and metadata naming, handwriting/multi-format OCR, independent200-case/reviewer isolation and full current UI/security. Do not turn context replays into new benchmark PASSes. Old/new attempted questions remain locked, full goal ACTIVE / NOT ACHIEVED, no login/deployment/GitHub push.
-
-### Current source v93 — 13 November 2026
-
-- [x] Added narrowly proved source-local definition contrast and linked permission/result completion, with closed parent/leaf, literal accepted anchor, argument ownership, uniqueness and normal claim/citation revalidation. No counterpart from another item/source or invented student eligibility.
-- [x]19 regressions, full1031PASS/14.81s,140-file pin. Exact native first payload/prompt replay now preserves NAT05 definition distinction and CROSS03 highest-score policy. Zero live provider calls; no updated native accuracy. Evidence:`evaluation/campusai-fix-iteration/offline-v93.md`.
-- [ ] Current candidate still needs a permitted native measurement; old-question locks remain. Continue other real UI/retrieval/metadata/OCR/independent/security work while respecting them. Native v86/v89 scores remain unchanged; full goal ACTIVE / NOT ACHIEVED; no GitHub push.
-
-- [x] Separate functional v93 HTTP conversation:2 genuinely new UTT turns, source-reviewed correct, correct rank1/page/history,2.615s and3.542s, no provider errors/repairs. Both now locked; not added to any benchmark score. Artifacts:`evaluation/campusai-functional-v93/README.md`.
-- [ ] Current browser verification unavailable: Computer Use inventory empty and browser selector reports no browser. HTTP checks do not substitute for rendering/upload/chat/citation UI. New explicit repetition permission for65/73 and40/48 on frozenv93 requested; pending owner response, no repeated question sent. Continue independent safe work; goal stays ACTIVE.
-
-### Isolated source-name prototype after v93
-
-- [x] Reproduced numeric institution-name truncation, shared-prefix owner merging and partial-name query replacement. Source overlay fixes literal numeric identity and whole-name boundaries;21 new regressions, full1052PASS/15.14s. Original HPU2 page1 metadata now keeps2; UTT header unchanged. Two real-index saved-request replays preserve complete requested conditions and correct rank1 owner with zero provider calls. Evidence:`evaluation/campusai-fix-iteration/prototype-v94/README.md`.
-- [ ] Overlay not promoted; productionv93 still matches all140 hashes and the pending measurement request. No new native answer score, question repetition or GitHub push. Existing benchmark scores and full-goal NOT ACHIEVED status unchanged.
-
-### Isolated retrieval/context prototype after v94
-
-- [x]31 new regression cases; full1083PASS/15.65s. Source-topic projection, fractional workload field recall, stated-rule history chaining, bounded source interleaving and actual pre-generation ranks. Removed the fixed five-owner balancing ceiling; six-source/hidden-source tests pass. Source-owned interval definitions/rows and complete relative-limit clauses survive same-owner8000-char packing.
-- [x] Four unchanged-index saved-request component replays, zero provider calls: ratio targets8/1→1/2; year-band targetsabsent/6→1/2; calendar/grade coverage retained. Final prompts/contexts are prospective, never sent; source bodies, pages, candidate pins, original PDFs and ranks audited. Evidence:`evaluation/campusai-fix-iteration/prototype-v95/README.md`.
-- [ ] Not a new native score or independent acceptance. Productionv93 remains frozen, previous v94 overlay remains unchanged, repetition permission remains pending. OCR/UI/independent/security and all native>=95% gates remain open. No GitHub push; full goal ACTIVE / NOT ACHIEVED.
-
-### Applied local production v95
-
-- [x] Promoted seven verified runtime files and52 regression cases to the default app. Main suite1083PASS/15.89s. Preserved immutable v93 code/config/UI snapshot151files before edits and verified62 old-version imports; no model/provider/quota, accounts/deployment or user-data migration. Current receipt:`evaluation/campusai-fix-iteration/production-v95.md`.
-- [x] Fresh native HTTP ingestion15/15PASS, no question requests; HPU2 metadata retains2. Separate two genuinely new native functional turns:1PASS/1FAIL, both now locked; real source rank1/context/drafts/finals/citations/timings retained. No collector retry or score mixing.
-- [ ] New verified defect remains: relative credit ceiling rejected by the absolute-credit completeness guard; both drafts also omit their mutual-recognition basis. Investigation2FAIL/5PASS retained red outside main suite. Fix with source-closed condition preservation and saved-prompt replay; do not resend either question. Full current benchmark/independent/OCR/UI/security gates remain open, goal ACTIVE / NOT ACHIEVED, no GitHub push. Prior v93 repetition permission remains pending and does not authorize a v95 repeat.
-
-### Current local v96 and authorized v93 measurement
-
-- [x] Repaired typed relative-credit completeness and source-owned policy-basis preservation with denominator/explicit-denial safety vetoes.34 new regressions;1117 application tests PASS,1121 including snapshot harness. Final zero-provider saved-prompt replay and141-file current pin: `evaluation/campusai-fix-iteration/production-v96.md`. Native v96 accuracy remains NOT VERIFIED.
-- [x] Owner approved exactly one65/73 and one40/48 pass on preservedv93. Original three-PDF run collected73/73, including four provider timeouts, without retry. UTT–HPU2 collection started sequentially on the same pinnedv93, with currentv96 also frozen and checked at each request. Fresh source review/scoring pending; retain all locks and every error.
-- [ ] Latest owner push instruction supersedes historical no-push statements above: first push only if EACH separate all-turn end-to-end accuracy is>=90%; push the measured candidate only. No subsequent push until>=95%. Offline replay/unit tests do not satisfy the gate. No push yet. Full95% product/independent/OCR/UI/security goal remains ACTIVE, local single user, no login or deployment.
-
-### Completed authorized v93 passes; current v97
-
-- [x] Both exact passes complete once: 63/73=86.30% original three PDFs (four timeouts retained); 34/48=70.83% UTT-HPU2 (zero provider errors). Fresh source/final reviews, strict ranked Recall@1/3/5, per-source and conditional/citation/NAT/multi-turn metrics, CSVs, full contexts/drafts/finals/stage timings and all121 journal/lock/source/candidate checks. Report: evaluation/campusai-authorized-v93/before_after.md. NO PUSH: neither reaches90%; both repetition waivers consumed.
-- [x] Annual-calendar scope refusal reproduced on defaultv96 and fixed inv97.13 general regressions,4FAIL/9PASS to13PASS; full1134PASS/19.06s. Exact saved-prompt replay removes false individual-duration guidance, but supplementary-term condition remains absent; no native FAIL relabelled. Current141-file pin and details: evaluation/campusai-fix-iteration/production-v97.md.
-- [ ] Next verified priorities: source-number attribution false rejection, citation span/length diagnosis, annual conditional completeness, wrong branch generation, cross-source history/packing and omitted mandatory conditions. Keep UNRESOLVED branches explicit. No newv97 accuracy; full95%/independent/OCR/UI/security goal remains ACTIVE / NOT ACHIEVED.
-
-### Current local v98 - anchored policy completion
-
-- [x] Reproduced a separate grade lookup suppressing the same-citation policy outcome onv97. Preserve a unique contiguous old/new quote union and the same anchored closed leaf; verify every retained/new claim normally.12 general regressions, initial2FAIL/4PASS to12PASS; final full1146PASS/17.80s. Exact saved first-payload replay now includes the highest-score rule; lookup proof and priorv96 safeguards retained. Evidence: evaluation/campusai-fix-iteration/production-v98.md;141-file runtime pin and preservedv97.
-- [x] Native audit additionally binds unchanged original gold to the historicalR15 digest and confirms collection workspacev96 separately from executedv93 and currentv98. All121 authorized native attempts remain unchanged; no new model request.
-- [ ] Still no nativev98 score and no90% push gate. Continue source-name numeric attribution, citation span selection, annual conditions, cross-source history/packing and wrong branch generation. Independent/OCR/UI/security and full95% product goal remain ACTIVE / NOT ACHIEVED. No old-question rerun authorization remains.
-
-### Completed current-quality evaluation: v98,75 scenarios /83 turns
-
-- [x] New owner-supplied question bank: all83 genuinely unasked across registry/16 journals; exactly one actual HTTP/Gemini pass on frozen141-file v98 and exact original HUST/NUAE/HNMU fixture. Empty isolated answer cache, no gold/group/Test ID in inference, actual multi-turn history,79 ranked pre-generation retrieval captures and87 verbatim generation requests. No collector retries/provider errors; every attempted question remains locked. Gold opened only after full durable collection and audit. Runtime/model/prompt/UI/index/PDF/input hashes unchanged.
-- [x] Fresh strict source/final review:49PASS/34FAIL/0GOLD_REVIEW =59.04% all-turn E2E; strict usable-evidence Recall@5 64/77=83.12%; conditional42/64=65.63%; emitted semantic citation precision63/66=95.45%, complete required-answer citation coverage43/77=55.84%. Strong citation precision does not establish complete answers. CROSS1/6 is weakest group;13 omissions already in draft,2 packing losses,5 grounding/citation rejection failures, source/program coverage and governing-clause losses, OCR C+→Ct and an incorrect OR warning rule remain. All FAILs have exact trace/source notes; deep unobserved branches remain UNRESOLVED. Report/83-row CSV/failure analysis/reviews/audits: [evaluation/campusai-eval75-v98-20261113/report.md](evaluation/campusai-eval75-v98-20261113/report.md).
-- [x] Owner subsequently requested local app startup. Local job ledger17rows preserved and backed up; process uses compatible copy with5 valid rows and legacy terminal history retained in original. Initial sandbox server could not contact Gemini (WinError10013); restarted with network access. Ready5documents and authenticated model-metadata GET HTTP200; no inference probe/old-question resend, no production code change. Operational receipts/logs: data/operations/local-launch/.
-- [ ] Evaluation/report-only scope complete; no production fix or GitHub push in this task. Do not compare this new75/83 rubric/bank directly with old65/73 scores or combine candidates. New score is below90%; original separate-cohort push gates also remain unmet. All newly attempted questions are now locked; no reuse waiver. Overall95% product goal remains ACTIVE / NOT ACHIEVED, OCR character/table extraction and cross-user/generalization gates still NOT VERIFIED.
-
-
-### GOAL95-20261114-A ? Shared BM25 statistics and bounded RapidOCR
-
-- Baseline on the existing working candidate: 1,146 offline tests PASS (19.23s).
-- Reproduced cross-PDF ranking bias from independently normalized BM25 scores; both lexical channels now use statistics from exactly the unique selected documents. Regression compares with one logical corpus, reverses document order, repeats IDs, and checks source/filter isolation. No model, threshold, PDF, gold or existing index changes.
-- RapidOCR full-page rendering now checks integer raster bounds before allocation, like region rendering; preserves completed-page partial results. Tests include four rotations, small regions on oversized pages, and fractional clip rounding.
-- Full working-tree suite after the fixes: 1,156 PASS (17.24s); an additional rounding regression brings the focused suite to 11 PASS. These are offline mechanism tests, not new answer accuracy or a release certificate.
-- Saved v98 remains 49/83 E2E and 64/77 Recall@5; current E2E, recalibration/generalization, independent holdout, OCR fidelity and cross-user isolation remain unverified. No live provider calls or locked-question reuse in this phase.
-- Details: [GOAL95 progress 14 November](docs/GOAL95_PROGRESS_20261114.md). Goal remains ACTIVE / NOT ACHIEVED.
-
-
-### GOAL95-20261114-B - Dense revision scope and institution grammar
-
-- Reproduced and fixed query-vector reuse across different revisions of the same dense model (wrong cosine score or dimension error). Three controlled-vector regressions retain reuse within one revision. Production model/revision unchanged.
-- Identity parsing now distinguishes generic foreign/domestic school and degree prose from actual source names; preserves separately named unknown institutions and original substantive content. Comparison aliases after student roles must be verified; "co giong ... khong" can select both explicitly resolved sources. No source/answer whitelist.
-- 35 general identity/service regressions plus 3 dense regressions; full working-tree suite **1,195 PASS (18.87s)**. Controlled alias outputs are mechanism tests, not live model results.
-- Read-only replay of all83 saved v98 requests, including saved effective runtime questions, binds runtime/index/request hashes and makes zero provider calls. Only3 component decisions changed: two fake-name rejections removed (real alias verification still required), and one dropped comparison source now requires identity verification. No new answer predictions or accuracy. Current E2E/Recall@5 and all release/independent/security gates remain unverified.
-- Report and reproducible offline audit: [progress](docs/GOAL95_PROGRESS_20261114.md), `scripts/release/audit_saved_identity_scope.py`. Full goal ACTIVE / NOT ACHIEVED; existing accuracy-based push gates remain unmet.
-
-
-### GOAL95-20261114-C - Preserve postgraduate policy scope
-
-- Reproduced the saved wrong-degree failure as two general defects: fuzzy owner-name rewriting consumed the final word of "cao hoc"; bounded undergraduate registration lookup did not recognize postgraduate aliases. Preserve the degree phrase, prevent the undergraduate shortcut for advanced degrees, and normalize the "cao hoc" query alias.
-- Retrieval now excludes registration chapters explicitly headed for a different requested degree; retains general rules and multi-degree comparisons. Semester-bound source detection recognizes the literal TC abbreviation. Source-field recall handles numeric colloquial "tin" and actual printed headings when legacy section_path metadata is absent.
-- 25 new regressions; full suite before helper extraction **1,220 PASS (19.20s)** and focused25PASS after extraction. On immutable saved PDF indexes, the wrong deterministic undergraduate answer disappears; the real master's registration clause on page23 is recalled as a source field. Baseline/current hashes and outputs retained locally; zero live provider calls. No new E2E score or inference/gold leakage.
-- Native accuracy, independent holdout and full safety/quality goals remain OPEN. Commit this completed phase after standalone verification, per owner's immediate-commit instruction. Details: docs/GOAL95_PROGRESS_20261114.md.
-
-
-### GOAL95-20261114-D - Complete conditional source windows
-
-- Reproduced conditional packing failure with fictional, source-only fixtures. Select complete numbered items, retain parent/child scope and all unresolved alternatives, honor explicit locators and typed anchors, preserve original source slices and existing budgets. No gold/model changes.
-- Offline replay of all79 captured v98 retrieval events:8 changed contexts,71 identical; all within8,000chars. Both targeted before-contexts exactly match native trace. The absence-reporting and thesis-score/publication conditions are now visible;60 old quote witnesses retained,1 irrelevant score-formula quote displaced and disclosed. No new native answer or accuracy;0 provider requests.
-- 18 general packing regressions plus full suite and independent staged-source validation. Exact final counts recorded in docs/GOAL95_PROGRESS_20261114.md. Audit: evaluation/results/goal95-20261114/packing-final/. Goal ACTIVE / NOT ACHIEVED; no accuracy-based push gate met.
-
-
-### GOAL95-20261125 - Multi-row grade proof and fresh QBU web measurement
-
-- Source-bound multi-row grade validation: 18 regressions, exact baseline 5 FAIL/13 PASS ->18 PASS; maintained/historical suite3068 PASS. Frozen first draft and repair from the prior multi-row failure now retained;23 other saved first-draft answers unchanged. Offline replay is not new accuracy.
-- Fresh official QBU curriculum uploaded and queried on the real local web app with unchanged Gemini Free Tier: two new turns,0 PASS/2 FAIL. Strict Recall@1=0/2, @3/@5=1/2; conditional final accuracy0/1. No emitted citations: precision NOT VERIFIED. Both HTTP200 failures remain counted.
-- Verified open roots: false clarification before retrieval; nested table quote projection rejects correct3-credit/90-self-study draft and repair despite complete rank2 witness. Current full-cohort accuracy NOT VERIFIED; last complete pre-fix measurement remains19/24=79.17%, separate cohort/candidate.
-- Source/UI freeze, original PDF, actual user library and prior seals verified unchanged. No new code comments, question reuse or GitHub push. Goal95% remains OPEN. Report with real web screenshots: evaluation/results/goal95-20261124/multirow-grade-statements/report.md.
-
-
-### GOAL95-20261125 - Local list antecedents and headed source records
-
-- Fixed same-question listed-label references and source-owned table record proofs with entity columns after serial/code. No model/provider/UI/index/PDF/gold changes, no added comments/docstrings.45 exact regressions:9FAIL/36PASS before ->45PASS after; final maintained/historical suite3113PASS.
-- Offline saved QBU01 resolver no longer clarifies incorrectly; both saved QBU01.2 first draft and repair retain correct original source proof.23 other frozen first drafts unchanged. Offline replay is not new accuracy.
-- Two genuinely new QBU questions on real web/Gemini:1PASS/1FAIL, strictR1=1/2,R3/R5=2/2,CGA=1/2,emitted semantic citation precision1/1. Table question retains correct2credits/30lecture/60self-study and real p9 citation. Grade prose question has correct rank1/context/drafts but still fails grade_application validation; inner proof cause UNRESOLVED and next priority.
-- Do not pool cohorts or infer full app quality from this diagnostic. Current full accuracy NOT VERIFIED; last full old candidate19/24=79.17%. Goal95% OPEN, no GitHub push. Full report with web screenshots: evaluation/results/goal95-20261125/local-reference-table-proof/report.md.
-
-
-### GOAL95-20261125 - Source-proved prose grade comparisons
-
-- Verified prior saved QBU02.1 was rejected because table-only multi-statement proof fell back to a single-result grade-label gate. Add literal prose range/category catalog, strict/open endpoint proof and coordinated-clause handling; retain row/scale/polarity/category guards.2 production files, no new comments, no model/provider/prompt/UI/index/PDF/gold changes.
--17regressions baseline5FAIL/12PASS ->17PASS; final maintained/historical suite3130PASS. Same saved first draft and repair now retained, QBU02.2 and23historical first drafts unchanged; replay is not E2E.
-- Two genuinely new web/Gemini QBU03 turns:2PASS/0FAIL, R1/R3/R5/CGA/citation2/2,whole multi-turn1/1. Only a small development diagnostic, not full or independent accuracy. Second turn needed repair because correct wording “loại Khá/Kém” was rejected; retained as OPEN latency/validator issue.
-- Current full accuracy NOT VERIFIED; last complete older candidate19/24=79.17%. Full-cohort form/code, packing, arithmetic and independent OCR/security/generalization goals remain OPEN; no GitHub push. Report with actual web screenshots: evaluation/results/goal95-20261125/prose-grade-proof/report.md.
-
-
-### GOAL95-20261125 - Full fresh accuracy and owner push threshold80%
-
-- Owner lowered the first-push gate to80%, with cleanup required before push. Ran all20fresh scenarios/24turns on real web/Gemini with3PDFs/2universities, frozen questions/rubric/candidate, separate fresh sessions except two3turn scenarios. All attempts now locked; no reuse waiver.
-- Current full cohort:11PASS/13FAIL=45.83%; strictR1/R3/R5=8/23,14/23,17/23; per-sourceR5=19/25; conditional final given complete top5=10/17; emitted citation precision11/11, complete cited-answer coverage10/23; whole multi-turn0/2.6finalprovider503failures stay in denominator. Different bank/candidate than old19/24; do not pool or infer causal score change.
-- Contact-hour arithmetic now source-proved through quote/original/claims;14regressions2FAIL/12PASS before ->14PASS, maintained/historical suite3144PASS. SavedM10firstdraft retained and nativeN13correct60hours/3000minutes. Exchange-cap numeric applicationM11/N14stillOPEN.
-- Verified new priorities: incorrect source coverage drops correct grounded N03; semesterIII misclassified as institution; wrong source on language follow-up; missing course/field witnesses; canonicalGDTCrewritten as school; user history preserved but engineer antecedent not resolved. Provider503availability separate from reasoning. Source locator typoN14GOLD_REVIEW tophysical22; frozen gold/facts unchanged and FAIL retained.
-- Removed disposable browser profile and regressiontmp, deduplicated ignore rules and excluded evalruntime/fixture/profile/candidate snapshots from Git. Retain audit baselines/journals/screenshots and tracked rootplan.md; actual user library unchanged.45.83%<80% so NO COMMIT/PUSH. Goal95% NOT ACHIEVED. Report: evaluation/campusai-current-accuracy-20261125/report.md.
-
-### GOAL95-20261126 - Source identity grammar and programme antecedents
-
-- Owner evidence requirement from26November: every subsequent live web test/accuracy report must retain actual web session video as well as screenshots. Keep videos local and excluded from Git. Ask whether the owner has reviewed them after delivery; delete video only after explicit confirmation. Keep compact trace/results and audit evidence.
-
-- Three production files fix contaminated institution aliases, typed Roman semester references, source-derived academic acronyms and programme/course USER antecedents. Exact28 regressions15FAIL/13PASS ->28PASS; maintained suite3172PASS. No added production comments or model/prompt/PDF/index changes.
-- Zero-call replay retains formerly dropped correct N03 and routes N17.2 correctly; incomplete cross-source N15 still rejected. New real-web component probes: five turns/two scenarios,4PASS/1FAIL, all five screenshots inspected. SG02.2 has complete source proof and correct4*1.2=4.8 draft; grounding_finalize rejects numeric values and repair drops the requested computation. Arithmetic proof remains OPEN.
-- Component80% does not qualify for push. Latest full preceding candidate11/24=45.83%; new full accuracy NOT VERIFIED. Strict probe Recall/CGA pending continuation-table header lineage; citation relevance pending auxiliary quote review. No GitHub push;95% goal OPEN. Report: evaluation/results/goal95-20261125/source-identity-grammar/report.md.
-
-### GOAL95-20261126 - Source duration arithmetic and recorded web evidence
-
-- Source-owned explicit multiplication proof,19regressions3FAIL/16PASS ->19PASS; maintained suite3191PASS. No model/prompt/PDF/index change or added production comments. Prototype cross-owner acceptance removed before freeze.
--22saved first drafts replayed without provider calls; only SG02.2changes to retain correct4*1.2=4.8years-at-least. Other21unchanged; replay is not E2E.
-- New composite real-web questionFAIL: complete rank1rate/rank2bases, first draft omits5.4/4.2, validator strips unevaluated1.2factors, repair incomplete. Unevaluated expressions and calculation completeness remain OPEN.
-- Actual viewport MP4:17seconds,752081bytes,34decodable frames. Video ignored by Git; owner review question delivered, no deletion before confirmation. Profile removed. No push; full post-fix accuracy NOT VERIFIED, previous full45.83%,95%goal OPEN. Report: evaluation/results/goal95-20261126/source-duration-arithmetic/report.md.
-
-- Owner confirmed video reviewed and authorized deletion: MP4 removed, compact recording/trace/results retained. Cleanup removed two obsolete standalone notes after reference checks and consolidation of v80 readiness into live_authorization.md; seven historical pytest directories removed,29391305bytes. Unique baseline/accuracy reports retained. Audit: evaluation/cleanup-20261126.json and evaluation/cleanup-20261126-temporary.json. No push.
-- Next duration-completion regression created before production edits:9cases,1FAIL/8PASS (two-category unevaluated multiplication). Baseline snapshot and before.xml retained under evaluation/results/goal95-20261126/duration-completion/. No implementation change or live inference yet for this next phase. Continue from saved DA01 trace; do not resend its locked question.
-
-
-### VDT-20261127 - Frozen source-disjoint benchmark and actual-browser baseline
-
-- Current objective follows [VDT evaluation protocol](docs/VDT_EVALUATION_PLAN.md). Production is frozen at ab199ca3 with 213 source/config/UI/dependency hashes; no production behavior, model, prompt or original PDF changed during bank preparation.
-- Authored and source-reviewed 100 development turns / 85 conversations and 60 holdout turns / 52 conversations across four pinned university PDFs. Current bank and holdout hash commitment: [benchmarks/vdt](benchmarks/vdt/README.md). Three pre-prediction authoring drafts are quarantined, with original drafts retained. No measured failure was removed.
-- Exact question checks passed for 160 turns. Source-history audit covers 85 retained journals / 1749 requests, with no matching selected-document hash. Independence is by university/document and no holdout-outcome tuning; external human review and independence from model pretraining are not claimed.
-- Evaluation tooling has 38 assembly/browser controls and 10 offline metric controls passing. Actual Edge upload/OCR/indexing completed for UEL109 and NTU30 original pages in an isolated library; source bytes were verified through the web. Initial upload timing and source-selection harness failures are retained; neither forwarded a question to the model. D001 remained locked until the owner explicitly authorized exactly one repeat.
-- The100-turn real-web baseline completed on frozen ab199ca3:22PASS/78FAIL; false rejection71/95; whole multi-turn0/5; HTTPp50/p95=7.290/26.429s. D047 remains FAIL and GOLD_REVIEW. Actual rank/citation judgments and ablations remain incomplete. D001's single owner-authorized recovery was consumed after the other99 turns; no old-question repeat remains authorized.
-- After baseline: source-owned physical-page locator repair in3 production files. Initial5FAIL/3PASS; realistic private-metadata4FAIL/9PASS ->13PASS. Current CI test scope3305PASS/44.29s and wheel verificationPASS. Exact saved-question parser replay changes25 routes with0 model calls, not25 new PASSes. First new web probeFAIL retained; a different genuinely unasked questionPASSed with complete rank1 witness and valid citation in8.120s. Current post-fix100-turn accuracy is unmeasured.
-- [Public baseline/repair report](docs/VDT_BASELINE_20261127.md),100-row outputs and compressed identifier-redacted raw trace are prepared. Original traces remain local. Some baseline video blocks captured Edge's sync dialog; the corrected explicit-target component recording ends before its final answer, while the actual final screenshot is retained. Future collector holds the final screen; do not retroactively claim complete footage. All videos await explicit owner review.
-- Next: finish and audit baseline; grade every turn offline against frozen gold and original pages; run retrieval/grounding ablations; fix verified general causes with before/after regressions. Any new repeat requires an explicit bounded owner exception. Videos remain local and await explicit owner review before deletion.
-
-### VDT-20261127 - Source-proved issue-month scope
-
-- Routing/baseline commit aadf51ac pushed to canonical origin; all6CI jobs SUCCESS. Source-name repair is not a new full-benchmark accuracy measurement.
-- Verified D001 month-scope false rejection in grounding_finalize. One production helper admits only question-repeated issue month/year from a single validated own-issuance citation with a valid complete date; other quantities/roles/owners remain guarded.19 fictional regressions:3FAIL/16PASS before ->19PASS after.38 immutable first-draft replays:onlyD001 retained,37 unchanged,all prompts native-identical,0 provider calls. Full maintained suite3328PASS/38.91s with explicit writable temp; initial default-temp setup errors retained. Wheel/source/UI verificationPASS.
-- Two genuinely new real-web questions remain0PASS/2FAIL, same original UEL/NTU PDFs and unchanged Free Tier router. First stops in context-reference clarification; second has no required discipline-code witness in all8 actual pre-generation chunks or7607-character context. Neither reaches the changed date guard with a supported answer. No question was retried and no new full accuracy is claimed; baseline remains22/100. Saved outputs and exact-target videos/screenshots retained; final video frames visibly include the rendered refusals.
-- [Issue-month repair report](docs/VDT_ISSUE_MONTH_SCOPE_20261127.md). Next: finish offline relevance/citation scoring and ablations; repair verified context/source-routing/retrieval failures with general regressions. Holdout unopened,95% acceptance OPEN. Videos await explicit owner review; none deleted.
-
-- Source-relevance review now covers47/50 ranked answerable turns plus45 verified pre-retrieval exits;32 complete top5 witnesses,3 remaining continuation/plan-scope reviews(D039/D043/D077). StrictRecall5 is bounded32..35/95, not final; known eligible subset18/32 is not completeCGA. Fixed evaluator status propagation so unknown retrieval eligibility cannot produce a VERIFIED overall conditional score:1FAIL/10PASS before ->11PASS after. Production and captured predictions unchanged;0 provider calls in this scoring phase. Grounding repair commitca1423af passed all6CI jobs.
-
-- Completed offline baseline source/citation audit: strict source-factR1/R3/R5=22/95,34/95,35/95;CGA19/35=54.29%;emitted citation precision29/29;complete cited-answer coverage20/95;per-question/sourceR5=43/105. All100 raw finals and frozen gold unchanged. Source-fact recall does not assert complete packed continuation headers. Published compact reviewed CSV, manual judgments and zero-provider scoring CLI;18 scoring controlsPASS and a separate offline process reproduces all metrics. MRR/nDCG/ablations, detailed per-fact review, independent holdout and full post-fix accuracy remainOPEN. Evaluation commitb5fadbfe passed all6CI jobs.
-- Owner waived personal viewing for the two calendar-scope videos, authorizing agent cleanup only after the app works well. Both probesFAIL, so that condition is not met; videos retained. Earlier capture metadata remains historical; current permission receipt is local calendar-scope/video-retention-owner-update.json.
-
-### VDT-20261127 - Local coordinated fields (native verification pending)
-
-- Reproduced same-question pair-reference failure using three fictional field pairs before production edits:3FAIL/6PASS. Added bounded Vietnamese coordination recognition for two distinct explicit fields; pronouns, duplicate/missing/miscounted fields remain guarded. Initial implementation exposed a deictic-field false acceptance; corrected before candidate testing. Focused58PASS; maintained3345PASS/42.02s. Source before copy and XML retained under evaluation/results/vdt-20261127/local-coordinated-fields/. No new code comments or gold/model/provider/index edits.
-- Offline resolver replay:all100 frozen baseline resolutions unchanged; the prior new degree/award question no longer requests clarification. This is not a recovered answer or accuracy point. Both prior probes remain locked; next native check must use a genuinely unasked question, actual app screenshots/video and a newly frozen candidate. Production edit remains uncommitted pending that check.
-
-- Native verification completed:one genuinely new teaching-window questionPASS, complete rank1 source and valid physical5citation,4.737s;both original PDFs byte-verified through web. Actual screenshot and39/39-frame7.781s video include final answer and remain retained. No old question resent; no new full accuracy. Report:docs/VDT_LOCAL_COORDINATED_FIELDS_20261127.md. Prior scoring commit2fa1eea6CI6/6SUCCESS.
-
-### VDT-20261127 - Retrieval diagnosis (no production edit)
-
-- Confirmed saved discipline-code failure has no required field in8native hybrid results or7607-char context. Institution resolver finds no source for the English acronym; indexed source bodies contain no literal acronym, so do not invent owner identity. Production retrieval_query retains the negated course-code output directive. Four read-only BM25 diagnostics:cover field ranks22(both/full),6(one/full),6(both/firstquestion),2(one/firstquestion).0provider/app calls,original index hashes unchanged. These counterfactual BM25 ranks are not native hybrid reproduction or a new accuracy score. Evidence:evaluation/results/vdt-20261127/retrieval-diagnosis/. Next: source-label/institution separation, query-role and owned-field regressions, then exact hybrid replay before a general repair.
-- Query-role regressions created before production edits:2FAIL/5PASS, including safety controls retaining later material constraints, additional questions and literal quoted source text. Baseline service source/hash and before.xml retained in retrieval-diagnosis/. No production fix or new live request yet for this phase. Previous context commitf9301a04CI6/6SUCCESS.
-
-- Query-topic projection implemented in new query_presentation.py and service.py:bounded post-question output directives excluded from search; source constraints/extra questions/quotes/history retained; full directive verified in actual generation prompt. Expanded before3FAIL/11PASS ->final focused46PASS; maintained3360PASS/34.83s;wheelPASS.100saved baseline queries unchanged. New real-web engineer-duration questionPASS, rank1,physical4,3.575s;33/33-frame6.538s actual video includes final and remains local. Original PDFs/model/provider/prompt/index/gold unchanged. Source alias defect remainsOPEN; no new full accuracy. Report:docs/VDT_QUERY_TOPIC_PROJECTION_20261127.md.
-
-### VDT-20261127 - Source-bounded document-owner identity
-
-- Verified missing identity-check activation for curriculum-owner abbreviations. Added an identity-only hint and reuse of the existing printed-candidate verifier/cache; no filename-to-school mapping or prompt/model/provider/gold/index edits. Initial regressions8FAIL/7PASS ->15PASS. Additional coordinated-list controls2FAIL/15PASS ->final17PASS; focused250PASS, maintained3377PASS/38.35s, final wheel build/byte verificationPASS. No new code comments.
-- Zero-provider real-hybrid replay reuses a saved native identity confirmation, holds current query projection fixed and changes the cover-field rank4/twoPDFs ->rank2/onePDF. This is a component comparison, not reproduction of the older pre-projection request, fresh alias judgment, answer recovery or latency comparison. Original input/index hashes unchanged.
-- Initial new PO2 web diagnosticPASS22.300s; final candidate different new PO3 diagnosticPASS22.051s, all five activities, correct physical1-2citation. Separate pins/results; no old question resent and no pooled accuracy. Both show Groq unavailable then Gemini fallback. Actual screenshots/video/trace retained;22s latency does not establish smoothness, so conditional owner-authorized video cleanup was not exercised. Report:docs/VDT_DOCUMENT_OWNER_IDENTITY_20261127.md. Prior query-projection commitbd524632CI6/6SUCCESS.
-- Full post-fix benchmark accuracy, retrieval ablations/MRR/nDCG, lower-case document-owner coverage and independent holdout remainOPEN. Baseline22/100 and95% goal unchanged; next prioritize remaining baseline routing exits, evidence completeness and provider latency using saved traces.
+- [ ] Dùng prompt ngắn tiếng Việt: chỉ dựa evidence hiện tại, nêu rõ năm/ngành/phương thức, đầy đủ điều kiện và đơn vị; trả lời trực tiếp, citation cho fact chính; nếu chưa có hoặc nguồn mâu thuẫn nêu giới hạn, không dự đoán đỗ. Schema response có answer/claims/evidence IDs/status; citation server resolve từ registry, không tin URL/page model tự sinh. Link chính thức và physical page/section kiểm khớp immutable source; không lấy metadata/lexical overlap làm bằng chứng ngữ nghĩa.
+- [ ] Tận dụng `claims.py`, `grounding.py`, `citation_handles.py`, `evidence.py`, `schemas.py`, `abstention.py`. Giữ hard guard chống sai nguồn, sai năm, sai ngành/row, số/ngày/đơn vị, điều kiện/ngưỡng/phủ định. Không yêu cầu hàng chục specialized proof học vụ không liên quan. Nếu validator quá chặt, tái hiện raw draft đúng bị loại, sửa generic constraint và negative controls; không tắt kiểm chứng để tăng answer rate. Nếu thiếu một phần, chỉ cung cấp facts đã chứng minh và ghi phần thiếu; rubric vẫn FAIL nếu thiếu required facts.
+- [ ] Oracle-context diagnostic cô lập trên tối đa 10 dev cases, nếu được phép theo locks và quota: input gold evidence trực tiếp trong harness riêng, không phải app retrieval hoặc cache, ghi rõ diagnostic; nếu không được gọi lại thì dùng saved context/drafts offline hoặc fresh dev subset. So raw vs final, packed vs gold. Không dùng test gold, không ghi oracle score như E2E.
+- [ ] Hội thoại giữ topic/ngành/năm từ user trước trong vài lượt; explicit switch ưu tiên current; không suy luận thông tin từ assistant. Missing/ambiguous target thì hỏi một câu làm rõ, không loop. Test wrong year, same code different year, table swapped row, negation, unsupported number, source injection, fake citation, absent info, simple follow-up/topic change.
+- [ ] Tối đa 1 repair cùng evidence, nếu vẫn fail trả lý do; phân biệt thiếu bằng chứng/ambiguous/conflict/provider unavailable. Giữ timeout/quota/cooldown; fallback ở product profile, không benchmark fixed-primary lẫn provider khác.
+- **Deliverable:** UET prompt/schema/policy, core grounding/context tests, component evidence report ngắn.
+- **Gate:** exact citations/critical negative controls PASS; supported paraphrases không bị từ chối hàng loạt; không thêm rule theo từng câu, không đưa gold vào production. Không còn hard pre-retrieval rejection cho câu rõ trong phạm vi.
+
+### D6 — Product integration và dev quality check (5h)
+
+- [ ] Thực thi UI mapping/design system mục 0 và backend migration mục 2.1. Dùng ảnh mockup để đối chiếu; các nút phải chạy thật. Chốt frontend static build/export từ source UI duy nhất, không duy trì hai bản UI khác nhau.
+
+- [ ] Reuse `web.py`, `api.py`, UI hiện có: title CampusAI — UET Admissions, chat tiếng Việt, năm/coverage date, source links + excerpt + PDF page/HTML section, trạng thái lỗi dễ hiểu, reset chat. Bỏ upload/delete tùy ý khỏi public mode; CLI/offline update corpus. Không thêm auth/database/backend framework mới. Local dev bind localhost; public mode chỉ bật sau D9–D10, secret backend `.env`, không expose logs/key/private state. Source content và user text untrusted; validate URL scheme/domain, escaped output, bounded request/resource usage. Không gửi PII ngoài cần thiết; không thu hồ sơ cá nhân.
+- [ ] Kiểm thực tế end-to-end: mở app, tra ngành/điều kiện/điểm chuẩn/thủ tục, follow-up, absent/outside scope, xem nguồn và năm. Kiểm response JSON/stream nếu giữ cả hai; một path dùng chung. Check cache invalidation sau cập nhật snapshot test, rollback, no source leakage. Không dùng mock đáp án thay demo.
+- [ ] Native dev check trên tối đa 40 lượt còn chưa thử trong 80 dev (preselect nhóm trước chạy). Giữ tất cả lỗi/mẫu số. Không tái gửi 20 baseline đã khóa; chỉ so offline matched retrieval và fresh diagnostic native, ghi rõ cohort khác. Tổng hợp top 2 failure causes; chỉ sửa tối đa 2 lỗi generic, có test trước/sau. Nếu cần, D7 buffer cho tối đa 20 dev còn lại. Không tiếp tục endless bug-fix.
+- **Deliverable:** app UET chạy được, screenshots/video/trace, dev results, list blockers và release candidate proposal.
+- **Gate:** demo các chức năng P0 hoạt động trên actual app; no critical known defect; không gộp dev scores nhiều candidate; latency/availability báo thật. Nếu provider không khả dụng, smoke offline + ghi BLOCKED, không giả live.
+
+### D7 — Buffer, chốt candidate và final test (4h)
+
+- [ ] Buffer chỉ dành cho source gap, regression P0, lỗi lớn nhất đã xác minh hoặc hoàn thành bank. Không feature mới. Nếu vẫn còn vấn đề nghiêm trọng, ghi trạng thái chưa đạt và ưu tiên đúng lỗi thay vì mở thêm hướng. Chỉ làm calculator P1 nếu mọi P0 ready và còn budget; nếu làm, freeze lại trước test.
+- [ ] Chốt duy nhất candidate SHA, source hashes/corpus/index, dependencies, actual model/profile/prompt, context/ranking, no-answer-cache, rubric và test commitment. Kiểm question locks, split và gold isolation. Không thay code/gold trong lúc chạy.
+- [ ] Chạy 40 test turns một lần qua app thật, conversation order thật, không retry collector, log provider/transport failures, missing, all output, ranks, packing, citations, timing. Nếu provider outage, dừng theo quota/circuit policy và giữ denominator/status; chỉ tiếp tục lượt chưa gửi theo protocol khi hợp lệ. Nếu chưa đủ, NOT VERIFIED/NOT MET, không claim score hoàn chỉnh. Không xem test để tuning sau đó rồi gọi test độc lập; phiên tiếp theo phải có test mới.
+- [ ] Chấm từng câu theo required facts và nguồn gốc, giữ sai/partial/GOLD_REVIEW trong mẫu số; báo exact n/N, per-group, critical defects, citation precision & coverage, recall, conditional accuracy, false rejection, errors, p95. Nếu có correction gold thật do nguồn, giữ frozen score và bản correction riêng với lý do, không sửa để đạt target.
+- **Deliverable:** frozen candidate manifest, raw predictions/trace (đã redaction nếu public), `benchmarks/uet/results/final/` + report, video/screenshots local.
+- **Gate:** mục 4.2 được đo đúng; PASS/NOT MET/BLOCKED riêng từng gate, không tiếp tục tuning theo holdout. Không ép 95% nếu 90% và các quality gates đã đạt.
+
+### D8 — QA, documentation, candidate release (4h)
+
+- [ ] Kiểm actual commands với repo: `uv sync --frozen --extra dev --extra feasibility --extra ocr`, `uv run --no-sync python -m pytest -q tests`, secret scan module hiện có (xác minh path), `git diff --check`. Chạy CI core/offline suite, packaging và Docker/Compose smoke, kiểm assets/download/checksums, localhost và setup từ clean checkout. Chỉ report PASS nếu thực chạy; SKIP/BLOCKED có lý do. Nếu legacy test không còn applicable, ghi mapping và giữ các regression cần bảo vệ UET; không xóa test vì đang FAIL. Không yêu cầu Kubernetes; public deployment là milestone D9–D10.
+- [ ] README tiếng Anh gọn: product/scope, architecture, data source/version, setup, demo thật, benchmark n/N và limitations. `docs/UET_DATA.md` hướng dẫn update nguồn/corpus; `docs/UET_MIGRATION.md` chứa decisions/rollback; một quality report tổng hợp, không thêm hàng chục report trùng. Nguồn có giấy phép/quyền tái phân phối thì public theo attribution; nếu không, chỉ công bố manifest/link + ingestion command + dữ liệu được phép. Không public keys, private data, video, user logs.
+- [ ] Demo 3–4 phút từ app thật: tra cứu fact, bảng điểm/điều kiện, follow-up, trường hợp năm chưa công bố/ngoài scope, click citation. Không trình bày recorded demo như live. Theo AGENTS, mỗi live web test/accuracy report giữ video thực và screenshots/trace, video local Git-ignored; hỏi owner đã xem chưa trước khi xóa, không tự xóa trước explicit confirmation.
+- [ ] Commit nhỏ theo milestone bằng Git identity đã cấu hình; origin `https://github.com/trbk07/campusai-university-rag`. Không rewrite history/force-push. Giữ `plan.md` root tracked. Push/release theo quyền owner và quality gate đang có hiệu lực; không giả đạt gate cũ, không tự hạ gate push, báo nếu cần xác nhận đổi policy. Dọn tmp sau kiểm references; giữ audit evidence/question registry/legacy snapshots.
+- **Deliverable:** README, runnable release candidate, CI/packaging/container evidence, demo, one final report và commits. Nếu quality chưa đạt, release status là MVP/experimental hoặc chưa nghiệm thu; không tuyên bố production-ready hoặc VDT pass.
+- **Gate:** local candidate đạt quality/QA ở mục 4; chưa gọi final release nếu chưa có D9–D10. Nếu chưa đạt, ghi NOT MET và không mở public tư vấn thật.
+
+### D9 — Public hosting & deployment (5h)
+
+- [ ] **Preflight ngay D1**: xác minh có tài khoản Vercel Hobby hợp lệ cho portfolio phi thương mại và backend compute đủ RAM/CPU, quyền truy cập VM/DNS/TLS. Không tự mua dịch vụ, nhập thanh toán, vượt quota hoặc dùng runtime Colab/Kaggle như server public. Nếu chưa có host, báo owner sớm; tiếp tục local development. Chi tiết mục 8.
+- [ ] Sau khi quality gate PASS, build static frontend từ `src/campusai/ui` (copy `pages/index.html` thành root `index.html`, copy styles/scripts/features theo `/assets/...` path hiện có; kiểm import paths và static MIME). Chọn `dist/` làm output Vercel; build script reproducible, không hard-code API secret. Test static build local với backend riêng. Config Vercel rewrites `/api/:path*` tới backend HTTPS nếu hoạt động với timeout/stream; nếu không, cấu hình public API base + exact-origin CORS, không dùng cả hai tùy tiện. Không cache query/response ở CDN.
+- [ ] Deploy Docker backend lên VM/host đã xác nhận. Preload BGE-M3, corpus/index và readiness; đo RSS/CPU/cold start, 1 worker, giới hạn concurrent generation/quota. Keep old snapshot rollback. Firewall chỉ mở HTTPS qua reverse proxy có TLS hợp lệ, không expose admin/SSH rộng, API keys env server only. Không expose raw WSGI port. Restart policy/log rotation, health checks; no paid fallback.
+- [ ] Chốt public security checklist mục 8 trước mở endpoint. Chạy browser smoke từ deployed Vercel URL; `/api/meta` hoặc endpoint tương đương trả snapshot đúng, một query thật và source link đúng. Không coi landing page HTTP 200 là chatbot live. Không dùng mock API để qua gate.
+- **Deliverable:** deployment config/repro steps, actual frontend URL + actual backend endpoint (public-safe), readiness/resource report, secret-free deployment evidence.
+- **Gate:** HTTPS frontend + backend reachable, actual inference PASS, quota/auth/isolation/security controls PASS. Nếu account/VM/DNS không có, `BLOCKED_HOSTING`, giữ local candidate, không tạo URL giả. Không tự đổi embedding để vừa host free.
+
+### D10 — Public acceptance & release (4h)
+
+- [ ] Test từ browser/mạng ngoài dev máy: desktop/mobile incognito, 5–8 câu smoke mới đã qua locks (fact/table/condition/follow-up/absent, optional year conflict); kiểm live UI and citation, actual final response, status, latency. Controlled 429/503/timeout tests, request caps, API direct upload/delete deny, XSS/source injection, 2 sessions interleaved không nhiễm history, cross-origin deny, restart/readiness. Không gửi lại 40 test questions tự động; smoke không phải accuracy mới.
+- [ ] Đối chiếu deployed git SHA/image digest/index/model/config với final evaluation candidate. Nếu chỉ static/transport thay đổi, verify same core contract và deployment parity; nếu model/prompt/ranking/corpus/validator đổi, kết quả cũ không đủ chứng minh candidate mới, cần protocol đánh giá mới đã duyệt. Không dùng test cũ để tune.
+- [ ] README đầu trang có link **Live demo** thật, ảnh desktop/mobile thực, source coverage/update date, disclosure independent project, usage limits, architecture/setup, benchmark n/N, source links. Quay demo thật 2–4 phút: welcome, hỏi tuyển sinh, follow-up, citation, thiếu thông tin, lỗi quota nếu test có kiểm soát. Link GitHub Actions/commit/deployed manifest; không đưa raw videos/keys lên Git. Public report `docs/UET_FINAL_REPORT.md` có PASS/NOT MET/BLOCKED, không ghi hosted nếu chỉ local.
+- [ ] Commit/push/tag đúng quyền owner, Git identity và origin. Vercel deploy từ commit/release đã duyệt; giữ preview/staging trước production nếu cần. Kiểm website sau deploy và rollback về image/snapshot trước nếu regression. Nếu hết quota/hosting không ổn, ghi giới hạn và hướng chạy local; không declare production SLA. Chốt release, không mở feature mới.
+- **Deliverable:** website public hoạt động thật, live URL trong README, screenshot/GIF thật, release/tag/CI evidence, one final report.
+- **Gate:** tất cả P0 quality và public security gates PASS, người ngoài mở link hỏi thật được, citations mở đúng nguồn. Nếu không đạt, trạng thái `LOCAL_MVP`/`PUBLIC_PREVIEW`/`BLOCKED` rõ ràng; không gọi DONE.
+
+## 6. Definition of Done / Stop rules
+
+- [ ] P0 scope được công bố rõ; corpus có nguồn, phiên bản, coverage và cập nhật được.
+- [ ] Một luồng mặc định đơn giản, không phụ thuộc đa trường/academic reasoning; các thành phần reuse được kiểm tra, legacy bảo toàn.
+- [ ] Ablation BM25/Dense/Hybrid/(Reranker nếu khả dụng) và evidence packing có kết quả thật; chọn candidate theo dev, không test tuning.
+- [ ] Benchmark UET tách riêng, native final đủ mẫu số, đạt acceptance mục 4, mọi critical facts được kiểm, không fake success.
+- [ ] Public HTTPS web chat hoạt động từ mạng bên ngoài, citation, reset/follow-up, abstention và quota guards PASS; Free Tier, secrets, session/source isolation, CI/QA/packaging/container được xác minh. Link thật nằm trong README và final report.
+- [ ] README/demo/report/commits và link website public có thật; bảo toàn lịch sử, không nói đạt 95% universal.
+
+**Điểm dừng:** tối đa 4 retrieval variants, 2 nhóm cải tiến retrieval/packing, 2 lỗi generic sau dev check, 1 primary model và optional existing reranker. Không tối ưu thêm khi dev không chứng minh giá trị hoặc P0 đã đạt. Không tự bổ sung model, framework, tính năng, test cohort mới vô hạn. Không tăng ngân sách nếu chưa có owner quyết định. Nếu nguồn/quota/tài nguyên không khả dụng, báo blocker và làm phần offline có thể; nếu không đạt metric, giữ candidate tốt nhất, báo remaining gaps, không làm đẹp số liệu hoặc hạ mục tiêu hồi cứu. Final test chỉ mở một lần cho candidate đã freeze; không tune lại trên test cũ.
+
+## 7. Kết quả cuối cần báo cho owner
+
+1. P0 checklist PASS/NOT MET/BLOCKED; tính năng thật sự hỗ trợ và giới hạn.
+2. Reuse/disable/remove matrix thực tế, file/entrypoints thay đổi, rollback point.
+3. Corpus coverage, official links, revisions/hash, nguồn thiếu/xung đột; không claim live cập nhật nếu chỉ snapshot.
+4. Dev ablations, baseline/native diagnostics (không gộp), final metrics n/N, per-group, provider/latency, citation and critical errors.
+5. Core tests, CI, package/container/demo, commits, lệnh chạy, evidence path; ghi chính xác phần nào không thể xác minh.
+6. Backlog tối đa 3 mục thật sự cần thiết; không lập lại mục tiêu universal QA.
+
+**Ưu tiên cuối cùng:** một trợ lý tuyển sinh UET trả lời đa số câu hỏi thực tế đúng và có căn cứ, với hệ thống đủ nhỏ để developer tự hiểu, vận hành và bảo vệ khi phỏng vấn. Chất lượng đầu ra > số lượng kỹ thuật > số lượng tính năng.
+
+
+## 8. Deployment & public safety contract
+
+### 8.1. Hạ tầng tối thiểu
+
+```mermaid
+flowchart LR
+    U[Browser desktop/mobile] --> F[Vercel static UI]
+    F -->|HTTPS API| P[TLS reverse proxy]
+    P --> B[CampusAI WSGI Docker backend]
+    B --> I[Read-only UET BM25 + BGE-M3 index]
+    B --> L[Free-tier LLM API]
+    B --> V[Verified answer + citations]
+    V --> F
+```
+
+Frontend: Vercel Hobby (portfolio phi thương mại, trong terms/limits), build static assets từ repo. Backend: ưu tiên VM Linux đủ RAM cho BGE-M3 + existing reranker nếu đã chọn; model assets BGE-M3 pinned hiện khoảng 2.293 GB trên đĩa, không suy thẳng ra RSS. Không đưa nguyên model/torch vào Vercel functions hoặc Render Free 512MB. OCI Always Free A1 là ứng viên **2 OCPU/12GB tổng** theo tài liệu kiểm 28/11/2026, còn phụ thuộc quota/region/ARM compatibility, không đảm bảo được cấp. Đo thực tế trước commit phương án. Có thể dùng host do owner có quyền và đủ tài nguyên; VPS trả phí chỉ khi owner duyệt chi phí trước. Nếu free hosting không khả dụng, dừng ở blocker có bằng chứng, không mở thêm 1 sprint đổi model/infra. Không dùng tunnel máy cá nhân hoặc notebook như public production mặc định. Không yêu cầu custom domain trả phí; dùng URL Vercel được cấp thật. Backend cần HTTPS hợp lệ (host-provided domain/certificate hoặc domain đã được cấp hợp lệ). Không dựng URL trước khi deploy.
+
+Docs đã tham khảo: [Vercel limits](https://vercel.com/docs/limits), [Vercel rewrites](https://vercel.com/docs/routing/rewrites), [Vercel fair use](https://vercel.com/docs/limits/fair-use-guidelines), [OCI Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), [Render compute plans](https://render.com/docs/compute-plans). Recheck policies trước deployment. Các số quota/giá/cap thay đổi; không cam kết miễn phí vĩnh viễn.
+
+### 8.2. Security & abuse controls — P0, không phải tính năng tùy chọn
+
+| Gate | Test cần có |
+|---|---|
+| Read-only corpus | POST upload, DELETE, index rebuild/admin direct HTTP bị 403/404/405; chỉ serve nguồn public trong manifest, không path traversal/SSRF |
+| Secrets | Keys chỉ backend env; không trong repo, frontend bundle, logs, responses, screenshots; secret scan PASS |
+| Input / rendering | Size/type/length limits, markdown sanitized or escaped, no raw HTML/script, URL allowlist https/http verified official sources; prompt injection từ user/corpus không vượt quyền |
+| Rate & budget | Per-client và global cap, bounded queue/concurrency 1–2 phù hợp actual quota; khởi đầu tối đa 5 query/phút/client và daily budget cấu hình thấp hơn quota thực, không reset quota; 429 + retry-after hợp lệ; trust proxy headers chỉ từ trusted proxy, không dựa vào spoofed X-Forwarded-For |
+| Session isolation | Stateless short user history từ tab/client hoặc per-session state tách biệt; không trả câu trước của session khác; không public trace/feedback logs; clear/reset works |
+| Transport | HTTPS cả frontend/backend, CORS exact origins nếu cross-origin; CSRF protections nếu dùng cookie/state; no wildcard credentials; no CDN cache POST query; timeout/fallback bounded |
+| Resource / lifecycle | 1 model worker; startup readiness false đến khi đủ assets/index, container nonroot/cap drop, health & restart, safe log rotation; no public debug/admin/metrics |
+| Privacy | Không xin CCCD/hồ sơ hoặc lưu conversation dài hạn; notice câu hỏi được gửi LLM provider bên thứ ba; không ghi full personal data vào telemetry. Local eval artifacts có redaction. |
+| Availability | Trả thông báo service busy/quota/offline rõ ràng; không giả answer hoặc source; rollback verified snapshot, UI source links không trỏ local |
+
+CORS alone không bảo vệ API trước abuse; limit backend trực tiếp và proxy. Test độc lập direct API và browser. Public demo giới hạn traffic, không tự nhận production-grade. Nếu không đạt security gate, tắt public inference. Mỗi lần deploy verify health, một live query có nguồn, desktop/mobile, restart/rollback; ghi thời điểm kiểm tra. Không cam kết website 24/7 nếu free host có sleep/reclaim/quota.
+
+### 8.3. Ngân sách và điểm dừng
+
+| Milestone | Giờ dự kiến |
+|---|---:|
+| D1 audit + hosting preflight | 4 |
+| D2 corpus | 5 |
+| D3 benchmark + core RAG | 5 |
+| D4 retrieval | 5 |
+| D5 generation + grounding | 5 |
+| D6 UI + product + dev check | 5 |
+| D7 final evaluation + buffer | 4 |
+| D8 QA + docs | 4 |
+| D9 hosting | 5 |
+| D10 public acceptance | 4 |
+| **Tổng** | **46** |
+
+Đây là ngân sách công sức đề xuất, không phải bảo đảm hoàn thành/đạt 90%. Nếu bank review, quota hoặc hosting chậm, báo blocker và ưu tiên core; chỉ owner quyết định tăng ngân sách. Không đánh đổi chất lượng hoặc an toàn để kịp timeline. Chỉ hoàn thành khi live link thật và các gate bắt buộc có bằng chứng, không tự gọi local release là hoàn thành toàn bộ.
+
+### 8.4. Final public release receipt
+
+```text
+Product: CampusAI — UET Admissions
+Status: NOT RUN (update only from verified evidence)
+Live frontend URL: PENDING_DEPLOYMENT
+Backend readiness URL: PENDING_DEPLOYMENT
+Git SHA / image digest: PENDING
+Corpus snapshot / model / config: PENDING
+Final held-out test n/N + report: PENDING
+Public smoke n/N + timestamp: PENDING
+Security/CI/container checks: PENDING
+Hosting/quotas/limitations: PENDING
+Rollback reference: PENDING
+```
+
+Không điền dữ liệu giả; live URL và actual screenshots trong README chỉ sau khi kiểm chứng. Release receipt là deliverable cuối, không phải kế hoạch làm thêm.
