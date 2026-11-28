@@ -34,6 +34,29 @@ def test_uet_answer_uses_only_selected_evidence_and_preserves_pdf_citation():
     assert result["citations"][0]["page"] == 10
     assert result["citations"][0]["url"] == items[0]["metadata"]["canonical_url"]
     assert answer_uet("Học phí CN2 2026", bm25, dense, selector)["status"] == "insufficient_evidence"
+    assert answer_uet("Học phí CN1 và CN2 2026", bm25, dense, selector)["status"] == "insufficient_evidence"
     assert selector.calls == 1
     with pytest.raises(LLMResponseError, match="Invalid UET evidence selection"):
         answer_uet("Học phí CN1 2026", bm25, dense, Selector([2]))
+
+
+def test_uet_rankers_receive_only_the_requested_programme_candidates():
+    from campusai.retrieval.uet import retrieve_uet
+
+    class RecordingIndex:
+        def __init__(self, items):
+            self.items = items
+
+        def search(self, question, top_k, *, eligible_ids):
+            assert eligible_ids == {"cn1"}
+            return [("cn1", 1.0)]
+
+    items = [
+        {
+            "chunk_id": code.lower(), "content": f"Mã xét tuyển: {code}",
+            "metadata": {"admission_year": 2026, "status": "official", "topic": "cutoff"},
+        }
+        for code in ("CN10", "CN1", "CN11")
+    ]
+    index = RecordingIndex(items)
+    assert retrieve_uet("Điểm chuẩn cn1", index, index, year=2026, topic="cutoff", top_k=1) == [items[1]]

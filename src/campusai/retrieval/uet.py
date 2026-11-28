@@ -1,6 +1,17 @@
 """Retrieve reviewed evidence within the requested admissions season."""
 
+import re
+
 from .fusion import reciprocal_rank_fusion
+
+
+_PROGRAMME_CODE = re.compile(r"\bCN\d+\b", re.IGNORECASE | re.ASCII)
+
+
+def programme_codes(text, topic):
+    if topic not in {"cutoff", "tuition", "entry_threshold"}:
+        return set()
+    return {value.upper() for value in _PROGRAMME_CODE.findall(text)}
 
 
 def retrieve_uet(query, bm25, dense, *, year=None, topic=None, top_k=8):
@@ -18,8 +29,11 @@ def retrieve_uet(query, bm25, dense, *, year=None, topic=None, top_k=8):
     }
     if year is None:
         year = max((item["metadata"]["admission_year"] for item in by_id.values()), default=None)
+    codes = programme_codes(query, topic)
     eligible = {
-        key for key, item in by_id.items() if item["metadata"]["admission_year"] == year
+        key for key, item in by_id.items()
+        if item["metadata"]["admission_year"] == year
+        and (not codes or codes.intersection(programme_codes(item["content"], topic)))
     }
     if not eligible:
         return []

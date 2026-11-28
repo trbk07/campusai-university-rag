@@ -1,10 +1,10 @@
 """Select and present source-bound UET evidence through a structured LLM call."""
 
 import json
-import re
 
 from campusai.llm.client import LLMResponseError
 from campusai.rag.uet_evidence import collect_uet_evidence
+from campusai.retrieval.uet import programme_codes
 
 
 _SELECTION_SCHEMA = {
@@ -13,19 +13,14 @@ _SELECTION_SCHEMA = {
     "required": ["evidence_ids"],
     "additionalProperties": False,
 }
-_PROGRAMME_CODE = re.compile(r"\bCN\d+\b", re.IGNORECASE)
-
-
 def answer_uet(question, bm25, dense, llm, *, selected_year=None):
     scope = collect_uet_evidence(question, bm25, dense, selected_year=selected_year)
     evidence = scope.pop("evidence")
-    codes = {value.upper() for value in _PROGRAMME_CODE.findall(question)}
-    if codes and scope["topic"] in {"cutoff", "tuition", "entry_threshold"}:
-        evidence = [
-            row for row in evidence
-            if codes.intersection(value.upper() for value in _PROGRAMME_CODE.findall(row["content"]))
-        ]
-    if not evidence:
+    topic = scope["topic"]
+    codes = programme_codes(question, topic)
+    if not evidence or not codes.issubset(set().union(
+        *(programme_codes(row["content"], topic) for row in evidence)
+    )):
         return {
             **scope,
             "status": ("clarification" if scope["status"] == "clarification"
@@ -54,6 +49,10 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None):
     if (not isinstance(selected, list) or len(selected) > len(by_id)
             or any(type(identifier) is not int or identifier not in by_id for identifier in selected)):
         raise LLMResponseError("Invalid UET evidence selection")
+    if not codes.issubset(set().union(
+        *(programme_codes(by_id[identifier]["content"], topic) for identifier in selected)
+    )):
+        selected = []
     citations = []
     for identifier in dict.fromkeys(selected):
         row = by_id[identifier]

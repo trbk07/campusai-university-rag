@@ -18,7 +18,7 @@ The initial working-tree baseline passed 3,382 tests with `.venv/Scripts/python.
 
 Offline checks against the 170-record pilot exercised tuition for academic year 2026–2027, 2020 cutoffs, the provisional 2027 HSA outlook, a missing 2027 tuition source and an ambiguous multi-year cutoff request.
 
-`answer_uet` uses the existing structured LLM client to select evidence. The server validates the selection against the request-local IDs, renders the selected excerpts and derives citations from index metadata. Queries with an explicit programme code exclude rows for other codes on cutoff, threshold and tuition topics.
+`answer_uet` uses the existing structured LLM client to select evidence. The server validates the selection against the request-local IDs, renders the selected excerpts and derives citations from index metadata. Explicit programme codes constrain the BM25 and BGE-M3 candidate set for cutoff, threshold and tuition queries before ranking. The answer service requires evidence for every requested code both before calling the provider and after selection. The offline diagnostic retained all 11 top-five evidence hits and the expected insufficient-evidence result. [Programme scope diagnostic](../evaluation/results/uet-pilot/programme-scope-diagnostic.json)
 
 ## Read-only HTTP backend
 
