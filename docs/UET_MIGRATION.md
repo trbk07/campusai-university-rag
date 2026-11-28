@@ -31,3 +31,15 @@ uv run --no-sync python -m scripts.operations.serve_uet data/uet/index-pilot-tui
 Open the loopback URL printed by the command to use the Vietnamese admissions interface. The frontend loads available years from `GET /ready` and submits `question` and optional `admission_year` to `POST /api/query`. Source links use the official host and physical PDF page when available. The adapter also serves `GET /health`, bounds request size and concurrent queries, and maps provider failures to public error codes. Requests to legacy document and metrics routes return 404.
 
 Offline WSGI tests exercised HTML and asset delivery, year metadata, the citation response, request validation and the route allowlist with a test provider. JavaScript syntax was checked with Node.js. Browser behavior, live provider relevance and deployment controls still need verification.
+
+## Private container
+
+The UET Compose file reuses the existing image and starts the read-only application through the container entrypoint. It mounts the verified index and model cache read-only, places provider quota state in a named volume, and publishes port 8000 on host loopback.
+
+```powershell
+docker compose -f compose.uet.yaml up --build
+```
+
+Set `GEMINI_API_KEY` in the environment. If your snapshots are elsewhere, set `CAMPUSAI_UET_INDEX_DIR` and `CAMPUSAI_UET_MODEL_DIR` before running Compose. The model directory must contain the pinned `bge-m3/<revision>` snapshot.
+
+The Compose file was parsed locally and the container application builder returned a successful readiness response using the real 170-record index and verified encoder files. Docker was unavailable on the development machine, so the container build and launch remain unverified. The loopback profile requires separate public hosting and deployment controls for HTTPS.

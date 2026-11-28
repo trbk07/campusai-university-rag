@@ -1,0 +1,37 @@
+name: campusai-uet
+services:
+  app:
+    image: ${CAMPUSAI_IMAGE:-campusai:local}
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY}
+      CAMPUSAI_UET_INDEX: /var/lib/campusai-index
+      CAMPUSAI_MODEL_CACHE: /var/lib/campusai-models
+      CAMPUSAI_STATE_ROOT: /var/lib/campusai
+    volumes:
+      - type: bind
+        source: ${CAMPUSAI_UET_INDEX_DIR:-./data/uet/index-pilot-tuition}
+        target: /var/lib/campusai-index
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${CAMPUSAI_UET_MODEL_DIR:-./models}
+        target: /var/lib/campusai-models
+        read_only: true
+        bind:
+          create_host_path: false
+      - uet-state:/var/lib/campusai
+    read_only: true
+    tmpfs:
+      - /tmp
+    init: true
+    stop_grace_period: 120s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  uet-state:
