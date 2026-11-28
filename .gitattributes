@@ -48,6 +48,7 @@
 /src/campusai/web_documents.py -text whitespace=cr-at-eol
 /src/campusai/ingestion/ocr_tables.py -text whitespace=cr-at-eol
 /configs/local/** -text whitespace=cr-at-eol
+/configs/uet_review/** -text whitespace=cr-at-eol
 /scripts/operations/encoder_assets.py -text whitespace=cr-at-eol
 /scripts/operations/setup_encoder.py -text whitespace=cr-at-eol
 /scripts/operations/local_state.py -text whitespace=cr-at-eol

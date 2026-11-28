@@ -1,11 +1,12 @@
 from hashlib import sha256
+import json
 
 import pytest
 
 pytest.importorskip("bs4")
 
 from campusai.ingestion.uet_html import article_blocks, table_grid
-from scripts.operations.build_uet_index import records
+from scripts.operations.build_uet_index import image_table_records, records
 from scripts.operations.crawl_uet import HSA_OUTLOOK, PORTAL, links_from_html, official_url
 
 
@@ -83,3 +84,35 @@ def test_manifest_projects_reviewed_year_and_rejects_wrong_season(tmp_path):
     assert row["metadata"]["row_index"] == 2
     with pytest.raises(ValueError, match="Reviewed season changed"):
         records([{**source, "year": 2020}], tmp_path)
+
+
+def test_image_table_records_preserve_conditions_and_verify_attachment(tmp_path):
+    page = b"<article>Reviewed cutoff notice</article>"
+    page_hash = sha256(page).hexdigest()
+    (tmp_path / page_hash).write_bytes(page)
+    image = b"official image snapshot"
+    image_hash = sha256(image).hexdigest()
+    attachment = tmp_path / "2020-cutoff-example.jpg"
+    attachment.write_bytes(image)
+    review = tmp_path / "review.json"
+    review.write_text(json.dumps({
+        "admission_year": 2020,
+        "method": "THPT",
+        "status": "official",
+        "canonical_url": f"https://{PORTAL}/notice/",
+        "page_sha256": page_hash,
+        "tables": [{
+            "source_url": f"https://{PORTAL}/example.jpg",
+            "sha256": image_hash,
+            "columns": ["admission_code", "cutoff", "min_english_exam_score"],
+            "rows": [["CN8", "27", "4"]],
+        }],
+    }), encoding="utf-8")
+    review_hash = sha256(review.read_bytes()).hexdigest()
+    row, = image_table_records(review, tmp_path, tmp_path, review_hash)
+    assert "Điểm thi tiếng Anh tối thiểu: 4" in row["content"]
+    assert row["metadata"]["source_sha256"] == image_hash
+    assert row["metadata"]["attachment_url"] == f"https://{PORTAL}/example.jpg"
+    attachment.write_bytes(b"updated image")
+    with pytest.raises(ValueError, match="Image hash mismatch"):
+        image_table_records(review, tmp_path, tmp_path, review_hash)

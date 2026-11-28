@@ -1,0 +1,36 @@
+{
+  "admission_year": 2020,
+  "authority": "VNU-UET",
+  "document_type": "cutoff_notice",
+  "method": "THPT",
+  "status": "official",
+  "canonical_url": "https://uet.vnu.edu.vn/truong-dai-hoc-cong-nghe-cong-bo-diem-chuan-dai-hoc-chinh-quy-nam-2020/",
+  "page_sha256": "726cc468ac4f562300248e7bd68071117d142f285c4110c50a42be83797093a2",
+  "tables": [
+    {
+      "source_url": "https://uet.vnu.edu.vn/wp-content/uploads/2020/10/cats-1.jpg",
+      "sha256": "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4",
+      "columns": ["admission_code", "program_or_group", "cutoff"],
+      "rows": [
+        ["CN1", "Công nghệ thông tin", "28.1"],
+        ["CN2", "Máy tính và Robot", "27.25"],
+        ["CN3", "Vật lý kỹ thuật", "25.1"],
+        ["CN4", "Cơ kỹ thuật", "26.5"],
+        ["CN5", "Công nghệ kỹ thuật xây dựng", "24"],
+        ["CN7", "Công nghệ hàng không vũ trụ", "25.35"],
+        ["CN10", "Công nghệ nông nghiệp", "22.4"],
+        ["CN11", "Kỹ thuật điều khiển và tự động hóa", "27.55"]
+      ]
+    },
+    {
+      "source_url": "https://uet.vnu.edu.vn/wp-content/uploads/2020/10/Dc-1.jpg",
+      "sha256": "ae24e61d9e3fb29480357218e4de3d92f13e16c30ffed0d1a87678db6cf959a4",
+      "columns": ["admission_code", "program_or_group", "cutoff", "score_scale", "min_english_exam_score"],
+      "rows": [
+        ["CN6", "Công nghệ kỹ thuật cơ điện tử (CLC)", "25.7", "30", "4"],
+        ["CN8", "Công nghệ thông tin (CLC)", "27", "30", "4"],
+        ["CN9", "Công nghệ kỹ thuật điện tử - viễn thông (CLC)", "26", "30", "4"]
+      ]
+    }
+  ]
+}

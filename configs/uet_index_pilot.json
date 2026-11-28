@@ -1,5 +1,8 @@
 {
-  "snapshot_id": "uet-index-pilot-historical-20261128",
+  "snapshot_id": "uet-index-pilot-2020-2027",
+  "reviewed_image_tables": [
+    {"file": "2020-cutoff.json", "sha256": "9f374cfa85bd5bcf87f80481e967a5818a19eb2a6f22fbc64ce7558f28106d98"}
+  ],
   "sources": [
     {
       "year": 2021,

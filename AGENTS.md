@@ -6,6 +6,10 @@ must not receive project pushes; its legacy remote is fetch-only.
 
 # Project roadmap
 
+Write repository-facing documentation, reports, release notes, and GitHub
+metadata in English. Preserve original evidence, source text, and Vietnamese
+admissions interface copy where their wording is part of the product or audit.
+
 Keep `plan.md` at the repository root and tracked in Git throughout the project.
 Consult it for the project roadmap and keep references to it current.
 Do not move, rename, delete or exclude it during cleanup or restructuring.

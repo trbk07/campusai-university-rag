@@ -1,4 +1,4 @@
-"""Build an offline UET retrieval snapshot from explicitly reviewed HTML blocks."""
+"""Build a UET retrieval snapshot from reviewed HTML and image tables."""
 
 import argparse
 from hashlib import file_digest, sha256
@@ -12,6 +12,59 @@ from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
 from campusai.retrieval.model_runtime import retrieval_runtime
 from scripts.operations.crawl_uet import official_url
+
+
+IMAGE_COLUMNS = {
+    "admission_code": "Mã xét tuyển",
+    "program_or_group": "Ngành/nhóm ngành",
+    "cutoff": "Điểm trúng tuyển",
+    "score_scale": "Thang điểm",
+    "min_english_exam_score": "Điểm thi tiếng Anh tối thiểu",
+}
+
+
+def image_table_records(review_path, attachment_dir, raw_dir, expected_hash):
+    review_raw = review_path.read_bytes()
+    if sha256(review_raw).hexdigest() != expected_hash:
+        raise ValueError("Reviewed transcription hash mismatch")
+    source = json.loads(review_raw)
+    url = source["canonical_url"]
+    page_hash = source["page_sha256"]
+    if not official_url(url) or not re.fullmatch(r"[a-f0-9]{64}", page_hash):
+        raise ValueError("Invalid image table provenance")
+    if sha256((raw_dir / page_hash).read_bytes()).hexdigest() != page_hash:
+        raise ValueError("Image table announcement hash mismatch")
+    result = []
+    for table in source["tables"]:
+        image_url = table["source_url"]
+        if not official_url(image_url):
+            raise ValueError("Invalid image source URL")
+        filename = image_url.rsplit("/", 1)[-1]
+        image_hash = table["sha256"]
+        if sha256((attachment_dir / f"{source['admission_year']}-cutoff-{filename}").read_bytes()).hexdigest() != image_hash:
+            raise ValueError(f"Image hash mismatch for {image_url}")
+        headers = [IMAGE_COLUMNS[key] for key in table["columns"]]
+        for row_number, row in enumerate(table["rows"], start=1):
+            fields = " | ".join(f"{label}: {value}" for label, value in zip(headers, row, strict=True))
+            result.append({
+                "chunk_id": f"{image_hash}:{source['admission_year']}:{row_number}",
+                "doc_id": page_hash,
+                "content": f"Phương thức: {source['method']} | {fields}",
+                "content_type": "table_row",
+                "heading_path": [f"Điểm chuẩn UET năm {source['admission_year']}"],
+                "metadata": {
+                    "canonical_url": url,
+                    "attachment_url": image_url,
+                    "source_sha256": image_hash,
+                    "announcement_sha256": page_hash,
+                    "review_sha256": expected_hash,
+                    "admission_year": source["admission_year"],
+                    "status": source["status"],
+                    "topic": "cutoff",
+                    "row_index": row_number,
+                },
+            })
+    return result
 
 
 def records(sources, raw_dir):
@@ -84,10 +137,18 @@ def main():
     parser.add_argument("raw_dir", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--review-dir", type=Path, default=Path("configs/uet_review"))
+    parser.add_argument("--attachments-dir", type=Path, default=Path("data/uet/raw"))
     parser.add_argument("--model-manifest", type=Path, default=Path("configs/local/dense-manifest.json"))
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     items = records(manifest["sources"], args.raw_dir)
+    for review in manifest.get("reviewed_image_tables", []):
+        items.extend(image_table_records(
+            args.review_dir / review["file"], args.attachments_dir, args.raw_dir, review["sha256"]
+        ))
+    if len({item["chunk_id"] for item in items}) != len(items):
+        raise ValueError("Duplicate evidence IDs")
     model_raw = args.model_manifest.read_bytes()
     model = json.loads(model_raw)
     for filename, digest in model["files"].items():
