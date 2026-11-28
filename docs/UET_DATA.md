@@ -39,3 +39,13 @@ Snapshot ngày 28/11/2026 có 711 URL trong nhật ký sau hai lượt thu thậ
 - Đã đối chiếu trực tiếp 11 dòng trong [ảnh bảng thứ nhất](https://uet.vnu.edu.vn/wp-content/uploads/2020/10/cats-1.jpg) và [ảnh bảng chương trình chất lượng cao](https://uet.vnu.edu.vn/wp-content/uploads/2020/10/Dc-1.jpg). Dữ liệu đã chép và băm nguồn nằm trong `data/uet/review/2020-cutoff.json`, gồm mã nhóm ngành, điểm và điều kiện tiếng Anh khi được nêu.
 - Bảng 2 trong đề án 2022 có 17 cột sau khi mở rộng ô gộp. Đã kiểm riêng tiêu đề cột THPT của năm 2020 và 2021 cùng dòng CN1. SHA-256 của bản HTML là `d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe`.
 - Bản gốc bài ĐHQGHN về định hướng HSA 2027 đã lưu với SHA-256 `adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687`. Tóm tắt đã kiểm tra và trạng thái dự kiến nằm trong `data/uet/review/2027-hsa-outlook.json`. Nguồn này chỉ hỗ trợ nội dung về kỳ thi HSA dự kiến.
+
+## Chỉ mục thử nghiệm
+
+`configs/uet_index_pilot.json` chọn hai bảng điểm chuẩn 2025–2026 và hai đoạn về định hướng HSA 2027 theo URL, mã băm bản gốc và vị trí trong tài liệu. Chỉ mục thử nghiệm có 42 bản ghi và vector BGE-M3 1.024 chiều. Mã băm corpus là `3fb48c9d89c12c0be819f76b263b1ce75c2a4e1f6475a029f8a4875b1c603e1c`.
+
+```powershell
+uv run --extra crawl --extra feasibility python -m scripts.operations.build_uet_index configs/uet_index_pilot.json data/uet/crawl-20261128/raw data/uet/index-pilot --model models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181
+```
+
+Kiểm tra offline trên chỉ mục thật đã tìm được CN4 trong top 3 cho cả hai năm được hỏi, mỗi lượt chỉ trả nguồn của năm đó. Bộ lọc 2027 trả hai đoạn cho chủ đề HSA và không trả dữ liệu cho chủ đề điểm chuẩn. Chỉ mục này mới phục vụ kiểm tra đường lập chỉ mục và truy xuất, chưa bao phủ kho dữ liệu phát hành.

@@ -1,0 +1,29 @@
+{
+  "snapshot_id": "uet-index-pilot-20261128",
+  "sources": [
+    {
+      "year": 2025,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2025/",
+      "sha256": "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061",
+      "blocks": [{"index": 0, "columns": ["STT", "Mã xét tuyển", "Ngành đào tạo", "Điểm trúng tuyển"]}]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+      "sha256": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487",
+      "blocks": [{"index": 0, "columns": ["Nhóm ngành", "Mã ngành", "Ngành đào tạo", "Mã xét tuyển", "Điểm trúng tuyển", "Tiêu chí phụ"]}]
+    },
+    {
+      "year": 2027,
+      "status": "provisional",
+      "topic": "hsa_exam",
+      "url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+      "sha256": "adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687",
+      "blocks": [{"index": 3, "expected_text": "Đối với HSA năm 2027,"}, {"index": 43, "expected_text": "Hướng tới năm 2027,"}]
+    }
+  ]
+}
