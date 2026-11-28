@@ -1,9 +1,41 @@
 {
-  "snapshot_id": "uet-index-pilot-2020-2027",
+  "snapshot_id": "uet-index-pilot-2020-2027-procedures",
   "reviewed_image_tables": [
     {"file": "2020-cutoff.json", "sha256": "9f374cfa85bd5bcf87f80481e967a5818a19eb2a6f22fbc64ce7558f28106d98"}
   ],
   "sources": [
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "enrolment",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/huong-dan-nhap-hoc-va-nop-minh-chung-xet-tuyen-dhcq-nam-2026/",
+      "sha256": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273",
+      "blocks": [
+        {"index": 4, "expected_text": "Thí sinh nộp Online tại Website Studenthub"},
+        {"index": 7, "columns": ["TT", "Phương thức trúng tuyển", "Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến"]}
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "applications",
+      "url": "https://uet.vnu.edu.vn/mo-cong-dang-ky-ho-so-xet-tuyen-dai-hoc-chinh-quy-nam-2026/",
+      "sha256": "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991",
+      "blocks": [
+        {"index": 1, "expected_text": "Địa chỉ đăng ký:"}
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "entry_threshold",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+      "sha256": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef",
+      "blocks": [
+        {"index": 13, "expected_text": "Ngưỡng bảo đảm chất lượng đầu vào"},
+        {"index": 14, "columns": ["TT", "Mã xét tuyển", "Tên ngành", "Ngưỡng đầu vào"]}
+      ]
+    },
     {
       "year": 2021,
       "status": "official",

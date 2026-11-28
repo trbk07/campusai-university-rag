@@ -37,7 +37,11 @@ The 28 November 2026 snapshot records 711 URLs across two crawl passes. It conta
 The pinned manifest selects cutoff evidence for 2020–2026 and two excerpts on the provisional 2027 HSA outlook. It identifies reviewed HTML locations and image-table transcriptions. The 2021 records project the national high school exam column from Table 2 of the 2022 plan. The CN1 record contains the 2021 cutoff of 28.75.
 
 ```powershell
-uv run --extra crawl --extra feasibility python -m scripts.operations.build_uet_index configs/uet_index_pilot.json data/uet/crawl-20261128/raw data/uet/index-pilot-2020-2027 --model models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181
+uv run --extra crawl --extra feasibility python -m scripts.operations.build_uet_index configs/uet_index_pilot.json data/uet/crawl-20261128/raw data/uet/index-pilot-procedures --model models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181
 ```
 
-The local build produced 123 records and 1,024-dimensional BGE-M3 vectors. Its corpus hash is `7c98cb52ec9dd11091c985094a4f7c0138bcf2ea73e9d5501d9b364ca4085ec7`. The 2020 CN8 record retains the minimum English exam score of 4 and cites the original image. Earlier offline checks found CN4 in the top three for 2025 and 2026, each within the requested year. Provisional 2027 evidence is eligible only for HSA. The release corpus still needs reviewed coverage for programmes, methods, fees and procedures.
+The local build produced 150 records and 1,024-dimensional BGE-M3 vectors. Its corpus hash is `98ea4d1d2e9fec76926013ff1e377269c341998cca0da4136dcb9bedb18d483a`. The pilot includes 121 cutoff records, 21 entry-threshold records, five enrolment records, one application record and two provisional HSA records. The 2020 CN8 record retains the minimum English exam score of 4 and cites the original image.
+
+Offline checks with the pinned model retrieved the 2026 CN4 entry threshold, the Studenthub submission deadline and the UET application portal within the top three for their respective topics. The 2027 threshold query returned no records. Provisional 2027 evidence is eligible only for the HSA topic.
+
+The application announcement gives two different closing years in its body. The index includes only the portal address, pending independent confirmation of the deadline. The release corpus still needs broader reviewed coverage for programmes, admissions methods, tuition and procedures. [University announcement](https://uet.vnu.edu.vn/mo-cong-dang-ky-ho-so-xet-tuyen-dai-hoc-chinh-quy-nam-2026/) · [Admissions portal announcement](https://tuyensinh.uet.vnu.edu.vn/ket-qua-xet-tuyen/dang-ky-xet-tuyen/thong-bao-thoi-gian-mo-cong-dang-ky-ho-so-xet-tuyen-dhcq-nam-2026/)
