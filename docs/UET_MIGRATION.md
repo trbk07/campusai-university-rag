@@ -16,4 +16,6 @@ The initial working-tree baseline passed 3,382 tests with `.venv/Scripts/python.
 
 `collect_uet_evidence` resolves the admissions year and topic before invoking BM25 and BGE-M3. A year in the question takes precedence over the UI selection. Tuition requests for an academic year such as 2026–2027 use its starting admissions year. Multiple independent years or ambiguous topics return a clarification status. The HSA outlook requires an explicit exam topic and 2027 scope.
 
-Offline checks against the 170-record pilot exercised tuition for academic year 2026–2027, 2020 cutoffs, the provisional 2027 HSA outlook, a missing 2027 tuition source and an ambiguous multi-year cutoff request. The evidence layer is ready for integration into the UET request path. The current web runtime still uses the legacy answer service.
+Offline checks against the 170-record pilot exercised tuition for academic year 2026–2027, 2020 cutoffs, the provisional 2027 HSA outlook, a missing 2027 tuition source and an ambiguous multi-year cutoff request.
+
+`answer_uet` uses the existing structured LLM client to select evidence. The server validates the selection against the request-local IDs, renders the selected excerpts and derives citations from index metadata. Queries with an explicit programme code exclude rows for other codes on cutoff, threshold and tuition topics. The offline test exercises source binding, physical PDF pages, missing evidence and invalid selections using a test double. Live provider relevance, answer quality and integration into the web runtime remain unverified.
