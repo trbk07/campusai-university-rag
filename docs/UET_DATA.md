@@ -31,9 +31,11 @@ Tên website hiển thị năm 2026 cả trên một số bài cũ. Xác định
 
 ## Kiểm tra bản gốc và trích xuất ban đầu
 
+Snapshot ngày 28/11/2026 có 711 URL trong nhật ký sau hai lượt thu thập. Có 702 phản hồi lưu được gồm 492 HTML, 34 PDF, 2 Word và 174 ảnh. 9 URL trả 404. SHA-256 của nhật ký `data/uet/crawl-20261128/crawl.jsonl` là `cebd9226b117f80f4cce38a017dc8f9f9dc13ef098e94787c872351ec0522aa3`. Số lượng này phản ánh lượt thu thập; coverage tuyển sinh cần được xét riêng theo năm, chủ đề và chất lượng trích xuất.
+
 - Quyết định 659/QĐ-ĐHCN có 11 trang vật lý. Cả 11 trang đọc được chữ gốc; bảng học phí ở trang 10–11 cần đối chiếu các ô gộp theo bố cục PDF. SHA-256 `f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b`.
 - Bảng HTML điểm trúng tuyển 2026 có 20 dòng chương trình và sáu cột. Bộ đọc giữ nhóm ngành gộp ba dòng và các ghi chú về tiêu chí phụ. Đã đối chiếu vị trí mã CN4 và giá trị 26,13 sau khi mở rộng ô gộp. SHA-256 `3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487`.
 - Đề án 2020 và thông báo điểm chuẩn 2020 đã có bản HTML gốc trong snapshot. Thông báo điểm chuẩn nhúng bảng dưới dạng ảnh. SHA-256 của đề án là `6b4cbe5f322d4d310820fb6eab9c86afbe58e41fe8943181d18f06868156eaa7`; của thông báo điểm chuẩn là `726cc468ac4f562300248e7bd68071117d142f285c4110c50a42be83797093a2`.
 - Đã đối chiếu trực tiếp 11 dòng trong [ảnh bảng thứ nhất](https://uet.vnu.edu.vn/wp-content/uploads/2020/10/cats-1.jpg) và [ảnh bảng chương trình chất lượng cao](https://uet.vnu.edu.vn/wp-content/uploads/2020/10/Dc-1.jpg). Dữ liệu đã chép và băm nguồn nằm trong `data/uet/review/2020-cutoff.json`, gồm mã nhóm ngành, điểm và điều kiện tiếng Anh khi được nêu.
 - Bảng 2 trong đề án 2022 có 17 cột sau khi mở rộng ô gộp. Đã kiểm riêng tiêu đề cột THPT của năm 2020 và 2021 cùng dòng CN1. SHA-256 của bản HTML là `d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe`.
-- Bản gốc bài ĐHQGHN về định hướng HSA 2027 đã lưu với SHA-256 `adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687`. Nguồn này chỉ hỗ trợ nội dung về kỳ thi HSA dự kiến.
+- Bản gốc bài ĐHQGHN về định hướng HSA 2027 đã lưu với SHA-256 `adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687`. Tóm tắt đã kiểm tra và trạng thái dự kiến nằm trong `data/uet/review/2027-hsa-outlook.json`. Nguồn này chỉ hỗ trợ nội dung về kỳ thi HSA dự kiến.
