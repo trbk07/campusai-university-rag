@@ -23,7 +23,7 @@ def test_uet_http_serves_citations_and_exposes_no_upload_route():
     dense.build(items, corpus_id="test-uet")
     app = make_uet_wsgi_app(BM25Index(items), dense, Selector())
 
-    def request(method, path, payload=None):
+    def request(method, path, payload=None, *, decode=True):
         body = json.dumps(payload).encode() if payload is not None else b""
         environ = {}
         setup_testing_defaults(environ)
@@ -33,9 +33,14 @@ def test_uet_http_serves_citations_and_exposes_no_upload_route():
         })
         statuses = []
         response = app(environ, lambda status, headers: statuses.append(int(status.split()[0])))
-        return statuses[0], json.loads(b"".join(response))
+        response_body = b"".join(response)
+        return statuses[0], json.loads(response_body) if decode else response_body
 
     assert request("GET", "/ready")[1]["snapshot"] == "test-uet"
+    assert request("GET", "/ready")[1]["years"] == [2026]
+    assert b"/uet-assets/admissions.js" in request("GET", "/", decode=False)[1]
+    assert request("GET", "/uet-assets/admissions.js", decode=False)[0] == 200
+    assert request("GET", "/uet-assets/admissions.css", decode=False)[0] == 200
     status, body = request("POST", "/api/query", {"question": "Học phí CN1 2026"})
     assert status == 200 and body["status"] == "answered" and body["citations"][0]["page"] == 10
     assert request("POST", "/api/query", {"question": "Học phí", "admission_year": True})[0] == 400

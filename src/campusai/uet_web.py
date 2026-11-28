@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from .llm.client import LLMError, LLMRateLimitError
 from .rag.uet_answer import answer_uet
-from .web import _json_response, _read
+from .web import STATIC, _bytes_response, _json_response, _read
 from .web_documents import WebError
 
 
@@ -16,6 +16,14 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
         raise ValueError("UET indexes must contain the same nonempty corpus")
     slots = BoundedSemaphore(max_concurrent_queries)
     snapshot = dense.manifest["corpus_id"]
+    years = {row["metadata"]["admission_year"] for row in dense.items}
+    official_years = {row["metadata"]["admission_year"] for row in dense.items
+                      if row["metadata"]["status"] == "official"}
+    assets = {
+        "/": ("pages/admissions.html", "text/html"),
+        "/uet-assets/admissions.css": ("styles/admissions.css", "text/css"),
+        "/uet-assets/admissions.js": ("scripts/admissions.js", "text/javascript"),
+    }
 
     def dispatch(environ, start_response):
         route = (environ.get("REQUEST_METHOD"), environ.get("PATH_INFO"))
@@ -24,10 +32,14 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
         def respond(body, status=200):
             return _json_response({**body, "request_id": request_id}, start_response, status)
 
+        if route[0] == "GET" and route[1] in assets:
+            path, content_type = assets[route[1]]
+            return _bytes_response((STATIC / path).read_bytes(), start_response, content_type + "; charset=utf-8")
         if route == ("GET", "/health"):
             return respond({"status": "ok"})
         if route == ("GET", "/ready"):
-            return respond({"status": "ready", "snapshot": snapshot})
+            return respond({"status": "ready", "snapshot": snapshot, "years": sorted(years, reverse=True),
+                            "provisional_years": sorted(years - official_years)})
         if route != ("POST", "/api/query"):
             return respond({"error": "not_found"}, 404)
         origin = environ.get("HTTP_ORIGIN")

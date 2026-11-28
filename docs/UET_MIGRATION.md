@@ -28,6 +28,6 @@ With the pinned encoder, a built UET index and the existing free-tier provider c
 uv run --no-sync python -m scripts.operations.serve_uet data/uet/index-pilot-tuition
 ```
 
-It exposes `GET /health`, `GET /ready` and `POST /api/query`. The query body accepts `question` and optional `admission_year`. The adapter bounds request size and concurrent queries and maps provider failures to public error codes. Requests to legacy document and metrics routes return 404.
+Open the loopback URL printed by the command to use the Vietnamese admissions interface. The frontend loads available years from `GET /ready` and submits `question` and optional `admission_year` to `POST /api/query`. Source links use the official host and physical PDF page when available. The adapter also serves `GET /health`, bounds request size and concurrent queries, and maps provider failures to public error codes. Requests to legacy document and metrics routes return 404.
 
-Offline WSGI tests exercised the citation response, request validation and route allowlist with a test provider. The command is a loopback backend. The UET frontend, live provider relevance and deployment controls still need verification.
+Offline WSGI tests exercised HTML and asset delivery, year metadata, the citation response, request validation and the route allowlist with a test provider. JavaScript syntax was checked with Node.js. Browser behavior, live provider relevance and deployment controls still need verification.

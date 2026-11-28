@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusAI — UET Admissions</title>
+  <link rel="stylesheet" href="/uet-assets/admissions.css">
+  <script defer src="/uet-assets/admissions.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div><div class="brand">CampusAI</div><div class="brand-sub">UET Admissions</div></div>
+    <button class="new" id="new-chat" type="button">＋ Cuộc trò chuyện mới</button>
+    <nav class="nav" aria-label="Chủ đề tuyển sinh">
+      <button type="button" data-question="UET đào tạo những ngành nào?">Ngành đào tạo</button>
+      <button type="button" data-question="UET có những phương thức xét tuyển nào?">Phương thức xét tuyển</button>
+      <button type="button" data-question="Điểm chuẩn ngành ">Điểm chuẩn</button>
+      <button type="button" data-question="Học phí ngành ">Học phí</button>
+      <button type="button" data-question="Cần nộp minh chứng gì khi nhập học?">Hồ sơ nhập học</button>
+      <a href="https://tuyensinh.uet.vnu.edu.vn/">Cổng tuyển sinh UET ↗</a>
+    </nav>
+    <footer><strong>Dự án sinh viên độc lập</strong>Thông tin dùng để tham khảo.</footer>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div class="top-title"><button class="mobile-menu" id="menu" type="button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">☰</button>UET Admissions</div>
+      <select class="year" id="year" aria-label="Năm tuyển sinh"><option value="">Năm có dữ liệu mới nhất</option></select>
+    </header>
+    <section class="center" id="chat" aria-label="Cuộc trò chuyện">
+      <div class="welcome" id="welcome">
+        <div class="hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM6 10v7c4 3 8 3 12 0v-7M22 8v8"/></svg></div>
+        <h1>Chào mừng bạn đến với <span>CampusAI</span></h1>
+        <p class="desc">Tra cứu thông tin tuyển sinh đại học Trường Đại học Công nghệ, ĐHQGHN, với nguồn tham khảo có thể kiểm chứng.</p>
+        <p class="suggest-title">Bắt đầu với một câu hỏi</p>
+        <div class="tiles">
+          <button class="tile" type="button" data-question="UET đào tạo những ngành nào?"><b>UET đào tạo những ngành nào?</b><span class="arrow" aria-hidden="true">›</span></button>
+          <button class="tile" type="button" data-question="Điểm chuẩn ngành "><b>Tra cứu điểm chuẩn</b><span class="arrow" aria-hidden="true">›</span></button>
+          <button class="tile" type="button" data-question="Học phí ngành "><b>Học phí của UET là bao nhiêu?</b><span class="arrow" aria-hidden="true">›</span></button>
+          <button class="tile" type="button" data-question="UET có những phương thức xét tuyển nào?"><b>Phương thức xét tuyển</b><span class="arrow" aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <div class="conversation" id="conversation" aria-live="polite" hidden></div>
+    </section>
+    <div class="bottom">
+      <form class="composer" id="composer">
+        <input id="question" aria-label="Câu hỏi tuyển sinh" maxlength="1500" placeholder="Hỏi về tuyển sinh UET..." required>
+        <button class="send" id="send" type="submit" aria-label="Gửi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+      </form>
+      <div class="fine">Hãy kiểm tra thông báo tuyển sinh chính thức trước khi đăng ký.</div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
