@@ -37,10 +37,12 @@ The 28 November 2026 snapshot records 711 URLs across two crawl passes. It conta
 The pinned manifest selects cutoff evidence for 2020–2026 and two excerpts on the provisional 2027 HSA outlook. It identifies reviewed HTML locations and image-table transcriptions. The 2021 records project the national high school exam column from Table 2 of the 2022 plan. The CN1 record contains the 2021 cutoff of 28.75.
 
 ```powershell
-uv run --extra crawl --extra feasibility python -m scripts.operations.build_uet_index configs/uet_index_pilot.json data/uet/crawl-20261128/raw data/uet/index-pilot-tuition --model models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181
+uv run --extra crawl --extra feasibility python -m scripts.operations.build_uet_index configs/uet_index_pilot.json data/uet/crawl-20261128/raw data/uet/index-pilot-admissions --model models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181
 ```
 
-The local build produced 170 records and 1,024-dimensional BGE-M3 vectors. Its corpus hash is `66e1c73df2ba0d973e7fe4f7ece7b3ca4ac5c207e354c84f01e3ebd2dc7d88f2`. The pilot includes 121 cutoff records, 21 entry-threshold records, 20 tuition records, five enrolment records, one application record and two provisional HSA records. The 2020 CN8 record retains the minimum English exam score of 4 and cites the original image.
+The local build produced 193 records and 1,024-dimensional BGE-M3 vectors. Its corpus hash is `bb5def7ce58d263ac976565305f93e9769085f7b0f6fd5395ca2b88b52c581a3`. The pilot includes 121 cutoff records, 21 entry-threshold records, 20 tuition records, 20 programme quota records, three admissions-method excerpts, five enrolment records, one application record and two provisional HSA records. The 2020 CN8 record retains the minimum English exam score of 4 and cites the original image.
+
+The programme rows on pages 5–6 of Decision 659/QĐ-ĐHCN sum to 4,020 places. The methods overview, HSA conditions and SAT conditions retain their respective physical pages. Offline retrieval found the CN12 quota of 320 and the HSA eligibility excerpt within the top five for their respective topics. Subject combinations and certificate conversion tables still require review and indexing.
 
 Offline checks with the pinned model retrieved the 2026 CN4 entry threshold, the Studenthub submission deadline and the UET application portal within the top three for their respective topics. The 2027 threshold query returned no records. Provisional 2027 evidence is eligible only for the HSA topic.
 

@@ -25,6 +25,67 @@ IMAGE_COLUMNS = {
 }
 
 
+def admissions_records(source, attachments_dir):
+    path = attachments_dir / source["file"]
+    digest = source["sha256"]
+    if not official_url(source["url"]) or sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError("Admissions PDF provenance mismatch")
+    items = []
+
+    def append(page, topic, label, content, row=None):
+        items.append({
+            "chunk_id": f"{digest}:{topic}:{page}:{label}:{row}",
+            "doc_id": digest,
+            "page": page,
+            "content_type": "table_row" if row is not None else "text",
+            "heading_path": [label],
+            "content": content,
+            "metadata": {
+                "canonical_url": source["url"],
+                "source_sha256": digest,
+                "admission_year": source["year"],
+                "status": "official",
+                "topic": topic,
+                "row_index": row,
+            },
+        })
+
+    with pdfplumber.open(path) as pdf:
+        total = 0
+        programme_count = 0
+        for page in source["programme_pages"]:
+            headers = ["TT", "Mã xét tuyển", "Tên ngành xét tuyển", "Mã ngành1",
+                       "Tên nhóm ngành2", "Số lượng tuyển sinh", "Phương thức tuyển sinh"]
+            table, = [
+                table for table in pdf.pages[page - 1].extract_tables()
+                if [" ".join((cell or "").split()) for cell in table[0]] == headers
+            ]
+            for ordinal, code, programme, major, group, places, _ in table[1:]:
+                programme_count += 1
+                if int(ordinal.rstrip(".")) != programme_count or not re.fullmatch(r"CN\d+", code):
+                    raise ValueError(f"Programme layout changed on page {page}")
+                total += int(places)
+                append(page, "programmes", "4. Số lượng tuyển sinh", " | ".join((
+                    f"Mã xét tuyển: {code}",
+                    f"Tên ngành xét tuyển: {' '.join(programme.split())}",
+                    f"Mã ngành: {major}",
+                    f"Nhóm ngành: {' '.join(group.split())}",
+                    f"Số lượng tuyển sinh: {places}",
+                )), programme_count)
+        if (programme_count, total) != (source["programme_count"], source["total_places"]):
+            raise ValueError("Admissions programme totals changed")
+        for section in source["methods"]:
+            page = section["page"]
+            text = " ".join(pdf.pages[page - 1].extract_text().split())
+            start, end = section["start"], section["end"]
+            _, separator, remainder = text.partition(start)
+            excerpt, closing, _ = remainder.partition(end)
+            if not separator or not closing or not excerpt.strip():
+                raise ValueError(f"Admissions method boundary changed on page {page}")
+            append(page, "methods", start, (start + excerpt).strip())
+    return items
+
+
 def tuition_records(source, attachments_dir):
     path = attachments_dir / source["file"]
     url = source["url"]
@@ -197,6 +258,8 @@ def main():
         ))
     for source in manifest.get("reviewed_tuition_tables", []):
         items.extend(tuition_records(source, args.attachments_dir))
+    for source in manifest.get("reviewed_admissions_pdfs", []):
+        items.extend(admissions_records(source, args.attachments_dir))
     if len({item["chunk_id"] for item in items}) != len(items):
         raise ValueError("Duplicate evidence IDs")
     model_raw = args.model_manifest.read_bytes()

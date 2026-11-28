@@ -6,7 +6,7 @@ CampusAI is an independent student project building a Vietnamese-language assist
 
 ## Project status
 
-The target corpus covers programmes, cutoffs, admissions methods, tuition and enrolment procedures for the 2020–2026 admissions cycles, plus verified provisional information for 2027. The offline retrieval pilot covers cutoffs for 2020–2026, selected 2026 application and enrolment procedures, 2026 entry thresholds, academic year 2026–2027 tuition and the provisional 2027 HSA outlook. The public demo and acceptance evaluation are in progress. The image shows the planned interface. [Data report](docs/UET_DATA.md) · [Roadmap](plan.md)
+The target corpus covers programmes, cutoffs, admissions methods, tuition and enrolment procedures for the 2020–2026 admissions cycles, plus verified provisional information for 2027. The offline retrieval pilot covers cutoffs for 2020–2026, 2026 programmes and quotas, selected 2026 admissions methods and procedures, 2026 entry thresholds, academic year 2026–2027 tuition and the provisional 2027 HSA outlook. The public demo and acceptance evaluation are in progress. The image shows the design reference. [Data report](docs/UET_DATA.md) · [Roadmap](plan.md)
 
 ![Desktop design for CampusAI UET](docs/design/desktop-welcome.png)
 
