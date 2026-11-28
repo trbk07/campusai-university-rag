@@ -73,7 +73,22 @@ jobs:
       - name: Build wheel and source distribution
         run: uv build --out-dir dist
       - name: Verify bundled web assets
-        run: uv run --no-project --python 3.14 python -c "import glob,zipfile; z=zipfile.ZipFile(glob.glob('dist/*.whl')[0]); assert 'campusai/ui/pages/index.html' in z.namelist(); assert 'campusai/ui/features/chat.js' in z.namelist()"
+        run: |
+          uv run --no-project --python 3.14 python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          expected = {
+              "ui/pages/index.html",
+              "ui/features/chat.js",
+              "ui/pages/admissions.html",
+              "ui/scripts/admissions.js",
+              "ui/styles/admissions.css",
+          }
+          with ZipFile(next(Path("dist").glob("*.whl"))) as wheel:
+              missing = {f"campusai/{asset}" for asset in expected} - set(wheel.namelist())
+          assert not missing, sorted(missing)
+          PY
       - name: Build immutable local source bundle
         run: uv run --no-project --python 3.14 python -m scripts.release.package_local --commit "${{ github.sha }}" --output dist/campusai-local-source.zip
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
@@ -104,4 +119,39 @@ jobs:
       - name: Check private deployment configuration
         env:
           GEMINI_API_KEY: config-check-only
-        run: docker compose config --quiet
+        run: |
+          docker compose config --quiet
+          docker compose -f compose.uet.yaml config --quiet
+      - name: Verify read-only UET serving code in the image
+        run: |
+          docker run --rm -i --network none --read-only --entrypoint /app/.venv/bin/python campusai:ci - <<'PY'
+          import json
+          from wsgiref.util import setup_testing_defaults
+
+          from campusai.retrieval.bm25_index import BM25Index
+          from campusai.retrieval.dense_index import DenseIndex
+          from campusai.uet_web import make_uet_wsgi_app
+
+          items = [{
+              "chunk_id": "ci-fixture",
+              "content": "Offline container fixture",
+              "metadata": {"admission_year": 2026, "status": "official"},
+          }]
+          dense = DenseIndex()
+          dense.build(items, corpus_id="ci-fixture")
+          app = make_uet_wsgi_app(BM25Index(items), dense, llm=None)
+
+          def get(path):
+              environ = {}
+              setup_testing_defaults(environ)
+              environ["PATH_INFO"] = path
+              statuses = []
+              body = b"".join(app(environ, lambda status, headers: statuses.append(status)))
+              assert statuses == ["200 OK"], (path, statuses)
+              return body
+
+          assert json.loads(get("/ready"))["snapshot"] == "ci-fixture"
+          assert b"/uet-assets/admissions.js" in get("/")
+          assert get("/uet-assets/admissions.js")
+          assert get("/uet-assets/admissions.css")
+          PY
