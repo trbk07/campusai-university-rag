@@ -48,7 +48,7 @@ jobs:
           version: "0.11.28"
           enable-cache: true
       - name: Install frozen test dependencies
-        run: uv sync --locked --extra dev
+        run: uv sync --locked --extra dev --extra crawl
       - name: Scan tracked files for credentials
         run: uv run --no-sync python -m scripts.dev.secret_scan
       - name: Run offline tests

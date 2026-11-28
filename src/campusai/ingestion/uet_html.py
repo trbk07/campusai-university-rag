@@ -21,6 +21,31 @@ class ArticleBlock:
     rows: tuple[tuple[TableCell, ...], ...] = ()
 
 
+def table_grid(rows: tuple[tuple[TableCell, ...], ...]) -> tuple[tuple[TableCell | None, ...], ...]:
+    """Expand explicit spans so every table row uses the same column positions."""
+    grid: list[dict[int, TableCell]] = [{} for _ in rows]
+    width = 0
+    for row_index, row in enumerate(rows):
+        column = 0
+        for cell in row:
+            while column in grid[row_index]:
+                column += 1
+            end_row = row_index + cell.rowspan
+            end_column = column + cell.colspan
+            if not 0 < cell.rowspan <= len(rows) - row_index or not 0 < cell.colspan <= 100:
+                raise ValueError("unsupported HTML table span")
+            if end_column > 100:
+                raise ValueError("HTML table exceeds supported width")
+            for target_row in grid[row_index:end_row]:
+                for target_column in range(column, end_column):
+                    if target_column in target_row:
+                        raise ValueError("overlapping HTML table cells")
+                    target_row[target_column] = cell
+            width = max(width, end_column)
+            column = end_column
+    return tuple(tuple(row.get(column) for column in range(width)) for row in grid)
+
+
 def article_content(soup: BeautifulSoup) -> Tag | None:
     return (
         soup.select_one(".content-inside, .entry-content, .post-content")

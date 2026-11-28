@@ -4,10 +4,11 @@ import argparse
 from collections import deque
 from datetime import datetime, timezone
 from hashlib import sha256
+from http.client import HTTPException
 from pathlib import Path
 from time import monotonic, sleep
 from urllib.error import URLError
-from urllib.parse import urldefrag, urljoin, urlsplit
+from urllib.parse import quote, urldefrag, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 import json
@@ -21,18 +22,27 @@ from campusai.ingestion.uet_html import article_content
 
 PORTAL = "tuyensinh.uet.vnu.edu.vn"
 MAIN = "uet.vnu.edu.vn"
+VNU = "vnu.edu.vn"
+HSA_OUTLOOK = (
+    f"https://{VNU}/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-"
+    "ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html"
+)
 AGENT = "CampusAI-UET"
 LIMIT = 32 * 1024 * 1024
 FILES = {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".png", ".jpg", ".jpeg", ".webp"}
 ARCHIVE = f"https://{MAIN}/category/tuyen-sinh/dai-hoc/"
+HISTORICAL_SEEDS = (
+    f"https://{PORTAL}/uncategorized/de-an-tuyen-sinh-nam-2020/",
+    f"https://{MAIN}/truong-dai-hoc-cong-nghe-cong-bo-diem-chuan-dai-hoc-chinh-quy-nam-2020/",
+)
 
 
 def official_url(url):
     parts = urlsplit(url)
     return (
         parts.scheme == "https"
-        and parts.netloc in {PORTAL, MAIN}
-        and not parts.query
+        and (parts.netloc in {PORTAL, MAIN} or url in {HSA_OUTLOOK, f"https://{VNU}/robots.txt"})
+        and (not parts.query or re.fullmatch(r"(?:p|page_id)=\d+", parts.query) is not None)
     )
 
 
@@ -65,7 +75,9 @@ class Fetcher:
         host = urlsplit(url).netloc
         sleep(max(0, 0.8 - (monotonic() - self.last_request.get(host, 0))))
         self.last_request[host] = monotonic()
-        with self.opener.open(Request(url, headers={"User-Agent": AGENT}), timeout=20) as response:
+        parts = urlsplit(url)
+        request_url = parts._replace(path=quote(parts.path, safe="/%:@!$&'()*+,;=-._~")).geturl()
+        with self.opener.open(Request(request_url, headers={"User-Agent": AGENT}), timeout=20) as response:
             raw = response.read(LIMIT + 1)
             if len(raw) > LIMIT:
                 raise ValueError("response exceeds snapshot size limit")
@@ -116,6 +128,7 @@ def links_from_html(raw, url, archive):
         )
         admissions_page = node.name == "a" and bool(
             re.search(r"tuyen-sinh|xet-tuyen|nhap-hoc|diem-chuan|hoc-phi", path)
+            or (urlsplit(target).netloc == PORTAL and urlsplit(target).query)
         )
         if (archive_link or admissions_page or Path(path).suffix.lower() in FILES
                 or "/attachment/" in path):
@@ -130,7 +143,12 @@ def crawl(output, resume=False):
     fetcher = Fetcher()
     for host in (PORTAL, MAIN):
         fetcher.load_robots(host)
-    queue = deque(dict.fromkeys([ARCHIVE, *sitemap_pages(fetcher)]))
+    try:
+        fetcher.load_robots(VNU)
+    except OSError:
+        # The optional ĐHQGHN source must not prevent UET collection.
+        pass
+    queue = deque(dict.fromkeys([ARCHIVE, HSA_OUTLOOK, *HISTORICAL_SEEDS, *sitemap_pages(fetcher)]))
     visited = set()
     receipt = output / "crawl.jsonl"
     if resume and receipt.exists():
@@ -163,7 +181,7 @@ def crawl(output, resume=False):
                 if not path.exists():
                     path.write_bytes(raw)
                 row.update(final_url=final_url, media_type=media_type, sha256=digest, bytes=len(raw))
-            except (OSError, ValueError) as error:
+            except (OSError, HTTPException, ValueError) as error:
                 row["error"] = str(error)
             journal.write(json.dumps(row, ensure_ascii=False) + "\n")
             journal.flush()
