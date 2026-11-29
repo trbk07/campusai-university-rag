@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-29T04:13:23.873641+00:00",
+  "ended_utc": "2026-11-29T04:14:11.019976+00:00",
+  "browser_target": {
+    "id": "CF9AED7BFBA07C71B7C5ED3920231B68",
+    "url": "http://127.0.0.1:51925/"
+  },
+  "actual_browser_viewport": true,
+  "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+  "path": "web-session.mp4",
+  "fps": 10,
+  "error": null,
+  "encoded_frames": 471,
+  "elapsed_seconds": 47.09153999999944,
+  "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+  "bytes": 4074140,
+  "sha256": "69aab2b4d9a7a518c21b18315869852436fa8e9481a82d06525168f5f2c5e574",
+  "decoded_frames": 471,
+  "sampled_fps": 8.66397658687749
+}

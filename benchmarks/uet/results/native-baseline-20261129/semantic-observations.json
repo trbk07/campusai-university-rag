@@ -1,0 +1,15 @@
+{
+  "kind": "same_agent_partial_development_review",
+  "reviewer": "Implementing agent; not independent, blind or human qualification.",
+  "expected_denominator": 20,
+  "unattempted": 16,
+  "full_cohort_accuracy": null,
+  "observations": [
+    {"id": "uet-p-cn5", "verdict": "UNUSABLE_PROVIDER_ERROR", "reason": "Complete gold evidence retrieved and packed; provider overloaded and no draft/final answer was returned."},
+    {"id": "uet-p-cn11", "verdict": "OBSERVED_PASS", "required_facts": "CN11, Control Engineering and Automation, programme code 7520216, quota 140, 2026 source scope.", "citation_review": "Amended official PDF, physical page 5, row 11; citation year and excerpt match the delivered facts. One delivered citation is insufficient to establish broad precision or stability."},
+    {"id": "uet-p-cn18", "verdict": "UNUSABLE_VALIDATION_ERROR", "reason": "The model draft has the correct programme name/code/quota and pilot explanation, but the numeric-year and exact-fragment guards reject it. No answer is delivered, so raw-draft facts do not count as a pass."},
+    {"id": "uet-m-d-hsa-validity", "verdict": "UNUSABLE_PROVIDER_ERROR", "reason": "Complete gold evidence retrieved and packed; provider overloaded and no draft/final answer was returned."}
+  ],
+  "critical_error_conclusion": "No general zero-critical-error claim is possible from one delivered answer and sixteen uncollected turns.",
+  "different_candidates_pooled": false
+}

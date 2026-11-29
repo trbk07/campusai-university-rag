@@ -1,0 +1,55 @@
+{
+  "kind": "partial_uet_native_baseline_validation",
+  "date": "2026-11-29",
+  "full_regression": {
+    "command": ".venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider --basetemp .pytest-uet-native-full-20261129",
+    "passed": 3438,
+    "seconds": 89.45
+  },
+  "focused": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_uet_native_observation.py tests/test_uet_native_summary.py tests/test_browser_probe_locks.py tests/test_uet_answer.py -q -p no:cacheprovider --basetemp .pytest-uet-observation-20261129",
+    "passed": 22,
+    "seconds": 0.55
+  },
+  "initial_test_invocation_error": "Unrestricted pytest collected historical artifact copies and inaccessible index directories. Canonical pytest tests rerun passed; no historical artifacts or directory ACLs were changed to fix test collection.",
+  "native": {
+    "expected_turns": 20,
+    "attempted_once": 4,
+    "unattempted": 16,
+    "actual_provider_attempts": 4,
+    "provider_transport_failures": 2,
+    "answer_validation_failures": 1,
+    "delivered_answers": 1,
+    "complete_gold_top5_and_pack_observations": 4,
+    "final_accuracy": null,
+    "holdout_queries_executed": 0,
+    "question_retries": 0,
+    "production_code_changes": 0,
+    "quota_resets": 0,
+    "fixed_primary_environment": "CAMPUSAI_MULTI_PROVIDER=false"
+  },
+  "offline_draft_replay": {
+    "provider_requests": 0,
+    "production_changed": false,
+    "raw_draft_changed": false,
+    "reproduced_failures": [
+      "Unsupported UET numeric or code marker",
+      "Invalid UET support quote"
+    ]
+  },
+  "prior_ci": {
+    "commit": "a4b004e6b9b4ae6c1e5e46a81f26db3c7ba1c8de",
+    "run": "https://github.com/trbk07/campusai-university-rag/actions/runs/46222732012",
+    "all_six_jobs": "PASS"
+  },
+  "recording_retention": "Three new baseline MP4s remain local pending owner review. The earlier 114.79-second pilot was deleted under its separate explicit owner authorization.",
+  "final_candidate_frozen": false,
+  "public_https_inference": false,
+  "secret_scan": {
+    "tracked": "PASS",
+    "new_files_checked": 25,
+    "new_file_findings": 0
+  },
+  "diff_check": "PASS",
+  "cleanup": "Removed only the two newly created workspace pytest directories after retaining results; all historical artifacts, journals and three new videos remain."
+}

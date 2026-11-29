@@ -52,6 +52,10 @@ Checked items below describe completed, bounded tasks. The D1–D10 checkboxes r
 - [x] D3: freeze the source-bound 80/40 bank with fact-family/whole-conversation separation, critical/version flags and preselected fresh native cohorts; [commitment](benchmarks/uet/bank_commitment.json). Same-agent authoring/scoring is disclosed; no native bank predictions have been collected.
 - [x] D4: run the offline retrieval ablation on all 80 frozen dev turns; BM25 62/70, dense 61/70, hybrid 63/70 strict Recall@5; serving packing 64/70. Reranker unavailable locally; no provider or held-out calls. [Raw ranks, judgments and scores](benchmarks/uet/results/ablation/scores.json).
 - [x] D8: pass 3,432 offline tests after the bank/ablation work (61.35 seconds), including negative controls for split leakage, physical-page quotes, missing conditions and unjudged candidates; preserve immutable bank bytes across Git checkouts.
+- [x] D8: verify all six bank/ablation CI jobs for `a4b004e6` ([CI evidence](https://github.com/trbk07/campusai-university-rag/actions/runs/46222732012)).
+- [x] D3/D8: add actual-browser development-cohort observation and guarded continuation with durable locks, exact ranks/packing/drafts/provider stages, video readiness and fixed-primary enforcement; 22 focused checks and 3,438 full offline tests passed.
+- [x] D5: replay the saved CN18 draft offline and isolate literal-year and fragment-boundary validation failures without a provider call or weakened guard; [diagnostic](benchmarks/uet/results/native-baseline-20261129/draft-replay.json).
+- [ ] D3: finish the preselected native baseline; 4/20 attempted once, one delivered answer, one validation failure, two provider overloads, 16 NOT RUN. Keep the same candidate and denominator; [partial report](benchmarks/uet/results/native-baseline-20261129/README.md).
 - [ ] D7: freeze and evaluate one final candidate; no final accuracy gate has passed yet.
 - [ ] D9/D10: obtain eligible free hosting, complete public safety gates, deploy and verify HTTPS inference.
 
