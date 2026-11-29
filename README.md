@@ -10,6 +10,8 @@ The target corpus covers programmes, cutoffs, admissions methods, tuition and en
 
 ![Desktop design for CampusAI UET](docs/design/desktop-welcome.png)
 
+The current pilot contains 205 reviewed evidence records. Separate offline diagnostics retained 11/11 answerable evidence hits plus 1/1 correct absence, and 8/8 certificate/subject-combination evidence hits at five. These are retrieval checks; the planned final answer-accuracy evaluation and public HTTPS demo have not run. [Quality and release report](docs/UET_FINAL_REPORT.md)
+
 ## Data and retrieval
 
 - Reviewed evidence records carry source URLs, SHA-256 digests, admissions years and document locations. Sources include public HTML pages, PDFs and image tables.

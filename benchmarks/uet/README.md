@@ -11,3 +11,13 @@ uv run --no-sync python -m scripts.evaluation.check_uet_retrieval data/uet/index
 The runner verifies each required span and its year and topic, then checks that all required rows appear in the top five. The receipt records the bank digest, index fingerprint, encoder revision and retrieved IDs. The pilot retrieved all required evidence for 11 of 11 answerable turns and returned insufficient evidence on the remaining turn. The run made zero provider calls and measured retrieval only.
 
 Before any browser or provider evaluation, check the retained lock registry and journals under the protocol in the roadmap. [Evaluation roadmap](../../plan.md) · [Offline receipt](../../evaluation/results/uet-pilot/retrieval-diagnostic.json)
+
+## Certificate and subject-combination diagnostic
+
+`methods_diagnostic.json` contains eight additional development questions reviewed against physical pages 2-3 of Decision 659/QD-DHCN. Certificate gold includes the applicable row and its four-skill, validity and online-exam conditions. On the 205-record snapshot, strict evidence Recall@5 was 8/8. The original diagnostic on that same snapshot remained 11/11 answerable turns and 1/1 insufficient-evidence turn. Neither run called a provider. They are separate development diagnostics, not final evaluation or an aggregate accuracy score.
+
+```powershell
+uv run --no-sync python -m scripts.evaluation.check_uet_retrieval data/uet/index-pilot-methods benchmarks/uet/methods_diagnostic.json benchmarks/uet/results/methods-diagnostic.json
+```
+
+The 29 November reproduction used the rebuilt directory `data/uet/index-pilot-certificates`; its corpus fingerprint equals the existing `index-pilot-methods` snapshot. Compact receipts retain the corpus and bank digests and retrieved IDs. [Methods receipt](results/methods-diagnostic.json) · [Regression receipt](results/retrieval-certificates-diagnostic.json)

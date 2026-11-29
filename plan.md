@@ -6,6 +6,21 @@
 > **Ngân sách đề xuất:** 10 ngày × 4–5 giờ (46 giờ công sức dự kiến, gồm buffer), cho repo hiện có. Dự trù 8–12 ngày làm việc; nếu xây từ đầu, khoảng 50–70 giờ; ưu tiên hoàn thành P0, không mở thêm scope. Thời gian tải model, quota và nguồn không khả dụng có thể phát sinh blocker. Đây không phải cam kết đạt metric.
 > **Nền audit:** public commit `4eba88241c7fe4d2742d1c84d472ec0a3c59786c` (27/11/2026); đọc cùng hai plan do owner cung cấp. Kiểm tra lại working tree thực tế trước khi triển khai. Các trạng thái bên dưới là yêu cầu, chưa phải kết quả của phiên bản UET.
 
+## Verified implementation status — 29 November 2026
+
+The roadmap below remains the acceptance contract. A task's implementation does not imply that its gate has passed. The [quality and release report](docs/UET_FINAL_REPORT.md) records the current evidence and limitations.
+
+| Milestone | Verified progress | Remaining gate |
+| --- | --- | --- |
+| D1 audit | Canonical origin and unchanged Git identity checked; audited tree passed 3,392 offline tests | Complete module/support and hosting audit |
+| D2 corpus | 205 reviewed pilot records; pinned real BGE-M3; subject/certificate tables visually checked with conditions | Broader historical/topic coverage and release source manifest |
+| D3–D5 quality | Separate retrieval diagnostics: 11/11 answerable plus 1/1 absence; methods 8/8, zero provider calls | Freeze 80 dev / 40 test bank, ablation, complete grounded answers and conversation, native evaluation |
+| D6 UI/backend | Dedicated read-only UET app and Vietnamese UI shell exist | Browser/design/accessibility evidence and full P0 behavior |
+| D7–D8 acceptance/QA | Full offline regression baseline verified; historical artifacts preserved | Candidate freeze, one-time held-out evaluation, Docker/CI evidence and actual demo |
+| D9–D10 public release | Owner confirmed no existing host; free-tier preflight documented | Authenticated Vercel and eligible backend hosting, security gates, public HTTPS inference |
+
+Current status: `LOCAL_MVP`, acceptance incomplete. No final answer-accuracy score, public URL or DONE claim. Hosting remains unresolved; continue independent local work. Do not upgrade accounts, buy resources or change the embedding model to bypass the hosting constraint.
+
 ## 0. Thiết kế sản phẩm và reference SEAS (bắt buộc đọc trước khi implement)
 
 Tham khảo [SEAS repository](https://github.com/minhnguyent546/seas/tree/4229dc7c2e6301f88154587a5cd506d85cc3091e), [SEAS web demo](https://ctu-seas.vercel.app/) và [workflow deploy Vercel](https://github.com/minhnguyent546/seas/blob/4229dc7c2e6301f88154587a5cd506d85cc3091e/.github/workflows/vercel-ui-deploy-production.yaml). Đã kiểm README, RecommendedQuestions, Message, useChat, Vercel config/workflow và Docker config; web live không mở được trong phiên lập plan. Không suy đoán hosting backend hoặc copy branding/code SEAS. Học cách giới hạn domain, kho dữ liệu có kiểm soát, câu hỏi gợi ý, chat đơn giản, nguồn tham khảo, retrieval ablation và frontend deploy riêng. CampusAI giữ BM25/BGE-M3/RRF và web hiện có; không chuyển sang React/TypeScript, LangChain, Qdrant, PostgreSQL, OAuth chỉ vì SEAS dùng chúng.

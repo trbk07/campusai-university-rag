@@ -83,6 +83,33 @@ def admissions_records(source, attachments_dir):
             if not separator or not closing or not excerpt.strip():
                 raise ValueError(f"Admissions method boundary changed on page {page}")
             append(page, "methods", start, (start + excerpt).strip())
+        for selection in source.get("method_tables", []):
+            page = selection["page"]
+            headers = selection["headers"]
+            page_data = pdf.pages[page - 1]
+            tables = [
+                table for table in page_data.extract_tables()
+                if [[" ".join((cell or "").split()) for cell in row]
+                    for row in table[:len(headers)]] == headers
+            ]
+            if len(tables) != 1:
+                raise ValueError(f"Reviewed method table header changed on page {page}")
+            rows = tables[0][len(headers):]
+            if len(rows) != selection["row_count"]:
+                raise ValueError(f"Reviewed method table row count changed on page {page}")
+            context = []
+            for start, end in selection.get("context_ranges", []):
+                _, separator, remainder = " ".join(page_data.extract_text().split()).partition(start)
+                excerpt, closing, _ = remainder.partition(end)
+                if not separator or not closing or not excerpt.strip():
+                    raise ValueError(f"Reviewed method context changed on page {page}")
+                context.append((start + excerpt).strip())
+            for ordinal, row in enumerate(rows, start=1):
+                if any(not cell for cell in row):
+                    raise ValueError(f"Incomplete method row on page {page}")
+                fields = [f"{label}: {' '.join(value.split())}"
+                          for label, value in zip(selection["columns"], row, strict=True)]
+                append(page, "methods", selection["label"], " | ".join([*fields, *context]), ordinal)
     return items
 
 

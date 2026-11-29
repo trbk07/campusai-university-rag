@@ -31,3 +31,13 @@ def test_season_boundaries_and_provisional_hsa_scope():
     assert collect_uet_evidence("Học phí năm học 2026–2027", bm25, dense)["year"] == 2026
     assert collect_uet_evidence("Điểm HSA năm 2027", bm25, dense)["status"] == "clarification"
     assert collect_uet_evidence("Định hướng kỳ thi HSA 2027", bm25, dense)["evidence"] == [items[2]]
+
+
+def test_certificate_and_subject_combination_scope():
+    from campusai.rag.uet_evidence import _scope
+
+    assert _scope("Năm 2026 tổ hợp A02 áp dụng cho các ngành nào?", None) == (2026, "methods")
+    assert _scope("UET quy đổi IELTS Academic 6.0 năm 2026?", None) == (2026, "methods")
+    assert _scope("TOEFL iBT 88-95 được quy đổi thế nào năm 2026?", None) == (2026, "methods")
+    assert _scope("IELTS 2026", None) == (None, None)
+    assert _scope("Quy đổi IELTS 2025 và 2026", None) == (None, None)

@@ -25,7 +25,7 @@ Offline checks against the 170-record pilot exercised tuition for academic year 
 With the pinned encoder, a built UET index and the existing free-tier provider credential configured, start the local backend with:
 
 ```powershell
-uv run --no-sync python -m scripts.operations.serve_uet data/uet/index-pilot-admissions
+uv run --no-sync python -m scripts.operations.serve_uet data/uet/index-pilot-methods
 ```
 
 Open the loopback URL printed by the command to use the Vietnamese admissions interface. The frontend loads available years from `GET /ready` and submits `question` and optional `admission_year` to `POST /api/query`. Source links use the official host and physical PDF page when available. The adapter also serves `GET /health`, bounds request size and concurrent queries, and maps provider failures to public error codes. Requests to legacy document and metrics routes return 404.

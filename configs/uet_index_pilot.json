@@ -1,5 +1,5 @@
 {
-  "snapshot_id": "uet-index-pilot-2020-2027-admissions",
+  "snapshot_id": "uet-index-pilot-2020-2027-methods",
   "reviewed_admissions_pdfs": [
     {
       "file": "2026-admissions-659.pdf",
@@ -9,6 +9,31 @@
       "programme_pages": [5, 6],
       "programme_count": 20,
       "total_places": 4020,
+      "method_tables": [
+        {
+          "page": 2,
+          "label": "Tổ hợp môn xét tuyển THPT 2026",
+          "headers": [["TT", "Tổ hợp môn xét tuyển", "Ngành xét tuyển"]],
+          "columns": ["TT", "Tổ hợp môn xét tuyển", "Ngành xét tuyển"],
+          "row_count": 4
+        },
+        {
+          "page": 3,
+          "label": "Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh",
+          "headers": [["TT", "Trình độ Tiếng Anh", "", "Điểm quy đổi sang thang điểm 10"], ["", "IELTS (Academic)", "TOEFL iBT", ""]],
+          "columns": ["TT", "IELTS Academic", "TOEFL iBT", "Điểm quy đổi (thang 10)"],
+          "row_count": 5,
+          "context_ranges": [["2.2.4.", "Bảng quy đổi điểm IELTS/TOEFL iBT"], ["Ghi chú:", "2.2.5."]]
+        },
+        {
+          "page": 3,
+          "label": "Điểm cộng khuyến khích IELTS/TOEFL iBT",
+          "headers": [["Trình độ Tiếng Anh", "", "Khung năng lực ngoại ngữ", "Điểm cộng khuyến khích (theo thang điểm 30)"], ["IELTS (Academic)", "TOEFL iBT", "", ""]],
+          "columns": ["IELTS Academic", "TOEFL iBT", "Khung năng lực ngoại ngữ", "Điểm cộng khuyến khích (thang 30)"],
+          "row_count": 3,
+          "context_ranges": [["2.2.4.", "Bảng quy đổi điểm IELTS/TOEFL iBT"], ["Ghi chú:", "2.2.5."]]
+        }
+      ],
       "methods": [
         {"page": 2, "start": "2.2. Phương thức tuyển sinh", "end": "TT Phương thức"},
         {"page": 3, "start": "2.2.2.", "end": "2.2.3."},

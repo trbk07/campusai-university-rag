@@ -1,0 +1,170 @@
+[
+  {
+    "id": "uet-methods-diagnostic-01",
+    "question": "Năm 2026 tổ hợp A02 áp dụng cho các ngành nào của UET?",
+    "topic": "methods",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+        "span": "Công nghệ nông nghiệp; Công nghệ sinh học"
+      }
+    ]
+  },
+  {
+    "id": "uet-methods-diagnostic-02",
+    "question": "Tổ hợp X06 của UET năm 2026 gồm môn nào?",
+    "topic": "methods",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+        "span": "X06: Toán, Lý, Tin"
+      }
+    ]
+  },
+  {
+    "id": "uet-methods-diagnostic-03",
+    "question": "UET 2026 quy đổi IELTS Academic 6.0 ra điểm tiếng Anh bao nhiêu?",
+    "topic": "methods",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+        "span": "8,5"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+        "span": "đủ 4 kỹ năng"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+        "span": "2 năm kể từ ngày thi"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+        "span": "Không chấp nhận chứng chỉ thi online;"
+      }
+    ]
+  },
+  {
+    "id": "uet-methods-diagnostic-04",
+    "question": "TOEFL iBT 88-95 được quy đổi thế nào năm 2026?",
+    "topic": "methods",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+        "span": "9,0"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+        "span": "đủ 4 kỹ năng"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+        "span": "2 năm kể từ ngày thi"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+        "span": "Không chấp nhận chứng chỉ thi online;"
+      }
+    ]
+  },
+  {
+    "id": "uet-methods-diagnostic-05",
+    "question": "IELTS 7.5-9.0 được quy đổi bao nhiêu điểm môn tiếng Anh UET 2026?",
+    "topic": "methods",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "span": "10"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "span": "đủ 4 kỹ năng"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "span": "2 năm kể từ ngày thi"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "span": "Không chấp nhận chứng chỉ thi online;"
+      }
+    ]
+  },
+  {
+    "id": "uet-methods-diagnostic-06",
+    "question": "IELTS 7.0-8.0 được cộng điểm khuyến khích bao nhiêu ở UET 2026?",
+    "topic": "methods",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+        "span": "1,25"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+        "span": "đủ 4 kỹ năng"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+        "span": "2 năm kể từ ngày thi"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+        "span": "Không chấp nhận chứng chỉ thi online;"
+      }
+    ]
+  },
+  {
+    "id": "uet-methods-diagnostic-07",
+    "question": "UET cộng điểm IELTS 8.5-9.0 thế nào năm 2026, áp dụng cho tổ hợp nào?",
+    "topic": "methods",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+        "span": "1,5"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+        "span": "đủ 4 kỹ năng"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+        "span": "2 năm kể từ ngày thi"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+        "span": "Không chấp nhận chứng chỉ thi online;"
+      }
+    ]
+  },
+  {
+    "id": "uet-methods-diagnostic-08",
+    "question": "UET 2026 quy đổi IELTS 5.5 có nhận chứng chỉ online và yêu cầu đủ kỹ năng không?",
+    "topic": "methods",
+    "year": 2026,
+    "required_evidence": [
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+        "span": "Không chấp nhận chứng chỉ thi online;"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+        "span": "đủ 4 kỹ năng"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+        "span": "2 năm kể từ ngày thi"
+      },
+      {
+        "chunk_id": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+        "span": "Không chấp nhận chứng chỉ thi online;"
+      }
+    ]
+  }
+]

@@ -12,7 +12,7 @@ services:
       CAMPUSAI_STATE_ROOT: /var/lib/campusai
     volumes:
       - type: bind
-        source: ${CAMPUSAI_UET_INDEX_DIR:-./data/uet/index-pilot-admissions}
+        source: ${CAMPUSAI_UET_INDEX_DIR:-./data/uet/index-pilot-methods}
         target: /var/lib/campusai-index
         read_only: true
         bind:

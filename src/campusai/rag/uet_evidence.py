@@ -27,6 +27,12 @@ def _scope(question, selected_year):
     }
     if "enrolment" in topics:
         topics.discard("methods")
+    if topics == {"methods", "programmes"} and re.search(r"\bto hop [a-z]\d{2}\b", folded):
+        topics.discard("programmes")
+    if not topics and re.search(r"\b(?:ielts|toefl)\b", folded) and re.search(
+        r"\b(?:quy doi|cong diem|diem cong|conversion|bonus)\b", folded
+    ):
+        topics.add("methods")
     if (not topics and re.search(r"\bhsa\b", folded)
             and re.search(r"\b(?:ky thi|bai thi|dinh huong|exam|outlook)\b", folded)):
         topics.add("hsa_exam")
