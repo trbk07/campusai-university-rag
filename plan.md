@@ -12,10 +12,10 @@ The roadmap below remains the acceptance contract. A task's implementation does 
 
 | Milestone | Verified progress | Remaining gate |
 | --- | --- | --- |
-| D1 audit | Canonical origin and unchanged Git identity checked; audited tree passed 3,392 offline tests | Complete module/support and hosting audit |
+| D1 audit | Canonical origin/Git identity, active runtime/import boundary and year/topic support matrix documented | Hosting allocation/account remains unresolved |
 | D2 corpus | Preserved pilot/source candidates; 242-record reviewed-source candidate with award conditions, physical-page fragments and source metadata | Broader historical/topic coverage and final release manifest |
 | D3–D5 quality | Frozen 80/40 bank; offline ablation: serving hybrid strict Recall@5 63/70 answerable dev turns; concise generation with literal quote/ID controls | Native baseline, evidence-loss remediation, semantic grounding and complete native evaluation |
-| D6 UI/backend | Read-only app; bounded user context; 32/32 fixture checks including physical-page links and source dates; earlier native probe retained | Broader native/mobile acceptance and remaining public safety gates |
+| D6 UI/backend | Read-only app;34/34 Chrome fixture checks;33 HTTP/admission/ingress checks; durable caps and exact trusted-proxy/CORS components | Production server/TLS wiring, entitlement/persistence and external mobile safety evidence |
 | D7–D8 acceptance/QA | 3,432 offline tests PASS after bank/ablation work; all CI jobs PASS for `dd20f8eb`; historical artifacts preserved | Bank/ablation CI, candidate freeze, held-out evaluation and public inference demo |
 | D9–D10 public release | Owner confirmed no existing host; free-tier preflight documented | Authenticated Vercel and eligible backend hosting, security gates, public HTTPS inference |
 
@@ -68,6 +68,7 @@ Checked items below describe completed, bounded tasks. The D1–D10 checkboxes r
 - [x] D6: retain and review the stopped native development check: 28/40 collected once; 20 complete delivered answers among 28 collected, five provider errors, one validation failure and two incomplete answers. Remaining12 NOT_RUN; no complete-cohort/final score. Preserve 27 citation-card reviews, screenshots/video/trace and all locks. [Partial report](benchmarks/uet/results/native-dev40-20261129/README.md).
 - [x] D6/D9: implement durable public query admission and explicit trusted-proxy/exact-origin ingress; 33 offline boundary checks PASS (20 new admission/ingress checks plus 13 existing HTTP checks), no inference. Production server/TLS, quota entitlement, deployed persistence and external verification remain open.
 - [x] D8: pass 3,490 full offline repository tests (34.42 seconds) after durable admission/ingress work; retain setup-failure and successful JUnit receipts; no new inference.
+- [x] D8: verify all six CI jobs for `8e599156`, including Windows/Linux tests, packaging and CPU container smoke; [CI evidence](https://github.com/trbk07/campusai-university-rag/actions/runs/46229744130). Public actual-index deployment remains unverified.
 - [ ] D7: freeze and evaluate one final candidate; no final accuracy gate has passed yet.
 - [ ] D9/D10: obtain eligible free hosting, complete public safety gates, deploy and verify HTTPS inference.
 

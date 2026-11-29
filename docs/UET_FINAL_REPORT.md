@@ -12,7 +12,7 @@ Status on 29 November 2026: **LOCAL_MVP ? NOT DONE.** Quality acceptance is inco
 | Read-only backend |13 HTTP boundary checks plus20 new durable-admission/trusted-ingress checks |33 offline checks PASS; production transport/deployed safety unverified |
 | Responsive UI |34 controlled Chrome checks, separate502 validation/503 provider / 429 quota states; native screenshots retained | Local fixture PASS; broad native mobile/public acceptance incomplete |
 | Offline regression |3,490 tests PASS in 34.42 seconds, including legacy tests | PASS for this scope; no admissions accuracy inference |
-| CI/container |69bd4656 passed all six jobs including CPU container smoke | New boundary/evidence commit CI pending; actual-index public container unverified |
+| CI/container | `8e599156` passed all six jobs including CPU container smoke | CI PASS; actual-index public container unverified |
 | Hosting | No authenticated owner Vercel account or eligible backend allocation available | BLOCKED_HOSTING |
 | Public HTTPS inference / external smoke | No deployed endpoint or external-inference recording | NOT RUN |
 
@@ -50,7 +50,7 @@ These are offline components, not a deployed security gate. The private containe
 
 Focused checks passed 33/33 in 0.71 seconds; full repository tests passed 3,490 in 34.42 seconds. Initial focused setup encountered a default temporary-directory ACL denial; the successful run used a new workspace basetemp and disabled pytest cache, without changing protected artifacts or ACLs. This full suite includes legacy/pre-existing tests and must not be presented as 3,490 admissions accuracy cases. [Validation receipt](evidence/uet-validation-20261129/public-admission-receipt.json) ? [Full JUnit](evidence/uet-validation-20261129/public-offline-tests.xml) ? [Controlled Chrome 34-check evidence](evidence/uet-validation-20261129/results.json).
 
-Latest completed canonical CI: [69bd4656 ? all six jobs PASS](https://github.com/trbk07/campusai-university-rag/actions/runs/46226748964). This covers tests, packaging and CPU fixture container smoke, not actual public-index deployment. Preserve canonical origin/Git identity and the fetch-only historical remote.
+Latest completed canonical CI: [8e599156 ? all six jobs PASS](https://github.com/trbk07/campusai-university-rag/actions/runs/46229744130). This covers tests, packaging and CPU fixture container smoke, not actual public-index deployment. Preserve canonical origin/Git identity and the fetch-only historical remote.
 
 ## Recordings and owner review
 

@@ -4,7 +4,7 @@ CampusAI is an independent student project building a Vietnamese-language assist
 
 [![CI](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml)
 
-Latest native development check stopped at28/40 after five provider failures:20 complete answers among28 collected, one validation failure and two incomplete answers; twelve turns remain unattempted. This is partial development evidence, not final accuracy. [Measured report](benchmarks/uet/results/native-dev40-20261129/README.md).
+Latest native development check stopped at 28/40 after five provider failures: 20 complete answers among 28 collected, one validation failure and two incomplete answers; twelve turns remain unattempted. This is partial development evidence, not final accuracy. [Measured report](benchmarks/uet/results/native-dev40-20261129/README.md).
 
 ## Project status
 
@@ -16,7 +16,7 @@ The preserved pilot contains 205 reviewed evidence records. The latest source ca
 
 A small real-inference browser probe using the earlier pilot answered CN13 tuition, a CN15 follow-up and the online-IELTS restriction with official PDF citations, then abstained on missing 2028 tuition evidence. This is local functional evidence, not the final benchmark or validation of the amended-source candidate. The owner reviewed and authorized deletion of that older 1-minute-55-second video; compact evidence remains. [Saved responses and trace](docs/evidence/uet-native-20261129/results.json) · [Actual follow-up screenshot](docs/evidence/uet-native-20261129/turn-2-answer.png)
 
-The unchanged-candidate 20-turn development baseline is complete: **11/20 semantically complete responses**, including six source-validation failures, two actual provider errors and one incomplete answer. The source-contract and error-label fixes passed 34 browser fixture checks and 3,457 offline tests; all six CI jobs for `69bd4656` passed. Fresh development diagnostics are in progress. Held-out accuracy and public HTTPS inference remain unverified. [Baseline report](benchmarks/uet/results/native-baseline-20261129/README.md)
+The unchanged-candidate 20-turn development baseline is complete: **11/20 semantically complete responses**, including six source-validation failures, two actual provider errors and one incomplete answer. The source-contract and error-label fixes passed 34 browser fixture checks and 3,457 offline tests; all six CI jobs for `69bd4656` passed. The fresh development check is stopped at 28/40 after repeated provider failures. Durable public admission and ingress components pass 33 offline boundary checks; the current tree passes 3,490 offline tests and all six CI jobs for `8e599156`. Held-out accuracy and public HTTPS inference remain unverified. [Baseline report](benchmarks/uet/results/native-baseline-20261129/README.md)
 
 ## Data and retrieval
 
