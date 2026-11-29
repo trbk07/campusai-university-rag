@@ -106,3 +106,5 @@
 
 /releases/uet/** -text whitespace=cr-at-eol
 /.github/workflows/uet-linux-startup.yml -text whitespace=cr-at-eol
+
+/docs/evidence/uet-linux-startup-20261129/** -text whitespace=cr-at-eol

@@ -66,7 +66,7 @@ HTTP502 `answer_validation_failed` now differs from provider503 and quota429 in 
 
 - A deterministic 2,336,810-byte ZIP now transports the exact three frozen 242-record index files, all matching the bank commitment; no source/index/model/ranking change. Public UET/VNU records only; credentials/private-path scan and local extraction passed.
 - New isolated workflow `UET real-index Linux startup` is restricted to the canonical public repository and a standard Ubuntu runner. It explicitly fetches checksum-pinned encoder files, then measures the existing CPU image with network disabled, 2 CPUs/6 GiB, UID 10001 and read-only root/index/model mounts. Provider construction is patched, no question or browser session. No added model/cache/large-artifact upload or paid runner.
-- Actual Linux execution is PENDING until the exact run and compact JSON log receipts are inspected. Do not claim startup/hosting/public-inference acceptance from preparation. [Phase preflight](evidence/uet-linux-startup-20261129/README.md).
+- First actual Linux run `46239086437` on `af0bea96` loaded the pinned encoder/index in 13.394506556 seconds, but inherited HEALTHCHECK probes contaminated clean isolation/no-socket wording. Raw evidence is retained under `first-attempt`; the diagnostic-only correction disables healthchecks and captures Docker configuration. Clean follow-up PENDING; do not repeat the terminal first run or claim HTTP health PASS. Do not claim startup/hosting/public-inference acceptance from preparation. [Phase preflight](evidence/uet-linux-startup-20261129/README.md).
 
 ## Next work
 

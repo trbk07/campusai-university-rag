@@ -1,0 +1,58 @@
+{
+  "source_commit": "af0bea96a5e85906b5c783c54152d68d9ad1685d",
+  "run_id": 46239086460,
+  "html_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46239086460",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 141271588209,
+      "name": "package",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:40:43Z",
+      "completed_at": "2026-11-29T07:40:59Z"
+    },
+    {
+      "id": 141271588324,
+      "name": "Tests (windows-2025, Python 3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:40:43Z",
+      "completed_at": "2026-11-29T07:42:41Z"
+    },
+    {
+      "id": 141271588372,
+      "name": "Tests (ubuntu-24.04, Python 3.11)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:40:43Z",
+      "completed_at": "2026-11-29T07:41:54Z"
+    },
+    {
+      "id": 141271588479,
+      "name": "Tests (ubuntu-24.04, Python 3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:40:44Z",
+      "completed_at": "2026-11-29T07:41:45Z"
+    },
+    {
+      "id": 141271588488,
+      "name": "Tests (ubuntu-24.04, Python 3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:40:44Z",
+      "completed_at": "2026-11-29T07:41:43Z"
+    },
+    {
+      "id": 141271588504,
+      "name": "container",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:40:44Z",
+      "completed_at": "2026-11-29T07:42:32Z"
+    }
+  ],
+  "limits": "Job conclusions only; no per-case CI artifact download."
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "first_linux_startup_observation",
+  "saved_utc": "2026-11-29T07:45:25.093634+00:00",
+  "source_commit": "af0bea96a5e85906b5c783c54152d68d9ad1685d",
+  "run_id": 46239086437,
+  "job_id": 141271587940,
+  "run_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46239086437",
+  "observed_status": "completed",
+  "observed_conclusion": "success",
+  "status_source": "Previously returned official REST run/job observation; authenticated job-log markers extracted once. No workflow restart or repeated terminal status request.",
+  "acceptance": "INTERMEDIATE_ONLY; inherited healthcheck contaminated the no-socket claim and clean resource isolation. Retain the failed HTTP probes and measurements; correct the diagnostic before clean acceptance."
+}

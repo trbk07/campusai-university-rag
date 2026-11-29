@@ -68,7 +68,7 @@ jobs:
             -m scripts.operations.setup_encoder --model-cache /models
       - name: Measure real index and encoder with network disabled
         run: |
-          docker run --name campusai-uet-real-startup --read-only --network=none \
+          docker run --name campusai-uet-real-startup --no-healthcheck --read-only --network=none \
             --user 10001:10001 --cpus=2 --memory=6g --pids-limit=256 \
             --cap-drop=ALL --security-opt=no-new-privileges \
             --tmpfs /tmp:rw,nosuid,size=512m \
@@ -99,11 +99,13 @@ jobs:
           execution = {
               'kind': 'real_reviewed_index_linux_container_startup',
               'source_commit': os.environ['CAMPUSAI_MEASUREMENT_SOURCE_SHA'],
+              'healthcheck_disabled': True,
+              'cache_context': 'Fresh process after explicit asset download; host page cache is warm. Cgroup charged memory is not minimum host RAM.',
               'uid': os.geteuid(), 'cgroup': cgroup,
               'process_max_rss_bytes': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
               'provider_constructed': False, 'provider_generation_requests': 0,
               'admissions_questions_sent': 0, 'new_retrieval_variants': 0,
-              'scope': 'One startup/local encoder readiness probe; no HTTP sockets, browser, answer accuracy, public deployment or host entitlement verification.'
+              'scope': 'One startup/local encoder readiness probe; no application listening socket, browser, answer accuracy, public deployment or host entitlement verification.'
           }
           Path('/output/linux-container.json').write_text(json.dumps(execution, indent=2) + '\n')
           print('CAMPUSAI_LINUX_STARTUP_RECEIPT=' + json.dumps({'measurement': measurement, 'execution': execution}, sort_keys=True))
@@ -120,6 +122,7 @@ jobs:
               c = json.loads(result.stdout)[0]
               config = c['HostConfig']
               proof = {'image_id': c['Image'], 'state': c['State'], 'user': c['Config']['User'],
+                       'healthcheck': c['Config'].get('Healthcheck'),
                        'read_only_root': config['ReadonlyRootfs'], 'network_mode': config['NetworkMode'],
                        'memory_limit_bytes': config['Memory'], 'nano_cpus': config['NanoCpus'],
                        'cap_drop': config['CapDrop'], 'security_opt': config['SecurityOpt'],
