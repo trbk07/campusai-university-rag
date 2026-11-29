@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-11-29T16:56:38.924774+00:00",
+  "source_commit": "7915d79568431267185dcaf1d199be944fa7173d",
+  "run_id": 46286540219,
+  "job_id": 141420345798,
+  "frozen_index_verification": "PASS",
+  "failed_step": "Build the isolated Lite image",
+  "runtime_measurement_executed": false,
+  "log_download": "HTTP 403: Must have admin rights to Repository",
+  "diagnosis": "The allowlist-only .dockerignore excludes requirements-lite.txt, Dockerfile.lite and configs/uet_lite_bm25.yaml, all required COPY inputs. No original Docker traceback accessible.",
+  "fix": "Include the three specific public inputs; retain build stdout as an artifact and failed build tail as a check annotation.",
+  "total_questions": 0,
+  "total_provider_calls": 0
+}

@@ -19,3 +19,7 @@ G3-only replay: 32/32 valid drafts preserved, 6/6 adversarial controls blocked, 
 ## Evidence
 
 [G3-only replay](offline-replay-g3-only.json), [focused JUnit](focused-final.xml), [final full JUnit](full-final.xml), [initial failed full JUnit](full-tests.xml), [clean-environment traceback](clean-environment-reproduction.txt), [remaining-question lock preflight](remaining36-lock-preflight.json), [coverage audit](p0-coverage.json), [Lite dev80](../../../benchmarks/uet/results/uet-lite-bm25/dev80_scores.json), [remaining schedule](../../../benchmarks/uet/recovery/t6_remaining36.json).
+
+## First actual Linux build
+
+Run 46286540219 verified the frozen index, then failed before the runtime probe at the image-build step. Log download still returns HTTP 403. Inspection found that the existing allowlist-only `.dockerignore` excludes all three new Lite COPY inputs. The narrow fix includes those public inputs and makes build diagnostics readable in check annotations. This failed build consumed no native questions or provider calls and supplies no RAM/startup measurement. Receipt: [initial build failure](lite-initial-build-failure.json).

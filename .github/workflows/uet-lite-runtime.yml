@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - .dockerignore
       - Dockerfile.lite
       - requirements-lite.txt
       - configs/uet_lite_bm25.yaml
@@ -48,7 +49,19 @@ jobs:
           os.chmod(Path(os.environ['RUNNER_TEMP'],'uet-lite-output'),0o777)
           PY
       - name: Build the isolated Lite image
-        run: docker build -f Dockerfile.lite -t campusai:uet-lite .
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          result=subprocess.run(['docker','build','--progress=plain','-f','Dockerfile.lite','-t','campusai:uet-lite','.'],
+                                stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          Path(os.environ['RUNNER_TEMP'],'uet-lite-output','build.log').write_text(result.stdout)
+          print(result.stdout)
+          if result.returncode:
+              trace=result.stdout[-8000:].replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+              print('::error title=CampusAI Lite image build::'+trace)
+              raise SystemExit(result.returncode)
+          PY
       - name: Measure the real 512 MB one-CPU container
         run: |
           docker run --name campusai-uet-lite --memory=512m --cpus=1 --pids-limit=64 \

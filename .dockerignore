@@ -1,5 +1,7 @@
 **
 !Dockerfile
+!Dockerfile.lite
+!requirements-lite.txt
 !pyproject.toml
 !uv.lock
 !README.md
@@ -14,6 +16,7 @@
 !scripts/release/install_cpu_runtime.py
 !configs/
 !configs/free_llm.yaml
+!configs/uet_lite_bm25.yaml
 !configs/free_multi_project.yaml
 !configs/local/
 !configs/local/dense-manifest.json
