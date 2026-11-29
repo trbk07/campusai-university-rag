@@ -1,0 +1,25 @@
+{
+  "kind": "offline_uet_public_boundary_validation",
+  "provider_requests": 0,
+  "focused": {
+    "passed": 33,
+    "seconds": 0.71,
+    "junit_sha256": "09b5428f963dae8018e594dcdb4940953b0f5d6d4b5abc33c59063c01f1af3fe"
+  },
+  "full_suite": {
+    "passed": 3490,
+    "seconds": 34.42,
+    "scope": "Full repository tests, including legacy and pre-existing identity-cache tests; not admissions accuracy",
+    "junit_sha256": "ab74a9db90f6e93c81f6d4b7696efad994202633adb8b02a372c8d27a7e45972"
+  },
+  "initial_setup_failure": "Default pytest temporary directory ACL denied18 fixture setups; existing13 boundary tests passed. Reran with a new workspace basetemp and cache disabled; failed setup receipt retained.",
+  "production_server": "NOT_INTEGRATED",
+  "public_security_gate": false,
+  "source_sha256": {
+    "src/campusai/deployment/uet_admission.py": "5585adbcad86f8c9297cfb0508fed44d273e05ad87e0a5574248816bad87fc84",
+    "src/campusai/deployment/uet_ingress.py": "d2ed3148478a006594407c1b2e411987fc97311109f0c7d22603c69fb4060982",
+    "scripts/operations/uet_public.py": "e6d88320bc6754569aa47410e4a5a781cdeb58fc92e6b860205cff6bb6f0a89e",
+    "tests/test_uet_public_admission.py": "a76c902e46506c6ed92b960f3056018333295adb728e0dac3f704121d075e7dc",
+    "tests/test_uet_http_boundaries.py": "c5f8d2104b1d670cb025f66167e02f4130de25de7a8a9d0042d31cdd54586a7d"
+  }
+}

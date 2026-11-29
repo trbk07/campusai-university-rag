@@ -1,0 +1,22 @@
+{
+  "kind": "offline_uet_public_boundary_checks",
+  "checks_passed": 13,
+  "seconds": 0.33,
+  "provider_calls": 0,
+  "admissions_accuracy": false,
+  "checks": [
+    "Legacy mutation/private routes return 404",
+    "Body/question/history/type bounds reject before inference",
+    "Foreign origin rejected",
+    "Contexts remain request-local",
+    "Query responses no-store and CSP/nosniff present",
+    "Concurrency rejection has retry-after and health remains responsive"
+  ],
+  "remaining": [
+    "Per-client and global request admission",
+    "Durable daily public budget",
+    "Trusted ingress and production WSGI transport",
+    "Public external-browser and actual-host isolation verification"
+  ],
+  "test_sha256": "c5f8d2104b1d670cb025f66167e02f4130de25de7a8a9d0042d31cdd54586a7d"
+}

@@ -62,6 +62,12 @@ Checked items below describe completed, bounded tasks. The D1–D10 checkboxes r
 - [x] D3/D8: audit all 20 baseline locks and verify the distinct preselected dev40 questions against 117 retained journals; preserve the failed/interrupted attempt rule.
 - [x] D4: evaluate three bounded eligibility variants offline; retain explicit programme/subject scoping with shared conditions. Known-witness serving Recall@5 66/70 (baseline 63/70), packing 68/70 (64/70); four programme recall regressions remain. New union candidates are unjudged; no new MRR or final gate claim. [Comparison](benchmarks/uet/results/eligibility-explicit-20261129/witness-comparison.json).
 - [x] D8: pass 3,457 offline regression tests (34.93 seconds) after source-contract, error-message and eligibility changes; preserve full JUnit evidence.
+- [x] D1: document the active UET runtime boundary, retained legacy import coupling and year/topic support matrix with reviewed record counts and known coverage gaps.
+- [x] D8: verify all six remediation CI jobs for `69bd4656` ([CI evidence](https://github.com/trbk07/campusai-university-rag/actions/runs/46226748964)).
+- [x] D6/D8: pass 13 offline HTTP boundary checks: deny legacy mutations/private paths, validate request caps, deny foreign origins, isolate session histories, preserve no-store/security headers and health under query contention. Public rate/daily-budget/ingress gates remain open.
+- [x] D6: retain and review the stopped native development check: 28/40 collected once; 20 complete delivered answers among 28 collected, five provider errors, one validation failure and two incomplete answers. Remaining12 NOT_RUN; no complete-cohort/final score. Preserve 27 citation-card reviews, screenshots/video/trace and all locks. [Partial report](benchmarks/uet/results/native-dev40-20261129/README.md).
+- [x] D6/D9: implement durable public query admission and explicit trusted-proxy/exact-origin ingress; 33 offline boundary checks PASS (20 new admission/ingress checks plus 13 existing HTTP checks), no inference. Production server/TLS, quota entitlement, deployed persistence and external verification remain open.
+- [x] D8: pass 3,490 full offline repository tests (34.42 seconds) after durable admission/ingress work; retain setup-failure and successful JUnit receipts; no new inference.
 - [ ] D7: freeze and evaluate one final candidate; no final accuracy gate has passed yet.
 - [ ] D9/D10: obtain eligible free hosting, complete public safety gates, deploy and verify HTTPS inference.
 

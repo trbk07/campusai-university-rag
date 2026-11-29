@@ -4,15 +4,19 @@ CampusAI is an independent student project building a Vietnamese-language assist
 
 [![CI](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml)
 
+Latest native development check stopped at28/40 after five provider failures:20 complete answers among28 collected, one validation failure and two incomplete answers; twelve turns remain unattempted. This is partial development evidence, not final accuracy. [Measured report](benchmarks/uet/results/native-dev40-20261129/README.md).
+
 ## Project status
 
-The target corpus covers programmes, cutoffs, admissions methods, tuition and enrolment procedures for the 2020–2026 admissions cycles, plus verified provisional information for 2027. The offline retrieval pilot covers cutoffs for 2020–2026, 2026 programmes and quotas, selected 2026 admissions methods and procedures, 2026 entry thresholds, academic year 2026–2027 tuition and the provisional 2027 HSA outlook. The public demo and acceptance evaluation are in progress. The image shows the design reference. [Data report](docs/UET_DATA.md) · [Roadmap](plan.md)
+The target corpus covers programmes, cutoffs, admissions methods, tuition and enrolment procedures for the 2020–2026 admissions cycles, plus verified provisional information for 2027. The offline retrieval pilot covers cutoffs for 2020–2026, 2026 programmes and quotas, selected 2026 admissions methods and procedures, 2026 entry thresholds, academic year 2026–2027 tuition and the provisional 2027 HSA outlook. The public demo and acceptance evaluation are in progress. The screenshot below is from actual local inference; it does not represent a public deployment. [Data report](docs/UET_DATA.md) · [Roadmap](plan.md)
 
-![Desktop design for CampusAI UET](docs/design/desktop-welcome.png)
+![Actual local CampusAI answer with official sources](docs/evidence/uet-baseline-20261129/uet-baseline20-20261129-r5/turn-6-source.png)
 
 The preserved pilot contains 205 reviewed evidence records. The latest source candidate has 242 records, including UET's amended programme names/codes, scholarship opportunities, contact details and cross-page award conditions. Existing source-regression checks retrieve required development evidence; final answer accuracy and public HTTPS inference remain unverified. [Quality and release report](docs/UET_FINAL_REPORT.md) · [Completed-task tracker](plan.md#completed-work-tracker--updated-after-each-verified-task)
 
-A small real-inference browser probe using the earlier pilot answered CN13 tuition, a CN15 follow-up and the online-IELTS restriction with official PDF citations, then abstained on missing 2028 tuition evidence. This is local functional evidence, not the final benchmark or validation of the amended-source candidate. The native recording lasts 1 minute 55 seconds and stays local under the video-retention policy. [Saved responses and trace](docs/evidence/uet-native-20261129/results.json) · [Actual follow-up screenshot](docs/evidence/uet-native-20261129/turn-2-answer.png)
+A small real-inference browser probe using the earlier pilot answered CN13 tuition, a CN15 follow-up and the online-IELTS restriction with official PDF citations, then abstained on missing 2028 tuition evidence. This is local functional evidence, not the final benchmark or validation of the amended-source candidate. The owner reviewed and authorized deletion of that older 1-minute-55-second video; compact evidence remains. [Saved responses and trace](docs/evidence/uet-native-20261129/results.json) · [Actual follow-up screenshot](docs/evidence/uet-native-20261129/turn-2-answer.png)
+
+The unchanged-candidate 20-turn development baseline is complete: **11/20 semantically complete responses**, including six source-validation failures, two actual provider errors and one incomplete answer. The source-contract and error-label fixes passed 34 browser fixture checks and 3,457 offline tests; all six CI jobs for `69bd4656` passed. Fresh development diagnostics are in progress. Held-out accuracy and public HTTPS inference remain unverified. [Baseline report](benchmarks/uet/results/native-baseline-20261129/README.md)
 
 ## Data and retrieval
 

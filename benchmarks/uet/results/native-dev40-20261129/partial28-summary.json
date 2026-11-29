@@ -1,0 +1,2332 @@
+{
+  "kind": "partial_native_development_cohort_summary",
+  "cohort": "development_check40",
+  "expected_turns": 40,
+  "collected_turns": 28,
+  "unattempted_turns": 12,
+  "final_accuracy": null,
+  "reason": "Same-agent development diagnostic; semantic scoring separate; incomplete collection stays in denominator.",
+  "provider_attempts": 28,
+  "provider_failures": 5,
+  "http_status_counts": {
+    "200": 22,
+    "503": 5,
+    "502": 1,
+    "NOT_RUN": 12
+  },
+  "production_files_sha256": {
+    "src/campusai/api.py": "b3ccea6752a34083cd25b3d9c69f741428cf75fbabe560e1b3907647e922a9a6",
+    "src/campusai/document_info.py": "5f0ca8658d5793ea9979a14f20bd7d14f919a2ce7c3756dc9354253b6a4fc674",
+    "src/campusai/observability.py": "ef350b094cb5ea038ff52ee70414ebb13437b4d82ac720fa1cc4d1fe31952c5d",
+    "src/campusai/request_timings.py": "ed081216a9b918c3349e493f66fe6ff9459de879ce8759e4cbcc788499f647d5",
+    "src/campusai/schemas.py": "f169746d88f7ec4dd44c6b171bb5eb060e4a442326d1d54db7a46b6057165841",
+    "src/campusai/table_cells.py": "daa77fa2a025549a487e6cddebed4e7e1c5b63b8df7b74a5c9e8e9b4b4a143dc",
+    "src/campusai/uet_web.py": "7e2d28486d19bac45090851f29c1d57ba24a3faa15a547f746dce6c39fa1e2a7",
+    "src/campusai/web.py": "814856f45e37e1cc1041ae83ae4072e1b26e4575b25cf9214436898d33bc5615",
+    "src/campusai/web_deletions.py": "61ca488080bb782e2493afad65e6d8fc3d437ff018099a97dacb5438f33021d6",
+    "src/campusai/web_documents.py": "c531ec6d0a3f4e869faa6f80846b1545054ec753d2f9cc85a57283a94fbabf03",
+    "src/campusai/web_streaming.py": "88dddc01fad21814a38e242d6d405b1edac526f2c82c536de13134b76cf64285",
+    "src/campusai/__init__.py": "588b2d6819fc05204a33e195821602a5141efa371d4197f875b232670ac678bf",
+    "src/campusai/deployment/local_server.py": "1829b09b57ebad755ea280bf6594870987588049f8c260f7c3f4b411fe076438",
+    "src/campusai/deployment/__init__.py": "326dbfdea92186f175f55a0c6b64731986749bd2a16f2d2054714a5f783e7a82",
+    "src/campusai/documents/registry.py": "e11e2fd3db24cbbb67dfe7da9fdf2160818c722e3b817bc6816b48ab59ed6319",
+    "src/campusai/documents/__init__.py": "793b427be28a3eec4e4a16d1b7071fa931c93133d882798976f65b10e471ced1",
+    "src/campusai/ingestion/cached_symbols.py": "d19cef0e257ce830ffd1542b277caa4cefbb922510df5884f3bd3e4be8676a47",
+    "src/campusai/ingestion/cache_refresh.py": "7b56ee090da5b162fd8d8ba085909d67dabd6b0f68489a0447b0e239e8f222a3",
+    "src/campusai/ingestion/chunker.py": "d7f4c9d63d6072c2b3c23d64d25b8f44c62cdd5f57c010962d597584c1ac997e",
+    "src/campusai/ingestion/docling_parser.py": "2d28fa3c10e088effc24bcee3642477c7bc9c60db40731396858a2bddbbc72f0",
+    "src/campusai/ingestion/jobs.py": "3bbf98e466b7c53a0ac8e8c8698cba7097ec17c44da2551eb372633dc812eba6",
+    "src/campusai/ingestion/leader_text_tables.py": "1e90caa942bece6033c90c48edc6cfb7a6791fa6f827d023794364283f489585",
+    "src/campusai/ingestion/metadata_detector.py": "5cd4c751a3a521cc5bec52d145a87d3319672dedef68885442f2af5bda67baca",
+    "src/campusai/ingestion/numeric_normalizer.py": "87265a233c95d744c07580ed45130512c98d3b8084fecbbf9766ef353180a352",
+    "src/campusai/ingestion/ocr.py": "7965f94c25555c9e553881ca88fd58645c3134d0be0d14348f923e6c57df406d",
+    "src/campusai/ingestion/ocr_assets.py": "f8ee64725bc2bea6b61e11463fef2f35541e10066e66a488c93eb1fee9487392",
+    "src/campusai/ingestion/ocr_grade_cells.py": "3135f8023ffa277bf7f65ca4fcc12e0f5734c09ac919c14455f49310fff97a7d",
+    "src/campusai/ingestion/ocr_line_tails.py": "53f9d47ec68cfa50b693ef03aa1c586e7cd22d7d2d4e5e070acdfed51ed3499a",
+    "src/campusai/ingestion/ocr_numeric_tables.py": "51740b62f8120e90c292707f0ad9d63e40a88d11ad925d51a45ffb08f3cd5283",
+    "src/campusai/ingestion/ocr_relations.py": "9fb95b513429454a7c0f1422d3e210891be984b99750f7c3c6979cbdb1b74eb0",
+    "src/campusai/ingestion/ocr_symbols.py": "bc3a5d8fe1952d2d1bd958d4441cf77aa28d83a69f22b784e3848d748f9b7980",
+    "src/campusai/ingestion/ocr_tables.py": "968060427aa5dc06146324df883abc2d6cd63faa292ec3c69eec4e3f993195d0",
+    "src/campusai/ingestion/partial_numeric_tables.py": "d23ae9694e3b2e27d0fadccfbbefa72c863ee53bc7305aa2c79f35de4f06867a",
+    "src/campusai/ingestion/pipeline.py": "9e16b3649d90a7b785e2615780b69f1ab92bf268241e4e5a455ef5b143d8acc2",
+    "src/campusai/ingestion/table_extractor.py": "cb46378813707975e4629e391d6c9277dc6b26a099c306edea16a36327464172",
+    "src/campusai/ingestion/table_rows.py": "32d87da97b33a6accbaaeb92290cdd40266fac493c3c0465aa878884f4661bf7",
+    "src/campusai/ingestion/tesseract_process.py": "438275578affd4a055db9cca0bb57e7158daf452011c81af609573eb92ce42f0",
+    "src/campusai/ingestion/tesseract_worker.py": "55f25ac5aa3a6d9df044fe6b7e6e3b9e6ab8b51a8ad158dcd64e2f0d96d555b1",
+    "src/campusai/ingestion/uet_html.py": "006427922a8c2255b50ce89974fb66cacbd25d1ce4c0112df711401b69efb4e4",
+    "src/campusai/ingestion/validate.py": "ab34b05cd8bc5d24cdf347fa48ffacbe781ff37efd38eb66f55eeb2474f49262",
+    "src/campusai/ingestion/vietocr_recognizer.py": "fc96a4a72b8137a55c99c28de13ce452cb4d94afbe7b50d7a225d42a5830e847",
+    "src/campusai/ingestion/vietocr_worker.py": "8210d280b5a49f837965cb9b501cf8b392db6992a9785f77670194be520a5e95",
+    "src/campusai/ingestion/__init__.py": "0d02f737f3dfc5de4353acf7dae714e31d24a77150c41082eb217c8c194f8039",
+    "src/campusai/llm/cache.py": "a443e2d34584b7a8e9d2f41c77e6a0ec13182c5be47443a4e67b8ecba666d1b8",
+    "src/campusai/llm/client.py": "130b3847ac84f320a8d9b4506059771f5905f1788437c258f544fb18b8b96e94",
+    "src/campusai/llm/factory.py": "7eb1b5547caa49ab446ea60e069d5e9061fa62a1305142011a3fecbb51ddc28a",
+    "src/campusai/llm/failures.py": "e991528f55570916612d095a477b30dc6b6370a64e596f736573ac8446986a84",
+    "src/campusai/llm/free_providers.py": "49869d3d90962ef0f23c846a597141789ca3033d1050829a945c1f107cb35382",
+    "src/campusai/llm/overload.py": "4191ffc4393528f83a600b06b171bde440dd1da27754423afe469f00c3ab3b77",
+    "src/campusai/llm/pdf_scope.py": "db1bea96fe06e293a3320114fd9aac6836cebdde52ec96cc2070c56f59fc664f",
+    "src/campusai/llm/project_router.py": "ac5b413aa816cab1ae75f7e77658b00ad68ec2f357749109445ffc306be7dd72",
+    "src/campusai/llm/quota.py": "0ef1599c06a5e6e3ba9c04523989065f95478445bf7ab06d0c9fd421b1180ef4",
+    "src/campusai/llm/quota_hints.py": "f729d90d01b2d4c68e05ea78a3ebe87689f6f485ed37dc8d20cc92aab1e94b42",
+    "src/campusai/llm/rate_limiter.py": "d2e5d032ee3f3f772cec0053fb3455e51cad698f2cd0cb6a348c082f4465ba92",
+    "src/campusai/llm/retry.py": "ea8467b2020133298aa160a8d4752d02d131e8d9638ac0025d5ef67584eaa5d2",
+    "src/campusai/llm/smart_router.py": "08b1e1d79c20ed2b18c8fbad5b6bf7dc1856c8f17470fef8273bf4eda74c8335",
+    "src/campusai/llm/streaming.py": "61c4b843fa2e62731905a9786533c8571ad3bac2700bb2254a72fb88b041d677",
+    "src/campusai/llm/__init__.py": "b61864df0bb39f10f4960b32e1d59614cc0e32d8bbe111668e32428319ece3ba",
+    "src/campusai/rag/abstention.py": "265a2f60ac68f5251033b67b6d2c3f7b2fe433e6be4b2f6983a9742e26d9d149",
+    "src/campusai/rag/admission_facts.py": "4ec840a939e930bfee95cf79ac9c518bc0872825acec64873da8de04e438ccd8",
+    "src/campusai/rag/award_conditions.py": "39a97e84e89c694ca838eefc470f152d7583dac801cf63908a962528bd89409a",
+    "src/campusai/rag/cache.py": "5514ade6792d94b22b85acd9de63cf6942ca4121cf53a24db832fc19a7a3b20f",
+    "src/campusai/rag/calibration.py": "6a246a42e9e54f4e97cbf37e71f18b25e3670cf017d954c821fc38931d1860fb",
+    "src/campusai/rag/cardinality_windows.py": "f53caa31b30756d9a115856f10c6ad977bae3a4d50e091d98c9dd3e2effa8378",
+    "src/campusai/rag/citation_handles.py": "49ad826259ed534e08dd7555b84d40fec1682c4e4844eae797b7ffe28d164895",
+    "src/campusai/rag/citation_pages.py": "810d054522d31c3a3cebfa8dfbb4d2b25bc990a593831390c7212e1895bfc86d",
+    "src/campusai/rag/citation_sections.py": "ed1df50198882f3bcdb538f3c1ccb69e1e874f0d9d37a613302f68e71d9a1f50",
+    "src/campusai/rag/claims.py": "23006ab4f557ecec4e26188b23e6228f5551ecd4ee371fe7a7fdc1d5ab708e48",
+    "src/campusai/rag/conditional_windows.py": "038f4404b28836f8c60264a18edc0c1fe7179da445876f90625745677d6c5df8",
+    "src/campusai/rag/confidence.py": "2fbb563c592ea16e452afc53a51624eec71511a8c07db0047246016070b21e0c",
+    "src/campusai/rag/contact_workload.py": "9509895b4efe3f92ea8046e18bec6f2cfa1592802d7a73c32e44cff1bd4b69ca",
+    "src/campusai/rag/context.py": "0f9b1da91b01d136ee624e9c5a51313a9775ef6675ac2a115b826ab87879df3a",
+    "src/campusai/rag/course_credits.py": "d48a6a7c888d9bd7305dfb6a6e2e6ee5dbb772f2f5b0e5dabce6697b4bd997c2",
+    "src/campusai/rag/course_failure_scores.py": "040f5b81594675dcb389baa1d4014c35f88cae6363071acc706e17f530d82e0f",
+    "src/campusai/rag/course_lookup.py": "14b0f8f13b06d0b29b61cfe2cae2e1d3325a7eda64ec11c0c822e4cc382594de",
+    "src/campusai/rag/course_schedule.py": "6bc9c34d8e82d0eed5d8f1dcfe6c94cec60d8203b7b41e9f3598b97193a2f3a9",
+    "src/campusai/rag/credit_sum.py": "64163db3d6e7872d334435054b0addf7b0b727218684bbf4a0447d094f48f077",
+    "src/campusai/rag/curriculum_lookup.py": "17989e37aef63d8e28ebc587ac5328da6550681d1cbb1618fecf3481755e099a",
+    "src/campusai/rag/decision.py": "4552b3c5efb0174f2d3bbbd7c0dfb5dbcc98bf068a50ffecc4cc2b2e86959481",
+    "src/campusai/rag/definition_completeness.py": "128a1b70d53e5abc40c6f060611506a0eb553004878da9af8927708eaefa7258",
+    "src/campusai/rag/document_scope.py": "eadc32ccf5075327cfae2ecd16984c875d376b088eca205f707956c06dac9ac3",
+    "src/campusai/rag/evidence.py": "79f9f634f82b0cae796cc5f79502f74ddf76e3def525208912bce1d546285373",
+    "src/campusai/rag/excerpts.py": "0f2d65ae7d4f5f321dd180110115758a6df06f780f0a6bd5db4809de2d29f746",
+    "src/campusai/rag/failed_credit_ratio.py": "c07463277e882152176d3081f1aac756d88edb13a891c97da723a1a1f253b4aa",
+    "src/campusai/rag/fixed_component_scores.py": "bfd9641c1fd54e5634c783f23619c7127c020d5f78e1d144a573e3108b522ac9",
+    "src/campusai/rag/footnotes.py": "83283ae9650f33677252c05e181741099353be5d894570ceebb80a892e4a787a",
+    "src/campusai/rag/grade_clauses.py": "b34863ffa75b4bc15e49326a58c5b5ee582af6415d813a1fbea8dfe8a5cfe0bf",
+    "src/campusai/rag/grade_ranges.py": "67682757af99bc61d66f29a507e4618401cbc1017cdbd82fe9af296087b16ea9",
+    "src/campusai/rag/grade_scalar_rows.py": "9916e3e1e34f0b517900ed2869f503826fcb10bb78bbfcfe59fe3d44efccfd81",
+    "src/campusai/rag/grade_statements.py": "530d1723e52a4b623df372608f3ee75f4431917bbc51504560c747847b6d3a8d",
+    "src/campusai/rag/grounding.py": "d08876101c5f73d4e58f27944fccd819190b902ae8e12f791b98cf0594ec75a8",
+    "src/campusai/rag/headed_record_rows.py": "0ceeea63bac6697a8adbcab8c9fe93eabe9e2a41131b9ca225b427c080ccdd52",
+    "src/campusai/rag/identifier_ownership.py": "8adacd49785baa66d12c733aa2158e1c31c191f584fda233ddbb80ae13c9c9cc",
+    "src/campusai/rag/multi_hop.py": "d9c8ae58b6c8a20151c5acaaafec2eccb35685d134b55a1fcc952902518d0416",
+    "src/campusai/rag/multi_hop_evidence.py": "b9e823c7890d617b36749181e151faa2d45c9f0e6983d356ccf268bcecf8905c",
+    "src/campusai/rag/necessary_bounds.py": "5966f3d3abe6b497c21a633beb4fddfd032efe988442974f53df2a73089c5f79",
+    "src/campusai/rag/notice_dates.py": "9d55ee31b9e5e965bbecfdf073bd33b06cde53571506f63d8381a8d79ca57b21",
+    "src/campusai/rag/numeric_inference.py": "263dc65156a5d4e6961e8bf3c9e96611bd6f4874d2a947bf997eb5c1aad7ecee",
+    "src/campusai/rag/observation.py": "0c298261a58c21a504fc4bf0d6c4e788318c1a2dda2fe49c7d6b9837f5eae92e",
+    "src/campusai/rag/online_workload_caps.py": "08bf2e29431da434a226645683a8d799955a846e3dfcdc83a488d3187dae88a0",
+    "src/campusai/rag/page_queries.py": "1dd4c1e07a8eae85060a42d6fb43397d2e9a83f783bb2e79a7f137f095875905",
+    "src/campusai/rag/paraphrase_anchors.py": "df6bbaa4946a70c46f87d0e9227d1d1f62547c085163651b4ad82624a63ecab0",
+    "src/campusai/rag/percentage_boundaries.py": "60c12a16192c61a3370f6f1a90a2092342c74120ae8c24dc850d4027ab5de976",
+    "src/campusai/rag/policies.py": "bff8dbc800e3fecf2a33058a19e629cd3b238842bf1df24c98ebc042043e553a",
+    "src/campusai/rag/policy_context.py": "1f3e9f5f6c4d2a99828e456091e605893f0b3230ede233d4b0723a05bbc7dfad",
+    "src/campusai/rag/policy_relation_fields.py": "a77d9d45a6156df75d5183270565b83f3f5ab266d8877ba82637594939f19187",
+    "src/campusai/rag/presentation.py": "28bebc43d5e5217830e8f08863898b57bb78ad8f6cb7e3276fbffdaa2ba1e845",
+    "src/campusai/rag/proportional_credit_caps.py": "7dceb2747e4ddc4b891e6b8757349d2ec85f0ab9ba5f075586a3ddd0e9b8b2e3",
+    "src/campusai/rag/prose_grade_fields.py": "6becc76a83f7c75968d4f8c14e61645fbe4731d4f1d5ed84c55279015a954003",
+    "src/campusai/rag/prose_headers.py": "f4591c2dce43bc60090a93bbfc75ee69b44ae9751f7ff7bff63386dd71b62660",
+    "src/campusai/rag/quantity_fields.py": "0b7cb7065a759f001524e222afd1ccf5b4004f7ff80c86e7fcd81baad53fdde3",
+    "src/campusai/rag/quantity_tokens.py": "903983d8433974573ca85ff075a51552c0898d091959f4ace77574874394a10f",
+    "src/campusai/rag/query_presentation.py": "b2d9ed33c673d5f8e69a7df736e9c9a9b31445f74444a6604d8424953d6b38a2",
+    "src/campusai/rag/refutation_coverage.py": "d0abb6ed05c9033e5fed6e0544c32dae48f2373afa8c14f704996503bbcad444",
+    "src/campusai/rag/registration_totals.py": "de1e8388bb87afc60905e47a6d539addb7d2ee2d224c5c75c7dc742708688c44",
+    "src/campusai/rag/regulation_facts.py": "b1e6f78a67fdae0b7f16991f3aca7239f70fc5eb9ef44e3a1e4e8f2137ef9b70",
+    "src/campusai/rag/relations.py": "fcdaf3f20a1448ce222eef480ead18a42f5aa1e4489b1590f1a9d72dd6bcdb53",
+    "src/campusai/rag/relation_index.py": "edfc5de1c16b44c7d3b55ff31f285abe7da62438cdcdc1687ee52a51faffc68f",
+    "src/campusai/rag/relative_duration_minimum.py": "7126d5836de67c046d34adbf38f7b65e98f126b3e55dc39efd1383d8a17ec47a",
+    "src/campusai/rag/relative_quantities.py": "b93cbeb53093c59794c79426a69e516d4a3c9e8863581e50f920f7b296ed4789",
+    "src/campusai/rag/replacement_fields.py": "33ca9d112ef8d938996f4c219cb9a1f903f90a51f66d0c8d0368f410b4f98157",
+    "src/campusai/rag/request_completeness.py": "0b1841c94154cf059a22814f5d8103cb637fe6c9f96f753a742f2b603c68dd9b",
+    "src/campusai/rag/result_age.py": "461c12a3f6ff2f332263649b604dd49700754a9404bfe448dea3ab021ffdb64b",
+    "src/campusai/rag/schemas.py": "f18e9e98ae058decbf39f81713e8ffb028568ffbcd6c88a1f27fe0f0eb003342",
+    "src/campusai/rag/score_applications.py": "f2678887272e480342a77d63bdf1fc534021c24899d0d0e86b3abab66c027966",
+    "src/campusai/rag/semester_citations.py": "ba4e0985e535d3fa0f61aae667176f4e36b6f176fe57f182a0b7b5157e33316c",
+    "src/campusai/rag/semester_credit_bounds.py": "66e861f35e70709b8246e47fed58240c5315ac69e813d2da66b07caec73f2792",
+    "src/campusai/rag/semester_totals.py": "a01efdc3b8527c7915dacc37932a07a3225deaadbcb9b758771945dd69e1b290",
+    "src/campusai/rag/service.py": "8e2151a4bdc4ac43b9d28ef4a6aa5f9a230518ded719ac2eaf62c7258af29722",
+    "src/campusai/rag/source_citations.py": "dac5ee385423a7520a9269f79badadfd29be7cbb7ce5d35f2676ce6338e2ed09",
+    "src/campusai/rag/source_duration_arithmetic.py": "b1bf05cf9e1ac59f47870bd7d033e768a581e23975fc68e4ac620521604a4709",
+    "src/campusai/rag/source_list_context.py": "b3ce9d168bbc996adc6d7f83be8da4b3a0b7a0d88e51e0cd489d67d2ffdfce01",
+    "src/campusai/rag/source_options.py": "2b52d4f973f76e668badda705b164ee2da77471e5b91620f8370ae190b917b55",
+    "src/campusai/rag/source_windows.py": "7ed4e6e71ba4e0d773e172038b60e10e5b8b3cd43c8e23c210d1bb0b5f96f1a1",
+    "src/campusai/rag/standard_duration_caps.py": "9888bc407c4ed750c15ab83192a77a48d16c1eb9660a58d591aa6846d2d701cd",
+    "src/campusai/rag/subsection_citations.py": "9f6d43d3fa1193a2ee8a07610d63954861ca191827515465e6cc5cdb9ea07038",
+    "src/campusai/rag/symbolic_relations.py": "39a7057a77ebdb9d4e550ec20ce69ec7b43d2389a4c64c5bc38f01da17f42077",
+    "src/campusai/rag/table_category.py": "b5be010cb2159a352a9a5719c768a9f376960803cfb0cc3e1a0facea14809c7c",
+    "src/campusai/rag/table_fields.py": "eb83dd8b11b1187c4528a9d351bb414bc46172e39c73d0a9ee2ff2c02d08cf85",
+    "src/campusai/rag/table_lineage_source.py": "b1b3f082d2b59c33a75f7b31931d7189d1aa0be69b6aaa0a5f4230724929a583",
+    "src/campusai/rag/table_projection.py": "c5d9bad4c912b91e53003c4d3913f17e6748c95caf27e0bb242299d35123f520",
+    "src/campusai/rag/temporal.py": "6d48ef89548b4b4c646d5fea4e4a40f04d93f11d9e21e65e3da0bd1820e2668a",
+    "src/campusai/rag/transition_scope.py": "4307d843e648e5284fb8e1bc417372b28562b443c23e5c1170a4d6d735603150",
+    "src/campusai/rag/typed_numeric.py": "1578ec92d31ae0d17571cbdcf74d49567e0de56c3c74f4eb01f179389b38f835",
+    "src/campusai/rag/uet_answer.py": "7e9a2cdee3560988edf8fa383a03e661c7a6cc74ba64873b37eb76ee7d069a0e",
+    "src/campusai/rag/uet_evidence.py": "5d9f2014aca5cb50c2423b8b65193cffb77df03bc57369d9475fc966ec697cf8",
+    "src/campusai/rag/vertical_table_projection.py": "087f69d63b901ab97598c38c705d0443372d8f64559a7c561b6aa56de9c25353",
+    "src/campusai/rag/weighted_scores.py": "487a8425f23d9ce0f8269ea6797732de4e03737e9c31692cc5a3b7eb94d04702",
+    "src/campusai/rag/word_quantities.py": "cf10995212401a518cf49b341945cc360d1c6ad1f57003e830b359e516e35d28",
+    "src/campusai/rag/year_cells.py": "cb76e77716664ebd2eeb586f6739c976c187c7c3d560a429005663dec7da085a",
+    "src/campusai/rag/__init__.py": "faf5da070ae5c629ab4346e9d37d0e51abc253afe8aa2665e7238872cf988130",
+    "src/campusai/retrieval/bm25_index.py": "8a83037e78fb3d92efced1b7b74b78ce2a05662cf52ce07cc5e8fa0e25e95cb0",
+    "src/campusai/retrieval/calibration.py": "4d0273d6595237f95f54bb5ba82a9b975c65e783e3377b02366c75231649011d",
+    "src/campusai/retrieval/canary_rollout.py": "0d43f8619d621a26c4ee04a46e0433ff2d94f24ab1219265e566041d7489cad0",
+    "src/campusai/retrieval/confidence.py": "b21be31af9d64ab74624a40b081bba657d72e080b2cf345ea7cb7aaa6679efa4",
+    "src/campusai/retrieval/contracts.py": "9771410aa01f6f2a987b5bb556d3f18a510bdbd442242feeeabd6557cc087e14",
+    "src/campusai/retrieval/cross_encoder_provider.py": "3bf94cc6dde8418a1223fe925e378fe2658f2be1eae4700d8d9dc52bfb26819f",
+    "src/campusai/retrieval/degree_scope.py": "37150f0c601e58ec821272556bc07fb75e87f903324eb16c36282185a571dfd4",
+    "src/campusai/retrieval/dense_index.py": "794b1ad457eea469171fb9434cdacbe98ff4c50448e9ef8b5bbbc07630e31412",
+    "src/campusai/retrieval/document_owner.py": "8bb114e22c93ef0e82048e8cea61deb00fb14ecd047d5cdefdb102bb6d0a7b66",
+    "src/campusai/retrieval/evidence_policy.py": "bd72ee1e9ab19f28720c2594b75f7b60db636085316e712a5526fe62e866e73d",
+    "src/campusai/retrieval/fusion.py": "ab6aea29274ef18b652cef8c443327a1270cc58ac535fd180d82ff1fe7565fed",
+    "src/campusai/retrieval/grade_symbols.py": "0918a8307d91625bf1b9f1d48c37b7226ae409a06f0ede9e4d63e7ce91e981c8",
+    "src/campusai/retrieval/hybrid.py": "6b3f972e0a7b97063905575b384fd926c8b8a6fb9610cec79dd89f1539c28886",
+    "src/campusai/retrieval/identity_anchors.py": "84ca53dd1a1fcbc1ce8e14c6fe2ed3b604febee0ed7adf5130f8269553cf43f4",
+    "src/campusai/retrieval/identity_nouns.py": "9887b7606a64e024ce73f46396cdd808de8fb37a12bbd58cbdee96c022bc4981",
+    "src/campusai/retrieval/index_builder.py": "07fd0fc3578f6acac48e8b2f2bd8b803df90aadbf02d29139e3004bf3c5524a4",
+    "src/campusai/retrieval/institution_scope.py": "b434eee351850f815f82779bf8a9b9a4e839a8818a52be1f5720c9022a17ce75",
+    "src/campusai/retrieval/learned_rank_features.py": "41705899962c2334084ec638347f57269ba0ab533040071f6317c5501edc42ac",
+    "src/campusai/retrieval/model_runtime.py": "786aa0589b6ea26a62e0d59aa40a7b220c44bbbadc7b540910e9ab0bba879a94",
+    "src/campusai/retrieval/negative.py": "c33db9d950f77c28918e57ce3e0f0783b736fbfe2f0396a3980a203a09c37fd6",
+    "src/campusai/retrieval/numeric_labels.py": "0b94f4b6586d5db841909241e79005cbccc900f02c0abb82c287dcd81715ca19",
+    "src/campusai/retrieval/predicate_context.py": "8a05db76196456d099fc3b8e35e090403ae7cd7b2cf4e92f9b3afee60853a1c2",
+    "src/campusai/retrieval/query_roles.py": "cc923e864a114717688a8624bae68b75a4e5e5737c28aea850050cbc5a9d9899",
+    "src/campusai/retrieval/recognition_age.py": "f5328ad9b5be6b7754a7c2a52545f5b7affa83c6f187299a41821236ea7a3a68",
+    "src/campusai/retrieval/reranker.py": "ad4d3356d41708429a53f0742dd2cbd5324c893815241bcc5edce436140b35d6",
+    "src/campusai/retrieval/reranker_activation.py": "74304ed1d14dde6b14f86824c57ce86b3ce2168d861e8961623bd1d39a75b5b7",
+    "src/campusai/retrieval/reranker_inputs.py": "5128b7c4f089dbee0979095697f985d1678c23732f9d2d0aeebea8c33646c66d",
+    "src/campusai/retrieval/rerank_policy.py": "3d31894a9be06a87ea5821040622baf2a14e0b17247dbf16755b7c96eb4015da",
+    "src/campusai/retrieval/route_probability.py": "4922fb7ff65f1b186c0e9c4508ca77d5a00b3a996ff9a84600df4156e926aa62",
+    "src/campusai/retrieval/route_utility.py": "fc4663158b66fcc8e2f5c5a54ed90ed2150b6f9903681f87d73eb5f7e97b070f",
+    "src/campusai/retrieval/routing.py": "5994b8b736012b5832bb3d35a0ce551cba8442ba4b2918ea486c8552d84481c9",
+    "src/campusai/retrieval/runtime_provenance.py": "e5e0d7a1ee5ae7a82a9b9cbd587db7f5254746fcaaefd2aaf09ea7322f19886c",
+    "src/campusai/retrieval/source_context_inputs.py": "6fd4ba5aaa2046446a97eff92c50041d58d3b3a6b8b3585b57bbb87bfe9a19f9",
+    "src/campusai/retrieval/source_scope.py": "1a4e1658a1e0eed035fa3a8b37f22519c03e804400af449ede5b021229af7a40",
+    "src/campusai/retrieval/table_column_queries.py": "c49663788da0f3dd8e2b78491d8ebd3b4137365cce2396bad04a5edae7d01a1d",
+    "src/campusai/retrieval/table_links.py": "436f0a1ca984efe59b5af9b74da72fbc4808d9f7ab3fe9e832b75aa148d08db5",
+    "src/campusai/retrieval/tokenizer_vi.py": "b4f3a27a4dffb97b1c5cfe74a238ccfdb8513a9dd6f1bc7b613c0ebb617c4310",
+    "src/campusai/retrieval/uet.py": "37650e40104144d1080ed1e3adb9ab85351e501844e456823d9203c65a996b1d",
+    "src/campusai/retrieval/__init__.py": "13b60a595fd19e3131ca624271413526f053c36198bf48ea0e391492e28924fb",
+    "src/campusai/ingestion/background/commit.py": "adad28431dfe5b7db19f7de8171eb4f61e0d249d43bae3fa4d9900b7e346dced",
+    "src/campusai/ingestion/background/executor.py": "ddbebb85116474a245006a3145ba66284fe20e6390c93ee2e803b27127ef9fa7",
+    "src/campusai/ingestion/background/journal.py": "996896791314079d7a227be03c546b90bb1895b9fab9aa2acc08e2edea20f7f6",
+    "src/campusai/ingestion/background/manager.py": "b7c72383c0d32e5889dcbc92816b2b9af3c45083ef4f31bbc7ed6d2e3d83d881",
+    "src/campusai/ingestion/background/progressive.py": "b2b42e37b335960bf38da34a3272e5519ae1a18dad74e4e53ac58ff55e4fb402",
+    "src/campusai/ingestion/background/state.py": "e999945cd2836326cd0168ffa24ba7153bc27b0cf63ff505a28a12e24323be33",
+    "src/campusai/ingestion/background/__init__.py": "86502f40a09ffaddaf911c2f7d74861e949d71c569a5acaf4a6c80562abbc9b9",
+    "src/campusai/deployment/config/preflight.py": "a03f268552e45e84bc2149822f297c03cf076c2debd00455c3319ab2ed6d455c",
+    "src/campusai/deployment/config/settings.py": "2a39fc8874db116e5dedf45f05c1671b17dca1185817c37115125ab119257f0d",
+    "src/campusai/deployment/config/__init__.py": "f0fc6322469bbf10179d58873871dfb20ee06f6eeb112af605c8becf93a5df2d",
+    "src/campusai/deployment/runtime/models.py": "ca818c2810c7a9c9c8c4b3c000cc77a9f330e61de2ac4ae2bddd48b03d7c06ad",
+    "src/campusai/deployment/runtime/__init__.py": "907c760bd7ed4c9f7fb8f39b233ce5715c1cbfc2544ed0595a5a3faf864cf6f4",
+    "src/campusai/ui/features/chat.js": "34479e9bcde481a5666611fc2387452569490ab81db5dcf6a8aacaa20406eb5b",
+    "src/campusai/ui/features/documents.js": "d6da7298892f89259f039da6fa8ba52c082a0b3fbabc8ade8b24b75db7151422",
+    "src/campusai/ui/features/excerpts.js": "d42c0a448424540c6675345af4cb80c15dde9da07e576d59901e5f8366a0d235",
+    "src/campusai/ui/pages/admissions.html": "d5e4ba34a2d11a84facdfe239a946bc8c548f5f72f956efb19ede9bea3aa3e16",
+    "src/campusai/ui/pages/index.html": "4ec37d91ec5b7789bda03a58e81f8bce0f37c530b69f90884ea6a7196b5da957",
+    "src/campusai/ui/scripts/admissions.js": "4bbab3fc711e07582fb4d6c998e37c23582d54e0ced175560327508f616014f9",
+    "src/campusai/ui/scripts/api.js": "faf24db56f9b35d2dcc9b6c0011e9914d142c691a3536e1285fa2d14182b56bd",
+    "src/campusai/ui/scripts/app.js": "a8187ca128ad3bd384f60fa97b0b9049d7837f9cd3fcc0a8109d67fe01c4476c",
+    "src/campusai/ui/scripts/shared.js": "c66cbdb3fb56ff66988e3c1753274e5d3fd557ca1db9ba0c2f34aa0e592007ef",
+    "src/campusai/ui/styles/admissions.css": "72a813bf03bb2a4936cdff8cf3ae326b10cc882b89df425137920bff33670e4f",
+    "src/campusai/ui/styles/components.css": "5a0c0873f5e92c7e81784b7b647a51e66e03b1026164d40e02f90f310feb8602",
+    "src/campusai/ui/styles/layout.css": "72afc73afc9c3bd1cbe072a3c61e5a18fb9c8ed794ca18a34c359326e5b2e742",
+    "src/campusai/ui/styles/responsive.css": "0732424f1d474063299d2fbc97698de2a2b77764015af1202c54af5d5674ae5d",
+    "src/campusai/ui/styles/tokens.css": "ac9f163fb35a5203ed1055885f594c21e16b75e8f7a087ef15f6b079ad830724",
+    "configs/free_llm.yaml": "6e507e697717a09a3af2bebc9dbf7dc29ab9937d0699d790a46500c4047766b2",
+    "uv.lock": "eb3833ec641295dcda1e124469ef22a6fba6f559740185e6f20762a57e04d2b9",
+    "scripts/evaluation/uet_native_observation.py": "164728d7f21979d08febb5c018c17d8a5d701ead5de69a7d9a886396d3959950",
+    "scripts/operations/serve_uet.py": "4242cb6e3dab07cb8383c16712c41a038c0f106e0ff06b25a81949bfdd3d0169",
+    "scripts/operations/encoder_assets.py": "29881f725db767bc8dc88d18aa39028094bc4cc93add838b0824be56eb790b40",
+    "data/uet/index-release-reviewed-final-20261129/dense.json": "1cd4f6a74554680962c350ef95692a317f6d6d0f87339273218d6fce0f998726",
+    "data/uet/index-release-reviewed-final-20261129/bm25.json": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4"
+  },
+  "bank_commitment_sha256": "3ecc68966433cde45275c9e0f4e980a43a77e005250f17208cded3f60f6aead5",
+  "segments": [
+    {
+      "path": ".local_artifacts\\uet-dev40-20261129-r1\\results.json",
+      "sha256": "d9d75d6671be7e0717d5b79a6ea74e7c8a3deb71deca5d92f6f525e4f6720409"
+    },
+    {
+      "path": ".local_artifacts\\uet-dev40-20261129-r2\\results.json",
+      "sha256": "cfe6b0980775f6abc3b94ab5c334d650544d419322b1360c051f33d071f731bd"
+    },
+    {
+      "path": ".local_artifacts\\uet-dev40-20261129-r3\\results.json",
+      "sha256": "ab4d341c486ceebbe3c5cf942c7c40f176f3f6b3f15dd26ee99863410e5b7596"
+    },
+    {
+      "path": ".local_artifacts\\uet-dev40-20261129-r4\\results.json",
+      "sha256": "89462f56c12c55c48a2b5ef82315fd2f1932f59b1a8402169045ff46158259d8"
+    },
+    {
+      "path": ".local_artifacts\\uet-dev40-20261129-r5\\results.json",
+      "sha256": "56342ff0bd58d6106bdd8cb1d4c8f08a39c256dcf98ccde505c12da6911a67fa"
+    }
+  ],
+  "recordings": [
+    {
+      "started_utc": "2026-11-29T04:53:57.580869+00:00",
+      "ended_utc": "2026-11-29T04:55:17.216908+00:00",
+      "browser_target": {
+        "id": "0D4404B07303A905708E701036F6AA9F",
+        "url": "http://127.0.0.1:55829/"
+      },
+      "actual_browser_viewport": true,
+      "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+      "path": "web-session.mp4",
+      "fps": 10,
+      "error": null,
+      "encoded_frames": 796,
+      "elapsed_seconds": 79.59818989999985,
+      "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+      "bytes": 8842684,
+      "sha256": "7769650d42338742b9947a981f8cdac070a95ea5f00ed7316b391424267ada25",
+      "decoded_frames": 796,
+      "sampled_fps": 9.62333441203041,
+      "local_path": ".local_artifacts\\uet-dev40-20261129-r1\\videos\\web-session.mp4",
+      "manifest_sha256": "50e6797e28e5c13e880b22e8896bb71cdfb14b8aafb8fa599bf372c6e20b8da1"
+    },
+    {
+      "started_utc": "2026-11-29T04:56:56.816414+00:00",
+      "ended_utc": "2026-11-29T04:58:12.744725+00:00",
+      "browser_target": {
+        "id": "C7263E73745A96A40F95578747CF74B9",
+        "url": "http://127.0.0.1:64954/"
+      },
+      "actual_browser_viewport": true,
+      "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+      "path": "web-session.mp4",
+      "fps": 10,
+      "error": null,
+      "encoded_frames": 759,
+      "elapsed_seconds": 75.87959529999898,
+      "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+      "bytes": 7462518,
+      "sha256": "51eda10ec395abe43a8f2700cd45defd9cabdce39a1b14057028c955ec1cc2b7",
+      "decoded_frames": 759,
+      "sampled_fps": 9.607325884090605,
+      "local_path": ".local_artifacts\\uet-dev40-20261129-r2\\videos\\web-session.mp4",
+      "manifest_sha256": "d654863a7bc6e2b99590aa8e72cfc8f254fdb16e4e06815907eeabe30f64a113"
+    },
+    {
+      "started_utc": "2026-11-29T05:04:04.335373+00:00",
+      "ended_utc": "2026-11-29T05:07:16.457059+00:00",
+      "browser_target": {
+        "id": "F2E4D2A3C0E83DFB71E300BCBD04EDE9",
+        "url": "http://127.0.0.1:49298/"
+      },
+      "actual_browser_viewport": true,
+      "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+      "path": "web-session.mp4",
+      "fps": 10,
+      "error": null,
+      "encoded_frames": 1921,
+      "elapsed_seconds": 192.08213710000018,
+      "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+      "bytes": 21502296,
+      "sha256": "02ac3b76a91158129e4448bb599a16369008e020cec2f0f2e0f31f0300d1ca10",
+      "decoded_frames": 1921,
+      "sampled_fps": 9.844746776299784,
+      "local_path": ".local_artifacts\\uet-dev40-20261129-r3\\videos\\web-session.mp4",
+      "manifest_sha256": "669c97ddb995f3f12c106304c40897187afb18bfa814336b30b36e163b5c63b3"
+    },
+    {
+      "started_utc": "2026-11-29T05:11:15.279518+00:00",
+      "ended_utc": "2026-11-29T05:17:13.879488+00:00",
+      "browser_target": {
+        "id": "F2DF43620984A6BC12BB97C6E9236845",
+        "url": "http://127.0.0.1:61162/"
+      },
+      "actual_browser_viewport": true,
+      "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+      "path": "web-session.mp4",
+      "fps": 10,
+      "error": null,
+      "encoded_frames": 3586,
+      "elapsed_seconds": 358.5386916000007,
+      "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+      "bytes": 44653548,
+      "sha256": "5613660b4d00ce219f319237408d02f1d3c61b683e1aacbd0401db9526bb2f4e",
+      "decoded_frames": 3586,
+      "sampled_fps": 9.92082607354501,
+      "local_path": ".local_artifacts\\uet-dev40-20261129-r4\\videos\\web-session.mp4",
+      "manifest_sha256": "3c92e9b11fa84bbc1316b89bedbe62a5644bd7d5af5be3edf0dfda4f36ec972b"
+    },
+    {
+      "started_utc": "2026-11-29T05:20:14.488399+00:00",
+      "ended_utc": "2026-11-29T05:21:14.887182+00:00",
+      "browser_target": {
+        "id": "AC22C9C2153DC405E8B4A44E6E4F8EDB",
+        "url": "http://127.0.0.1:60638/"
+      },
+      "actual_browser_viewport": true,
+      "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+      "path": "web-session.mp4",
+      "fps": 10,
+      "error": null,
+      "encoded_frames": 604,
+      "elapsed_seconds": 60.35791579999932,
+      "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+      "bytes": 5823802,
+      "sha256": "54b87c57e67e419e559386a2dedd9ea55e56d1c30576a35adb4be81e37aae237",
+      "decoded_frames": 604,
+      "sampled_fps": 9.543073056210574,
+      "local_path": ".local_artifacts\\uet-dev40-20261129-r5\\videos\\web-session.mp4",
+      "manifest_sha256": "89787f1bc19e58119ba18861ed13f9ab26eb4850e009c72cca7d079add56e856"
+    }
+  ],
+  "rows": [
+    {
+      "id": "uet-p-cn4",
+      "group": "programmes",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "programmes",
+        "answer": "Ngành Cơ kỹ thuật năm 2026 có mã ngành là 7520101. [1]\n\nNgành Cơ kỹ thuật năm 2026 có số lượng tuyển sinh là 60. [2]",
+        "citations": [
+          {
+            "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2026 / THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2026",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": 1,
+            "status": "official",
+            "excerpt": "Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Mã ngành: 7520101 | Ngành đào tạo: Cơ kỹ thuật | Mã xét tuyển: CN4 | Điểm trúng tuyển: 26,13 | Tiêu chí phụ: NV<=2",
+            "source_date": "2026-08-09T11:25:20+00:00",
+            "source_date_status": "declared_by_source_metadata"
+          },
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / 4. Số lượng tuyển sinh",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 5,
+            "section_id": null,
+            "row_index": 4,
+            "status": "official",
+            "excerpt": "Mã xét tuyển: CN4 | Tên ngành xét tuyển: Cơ kỹ thuật | Mã ngành: 7520101 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 60",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "adc404fd751843efaba81422aa33ec72"
+      },
+      "elapsed_seconds": 9.681238800001665,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Ngành Cơ kỹ thuật năm 2026 có mã ngành là 7520101.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã ngành: 7520101 | Ngành đào tạo: Cơ kỹ thuật"
+              }
+            ]
+          },
+          {
+            "text": "Ngành Cơ kỹ thuật năm 2026 có số lượng tuyển sinh là 60.",
+            "support": [
+              {
+                "id": 6,
+                "quote": "Tên ngành xét tuyển: Cơ kỹ thuật | Mã ngành: 7520101 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 60"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": false,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1621.8972999995458,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.057699999160831794
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 9681.203000000096
+      }
+    },
+    {
+      "id": "uet-p-cn7",
+      "group": "programmes",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "programmes",
+        "answer": "Mã xét tuyển CN7 ở UET năm 2026 là ngành Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ), mã ngành là 7520121 và số lượng tuyển sinh là 120. [1]\n\nNguồn hiện có chưa đủ để trả lời toàn bộ các ý bạn hỏi.",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / 4. Số lượng tuyển sinh",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 5,
+            "section_id": null,
+            "row_index": 7,
+            "status": "official",
+            "excerpt": "Mã xét tuyển: CN7 | Tên ngành xét tuyển: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ) | Mã ngành: 7520121 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 120",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "c6cad788f0704e3283c5df9c0f6dd939"
+      },
+      "elapsed_seconds": 1.1982097000000067,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Mã xét tuyển CN7 ở UET năm 2026 là ngành Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ), mã ngành là 7520121 và số lượng tuyển sinh là 120.",
+            "support": [
+              {
+                "id": 2,
+                "quote": "Mã xét tuyển: CN7 | Tên ngành xét tuyển: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ) | Mã ngành: 7520121 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 120"
+              }
+            ]
+          }
+        ],
+        "missing_information": true
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1057.5270000008459,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.0532000012753997
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1198.1785000007221
+      }
+    },
+    {
+      "id": "uet-p-cn8",
+      "group": "programmes",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 503,
+      "response": {
+        "error": "provider_unavailable",
+        "request_id": "25668e010baf4d868ebabb5826233b4d"
+      },
+      "elapsed_seconds": 1.531072599998879,
+      "provider_attempts": 1,
+      "provider_failures": 1,
+      "generation_error": "LLMProviderError",
+      "validation_error": null,
+      "raw_draft": null,
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1402.3933999997098,
+          "provider_inference_failure.provider_overloaded": 0.0,
+          "serialization": 0.051700000767596066
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_failure.provider_overloaded": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1531.0513000003994
+      }
+    },
+    {
+      "id": "uet-p-cn10",
+      "group": "programmes",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 502,
+      "response": {
+        "error": "answer_validation_failed",
+        "request_id": "75f4e127b1cd4dcabdecbbe7b8af55a5"
+      },
+      "elapsed_seconds": 9.802014599999893,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": "LLMResponseError",
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Ngành Công nghệ nông nghiệp năm 2026 có mã xét tuyển là CN10 và mã ngành là 7519002.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã xét tuyển: CN10 | Tên ngành: Công nghệ nông nghiệp"
+              },
+              {
+                "id": 2,
+                "quote": "Mã ngành: 7519002 | Ngành đào tạo: Công nghệ nông nghiệp | Mã xét tuyển: CN10"
+              }
+            ]
+          }
+        ],
+        "missing_information": true
+      },
+      "strict_recall_at_5": false,
+      "packed_evidence_complete": false,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1863.0228999991232,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.03680000008898787
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 9801.993500001117
+      }
+    },
+    {
+      "id": "uet-p-cn13",
+      "group": "programmes",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "programmes",
+        "answer": "Đối với mã xét tuyển CN13 trong năm 2026, tên ngành xét tuyển là Kỹ thuật năng lượng*, mã ngành là 7520406 và số lượng tuyển sinh là 60. [1]\n\nDấu * trong tên ngành mang ý nghĩa là Chương trình đào tạo thí điểm. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / 4. Số lượng tuyển sinh",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 6,
+            "section_id": null,
+            "row_index": 13,
+            "status": "official",
+            "excerpt": "Mã xét tuyển: CN13 | Tên ngành xét tuyển: Kỹ thuật năng lượng* | Mã ngành: 7520406 | Nhóm ngành: Vật lý kỹ thuật | Số lượng tuyển sinh: 60\n\n(-) * Chương trình đào tạo thí điểm.",
+            "source_date": null,
+            "source_date_status": "not_verified",
+            "fragments": [
+              {
+                "page": 6,
+                "content": "Mã xét tuyển: CN13 | Tên ngành xét tuyển: Kỹ thuật năng lượng* | Mã ngành: 7520406 | Nhóm ngành: Vật lý kỹ thuật | Số lượng tuyển sinh: 60"
+              },
+              {
+                "page": 6,
+                "content": "(-) * Chương trình đào tạo thí điểm."
+              }
+            ]
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "ee8e9e6edfc7480dac76e299457c0a22"
+      },
+      "elapsed_seconds": 1.7069936000007147,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Đối với mã xét tuyển CN13 trong năm 2026, tên ngành xét tuyển là Kỹ thuật năng lượng*, mã ngành là 7520406 và số lượng tuyển sinh là 60.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã xét tuyển: CN13 | Tên ngành xét tuyển: Kỹ thuật năng lượng* | Mã ngành: 7520406 | Nhóm ngành: Vật lý kỹ thuật | Số lượng tuyển sinh: 60"
+              }
+            ]
+          },
+          {
+            "text": "Dấu * trong tên ngành mang ý nghĩa là Chương trình đào tạo thí điểm.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "(-) * Chương trình đào tạo thí điểm."
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1571.018599999661,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.051900000471505336
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1706.9582999993145
+      }
+    },
+    {
+      "id": "uet-p-cn14",
+      "group": "programmes",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 503,
+      "response": {
+        "error": "provider_unavailable",
+        "request_id": "cdf29016538046ada8b2c27cadd777e9"
+      },
+      "elapsed_seconds": 5.3294078999988415,
+      "provider_attempts": 1,
+      "provider_failures": 1,
+      "generation_error": "LLMProviderError",
+      "validation_error": null,
+      "raw_draft": null,
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 5188.067600000068,
+          "provider_inference_failure.provider_overloaded": 0.0,
+          "serialization": 0.05359999886422884
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_failure.provider_overloaded": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 5329.384000000573
+      }
+    },
+    {
+      "id": "uet-p-cn15",
+      "group": "programmes",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "programmes",
+        "answer": "Năm 2026, ngành Mạng máy tính và truyền thông dữ liệu có mã ngành 7480102 và mã xét tuyển CN15. [1]\n\nNăm 2026, ngành Mạng máy tính và truyền thông dữ liệu có số lượng tuyển sinh là 120. [2]",
+        "citations": [
+          {
+            "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2026 / THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2026",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": 12,
+            "status": "official",
+            "excerpt": "Nhóm ngành: Máy tính | Mã ngành: 7480102 | Ngành đào tạo: Mạng máy tính và truyền thông dữ liệu | Mã xét tuyển: CN15 | Điểm trúng tuyển: 26 | Tiêu chí phụ: NV<=3",
+            "source_date": "2026-08-09T11:25:20+00:00",
+            "source_date_status": "declared_by_source_metadata"
+          },
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / 4. Số lượng tuyển sinh",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 6,
+            "section_id": null,
+            "row_index": 15,
+            "status": "official",
+            "excerpt": "Mã xét tuyển: CN15 | Tên ngành xét tuyển: Mạng máy tính và truyền thông dữ liệu | Mã ngành: 7480102 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 120",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "ab3e18a05a0b48ebb703b44952b61b5f"
+      },
+      "elapsed_seconds": 9.642739799999617,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026, ngành Mạng máy tính và truyền thông dữ liệu có mã ngành 7480102 và mã xét tuyển CN15.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Nhóm ngành: Máy tính | Mã ngành: 7480102 | Ngành đào tạo: Mạng máy tính và truyền thông dữ liệu | Mã xét tuyển: CN15"
+              }
+            ]
+          },
+          {
+            "text": "Năm 2026, ngành Mạng máy tính và truyền thông dữ liệu có số lượng tuyển sinh là 120.",
+            "support": [
+              {
+                "id": 5,
+                "quote": "Mã xét tuyển: CN15 | Tên ngành xét tuyển: Mạng máy tính và truyền thông dữ liệu | Mã ngành: 7480102 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 120"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1609.949499999857,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05649999911838677
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 9642.704500000036
+      }
+    },
+    {
+      "id": "uet-m-d-overview",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "methods",
+        "answer": "Trong năm 2026, Trường ĐHCN tuyển sinh theo các phương thức: xét tuyển thẳng, ưu tiên xét tuyển theo Điều 8 Quy chế tuyển sinh của Bộ GD&ĐT và theo quy định của ĐHQGHN; sử dụng kết quả kỳ thi tốt nghiệp THPT năm 2026 đạt ngưỡng đầu vào do Trường ĐHCN quy định; sử dụng kết quả thi đánh giá năng lực học sinh THPT do ĐHQGHN tổ chức (HSA) đạt ngưỡng đầu vào do Trường ĐHCN quy định; sử dụng kết quả trong kỳ thi chuẩn hóa SAT đạt ngưỡng đầu vào do Trường ĐHCN quy định. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / 2.2. Phương thức tuyển sinh",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 2,
+            "section_id": null,
+            "row_index": null,
+            "status": "official",
+            "excerpt": "2.2. Phương thức tuyển sinh Năm 2026, Trường ĐHCN tuyển sinh trên phạm vi cả nước theo các phương thức xét tuyển sau: a) Thí sinh thuộc đối tượng xét tuyển thẳng, ưu tiên xét tuyển theo Điều 8 Quy chế tuyển sinh của Bộ GD&ĐT và ưu tiên xét tuyển theo quy định của ĐHQGHN; b) Thí sinh sử dụng kết quả kỳ thi tốt nghiệp THPT năm 2026 đạt ngưỡng đầu vào do Trường ĐHCN quy định; c) Thí sinh sử dụng kết quả thi đánh giá năng lực học sinh THPT do ĐHQGHN tổ chức (HSA) đạt ngưỡng đầu vào do Trường ĐHCN quy định; d) Thí sinh sử dụng kết quả trong kỳ thi chuẩn hóa SAT (Scholastic Assessment Test, Hoa Kỳ) đạt ngưỡng đầu vào do Trường ĐHCN quy định. Số lượng",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "26e332f599ce4201ab8d8370cad3492d"
+      },
+      "elapsed_seconds": 7.660314599999765,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Trong năm 2026, Trường ĐHCN tuyển sinh theo các phương thức: xét tuyển thẳng, ưu tiên xét tuyển theo Điều 8 Quy chế tuyển sinh của Bộ GD&ĐT và theo quy định của ĐHQGHN; sử dụng kết quả kỳ thi tốt nghiệp THPT năm 2026 đạt ngưỡng đầu vào do Trường ĐHCN quy định; sử dụng kết quả thi đánh giá năng lực học sinh THPT do ĐHQGHN tổ chức (HSA) đạt ngưỡng đầu vào do Trường ĐHCN quy định; sử dụng kết quả trong kỳ thi chuẩn hóa SAT đạt ngưỡng đầu vào do Trường ĐHCN quy định.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Năm 2026, Trường ĐHCN tuyển sinh trên phạm vi cả nước theo các phương thức xét tuyển sau: a) Thí sinh thuộc đối tượng xét tuyển thẳng, ưu tiên xét tuyển theo Điều 8 Quy chế tuyển sinh của Bộ GD&ĐT và ưu tiên xét tuyển theo quy định của ĐHQGHN; b) Thí sinh sử dụng kết quả kỳ thi tốt nghiệp THPT năm 2026 đạt ngưỡng đầu vào do Trường ĐHCN quy định; c) Thí sinh sử dụng kết quả thi đánh giá năng lực học sinh THPT do ĐHQGHN tổ chức (HSA) đạt ngưỡng đầu vào do Trường ĐHCN quy định; d) Thí sinh sử dụng kết quả trong kỳ thi chuẩn hóa SAT (Scholastic Assessment Test, Hoa Kỳ) đạt ngưỡng đầu vào do Trường ĐHCN quy định."
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 7534.086600000592,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05309999869496096
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 7660.274500000014
+      }
+    },
+    {
+      "id": "uet-m-d-sat-validity",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "programmes",
+        "answer": "Điểm thi SAT xét tuyển năm 2026 có thời hạn sử dụng 2 năm kể từ ngày thi. [1]\n\nPhương thức xét tuyển theo SAT áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường Đại học Công nghệ. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / 2.2.3.",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 3,
+            "section_id": null,
+            "row_index": null,
+            "status": "official",
+            "excerpt": "2.2.3. Xét tuyển theo SAT áp dụng cho thí sinh có điểm thi SAT còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN.",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "02b64f9036ef419bb4248e2569f1c077"
+      },
+      "elapsed_seconds": 2.2436078999999154,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Điểm thi SAT xét tuyển năm 2026 có thời hạn sử dụng 2 năm kể từ ngày thi.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "2.2.3. Xét tuyển theo SAT áp dụng cho thí sinh có điểm thi SAT còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN."
+              }
+            ]
+          },
+          {
+            "text": "Phương thức xét tuyển theo SAT áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường Đại học Công nghệ.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "2.2.3. Xét tuyển theo SAT áp dụng cho thí sinh có điểm thi SAT còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN."
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 2120.660200000202,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.04529999932856299
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 2243.580499998643
+      }
+    },
+    {
+      "id": "uet-m-d-a00",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "methods",
+        "answer": "Trong năm 2026, tổ hợp môn xét tuyển A00 gồm các môn Toán, Lý, Hóa và được áp dụng cho tất cả các ngành. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Tổ hợp môn xét tuyển THPT 2026",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 2,
+            "section_id": null,
+            "row_index": 1,
+            "status": "official",
+            "excerpt": "TT: 1 | Tổ hợp môn xét tuyển: A00: Toán, Lý, Hóa | Ngành xét tuyển: Tất cả các ngành",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "a2afa6e8f62e4e809a20806a027874d6"
+      },
+      "elapsed_seconds": 2.094836000000214,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Trong năm 2026, tổ hợp môn xét tuyển A00 gồm các môn Toán, Lý, Hóa và được áp dụng cho tất cả các ngành.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Tổ hợp môn xét tuyển: A00: Toán, Lý, Hóa | Ngành xét tuyển: Tất cả các ngành"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1957.9238000005716,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.06070000017643906
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 2094.809099999111
+      }
+    },
+    {
+      "id": "uet-m-d-a01",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "methods",
+        "answer": "Tổ hợp A01 năm 2026 gồm các môn Toán, Lý, Anh và áp dụng xét tuyển cho tất cả các ngành. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Tổ hợp môn xét tuyển THPT 2026",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 2,
+            "section_id": null,
+            "row_index": 2,
+            "status": "official",
+            "excerpt": "TT: 2 | Tổ hợp môn xét tuyển: A01: Toán, Lý, Anh | Ngành xét tuyển: Tất cả các ngành",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "5f511e16e49e45b4b87c3137ef7db312"
+      },
+      "elapsed_seconds": 7.682745699999941,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Tổ hợp A01 năm 2026 gồm các môn Toán, Lý, Anh và áp dụng xét tuyển cho tất cả các ngành.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "TT: 2 | Tổ hợp môn xét tuyển: A01: Toán, Lý, Anh | Ngành xét tuyển: Tất cả các ngành"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 7563.8044999996055,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.049899999794433825
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 7682.677299999341
+      }
+    },
+    {
+      "id": "uet-m-d-x06",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "programmes",
+        "answer": "Tổ hợp môn xét tuyển X06 năm 2026 gồm ba môn Toán, Lý, Tin và áp dụng cho tất cả các ngành. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Tổ hợp môn xét tuyển THPT 2026",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 2,
+            "section_id": null,
+            "row_index": 3,
+            "status": "official",
+            "excerpt": "TT: 4 | Tổ hợp môn xét tuyển: X06: Toán, Lý, Tin | Ngành xét tuyển: Tất cả các ngành",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "9aad22faf35e421cb3f0955d657a19b1"
+      },
+      "elapsed_seconds": 1.7179510999994818,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Tổ hợp môn xét tuyển X06 năm 2026 gồm ba môn Toán, Lý, Tin và áp dụng cho tất cả các ngành.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Tổ hợp môn xét tuyển: X06: Toán, Lý, Tin | Ngành xét tuyển: Tất cả các ngành"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1590.1130000002013,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.06790000043110922
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1717.9219000008743
+      }
+    },
+    {
+      "id": "uet-m-d-certificate-four-skills",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 503,
+      "response": {
+        "error": "provider_unavailable",
+        "request_id": "695a6122d401425d8c54a1e41862cfe7"
+      },
+      "elapsed_seconds": 1.1285367000000406,
+      "provider_attempts": 1,
+      "provider_failures": 1,
+      "generation_error": "LLMProviderError",
+      "validation_error": null,
+      "raw_draft": null,
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 990.9324000000197,
+          "provider_inference_failure.provider_overloaded": 0.0,
+          "serialization": 0.046099999963189475
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_failure.provider_overloaded": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1128.5148999995727
+      }
+    },
+    {
+      "id": "uet-m-d-certificate-validity",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "methods",
+        "answer": "Năm 2026, chứng chỉ tiếng Anh quốc tế dùng để quy đổi phải đủ 4 kỹ năng và còn thời hạn sử dụng 2 năm kể từ ngày thi. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 3,
+            "section_id": null,
+            "row_index": 1,
+            "status": "official",
+            "excerpt": "TT: 1 | IELTS Academic: 5.5 | TOEFL iBT: 72-78 | Điểm quy đổi (thang 10): 8,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "40fe5c1408254b6c838e89787b50abd1"
+      },
+      "elapsed_seconds": 9.741199100000813,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026, chứng chỉ tiếng Anh quốc tế dùng để quy đổi phải đủ 4 kỹ năng và còn thời hạn sử dụng 2 năm kể từ ngày thi.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi;"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1599.8748000001797,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05720000081055332
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 9741.168200000175
+      }
+    },
+    {
+      "id": "uet-m-d-conversion-65",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "methods",
+        "answer": "Năm 2026, thí sinh có chứng chỉ IELTS Academic 6.5 được quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển là 9,0 (thang 10). [1]\n\nNăm 2026, chứng chỉ tiếng Anh quốc tế phải đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi và không chấp nhận chứng chỉ thi online. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 3,
+            "section_id": null,
+            "row_index": 3,
+            "status": "official",
+            "excerpt": "TT: 3 | IELTS Academic: 6.5 | TOEFL iBT: 88-95 | Điểm quy đổi (thang 10): 9,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "7cf117202f1543f2965e488c5766f6da"
+      },
+      "elapsed_seconds": 6.359585299998798,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026, thí sinh có chứng chỉ IELTS Academic 6.5 được quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển là 9,0 (thang 10).",
+            "support": [
+              {
+                "id": 1,
+                "quote": "TT: 3 | IELTS Academic: 6.5 | TOEFL iBT: 88-95 | Điểm quy đổi (thang 10): 9,0"
+              }
+            ]
+          },
+          {
+            "text": "Năm 2026, chứng chỉ tiếng Anh quốc tế phải đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi và không chấp nhận chứng chỉ thi online.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 6218.0685000002995,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05539999983739108
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 6359.553199999937
+      }
+    },
+    {
+      "id": "uet-m-d-conversion-toefl102",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "methods",
+        "answer": "Năm 2026, thí sinh có chứng chỉ TOEFL iBT từ 102 đến 120 được quy đổi thành 10 điểm (thang 10) cho môn tiếng Anh trong tổ hợp xét tuyển. [1]\n\nNăm 2026, chứng chỉ tiếng Anh phải đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi và không chấp nhận chứng chỉ thi online. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 3,
+            "section_id": null,
+            "row_index": 5,
+            "status": "official",
+            "excerpt": "TT: 5 | IELTS Academic: 7.5-9.0 | TOEFL iBT: 102-120 | Điểm quy đổi (thang 10): 10 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "9cd9eeb0dda64890a44de39481f10557"
+      },
+      "elapsed_seconds": 1.837431199999628,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026, thí sinh có chứng chỉ TOEFL iBT từ 102 đến 120 được quy đổi thành 10 điểm (thang 10) cho môn tiếng Anh trong tổ hợp xét tuyển.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "TOEFL iBT: 102-120 | Điểm quy đổi (thang 10): 10"
+              }
+            ]
+          },
+          {
+            "text": "Năm 2026, chứng chỉ tiếng Anh phải đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi và không chấp nhận chứng chỉ thi online.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1696.8367000008584,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.056999999287654646
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1837.3990999989473
+      }
+    },
+    {
+      "id": "uet-m-d-bonus-70",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": null,
+        "answer": "Năm 2026, thí sinh có chứng chỉ IELTS Academic từ 7.0 đến 8.0 được cộng điểm khuyến khích (thang 30) là 1,25 đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh. [1]\n\nChứng chỉ tiếng Anh phải đủ 4 kỹ năng và còn thời hạn sử dụng 2 năm kể từ ngày thi, đồng thời không chấp nhận chứng chỉ thi online. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Điểm cộng khuyến khích IELTS/TOEFL iBT",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 3,
+            "section_id": null,
+            "row_index": 2,
+            "status": "official",
+            "excerpt": "IELTS Academic: 7.0-8.0 | TOEFL iBT: 96-113 | Khung năng lực ngoại ngữ: Bậc 5 | Điểm cộng khuyến khích (thang 30): 1,25 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "7d45f9d1b40e48fd8b5cf008fcc6cb06"
+      },
+      "elapsed_seconds": 6.370262399999774,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026, thí sinh có chứng chỉ IELTS Academic từ 7.0 đến 8.0 được cộng điểm khuyến khích (thang 30) là 1,25 đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "IELTS Academic: 7.0-8.0 | TOEFL iBT: 96-113 | Khung năng lực ngoại ngữ: Bậc 5 | Điểm cộng khuyến khích (thang 30): 1,25"
+              },
+              {
+                "id": 1,
+                "quote": "Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau:"
+              }
+            ]
+          },
+          {
+            "text": "Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và còn thời hạn sử dụng 2 năm kể từ ngày thi, đồng thời không chấp nhận chứng chỉ thi online.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 6236.477200000081,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05020000025979243
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 6370.232400000532
+      }
+    },
+    {
+      "id": "uet-m-d-bonus-85",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": null,
+        "answer": "Năm 2026 tại UET, thí sinh đạt IELTS Academic 8.5-9.0 nhận được mức điểm cộng khuyến khích (thang 30) là 1,5. [1]\n\nĐiểm cộng khuyến khích được áp dụng cho các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh. Điều kiện áp dụng là chứng chỉ tiếng Anh phải đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi và không chấp nhận chứng chỉ thi online. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Điểm cộng khuyến khích IELTS/TOEFL iBT",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 3,
+            "section_id": null,
+            "row_index": 3,
+            "status": "official",
+            "excerpt": "IELTS Academic: 8.5-9.0 | TOEFL iBT: 114-120 | Khung năng lực ngoại ngữ: Bậc 6 | Điểm cộng khuyến khích (thang 30): 1,5 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "e1bc0c65fa0f4ebdae33e92b73345c2d"
+      },
+      "elapsed_seconds": 2.340153299999656,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026 tại UET, thí sinh đạt IELTS Academic 8.5-9.0 nhận được mức điểm cộng khuyến khích (thang 30) là 1,5.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "IELTS Academic: 8.5-9.0 | TOEFL iBT: 114-120 | Khung năng lực ngoại ngữ: Bậc 6 | Điểm cộng khuyến khích (thang 30): 1,5"
+              }
+            ]
+          },
+          {
+            "text": "Điểm cộng khuyến khích được áp dụng cho các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh. Điều kiện áp dụng là chứng chỉ tiếng Anh phải đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi và không chấp nhận chứng chỉ thi online.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 2195.480899999893,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.054400001317844726
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 2340.120900000329
+      }
+    },
+    {
+      "id": "uet-m-d-bonus-application",
+      "group": "methods",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "methods",
+        "answer": "Năm 2026, thí sinh có thể sử dụng cộng điểm khuyến khích chứng chỉ tiếng Anh quốc tế đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / Điểm cộng khuyến khích IELTS/TOEFL iBT",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 3,
+            "section_id": null,
+            "row_index": 1,
+            "status": "official",
+            "excerpt": "IELTS Academic: 5.5-6.5 | TOEFL iBT: 72-95 | Khung năng lực ngoại ngữ: Bậc 4 | Điểm cộng khuyến khích (thang 30): 1,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "10c6d46b8bfd437ca20aaacd00fade82"
+      },
+      "elapsed_seconds": 3.6735833999991883,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026, thí sinh có thể sử dụng cộng điểm khuyến khích chứng chỉ tiếng Anh quốc tế đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 3542.348900000434,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05310000051395036
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 3673.5547999996925
+      }
+    },
+    {
+      "id": "uet-c-2021-cn1",
+      "group": "scores",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2021,
+        "topic": "cutoff",
+        "answer": "Điểm chuẩn ngành Công nghệ thông tin (mã CN1) theo phương thức xét tuyển kết quả thi tốt nghiệp THPT năm 2021 của UET là 28.75 điểm. [1]",
+        "citations": [
+          {
+            "title": "ĐỀ ÁN TUYỂN SINH NĂM 2022 / ĐỀ ÁN TUYỂN SINH NĂM 2022",
+            "admission_year": 2021,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/tra-cuu/de-an-tuyen-sinh-nam-2022/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": 3,
+            "status": "official",
+            "excerpt": "Mã tuyển sinh: CN1 | Ngành đào tạo: Công nghệ thông tin | THPT: 28.75",
+            "source_date": "2022-03-15T03:20:23+00:00",
+            "source_date_status": "declared_by_source_metadata"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "fd30a676c5c24a5994d6f2b5c2b4e5bd"
+      },
+      "elapsed_seconds": 1.4910161000007065,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Điểm chuẩn ngành Công nghệ thông tin (mã CN1) theo phương thức xét tuyển kết quả thi tốt nghiệp THPT năm 2021 của UET là 28.75 điểm.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã tuyển sinh: CN1 | Ngành đào tạo: Công nghệ thông tin | THPT: 28.75"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1369.4782000002306,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.04999999873689376
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1490.9900999991805
+      }
+    },
+    {
+      "id": "uet-c-2023-cn12",
+      "group": "scores",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2023,
+        "topic": "cutoff",
+        "answer": "Điểm chuẩn năm 2023 của ngành Trí tuệ nhân tạo (mã ngành CN12) theo phương thức xét kết quả thi THPT là 27.2. [1]",
+        "citations": [
+          {
+            "title": "Điểm chuẩn trúng tuyển Đại học chính quy theo kết quả thi THPT năm 2023 / Điểm chuẩn trúng tuyển Đại học chính quy theo kết quả thi THPT năm 2023",
+            "admission_year": 2023,
+            "url": "https://uet.vnu.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-theo-ket-qua-thi-thpt-nam-2023/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": 4,
+            "status": "official",
+            "excerpt": "Mã ngành: CN12 | Tên ngành/chương trình đào tạo: Trí tuệ nhân tạo | Điểm chuẩn: 27.2",
+            "source_date": "2023-08-22T15:56:51+07:00",
+            "source_date_status": "declared_by_source_metadata"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "6c4b9fddced84076866c74c231d80338"
+      },
+      "elapsed_seconds": 1.527271599999949,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Điểm chuẩn năm 2023 của ngành Trí tuệ nhân tạo (mã ngành CN12) theo phương thức xét kết quả thi THPT là 27.2.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã ngành: CN12 | Tên ngành/chương trình đào tạo: Trí tuệ nhân tạo | Điểm chuẩn: 27.2"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1418.0140999997093,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05450000026030466
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1527.2397999997338
+      }
+    },
+    {
+      "id": "uet-c-2022-cn1",
+      "group": "scores",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2022,
+        "topic": "cutoff",
+        "answer": "Điểm trúng tuyển năm 2022 theo phương thức THPT của ngành Công nghệ thông tin (mã ngành CN1) là 29.15. [1]\n\nĐiểm chuẩn trúng tuyển được công bố theo thang điểm 30. [2]",
+        "citations": [
+          {
+            "title": "Điểm trúng tuyển vào đại học chính quy năm 2022 theo các phương thức / Điểm trúng tuyển vào đại học chính quy năm 2022 theo các phương thức",
+            "admission_year": 2022,
+            "url": "https://uet.vnu.edu.vn/diem-trung-tuyen-vao-dai-hoc-chinh-quy-nam-2022-theo-cac-phuong-thuc/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": 1,
+            "status": "official",
+            "excerpt": "Mã ngành: CN1 | Tên ngành: Công nghệ thông tin | SAT: 28.5 | ĐGNL: 25.5 | IELTS: 28 | THPT: 29.15",
+            "source_date": "2023-01-18T16:16:50+07:00",
+            "source_date_status": "declared_by_source_metadata"
+          },
+          {
+            "title": "Điểm trúng tuyển vào đại học chính quy năm 2022 theo các phương thức / Điểm trúng tuyển vào đại học chính quy năm 2022 theo các phương thức",
+            "admission_year": 2022,
+            "url": "https://uet.vnu.edu.vn/diem-trung-tuyen-vao-dai-hoc-chinh-quy-nam-2022-theo-cac-phuong-thuc/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": null,
+            "status": "official",
+            "excerpt": "Điểm chuẩn trúng tuyển được công bố theo thang điểm 30;",
+            "source_date": "2023-01-18T16:16:50+07:00",
+            "source_date_status": "declared_by_source_metadata"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "be8aac40fc3a44bda4835dd01af7f6ff"
+      },
+      "elapsed_seconds": 7.151399200000014,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Điểm trúng tuyển năm 2022 theo phương thức THPT của ngành Công nghệ thông tin (mã ngành CN1) là 29.15.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã ngành: CN1 | Tên ngành: Công nghệ thông tin | SAT: 28.5 | ĐGNL: 25.5 | IELTS: 28 | THPT: 29.15"
+              }
+            ]
+          },
+          {
+            "text": "Điểm chuẩn trúng tuyển được công bố theo thang điểm 30.",
+            "support": [
+              {
+                "id": 2,
+                "quote": "Điểm chuẩn trúng tuyển được công bố theo thang điểm 30;"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 7038.665100000799,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05329999839887023
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 7151.367000000391
+      }
+    },
+    {
+      "id": "uet-c-2024-cn5",
+      "group": "scores",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2024,
+        "topic": "cutoff",
+        "answer": "Ngành Công nghệ kỹ thuật xây dựng với mã tuyển sinh CN5 năm 2024 xét theo phương thức THPT có điểm chuẩn là 23,91. [1]\n\nĐiểm chuẩn trúng tuyển năm 2024 của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội được công bố theo thang điểm 30. [2]",
+        "citations": [
+          {
+            "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT / THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT",
+            "admission_year": 2024,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": 13,
+            "status": "official",
+            "excerpt": "Mã tuyển sinh: CN5 | Tên ngành: Công nghệ kỹ thuật xây dựng | Điểm chuẩn THPT: 23,91",
+            "source_date": "2024-08-17T11:09:52+00:00",
+            "source_date_status": "declared_by_source_metadata"
+          },
+          {
+            "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT / THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT",
+            "admission_year": 2024,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": null,
+            "status": "official",
+            "excerpt": "– Điểm chuẩn trúng tuyển vào các ngành tuyển sinh năm 2024 của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội được công bố theo thang điểm 30;",
+            "source_date": "2024-08-17T11:09:52+00:00",
+            "source_date_status": "declared_by_source_metadata"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "5857f69e3be545e2957425ed987f21e6"
+      },
+      "elapsed_seconds": 1.424487099999169,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Ngành Công nghệ kỹ thuật xây dựng với mã tuyển sinh CN5 năm 2024 xét theo phương thức THPT có điểm chuẩn là 23,91.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã tuyển sinh: CN5 | Tên ngành: Công nghệ kỹ thuật xây dựng | Điểm chuẩn THPT: 23,91"
+              }
+            ]
+          },
+          {
+            "text": "Điểm chuẩn trúng tuyển năm 2024 của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội được công bố theo thang điểm 30.",
+            "support": [
+              {
+                "id": 2,
+                "quote": "– Điểm chuẩn trúng tuyển vào các ngành tuyển sinh năm 2024 của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội được công bố theo thang điểm 30;"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1306.893000000855,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05239999882178381
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1424.4552999989537
+      }
+    },
+    {
+      "id": "uet-c-2025-cn10",
+      "group": "scores",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2025,
+        "topic": "cutoff",
+        "answer": "Điểm trúng tuyển ngành Công nghệ nông nghiệp (mã xét tuyển CN10) năm 2025 là 22.00 điểm. [1]",
+        "citations": [
+          {
+            "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2025 / THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2025",
+            "admission_year": 2025,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2025/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": 10,
+            "status": "official",
+            "excerpt": "STT: 10 | Mã xét tuyển: CN10 | Ngành đào tạo: Công nghệ nông nghiệp | Điểm trúng tuyển: 22.00",
+            "source_date": "2025-08-22T07:14:12+00:00",
+            "source_date_status": "declared_by_source_metadata"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "39ff19d135ae48d092535cb7ae99d0e2"
+      },
+      "elapsed_seconds": 8.072219399999085,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Điểm trúng tuyển ngành Công nghệ nông nghiệp (mã xét tuyển CN10) năm 2025 là 22.00 điểm.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "STT: 10 | Mã xét tuyển: CN10 | Ngành đào tạo: Công nghệ nông nghiệp | Điểm trúng tuyển: 22.00"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 7942.358599999352,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.04889999945589807
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 8072.193300000436
+      }
+    },
+    {
+      "id": "uet-th-cn12",
+      "group": "scores",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "entry_threshold",
+        "answer": "Năm 2026, ngưỡng đầu vào của ngành Trí tuệ nhân tạo (mã xét tuyển CN12) là 24. [1]\n\nNgưỡng bảo đảm chất lượng đầu vào năm 2026 được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường, tính theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng (sau khi quy đổi). [2]",
+        "citations": [
+          {
+            "title": "THÔNG BÁO NGƯỠNG BẢO ĐẢM CHẤT LƯỢNG ĐẦU VÀO VÀ QUY ĐỔI ĐIỂM TRONG XÉT TUYỂN ĐHCQ NĂM 2026 / THÔNG BÁO NGƯỠNG BẢO ĐẢM CHẤT LƯỢNG ĐẦU VÀO VÀ QUY ĐỔI ĐIỂM TRONG XÉT TUYỂN ĐHCQ NĂM 2026 / 2. Ngưỡng bảo đảm chất lượng đầu vào",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": 5,
+            "status": "official",
+            "excerpt": "TT: 5. | Mã xét tuyển: CN12 | Tên ngành: Trí tuệ nhân tạo | Ngưỡng đầu vào: 24",
+            "source_date": "2026-07-02T23:56:01+00:00",
+            "source_date_status": "declared_by_source_metadata"
+          },
+          {
+            "title": "THÔNG BÁO NGƯỠNG BẢO ĐẢM CHẤT LƯỢNG ĐẦU VÀO VÀ QUY ĐỔI ĐIỂM TRONG XÉT TUYỂN ĐHCQ NĂM 2026 / THÔNG BÁO NGƯỠNG BẢO ĐẢM CHẤT LƯỢNG ĐẦU VÀO VÀ QUY ĐỔI ĐIỂM TRONG XÉT TUYỂN ĐHCQ NĂM 2026 / 2. Ngưỡng bảo đảm chất lượng đầu vào",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+            "attachment_url": null,
+            "page": null,
+            "section_id": null,
+            "row_index": null,
+            "status": "official",
+            "excerpt": "Ngưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường (sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng). Chi tiết từng ngành:",
+            "source_date": "2026-07-02T23:56:01+00:00",
+            "source_date_status": "declared_by_source_metadata"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "a0d7f49b605348e5932903630e0eea6e"
+      },
+      "elapsed_seconds": 1.6560004999992088,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026, ngưỡng đầu vào của ngành Trí tuệ nhân tạo (mã xét tuyển CN12) là 24.",
+            "support": [
+              {
+                "id": 2,
+                "quote": "TT: 5. | Mã xét tuyển: CN12 | Tên ngành: Trí tuệ nhân tạo | Ngưỡng đầu vào: 24"
+              }
+            ]
+          },
+          {
+            "text": "Ngưỡng bảo đảm chất lượng đầu vào năm 2026 được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường, tính theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng (sau khi quy đổi).",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Ngưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường (sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng)."
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1524.2902999998478,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05160000000614673
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1655.9689000005164
+      }
+    },
+    {
+      "id": "uet-th-cn1",
+      "group": "scores",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 503,
+      "response": {
+        "error": "provider_unavailable",
+        "request_id": "b5e46761021e430e9c1f874849ed8ac4"
+      },
+      "elapsed_seconds": 7.0186512999989645,
+      "provider_attempts": 1,
+      "provider_failures": 1,
+      "generation_error": "LLMProviderError",
+      "validation_error": null,
+      "raw_draft": null,
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 6888.14420000017,
+          "provider_inference_failure.provider_overloaded": 0.0,
+          "serialization": 0.05760000021837186
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_failure.provider_overloaded": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 7018.61370000006
+      }
+    },
+    {
+      "id": "uet-t-cn1",
+      "group": "tuition_scholarships",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 200,
+      "response": {
+        "status": "answered",
+        "year": 2026,
+        "topic": "tuition",
+        "answer": "Học phí năm học 2026-2027 ngành Công nghệ thông tin mã tuyển sinh CN1 của trường là 44.000.000 đồng một năm. [1]",
+        "citations": [
+          {
+            "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh / 10.2. Học phí",
+            "admission_year": 2026,
+            "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+            "attachment_url": null,
+            "page": 10,
+            "section_id": null,
+            "row_index": 1,
+            "status": "official",
+            "excerpt": "Mã tuyển sinh: CN1 | Ngành/chương trình: Công nghệ thông tin | Học phí năm học 2026-2027: 44.000.000 đồng",
+            "source_date": null,
+            "source_date_status": "not_verified"
+          }
+        ],
+        "snapshot": "uet-release-reviewed-source-candidate-20261129",
+        "request_id": "78fb40ecec4d48c6aeb700ce0991f790"
+      },
+      "elapsed_seconds": 9.508866599999237,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "generation_error": null,
+      "validation_error": null,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Học phí năm học 2026-2027 ngành Công nghệ thông tin mã tuyển sinh CN1 của trường là 44.000.000 đồng một năm.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã tuyển sinh: CN1 | Ngành/chương trình: Công nghệ thông tin | Học phí năm học 2026-2027: 44.000.000 đồng"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1493.6373000000458,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.04810000064026099
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 9508.826899998894
+      }
+    },
+    {
+      "id": "uet-t-cn8",
+      "group": "tuition_scholarships",
+      "answerable": true,
+      "collection_status": "COLLECTED",
+      "semantic_verdict": "NOT_SCORED",
+      "http_status": 503,
+      "response": {
+        "error": "provider_unavailable",
+        "request_id": "6cde964689ad4b968be4427956bb02ae"
+      },
+      "elapsed_seconds": 7.182702000000063,
+      "provider_attempts": 1,
+      "provider_failures": 1,
+      "generation_error": "LLMProviderError",
+      "validation_error": null,
+      "raw_draft": null,
+      "strict_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 7044.405299999198,
+          "provider_inference_failure.provider_overloaded": 0.0,
+          "serialization": 0.04740000076708384
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_failure.provider_overloaded": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 7182.677999999214
+      }
+    },
+    {
+      "id": "uet-t-cn4",
+      "group": "tuition_scholarships",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-t-cn18",
+      "group": "tuition_scholarships",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-t-scholarship-cn8",
+      "group": "tuition_scholarships",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-a-d-portal",
+      "group": "procedures",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-a-d-sat-evidence",
+      "group": "procedures",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-a-d-hsa-evidence",
+      "group": "procedures",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-a-d-direct-evidence",
+      "group": "procedures",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-a-d-province-evidence",
+      "group": "procedures",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-f-d-score-1",
+      "group": "followup",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-f-d-score-2",
+      "group": "followup",
+      "answerable": true,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-n-future-uet-hsa-policy",
+      "group": "absence",
+      "answerable": false,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    },
+    {
+      "id": "uet-n-masters",
+      "group": "absence",
+      "answerable": false,
+      "collection_status": "NOT_RUN",
+      "semantic_verdict": "NOT_SCORED"
+    }
+  ]
+}

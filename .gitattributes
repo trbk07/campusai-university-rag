@@ -65,4 +65,15 @@
 /benchmarks/vdt/** -text whitespace=cr-at-eol
 /benchmarks/uet/retrieval_diagnostic.json -text whitespace=cr-at-eol
 /benchmarks/uet/** -text whitespace=cr-at-eol
+/docs/evidence/uet-baseline-20261129/** -text whitespace=cr-at-eol
+/docs/evidence/uet-validation-20261129/** -text whitespace=cr-at-eol
+/docs/evidence/uet-dev40-20261129/** -text whitespace=cr-at-eol
 /src/campusai/ingestion/background/progressive.py -text whitespace=cr-at-eol
+
+/src/campusai/deployment/uet_admission.py -text whitespace=cr-at-eol
+/src/campusai/deployment/uet_ingress.py -text whitespace=cr-at-eol
+/scripts/operations/uet_public.py -text whitespace=cr-at-eol
+/tests/test_uet_public_admission.py -text whitespace=cr-at-eol
+/tests/test_uet_http_boundaries.py -text whitespace=cr-at-eol
+# Preserve verbatim pytest trace whitespace in this failed-setup receipt.
+/docs/evidence/uet-validation-20261129/public-admission-setup-blocked.xml whitespace=-blank-at-eol,cr-at-eol

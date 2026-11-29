@@ -1,0 +1,458 @@
+{
+  "kind": "same_agent_partial_native_development_semantic_review",
+  "cohort": "development_check40",
+  "summary_sha256": "5cb52c041c1e4db0874555fdcd0b052361574cf36f06250d52132dd56ac29c51",
+  "reviewer": "Same implementing agent; not independent or blind.",
+  "planned_denominator": 40,
+  "collected_turns": 28,
+  "unattempted_turns": 12,
+  "complete_responses_in_collected_turns": {
+    "passed": 20,
+    "total": 28
+  },
+  "planned_cohort_status": "INCOMPLETE; no full-cohort accuracy claim",
+  "http200": 22,
+  "provider_failures": 5,
+  "validation_failures": 1,
+  "incomplete_delivered_answers": 2,
+  "citation_semantic_precision": {
+    "passed": 27,
+    "total": 27
+  },
+  "strict_evidence_recall5": {
+    "passed": 26,
+    "total": 28
+  },
+  "packed_evidence_complete": {
+    "passed": 27,
+    "total": 28
+  },
+  "critical_wrong_delivered_facts_observed": 0,
+  "latency_seconds": {
+    "p50": 4.501495649999015,
+    "p95": 9.741199100000813,
+    "maximum": 9.802014599999893,
+    "scope": "28 local attempts, including failures and cold starts; no public SLA"
+  },
+  "final_gate": false,
+  "stop_reason": "Fifth provider failure; preserve remaining12 unasked. No retries, provider substitution, quota reset or model replacement.",
+  "per_group": {
+    "programmes": {
+      "passed": 4,
+      "collected": 7,
+      "planned": 7
+    },
+    "methods": {
+      "passed": 9,
+      "collected": 12,
+      "planned": 12
+    },
+    "scores": {
+      "passed": 6,
+      "collected": 7,
+      "planned": 7
+    },
+    "tuition_scholarships": {
+      "passed": 1,
+      "collected": 2,
+      "planned": 5
+    },
+    "procedures": {
+      "passed": 0,
+      "collected": 0,
+      "planned": 5
+    },
+    "followup": {
+      "passed": 0,
+      "collected": 0,
+      "planned": 2
+    },
+    "absence": {
+      "passed": 0,
+      "collected": 0,
+      "planned": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "uet-p-cn4",
+      "group": "programmes",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:1"
+        },
+        {
+          "index": 2,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:4"
+        }
+      ]
+    },
+    {
+      "id": "uet-p-cn7",
+      "group": "programmes",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence. Unnecessary missing-information footer is retained as a UX defect.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:7"
+        }
+      ]
+    },
+    {
+      "id": "uet-p-cn8",
+      "group": "programmes",
+      "verdict": "FAIL",
+      "reason": "No delivered answer: actual provider transport failure.",
+      "citations": []
+    },
+    {
+      "id": "uet-p-cn10",
+      "group": "programmes",
+      "verdict": "FAIL",
+      "reason": "No delivered answer: source-validation failure; multi-record numeric draft remains rejected.",
+      "citations": []
+    },
+    {
+      "id": "uet-p-cn13",
+      "group": "programmes",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13"
+        }
+      ]
+    },
+    {
+      "id": "uet-p-cn14",
+      "group": "programmes",
+      "verdict": "FAIL",
+      "reason": "No delivered answer: actual provider transport failure.",
+      "citations": []
+    },
+    {
+      "id": "uet-p-cn15",
+      "group": "programmes",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:12"
+        },
+        {
+          "index": 2,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:15"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-overview",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.2. Phương thức tuyển sinh:None"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-sat-validity",
+      "group": "methods",
+      "verdict": "FAIL",
+      "reason": "Correct two-year SAT validity/all-programme scope, but required per-programme threshold is omitted from the delivered answer.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.3.:None"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-a00",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-a01",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-x06",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-certificate-four-skills",
+      "group": "methods",
+      "verdict": "FAIL",
+      "reason": "No delivered answer: actual provider transport failure.",
+      "citations": []
+    },
+    {
+      "id": "uet-m-d-certificate-validity",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-conversion-65",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-conversion-toefl102",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-bonus-70",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-bonus-85",
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3"
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-bonus-application",
+      "group": "methods",
+      "verdict": "FAIL",
+      "reason": "Correct bonus applicability; required English-score conversion alternative and certificate restrictions are omitted.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1"
+        }
+      ]
+    },
+    {
+      "id": "uet-c-2021-cn1",
+      "group": "scores",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe:2021:27:3"
+        }
+      ]
+    },
+    {
+      "id": "uet-c-2023-cn12",
+      "group": "scores",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:4"
+        }
+      ]
+    },
+    {
+      "id": "uet-c-2022-cn1",
+      "group": "scores",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:1"
+        },
+        {
+          "index": 2,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:2:None"
+        }
+      ]
+    },
+    {
+      "id": "uet-c-2024-cn5",
+      "group": "scores",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:13"
+        },
+        {
+          "index": 2,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:10:None"
+        }
+      ]
+    },
+    {
+      "id": "uet-c-2025-cn10",
+      "group": "scores",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:10"
+        }
+      ]
+    },
+    {
+      "id": "uet-th-cn12",
+      "group": "scores",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence. Answer explicitly labels the figure an entry threshold and does not present it as admission cutoff; no literal disclaimer phrase is required.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:5"
+        },
+        {
+          "index": 2,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None"
+        }
+      ]
+    },
+    {
+      "id": "uet-th-cn1",
+      "group": "scores",
+      "verdict": "FAIL",
+      "reason": "No delivered answer: actual provider transport failure.",
+      "citations": []
+    },
+    {
+      "id": "uet-t-cn1",
+      "group": "tuition_scholarships",
+      "verdict": "PASS",
+      "reason": "All required facts are present and supported by the retained source evidence. Academic-year tuition and per-year wording are semantically equivalent.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true,
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1"
+        }
+      ]
+    },
+    {
+      "id": "uet-t-cn8",
+      "group": "tuition_scholarships",
+      "verdict": "FAIL",
+      "reason": "No delivered answer: actual provider transport failure.",
+      "citations": []
+    }
+  ]
+}
