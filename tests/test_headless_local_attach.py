@@ -1,6 +1,8 @@
 """A collector may attach to a dedicated browser without process ownership."""
 from io import BytesIO
 import json
+import sys
+from types import ModuleType
 
 import pytest
 
@@ -40,8 +42,17 @@ def test_attachment_reuses_port_for_video_and_never_spawns_or_stops_browser(tmp_
 
     monkeypatch.setattr(headless_local, 'urlopen', urlopen)
     ws = FakeWebSocket()
-    import websockets.sync.client
-    monkeypatch.setattr(websockets.sync.client, 'connect', lambda *a, **kw: ws)
+    # CDP transport is a local browser-tool dependency, absent from clean CI.
+    # This unit test supplies the transport instead of adding a package/skip.
+    package = ModuleType('websockets')
+    sync = ModuleType('websockets.sync')
+    client = ModuleType('websockets.sync.client')
+    client.connect = lambda *a, **kw: ws
+    package.sync = sync
+    sync.client = client
+    for name, module in [('websockets', package), ('websockets.sync', sync),
+                         ('websockets.sync.client', client)]:
+        monkeypatch.setitem(sys.modules, name, module)
     browser = headless_local.HeadlessLocal('unused', output, existing_profile=external)
     assert browser.process is None
     assert requests == ['http://127.0.0.1:32123/json']
