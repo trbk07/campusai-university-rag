@@ -1,0 +1,55 @@
+{
+  "kind": "uet_production_candidate_offline_validation",
+  "date": "2026-11-29",
+  "provider_requests": 0,
+  "live_evaluation_questions": 0,
+  "deployed": false,
+  "public_inference_verified": false,
+  "tests": {
+    "production-transport.xml": {
+      "tests": "36",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.413"
+    },
+    "production-offline-tests.xml": {
+      "tests": "3501",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "34.918"
+    },
+    "production-final-focused.xml": {
+      "tests": "51",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "2.081"
+    },
+    "production-final-offline-tests.xml": {
+      "tests": "3520",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "35.912"
+    }
+  },
+  "browser_fixture_checks_passed": 34,
+  "node_syntax_checks": "PASS",
+  "symlink_test": "SKIPPED on local Windows; enforced by Linux CI",
+  "docker_local": "UNAVAILABLE; Compose/image checks deferred to CI",
+  "startup_scope": "One Windows actual-index/BGE-M3 startup; fixture provider, no sockets",
+  "static_build_origin": "https://fixture.invalid",
+  "static_build_scope": "Three existing assets only; exact HTTPS origin, collision and traversal guards",
+  "source_sha256": {
+    "scripts/operations/serve_uet.py": "a76a40a53dae18686682756c1bc2a0392b0a095104fab9fcda6be43460144c92",
+    "scripts/operations/serve_uet_public.py": "d454741e65bbf626451019426017163531e84fcc4acbc536ed264564b6a3d845",
+    "scripts/operations/uet_public.py": "3a7d8e82fe14da589baf07364e8b55f47437def2c757953af3445b9df8fa5377",
+    "src/campusai/deployment/uet_ingress.py": "549433d3750b5bf2ed2c0eb33c18866398d478eca1c95f51a2cf50cb54fafc2c",
+    "scripts/evaluation/measure_uet_startup.py": "faaf7c1ecd111d89b4a06769956a3856722413c09779cfa805d8f63502ad8af4",
+    "scripts/release/build_uet_frontend.mjs": "e4a6fb297a224dc5a7c7fff151326b14ddf40d6c17dca0c7eace5e8480ba9093",
+    "compose.uet.public.yaml": "82daf5a9207c390d2775a2a7b2c186b04fcf90745428abe4be697b61d2c71782",
+    "vercel.json": "7d822afb107af4edaaca78062496ebe5f2ee998804119f2242f9c54ae804b811"
+  }
+}

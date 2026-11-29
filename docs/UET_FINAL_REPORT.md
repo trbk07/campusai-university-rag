@@ -1,6 +1,6 @@
 # CampusAI UET quality and release report
 
-Status on 29 November 2026: **LOCAL_MVP ? NOT DONE.** Quality acceptance is incomplete and no public HTTPS inference endpoint exists. The contract remains root [plan.md](../plan.md); [checkpoint](UET_CHECKPOINT.md) records continuation constraints. Repository documentation describes measured results, not a production certification.
+Status on 29 November 2026: **LOCAL_MVP - NOT DONE.** Quality acceptance is incomplete and no public HTTPS inference endpoint exists. The contract remains root [plan.md](../plan.md); [checkpoint](UET_CHECKPOINT.md) records continuation constraints. Repository documentation describes measured results, not a production certification.
 
 | Requirement | Actual evidence | Status |
 | --- | --- | --- |
@@ -9,10 +9,10 @@ Status on 29 November 2026: **LOCAL_MVP ? NOT DONE.** Quality acceptance is inco
 | Native baseline20 |11/20 complete responses;6 validation failures,2 provider failures,1 incomplete answer | Development baseline NOT MET |
 | Post-baseline native development |28/40 collected;20 complete answers among28;5 provider failures,1 validation failure,2 incomplete delivered answers | STOPPED_SERVICE_ERROR;12 NOT_RUN; no full-cohort/final score |
 | Held-out40 | Frozen before predictions; no held-out query has run | NOT RUN; do not tune on held-out |
-| Read-only backend |13 HTTP boundary checks plus20 new durable-admission/trusted-ingress checks |33 offline checks PASS; production transport/deployed safety unverified |
+| Read-only backend | Durable admission/ingress plus bounded Waitress/socket fixtures,50 focused passes/1 local skip | Local transport PASS; deployed safety unverified |
 | Responsive UI |34 controlled Chrome checks, separate502 validation/503 provider / 429 quota states; native screenshots retained | Local fixture PASS; broad native mobile/public acceptance incomplete |
-| Offline regression |3,490 tests PASS in 34.42 seconds, including legacy tests | PASS for this scope; no admissions accuracy inference |
-| CI/container | `8e599156` passed all six jobs including CPU container smoke | CI PASS; actual-index public container unverified |
+| Offline regression |3,519 tests PASS/1 local Windows symlink skip in 35.92 seconds, including legacy tests | PASS for this scope; no admissions accuracy inference |
+| CI/container | `bc6ef513` and `8e599156` passed all six jobs; current production-phase CI pending | Prior CI PASS; actual-index public container unverified |
 | Hosting | No authenticated owner Vercel account or eligible backend allocation available | BLOCKED_HOSTING |
 | Public HTTPS inference / external smoke | No deployed endpoint or external-inference recording | NOT RUN |
 
@@ -46,17 +46,21 @@ The private UET path has bounded input/history/concurrency, server-owned source 
 
 New public components add atomic SQLite client/global rolling-minute limits and explicit daily request caps, HMAC client identities, no refund after downstream failure, persistence across restart, clock-rollback protection and fail-closed storage/policy handling. Trusted-proxy ingress rejects direct/spoofed peers, requires an exact backend Host and HTTPS scheme, allows only the exact frontend origin, retains readable 429/Retry-After and keeps private health independent of inference capacity. A guarded WSGI factory wraps the unchanged private UET model/profile; it provisions no server or account.
 
-These are offline components, not a deployed security gate. The private container's development server is unchanged and must not be exposed publicly. Current provider entitlement, persistent deployed volumes, TLS/firewall/proxy, production WSGI/request limits, actual-index memory/startup and external desktop/mobile tests remain unverified. Public application ceilings must be below current verified owner entitlement and account for other quota consumers. [Public runtime contract](UET_PUBLIC_RUNTIME.md).
+The production candidate now includes pinned Waitress 3.0.2 with one process, four transport threads, one query slot, 32 connections/backlog, 8KiB headers, 16KiB body and 20-second idle channels. Real loopback socket fixtures verify413/431 rejection, trusted-peer handling, busy429 without charging, health responsiveness and cleanup. Encoder assets are preloaded before readiness/socket bind. A separate read-only public compose candidate preserves state and requires explicit host/origin/proxy/budget/index/model inputs; it has not run locally because Docker is unavailable.
 
-Focused checks passed 33/33 in 0.71 seconds; full repository tests passed 3,490 in 34.42 seconds. Initial focused setup encountered a default temporary-directory ACL denial; the successful run used a new workspace basetemp and disabled pytest cache, without changing protected artifacts or ACLs. This full suite includes legacy/pre-existing tests and must not be presented as 3,490 admissions accuracy cases. [Validation receipt](evidence/uet-validation-20261129/public-admission-receipt.json) ? [Full JUnit](evidence/uet-validation-20261129/public-offline-tests.xml) ? [Controlled Chrome 34-check evidence](evidence/uet-validation-20261129/results.json).
+The actual reviewed index and pinned BGE-M3 started once in10.503seconds with sampled peak/ready Windows working set 2,414,022,656bytes (about2.25GiB). The provider constructor was mocked: zero provider calls, question requests or sockets. This is not a Linux/container/free-host capacity guarantee. [Raw startup receipt](evidence/uet-production-20261129/startup.json).
 
-Latest completed canonical CI: [8e599156 ? all six jobs PASS](https://github.com/trbk07/campusai-university-rag/actions/runs/46229744130). This covers tests, packaging and CPU fixture container smoke, not actual public-index deployment. Preserve canonical origin/Git identity and the fetch-only historical remote.
+The static Vercel build reuses existing vanilla UI/design, requires an exact HTTPS backend origin, writes only three assets and retains source/output hashes outside its served directory. It rejects origin/path/collision violations and includes no secrets, model data or answers. Source packaging now allowlists UET entrypoints/configuration/build/docs. No Vercel project was created or deployed. [Fixture build manifest](evidence/uet-production-20261129/static-build.json) and [public runtime/deployment contract](UET_PUBLIC_RUNTIME.md).
+
+Current final local checks: 50 focused production/build passes and1 Windows symlink skip;3,519 full repository passes and1 skip in 35.92 seconds;34/34 actual-Chrome fixture checks after API-origin wiring; JS syntax PASS. The skipped symlink check must execute on Linux CI. These are offline/fixture tests, including legacy/pre-existing identity tests, not admissions accuracy cases or a public cross-origin inference demo. [Phase receipt](evidence/uet-production-20261129/receipt.json), [full JUnit](evidence/uet-validation-20261129/production-final-offline-tests.xml), [current Chrome evidence](evidence/uet-production-20261129/results.json). Earlier3,490/3,501-test receipts remain historical evidence.
+
+Latest prior canonical CI: [bc6ef513 - all six jobs PASS](https://github.com/trbk07/campusai-university-rag/actions/runs/46230076415). Production-phase source/container/static-build CI is pending. Current provider entitlement/reliability, persistent deployed volumes, TLS/firewall/proxy, Linux actual-index startup/memory and external desktop/mobile inference remain unverified. Public application ceilings must stay below verified current owner entitlement. Preserve canonical origin/Git identity and the fetch-only historical remote.
 
 ## Recordings and owner review
 
 Every live measurement retains actual local browser video plus screenshots/HTTP traces and recording hashes. Videos are Git-ignored and have not been edited to remove failures. Answer holds are 12 seconds and expanded-source holds 8 seconds. [All five development video paths/hashes](../benchmarks/uet/results/native-dev40-20261129/README.md#local-recordings).
 
-The old 114.79-second native pilot video was deleted after the owner explicitly confirmed review and requested deletion; its screenshots, trace and recording metadata remain in [pilot evidence](evidence/uet-native-20261129/). Baseline r2/r3/r4 were reviewed with negative availability feedback; retain these distinct videos because their deletion was not separately requested. The 6m21s baseline r5 and five new development recordings remain pending review. Controlled fixture recordings are labelled fixtures and are not inference demos. No video is evidence of a public deployment.
+The old 114.79-second native pilot video was deleted after the owner explicitly confirmed review and requested deletion; its screenshots, trace and recording metadata remain in [pilot evidence](evidence/uet-native-20261129/). Baseline r2/r3/r4 were reviewed with negative availability feedback; retain these distinct videos because their deletion was not separately requested. The 6m21s baseline r5 and five new development recordings remain pending review. Controlled fixture recordings are labelled fixtures and are not inference demos. Current production-phase fixture video is `.local_artifacts/uet-ui-production-20261129/videos/web-session.mp4` (2.6 seconds at 5fps); it is a fast automated fixture recording, not an owner-facing inference demo. Its screenshot/trace/hash evidence is retained separately; do not delete pending owner review. No video is evidence of a public deployment.
 
 ## Hosting and remaining work
 
@@ -65,7 +69,7 @@ Earlier hosting preflight found no authenticated owner Vercel account or allocat
 SEAS informed domain scoping, source provenance, retrieval evaluation, simple chat/citations and separated frontend/backend deployment. CampusAI keeps the existing Python/vanilla UI and BM25/BGE-M3/RRF stack; no SEAS branding or application code was copied. [Pinned reference](https://github.com/minhnguyent546/seas/tree/4229dc7c2e6301f88154587a5cd506d85cc3091e).
 
 1. Resolve provider reliability and remaining completeness/validation defects within the existing bounded improvement budget; retain the best candidate and report NOT MET when gates cannot be established. Do not start new retrieval search or replay locked questions.
-2. Complete production transport/container/persistence and current-entitlement evidence, then freeze one candidate and evaluate held-out 40 once under its protocol. Never tune from those outputs.
+2. Verify the production candidate on Linux/container/host with persistent state and current entitlement, then freeze one candidate and evaluate held-out40 once under its protocol only when prerequisites are met. Never tune from those outputs.
 3. Obtain eligible owner hosting, deploy Vercel plus HTTPS backend only after quality/security gates, verify real external inference and publish the actual URL/demo. No static page, fixture or local recording substitutes for this requirement.
 
 Rollback: preserve historical commit `4eba88241c7fe4d2742d1c84d472ec0a3c59786c` and separate source/index snapshots. No final release tag, deployed digest, final accuracy score or DONE claim exists.

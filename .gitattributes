@@ -77,3 +77,14 @@
 /tests/test_uet_http_boundaries.py -text whitespace=cr-at-eol
 # Preserve verbatim pytest trace whitespace in this failed-setup receipt.
 /docs/evidence/uet-validation-20261129/public-admission-setup-blocked.xml whitespace=-blank-at-eol,cr-at-eol
+# Source hashes in startup/browser/static-build evidence use exact bytes.
+/src/campusai/ui/pages/admissions.html -text whitespace=cr-at-eol
+/src/campusai/ui/styles/admissions.css -text whitespace=cr-at-eol
+/src/campusai/ui/scripts/admissions.js -text whitespace=cr-at-eol
+/src/campusai/uet_web.py -text whitespace=cr-at-eol
+/src/campusai/rag/uet_answer.py -text whitespace=cr-at-eol
+/scripts/operations/serve_uet.py -text whitespace=cr-at-eol
+/scripts/operations/serve_uet_public.py -text whitespace=cr-at-eol
+/scripts/evaluation/measure_uet_startup.py -text whitespace=cr-at-eol
+/scripts/release/build_uet_frontend.mjs -text whitespace=cr-at-eol
+/docs/evidence/uet-production-20261129/** -text whitespace=cr-at-eol

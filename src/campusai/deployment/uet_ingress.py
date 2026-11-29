@@ -6,6 +6,7 @@ No public socket or provider entitlement is provisioned by this middleware.
 """
 from ipaddress import ip_address
 import sqlite3
+from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 
 from campusai.web import _json_response
@@ -20,12 +21,14 @@ def public_uet_ingress(app, admission, *, host, origin, trusted_proxy):
             or any(c in host for c in '/?#@\\') or host != host.lower()):
         raise ValueError('exact_public_host_and_https_origin_required')
     proxy = ip_address(trusted_proxy)
+    inference_slot = BoundedSemaphore(1)
 
     def dispatch(environ, start_response):
         def reject(error, status, delay=None):
             extra = [('Retry-After', str(delay))] if delay else []
             if environ.get('HTTP_ORIGIN') == origin:
-                extra += [('Access-Control-Allow-Origin', origin), ('Vary', 'Origin')]
+                extra += [('Access-Control-Allow-Origin', origin), ('Vary', 'Origin'),
+                          ('Access-Control-Expose-Headers', 'Retry-After')]
             return _json_response({'error': error}, start_response, status, extra=extra)
 
         route = environ.get('REQUEST_METHOD'), environ.get('PATH_INFO')
@@ -57,11 +60,15 @@ def public_uet_ingress(app, admission, *, host, origin, trusted_proxy):
                 ('Access-Control-Allow-Methods', 'POST'),
                 ('Access-Control-Allow-Headers', 'Content-Type')])
         if route == ('POST', '/api/query'):
+            if not inference_slot.acquire(blocking=False):
+                return reject('busy', 429, 1)
             try:
                 admission.reserve(client)
             except AdmissionDenied as error:
+                inference_slot.release()
                 return reject(error.reason, 429, error.retry_after)
             except (OSError, sqlite3.Error, ValueError):
+                inference_slot.release()
                 return reject('admission_unavailable', 503, 60)
         downstream = dict(environ)
         # Origin has been compared to the configured frontend, not request Host.
@@ -72,9 +79,14 @@ def public_uet_ingress(app, admission, *, host, origin, trusted_proxy):
 
         def cors_start(status, headers, exc_info=None):
             if supplied_origin:
-                headers = [*headers, ('Access-Control-Allow-Origin', origin), ('Vary', 'Origin')]
+                headers = [*headers, ('Access-Control-Allow-Origin', origin), ('Vary', 'Origin'),
+                           ('Access-Control-Expose-Headers', 'Retry-After')]
             return start_response(status, headers, exc_info)
 
-        return app(downstream, cors_start)
+        try:
+            return app(downstream, cors_start)
+        finally:
+            if route == ('POST', '/api/query'):
+                inference_slot.release()
 
     return dispatch

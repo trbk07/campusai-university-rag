@@ -1,0 +1,59 @@
+# Candidate transport only. Open public ingress only after quality/security gates.
+# Preserve this project's uet-state volume; never recreate it to reset quota.
+name: campusai-uet
+services:
+  app:
+    image: ${CAMPUSAI_IMAGE:-campusai:local}
+    build: .
+    entrypoint: ["/app/.venv/bin/python", "-m", "scripts.operations.serve_uet_public"]
+    command:
+      - --index=/var/lib/campusai-index
+      - --state-root=/var/lib/campusai
+      - --bind=0.0.0.0
+      - --port=8000
+      - --host=${CAMPUSAI_PUBLIC_HOST:?Set the actual backend HTTPS authority}
+      - --origin=${CAMPUSAI_PUBLIC_ORIGIN:?Set the exact deployed frontend HTTPS origin}
+      - --trusted-proxy=${CAMPUSAI_TRUSTED_PROXY:?Set the verified socket peer IP}
+      - --daily-limit=${CAMPUSAI_PUBLIC_DAILY_LIMIT:?Set a budget below verified current Free Tier entitlement}
+      - --global-rpm=${CAMPUSAI_PUBLIC_GLOBAL_RPM:-10}
+      - --client-rpm=${CAMPUSAI_PUBLIC_CLIENT_RPM:-5}
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY server-side only}
+      CAMPUSAI_MODEL_CACHE: /var/lib/campusai-models
+      CAMPUSAI_STATE_ROOT: /var/lib/campusai
+      CAMPUSAI_CPU_THREADS: "2"
+    volumes:
+      - type: bind
+        source: ${CAMPUSAI_UET_INDEX_DIR:?Set the frozen reviewed index directory}
+        target: /var/lib/campusai-index
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${CAMPUSAI_UET_MODEL_DIR:?Set the verified pinned model cache}
+        target: /var/lib/campusai-models
+        read_only: true
+        bind:
+          create_host_path: false
+      - uet-state:/var/lib/campusai
+    read_only: true
+    tmpfs:
+      - /tmp
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 120s
+    cpus: "2.0"
+    mem_limit: 6g
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  uet-state:

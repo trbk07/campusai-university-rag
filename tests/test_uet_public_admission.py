@@ -127,6 +127,7 @@ def test_exact_cors_preflight_does_not_consume_budget(ingress):
     denied = request(ingress)
     assert denied['status'] == 429
     assert denied['headers']['Access-Control-Allow-Origin'] == 'https://ui.example.test'
+    assert denied['headers']['Access-Control-Expose-Headers'] == 'Retry-After'
     assert int(denied['headers']['Retry-After']) > 0
     assert len(ingress[1]) == 2
     assert ingress[1][0]['REMOTE_ADDR'] == '192.0.2.1'
@@ -190,4 +191,4 @@ def test_public_factory_validates_before_provider_and_preserves_private_profile(
         host='api.example.test', origin='https://ui.example.test',
         trusted_proxy='127.0.0.1', daily_limit=10)
     assert callable(app) and callable(close)
-    assert seen == [dict(state_root=tmp_path)]
+    assert seen == [dict(state_root=tmp_path, preload_encoder=True)]

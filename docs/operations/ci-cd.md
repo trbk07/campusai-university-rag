@@ -1,5 +1,7 @@
 # CI/CD và Docker
 
+UET admissions uses the fixed-primary read-only runtime in [UET_PUBLIC_RUNTIME.md](../UET_PUBLIC_RUNTIME.md). The older private/local deployment and multi-project instructions below are historical; do not apply provider rotation or expose that development server for the UET public candidate.
+
 ## Tự động kiểm tra
 
 [GitHub Actions](https://github.com/trbk07/campusai-university-rag/actions) chạy

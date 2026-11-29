@@ -1,0 +1,229 @@
+{
+  "kind": "uet_ui_controlled_fixture_browser_check",
+  "provider_attempts": 0,
+  "real_encoder_loaded": false,
+  "admissions_accuracy_measured": false,
+  "started_utc": "2026-11-29T05:59:19.383427+00:00",
+  "checks": [
+    {
+      "check": "desktop_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "desktop_primary_token",
+      "pass": true
+    },
+    {
+      "check": "welcome_800_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "welcome_390_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "welcome_360_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "source_metadata_and_pdf_anchor",
+      "pass": true
+    },
+    {
+      "check": "physical_page_links_preserved",
+      "pass": true
+    },
+    {
+      "check": "physical_page_excerpts_escaped",
+      "pass": true
+    },
+    {
+      "check": "source_date_label_is_distinct_from_index_date",
+      "pass": true
+    },
+    {
+      "check": "untrusted_answer_is_text",
+      "pass": true
+    },
+    {
+      "check": "source_excerpt_expands",
+      "pass": true
+    },
+    {
+      "check": "long_answer_360_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "copy_contains_source",
+      "pass": true
+    },
+    {
+      "check": "copy_includes_all_physical_pages",
+      "pass": true
+    },
+    {
+      "check": "reset_clears_turns",
+      "pass": true
+    },
+    {
+      "check": "insufficient_evidence_is_visible",
+      "pass": true
+    },
+    {
+      "check": "clarification_is_visible",
+      "pass": true
+    },
+    {
+      "check": "rate_limit_displayed_as_error",
+      "pass": true
+    },
+    {
+      "check": "unavailable_displayed_as_error",
+      "pass": true
+    },
+    {
+      "check": "validation_failure_is_not_provider_unavailability",
+      "pass": true
+    },
+    {
+      "check": "validation_failure_is_http_502",
+      "pass": true
+    },
+    {
+      "check": "pending_disables_duplicate_send",
+      "pass": true
+    },
+    {
+      "check": "abort_discloses_server_work",
+      "pass": true
+    },
+    {
+      "check": "reset_after_abort_restores_composer",
+      "pass": true
+    },
+    {
+      "check": "no_browser_exceptions",
+      "pass": true
+    }
+  ],
+  "source_sha256": {
+    "src/campusai/ui/pages/admissions.html": "d5e4ba34a2d11a84facdfe239a946bc8c548f5f72f956efb19ede9bea3aa3e16",
+    "src/campusai/ui/styles/admissions.css": "72a813bf03bb2a4936cdff8cf3ae326b10cc882b89df425137920bff33670e4f",
+    "src/campusai/ui/scripts/admissions.js": "0768ee04207f73b90e1b2c03bf951dfee086ee8d68ec283f2c5b651207804d6f",
+    "src/campusai/uet_web.py": "7e2d28486d19bac45090851f29c1d57ba24a3faa15a547f746dce6c39fa1e2a7",
+    "src/campusai/rag/uet_answer.py": "7e9a2cdee3560988edf8fa383a03e661c7a6cc74ba64873b37eb76ee7d069a0e"
+  },
+  "status": "PASS",
+  "browser_exceptions": [],
+  "http_trace": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T05:59:19.689259+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/uet-assets/admissions.css",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T05:59:19.708582+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/uet-assets/admissions.js",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T05:59:19.709607+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T05:59:19.766611+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": "404 Error",
+      "at_utc": "2026-11-29T05:59:19.769114+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T05:59:20.402708+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T05:59:20.772979+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T05:59:21.027045+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "429 Error",
+      "at_utc": "2026-11-29T05:59:21.280922+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "503 Error",
+      "at_utc": "2026-11-29T05:59:21.534783+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "502 Error",
+      "at_utc": "2026-11-29T05:59:21.852591+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T05:59:22.150683+00:00"
+    }
+  ],
+  "ended_utc": "2026-11-29T05:59:22.652019+00:00"
+}

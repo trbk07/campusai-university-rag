@@ -15,7 +15,7 @@ def cpu_plan(lock):
 
 def main():
     omitted,wheels=cpu_plan(tomllib.loads(Path('uv.lock').read_text(encoding='utf-8')))
-    command=['uv','sync','--frozen','--extra','feasibility','--extra','ocr','--no-editable']
+    command=['uv','sync','--frozen','--extra','feasibility','--extra','ocr','--extra','server','--no-editable']
     for name in omitted:command+=['--no-install-package',name]
     subprocess.run(command,check=True)
     subprocess.run(['uv','pip','install','--python','.venv/bin/python','--no-deps',

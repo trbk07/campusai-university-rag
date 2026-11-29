@@ -48,7 +48,7 @@ jobs:
           version: "0.11.28"
           enable-cache: true
       - name: Install frozen test dependencies
-        run: uv sync --locked --extra dev --extra crawl
+        run: uv sync --locked --extra dev --extra crawl --extra server
       - name: Scan tracked files for credentials
         run: uv run --no-sync python -m scripts.dev.secret_scan
       - name: Run offline tests
@@ -70,6 +70,9 @@ jobs:
         with:
           version: "0.11.28"
           python-version: "3.14"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
       - name: Build wheel and source distribution
         run: uv build --out-dir dist
       - name: Verify bundled web assets
@@ -91,6 +94,8 @@ jobs:
           PY
       - name: Build immutable local source bundle
         run: uv run --no-project --python 3.14 python -m scripts.release.package_local --commit "${{ github.sha }}" --output dist/campusai-local-source.zip
+      - name: Build static frontend with an explicit nondeployed fixture origin
+        run: node scripts/release/build_uet_frontend.mjs --api-origin https://fixture.invalid --output dist/uet-frontend-fixture
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
         with:
           name: campusai-packages
@@ -115,13 +120,25 @@ jobs:
       - name: Smoke test image entrypoint
         run: docker run --rm campusai:ci --help
       - name: Verify CPU encoder and OCR imports
-        run: docker run --rm --entrypoint /app/.venv/bin/python campusai:ci -c "import torch,tesserocr,sentence_transformers,fastembed; assert not torch.cuda.is_available(); print(torch.__version__)"
+        run: docker run --rm --entrypoint /app/.venv/bin/python campusai:ci -c "import torch,tesserocr,sentence_transformers,fastembed,waitress; assert not torch.cuda.is_available(); print(torch.__version__)"
+      - name: Verify bounded public server entrypoint
+        run: docker run --rm --network none --entrypoint /app/.venv/bin/python campusai:ci -m scripts.operations.serve_uet_public --help
       - name: Check private deployment configuration
         env:
           GEMINI_API_KEY: config-check-only
         run: |
           docker compose config --quiet
           docker compose -f compose.uet.yaml config --quiet
+      - name: Validate public candidate configuration (fixture values, no deployment)
+        env:
+          GEMINI_API_KEY: config-check-only
+          CAMPUSAI_PUBLIC_HOST: api.fixture.invalid
+          CAMPUSAI_PUBLIC_ORIGIN: https://ui.fixture.invalid
+          CAMPUSAI_TRUSTED_PROXY: 127.0.0.1
+          CAMPUSAI_PUBLIC_DAILY_LIMIT: "1"
+          CAMPUSAI_UET_INDEX_DIR: /tmp/fixture-index
+          CAMPUSAI_UET_MODEL_DIR: /tmp/fixture-model
+        run: docker compose -f compose.uet.public.yaml config --quiet
       - name: Verify read-only UET serving code in the image
         run: |
           docker run --rm -i --network none --read-only --entrypoint /app/.venv/bin/python campusai:ci - <<'PY'

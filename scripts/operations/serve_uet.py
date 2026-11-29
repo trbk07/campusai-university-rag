@@ -1,6 +1,7 @@
 """Run the read-only UET backend over the existing loopback server."""
 
 import argparse
+import math
 import os
 from pathlib import Path
 
@@ -14,7 +15,7 @@ from campusai.uet_web import make_uet_wsgi_app
 from .encoder_assets import configure_encoder, verify_encoder
 
 
-def build_application(index, *, state_root=None):
+def build_application(index, *, state_root=None, preload_encoder=False):
     root = Path(__file__).resolve().parents[2]
     env = dict(os.environ)
     env.setdefault("CAMPUSAI_MODEL_CACHE", str(root / "models"))
@@ -28,6 +29,13 @@ def build_application(index, *, state_root=None):
     retrieval_runtime().register_encoder_snapshot(
         model, revision, encoder, env["CAMPUSAI_DENSE_MANIFEST_SHA256"]
     )
+    if preload_encoder:
+        # A startup probe is local encoding only, never an admissions question
+        # or provider call. Fail before the public server binds/readiness opens.
+        vector = dense.encode_query('CampusAI startup readiness check')
+        if (len(vector) != dense.manifest['embedding_dimension']
+                or not all(math.isfinite(value) for value in vector)):
+            raise ValueError('preloaded_encoder_dimension_or_values_invalid')
     # UET uses the same fixed primary as measured native evaluation. Optional
     # workstation credentials must not silently enable cross-provider routing.
     env["CAMPUSAI_MULTI_PROVIDER"] = "false"

@@ -1,6 +1,9 @@
 ﻿const byId = (id) => document.getElementById(id);
 const [form, question, year, send, stop, welcome, conversation, chat, sidebar, menu, backdrop, status] =
   ["composer", "question", "year", "send", "stop", "welcome", "conversation", "chat", "sidebar", "menu", "backdrop", "service-status"].map(byId);
+// Static builds set an exact HTTPS API origin; local serving keeps same-origin.
+const apiOrigin = document.documentElement.dataset.apiOrigin || "";
+const apiUrl = (path) => apiOrigin + path;
 const main = document.querySelector("main");
 const mobile = window.matchMedia("(max-width: 899px)");
 let activeRequest = null;
@@ -120,7 +123,7 @@ stop.addEventListener("click", () => activeRequest?.abort("stop"));
 const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: "học bổng", contact: "liên hệ",
   programmes: "ngành/chỉ tiêu", methods: "phương thức",
   entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến"};
-fetch("/ready").then(async (response) => {
+fetch(apiUrl("/ready"), {credentials: "omit", cache: "no-store"}).then(async (response) => {
   if (!response.ok) throw new Error("readiness");
   const data = await response.json();
   if (!Array.isArray(data.years)) throw new Error("readiness");
@@ -162,7 +165,8 @@ form.addEventListener("submit", async (event) => {
   conversation.append(element("p", "user", text), turn);
   chat.scrollTop = chat.scrollHeight;
   try {
-    const response = await fetch("/api/query", {
+    const response = await fetch(apiUrl("/api/query"), {
+      credentials: "omit", cache: "no-store",
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({question: text, history: userHistory,
         ...(year.value ? {admission_year: Number(year.value)} : {})}),
@@ -176,6 +180,7 @@ form.addEventListener("submit", async (event) => {
       const validationFailed = response.status === 502 && failure.error === "answer_validation_failed";
       message.textContent = validationFailed ? "Câu trả lời AI chưa vượt qua kiểm tra nguồn nên chưa được hiển thị." :
         response.status === 429 ? "Dịch vụ đang bận hoặc đã chạm hạn mức." + retry :
+        failure.error === "admission_unavailable" ? "Hệ thống kiểm soát hạn mức tạm thời không khả dụng." + retry :
         response.status === 503 ? "Nhà cung cấp AI hiện chưa khả dụng." + retry : "Không thể xử lý yêu cầu." + retry;
       turn.classList.add("error");
       status.textContent = validationFailed ? "Chưa có câu trả lời được kiểm chứng. Không tự động gửi lại yêu cầu." :

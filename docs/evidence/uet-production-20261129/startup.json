@@ -1,0 +1,29 @@
+{
+  "kind": "offline_real_index_encoder_public_startup",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "provider": "fixture; no real provider constructed",
+  "provider_requests": 0,
+  "sockets_opened": 0,
+  "question_requests": 0,
+  "production_quota_touched": false,
+  "browser_test": false,
+  "startup_seconds": 10.50294230000145,
+  "sample_interval_seconds": 0.02,
+  "sample_count": 231,
+  "baseline_process_rss_bytes": 563331072,
+  "sampled_peak_process_rss_bytes": 2414022656,
+  "ready_process_rss_bytes": 2414022656,
+  "actual_loaded_models": [
+    {
+      "kind": "encoder",
+      "model_name": "BAAI/bge-m3",
+      "device": "cpu",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    }
+  ],
+  "index_files_sha256": {
+    "dense.json": "1cd4f6a74554680962c350ef95692a317f6d6d0f87339273218d6fce0f998726",
+    "bm25.json": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4"
+  },
+  "limits": "Single local startup; Windows RSS is working set, not Linux peak RSS or host capacity. No public inference verified."
+}
