@@ -1,0 +1,1190 @@
+{
+  "kind": "explicit_same_agent_development_union_decisions",
+  "reviewer": "Same implementing agent; no independent/blind claim. All125 catalog records and58 question/required-fact packets reviewed; every702 new pair is explicitly listed.",
+  "scope": "Existing four variants only; zero provider/generation/retrieval requests and no held-out access. Original judgments untouched.",
+  "partial_relevance_policy": "Grade1 requires an explicitly requested fact/route/qualification. Merely sharing a programme name already supplied by the user, or supplying a different amount/stage, is not enough. A requested programme identity/name/identifier may be partial; a capacity-only follow-up requires actual capacity evidence. Generic scale/tie policy is not a numeric cutoff answer.",
+  "results": [
+    {
+      "id": "uet-a-d-direct-evidence",
+      "grade0": [
+        "r006",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r024",
+        "r025",
+        "r083",
+        "r104"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None lists the requested scanned award and THPT-result documents for the national-award admission route; eligibility, conversion, portal and scholarship text describe different facts/stages."
+    },
+    {
+      "id": "uet-a-d-eligibility",
+      "grade0": [
+        "r041",
+        "r080",
+        "r081",
+        "r083"
+      ],
+      "grade1": [
+        "r006"
+      ],
+      "grade2": [],
+      "basis": "The method overview supplies only the entry-threshold requirement for exam routes; health, adequate personal/application information and disability qualification are absent. The other records concern scholarships, later proof uploads or a portal."
+    },
+    {
+      "id": "uet-a-d-email",
+      "grade0": [
+        "r003",
+        "r005",
+        "r040",
+        "r044",
+        "r060",
+        "r072",
+        "r083",
+        "r086",
+        "r090",
+        "r092",
+        "r098",
+        "r099",
+        "r100",
+        "r101",
+        "r104",
+        "r115",
+        "r121",
+        "r123"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "No listed record contains the requested admissions contact email; portal URLs, programme/score/scholarship rows and general procedures do not supply it."
+    },
+    {
+      "id": "uet-a-d-hsa-evidence",
+      "grade0": [
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r017",
+        "r018",
+        "r019",
+        "r083"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "HSA/SAT validity and English-conversion conditions do not list the requested scanned HSA enrolment proof documents; the portal also does not establish that list."
+    },
+    {
+      "id": "uet-a-d-phone",
+      "grade0": [
+        "r003",
+        "r029",
+        "r033",
+        "r035",
+        "r037",
+        "r040",
+        "r072",
+        "r083",
+        "r086",
+        "r090",
+        "r092",
+        "r093",
+        "r098",
+        "r099",
+        "r100",
+        "r104",
+        "r121"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None supplies the requested admissions phone numbers. Programme identifiers, capacities, scores and portal information are not phone evidence."
+    },
+    {
+      "id": "uet-a-d-portal",
+      "grade0": [
+        "r006",
+        "r021",
+        "r023",
+        "r027",
+        "r078",
+        "r079",
+        "r080",
+        "r081",
+        "r082",
+        "r087",
+        "r112",
+        "r123"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None gives the specific application-portal URL. Studenthub proof submission and the generic UET/contact website are different destinations."
+    },
+    {
+      "id": "uet-a-d-province-evidence",
+      "grade0": [
+        "r003",
+        "r006",
+        "r022",
+        "r023",
+        "r024",
+        "r025",
+        "r083",
+        "r104"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "Award eligibility and bonus policies do not state the scanned proof list or six-semester school-record requirement for this enrolment route."
+    },
+    {
+      "id": "uet-a-d-sat-evidence",
+      "grade0": [
+        "r006",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r017",
+        "r083",
+        "r119",
+        "r125"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "SAT validity and English-conversion rules do not state the requested SAT enrolment scan list; unrelated threshold rows and portal information do not provide it."
+    },
+    {
+      "id": "uet-a-d-studenthub",
+      "grade0": [
+        "r003",
+        "r006",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r039",
+        "r083",
+        "r098",
+        "r125"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None states the Studenthub menu path or the requested15August-to3September proof-upload period. The application portal is a different workflow."
+    },
+    {
+      "id": "uet-a-d-thpt-evidence",
+      "grade0": [
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r012",
+        "r021",
+        "r025",
+        "r026",
+        "r083"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "General application/eligibility/method/award guidance does not give the THPT-route scanned THPT-result and optional IELTS/TOEFL proof list."
+    },
+    {
+      "id": "uet-c-2022-cn1",
+      "grade0": [
+        "r106",
+        "r107"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "The general30-point scale does not establish the requested CN1 THPT cutoff value; conditional English eligibility for starred high-quality programmes also does not give that value."
+    },
+    {
+      "id": "uet-c-2022-cn8",
+      "grade0": [
+        "r107"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "The high-quality-programme English condition does not supply the requested2022 CN8 SAT-column cutoff or explain that reported cutoff value."
+    },
+    {
+      "id": "uet-c-2024-cn1",
+      "grade0": [
+        "r084",
+        "r085"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "The common30-point scale and generic equal-score preference do not establish the requested CN1 numeric THPT cutoff."
+    },
+    {
+      "id": "uet-c-2024-cn5",
+      "grade0": [
+        "r084",
+        "r085"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "The common30-point scale and generic equal-score preference do not establish the requested CN5 numeric THPT cutoff."
+    },
+    {
+      "id": "uet-c-2026-cn8",
+      "grade0": [
+        "r003",
+        "r004",
+        "r006",
+        "r011",
+        "r012",
+        "r021",
+        "r023",
+        "r026",
+        "r039",
+        "r040",
+        "r041",
+        "r053",
+        "r079",
+        "r080",
+        "r081",
+        "r086",
+        "r099",
+        "r120"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None gives the2026 CN8 cutoff26.86 and its publishedNV<=1 condition. Generic selection rules and the24-point entry threshold are different claims."
+    },
+    {
+      "id": "uet-f-d-programmes-1",
+      "grade0": [
+        "r005",
+        "r006",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r021",
+        "r024",
+        "r025",
+        "r042",
+        "r049",
+        "r051",
+        "r059",
+        "r060",
+        "r062",
+        "r063",
+        "r064",
+        "r065",
+        "r066",
+        "r067",
+        "r068",
+        "r069",
+        "r072",
+        "r077",
+        "r080",
+        "r083",
+        "r087",
+        "r104",
+        "r108",
+        "r109",
+        "r112",
+        "r115",
+        "r116",
+        "r117"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None provides the requested CN1 capacity460. Programme identity without capacity, tuition, cutoff/entry-threshold values and general policies cannot substitute for capacity."
+    },
+    {
+      "id": "uet-f-d-programmes-2",
+      "grade0": [
+        "r004",
+        "r005",
+        "r006",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r017",
+        "r018",
+        "r019",
+        "r020",
+        "r023",
+        "r024",
+        "r027",
+        "r048",
+        "r062",
+        "r102",
+        "r112",
+        "r118"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None provides the requested CN2 capacity400. Identity, tuition, cutoff/threshold numbers and generic policies are not capacity evidence."
+    },
+    {
+      "id": "uet-f-d-programmes-3",
+      "grade0": [
+        "r004",
+        "r005",
+        "r011",
+        "r012",
+        "r013",
+        "r018",
+        "r019",
+        "r020",
+        "r021",
+        "r023",
+        "r024",
+        "r027",
+        "r041",
+        "r054",
+        "r059",
+        "r086",
+        "r103",
+        "r122"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None provides the requested CN12 capacity320; the resolved follow-up asks capacity, not tuition, cutoff, threshold or scholarship membership."
+    },
+    {
+      "id": "uet-f-d-score-2",
+      "grade0": [
+        "r084",
+        "r085"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "The resolved CN1/2024 cutoff question needs its numeric table value; common scale and generic tie preference supply no part of that requested value."
+    },
+    {
+      "id": "uet-f-d-tuition-1",
+      "grade0": [
+        "r001",
+        "r004",
+        "r005",
+        "r006",
+        "r012",
+        "r023",
+        "r034",
+        "r057",
+        "r070",
+        "r083",
+        "r086",
+        "r087",
+        "r096",
+        "r116"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None gives the CN13 annual2026-2027 tuition amount. Application fees, growth-policy wording, capacity/identity, cutoff/threshold and scholarship facts are different quantities/claims."
+    },
+    {
+      "id": "uet-f-d-tuition-2",
+      "grade0": [
+        "r001",
+        "r003",
+        "r004",
+        "r005",
+        "r022",
+        "r023",
+        "r036",
+        "r039",
+        "r041",
+        "r057",
+        "r061",
+        "r083",
+        "r086",
+        "r100",
+        "r124"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None gives CN15 annual2026-2027 tuition. The resolved follow-up does not ask programme identity, cutoff/threshold, scholarship or growth policy."
+    },
+    {
+      "id": "uet-m-d-a00",
+      "grade0": [
+        "r039",
+        "r089",
+        "r090",
+        "r091",
+        "r092",
+        "r093",
+        "r098",
+        "r099",
+        "r103",
+        "r105",
+        "r108"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None states the A00 subjects or confirms A00 programme acceptance; scholarship membership and a unified entry-threshold policy do not establish a subject-combination rule."
+    },
+    {
+      "id": "uet-m-d-a01",
+      "grade0": [
+        "r072",
+        "r089",
+        "r090",
+        "r091",
+        "r093",
+        "r095"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "Cutoff and scholarship rows do not establish A01 subjects or its all-programme applicability."
+    },
+    {
+      "id": "uet-m-d-certificate-online",
+      "grade0": [
+        "r001",
+        "r080"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "Application fees and a request to scan an optional English certificate do not establish the rule rejecting online-exam certificates."
+    },
+    {
+      "id": "uet-m-d-certificate-validity",
+      "grade0": [
+        "r080",
+        "r082"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "Proof-upload rows mention optional certificates but do not establish their two-year validity period."
+    },
+    {
+      "id": "uet-m-d-conversion-65",
+      "grade0": [
+        "r080",
+        "r082"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "Proof-upload rows do not establish the IELTS6.5 conversion9.0 or four-skill/two-year/no-online certificate conditions."
+    },
+    {
+      "id": "uet-m-d-conversion-toefl102",
+      "grade0": [
+        "r040",
+        "r108"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "Quota adjustment and the common entry-threshold30-point scale do not establish TOEFL102-120 conversion10 or English-certificate conditions."
+    },
+    {
+      "id": "uet-m-d-overview",
+      "grade0": [
+        "r039",
+        "r083",
+        "r088",
+        "r092",
+        "r093",
+        "r096",
+        "r097",
+        "r098",
+        "r099",
+        "r101",
+        "r103"
+      ],
+      "grade1": [
+        "r079",
+        "r080",
+        "r081",
+        "r082",
+        "r108"
+      ],
+      "grade2": [],
+      "basis": "Enrolment proof rows explicitly name requested routes: national direct/priority, THPT, VNU priority and SAT/HSA respectively. The shared threshold paragraph supplies a common threshold qualification. Each is partial; none supplies the complete four-route overview with qualifications. Other records concern allocation, portals or scholarships."
+    },
+    {
+      "id": "uet-m-d-sat-validity",
+      "grade0": [
+        "r011",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r017",
+        "r078",
+        "r080",
+        "r082",
+        "r090",
+        "r091",
+        "r092",
+        "r094",
+        "r095",
+        "r096",
+        "r097",
+        "r098"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "HSA/English-certificate validity is a different credential; proof uploads and scholarship rows do not establish SAT two-year validity, per-programme threshold and all-programme scope."
+    },
+    {
+      "id": "uet-m-d-x06",
+      "grade0": [
+        "r007",
+        "r008",
+        "r010",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r022",
+        "r079",
+        "r090",
+        "r091",
+        "r095",
+        "r096",
+        "r097",
+        "r099",
+        "r102",
+        "r105"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "A00/A01/A02 rules do not establish X06. English conversion, proof, bonus and scholarship text does not state X06 subjects or scope."
+    },
+    {
+      "id": "uet-n-conflicting-opening",
+      "grade0": [
+        "r004",
+        "r023",
+        "r078",
+        "r079",
+        "r080",
+        "r081",
+        "r082",
+        "r089",
+        "r092",
+        "r098",
+        "r099",
+        "r100",
+        "r101",
+        "r104",
+        "r110",
+        "r111"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None resolves or establishes the conflicting10/11May application-opening claims. August proof submission is a different event; no opening date may be inferred."
+    },
+    {
+      "id": "uet-n-monthly-tuition",
+      "grade0": [
+        "r001",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r012",
+        "r023",
+        "r024",
+        "r028",
+        "r041",
+        "r057",
+        "r064",
+        "r083",
+        "r086",
+        "r104",
+        "r109"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None establishes an officially published monthly CN1 tuition amount. Application fees, growth policy, programme/cutoff/threshold and scholarship text cannot be divided or relabelled as monthly tuition."
+    },
+    {
+      "id": "uet-n-other-university",
+      "grade0": [
+        "r027",
+        "r087"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "UET campus/contact information cannot establish Hanoi University of Science and Technology tuition; institution mismatch."
+    },
+    {
+      "id": "uet-p-cn1",
+      "grade0": [
+        "r058",
+        "r060",
+        "r061",
+        "r062",
+        "r066",
+        "r071",
+        "r072",
+        "r073",
+        "r074",
+        "r077",
+        "r087",
+        "r092",
+        "r098",
+        "r099",
+        "r100",
+        "r101",
+        "r102"
+      ],
+      "grade1": [
+        "r104"
+      ],
+      "grade2": [],
+      "basis": "The CN1 scholarship row supplies the requested programme code7480201 but no capacity. All other listed rows concern a different programme or contact information and do not provide the requested CN1 code/capacity."
+    },
+    {
+      "id": "uet-p-cn10",
+      "grade0": [
+        "r005",
+        "r010",
+        "r046",
+        "r058",
+        "r069",
+        "r071",
+        "r077",
+        "r088",
+        "r092",
+        "r093",
+        "r094",
+        "r098",
+        "r099",
+        "r102",
+        "r103",
+        "r114"
+      ],
+      "grade1": [
+        "r076"
+      ],
+      "grade2": [],
+      "basis": "The CN10 cutoff row supplies programme code7519002 but not capacity or pilot-footnote meaning. Subject, tuition and threshold identity alone does not give the requested programme code/capacity/footnote; other programme rows are mismatched."
+    },
+    {
+      "id": "uet-p-cn11",
+      "grade0": [
+        "r012",
+        "r047",
+        "r069",
+        "r073",
+        "r074",
+        "r075",
+        "r077",
+        "r080",
+        "r083",
+        "r091",
+        "r092",
+        "r095",
+        "r112",
+        "r115"
+      ],
+      "grade1": [
+        "r072",
+        "r093"
+      ],
+      "grade2": [],
+      "basis": "CN11 cutoff and scholarship rows supply requested code7520216 but no capacity. Same-programme tuition/threshold text lacks that code/capacity; other rows are wrong programme, method or workflow."
+    },
+    {
+      "id": "uet-p-cn12",
+      "grade0": [
+        "r054",
+        "r061",
+        "r072",
+        "r077",
+        "r078",
+        "r089",
+        "r092",
+        "r093",
+        "r099",
+        "r102",
+        "r122"
+      ],
+      "grade1": [
+        "r059",
+        "r103"
+      ],
+      "grade2": [],
+      "basis": "CN12 cutoff and scholarship rows supply code7480107 but no capacity. Tuition/threshold identity does not provide the requested code/capacity; the other programmes and upload workflow are unrelated."
+    },
+    {
+      "id": "uet-p-cn13",
+      "grade0": [
+        "r003",
+        "r007",
+        "r009",
+        "r010",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r017",
+        "r018",
+        "r019",
+        "r026",
+        "r027",
+        "r058",
+        "r069",
+        "r071",
+        "r077",
+        "r092",
+        "r093",
+        "r094",
+        "r095",
+        "r099",
+        "r102",
+        "r103"
+      ],
+      "grade1": [
+        "r043",
+        "r070",
+        "r096",
+        "r116"
+      ],
+      "grade2": [],
+      "basis": "These four CN13 records establish requested name and/or programme code but not the full capacity-and-pilot-footnote unit. Other programme, subject, certificate, award and campus records do not answer this CN13 identity/capacity/asterisk request."
+    },
+    {
+      "id": "uet-p-cn15",
+      "grade0": [
+        "r045",
+        "r056",
+        "r062",
+        "r063",
+        "r067",
+        "r074",
+        "r098",
+        "r099",
+        "r101",
+        "r102",
+        "r124"
+      ],
+      "grade1": [
+        "r061",
+        "r100"
+      ],
+      "grade2": [],
+      "basis": "CN15 cutoff and scholarship rows give requested code7480102 but not capacity. Other-programme rows and same-programme tuition/threshold identity do not establish the requested code/capacity."
+    },
+    {
+      "id": "uet-p-cn18",
+      "grade0": [
+        "r004",
+        "r005",
+        "r006",
+        "r055",
+        "r072",
+        "r073",
+        "r074",
+        "r075",
+        "r092",
+        "r093",
+        "r094",
+        "r114",
+        "r117"
+      ],
+      "grade1": [
+        "r077"
+      ],
+      "grade2": [],
+      "basis": "The CN18 cutoff row gives requested programme code75290A1 but not capacity or pilot-footnote meaning. Same-programme tuition/threshold identity and unrelated rows do not supply those requested facts."
+    },
+    {
+      "id": "uet-p-cn2",
+      "grade0": [
+        "r048",
+        "r061",
+        "r063",
+        "r092",
+        "r099",
+        "r100",
+        "r101",
+        "r103",
+        "r118"
+      ],
+      "grade1": [
+        "r062",
+        "r102"
+      ],
+      "grade2": [],
+      "basis": "CN2 cutoff and scholarship rows give requested programme code7480106 but not capacity. Same-programme tuition/threshold identity and other-programme rows do not supply the requested code/capacity."
+    },
+    {
+      "id": "uet-p-cn4",
+      "grade0": [
+        "r069",
+        "r071",
+        "r072",
+        "r073",
+        "r074",
+        "r075",
+        "r090",
+        "r091",
+        "r094",
+        "r095",
+        "r096",
+        "r097"
+      ],
+      "grade1": [
+        "r058",
+        "r105"
+      ],
+      "grade2": [],
+      "basis": "CN4 cutoff and scholarship rows give programme code7520101 but no capacity. Other-programme rows do not establish the requested CN4 code/capacity."
+    },
+    {
+      "id": "uet-p-cn5",
+      "grade0": [
+        "r003",
+        "r006",
+        "r010",
+        "r021",
+        "r027",
+        "r041",
+        "r060",
+        "r061",
+        "r072",
+        "r073",
+        "r074",
+        "r076",
+        "r077",
+        "r086",
+        "r087",
+        "r101",
+        "r105",
+        "r114",
+        "r115",
+        "r122"
+      ],
+      "grade1": [
+        "r050",
+        "r065",
+        "r097",
+        "r111"
+      ],
+      "grade2": [],
+      "basis": "These CN5 records establish its requested name and/or code7580201 but not capacity160. Other programmes and general procedures, scholarships or contacts do not answer the specific identity/capacity request."
+    },
+    {
+      "id": "uet-p-cn7",
+      "grade0": [
+        "r003",
+        "r006",
+        "r010",
+        "r012",
+        "r021",
+        "r023",
+        "r027",
+        "r047",
+        "r072",
+        "r074",
+        "r086",
+        "r087",
+        "r090",
+        "r092",
+        "r093",
+        "r099",
+        "r102",
+        "r103",
+        "r105"
+      ],
+      "grade1": [
+        "r052",
+        "r071",
+        "r091",
+        "r113"
+      ],
+      "grade2": [],
+      "basis": "These CN7 records establish its requested name/programme alias and/or code7520121, but not capacity120. Other programmes and general route/campus/contact policies do not establish those requested CN7 facts."
+    },
+    {
+      "id": "uet-p-cn8",
+      "grade0": [
+        "r045",
+        "r059",
+        "r060",
+        "r061",
+        "r062",
+        "r100",
+        "r101",
+        "r102",
+        "r118"
+      ],
+      "grade1": [
+        "r053",
+        "r063",
+        "r099",
+        "r120"
+      ],
+      "grade2": [],
+      "basis": "These CN8 records establish its requested admission identifier and/or programme code7480101, but not capacity400. The other listed records concern different programmes."
+    },
+    {
+      "id": "uet-t-cn1",
+      "grade0": [
+        "r001",
+        "r003",
+        "r005",
+        "r006",
+        "r028",
+        "r039",
+        "r057",
+        "r064",
+        "r086",
+        "r087",
+        "r104",
+        "r109"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None provides the requested CN1 annual2026-2027 tuition amount; identity/capacity, fees, growth, cutoff/threshold and scholarship/contact text are not that amount."
+    },
+    {
+      "id": "uet-t-cn12",
+      "grade0": [
+        "r001",
+        "r004",
+        "r005",
+        "r006",
+        "r030",
+        "r041",
+        "r057",
+        "r059",
+        "r086",
+        "r103",
+        "r122"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None provides CN12 annual2026-2027 tuition38000000; programme identity/capacity, application fees, growth, cutoff/threshold and scholarship policies are different facts."
+    },
+    {
+      "id": "uet-t-cn13",
+      "grade0": [
+        "r001",
+        "r003",
+        "r006",
+        "r012",
+        "r025",
+        "r026",
+        "r034",
+        "r039",
+        "r041",
+        "r057",
+        "r070",
+        "r080",
+        "r083",
+        "r086",
+        "r096",
+        "r116"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None states CN13 annual2026-2027 tuition44000000; programme identity/capacity, fees, growth, awards, proofs, cutoff/threshold and scholarship/portal text are different claims."
+    },
+    {
+      "id": "uet-t-cn15",
+      "grade0": [
+        "r001",
+        "r003",
+        "r006",
+        "r011",
+        "r012",
+        "r022",
+        "r025",
+        "r036",
+        "r041",
+        "r057",
+        "r061",
+        "r086",
+        "r100",
+        "r124"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None states CN15 annual2026-2027 tuition44000000; programme/capacity, application fees, growth, points, methods and scholarship text are not tuition."
+    },
+    {
+      "id": "uet-t-cn18",
+      "grade0": [
+        "r001",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r022",
+        "r024",
+        "r025",
+        "r038",
+        "r041",
+        "r057",
+        "r077",
+        "r086",
+        "r117"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None supplies CN18 annual2026-2027 tuition38000000. Programme/capacity, fees, growth, bonus/award, cutoff/threshold and scholarship facts cannot substitute."
+    },
+    {
+      "id": "uet-t-cn4",
+      "grade0": [
+        "r003",
+        "r005",
+        "r006",
+        "r009",
+        "r012",
+        "r023",
+        "r025",
+        "r027",
+        "r031",
+        "r039",
+        "r057",
+        "r058",
+        "r083",
+        "r087",
+        "r105",
+        "r110"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None supplies the requested CN4 annual tuition44000000. Programme/capacity, growth, combinations, route, cutoff/threshold, campus and contact/portal information describe other facts."
+    },
+    {
+      "id": "uet-t-cn8",
+      "grade0": [
+        "r001",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r023",
+        "r032",
+        "r039",
+        "r057",
+        "r063",
+        "r083",
+        "r086",
+        "r099",
+        "r120"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None supplies CN8 annual2026-2027 tuition44000000; programme/capacity, fees/growth, cutoff/threshold and scholarship/portal text are different quantities or claims."
+    },
+    {
+      "id": "uet-t-growth",
+      "grade0": [
+        "r001",
+        "r003",
+        "r005",
+        "r023",
+        "r039",
+        "r041",
+        "r083"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None supplies the cited tuition-growth decree or establishes a fixed annual tuition percentage; fees, general procedures and scholarship rules are not tuition-growth policy."
+    },
+    {
+      "id": "uet-t-scholarship-cn8",
+      "grade0": [
+        "r006",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r022",
+        "r023",
+        "r032",
+        "r040",
+        "r063",
+        "r081"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "None establishes CN8 membership in the scholarship programme or its conditional nonautomatic award. Identity/capacity/cutoff and unrelated method, English, bonus or proof rules are not scholarship evidence."
+    },
+    {
+      "id": "uet-t-scholarship-opportunity",
+      "grade0": [
+        "r004",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r079",
+        "r080",
+        "r081",
+        "r082"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "Eligibility, English conversion and proof-upload documents do not establish a conditional government-scholarship opportunity or the absence of an automatic guarantee."
+    },
+    {
+      "id": "uet-th-cn1",
+      "grade0": [
+        "r003",
+        "r004",
+        "r006",
+        "r011",
+        "r012",
+        "r022",
+        "r024",
+        "r025",
+        "r026",
+        "r042",
+        "r064",
+        "r081",
+        "r104"
+      ],
+      "grade1": [
+        "r023"
+      ],
+      "grade2": [],
+      "basis": "The selection-principles record distinguishes admission cutoff from entry threshold, a requested qualification, but gives neither CN1 threshold24 nor its unified30-point/priority rule. Other generic conditions, bonus limits, programme identity and cutoff25 do not establish the requested threshold facts."
+    },
+    {
+      "id": "uet-th-cn12",
+      "grade0": [
+        "r004",
+        "r005",
+        "r006",
+        "r011",
+        "r012",
+        "r030",
+        "r039",
+        "r054",
+        "r059",
+        "r080",
+        "r103"
+      ],
+      "grade1": [
+        "r023"
+      ],
+      "grade2": [],
+      "basis": "The selection-principles record distinguishes cutoff from entry threshold but gives neither CN12 threshold24 nor the unified30-point/all-method/priority rule. General eligibility15 and other cutoff/tuition/programme facts are not that threshold."
+    },
+    {
+      "id": "uet-th-cn4",
+      "grade0": [
+        "r006"
+      ],
+      "grade1": [],
+      "grade2": [],
+      "basis": "The method overview requires exam-route thresholds but does not establish CN4 threshold22 or the uniform after-conversion/all-method rule requested here."
+    }
+  ]
+}

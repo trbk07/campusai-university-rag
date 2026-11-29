@@ -31,7 +31,7 @@ The fifth provider transport failure stopped collection. Further live requests a
 
 ## Local recordings
 
-Actual browser video is Git-ignored and retained pending owner review. Answer holds are 12 seconds and expanded-source holds 8 seconds. No successful subset was edited into a demo.
+The owner confirmed reviewing all five videos on 29 November and reported provider-unavailable messages. [Review receipt](../../../../docs/evidence/uet-dev40-20261129/owner-review.json). Actual browser video remains local and Git-ignored; this reply did not request deletion. Do not ask the owner to review these same five again. Answer holds are 12 seconds and expanded-source holds 8 seconds. No successful subset was edited into a demo.
 
 - `.local_artifacts\uet-dev40-20261129-r1\videos\web-session.mp4`: 79.60 seconds; SHA256 `7769650d42338742b9947a981f8cdac070a95ea5f00ed7316b391424267ada25`.
 - `.local_artifacts\uet-dev40-20261129-r2\videos\web-session.mp4`: 75.88 seconds; SHA256 `51eda10ec395abe43a8f2700cd45defd9cabdce39a1b14057028c955ec1cc2b7`.

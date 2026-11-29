@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "reviewed": [
+    "uet-dev40-20261129-r1",
+    "uet-dev40-20261129-r2",
+    "uet-dev40-20261129-r3",
+    "uet-dev40-20261129-r4",
+    "uet-dev40-20261129-r5"
+  ],
+  "feedback_original": "t đã xem r, nma thấy nó đang bị lỗi nhà cung cấp AI",
+  "feedback": "Owner confirmed reviewing the five development videos and reported AI-provider-unavailable errors.",
+  "deletion_requested_in_this_reply": false,
+  "action": "Review acknowledged. Keep the five local Git-ignored MP4s; do not ask again whether these recordings were reviewed. Preserve compact traces/screenshots/results and all evaluation locks.",
+  "saved_outcomes": {
+    "attempted": 28,
+    "provider_transport_failures": 5,
+    "validation_failure": 1,
+    "complete_delivered_answers": 20,
+    "incomplete_delivered_answers": 2,
+    "not_run": 12
+  },
+  "diagnostic_limit": "The retained provider-transport LLMProviderError records lack upstream HTTP status/body. Application 503 does not prove upstream 503, quota exhaustion or overload. Further live collection remains stopped; no automatic locked-question resend, provider substitution or quota reset.",
+  "verified_video_sha256": {
+    "uet-dev40-20261129-r1": "7769650d42338742b9947a981f8cdac070a95ea5f00ed7316b391424267ada25",
+    "uet-dev40-20261129-r2": "51eda10ec395abe43a8f2700cd45defd9cabdce39a1b14057028c955ec1cc2b7",
+    "uet-dev40-20261129-r3": "02ac3b76a91158129e4448bb599a16369008e020cec2f0f2e0f31f0300d1ca10",
+    "uet-dev40-20261129-r4": "5613660b4d00ce219f319237408d02f1d3c61b683e1aacbd0401db9526bb2f4e",
+    "uet-dev40-20261129-r5": "54b87c57e67e419e559386a2dedd9ea55e56d1c30576a35adb4be81e37aae237"
+  }
+}

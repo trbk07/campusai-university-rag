@@ -1,0 +1,86 @@
+{
+  "kind": "uet_existing_variant_common_qrels_validation_receipt",
+  "observed_utc": "2026-11-29T06:47:32.162037+00:00",
+  "scope": "JSON-only development source-witness adjudication and offline regression; no runtime candidate, model, question bank or retrieval ranking changes.",
+  "base_commit": "a855c293044a14cd982a90d143527619cd24bca6",
+  "provider_requests": 0,
+  "retrieval_requests": 0,
+  "generation_requests": 0,
+  "holdout_queries_executed": 0,
+  "original_judgments_unchanged": true,
+  "original_qrels_sha256": "7d758768a7e2a3d0935414b260f59058838065e0338904d34b2166441bbd0b7f",
+  "output_json_sha256": {
+    "manual-decisions.json": "f39cae143e47af255457e0670add096e2a03e7752e5d4f14fee2aae6ad159f57",
+    "merged-qrels.json": "4e8ca94c923a90a7075d60fe64b956f3b23c24a09b4e38e03ad616bcf4bc0e07",
+    "protocol.json": "4b5a3bba7259e93252495a416f29d5ba11f8b5f146b8e62651631519952bbfab",
+    "review-packet.json": "29420f6798c154d791d2a9239cc988f177fc72662d537db9371f4396c05f0cf8",
+    "scores.json": "a379dcc6e8d8524e027b636205cdef729635aef6af648689111940b05c4a4359",
+    "source-catalog.json": "ba5af91103f98d30ea1602ad85a9a1d16efb7eabce080897b29917a20040c0cd",
+    "supplemental-qrels.json": "3bc7b047de6f34f00b7478a3e1ef2e6caf6a4ccb2d702d447867bddf56d59e3f"
+  },
+  "new_scorer_sha256": "03af93c3f25841759bd303bcb805f6cf07c9a185d1a2a288064322ffd0ed43c5",
+  "unchanged_metric_sources": {
+    "scripts/evaluation/score_uet_ablation.py": "4c8e7c64db7e2d5f47ba94b67bfb4d81f139325c",
+    "scripts/evaluation/metrics.py": "68dda161aed10e28783f7b784c28ac8cb62b1514"
+  },
+  "validation_trials": {
+    "union-focused-setup-blocked.xml": {
+      "name": "pytest",
+      "errors": "1",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "18",
+      "time": "0.243",
+      "timestamp": "2026-11-29T13:40:11.596292+07:00",
+      "hostname": "Bao_Kien"
+    },
+    "union-focused.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "18",
+      "time": "0.112",
+      "timestamp": "2026-11-29T13:40:31.295681+07:00",
+      "hostname": "Bao_Kien"
+    },
+    "union-transport-investigation.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "9",
+      "time": "0.738",
+      "timestamp": "2026-11-29T13:45:02.437278+07:00",
+      "hostname": "Bao_Kien"
+    },
+    "union-full-offline-initial-failure.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "1",
+      "tests": "3533",
+      "time": "92.506",
+      "timestamp": "2026-11-29T13:42:46.400882+07:00",
+      "hostname": "Bao_Kien"
+    },
+    "union-full-offline.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "1",
+      "tests": "3533",
+      "time": "80.492",
+      "timestamp": "2026-11-29T13:45:20.137220+07:00",
+      "hostname": "Bao_Kien"
+    }
+  },
+  "local_owner_tests_in_full_run": 5,
+  "owner_changes_excluded_from_commit": [
+    "src/campusai/retrieval/identity_anchors.py",
+    "tests/test_identity_vocabulary_cache.py"
+  ],
+  "validation_limit": "Initial full suite had a Windows TCP reset instead of expected HTTP413 in existing public-server test. Isolated9 tests passed; one complete unchanged-code rerun passed3532/1skip. Root cause remains unproven; preserve initial failure and treat as intermittent transport-test risk, not fixed or deployed safety proof.",
+  "video_review": "Owner confirmed reviewing dev r1-r5; feedback and verified hashes retained separately. No video deletion requested in this reply.",
+  "status": "OFFLINE_REVIEW_COMPLETE; FINAL_QUALITY_AND_PUBLIC_HTTPS_INFERENCE_NOT_MET"
+}

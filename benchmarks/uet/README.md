@@ -49,6 +49,10 @@ $env:TRANSFORMERS_OFFLINE = '1'
 
 The collector accepts development questions only. The scorer reads retained ranks and judgments and refuses unjudged candidates or changed source content. Existing evidence files are not overwritten; use a separate directory for a justified new candidate, retain its raw ranks and review its union before scoring. No answer-accuracy or final quality gate follows from these development retrieval scores.
 
+## Existing-variant common-qrels follow-up - 29 November 2026
+
+All four already-collected variants now share 1,390 explicit judgments:688 original unchanged and702 supplemental (665 irrelevant,37 partial,0 new complete witnesses). All modes/ranked/packed candidates are covered; no new retrieval/provider/held-out request. Selected serving strict R@5 remains66/70 and packing68/70; common-pool MRR@10 is0.9548 and nDCG@5 is0.8898, compared with baseline0.9500/0.8744. Four programme top-five regressions remain. Expanded ideal relevance changes nDCG from the historical table above; compare only scores using identical qrels. Same-agent whole source-witness review is not atomic fact recall, answer accuracy or a final gate. [Explicit decisions, protocol, all modes and reproduction](results/union-adjudication-20261129/README.md).
+
 ## Historical retrieval diagnostics
 
 This historical 12-turn diagnostic exercises the serving retrieval path against the 170-record UET pilot. Eleven turns expect a specific reviewed passage or row and one checks abstention when the snapshot lacks 2027 tuition. The cases were authored and checked against the same pilot sources. Use them for development regression checks; they are separate from the frozen 80/40 bank.

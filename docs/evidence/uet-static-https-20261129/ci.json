@@ -1,0 +1,16 @@
+{
+  "kind": "canonical_ci_public_html_observation",
+  "source_commit": "a855c293044a14cd982a90d143527619cd24bca6",
+  "run_id": 46233225681,
+  "observed_utc": "2026-11-29T06:26:37.666850+00:00",
+  "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46233225681?check_suite_focus=true",
+  "status": "Success",
+  "total_duration": "2m 24s",
+  "matrix_jobs_completed": 4,
+  "package_duration": "19s",
+  "container_duration": "2m 21s",
+  "verification_route": "Exact public run HTML; anonymous API polling returned403 rate limit. No workflow restart.",
+  "scope": "CI for fixture harness/evidence/docs; production bytes remain ff2b7546. No actual-index container, public TLS or inference claim.",
+  "warning": "Pinned Docker actions target Node20 and were forced to Node24 by GitHub; run succeeded.",
+  "per_case_artifacts": "Not downloaded; authentication required."
+}

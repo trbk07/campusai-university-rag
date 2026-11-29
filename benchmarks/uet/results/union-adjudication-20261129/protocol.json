@@ -1,0 +1,33 @@
+{
+  "kind": "fixed_development_existing_variant_union_review_protocol",
+  "scope": "Same80 frozen development turns and four already-collected variants only; no new rankings, model calls, cohorts or held-out access.",
+  "reviewer": "Same implementing agent; not independent or blind. Rank positions/variant names omitted from review packet, but prior outcomes are already known.",
+  "candidate_selection": "Existing eligibility-explicit candidate retained; do not tune runtime or start a fifth variant from these judgments.",
+  "grading": {
+    "2": "A complete original required source-witness unit is established by the record, with explicit unit/quote basis.",
+    "1": "Reviewed relevant partial requested evidence, insufficient for any complete unit.",
+    "0": "Reviewed record does not establish requested evidence for the specific programme/year/method/intent. Lexical overlap alone is insufficient.",
+    "unknown": "Missing explicit judgment fails scoring; never auto-label unknown irrelevant."
+  },
+  "original_qrels_immutable": true,
+  "original_qrels_sha256": "7d758768a7e2a3d0935414b260f59058838065e0338904d34b2166441bbd0b7f",
+  "development_gold_sha256": "97fd7d081bec9cb37118cb607124a74129ac9b355d0af13aee2de21d1d77719c",
+  "raw_rankings_sha256": {
+    "ablation": "438cb469595de5179177aba8babf72b7baa08e6bc87b6793efdd4fb00f908c82",
+    "eligibility-20261129": "bd888359ad7e3264a20823f4eb5ae20a577f9d1db3ec4a081dc782889c821901",
+    "eligibility-scoped-20261129": "a3719dc0fa362af9335195325cbc7e3bed7b0b7d5cf3e3eae867f9436b865f34",
+    "eligibility-explicit-20261129": "2a4ed0eaa161045b7b31f560d7517e5f65c06cd003f6acc38f7334a14b8b2525"
+  },
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "new_pairs": 702,
+  "questions_with_new_pairs": 58,
+  "unique_new_records": 125,
+  "provider_requests": 0,
+  "holdout_queries_executed": 0,
+  "packet_sha256": {
+    "source-catalog.json": "ba5af91103f98d30ea1602ad85a9a1d16efb7eabce080897b29917a20040c0cd",
+    "review-packet.json": "29420f6798c154d791d2a9239cc988f177fc72662d537db9371f4396c05f0cf8"
+  },
+  "status": "MANUAL_ADJUDICATION_COMPLETE; awaiting verified scorer output",
+  "manual_decisions_sha256": "f39cae143e47af255457e0670add096e2a03e7752e5d4f14fee2aae6ad159f57"
+}

@@ -14,7 +14,7 @@ Updated 29 November 2026. Read root [plan.md](../plan.md) and [AGENTS.md](../AGE
 
 ## Bounded changes after baseline
 
-Two generic groups were changed: (1) source eligibility/shared conditions, (2) generator/validator source-year and fragment contract. Three bounded offline eligibility variants were compared; no further retrieval search in this phase. Selected variant: `benchmarks/uet/results/eligibility-explicit-20261129/`. Known-witness serving Recall@5 66/70, packing68/70. Four programme top-five regressions remain; these are conservative existing-witness coverage figures, not fully adjudicated new MRR/nDCG. Retain all variant ranks.
+Two generic groups were changed: (1) source eligibility/shared conditions, (2) generator/validator source-year and fragment contract. Three bounded offline eligibility variants were compared; no further retrieval search in this phase. Selected variant: `benchmarks/uet/results/eligibility-explicit-20261129/`. Known-witness serving Recall@5 66/70, packing68/70. Four programme top-five regressions remain; these historical coverage figures are superseded by the completed common-qrels review below; no final gate claim. Retain all variant ranks.
 
 Generator receives admission_year and physical fragments. Explicit year phrases bind to the same cited record; other numbers still need exact quotes. Multiple fragment quotes from one record are accepted, fabricated fragment joins and multi-record numeric claims rejected. Offline replay of 17 unchanged baseline drafts recovers four year-only failures; CN18 and 2022 CN8 remain rejected. This is not a new native score.
 
@@ -35,8 +35,16 @@ HTTP502 `answer_validation_failed` now differs from provider503 and quota429 in 
 - Completed 17/17 actual-Chrome checks with built static UI, separate loopback HTTPS origins/TLS proxy, real Waitress and public ingress/admission/UET adapter. Fixture encoder/provider only; no AI request, production quota, evaluation reservation or runtime-source change.
 - Browser CDP accepted an ephemeral self-signed loopback certificate. This validates transport wiring/UX, not public certificates, hosting, model quality or external inference. Evidence: `docs/evidence/uet-static-https-20261129/`.
 - Video `.local_artifacts/uet-static-https-20261129/videos/web-session.mp4` is 10.2 seconds and remains pending owner review. Compact trace/screenshots/manifests are retained; ephemeral fixture keys/state/profile/build output were removed after binding checks.
+- Static HTTPS harness/evidence commit a855c293 is pushed. Exact public CI run46233225681 completed Success (four matrix jobs plus package/container); anonymous API polling hit403, so public HTML was checked instead. Receipt: `docs/evidence/uet-static-https-20261129/ci.json`.
 - ed6a7c4c documentation CI also completed successfully: https://github.com/trbk07/campusai-university-rag/actions/runs/46232556430. Production behavior is still ff2b7546; this follow-up adds only a test harness/evidence/docs.
 - Offline review confirms five saved development 503 responses have provider-transport LLMProviderError records. Upstream HTTP status/body is not retained; do not label every application 503 as a proven upstream 503 overload. No evidence justifies another retrieval variant to address these transport failures.
+
+## Completed offline common-qrels review
+
+- `benchmarks/uet/results/union-adjudication-20261129/` binds the four existing raw-rank artifacts, original qrels/dev gold, exact 125-record source catalog and 58-question packet. All702 missing pairs explicitly adjudicated:665 grade0,37 grade1,zero grade2. The688 original labels remain unchanged; common total1,390. No model, retrieval, provider, lock or held-out request.
+- Selected serving: strict R@1 54/70,R@5 66/70,R@10/packing68/70,MRR@10 0.9547619048,nDCG@5 0.8898069426. Baseline common-pool MRR/nDCG0.9500/0.8744479288. Four programme top-five losses remain; two packing losses CN1/CN10. Whole source-witness review, not atomic fact recall or final acceptance. Historical scores remain untouched; expanded nDCG denominators differ.
+- Generic JSON-only scorer `scripts/evaluation/score_uet_union.py` fails on changed input/source/query bindings, missing or overlapping decisions and invalid packed/unit evidence. Focused18 PASS in0.11s; first attempt had a temp-directory setup permission error retained separately. Full initial3531 PASS/1 FAIL/1skip: WinError10054 in existing oversized-request socket test; isolated9 PASS and one unchanged-code full rerun3532 PASS/1skip in80.52s. Root cause unproven, no fixed-transport claim. Preserve all receipts. Local count includes five owner tests excluded from staging. No production source/candidate change or fifth variant.
+- Owner confirmed reviewing dev r1-r5 and reported provider-unavailable messages. `docs/evidence/uet-dev40-20261129/owner-review.json` retains feedback and video hashes; videos remain local, with no explicit deletion request in this reply. Do not ask again whether these five were reviewed.
 
 ## Next work
 
