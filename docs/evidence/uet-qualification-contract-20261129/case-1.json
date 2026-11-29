@@ -1,0 +1,21 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "turns": [
+    {
+      "question": "Điểm sàn CN4 UET 2026 là mấy, có áp dụng mọi phương thức sau quy đổi không?",
+      "reset": true
+    },
+    {
+      "question": "UET có ghi một tỷ lệ phần trăm cố định tăng học phí hằng năm trong thông tin 2026 không?",
+      "reset": true
+    },
+    {
+      "question": "Muốn liên hệ tuyển sinh UET theo thông báo điều chỉnh 2026 thì gọi những số điện thoại nào?",
+      "reset": true
+    },
+    {
+      "question": "Thông tin UET 2026 nêu các điều kiện cơ bản về ngưỡng đầu vào, sức khỏe và hồ sơ dự tuyển ra sao?",
+      "reset": true
+    }
+  ]
+}

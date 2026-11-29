@@ -26,7 +26,7 @@ def test_observation_preserves_answer_and_records_actual_rank_pack_draft():
     dense.build([item])
     llm = client.GeminiClient('test-credential-never-record', model='test')
     draft = {'claims': [{'text': item['content'], 'support': [
-        {'id': 1, 'quote': item['content']}]}], 'missing_information': False}
+        {'id': 1, 'quote': item['content']}]}], 'qualifications': [], 'missing_information': False}
     try:
         with patch.object(llm, 'generate', return_value=SimpleNamespace(text=json.dumps(draft))):
             expected = answer_uet('Học phí CN1 2026', bm25, dense, llm)

@@ -39,7 +39,7 @@ def test_uet_http_serves_citations_and_exposes_no_upload_route():
     class Selector:
         def generate_json(self, prompt, *, schema):
             return {"claims": [{"text": "CN1 | 44.000.000 đồng", "support": [
-                {"id": 1, "quote": "CN1 | 44.000.000 đồng"}]}], "missing_information": False}
+                {"id": 1, "quote": "CN1 | 44.000.000 đồng"}]}], "qualifications": [], "missing_information": False}
 
     items = [{
         "chunk_id": "tuition-1", "page": 10, "heading_path": ["Tuition"], "content": "CN1 | 44.000.000 đồng",

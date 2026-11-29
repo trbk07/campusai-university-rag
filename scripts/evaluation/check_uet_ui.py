@@ -46,7 +46,7 @@ class FixtureSelector:
                 raise LLMError("fixture release timed out")
         content = json.loads(prompt.split("\n", 1)[1])["evidence"][0]["content"].split("\n\n", 1)[0]
         return {"claims": [{"text": content[-1100:], "support": [
-            {"id": 1, "quote": content[-1100:]}]}], "missing_information": False}
+            {"id": 1, "quote": content[-1100:]}]}], "qualifications": [], "missing_information": False}
 
 
 def main():

@@ -45,7 +45,7 @@ class Fixture:
         row = json.loads(prompt.split('\n', 1)[1])['evidence'][0]
         return {'claims': [{'text': row['content'],
             'support': [{'id': row['id'], 'quote': row['content']}]}],
-            'missing_information': False}
+            'qualifications': [], 'missing_information': False}
 
 
 def local_tls(output):

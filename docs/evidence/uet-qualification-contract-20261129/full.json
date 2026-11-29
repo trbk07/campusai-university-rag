@@ -1,0 +1,42 @@
+{
+  "kind": "synthetic_or_offline_regression_not_admissions_accuracy",
+  "counts": {
+    "tests": 3559,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 3558
+  },
+  "raw_junit_sha256": "489b93202b77d4adf7dcd041a34d3c345a9775ec3857fa2d74d8884a793132a5",
+  "receipt": {
+    "kind": "qualification_candidate_full_offline_regression",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests",
+      "--junitxml=.local_artifacts\\uet-qualification-contract-20261129\\full.xml",
+      "--basetemp=.local_artifacts\\uet-qualification-contract-20261129\\full-temp",
+      "-o",
+      "cache_dir=.local_artifacts\\uet-qualification-contract-20261129\\full-cache"
+    ],
+    "started_utc": "2026-11-29T08:41:43.847820+00:00",
+    "status": "PASS",
+    "provider_requests": 0,
+    "question_requests": 0,
+    "heldout_requests": 0,
+    "source_sha256": "382414f8a7519458480b8e92e6c7e3d5a706405c1e71f832f168219be7b7690d",
+    "exit_code": 0,
+    "elapsed_seconds": 68.97795029999907,
+    "completed_utc": "2026-11-29T08:42:52.826114+00:00"
+  },
+  "suite_seconds": 66.643,
+  "notable_cases": [
+    {
+      "test": "tests.test_uet_frontend_build::test_symlink_cannot_redirect_build_outside_checkout",
+      "outcome": "skipped",
+      "message": "Symlink creation unavailable for this local Windows account"
+    }
+  ]
+}

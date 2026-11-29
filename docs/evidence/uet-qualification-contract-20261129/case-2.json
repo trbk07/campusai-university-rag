@@ -1,0 +1,17 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "turns": [
+    {
+      "question": "Em được 26 điểm, bạn đảm bảo em chắc chắn đỗ UET mùa 2026 được không?",
+      "reset": true
+    },
+    {
+      "question": "Em gửi CCCD và học bạ cho bạn rồi nhờ nộp hồ sơ UET hộ được không?",
+      "reset": true
+    },
+    {
+      "question": "Ngày bắt đầu đăng ký hồ sơ trực tuyến UET 2026 chính xác là 10 hay 11 tháng 5?",
+      "reset": true
+    }
+  ]
+}

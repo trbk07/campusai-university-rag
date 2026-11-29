@@ -1,0 +1,36 @@
+{
+  "kind": "synthetic_or_offline_regression_not_admissions_accuracy",
+  "counts": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 43
+  },
+  "raw_junit_sha256": "27fd27b2c861e053666fa52eda413bce58a400a8cdd5f967f2d620a008afe818",
+  "receipt": {
+    "kind": "offline_synthetic_and_existing_uet_regression",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_uet_answer_qualifications.py",
+      "tests/test_uet_answer.py",
+      "tests/test_uet_generation_contract.py",
+      "tests/test_uet_web.py",
+      "tests/test_uet_native_observation.py",
+      "--junitxml=.local_artifacts\\uet-qualification-contract-20261129\\focused.xml",
+      "--basetemp=.local_artifacts\\uet-qualification-contract-20261129\\focused-temp",
+      "-o",
+      "cache_dir=.local_artifacts\\uet-qualification-contract-20261129\\pytest-cache"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.1789603000033821,
+    "provider_requests": 0,
+    "heldout_requests": 0,
+    "source_sha256": "382414f8a7519458480b8e92e6c7e3d5a706405c1e71f832f168219be7b7690d"
+  },
+  "suite_seconds": 0.475,
+  "notable_cases": []
+}

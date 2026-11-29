@@ -1,0 +1,12 @@
+{
+  "kind": "owner_review_authorized_video_cleanup",
+  "recorded_utc": "2026-11-29T08:40:42.7867476Z",
+  "owner_reply": "Reviewed; delete the new 1 minute 38 second video.",
+  "source": "Explicit owner reply in this conversation on 29 November 2026",
+  "local_video_path": ".local_artifacts/uet-provider-recovery-20261129/videos/web-session.mp4",
+  "sha256": "f581d458e454974b4f18f0d496b832163b7b514a4b1f8b718c1405280a154316",
+  "bytes": 8218425,
+  "status": "DELETED_AFTER_HASH_VERIFICATION",
+  "other_videos_deleted": false,
+  "screenshots_trace_raw_results_recording_metadata_and_journal_retained": true
+}

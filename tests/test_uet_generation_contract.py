@@ -65,7 +65,7 @@ def test_generator_receives_exact_fragment_boundaries_and_source_year():
             assert source['admission_year'] == 2026
             assert source['fragments'] == item['fragments']
             assert 'cross fragment boundaries' in prompt
-            return {'claims': [], 'missing_information': True}
+            return {'claims': [], 'qualifications': [], 'missing_information': True}
 
     answer_uet('Chỉ tiêu ngành 2026', BM25Index([item]), dense, Capture())
 

@@ -18,7 +18,7 @@ class Selector:
         records = json.loads(prompt.split("\n", 1)[1])["evidence"]
         return {"claims": [{"text": records[0]["content"], "support": [
             {"id": identifier, "quote": records[0]["content"]}]} for identifier in self.ids],
-            "missing_information": False}
+            "qualifications": [], "missing_information": False}
 
 
 def test_uet_answer_uses_only_selected_evidence_and_preserves_pdf_citation():
@@ -109,7 +109,7 @@ def test_multi_page_quotes_cannot_bridge_fragments_and_citations_keep_each_page(
 
     class Generator:
         def generate_json(self, prompt, *, schema):
-            return draft
+            return {**draft, "qualifications": []}
 
     dense = DenseIndex()
     dense.build([item])

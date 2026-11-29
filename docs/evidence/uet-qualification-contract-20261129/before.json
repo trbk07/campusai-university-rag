@@ -1,0 +1,89 @@
+{
+  "kind": "synthetic_or_offline_regression_not_admissions_accuracy",
+  "counts": {
+    "tests": 14,
+    "failures": 12,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 2
+  },
+  "raw_junit_sha256": "b1ff7adbb1191e0827634adde8a7fb6ff882c29915ed1587e42b1aa54108a34f",
+  "receipt": {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_uet_answer_qualifications.py",
+      "--junitxml=.local_artifacts\\uet-qualification-contract-20261129\\before.xml",
+      "--basetemp=.local_artifacts\\uet-qualification-contract-20261129\\before-temp"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 1.3273284000024432,
+    "provider_requests": 0,
+    "synthetic_only": true
+  },
+  "suite_seconds": 0.473,
+  "notable_cases": [
+    {
+      "test": "tests.test_uet_answer_qualifications::test_generation_schema_requires_a_dedicated_qualification_section",
+      "outcome": "failure",
+      "message": "AssertionError: assert 'qualifications' in ['claims', 'missing_information']"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_qualifications_are_validated_and_delivered_with_server_owned_citations",
+      "outcome": "failure",
+      "message": "campusai.llm.client.LLMResponseError: Invalid UET answer structure"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_separate_qualification_fragments_keep_negation_and_one_source_card",
+      "outcome": "failure",
+      "message": "campusai.llm.client.LLMResponseError: Invalid UET answer structure"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_no_qualification_is_allowed_without_changing_a_supported_answer",
+      "outcome": "failure",
+      "message": "campusai.llm.client.LLMResponseError: Invalid UET answer structure"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_partial_support_still_keeps_qualifications_and_missing_information",
+      "outcome": "failure",
+      "message": "campusai.llm.client.LLMResponseError: Invalid UET answer structure"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_malformed_sections_fail_closed[missing]",
+      "outcome": "failure",
+      "message": "Failed: DID NOT RAISE <class 'campusai.llm.client.LLMResponseError'>"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_qualifications_have_the_same_critical_guards_as_answer_claims[number-numeric or code marker]",
+      "outcome": "failure",
+      "message": "AssertionError: Regex pattern did not match.\n Regex: 'numeric or code marker'\n Input: 'Invalid UET answer structure'"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_qualifications_have_the_same_critical_guards_as_answer_claims[wrong_year-numeric or code marker]",
+      "outcome": "failure",
+      "message": "AssertionError: Regex pattern did not match.\n Regex: 'numeric or code marker'\n Input: 'Invalid UET answer structure'"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_qualifications_have_the_same_critical_guards_as_answer_claims[source_id-support quote]",
+      "outcome": "failure",
+      "message": "AssertionError: Regex pattern did not match.\n Regex: 'support quote'\n Input: 'Invalid UET answer structure'"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_qualifications_have_the_same_critical_guards_as_answer_claims[source_url-source coordinates]",
+      "outcome": "failure",
+      "message": "AssertionError: Regex pattern did not match.\n Regex: 'source coordinates'\n Input: 'Invalid UET answer structure'"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_qualifications_have_the_same_critical_guards_as_answer_claims[fragment_join-support quote]",
+      "outcome": "failure",
+      "message": "AssertionError: Regex pattern did not match.\n Regex: 'support quote'\n Input: 'Invalid UET answer structure'"
+    },
+    {
+      "test": "tests.test_uet_answer_qualifications::test_qualifications_have_the_same_critical_guards_as_answer_claims[multi_record-one source record]",
+      "outcome": "failure",
+      "message": "AssertionError: Regex pattern did not match.\n Regex: 'one source record'\n Input: 'Invalid UET answer structure'"
+    }
+  ]
+}

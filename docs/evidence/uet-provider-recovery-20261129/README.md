@@ -24,12 +24,12 @@ The [append-only audit](lock-audit.json) verifies all 122 older journals unchang
 
 ![Actual answer and expanded official source](turn-1-source.png)
 
-## Local video and audit files
+## Reviewed video cleanup and audit files
 
 The actual browser session is **98.3 seconds**, 983 frames at 10 FPS, with 12-second answer and 8-second expanded-source holds. It includes the actual wait and has not been edited to hide failures or latency:
 
 `D:\Project\.local_artifacts\uet-provider-recovery-20261129\videos\web-session.mp4`
 
-The video is Git-ignored and retained pending owner review. [Recording metadata/hash](recording.json), [HTTP trace](http-trace.json), [answer screenshot](turn-1-answer.png) and [welcome screenshot](welcome.png) remain independently retained. This is loopback desktop inference, not a public HTTPS/mobile deployment or the full release demo.
+The owner explicitly confirmed review and requested deletion on 29 November 2026. The exact MP4 was deleted after verifying its SHA-256 and 8,218,425-byte size; the path above is historical and no longer exists. [Owner authorization and cleanup receipt](owner-review.json) supersedes the pending-review state in the immutable original recording/results metadata. Other videos were not deleted. [Recording metadata/hash](recording.json), [HTTP trace](http-trace.json), [answer screenshot](turn-1-answer.png) and [welcome screenshot](welcome.png) remain independently retained. This is loopback desktop inference, not a public HTTPS/mobile deployment or the full release demo.
 
 [Receipt](receipt.json) binds source/runtime manifests, raw/public result hashes and removed opaque `thoughtSignature`/`responseId` field paths. Original raw results and per-frame recording metadata remain local. No credentials, MP4 or browser profile are published. Unrelated pre-existing owner identity changes are excluded from staging; this observation is not a clean-tree final candidate.

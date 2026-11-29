@@ -1,0 +1,13 @@
+{
+  "kind": "qualification_contract_static_boundary_audit",
+  "validator_ast_identical_to_parent": true,
+  "claim_and_qualification_total_cap": 12,
+  "one_generate_json_call": true,
+  "new_external_dependencies": 0,
+  "generation_options_changed": false,
+  "ranking_or_packing_changed": false,
+  "public_response_schema_changed": false,
+  "automatic_retry_added": false,
+  "runtime_has_benchmark_gold_or_answer_injection": false,
+  "limitation": "The model may still omit or misclassify qualifications. Schema/rendering tests prove delivery and guard parity, not semantic completeness. Fresh source review is required; no claim that old locked outputs were repaired."
+}
