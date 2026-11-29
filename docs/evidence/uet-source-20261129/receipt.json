@@ -1,0 +1,101 @@
+{
+  "kind": "uet_reviewed_source_candidate_audit",
+  "status": "SOURCE_CANDIDATE_NOT_FINAL_RELEASE",
+  "provider_attempts": 0,
+  "manifest_sha256": "baf28572a67fcca08c5bd86027cbe7260cf2c7c214c711f15f60bc376022791e",
+  "corpus_hash": "cd7224621a05f8530a47ffadb4c571eb9a054ebcb2e66825fdbd8bbd36f1309f",
+  "encoder": {
+    "model_name": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "embedding_dimension": 1024,
+    "encoded_vectors": 237,
+    "reused_vectors": 0
+  },
+  "evidence_records": 237,
+  "topics": {
+    "enrolment": 5,
+    "applications": 3,
+    "entry_threshold": 21,
+    "cutoff": 121,
+    "hsa_exam": 2,
+    "scholarships": 20,
+    "contact": 1,
+    "tuition": 21,
+    "programmes": 23,
+    "methods": 20
+  },
+  "index_file_sha256": {
+    "bm25.json": "3ef52aeebfafe783f8b0756f8c828663156d2fd3c6d0b1a3cbab8063bddabfc3",
+    "dense.json": "5a5eaa789fe7ae0b6949a31416a01c73d358ac74d3b4ee37ad37a1dc0035dd6c",
+    "sources.json": "ba87c68a173ea89d072675baca61c96b8c5afc827510aa79e58c83b0ef23bad6"
+  },
+  "historical_corpus_hash": "fb0ec46ef7abe7fe8fadc1c9c49202aa2effdeb61023c0ccf2e3bc09ba46dca3",
+  "historical_non_superseded_records_preserved_exactly": 150,
+  "superseded_pdf_active_records": 0,
+  "programme_rows": 20,
+  "programme_changes": [
+    {
+      "row": 5,
+      "previous": "Mã xét tuyển: CN5 | Tên ngành xét tuyển: Công nghệ kỹ thuật xây dựng | Mã ngành: 7510103 | Nhóm ngành: Công nghệ kỹ thuật kiến trúc và công trình xây dựng | Số lượng tuyển sinh: 160",
+      "amended": "Mã xét tuyển: CN5 | Tên ngành xét tuyển: Kỹ thuật xây dựng | Mã ngành: 7580201 | Nhóm ngành: Xây dựng | Số lượng tuyển sinh: 160",
+      "physical_page": 5
+    },
+    {
+      "row": 6,
+      "previous": "Mã xét tuyển: CN6 | Tên ngành xét tuyển: Công nghệ kỹ thuật cơ - điện tử | Mã ngành: 7510203 | Nhóm ngành: Công nghệ kỹ thuật cơ khí | Số lượng tuyển sinh: 160",
+      "amended": "Mã xét tuyển: CN6 | Tên ngành xét tuyển: Kỹ thuật cơ điện tử | Mã ngành: 7520114 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 160",
+      "physical_page": 5
+    },
+    {
+      "row": 7,
+      "previous": "Mã xét tuyển: CN7 | Tên ngành xét tuyển: Công nghệ hàng không vũ trụ* | Mã ngành: 7519001 | Nhóm ngành: Khác | Số lượng tuyển sinh: 120",
+      "amended": "Mã xét tuyển: CN7 | Tên ngành xét tuyển: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ) | Mã ngành: 7520121 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 120",
+      "physical_page": 5
+    },
+    {
+      "row": 9,
+      "previous": "Mã xét tuyển: CN9 | Tên ngành xét tuyển: Công nghệ kỹ thuật điện tử – viễn thông | Mã ngành: 7510302 | Nhóm ngành: Công nghệ kỹ thuật điện, điện tử và viễn thông | Số lượng tuyển sinh: 480",
+      "amended": "Mã xét tuyển: CN9 | Tên ngành xét tuyển: Kỹ thuật điện tử - viễn thông | Mã ngành: 7520207 | Nhóm ngành: Kỹ thuật điện, điện tử và viễn thông | Số lượng tuyển sinh: 480",
+      "physical_page": 5
+    },
+    {
+      "row": 18,
+      "previous": "Mã xét tuyển: CN19 | Tên ngành xét tuyển: Công nghệ vật liệu (Chương trình Công nghệ vật liệu và Vi điện tử) | Mã ngành: 7510402 | Nhóm ngành: Công nghệ hóa học, vật liệu, luyện kim và môi trường | Số lượng tuyển sinh: 120",
+      "amended": "Mã xét tuyển: CN19 | Tên ngành xét tuyển: Kỹ thuật vật liệu (Chương trình Kỹ thuật vật liệu và vi điện tử) | Mã ngành: 7520309 | Nhóm ngành: Kỹ thuật hoá học, vật liệu, luyện kim và môi trường | Số lượng tuyển sinh: 120",
+      "physical_page": 6
+    }
+  ],
+  "visual_review": {
+    "reviewer": "implementing agent; not independent or human review",
+    "physical_pages": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "local_image_sha256": {
+      "2": "f56aa0a34a8344a3c914d15c5f80c2281352518fb5a5cd3f0dc57a3186529baf",
+      "3": "af519a3c9bb11fcb3bee1653492cd3c5929518618ba54eec9b679f618327123d",
+      "5": "ef16e284e92e65c2bbad3757f626ff3e7c901e015b8a5d0703ebed9006590592",
+      "6": "710f8d201d8a3134a1777febe27a8fff93a85b75ad42ec468b9e6d01d61ed1ec",
+      "7": "5d1b72882f9d989c7eb369190ff58fec5a4f3d7ca1f036f537a5e484fe5545da",
+      "8": "95740901c70d78a040d32225db4d850f1e45fa14432296eb91aa50462a63344b",
+      "9": "74b46e82108382868ae23eae6e3458df6089a5439241fed1fcab81be93b28e9c",
+      "10": "b7a049ac5540b44c51d8ba008c14f3ea50e205e6e4492ff695199f6ce2c89338",
+      "11": "73fc72d88517d11fc133e4d8d29468242469ed1e434c274a7e22625c9c330404",
+      "12": "344396b8794dcdd746dbd07f983a9684207647c03e705ba20c518f8507142c29"
+    }
+  },
+  "unresolved": [
+    "Application opening dates conflict across PDF/HTML; deadlines remain quarantined.",
+    "Provincial/national award bonus sections require complete cross-page condition handling before indexing.",
+    "Source publication dates, broader historical topic coverage and final evaluation remain incomplete."
+  ],
+  "question_locks_changed": false
+}

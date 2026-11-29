@@ -1,0 +1,550 @@
+{
+  "snapshot_id": "uet-release-source-candidate-20261129",
+  "reviewed_admissions_pdfs": [
+    {
+      "file": "2026-admissions-amended.pdf",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+      "sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+      "year": 2026,
+      "programme_pages": [
+        5,
+        6
+      ],
+      "programme_count": 20,
+      "total_places": 4020,
+      "method_tables": [
+        {
+          "page": 2,
+          "label": "Tổ hợp môn xét tuyển THPT 2026",
+          "headers": [
+            [
+              "TT",
+              "Tổ hợp môn xét tuyển",
+              "Ngành xét tuyển"
+            ]
+          ],
+          "columns": [
+            "TT",
+            "Tổ hợp môn xét tuyển",
+            "Ngành xét tuyển"
+          ],
+          "row_count": 4
+        },
+        {
+          "page": 3,
+          "label": "Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh",
+          "headers": [
+            [
+              "TT",
+              "Trình độ Tiếng Anh",
+              "",
+              "Điểm quy đổi sang thang điểm 10"
+            ],
+            [
+              "",
+              "IELTS (Academic)",
+              "TOEFL iBT",
+              ""
+            ]
+          ],
+          "columns": [
+            "TT",
+            "IELTS Academic",
+            "TOEFL iBT",
+            "Điểm quy đổi (thang 10)"
+          ],
+          "row_count": 5,
+          "context_ranges": [
+            [
+              "2.2.4.",
+              "Bảng quy đổi điểm IELTS/TOEFL iBT"
+            ],
+            [
+              "Ghi chú:",
+              "2.2.5."
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "label": "Điểm cộng khuyến khích IELTS/TOEFL iBT",
+          "headers": [
+            [
+              "Trình độ Tiếng Anh",
+              "",
+              "Khung năng lực ngoại ngữ",
+              "Điểm cộng khuyến khích (theo thang điểm 30)"
+            ],
+            [
+              "IELTS (Academic)",
+              "TOEFL iBT",
+              "",
+              ""
+            ]
+          ],
+          "columns": [
+            "IELTS Academic",
+            "TOEFL iBT",
+            "Khung năng lực ngoại ngữ",
+            "Điểm cộng khuyến khích (thang 30)"
+          ],
+          "row_count": 3,
+          "context_ranges": [
+            [
+              "2.2.4.",
+              "Bảng quy đổi điểm IELTS/TOEFL iBT"
+            ],
+            [
+              "Ghi chú:",
+              "2.2.5."
+            ]
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "page": 2,
+          "topic": "methods",
+          "start": "2.1. Nguồn tuyển",
+          "end": "2.2. Phương thức tuyển sinh"
+        },
+        {
+          "page": 7,
+          "topic": "methods",
+          "start": "5.1.",
+          "end": "5.2."
+        },
+        {
+          "page": 7,
+          "topic": "methods",
+          "start": "5.2.",
+          "end": "5.3."
+        },
+        {
+          "page": 7,
+          "topic": "programmes",
+          "start": "5.3.",
+          "end": "5.4."
+        },
+        {
+          "page": 7,
+          "topic": "programmes",
+          "start": "5.4.",
+          "end": "6. Tổ chức tuyển sinh"
+        },
+        {
+          "page": 8,
+          "topic": "applications",
+          "start": "d) Lưu ý:",
+          "end": "6.3. Nguyên tắc xét tuyển"
+        },
+        {
+          "page": 8,
+          "topic": "methods",
+          "start": "6.3. Nguyên tắc xét tuyển",
+          "end": "7. Chính sách ưu tiên"
+        },
+        {
+          "page": 9,
+          "topic": "methods",
+          "start": "❖ Thí sinh đoạt giải",
+          "end": "7.2. Ưu tiên xét tuyển:"
+        },
+        {
+          "page": 10,
+          "topic": "applications",
+          "start": "8. Lệ phí xét tuyển:",
+          "end": "9. Cam kết"
+        },
+        {
+          "page": 10,
+          "topic": "programmes",
+          "start": "10.1. Địa điểm học",
+          "end": "10.2. Học phí"
+        },
+        {
+          "page": 11,
+          "topic": "tuition",
+          "start": "Ghi chú: Lộ trình tăng học phí",
+          "end": "11. Thông tin về tuyển sinh"
+        },
+        {
+          "page": 12,
+          "topic": "scholarships",
+          "start": "12. Cập nhật thông tin về cơ hội nhận học bổng",
+          "end_of_page": "(Nhà trường sẽ thông báo cụ thể sau)."
+        }
+      ],
+      "methods": [
+        {
+          "page": 2,
+          "start": "2.2. Phương thức tuyển sinh",
+          "end": "TT Phương thức"
+        },
+        {
+          "page": 3,
+          "start": "2.2.2.",
+          "end": "2.2.3."
+        },
+        {
+          "page": 3,
+          "start": "2.2.3.",
+          "end": "2.2.4."
+        }
+      ]
+    }
+  ],
+  "reviewed_tuition_tables": [
+    {
+      "file": "2026-admissions-amended.pdf",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+      "sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+      "year": 2026,
+      "academic_year": "2026-2027",
+      "groups": [
+        {
+          "page": 10,
+          "amount": "44.000.000",
+          "codes": [
+            "CN1",
+            "CN2",
+            "CN3",
+            "CN4",
+            "CN5",
+            "CN6",
+            "CN7",
+            "CN8",
+            "CN9",
+            "CN13",
+            "CN14",
+            "CN15",
+            "CN17",
+            "CN10",
+            "CN11"
+          ]
+        },
+        {
+          "page": 11,
+          "amount": "38.000.000",
+          "codes": [
+            "CN12",
+            "CN18",
+            "CN19",
+            "CN20",
+            "CN21"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed_image_tables": [
+    {
+      "file": "2020-cutoff.json",
+      "sha256": "9f374cfa85bd5bcf87f80481e967a5818a19eb2a6f22fbc64ce7558f28106d98"
+    }
+  ],
+  "sources": [
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "enrolment",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/huong-dan-nhap-hoc-va-nop-minh-chung-xet-tuyen-dhcq-nam-2026/",
+      "sha256": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273",
+      "blocks": [
+        {
+          "index": 4,
+          "expected_text": "Thí sinh nộp Online tại Website Studenthub"
+        },
+        {
+          "index": 7,
+          "columns": [
+            "TT",
+            "Phương thức trúng tuyển",
+            "Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "applications",
+      "url": "https://uet.vnu.edu.vn/mo-cong-dang-ky-ho-so-xet-tuyen-dai-hoc-chinh-quy-nam-2026/",
+      "sha256": "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991",
+      "blocks": [
+        {
+          "index": 1,
+          "expected_text": "Địa chỉ đăng ký:"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "entry_threshold",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+      "sha256": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef",
+      "blocks": [
+        {
+          "index": 13,
+          "expected_text": "Ngưỡng bảo đảm chất lượng đầu vào"
+        },
+        {
+          "index": 14,
+          "columns": [
+            "TT",
+            "Mã xét tuyển",
+            "Tên ngành",
+            "Ngưỡng đầu vào"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/tra-cuu/de-an-tuyen-sinh-nam-2022/",
+      "sha256": "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe",
+      "blocks": [
+        {
+          "index": 27,
+          "header_row": 1,
+          "column_indexes": [
+            0,
+            1,
+            9
+          ],
+          "season_columns": [
+            9
+          ],
+          "excluded_rows": [
+            2,
+            13
+          ],
+          "columns": [
+            "Mã tuyển sinh",
+            "Ngành đào tạo",
+            "THPT"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://uet.vnu.edu.vn/diem-trung-tuyen-vao-dai-hoc-chinh-quy-nam-2022-theo-cac-phuong-thuc/",
+      "sha256": "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59",
+      "blocks": [
+        {
+          "index": 0,
+          "columns": [
+            "Mã ngành",
+            "Tên ngành",
+            "SAT",
+            "ĐGNL",
+            "IELTS",
+            "THPT"
+          ]
+        },
+        {
+          "index": 2,
+          "expected_text": "Điểm chuẩn trúng tuyển được công bố"
+        },
+        {
+          "index": 9,
+          "expected_text": "Với các chương trình đào tạo chất lượng cao"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://uet.vnu.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-theo-ket-qua-thi-thpt-nam-2023/",
+      "sha256": "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8",
+      "blocks": [
+        {
+          "index": 1,
+          "columns": [
+            "Mã ngành",
+            "Tên ngành/chương trình đào tạo",
+            "Điểm chuẩn"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+      "sha256": "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286",
+      "blocks": [
+        {
+          "index": 0,
+          "columns": [
+            "Mã tuyển sinh",
+            "Tên ngành",
+            "Điểm chuẩn THPT"
+          ]
+        },
+        {
+          "index": 8,
+          "expected_text": "– Đối với thí sinh bằng điểm xét tuyển"
+        },
+        {
+          "index": 10,
+          "expected_text": "– Điểm chuẩn trúng tuyển vào các ngành"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2025/",
+      "sha256": "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061",
+      "blocks": [
+        {
+          "index": 0,
+          "columns": [
+            "STT",
+            "Mã xét tuyển",
+            "Ngành đào tạo",
+            "Điểm trúng tuyển"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "cutoff",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+      "sha256": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487",
+      "blocks": [
+        {
+          "index": 0,
+          "columns": [
+            "Nhóm ngành",
+            "Mã ngành",
+            "Ngành đào tạo",
+            "Mã xét tuyển",
+            "Điểm trúng tuyển",
+            "Tiêu chí phụ"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "status": "provisional",
+      "topic": "hsa_exam",
+      "url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+      "sha256": "adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687",
+      "blocks": [
+        {
+          "index": 3,
+          "expected_text": "Đối với HSA năm 2027,"
+        },
+        {
+          "index": 43,
+          "expected_text": "Hướng tới năm 2027,"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "scholarships",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/gioithieu/thong-bao-dieu-chinh-cap-nhat-thong-tin-tuyen-sinh-dai-hoc-2026/",
+      "sha256": "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf",
+      "blocks": [
+        {
+          "index": 2,
+          "expected_text": "Thí sinh trúng tuyển vào Trường Đại học Công nghệ có cơ hội được xem xét hưởng chính sách học bổng của Chính phủ dành cho người học các chương trình đào tạo thuộc lĩnh vực khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược theo Nghị định số 179/2026/NĐ-CP ngày 20/5/2026 của Chính phủ (Nhà trường sẽ thông báo cụ thể sau)."
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "contact",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/gioithieu/thong-bao-dieu-chinh-cap-nhat-thong-tin-tuyen-sinh-dai-hoc-2026/",
+      "sha256": "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf",
+      "blocks": [
+        {
+          "index": 5,
+          "expected_text": "Thông tin liên hệ: Phòng Đào tạo, Trường Đại học Công nghệ, ĐHQGHN Địa chỉ: Phòng 105, Nhà G2, 144 Xuân Thủy, Cầu Giấy, Hà Nội Điện thoại: 024.3754 7865, 0334.924.224, 0989.096.832, 098.767.3043 E-mail: TuyensinhDHCN@vnu.edu.vn Website: https://uet.vnu.edu.vn/"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "scholarships",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/ban-nen-biet/thong-tin-ve-cac-nganh-dao-tao-duoc-ap-dung-chinh-sach-hoc-bong-theo-nghi-dinh-so-179-2026-nd-cp/",
+      "sha256": "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388",
+      "blocks": [
+        {
+          "index": 5,
+          "columns": [
+            "TT",
+            "Mã xét tuyển",
+            "Tên ngành xét tuyển",
+            "Mã ngành [1]",
+            "Tên nhóm ngành [2]"
+          ],
+          "context_blocks": [
+            {
+              "index": 0,
+              "expected_text": "Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm )."
+            },
+            {
+              "index": 4,
+              "expected_text": "Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "supersessions": [
+    {
+      "announcement": {
+        "url": "https://tuyensinh.uet.vnu.edu.vn/gioithieu/thong-bao-dieu-chinh-cap-nhat-thong-tin-tuyen-sinh-dai-hoc-2026/",
+        "sha256": "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf",
+        "blocks": [
+          {
+            "index": 0,
+            "expected_text": "1. Điều chỉnh thông tin về ngành đào tạo và mã ngành xét tuyển"
+          },
+          {
+            "index": 3,
+            "expected_text": "3. Toàn văn Thông tin tuyển sinh đã cập nhật"
+          }
+        ]
+      },
+      "previous": {
+        "file": "2026-admissions-659.pdf",
+        "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
+        "sha256": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b"
+      },
+      "replacement": {
+        "file": "2026-admissions-amended.pdf",
+        "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+        "sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9"
+      },
+      "scope": [
+        "programmes",
+        "methods",
+        "tuition",
+        "applications",
+        "scholarships"
+      ],
+      "historical_records_unchanged": true
+    }
+  ]
+}

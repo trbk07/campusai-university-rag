@@ -53,6 +53,14 @@ def test_unrecognized_paraphrase_reaches_authorized_retrieval():
     assert result["evidence"] == items
 
 
+def test_scholarship_and_contact_hints_do_not_hide_joint_tuition_requests():
+    from campusai.rag.uet_evidence import _scope
+
+    assert _scope("Học bổng năm 2026", None) == (2026, "scholarships")
+    assert _scope("Email liên hệ tuyển sinh", None) == (None, "contact")
+    assert _scope("Học phí và học bổng năm học 2026–2027", None) == (2026, None)
+
+
 def test_followups_preserve_user_slots_and_explicit_switches():
     from campusai.rag.uet_evidence import resolve_uet_question
 

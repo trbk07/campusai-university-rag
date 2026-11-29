@@ -14,11 +14,11 @@ The initial working-tree baseline passed 3,382 tests with `.venv/Scripts/python.
 
 ## Query scope
 
-`collect_uet_evidence` resolves the admissions year and topic before invoking BM25 and BGE-M3. A year in the question takes precedence over the UI selection. Tuition requests for an academic year such as 2026–2027 use its starting admissions year. Multiple independent years or ambiguous topics return a clarification status. The HSA outlook requires an explicit exam topic and 2027 scope.
+`collect_uet_evidence` resolves the admissions year and topic before invoking BM25 and BGE-M3. A year in the question takes precedence over the UI selection. Tuition requests for an academic year such as 2026–2027 use its starting admissions year. Multiple independent years clarify. Unknown or multiple topic hints still reach authorized retrieval. The HSA outlook requires an explicit exam topic and 2027 scope. Bounded user-only history supplies short follow-up context.
 
 Offline checks against the 170-record pilot exercised tuition for academic year 2026–2027, 2020 cutoffs, the provisional 2027 HSA outlook, a missing 2027 tuition source and an ambiguous multi-year cutoff request.
 
-`answer_uet` uses the existing structured LLM client to select evidence. The server validates the selection against the request-local IDs, renders the selected excerpts and derives citations from index metadata. Explicit programme codes constrain the BM25 and BGE-M3 candidate set for cutoff, threshold and tuition queries before ranking. The answer service requires evidence for every requested code both before calling the provider and after selection. The offline diagnostic retained all 11 top-five evidence hits and the expected insufficient-evidence result. [Programme scope diagnostic](../evaluation/results/uet-pilot/programme-scope-diagnostic.json)
+`answer_uet` uses the existing structured LLM client to generate concise Vietnamese claims with exact support quotes. The server validates local IDs, literal quote fidelity and numeric/code markers, then derives citations from index metadata. These checks do not establish semantic entailment or complete conditions; acceptance evaluation remains required. Explicit programme codes constrain cutoff, threshold and tuition candidates before ranking and require evidence for every requested code. [Current quality and limitations](UET_FINAL_REPORT.md)
 
 ## Read-only HTTP backend
 
@@ -44,4 +44,4 @@ docker compose -f compose.uet.yaml up --build
 
 Set `GEMINI_API_KEY` in the environment. If your snapshots are elsewhere, set `CAMPUSAI_UET_INDEX_DIR` and `CAMPUSAI_UET_MODEL_DIR` before running Compose. The model directory must contain the pinned `bge-m3/<revision>` snapshot.
 
-The Compose file was parsed locally and the container application builder returned a successful readiness response using the real 170-record index and verified encoder files. Docker was unavailable on the development machine, so the container build and launch remain unverified. The loopback profile requires separate public hosting and deployment controls for HTTPS.
+The Compose file was parsed locally and the application builder returned successful readiness using the real pilot and verified encoder files. Docker is unavailable on the development machine. CI for `fbc4ab02` passed the CPU image build, imports and read-only fixture smoke; a real-index hosted container is still unverified. The loopback profile requires separate public hosting and HTTPS controls. The amended source candidate is separate from the pilot; see [source migration and reproduction](UET_DATA.md#amended-source-candidate--29-november).

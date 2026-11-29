@@ -11,6 +11,8 @@ _YEAR = r"20\d{2}"
 _ACADEMIC_YEAR = re.compile(rf"\b({_YEAR})\s*[-–—/]\s*({_YEAR})\b")
 _TOPICS = {
     "tuition": r"\b(?:hoc phi|tuition)\b",
+    "scholarships": r"\b(?:hoc bong|scholarships?)\b",
+    "contact": r"\b(?:lien he|so dien thoai|email|e mail|contacts?)\b",
     "cutoff": r"\b(?:diem chuan|diem trung tuyen|cutoffs?)\b",
     "entry_threshold": r"\b(?:nguong(?: dau vao| bao dam)?|diem san|entry threshold)\b",
     "enrolment": r"\b(?:nhap hoc|minh chung|studenthub|enrol[l]?ment)\b",
@@ -38,7 +40,7 @@ def _scope(question, selected_year):
             and re.search(r"\b(?:ky thi|bai thi|dinh huong|exam|outlook)\b", folded)):
         topics.add("hsa_exam")
     year_text = question
-    if topics == {"tuition"}:
+    if "tuition" in topics:
         year_text = _ACADEMIC_YEAR.sub(
             lambda match: match[1] if int(match[2]) == int(match[1]) + 1 else match[0],
             question,

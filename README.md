@@ -10,9 +10,9 @@ The target corpus covers programmes, cutoffs, admissions methods, tuition and en
 
 ![Desktop design for CampusAI UET](docs/design/desktop-welcome.png)
 
-The current pilot contains 205 reviewed evidence records. Separate offline diagnostics retained 11/11 answerable evidence hits plus 1/1 correct absence, and 8/8 certificate/subject-combination evidence hits at five. These are retrieval checks; the planned final answer-accuracy evaluation and public HTTPS demo have not run. [Quality and release report](docs/UET_FINAL_REPORT.md)
+The preserved pilot contains 205 reviewed evidence records. A separate 237-record source candidate now includes UET's amended programme names/codes, scholarship opportunities and contact details. Its offline source regression retrieved all required evidence for 19/19 answerable development turns and correct absence for 1/1. These are retrieval checks; final answer accuracy and public HTTPS inference remain unverified. [Quality and release report](docs/UET_FINAL_REPORT.md) · [Completed-task tracker](plan.md#completed-work-tracker--updated-after-each-verified-task)
 
-A small real-inference browser probe answered CN13 tuition, a CN15 follow-up and the online-IELTS restriction with official PDF citations, then abstained on missing 2028 tuition evidence. This is local functional evidence, not the final benchmark. The native recording lasts 1 minute 55 seconds and stays local under the video-retention policy. [Saved responses and trace](docs/evidence/uet-native-20261129/results.json) · [Actual follow-up screenshot](docs/evidence/uet-native-20261129/turn-2-answer.png)
+A small real-inference browser probe using the earlier pilot answered CN13 tuition, a CN15 follow-up and the online-IELTS restriction with official PDF citations, then abstained on missing 2028 tuition evidence. This is local functional evidence, not the final benchmark or validation of the amended-source candidate. The native recording lasts 1 minute 55 seconds and stays local under the video-retention policy. [Saved responses and trace](docs/evidence/uet-native-20261129/results.json) · [Actual follow-up screenshot](docs/evidence/uet-native-20261129/turn-2-answer.png)
 
 ## Data and retrieval
 

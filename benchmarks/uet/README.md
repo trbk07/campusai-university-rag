@@ -21,3 +21,7 @@ uv run --no-sync python -m scripts.evaluation.check_uet_retrieval data/uet/index
 ```
 
 The 29 November reproduction used the rebuilt directory `data/uet/index-pilot-certificates`; its corpus fingerprint equals the existing `index-pilot-methods` snapshot. Compact receipts retain the corpus and bank digests and retrieved IDs. [Methods receipt](results/methods-diagnostic.json) · [Regression receipt](results/retrieval-certificates-diagnostic.json)
+
+## Amended-source regression
+
+`release_source_diagnostic.json` adapts these 20 existing development turns to the amended PDF identities. It does not add held-out questions or resend any question to a provider. The 237-record source candidate retrieved every required span for 19/19 answerable turns and the expected absence for 1/1. All predictions in this receipt use the same candidate. No score is combined with historical candidates. This diagnostic does not measure answer accuracy or complete the 80-turn ablation. [Receipt](results/release-source-diagnostic.json) · [Source review and reproduction](../../docs/UET_DATA.md#amended-source-candidate--29-november)

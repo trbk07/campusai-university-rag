@@ -8,6 +8,7 @@ import re
 from tempfile import TemporaryDirectory
 
 import pdfplumber
+from bs4 import BeautifulSoup
 
 from campusai.ingestion.uet_html import article_blocks, table_grid
 from campusai.retrieval.bm25_index import BM25Index
@@ -23,6 +24,56 @@ IMAGE_COLUMNS = {
     "score_scale": "Thang điểm",
     "min_english_exam_score": "Điểm thi tiếng Anh tối thiểu",
 }
+
+
+def verify_supersessions(manifest, raw_dir, attachments_dir):
+    """Check the reviewed replacement relationship without changing old snapshots."""
+    for review in manifest.get("supersessions", []):
+        announcement = review["announcement"]
+        raw = (raw_dir / announcement["sha256"]).read_bytes()
+        if (not official_url(announcement["url"])
+                or sha256(raw).hexdigest() != announcement["sha256"]):
+            raise ValueError("Supersession announcement provenance mismatch")
+        blocks = article_blocks(raw)
+        for selection in announcement["blocks"]:
+            if blocks[selection["index"]].text != selection["expected_text"]:
+                raise ValueError("Supersession announcement text changed")
+        soup = BeautifulSoup(raw, "html.parser")
+        links = {node.get(attribute) for tag, attribute in
+                 (("a", "href"), ("object", "data"), ("iframe", "src"), ("embed", "src"))
+                 for node in soup.find_all(tag)}
+        replacement = review["replacement"]
+        if replacement["url"] not in links:
+            raise ValueError("Replacement PDF is not linked by the announcement")
+        for source in (review["previous"], replacement):
+            if (not official_url(source["url"])
+                    or sha256((attachments_dir / source["file"]).read_bytes()).hexdigest()
+                    != source["sha256"]):
+                raise ValueError("Supersession PDF provenance mismatch")
+        active = [source for key in ("reviewed_admissions_pdfs", "reviewed_tuition_tables")
+                  for source in manifest.get(key, [])]
+        if (any(source["sha256"] == review["previous"]["sha256"] for source in active)
+                or not any(source["sha256"] == replacement["sha256"] for source in active)):
+            raise ValueError("Superseded PDF remains active or replacement is absent")
+
+
+def reviewed_excerpt(text, selection, page):
+    start = selection["start"]
+    if text.count(start) != 1:
+        raise ValueError(f"Reviewed section start changed on page {page}")
+    remainder = text.split(start, 1)[1]
+    if "end" in selection:
+        end = selection["end"]
+        if remainder.count(end) != 1:
+            raise ValueError(f"Reviewed section end changed on page {page}")
+        excerpt = remainder.split(end, 1)[0]
+    else:
+        if not text.endswith(selection["end_of_page"]):
+            raise ValueError(f"Reviewed page ending changed on page {page}")
+        excerpt = remainder
+    if not excerpt.strip():
+        raise ValueError(f"Empty reviewed section on page {page}")
+    return (start + excerpt).strip()
 
 
 def admissions_records(source, attachments_dir):
@@ -83,6 +134,10 @@ def admissions_records(source, attachments_dir):
             if not separator or not closing or not excerpt.strip():
                 raise ValueError(f"Admissions method boundary changed on page {page}")
             append(page, "methods", start, (start + excerpt).strip())
+        for section in source.get("sections", []):
+            page = section["page"]
+            text = " ".join(pdf.pages[page - 1].extract_text().split())
+            append(page, section["topic"], section["start"], reviewed_excerpt(text, section, page))
         for selection in source.get("method_tables", []):
             page = selection["page"]
             headers = selection["headers"]
@@ -217,6 +272,12 @@ def records(sources, raw_dir):
         for selection in source["blocks"]:
             block_number = selection["index"]
             block = blocks[block_number]
+            context = []
+            for reference in selection.get("context_blocks", []):
+                text = blocks[reference["index"]].text
+                if text != reference["expected_text"]:
+                    raise ValueError(f"Reviewed HTML context changed for {url}")
+                context.append(text)
             metadata = {
                 "canonical_url": url,
                 "source_sha256": digest,
@@ -226,6 +287,8 @@ def records(sources, raw_dir):
                 "section_id": block.section_id,
                 "block_index": block_number,
             }
+            if context:
+                metadata["context_block_indexes"] = [ref["index"] for ref in selection["context_blocks"]]
             if block.rows:
                 grid = table_grid(block.rows)
                 headers = selection["columns"]
@@ -254,6 +317,7 @@ def records(sources, raw_dir):
                 rows = [(None, block.text)]
             for row_number, content in rows:
                 if content:
+                    content = " | ".join([content, *context])
                     result.append({
                         "chunk_id": f"{digest}:{source['year']}:{block_number}:{row_number}",
                         "doc_id": digest,
@@ -278,6 +342,7 @@ def main():
     parser.add_argument("--model-manifest", type=Path, default=Path("configs/local/dense-manifest.json"))
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    verify_supersessions(manifest, args.raw_dir, args.attachments_dir)
     items = records(manifest["sources"], args.raw_dir)
     for review in manifest.get("reviewed_image_tables", []):
         items.extend(image_table_records(

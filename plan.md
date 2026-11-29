@@ -13,13 +13,41 @@ The roadmap below remains the acceptance contract. A task's implementation does 
 | Milestone | Verified progress | Remaining gate |
 | --- | --- | --- |
 | D1 audit | Canonical origin and unchanged Git identity checked; audited tree passed 3,392 offline tests | Complete module/support and hosting audit |
-| D2 corpus | 205 reviewed pilot records; pinned real BGE-M3; subject/certificate tables visually checked with conditions | Broader historical/topic coverage and release source manifest |
+| D2 corpus | Preserved 205-record pilot; separate 237-record amended-source candidate with real BGE-M3, version checks and extraction receipt | Broader historical/topic coverage and final release manifest |
 | D3–D5 quality | Separate retrieval diagnostics: 11/11 answerable plus 1/1 absence; methods 8/8; concise generation with literal quote/ID controls | Freeze 80 dev / 40 test bank, ablation, semantic grounding and complete native evaluation |
 | D6 UI/backend | Read-only app; bounded user context; 28/28 fixture checks; native browser probe: three supported answers plus one absence response, with a 114.79-second local video | Broader native/mobile acceptance and remaining public safety gates |
-| D7–D8 acceptance/QA | 3,403 offline tests PASS after generation/context; CI/container/package PASS for `e604a8e1`; historical artifacts preserved | Candidate freeze, one-time held-out evaluation and public inference demo |
+| D7–D8 acceptance/QA | 3,408 offline tests PASS after source update; CI/container/package PASS for `fbc4ab02`; historical artifacts preserved | New source-candidate CI, candidate freeze, held-out evaluation and public inference demo |
 | D9–D10 public release | Owner confirmed no existing host; free-tier preflight documented | Authenticated Vercel and eligible backend hosting, security gates, public HTTPS inference |
 
 Current status: `LOCAL_MVP`, acceptance incomplete. No final answer-accuracy score, public URL or DONE claim. Hosting remains unresolved; continue independent local work. Do not upgrade accounts, buy resources or change the embedding model to bypass the hosting constraint.
+
+### Completed work tracker — updated after each verified task
+
+Checked items below describe completed, bounded tasks. The D1–D10 checkboxes retain their full acceptance scope; partial implementation does not complete a milestone or gate. Evidence is consolidated in [UET_FINAL_REPORT.md](docs/UET_FINAL_REPORT.md). The current handoff is [UET_CHECKPOINT.md](docs/UET_CHECKPOINT.md).
+
+- [x] D1: preserve historical evaluation artifacts, inspect the canonical lock registry and retained attempt journals, and pin the legacy rollback commit.
+- [x] D1: verify canonical `origin`, disable legacy remote pushes, and preserve the owner's Git identity.
+- [x] D1/D8: record the initial offline regression and secret scan; run the generation/context tree regression (3,403 tests passed).
+- [x] D2: collect the official-source snapshot (711 URLs, 702 successful responses) and retain raw hashes.
+- [x] D2: implement reviewed HTML tables with merged-cell expansion and source/year/row provenance.
+- [x] D2: build the separate 205-record pilot using pinned real BGE-M3; visually verify subject/certificate rows and their conditions.
+- [x] D3: implement a minimal UET retrieval → complete-record packing → generation → source validation service, separate from legacy academic routing.
+- [x] D3: verify the existing Free Tier model through actual inference; retain profile and durable quota state.
+- [x] D4: record the original retrieval diagnostic (11/11 answerable, 1/1 absence) and separate methods diagnostic (8/8); these are development diagnostics only.
+- [x] D5: implement structured Vietnamese claims, literal support-quote checks and server-owned citations; document the remaining semantic-validation limits.
+- [x] D5: implement bounded user-only follow-up context with explicit year/topic/programme switches and regression checks.
+- [x] D6: implement the read-only UET HTTP/UI path, responsive drawer and citation cards; pass 28/28 controlled browser checks with screenshots/trace/video.
+- [x] D6: record a slower actual-inference browser probe: three supported answers and one corpus-absence response, including a follow-up; preserve its 114.79-second video.
+- [x] D8: pass all CI test, packaging and container jobs for `fbc4ab02` ([CI evidence](https://github.com/trbk07/campusai-university-rag/actions/runs/46216246475)).
+- [x] D9: complete hosting preflight and record the missing owner account/backend allocation; public deployment remains blocked.
+- [x] D2: build the separate 237-record amended-source candidate; verify supersession, preserve 150 unaffected records exactly and publish the [extraction receipt](docs/evidence/uet-source-20261129/receipt.json).
+- [x] D4: verify the amended-source candidate on existing development questions offline: 19/19 answerable evidence hits and 1/1 absence; zero provider calls, no final accuracy claim.
+- [x] D8: pass 3,408 offline tests after the amended-source changes (77.75 seconds); secret scan passed.
+- [ ] D3/D4: freeze the 80/40 bank with fact-family separation, then run the offline retrieval ablation.
+- [ ] D7: freeze and evaluate one final candidate; no final accuracy gate has passed yet.
+- [ ] D9/D10: obtain eligible free hosting, complete public safety gates, deploy and verify HTTPS inference.
+
+Owner workflow preferences: update these checkboxes as tasks finish and preserve a current checkpoint for conversation handoff. The owner requested a conversation branch before 100 replies; this session exposes no conversation-fork tool, so automatic branching has not been configured or claimed.
 
 ## 0. Thiết kế sản phẩm và reference SEAS (bắt buộc đọc trước khi implement)
 

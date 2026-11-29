@@ -4,14 +4,14 @@ Status on 29 November 2026: **LOCAL_MVP — acceptance incomplete; no public inf
 
 | Requirement | Current evidence | Status |
 | --- | --- | --- |
-| Official, versioned sources | 205 reviewed pilot records; source digests and physical PDF/HTML locations; pinned BGE-M3, 1,024 dimensions | Pilot verified; full coverage incomplete |
+| Official, versioned sources | Preserved 205-record pilot; separate 237-record amended-source candidate, checked replacement provenance and physical PDF/HTML locations | Source regression verified; full coverage incomplete |
 | Retrieval | Original diagnostic: 11/11 answerable hits and 1/1 correct absence; separate methods diagnostic: 8/8 required evidence hits at five, including certificate conditions | Diagnostics PASS; 80-turn ablation NOT RUN |
 | Native answer quality | Concise Vietnamese generation with literal support quotes and server-owned citations; a four-turn actual-browser probe produced three supported answers and one corpus-absence response | Functional smoke verified; final accuracy NOT VERIFIED |
 | Final benchmark | Planned 80 development / 40 held-out turns and fact-level separation are not yet frozen | NOT RUN; no final accuracy score |
 | Read-only backend | Dedicated UET WSGI app, bounded body/concurrency, source-derived citations, legacy mutation/metrics routes absent | Offline tests PASS; public rate/daily-budget and isolation gates incomplete |
 | Responsive UI | Rechecked 28/28 fixture checks after generation/history integration; real browser probe includes a CN13 → CN15 follow-up and source expansion | Local functional evidence; public/mobile native acceptance incomplete |
-| QA | Full offline suite after generation/context changes: 3,403 passed in 87.70 seconds; JavaScript syntax, secret scan and diff whitespace checks passed | PASS for that test scope |
-| Docker / CI | Commits `52cfe466` and `e604a8e1`: all CI jobs passed, including four OS/Python test jobs, packaging, CPU Docker build/imports and read-only fixture smoke | CI PASS for those commits; new candidate CI pending; real-index deployment NOT VERIFIED |
+| QA | After amended-source changes: 3,408 offline tests passed in 77.75 seconds; source boundary/replacement/context checks and secret scan passed | PASS for that test scope |
+| Docker / CI | `fbc4ab02`: all six CI jobs passed, including four OS/Python test jobs, packaging and CPU Docker smoke | CI PASS for that commit; amended-source candidate CI pending; real-index deployment NOT VERIFIED |
 | Hosting | Owner confirmed no existing account/host; Vercel integration suggested but not connected; no authorised backend tenancy available | BLOCKED_HOSTING |
 | Public HTTPS inference, external browser smoke, demo video | No deployed endpoint or corresponding evidence | NOT RUN |
 
@@ -20,6 +20,14 @@ Status on 29 November 2026: **LOCAL_MVP — acceptance incomplete; no public inf
 The corpus fingerprint is `fb0ec46ef7abe7fe8fadc1c9c49202aa2effdeb61023c0ccf2e3bc09ba46dca3`. BGE-M3 revision is `5617a9f61b028005a4858fdac845db406aefb181`. Pages 2-3 of the official admissions PDF were visually reviewed for all 12 added table rows. Conversion/bonus scales and certificate limitations remain attached to each row. [Data report](UET_DATA.md) · [Diagnostic protocol and receipts](../benchmarks/uet/README.md)
 
 Retrieval diagnostics and UI fixtures used no provider. The separate native browser probe below made three real generation requests and one retrieval-only absence request. No attempted evaluation question was resent, no held-out answers were inspected, no question lock or quota state was reset, and no score combines predictions from different candidates. Historical evaluation artifacts remain preserved.
+
+## Amended-source candidate
+
+The source review found a material version gap before benchmark freeze: UET's amendment changes five programme rows relative to the pilot. A separate 237-record candidate now uses the full amended PDF and official scholarship/contact articles. The builder verifies the replacement relationship, source digests and section boundaries. All 150 records outside the replaced PDF remain identical; historical cutoffs and pilot indexes are preserved. Scholarship opportunities retain their conditional wording. Conflicting application dates and incomplete award-bonus subsections remain excluded. [Review and reproduction](UET_DATA.md#amended-source-candidate--29-november) · [Audit receipt](evidence/uet-source-20261129/receipt.json)
+
+Corpus fingerprint: `cd7224621a05f8530a47ffadb4c571eb9a054ebcb2e66825fdbd8bbd36f1309f`. Real BGE-M3, its revision and 1,024 dimensions remain fixed; all vectors were regenerated. Existing development questions were checked offline against updated source IDs: strict evidence hits 19/19 answerable, correct absence 1/1. These are same-candidate retrieval results, with no provider requests, question-lock changes or answer-accuracy claim. Scholarship/contact topic hints also prevent a joint tuition/scholarship request from being restricted to tuition alone. [Retrieval receipt](../benchmarks/uet/results/release-source-diagnostic.json)
+
+The current-tree regression passed 3,408 tests in 77.75 seconds. New negative controls reject changed amendment links/digests, an active superseded source, shifted section boundaries and altered HTML policy context. Earlier `fbc4ab02` CI completed successfully across all six jobs. The native video below remains evidence for the earlier pilot, not for this source candidate. No new browser/inference test was run in this source phase.
 
 ## Browser and CI evidence
 

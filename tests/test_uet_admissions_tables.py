@@ -55,3 +55,60 @@ def test_method_rows_keep_conditions_and_fail_closed_on_source_changes(tmp_path,
     (tmp_path / "notice.pdf").write_bytes(b"replaced PDF")
     with pytest.raises(ValueError, match="provenance mismatch"):
         builder.admissions_records(source, tmp_path)
+
+
+def test_pdf_sections_keep_page_boundaries_and_complete_end_conditions():
+    text = "Earlier. Scholarship: may be considered; details will follow."
+    selection = {"start": "Scholarship:", "end_of_page": "details will follow."}
+    assert builder.reviewed_excerpt(text, selection, 12) == (
+        "Scholarship: may be considered; details will follow.")
+    with pytest.raises(ValueError, match="page ending changed"):
+        builder.reviewed_excerpt(text + " Unexpected continuation", selection, 12)
+    with pytest.raises(ValueError, match="start changed"):
+        builder.reviewed_excerpt(text + " Scholarship:", selection, 12)
+    with pytest.raises(ValueError, match="end changed"):
+        builder.reviewed_excerpt(text, {"start": "Scholarship:", "end": "Absent section"}, 12)
+
+
+def test_supersession_checks_embedded_pdf_and_rejects_active_previous_version(tmp_path):
+    old_pdf, new_pdf = b"old reviewed PDF", b"amended reviewed PDF"
+    previous = {"file": "old.pdf", "url": "https://uet.vnu.edu.vn/old.pdf",
+                "sha256": sha256(old_pdf).hexdigest()}
+    replacement = {"file": "new.pdf", "url": "https://uet.vnu.edu.vn/new.pdf",
+                   "sha256": sha256(new_pdf).hexdigest()}
+    (tmp_path / "old.pdf").write_bytes(old_pdf)
+    (tmp_path / "new.pdf").write_bytes(new_pdf)
+    raw = ('<article><p>Programme codes amended</p><object data="'
+           + replacement["url"] + '"></object></article>').encode()
+    digest = sha256(raw).hexdigest()
+    (tmp_path / digest).write_bytes(raw)
+    review = {"announcement": {"url": "https://uet.vnu.edu.vn/amendment/", "sha256": digest,
+                               "blocks": [{"index": 0, "expected_text": "Programme codes amended"}]},
+              "previous": previous, "replacement": replacement}
+    manifest = {"supersessions": [review], "reviewed_admissions_pdfs": [replacement]}
+    builder.verify_supersessions(manifest, tmp_path, tmp_path)
+    manifest["reviewed_tuition_tables"] = [previous]
+    with pytest.raises(ValueError, match="Superseded PDF remains active"):
+        builder.verify_supersessions(manifest, tmp_path, tmp_path)
+    manifest.pop("reviewed_tuition_tables")
+    replacement["url"] = "https://uet.vnu.edu.vn/unlinked.pdf"
+    with pytest.raises(ValueError, match="not linked"):
+        builder.verify_supersessions(manifest, tmp_path, tmp_path)
+
+
+def test_html_rows_retain_reviewed_policy_context_and_its_coordinates(tmp_path):
+    raw = (b"<article><p>Listed programmes; awards subject to review.</p>"
+           b"<table><tr><th>Code</th></tr><tr><td>CN1</td></tr></table></article>")
+    digest = sha256(raw).hexdigest()
+    (tmp_path / digest).write_bytes(raw)
+    source = {"url": "https://uet.vnu.edu.vn/scholarships/", "year": 2026,
+              "status": "official", "topic": "scholarships", "sha256": digest,
+              "blocks": [{"index": 1, "columns": ["Code"], "context_blocks": [
+                  {"index": 0, "expected_text": "Listed programmes; awards subject to review."}]}]}
+    row, = builder.records([source], tmp_path)
+    assert row["content"] == "Code: CN1 | Listed programmes; awards subject to review."
+    assert row["metadata"]["block_index"] == 1
+    assert row["metadata"]["context_block_indexes"] == [0]
+    source["blocks"][0]["context_blocks"][0]["expected_text"] = "Guaranteed award."
+    with pytest.raises(ValueError, match="context changed"):
+        builder.records([source], tmp_path)
