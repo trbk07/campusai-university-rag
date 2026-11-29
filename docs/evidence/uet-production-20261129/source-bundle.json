@@ -1,0 +1,52 @@
+{
+  "kind": "local-source-bundle",
+  "source_commit": "ff2b7546a9cd0f16d93f910b6dd3b15a6c4af99a",
+  "zip_sha256": "1e885cc6fbae51e55fd3e7f36f091e7429417cb343ec5042b4fadcb150c636ce",
+  "zip_bytes": 1069203,
+  "zip_filename": "uet-production-source-20261129.zip",
+  "scope": "Packaging identity only; not clean-install, QA PDF, RC or publication acceptance",
+  "not_included": [
+    "Python environment",
+    "model weights",
+    "credentials",
+    "personal PDFs",
+    "runtime state",
+    "historical raw evidence"
+  ],
+  "verification": "Required UET files equal exact immutable commit blobs; ZIP inspected locally.",
+  "required_uet_files": {
+    "scripts/operations/serve_uet.py": {
+      "sha256": "a76a40a53dae18686682756c1bc2a0392b0a095104fab9fcda6be43460144c92",
+      "bytes": 2625
+    },
+    "scripts/operations/serve_uet_public.py": {
+      "sha256": "d454741e65bbf626451019426017163531e84fcc4acbc536ed264564b6a3d845",
+      "bytes": 3235
+    },
+    "scripts/operations/uet_public.py": {
+      "sha256": "3a7d8e82fe14da589baf07364e8b55f47437def2c757953af3445b9df8fa5377",
+      "bytes": 1283
+    },
+    "scripts/release/build_uet_frontend.mjs": {
+      "sha256": "e4a6fb297a224dc5a7c7fff151326b14ddf40d6c17dca0c7eace5e8480ba9093",
+      "bytes": 3838
+    },
+    "compose.uet.public.yaml": {
+      "sha256": "82daf5a9207c390d2775a2a7b2c186b04fcf90745428abe4be697b61d2c71782",
+      "bytes": 2032
+    },
+    "vercel.json": {
+      "sha256": "7d822afb107af4edaaca78062496ebe5f2ee998804119f2242f9c54ae804b811",
+      "bytes": 736
+    },
+    "configs/uet_index_release.json": {
+      "sha256": "70ec42d0afcaed99c9b50df5d53092e5422a721e7bf8067694453e7f73f3607b",
+      "bytes": 28942
+    },
+    "plan.md": {
+      "sha256": "2f31aad06790f2448e13076b9699601e25ae066b9618a1425a2ffaf818c3ffca",
+      "bytes": 74630
+    }
+  },
+  "sidecar_sha256": "0d2bc0ff90eec97bd3d94a26ad8b2d11fa404f7b8774fd18cd5fb62675e29693"
+}

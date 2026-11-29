@@ -1,0 +1,488 @@
+{
+  "headSha": "ff2b7546a9cd0f16d93f910b6dd3b15a6c4af99a",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46232103983",
+  "createdAt": "2026-11-29T06:07:53Z",
+  "updatedAt": "2026-11-29T06:10:43Z",
+  "jobs": [
+    {
+      "name": "Tests (ubuntu-24.04, Python 3.14)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46232103983/job/141249965520",
+      "startedAt": "2026-11-29T06:07:56Z",
+      "completedAt": "2026-11-29T06:09:06Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install frozen test dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Scan tracked files for credentials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run offline tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Tests (ubuntu-24.04, Python 3.12)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46232103983/job/141249965687",
+      "startedAt": "2026-11-29T06:07:56Z",
+      "completedAt": "2026-11-29T06:08:56Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install frozen test dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Scan tracked files for credentials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run offline tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "package",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46232103983/job/141249965707",
+      "startedAt": "2026-11-29T06:07:55Z",
+      "completedAt": "2026-11-29T06:08:11Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build wheel and source distribution",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify bundled web assets",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build immutable local source bundle",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build static frontend with an explicit nondeployed fixture origin",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Tests (windows-2025, Python 3.14)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46232103983/job/141249965708",
+      "startedAt": "2026-11-29T06:07:55Z",
+      "completedAt": "2026-11-29T06:10:06Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install frozen test dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Scan tracked files for credentials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run offline tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "container",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46232103983/job/141249965741",
+      "startedAt": "2026-11-29T06:07:56Z",
+      "completedAt": "2026-11-29T06:10:43Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build CPU image (no keys, PDFs or model weights)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Smoke test image entrypoint",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CPU encoder and OCR imports",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify bounded public server entrypoint",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check private deployment configuration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate public candidate configuration (fixture values, no deployment)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify read-only UET serving code in the image",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Build CPU image (no keys, PDFs or model weights)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Tests (ubuntu-24.04, Python 3.11)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46232103983/job/141249965772",
+      "startedAt": "2026-11-29T06:07:55Z",
+      "completedAt": "2026-11-29T06:08:48Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install frozen test dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Scan tracked files for credentials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run offline tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "Canonical source/test/static-package/container/Compose CI; no actual-index container or public inference deployment.",
+  "artifact_download": "HTTP401 authentication required; per-case JUnit artifacts were not independently downloaded. Job and step conclusions read from GitHub metadata.",
+  "local_suite_note": "Local3519-pass result additionally includes five unrelated uncommitted identity tests, excluded from this canonical commit."
+}
