@@ -24,6 +24,8 @@ The latest bounded change (post-dev generic fix 1/2) preserves safe provider-ove
 
 A later read-only preflight confirms authenticated model-metadata reachability, while saved-draft replay retains the known semantic failures. This is not a generation-recovery check or final accuracy measurement; hosting access and Free Tier generation entitlement remain unverified. [Release-prerequisite audit](docs/evidence/uet-release-blockers-20261129/README.md).
 
+The exact frozen index and pinned BGE-M3 now pass an isolated Linux CPU-container startup measurement: **11.926 seconds**, **2.20 GB sampled peak/ready process RSS**, no OOM under 2 CPU/6 GiB. Actual isolation and disabled healthcheck are verified; all six source CI jobs PASS. This fresh-process measurement has warm host page cache and no provider/server, so it does not prove minimum host RAM, inference recovery or public deployment. [Measured evidence and limits](docs/evidence/uet-linux-startup-20261129/accepted/README.md).
+
 ## Data and retrieval
 
 - Reviewed evidence records carry source URLs, SHA-256 digests, admissions years and document locations. Sources include public HTML pages, PDFs and image tables.

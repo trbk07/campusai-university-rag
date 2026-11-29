@@ -1,0 +1,50 @@
+{
+  "cap_drop": [
+    "ALL"
+  ],
+  "healthcheck": {
+    "Interval": 30000000000,
+    "Retries": 3,
+    "StartPeriod": 180000000000,
+    "Test": [
+      "NONE"
+    ],
+    "Timeout": 5000000000
+  },
+  "image_id": "sha256:28451e60d87a111be60c0e08580b4f1bbf082dd970b0d1390eec432293d12aca",
+  "memory_limit_bytes": 6442450944,
+  "mounts": [
+    {
+      "destination": "/index",
+      "writable": false
+    },
+    {
+      "destination": "/models",
+      "writable": false
+    },
+    {
+      "destination": "/output",
+      "writable": true
+    }
+  ],
+  "nano_cpus": 2000000000,
+  "network_mode": "none",
+  "read_only_root": true,
+  "security_opt": [
+    "no-new-privileges"
+  ],
+  "state": {
+    "Dead": false,
+    "Error": "",
+    "ExitCode": 0,
+    "FinishedAt": "2026-11-29T07:47:27.708905744Z",
+    "OOMKilled": false,
+    "Paused": false,
+    "Pid": 0,
+    "Restarting": false,
+    "Running": false,
+    "StartedAt": "2026-11-29T07:47:11.356574516Z",
+    "Status": "exited"
+  },
+  "user": "10001:10001"
+}

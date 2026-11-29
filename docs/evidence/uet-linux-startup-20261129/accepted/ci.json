@@ -1,0 +1,26 @@
+{
+  "kind": "accepted_isolated_linux_startup_observation",
+  "observation_date": "2026-11-29",
+  "source_commit": "7f8673b76a69cf9d1007e479ce7bbb580e24b308",
+  "run_id": 46239502092,
+  "job_id": 141272871811,
+  "run_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46239502092",
+  "observed_status": "completed",
+  "observed_conclusion": "success",
+  "run_created_at": "2026-11-29T07:46:13Z",
+  "run_updated_at": "2026-11-29T07:47:30Z",
+  "status_source": "Official GitHub REST run/job response. All three markers extracted once from the authenticated job log and independently read back against the committed transport manifest; no restart or repeated terminal polling.",
+  "acceptance": "PASS for one isolated actual-index Linux container encoder/index startup only. Not public HTTP health, host capacity/entitlement, generation recovery, inference or final quality acceptance.",
+  "raw_files_sha256": {
+    "startup.json": "dfa8ea103ff1e34764a08ed5da93f46e8c69e3f7d3dce793d6f6aa487e17037e",
+    "container-inspect.json": "d78113ebec999a171a9414a26600b57469f4542e75927be47884267a68ef3c1a",
+    "index-binding.json": "9415255ac75360a2f1674fc699473debe9be7a096d34ffc3a0f791204b230715"
+  },
+  "plan_section_8_3_sha256": "b52b28392c5814eef8337eb60190ae52452e232bcf7f4ae6f43cc55dfb471218",
+  "first_attempt_retained": true,
+  "browser_video_created": false,
+  "provider_generation_requests": 0,
+  "heldout_queries": 0,
+  "new_retrieval_variants": 0,
+  "additional_generic_application_fixes": 0
+}

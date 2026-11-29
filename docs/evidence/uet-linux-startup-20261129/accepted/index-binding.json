@@ -1,0 +1,29 @@
+{
+  "archive": "reviewed-index-20261129.zip",
+  "archive_bytes": 2336810,
+  "archive_sha256": "807c576f66f4c30d1328dafbe47f05ae0099ae1ed2e4dcfcb4749b0380dce8c9",
+  "bank_commitment_sha256": "3ecc68966433cde45275c9e0f4e980a43a77e005250f17208cded3f60f6aead5",
+  "canonical_source_hosts": [
+    "tuyensinh.uet.vnu.edu.vn",
+    "uet.vnu.edu.vn",
+    "vnu.edu.vn"
+  ],
+  "contents": "Exactly the three frozen public official-source index JSON files; no model weights, keys, personal records, gold answers or evaluation predictions. No reindexing or embedding computation performed.",
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+  "embedding_dimension": 1024,
+  "embedding_model": "BAAI/bge-m3",
+  "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "files_bytes": {
+    "bm25.json": 306480,
+    "dense.json": 5809893,
+    "sources.json": 29904
+  },
+  "files_sha256": {
+    "bm25.json": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4",
+    "dense.json": "1cd4f6a74554680962c350ef95692a317f6d6d0f87339273218d6fce0f998726",
+    "sources.json": "5cb51d0528243d8623d18fec450352617c3b70dfc150a8eb416eea392ae55a48"
+  },
+  "item_count": 242,
+  "kind": "frozen_uet_reviewed_index_transport"
+}
