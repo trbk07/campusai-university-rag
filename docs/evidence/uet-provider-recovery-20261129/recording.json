@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-29T08:14:38.504636+00:00",
+  "ended_utc": "2026-11-29T08:16:17.040168+00:00",
+  "actual_browser_viewport": true,
+  "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+  "path": "web-session.mp4",
+  "fps": 10,
+  "error": null,
+  "encoded_frames": 983,
+  "elapsed_seconds": 98.27435709999918,
+  "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+  "bytes": 8218425,
+  "sha256": "f581d458e454974b4f18f0d496b832163b7b514a4b1f8b718c1405280a154316",
+  "decoded_frames": 983,
+  "sampled_fps": 9.198737358109947,
+  "local_video_path": ".local_artifacts/uet-provider-recovery-20261129/videos/web-session.mp4",
+  "raw_recording_metadata_sha256": "8a32655c23ffa7064d137d22f7a67356013dfe4ebaf6663fc6484f6598631b23",
+  "encoded_duration_seconds": 98.3,
+  "answer_hold_seconds": 12,
+  "expanded_source_hold_seconds": 8,
+  "edited": false,
+  "owner_review": "PENDING; deliver this new recording before requesting review"
+}

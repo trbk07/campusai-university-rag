@@ -1,0 +1,11 @@
+{
+  "dependency-check.stderr.txt": "Checked 136 packages in 6ms\nFound 1 incompatibility\nThe package `rapidocr-onnxruntime` requires Python >=3.6, <3.13, but `3.14.6` is installed\n",
+  "dependency-check.stdout.txt": "",
+  "imports.stderr.txt": "",
+  "imports.stdout.txt": "warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n{\"source_import_isolated\": true, \"user_site_enabled\": false, \"python\": \"3.14.6\", \"torch\": \"2.14.0+cpu\", \"packages\": {\"campusai-evidence-rag\": \"0.1.0\", \"torch\": \"2.14.0\", \"tesserocr\": \"2.12.0\", \"sentence-transformers\": \"5.7.0\", \"fastembed\": \"0.8.1\", \"waitress\": \"3.0.2\"}, \"provider_requests\": 0, \"model_objects_created\": 0}\n",
+  "python312-dependency-check.stderr.txt": "Checked 136 packages in 270ms\nAll installed packages are compatible\n",
+  "python312-dependency-check.stdout.txt": "",
+  "python312-imports.stderr.txt": "",
+  "python312-imports.stdout.txt": "warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n{\"source_import_isolated\": true, \"user_site_enabled\": false, \"python\": \"3.12.13\", \"torch\": \"2.14.0+cpu\", \"packages\": {\"campusai-evidence-rag\": \"0.1.0\", \"torch\": \"2.14.0\", \"tesserocr\": \"2.12.0\", \"sentence-transformers\": \"5.7.0\", \"fastembed\": \"0.8.1\", \"waitress\": \"3.0.2\"}, \"provider_requests\": 0, \"model_objects_created\": 0}\n",
+  "sync.stderr.txt": "Using CPython 3.14.6 interpreter at: <user-profile>\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\python.exe\nCreating virtual environment at: .venv\n  × Failed to download `torch==2.14.0`\n  ╰─▶ Network connectivity is disabled, but the\n      requested data wasn't found in the cache for:\n      `https://files.pythonhosted.org/packages/9a/1e/a5475c00b0555e686333e6b4036f2213e7cbea021a772ce6f9ced4dcbd2f/torch-2.14.0-cp314-cp314-win_amd64.whl`\n\nhint: `torch` (v2.14.0) was included because `campusai-evidence-rag[feasibility]` (v0.1.0) depends on `torch`"
+}

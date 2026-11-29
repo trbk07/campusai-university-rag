@@ -1,0 +1,19 @@
+{
+  "kind": "documented_powershell_index_restore",
+  "observed_utc": "2026-11-29T08:05:02.976681+00:00",
+  "source_commit": "e8b62cf7eecfed2e8859814ead4477fd2f744b11",
+  "guide": "docs/operations/local-install.md",
+  "script_sha256": "5d9b5554099a8f9443d64d4126bb75b920a589dbb8e9cb050c4ee45ce48bcb05",
+  "status": "PASS",
+  "files_sha256": {
+    "bm25.json": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4",
+    "dense.json": "1cd4f6a74554680962c350ef95692a317f6d6d0f87339273218d6fce0f998726",
+    "sources.json": "5cb51d0528243d8623d18fec450352617c3b70dfc150a8eb416eea392ae55a48"
+  },
+  "archive_sha256": "807c576f66f4c30d1328dafbe47f05ae0099ae1ed2e4dcfcb4749b0380dce8c9",
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "item_count": 242,
+  "provider_requests": 0,
+  "retrieval_requests": 0,
+  "index_rebuilt": false
+}

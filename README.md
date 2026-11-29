@@ -22,7 +22,9 @@ The four saved development retrieval variants now share a fully reviewed common 
 
 The latest bounded change (post-dev generic fix 1/2) preserves safe provider-overload/timeout reasons and actual Retry-After hints in the Vietnamese UI, with no automatic resend. All five historical dev provider failures retain normalized overload tags; raw upstream wire data and current availability remain unverified. Validation passes 49 focused tests, 47 actual-Chrome fixture checks and 3,544 full offline tests/1 Windows symlink skip. All six CI jobs for source `82341854` PASS (Linux/Windows matrix, package and container/public Compose fixtures). [CI receipt](docs/evidence/uet-provider-feedback-20261129/ci.json). This changes feedback only; inference recovery, two answer-completeness gaps and public deployment remain open. [Scoped evidence](docs/evidence/uet-provider-feedback-20261129/README.md).
 
-A later read-only preflight confirms authenticated model-metadata reachability, while saved-draft replay retains the known semantic failures. This is not a generation-recovery check or final accuracy measurement; hosting access and Free Tier generation entitlement remain unverified. [Release-prerequisite audit](docs/evidence/uet-release-blockers-20261129/README.md).
+A later read-only preflight confirms authenticated model-metadata reachability, while saved-draft replay retains the known semantic failures. This historical observation did not establish inference recovery. The owner subsequently reported Free Tier eligibility with 15 RPM, 250,000 input TPM and 500 RPD, with Billing not set up; this is not an independently authenticated dashboard observation. [Release-prerequisite audit](docs/evidence/uet-release-blockers-20261129/README.md).
+
+One subsequently preselected, genuinely unasked browser turn returned a supported answer about the absence of 2026 preliminary selection, with the correct amended official PDF/physical-page citation. Exactly one Gemini attempt succeeded; total latency was 69.407 seconds, including 60.165 seconds in the first-query dense stage. This single functional observation does not establish provider stability, fix the known completeness gaps, resume stopped dev40 or form a final accuracy score. [Response, source review, trace, screenshots and local 98.3-second video path](docs/evidence/uet-provider-recovery-20261129/README.md).
 
 The exact frozen index and pinned BGE-M3 now pass an isolated Linux CPU-container startup measurement: **11.926 seconds**, **2.20 GB sampled peak/ready process RSS**, no OOM under 2 CPU/6 GiB. Actual isolation and disabled healthcheck are verified; all six source CI jobs PASS. This fresh-process measurement has warm host page cache and no provider/server, so it does not prove minimum host RAM, inference recovery or public deployment. [Measured evidence and limits](docs/evidence/uet-linux-startup-20261129/accepted/README.md).
 
@@ -34,12 +36,12 @@ The exact frozen index and pinned BGE-M3 now pass an isolated Linux CPU-containe
 
 ## Development
 
-Install Python 3.11–3.14 and uv, then run the offline checks.
+Install Python and uv, then run the core offline checks below. Use Python 3.12 for the full model/OCR setup in the linked UET guide; the locked OCR dependency is incompatible with Python 3.14. A separate immutable-source export/fresh Python 3.12.13 environment passed installation, compatibility/import checks and 3,533 tests with 7 prerequisite skips. [Measured scope and retained failed attempts](docs/evidence/uet-clean-install-20261129/README.md).
 
 ```powershell
-uv sync --locked --extra dev --extra crawl
+uv sync --locked --extra dev --extra crawl --extra server
 uv run --no-sync python -m pytest -q tests
 uv run --no-sync python -m scripts.dev.secret_scan
 ```
 
-See the migration notes for the reusable components and the status of the existing runtime. The VDT baseline provides historical evaluation evidence. [Migration notes](docs/UET_MIGRATION.md) · [VDT baseline](docs/VDT_BASELINE_20261127.md)
+For the admissions application, follow the [UET local installation and launch guide](docs/operations/local-install.md); it uses the reviewed index and the read-only UET entrypoint. See the migration notes for the reusable components and the status of the existing runtime. The VDT baseline provides historical evaluation evidence. [Migration notes](docs/UET_MIGRATION.md) · [VDT baseline](docs/VDT_BASELINE_20261127.md)

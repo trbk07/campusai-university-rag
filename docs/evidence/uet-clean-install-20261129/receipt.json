@@ -1,0 +1,71 @@
+{
+  "kind": "immutable_source_export_fresh_venv_windows_install_diagnostic",
+  "source_commit": "e8b62cf7eecfed2e8859814ead4477fd2f744b11",
+  "snapshot_sha256": "46f8afdb9a49ee30d043c362e101d42cc209d7b1a4efe0b59bde5b50b9ae0d6f",
+  "snapshot_bytes": 22452602,
+  "uv_lock_sha256": "2f0592e21aa048112767145ae2b01b5171cc2d1d1b1b873e29e4dbd047766834",
+  "python312": "PASS: locked sync, 136-package compatibility check, isolated imports, three entrypoint help commands and 3533 passed/7 skipped",
+  "python314": "NOT MET: RapidOCR Python<3.13 incompatibility, 120-second import timeout, 3532 passed/1 failed/7 skipped; no unchanged-environment rerun",
+  "prior_attempts": "Retain the offline cache miss, actual 240-second online install deadline and successful bounded resume. No outcome was discarded.",
+  "scope": "Two independent immutable source exports with fresh virtual environments and an existing workspace uv cache; not a clean OS, deployment, encoder setup or inference qualification.",
+  "model_assets_downloaded": 0,
+  "provider_requests": 0,
+  "question_requests": 0,
+  "heldout_requests": 0,
+  "runtime_code_changed": false,
+  "dependency_versions_changed": false,
+  "additional_generic_fixes": 0,
+  "excluded_owner_tests": 5,
+  "source_has_git_metadata": false,
+  "clean_os": false,
+  "skips": "Six local OCR asset/Arial prerequisites absent in the source export; one local Windows symlink-creation permission skip. These capabilities are not newly qualified.",
+  "socket_failure": "Existing WinError10054 oversized-request reset on Python3.14; Python3.12 passes in a distinct environment, not proof of a fixed transport or its root cause.",
+  "redactions": [
+    "machine hostname",
+    "workspace absolute path",
+    "user-profile path"
+  ],
+  "raw_receipt_bindings": {
+    "install.json": {
+      "raw_sha256": "efc7a97d45e51146f9298831382c612266a83515c9a33813df340185eeed92f5",
+      "published_sha256": "efc7a97d45e51146f9298831382c612266a83515c9a33813df340185eeed92f5"
+    },
+    "online-install.json": {
+      "raw_sha256": "8e393399d56f4ad7a692def7858642cacc8b5f60f694a2a2c236db703a673403",
+      "published_sha256": "8e393399d56f4ad7a692def7858642cacc8b5f60f694a2a2c236db703a673403"
+    },
+    "resumed-install.json": {
+      "raw_sha256": "d19a49c1e0f75b1187be2bd4a3012a3c554fdec3be63fd97fdd251e317c1d819",
+      "published_sha256": "d19a49c1e0f75b1187be2bd4a3012a3c554fdec3be63fd97fdd251e317c1d819"
+    },
+    "verification.json": {
+      "raw_sha256": "c91a79a2206195bfcfde2d677d11dfd38eff9430329f211956a51293e29127e0",
+      "published_sha256": "4da95e436c1508aa904287cbdb64cae47d4f5c8483866513641e053fa7f75b4b"
+    },
+    "python312.json": {
+      "raw_sha256": "36917a5a0f8fa013f9cd66ad439c5764916500c1a25ace708096b4f619d81bd0",
+      "published_sha256": "bd9b253ebcfff993aae55ffc9a4288929e8df62d150d8a3cd9c4c8268103f0dc"
+    },
+    "index-restore.json": {
+      "raw_sha256": "4adee46c0903514daa0495be2ba86b94fed5f4bab41e2a1756f7ce34f07a37fd",
+      "published_sha256": "4adee46c0903514daa0495be2ba86b94fed5f4bab41e2a1756f7ce34f07a37fd"
+    }
+  },
+  "raw_local_evidence_retained": ".local_artifacts/uet-clean-install-20261129/",
+  "files_sha256": {
+    "guide-index.ps1": "5d9b5554099a8f9443d64d4126bb75b920a589dbb8e9cb050c4ee45ce48bcb05",
+    "guide-syntax.json": "79ad29fd87e3c3225a5d19501649c7add53203e6965cb2b6da47d582f6106dc6",
+    "index-restore.json": "4adee46c0903514daa0495be2ba86b94fed5f4bab41e2a1756f7ce34f07a37fd",
+    "install.json": "efc7a97d45e51146f9298831382c612266a83515c9a33813df340185eeed92f5",
+    "log-manifest.json": "a6389462ad8dafd8145de19dc0673e118b7e348a8872ada47fd4541e0dad4428",
+    "online-install.json": "8e393399d56f4ad7a692def7858642cacc8b5f60f694a2a2c236db703a673403",
+    "probe.py": "e8016c29d691c7eb5184504875e26c05c75cd93cb51cb0d152f84b208c7ebf02",
+    "python312.json": "bd9b253ebcfff993aae55ffc9a4288929e8df62d150d8a3cd9c4c8268103f0dc",
+    "README.md": "fc5cb5382ca001b42ed6f56d5b6f3c4866ea966d96ff78848231e9ab9237cccc",
+    "resumed-install.json": "d19a49c1e0f75b1187be2bd4a3012a3c554fdec3be63fd97fdd251e317c1d819",
+    "selected-output.json": "cb66e441846cf9d2cbd306d59e43f5ea82681d57f11b93f53daf8d631d0c3082",
+    "test-summary.json": "9f2b0fedb81bf45f9d149153cee59e96d9c687e40b44fc72d434b338147bf158",
+    "verification.json": "4da95e436c1508aa904287cbdb64cae47d4f5c8483866513641e053fa7f75b4b",
+    "cleanup.json": "96b419826be5c82a393b8222d32f8d74392dff4c40b428ddb390052d53cb0196"
+  }
+}

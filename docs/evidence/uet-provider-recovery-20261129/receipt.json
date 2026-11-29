@@ -1,0 +1,40 @@
+{
+  "kind": "one_fresh_buffer_native_recovery_observation",
+  "source_commit": "e8b62cf7eecfed2e8859814ead4477fd2f744b11",
+  "working_tree_runtime_binding": "Use the retained runtime_sha256 manifest; unrelated pre-existing owner identity files were not staged or altered. This is not a clean-tree final candidate.",
+  "status": "ONE_SUPPORTED_RESPONSE; FINAL_GATES_NOT_VERIFIED",
+  "raw_results_sha256": "57c31b1013a8c0ecd10ce891335b337d5c929972f03db7e0ffeee3452973751b",
+  "published_results_sha256": "a986bf5b74a1cd4fb539bfc769779461794866940ba5561af1ebc6e48e076afe",
+  "redacted_field_paths": [
+    "$.responses[0].pipeline.provider_attempts[0].result.candidates[0].content.parts[0].thoughtSignature",
+    "$.responses[0].pipeline.provider_attempts[0].result.responseId"
+  ],
+  "raw_result_status_preserved": "COLLECTED_NOT_SCORED",
+  "provider_attempts": 1,
+  "provider_successes": 1,
+  "retries": 0,
+  "fallbacks": 0,
+  "questions_attempted": 1,
+  "model": "gemini-3.5-flash-lite",
+  "heldout_requests": 0,
+  "stopped_dev40_resumed": false,
+  "pooled_accuracy_score": false,
+  "new_retrieval_variants": 0,
+  "additional_generic_fixes": 0,
+  "owner_dashboard_report": "../uet-release-blockers-20261129/owner-entitlement.json",
+  "owner_verbatim_encoding_addendum": "../uet-release-blockers-20261129/owner-entitlement-addendum.json",
+  "tier_caveat": "Owner-reported Free Tier; not an authenticated dashboard observation. Raw API serviceTier standard does not prove billing tier. Harness entitlement_verified remains false; no raw receipt rewritten.",
+  "files_sha256": {
+    "case.json": "afcd253c8eaeee5d074d574a6d0662c4bfd04addb2f633a94686349ea28794f3",
+    "http-trace.json": "78d703b85e818b1da647146fd41eb76c82c9f117fdb2f311778d0d9b59f15efe",
+    "lock-audit.json": "6adbe027836e3e31a8109539b60c1c1ec88297ce2f36f470c778a4b0829a6974",
+    "preselection.json": "95df8733ad2a7fd40119df5d094589c6d4e816936a60f868ac8752fef94dd8f6",
+    "README.md": "57e58358287cf370418e099d1d6716b31417957ef8da94db720aecef8d458892",
+    "recording.json": "372a4fcfe5766d02ad807e9e9feb5b71368ed6141a666397a9aed635ba1d2fa5",
+    "results.json": "a986bf5b74a1cd4fb539bfc769779461794866940ba5561af1ebc6e48e076afe",
+    "semantic-review.json": "aec7d4e4db4d2817a1db826d4d2a1f11a3b3635bdab378c465c879a0d881b458",
+    "turn-1-answer.png": "7148466be75eb8cb6de056c2ca3f505d79067a7739096cc6c0da7722ca97328a",
+    "turn-1-source.png": "3a9cdb48e9eea2a396ddde9367ebbba9fe42a1c410cdef2b4047d36b0bdff28b",
+    "welcome.png": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51"
+  }
+}

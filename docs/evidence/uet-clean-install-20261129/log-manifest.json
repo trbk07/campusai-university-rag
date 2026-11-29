@@ -1,0 +1,130 @@
+{
+  "dependency-check.stderr.txt": {
+    "bytes": 143,
+    "raw_sha256": "5f5ec5eff24e66e4488c9d0003bb0a37a3c737a087904937c7d4a69bf834b770"
+  },
+  "dependency-check.stdout.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "imports.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "imports.stdout.txt": {
+    "bytes": 424,
+    "raw_sha256": "2cc13a31629f3e18d46ad69aa55cbae7a69d961c4b42de18eebea20e3630cf51"
+  },
+  "offline-tests.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "offline-tests.stdout.txt": {
+    "bytes": 7489,
+    "raw_sha256": "195b2b49659d0319b10a5da9bc29173d90f0861f37f549cb758963bf79af5b8b"
+  },
+  "online-1.stderr.txt": {
+    "bytes": 1737,
+    "raw_sha256": "2920dac9264f7f754ca6b7026aab8f8369856a9488390c8e08f05e91dabb490c"
+  },
+  "online-1.stdout.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "private-help.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "private-help.stdout.txt": {
+    "bytes": 353,
+    "raw_sha256": "ca2e1e34a5b5449da4a37ea0b5e3af02c325b71ddc8b31ce52ba5cb073a865cd"
+  },
+  "public-help.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "public-help.stdout.txt": {
+    "bytes": 1605,
+    "raw_sha256": "6f9249f17798b7e0f7d28460435b78f06b3c1488609d48a2dda0a2e57f7e435a"
+  },
+  "python312-dependency-check.stderr.txt": {
+    "bytes": 68,
+    "raw_sha256": "821c671058f5e64aa975b336dadecf2c3c201570ca71e6c18aca4d7c9cca9930"
+  },
+  "python312-dependency-check.stdout.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "python312-imports.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "python312-imports.stdout.txt": {
+    "bytes": 425,
+    "raw_sha256": "8c3e3a4b44886f26081e925a52739b39d42dbe8abc389c99d677cd2a5255f676"
+  },
+  "python312-offline-tests.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "python312-offline-tests.stdout.txt": {
+    "bytes": 4184,
+    "raw_sha256": "4249592119fef753aab3ebc516073e368048649bb8f6df7cf8b16657535edaf3"
+  },
+  "python312-private-help.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "python312-private-help.stdout.txt": {
+    "bytes": 323,
+    "raw_sha256": "e0a2ef00fa76ae5ab4b9730b2ba04b77222cf9426f6df1f79161dc3718ca9243"
+  },
+  "python312-public-help.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "python312-public-help.stdout.txt": {
+    "bytes": 1165,
+    "raw_sha256": "cb4692283586a42e00354d3ffde35abf06749db0f086c50cae7c79a54c3da949"
+  },
+  "python312-setup-help.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "python312-setup-help.stdout.txt": {
+    "bytes": 518,
+    "raw_sha256": "99f0646a5432a7b37537f62319bd6f11b83a3325066676e8fead3bce92aa8a1e"
+  },
+  "python312-sync.stderr.txt": {
+    "bytes": 4052,
+    "raw_sha256": "68b2f8103c7a95617317dcc912c40c61cabaefcf9b8a92bf2d54ca3047329969"
+  },
+  "python312-sync.stdout.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "resume.stderr.txt": {
+    "bytes": 3295,
+    "raw_sha256": "75b532c537275c0213e3de05681aa299bda8cc5a174591fda3e3035217955e14"
+  },
+  "resume.stdout.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "setup-help.stderr.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "setup-help.stdout.txt": {
+    "bytes": 633,
+    "raw_sha256": "e70903f47ed34610e9884cd52bab8d569e8fb32d2a153c4c2052f6cc6cc817da"
+  },
+  "sync.stderr.txt": {
+    "bytes": 579,
+    "raw_sha256": "0c7ca3c2795e481ebf6c58094e525ce94feae474af9eded2d334c62bc2e9b501"
+  },
+  "sync.stdout.txt": {
+    "bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

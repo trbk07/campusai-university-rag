@@ -1,0 +1,11 @@
+{
+  "kind": "owner_report_verbatim_encoding_correction",
+  "original_record": "owner-entitlement.json",
+  "original_record_sha256": "722decfbff96f9b8f34b88e79c9fd223a3fbaf7a897be8aed10fd6bcedff3d0f",
+  "reason": "The original raw_owner_reply field lost Vietnamese characters during console encoding. Preserve that preselection-bound record unchanged and supply the exact conversation transcription here. Its structured limits and decision are unchanged.",
+  "raw_owner_reply": "Gemini 3.5 Flash-Lite hiện có trạng thái Free Tier với quota lớn hơn 0.\nProject: Default Gemini Project.\n- RPM: 15\n- TPM: 250.000\n- RPD: 500\nMức sử dụng hiển thị: RPM 3/15, TPM 4.93K/250K, RPD 0/500.\nKhông thấy yêu cầu xác minh hoặc nâng cấp. Billing chưa được thiết lập.",
+  "independent_authenticated_dashboard_observation": false,
+  "credential_shared": false,
+  "billing_enabled_by_agent": false,
+  "quota_reset": false
+}

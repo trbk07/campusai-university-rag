@@ -1,0 +1,35 @@
+{
+  "kind": "post_binding_temporary_export_cleanup",
+  "recorded_utc": "2026-11-29T08:31:15.3479464Z",
+  "paths_validated": true,
+  "acl_changes": false,
+  "historical_baselines_removed": false,
+  "video_removed": false,
+  "raw_logs_junit_results_and_journals_retained": true,
+  "items": [
+    {
+      "path": ".local_artifacts\\uet-clean-install-20261129\\source",
+      "status": "REMOVED"
+    },
+    {
+      "path": ".local_artifacts\\uet-clean-install-20261129\\source-py312",
+      "status": "REMOVED"
+    },
+    {
+      "path": ".local_artifacts\\uet-clean-install-20261129\\pytest-temp",
+      "status": "REMOVED"
+    },
+    {
+      "path": ".local_artifacts\\uet-clean-install-20261129\\pytest312-temp",
+      "status": "REMOVED"
+    },
+    {
+      "path": ".local_artifacts\\uet-clean-install-20261129\\snapshot.zip",
+      "status": "REMOVED"
+    },
+    {
+      "path": ".local_artifacts\\uet-provider-recovery-20261129\\browser-profile",
+      "status": "REMOVED"
+    }
+  ]
+}

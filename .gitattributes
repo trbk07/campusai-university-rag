@@ -108,3 +108,8 @@
 /.github/workflows/uet-linux-startup.yml -text whitespace=cr-at-eol
 
 /docs/evidence/uet-linux-startup-20261129/** -text whitespace=cr-at-eol
+
+# Preserve the exact installation and native-observation receipt bindings.
+/docs/evidence/uet-clean-install-20261129/** -text whitespace=cr-at-eol
+/docs/evidence/uet-provider-recovery-20261129/** -text whitespace=cr-at-eol
+/docs/operations/local-install.md -text whitespace=cr-at-eol

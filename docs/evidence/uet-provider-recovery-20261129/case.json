@@ -1,0 +1,12 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "source_id": "uet-m-d-preselection",
+  "bank_commitment_sha256": "3ecc68966433cde45275c9e0f4e980a43a77e005250f17208cded3f60f6aead5",
+  "selection": "First already-preselected eligible buffer turn, selected before this diagnostic prediction. One turn only; no retry or automatic expansion.",
+  "turns": [
+    {
+      "question": "UET năm 2026 có tổ chức sơ tuyển trước xét tuyển không?",
+      "reset": true
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "3.14.6": {
+    "raw_junit_path": ".local_artifacts\\uet-clean-install-20261129\\tests.xml",
+    "raw_junit_sha256": "19f31b24b279018aca9ac0aca7d8b9357a12af2d6ed33852192e5bfa154d4c7f",
+    "totals": {
+      "tests": 3540,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 7,
+      "passed": 3532
+    },
+    "suite_attributes": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "7",
+        "tests": "3540",
+        "time": "86.779",
+        "timestamp": "2026-11-29T15:10:32.883921+07:00"
+      }
+    ],
+    "skips": [
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[20-en]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[20-vi]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[24-en]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[24-vi]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[28-en]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[28-vi]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_uet_frontend_build::test_symlink_cannot_redirect_build_outside_checkout",
+        "kind": "skipped",
+        "message": "Symlink creation unavailable for this local Windows account"
+      }
+    ],
+    "failures": [
+      {
+        "test": "tests.test_uet_public_server::test_socket_body_header_caps_and_unmodified_proxy_identity",
+        "kind": "failure",
+        "message": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+        "details": "tmp_path = WindowsPath('<workspace>/.local_artifacts/uet-clean-install-20261129/pytest-temp/test_socket_body_header_caps_a0')\n\n    def test_socket_body_header_caps_and_unmodified_proxy_identity(tmp_path):\n        calls = []\n        def core(env, start):\n            calls.append((env['REMOTE_ADDR'], env['wsgi.url_scheme']))\n            start('200 OK', [('Content-Type', 'application/json')])\n            return [b'{\"fixture\":true}']\n        app = public_uet_ingress(core, DurableQueryAdmission(tmp_path, daily_limit=10),\n            host='api.example.test', origin='https://ui.example.test', trusted_proxy='127.0.0.1')\n        with running(app) as port:\n            status, headers, _ = request(port)\n            assert status == 200\n            assert headers['Access-Control-Allow-Origin'] == 'https://ui.example.test'\n            assert calls == [('192.0.2.1', 'https')]\n            assert request(port, body=b'x' * (16384 + 1))[0] == 413\n>           assert request(port, **{'X-Too-Large': 'x' * 8193})[0] == 431\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests\\test_uet_public_server.py:60: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\test_uet_public_server.py:40: in request\n    result = connection.getresponse()\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n<user-profile>\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\http\\client.py:1459: in getresponse\n    response.begin()\n<user-profile>\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\http\\client.py:336: in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n<user-profile>\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\http\\client.py:297: in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <socket.SocketIO object at 0x0000015EB2AF4AC0>\nb = <memory at 0x0000015EB71E4880>\n\n    def readinto(self, b):\n        \"\"\"Read up to len(b) bytes into the writable buffer *b* and return\n        the number of bytes read.  If the socket is non-blocking and no bytes\n        are available, None is returned.\n    \n        If *b* is non-empty, a 0 return value indicates that the connection\n        was shutdown at the other end.\n        \"\"\"\n        self._checkClosed()\n        self._checkReadable()\n        if self._timeout_occurred:\n            raise OSError(\"cannot read from timed out object\")\n        try:\n>           return self._sock.recv_into(b)\n                   ^^^^^^^^^^^^^^^^^^^^^^^\nE           ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host\n\n<user-profile>\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\socket.py:729: ConnectionResetError"
+      }
+    ]
+  },
+  "3.12.13": {
+    "raw_junit_path": ".local_artifacts\\uet-clean-install-20261129\\python312-tests.xml",
+    "raw_junit_sha256": "040a3bcc0c37461673b4c526adca7ddbda3acf6ff8722a59a24b5a7cd1b44b2a",
+    "totals": {
+      "tests": 3540,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 7,
+      "passed": 3533
+    },
+    "suite_attributes": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "7",
+        "tests": "3540",
+        "time": "58.432",
+        "timestamp": "2026-11-29T15:22:58.207730+07:00"
+      }
+    ],
+    "skips": [
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[20-en]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[20-vi]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[24-en]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[24-vi]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[28-en]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_ingestion_performance::test_real_ocr_small_print_keeps_character_error_below_two_percent[28-vi]",
+        "kind": "skipped",
+        "message": "pinned local OCR assets and Windows Arial are required"
+      },
+      {
+        "test": "tests.test_uet_frontend_build::test_symlink_cannot_redirect_build_outside_checkout",
+        "kind": "skipped",
+        "message": "Symlink creation unavailable for this local Windows account"
+      }
+    ],
+    "failures": []
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "kind": "isolated_installed_source_verification",
+  "source_commit": "e8b62cf7eecfed2e8859814ead4477fd2f744b11",
+  "started_utc": "2026-11-29T08:08:25.612715+00:00",
+  "status": "FAILED",
+  "provider_requests": 0,
+  "question_requests": 0,
+  "heldout_queries": 0,
+  "dependency_network_allowed": false,
+  "model_downloads_allowed": false,
+  "source_has_git_metadata": false,
+  "tests_include_owner_untracked_file": false,
+  "commands": [
+    {
+      "name": "dependency-check",
+      "command": [
+        "uv",
+        "pip",
+        "check",
+        "--python",
+        "<workspace>\\.local_artifacts\\uet-clean-install-20261129\\source\\.venv\\Scripts\\python.exe"
+      ],
+      "deadline_seconds": 120,
+      "started_utc": "2026-11-29T08:08:25.612729+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 2.411730699997861,
+      "logs_sha256": {
+        "dependency-check.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dependency-check.stderr.txt": "5f5ec5eff24e66e4488c9d0003bb0a37a3c737a087904937c7d4a69bf834b770"
+      }
+    },
+    {
+      "name": "imports",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "<retained probe.py>"
+      ],
+      "deadline_seconds": 120,
+      "started_utc": "2026-11-29T08:08:28.039282+00:00",
+      "timeout": true,
+      "exit_code": 1,
+      "elapsed_seconds": 120.0102353000002,
+      "logs_sha256": {
+        "imports.stdout.txt": "2cc13a31629f3e18d46ad69aa55cbae7a69d961c4b42de18eebea20e3630cf51",
+        "imports.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "setup-help",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "scripts.operations.setup_encoder",
+        "--help"
+      ],
+      "deadline_seconds": 60,
+      "started_utc": "2026-11-29T08:10:28.059743+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 0.25921939999898314,
+      "logs_sha256": {
+        "setup-help.stdout.txt": "e70903f47ed34610e9884cd52bab8d569e8fb32d2a153c4c2052f6cc6cc817da",
+        "setup-help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "private-help",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "scripts.operations.serve_uet",
+        "--help"
+      ],
+      "deadline_seconds": 60,
+      "started_utc": "2026-11-29T08:10:28.332899+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 0.48069960000066203,
+      "logs_sha256": {
+        "private-help.stdout.txt": "ca2e1e34a5b5449da4a37ea0b5e3af02c325b71ddc8b31ce52ba5cb073a865cd",
+        "private-help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "public-help",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "scripts.operations.serve_uet_public",
+        "--help"
+      ],
+      "deadline_seconds": 60,
+      "started_utc": "2026-11-29T08:10:28.825552+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 0.599432799997885,
+      "logs_sha256": {
+        "public-help.stdout.txt": "6f9249f17798b7e0f7d28460435b78f06b3c1488609d48a2dda0a2e57f7e435a",
+        "public-help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "offline-tests",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "--junitxml=<workspace>\\.local_artifacts\\uet-clean-install-20261129\\tests.xml",
+        "--basetemp=<workspace>\\.local_artifacts\\uet-clean-install-20261129\\pytest-temp"
+      ],
+      "deadline_seconds": 600,
+      "started_utc": "2026-11-29T08:10:29.440552+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 92.33554089999961,
+      "logs_sha256": {
+        "offline-tests.stdout.txt": "195b2b49659d0319b10a5da9bc29173d90f0861f37f549cb758963bf79af5b8b",
+        "offline-tests.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "completed_utc": "2026-11-29T08:12:01.802565+00:00",
+  "lock_unchanged": true
+}

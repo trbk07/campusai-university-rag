@@ -1,0 +1,38 @@
+{
+  "kind": "documented_powershell_syntax_only",
+  "guide": "docs/operations/local-install.md",
+  "guide_sha256": "a6288591494e2fb0209b507a891775e867f83725676d5ce27685732a7180ca62",
+  "blocks": [
+    {
+      "block": 1,
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "block": 2,
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "block": 3,
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "block": 4,
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "block": 5,
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "block": 6,
+      "status": "PASS",
+      "errors": []
+    }
+  ],
+  "executed": false
+}

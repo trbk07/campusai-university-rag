@@ -1,0 +1,26 @@
+{
+  "kind": "post_attempt_append_only_lock_audit",
+  "observed_utc": "2026-11-29T08:25:05.961153+00:00",
+  "status": "PASS",
+  "preselection_registry_sha256": "bd038fb3a0b5143937a628bd61d28bb64fdb3a9a5c2d3bca407633096095b4c9",
+  "current_registry_sha256": "c172b592b02d8e73f24f34cd86dd36f3340ed38bee89d4179353937ae0f465f5",
+  "old_registry_reconstructed_exactly": true,
+  "old_journals_checked": 122,
+  "old_journals_unchanged": true,
+  "new_question_digest": "1bdc1dc58f46d2b63426ad90e1bc9ec96bce9d58eb2595ee9cd32c88134136d8",
+  "new_lock_entry": {
+    "first_run": "evaluation/uet-provider-recovery-20261129/attempts.sqlite3",
+    "first_case": "case",
+    "first_turn": 1,
+    "attempt_records": 1,
+    "retained_attempt_journals": [
+      "evaluation/uet-provider-recovery-20261129/attempts.sqlite3"
+    ]
+  },
+  "new_journal_sha256": "c1a448a30451a494dc2380f3da4e15f1b603925eeb32dc340382d87a6b301ad1",
+  "distinct_locked_questions": 1415,
+  "eligible_preselected_buffer_turns_remaining": 7,
+  "stopped_dev40_resumed": false,
+  "questions_resent": 0,
+  "heldout_requests": 0
+}

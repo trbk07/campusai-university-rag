@@ -1,0 +1,164 @@
+{
+  "kind": "isolated_python312_locked_source_install_and_tests",
+  "source_commit": "e8b62cf7eecfed2e8859814ead4477fd2f744b11",
+  "snapshot_zip_sha256": "46f8afdb9a49ee30d043c362e101d42cc209d7b1a4efe0b59bde5b50b9ae0d6f",
+  "python": "3.12.13",
+  "reason": "Measured Python 3.14 full-OCR dependency incompatibility; use the already-installed Python 3.12 line matching the current Docker base. No source/dependency/model version change, paid service or additional generic application fix.",
+  "started_utc": "2026-11-29T08:19:07.929138+00:00",
+  "status": "PASS",
+  "source_has_git_metadata": false,
+  "clean_os": false,
+  "provider_credentials_removed": true,
+  "provider_requests": 0,
+  "question_requests": 0,
+  "model_downloads_allowed": false,
+  "commands": [
+    {
+      "name": "sync",
+      "command": [
+        "uv",
+        "sync",
+        "--frozen",
+        "--python",
+        "3.12",
+        "--extra",
+        "dev",
+        "--extra",
+        "feasibility",
+        "--extra",
+        "ocr",
+        "--extra",
+        "server"
+      ],
+      "deadline_seconds": 600,
+      "started_utc": "2026-11-29T08:19:07.929593+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 101.30283200000122,
+      "logs_sha256": {
+        "python312-sync.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "python312-sync.stderr.txt": "68b2f8103c7a95617317dcc912c40c61cabaefcf9b8a92bf2d54ca3047329969"
+      }
+    },
+    {
+      "name": "dependency-check",
+      "command": [
+        "uv",
+        "pip",
+        "check",
+        "--python",
+        "<workspace>\\.local_artifacts\\uet-clean-install-20261129\\source-py312\\.venv\\Scripts\\python.exe"
+      ],
+      "deadline_seconds": 90,
+      "started_utc": "2026-11-29T08:20:49.245681+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 1.2383344999980181,
+      "logs_sha256": {
+        "python312-dependency-check.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "python312-dependency-check.stderr.txt": "821c671058f5e64aa975b336dadecf2c3c201570ca71e6c18aca4d7c9cca9930"
+      }
+    },
+    {
+      "name": "imports",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "<retained probe.py>"
+      ],
+      "deadline_seconds": 300,
+      "started_utc": "2026-11-29T08:20:50.492858+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 122.72257549999995,
+      "logs_sha256": {
+        "python312-imports.stdout.txt": "8c3e3a4b44886f26081e925a52739b39d42dbe8abc389c99d677cd2a5255f676",
+        "python312-imports.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "setup-help",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "scripts.operations.setup_encoder",
+        "--help"
+      ],
+      "deadline_seconds": 60,
+      "started_utc": "2026-11-29T08:22:53.226183+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 0.25808169999800157,
+      "logs_sha256": {
+        "python312-setup-help.stdout.txt": "99f0646a5432a7b37537f62319bd6f11b83a3325066676e8fead3bce92aa8a1e",
+        "python312-setup-help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "private-help",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "scripts.operations.serve_uet",
+        "--help"
+      ],
+      "deadline_seconds": 60,
+      "started_utc": "2026-11-29T08:22:53.494206+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 0.48104869999951916,
+      "logs_sha256": {
+        "python312-private-help.stdout.txt": "e0a2ef00fa76ae5ab4b9730b2ba04b77222cf9426f6df1f79161dc3718ca9243",
+        "python312-private-help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "public-help",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "scripts.operations.serve_uet_public",
+        "--help"
+      ],
+      "deadline_seconds": 60,
+      "started_utc": "2026-11-29T08:22:53.986975+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5640082000027178,
+      "logs_sha256": {
+        "python312-public-help.stdout.txt": "cb4692283586a42e00354d3ffde35abf06749db0f086c50cae7c79a54c3da949",
+        "python312-public-help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "offline-tests",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "--junitxml=<workspace>\\.local_artifacts\\uet-clean-install-20261129\\python312-tests.xml",
+        "--basetemp=<workspace>\\.local_artifacts\\uet-clean-install-20261129\\pytest312-temp"
+      ],
+      "deadline_seconds": 600,
+      "started_utc": "2026-11-29T08:22:54.566560+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 62.80357129999902,
+      "logs_sha256": {
+        "python312-offline-tests.stdout.txt": "4249592119fef753aab3ebc516073e368048649bb8f6df7cf8b16657535edaf3",
+        "python312-offline-tests.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "completed_utc": "2026-11-29T08:23:57.384822+00:00",
+  "lock_unchanged": true
+}

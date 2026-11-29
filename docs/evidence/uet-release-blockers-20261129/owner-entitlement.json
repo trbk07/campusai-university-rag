@@ -1,0 +1,27 @@
+{
+  "kind": "owner_reported_existing_project_entitlement",
+  "recorded_utc": "2026-11-29T08:12:50.666292+00:00",
+  "source": "Owner reply in this conversation on 29 November 2026; not an independent authenticated dashboard/API observation.",
+  "project_display_name": "Default Gemini Project",
+  "model": "gemini-3.5-flash-lite",
+  "tier": "Free Tier",
+  "billing_set_up": false,
+  "verification_or_upgrade_request_seen": false,
+  "reported_limits": {
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500
+  },
+  "reported_displayed_usage": {
+    "rpm": "3/15",
+    "input_tpm": "4.93K/250K",
+    "rpd": "0/500"
+  },
+  "display_time_window": "Not supplied; do not infer synchronized counters or reset local accounting.",
+  "raw_owner_reply": "Gemini 3.5 Flash-Lite hi?n c? tr?ng th?i Free Tier v?i quota l?n h?n 0.\nProject: Default Gemini Project.\n- RPM: 15\n- TPM: 250.000\n- RPD: 500\nM?c s? d?ng hi?n th?: RPM 3/15, TPM 4.93K/250K, RPD 0/500.\nKh?ng th?y y?u c?u x?c minh ho?c n?ng c?p. Billing ch?a ???c thi?t l?p.",
+  "credential_shared": false,
+  "provider_reliability_proven": false,
+  "generation_requests_in_this_record": 0,
+  "quota_reset": false,
+  "decision": "Owner-reported Free Tier prerequisite is available. Permit one fresh preselected buffer functional browser diagnostic only after bank/index/question-lock/cooldown preflight and completion of the current offline process. No retries, model/key/project fallback, stopped-cohort continuation or held-out query."
+}

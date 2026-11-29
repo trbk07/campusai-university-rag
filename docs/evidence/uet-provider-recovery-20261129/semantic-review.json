@@ -1,0 +1,34 @@
+{
+  "kind": "same_agent_offline_source_review_of_one_fresh_functional_turn",
+  "reviewer_independent": false,
+  "model_judge_requests": 0,
+  "independent_accuracy_score": false,
+  "source_id": "uet-m-d-preselection",
+  "question_digest": "1bdc1dc58f46d2b63426ad90e1bc9ec96bce9d58eb2595ee9cd32c88134136d8",
+  "question": "UET năm 2026 có tổ chức sơ tuyển trước xét tuyển không?",
+  "delivered_answer": "Năm 2026, Trường Đại học Công nghệ không tổ chức sơ tuyển. [1]",
+  "required_fact": "Whether UET conducts a preliminary selection stage for 2026 undergraduate admissions.",
+  "verdict": "PASS for this single requested fact; not a cohort accuracy, completeness or stability gate.",
+  "reason": "The delivered negation matches the amended official 2026 source, section 5.1, physical page 7. No additional application requirements were requested. The only emitted citation supports the claim and matches year, document and physical page.",
+  "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+  "source_sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+  "source_physical_pages": 12,
+  "verified_physical_page": 7,
+  "heading": "5.1.",
+  "verified_source_quote": "Trường ĐHCN không tổ chức sơ tuyển;",
+  "citation_review": {
+    "emitted": 1,
+    "supported": 1,
+    "wrong_source_year_page": 0
+  },
+  "latency_seconds": {
+    "total": 69.4073610000014,
+    "routing_and_retrieval": 60.17494219999935,
+    "dense": 60.16526050000175,
+    "generation": 9.227977099999407,
+    "provider_transport": 9.202683399998932,
+    "validation": 0.0004936999976052903
+  },
+  "latency_interpretation": "Measured first-query dense stage, consistent with encoder initialization but not decomposed into import, page-cache and encoding costs. Existing production transport preloads before bind; no counterfactual latency claim. One slow success does not establish p50/p95 or the stability gate.",
+  "known_development_completeness_defects_resolved": false
+}
