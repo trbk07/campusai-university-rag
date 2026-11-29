@@ -1,0 +1,764 @@
+{
+  "kind": "uet_provider_feedback_source_ci_observation",
+  "observed_utc": "2026-11-29T07:20:50.601988+00:00",
+  "method": "Anonymous official GitHub REST API; exact source commit and job/step conclusions. No workflow restart.",
+  "run": {
+    "id": 46237265439,
+    "html_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46237265439",
+    "head_sha": "82341854072a9fd1e3c230b08db250aa46a691f0",
+    "head_branch": "main",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:16:53Z",
+    "updated_at": "2026-11-29T07:19:58Z",
+    "run_started_at": "2026-11-29T07:16:53Z"
+  },
+  "jobs": [
+    {
+      "id": 141265945268,
+      "name": "package",
+      "html_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46237265439/job/141265945268",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:16:56Z",
+      "completed_at": "2026-11-29T07:17:22Z",
+      "runner_name": "GitHub Actions 1000000839",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:57Z",
+          "completed_at": "2026-11-29T07:17:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:00Z",
+          "completed_at": "2026-11-29T07:17:07Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:07Z",
+          "completed_at": "2026-11-29T07:17:09Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:09Z",
+          "completed_at": "2026-11-29T07:17:12Z"
+        },
+        {
+          "name": "Build wheel and source distribution",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:12Z",
+          "completed_at": "2026-11-29T07:17:15Z"
+        },
+        {
+          "name": "Verify bundled web assets",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:15Z",
+          "completed_at": "2026-11-29T07:17:15Z"
+        },
+        {
+          "name": "Build immutable local source bundle",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:15Z",
+          "completed_at": "2026-11-29T07:17:16Z"
+        },
+        {
+          "name": "Build static frontend with an explicit nondeployed fixture origin",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:16Z",
+          "completed_at": "2026-11-29T07:17:16Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:16Z",
+          "completed_at": "2026-11-29T07:17:18Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:18Z",
+          "completed_at": "2026-11-29T07:17:18Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 17,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:18Z",
+          "completed_at": "2026-11-29T07:17:19Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:19Z",
+          "completed_at": "2026-11-29T07:17:19Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:19Z",
+          "completed_at": "2026-11-29T07:17:19Z"
+        }
+      ]
+    },
+    {
+      "id": 141265945450,
+      "name": "Tests (ubuntu-24.04, Python 3.12)",
+      "html_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46237265439/job/141265945450",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:16:56Z",
+      "completed_at": "2026-11-29T07:17:55Z",
+      "runner_name": "GitHub Actions 1000000840",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:56Z",
+          "completed_at": "2026-11-29T07:16:58Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:58Z",
+          "completed_at": "2026-11-29T07:17:01Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:01Z",
+          "completed_at": "2026-11-29T07:17:01Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:01Z",
+          "completed_at": "2026-11-29T07:17:01Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:01Z",
+          "completed_at": "2026-11-29T07:17:04Z"
+        },
+        {
+          "name": "Install frozen test dependencies",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:04Z",
+          "completed_at": "2026-11-29T07:17:06Z"
+        },
+        {
+          "name": "Scan tracked files for credentials",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:06Z",
+          "completed_at": "2026-11-29T07:17:08Z"
+        },
+        {
+          "name": "Run offline tests",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:08Z",
+          "completed_at": "2026-11-29T07:17:51Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:51Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        }
+      ]
+    },
+    {
+      "id": 141265945465,
+      "name": "container",
+      "html_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46237265439/job/141265945465",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:16:56Z",
+      "completed_at": "2026-11-29T07:19:57Z",
+      "runner_name": "GitHub Actions 1000000841",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:57Z",
+          "completed_at": "2026-11-29T07:17:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:00Z",
+          "completed_at": "2026-11-29T07:17:06Z"
+        },
+        {
+          "name": "Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:06Z",
+          "completed_at": "2026-11-29T07:17:12Z"
+        },
+        {
+          "name": "Build CPU image (no keys, PDFs or model weights)",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:12Z",
+          "completed_at": "2026-11-29T07:19:34Z"
+        },
+        {
+          "name": "Smoke test image entrypoint",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:34Z",
+          "completed_at": "2026-11-29T07:19:36Z"
+        },
+        {
+          "name": "Verify CPU encoder and OCR imports",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:36Z",
+          "completed_at": "2026-11-29T07:19:48Z"
+        },
+        {
+          "name": "Verify bounded public server entrypoint",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:48Z",
+          "completed_at": "2026-11-29T07:19:49Z"
+        },
+        {
+          "name": "Check private deployment configuration",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:49Z",
+          "completed_at": "2026-11-29T07:19:50Z"
+        },
+        {
+          "name": "Validate public candidate configuration (fixture values, no deployment)",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:50Z",
+          "completed_at": "2026-11-29T07:19:50Z"
+        },
+        {
+          "name": "Verify read-only UET serving code in the image",
+          "number": 10,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:50Z",
+          "completed_at": "2026-11-29T07:19:51Z"
+        },
+        {
+          "name": "Post Build CPU image (no keys, PDFs or model weights)",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:51Z",
+          "completed_at": "2026-11-29T07:19:53Z"
+        },
+        {
+          "name": "Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:53Z",
+          "completed_at": "2026-11-29T07:19:54Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 20,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:54Z",
+          "completed_at": "2026-11-29T07:19:54Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 21,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:54Z",
+          "completed_at": "2026-11-29T07:19:54Z"
+        }
+      ]
+    },
+    {
+      "id": 141265945480,
+      "name": "Tests (ubuntu-24.04, Python 3.11)",
+      "html_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46237265439/job/141265945480",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:16:56Z",
+      "completed_at": "2026-11-29T07:17:57Z",
+      "runner_name": "GitHub Actions 1000000842",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:57Z",
+          "completed_at": "2026-11-29T07:16:58Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:58Z",
+          "completed_at": "2026-11-29T07:17:01Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:01Z",
+          "completed_at": "2026-11-29T07:17:01Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:01Z",
+          "completed_at": "2026-11-29T07:17:02Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:02Z",
+          "completed_at": "2026-11-29T07:17:05Z"
+        },
+        {
+          "name": "Install frozen test dependencies",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:05Z",
+          "completed_at": "2026-11-29T07:17:07Z"
+        },
+        {
+          "name": "Scan tracked files for credentials",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:07Z",
+          "completed_at": "2026-11-29T07:17:09Z"
+        },
+        {
+          "name": "Run offline tests",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:09Z",
+          "completed_at": "2026-11-29T07:17:51Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:51Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:53Z",
+          "completed_at": "2026-11-29T07:17:53Z"
+        }
+      ]
+    },
+    {
+      "id": 141265945485,
+      "name": "Tests (ubuntu-24.04, Python 3.14)",
+      "html_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46237265439/job/141265945485",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:16:55Z",
+      "completed_at": "2026-11-29T07:17:52Z",
+      "runner_name": "GitHub Actions 1000000843",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:56Z",
+          "completed_at": "2026-11-29T07:16:58Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:58Z",
+          "completed_at": "2026-11-29T07:17:05Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:05Z",
+          "completed_at": "2026-11-29T07:17:06Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:06Z",
+          "completed_at": "2026-11-29T07:17:11Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:11Z",
+          "completed_at": "2026-11-29T07:17:13Z"
+        },
+        {
+          "name": "Install frozen test dependencies",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:13Z",
+          "completed_at": "2026-11-29T07:17:17Z"
+        },
+        {
+          "name": "Scan tracked files for credentials",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:17Z",
+          "completed_at": "2026-11-29T07:17:19Z"
+        },
+        {
+          "name": "Run offline tests",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:19Z",
+          "completed_at": "2026-11-29T07:17:49Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:49Z",
+          "completed_at": "2026-11-29T07:17:50Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:50Z",
+          "completed_at": "2026-11-29T07:17:50Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:50Z",
+          "completed_at": "2026-11-29T07:17:50Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:50Z",
+          "completed_at": "2026-11-29T07:17:50Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:50Z",
+          "completed_at": "2026-11-29T07:17:50Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:50Z",
+          "completed_at": "2026-11-29T07:17:51Z"
+        }
+      ]
+    },
+    {
+      "id": 141265945524,
+      "name": "Tests (windows-2025, Python 3.14)",
+      "html_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46237265439/job/141265945524",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T07:16:55Z",
+      "completed_at": "2026-11-29T07:19:05Z",
+      "runner_name": "GitHub Actions 1000000844",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:56Z",
+          "completed_at": "2026-11-29T07:16:58Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:16:58Z",
+          "completed_at": "2026-11-29T07:17:08Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:08Z",
+          "completed_at": "2026-11-29T07:17:08Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:08Z",
+          "completed_at": "2026-11-29T07:17:13Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:13Z",
+          "completed_at": "2026-11-29T07:17:17Z"
+        },
+        {
+          "name": "Install frozen test dependencies",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:17Z",
+          "completed_at": "2026-11-29T07:17:20Z"
+        },
+        {
+          "name": "Scan tracked files for credentials",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:20Z",
+          "completed_at": "2026-11-29T07:17:23Z"
+        },
+        {
+          "name": "Run offline tests",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:17:23Z",
+          "completed_at": "2026-11-29T07:18:59Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:18:59Z",
+          "completed_at": "2026-11-29T07:19:01Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:01Z",
+          "completed_at": "2026-11-29T07:19:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:01Z",
+          "completed_at": "2026-11-29T07:19:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:01Z",
+          "completed_at": "2026-11-29T07:19:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:01Z",
+          "completed_at": "2026-11-29T07:19:03Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T07:19:03Z",
+          "completed_at": "2026-11-29T07:19:03Z"
+        }
+      ]
+    }
+  ],
+  "scope": "Four Linux/Windows test-matrix jobs, package and CPU container/public Compose fixtures. Not actual-index hosted inference or final quality acceptance.",
+  "per_case_artifacts_downloaded": false,
+  "limits": "Relies on actual job/step conclusions and retained local JUnit; does not claim independently downloaded per-case CI artifacts."
+}

@@ -56,5 +56,8 @@
   },
   "unchanged_native_results": "Stopped dev40 remains20 complete of28 collected,5 provider failures,1 validation failure,2 incomplete,12 NOT_RUN. No new answer-accuracy measurement or prediction pooling.",
   "limitations": "Provider stability/entitlement and raw upstream wire status/body remain unverified. Historical normalized overload tags are verified. Two generation completeness gaps and intermittent Windows socket-reset root cause remain open. No public HTTPS inference deployment or final candidate gate.",
-  "ci_status": "PENDING_FOR_THIS_SOURCE"
+  "ci_status": "PASS_ALL_SIX_SOURCE_JOBS",
+  "source_commit": "82341854072a9fd1e3c230b08db250aa46a691f0",
+  "ci_receipt": "ci.json",
+  "cleanup_receipt": "cleanup.json"
 }

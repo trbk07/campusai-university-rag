@@ -1,0 +1,35 @@
+{
+    "retained_evidence":  "Both videos and all compact screenshots/traces/JUnit/source/metadata remain retained; no runtime/credentials/question locks changed.",
+    "observed_utc":  "2026-11-29T07:17:57.7992701Z",
+    "temporary_targets":  [
+                              {
+                                  "status":  "retained_access_denied",
+                                  "target":  "D:\\Project\\.local_artifacts\\pytest-provider-feedback-full-20261129",
+                                  "note":  "Prior exact-target removal and ACL inspection were denied; no ACL modification attempted."
+                              },
+                              {
+                                  "status":  "retained_access_denied",
+                                  "exception":  "UnauthorizedAccessException",
+                                  "target":  "D:\\Project\\.local_artifacts\\pytest-provider-feedback-green-20261129"
+                              },
+                              {
+                                  "status":  "retained_access_denied",
+                                  "exception":  "UnauthorizedAccessException",
+                                  "target":  "D:\\Project\\.local_artifacts\\pytest-provider-feedback-red-20261129"
+                              },
+                              {
+                                  "status":  "retained_access_denied",
+                                  "exception":  "UnauthorizedAccessException",
+                                  "target":  "D:\\Project\\.local_artifacts\\pytest-provider-feedback-red2-20261129"
+                              },
+                              {
+                                  "target":  "D:\\Project\\.local_artifacts\\uet-provider-feedback-20261129\\browser-profile",
+                                  "status":  "removed"
+                              },
+                              {
+                                  "target":  "D:\\Project\\.local_artifacts\\uet-provider-feedback-20261129-r2\\browser-profile",
+                                  "status":  "removed"
+                              }
+                          ],
+    "kind":  "uet_provider_feedback_phase_cleanup"
+}

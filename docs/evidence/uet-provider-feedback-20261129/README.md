@@ -27,6 +27,10 @@ Actual Chrome passes **47/47** controlled checks. Overload and timeout retain HT
 - [Intermediate results](uet-provider-feedback-20261129/results.json) and [recording metadata](uet-provider-feedback-20261129/recording.json).
 - [Candidate receipt and source hashes](receipt.json).
 
+## Canonical source CI
+
+Source commit `82341854072a9fd1e3c230b08db250aa46a691f0` is pushed to canonical origin. Exact run `46237265439` completed Success on its first attempt, with all six jobs passing: four Linux/Windows test-matrix jobs, package and CPU container/public Compose fixtures. [Run and step receipt](ci.json). Per-case CI artifacts were not independently downloaded. This is not actual-index hosted inference, provider recovery or final answer acceptance. The documentation-only receipt follow-up has separate automatic CI; these claims apply to the tested source commit.
+
 ## Reproduction and recordings
 
 ```powershell
@@ -37,5 +41,7 @@ Actual Chrome passes **47/47** controlled checks. Overload and timeout retain HT
 The browser harness uses controlled encoder/provider fixtures and never sends evaluation questions to a provider. To inspect historical causes offline, read the five saved rows' `timings.stage_calls` in `benchmarks/uet/results/native-dev40-20261129/partial28-summary.json`; their source bindings and exact leaf hashes are in the taxonomy audit. Do not rerun inference or reset quota to reproduce this diagnosis.
 
 Both videos remain local and Git-ignored pending review. Each is approximately 15.4 seconds at 5 fps with six-second holds for each new error state; neither is an inference demo. Final review path: `D:\Project\.local_artifacts\uet-provider-feedback-20261129-r2\videos\web-session.mp4`. Intermediate capture: the same path without `-r2`. Keep original screenshots/trace/hashes after eventual authorized video cleanup. Native dev r1-r5 were already reviewed; do not ask the owner to review those again.
+
+Phase cleanup removed both temporary Chrome profiles after evidence/video binding checks. Four phase pytest directories could not be removed because Windows denied exact-target deletion; one ACL read was also denied. No ACLs were modified. They remain local and Git-ignored; no required evidence was deleted. [Cleanup receipt](cleanup.json).
 
 Remaining gates: provider reliability/entitlement, two generation completeness gaps, final freeze/held-out evaluation, eligible free hosting and external HTTPS inference. Keep status **NOT DONE**.
