@@ -38,11 +38,14 @@ def test_uet_http_serves_citations_and_exposes_no_upload_route():
 
     assert request("GET", "/ready")[1]["snapshot"] == "test-uet"
     assert request("GET", "/ready")[1]["years"] == [2026]
+    assert request("GET", "/ready")[1]["coverage"] == {"2026": ["tuition"]}
+    assert request("GET", "/ready")[1]["latest_official_year"] == 2026
     assert b"/uet-assets/admissions.js" in request("GET", "/", decode=False)[1]
     assert request("GET", "/uet-assets/admissions.js", decode=False)[0] == 200
     assert request("GET", "/uet-assets/admissions.css", decode=False)[0] == 200
     status, body = request("POST", "/api/query", {"question": "Học phí CN1 2026"})
     assert status == 200 and body["status"] == "answered" and body["citations"][0]["page"] == 10
+    assert body["citations"][0]["admission_year"] == 2026
     assert request("POST", "/api/query", {"question": "Học phí", "admission_year": True})[0] == 400
     assert request("POST", "/api/documents/upload")[0] == 404
     assert request("GET", "/metrics")[0] == 404

@@ -30,7 +30,9 @@ uv run --no-sync python -m scripts.operations.serve_uet data/uet/index-pilot-met
 
 Open the loopback URL printed by the command to use the Vietnamese admissions interface. The frontend loads available years from `GET /ready` and submits `question` and optional `admission_year` to `POST /api/query`. Source links use the official host and physical PDF page when available. The adapter also serves `GET /health`, bounds request size and concurrent queries, and maps provider failures to public error codes. Requests to legacy document and metrics routes return 404.
 
-Offline WSGI tests exercised HTML and asset delivery, year metadata, the citation response, request validation and the route allowlist with a test provider. JavaScript syntax was checked with Node.js. Browser behavior, live provider relevance and deployment controls still need verification.
+Offline WSGI tests exercised HTML and asset delivery, year metadata, the citation response, request validation and the route allowlist with a test provider. JavaScript syntax was checked with Node.js. Live provider relevance and deployment controls still need verification.
+
+The 29 November controlled browser check passed 28 UI/transport checks with the actual UET assets and WSGI adapter, including responsive widths, drawer focus, copy/reset, XSS escaping, source metadata, error states and abort. This fixture run made no inference requests. The backend now reports topic coverage and index build time and returns citation title/year metadata. [Evidence and limitations](UET_FINAL_REPORT.md#browser-and-ci-evidence)
 
 ## Private container
 

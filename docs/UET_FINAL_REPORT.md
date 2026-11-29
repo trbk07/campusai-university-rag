@@ -9,9 +9,9 @@ Status on 29 November 2026: **LOCAL_MVP — acceptance incomplete; no public inf
 | Native answer quality | Current service selects source excerpts using a structured provider response; complete answer generation, source semantics and short conversation still need acceptance evidence | NOT VERIFIED |
 | Final benchmark | Planned 80 development / 40 held-out turns and fact-level separation are not yet frozen | NOT RUN; no final accuracy score |
 | Read-only backend | Dedicated UET WSGI app, bounded body/concurrency, source-derived citations, legacy mutation/metrics routes absent | Offline tests PASS; public rate/daily-budget and isolation gates incomplete |
-| Responsive UI | Vietnamese shell uses the specified primary palette and layout; browser comparison, drawer accessibility, answer copying, history and source-card metadata remain incomplete | NOT VERIFIED |
-| QA | Full offline suite on the audited working tree: 3,392 passed in 70.49 seconds; later table extraction regression checked separately | PASS for that test scope |
-| Docker / CI | CI workflow includes packaging, assets and container checks; local Docker executable unavailable | Local image launch NOT VERIFIED; current remote CI still to verify |
+| Responsive UI | Actual browser fixture check: 28/28 checks at 1440/800/390/360px, drawer focus/Escape/backdrop, long text/XSS escaping, source cards, copy/reset, 429/503 and abort | Fixture checks PASS; real inference and short history still incomplete |
+| QA | Full offline suite after UI/metadata changes: 3,393 passed in 67.26 seconds; JavaScript syntax, secret scan and diff whitespace checks passed | PASS for that test scope |
+| Docker / CI | Commit `52cfe466`: all CI jobs passed, including four OS/Python test jobs, packaging, CPU Docker build/imports and read-only fixture smoke | CI PASS for that commit; real-index deployment NOT VERIFIED |
 | Hosting | Owner confirmed no existing account/host; Vercel integration suggested but not connected; no authorised backend tenancy available | BLOCKED_HOSTING |
 | Public HTTPS inference, external browser smoke, demo video | No deployed endpoint or corresponding evidence | NOT RUN |
 
@@ -19,7 +19,17 @@ Status on 29 November 2026: **LOCAL_MVP — acceptance incomplete; no public inf
 
 The corpus fingerprint is `fb0ec46ef7abe7fe8fadc1c9c49202aa2effdeb61023c0ccf2e3bc09ba46dca3`. BGE-M3 revision is `5617a9f61b028005a4858fdac845db406aefb181`. Pages 2-3 of the official admissions PDF were visually reviewed for all 12 added table rows. Conversion/bonus scales and certificate limitations remain attached to each row. [Data report](UET_DATA.md) · [Diagnostic protocol and receipts](../benchmarks/uet/README.md)
 
-All measurements in this update were offline. No evaluation question was resent to a provider, no held-out answers were inspected, no question lock or quota state was reset, and no score combines predictions from different candidates. Browser video was not produced because no browser evaluation ran. Historical evaluation artifacts remain preserved.
+All measurements in this update used offline data or controlled UI fixtures. No evaluation question was resent to a provider, no held-out answers were inspected, no question lock or quota state was reset, and no score combines predictions from different candidates. Historical evaluation artifacts remain preserved.
+
+## Browser and CI evidence
+
+The UET browser check uses the actual HTML/CSS/JavaScript and WSGI adapter with an explicitly labelled fixture encoder and provider. It makes zero provider calls and cannot establish admissions accuracy or live availability. Its 28 checks passed in installed Chrome after the first packaged Chromium attempt failed during startup. A launcher fix resolves the output/profile path before launching. Both attempts' compact results remain local; only the successful run is reported as PASS.
+
+The welcome view was inspected at 1440x900 against the design layout; a long answer/source view was inspected at 390x844. No horizontal overflow was observed at 360, 390 or 800px. The source date shown is the index build date, explicitly labelled; it does not claim a source publication or synchronization date. Source publication dates remain a corpus metadata gap. UI fixture screenshots must not replace a real inference demo in README.
+
+[Browser results and HTTP trace](evidence/uet-ui-20261129/results.json) · [Desktop welcome](evidence/uet-ui-20261129/desktop-welcome.png) · [Mobile answer fixture](evidence/uet-ui-20261129/mobile-answer-fixture.png) · [Recording metadata](evidence/uet-ui-20261129/recording.json) · [CI run for 52cfe466](https://github.com/trbk07/campusai-university-rag/actions/runs/46212847711)
+
+Actual browser video is local at `.local_artifacts/uet-ui-20261129-r2/videos/web-session.mp4`, excluded from Git. Owner review is pending; do not delete it before explicit confirmation. Reproduce with `python -m scripts.evaluation.check_uet_ui --browser <Chrome executable> --output <new local artifact directory>`.
 
 ## Hosting preflight
 

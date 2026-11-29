@@ -29,8 +29,9 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
         route = (environ.get("REQUEST_METHOD"), environ.get("PATH_INFO"))
         request_id = uuid4().hex
 
-        def respond(body, status=200):
-            return _json_response({**body, "request_id": request_id}, start_response, status)
+        def respond(body, status=200, retry_after=None):
+            headers = [("Retry-After", str(retry_after))] if retry_after else []
+            return _json_response({**body, "request_id": request_id}, start_response, status, extra=headers)
 
         if route[0] == "GET" and route[1] in assets:
             path, content_type = assets[route[1]]
@@ -39,7 +40,12 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
             return respond({"status": "ok"})
         if route == ("GET", "/ready"):
             return respond({"status": "ready", "snapshot": snapshot, "years": sorted(years, reverse=True),
-                            "provisional_years": sorted(years - official_years)})
+                            "provisional_years": sorted(years - official_years),
+                            "latest_official_year": max(official_years, default=None),
+                            "index_built_at": dense.manifest.get("created_at"),
+                            "coverage": {str(year): sorted({row["metadata"].get("topic")
+                                for row in dense.items if row["metadata"]["admission_year"] == year
+                                and row["metadata"].get("topic")}) for year in sorted(years)}})
         if route != ("POST", "/api/query"):
             return respond({"error": "not_found"}, 404)
         origin = environ.get("HTTP_ORIGIN")
@@ -62,12 +68,12 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
                 or (year is not None and (type(year) is not int or not 2000 <= year <= 2099))):
             return respond({"error": "invalid_request"}, 400)
         if not slots.acquire(blocking=False):
-            return respond({"error": "busy"}, 429)
+            return respond({"error": "busy"}, 429, retry_after=1)
         try:
             answer = answer_uet(question.strip(), bm25, dense, llm, selected_year=year)
             return respond({**answer, "snapshot": snapshot})
         except LLMRateLimitError:
-            return respond({"error": "provider_rate_limit"}, 429)
+            return respond({"error": "provider_rate_limit"}, 429, retry_after=60)
         except LLMError:
             return respond({"error": "provider_unavailable"}, 503)
         finally:

@@ -9,7 +9,9 @@
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar" id="sidebar">
+  <button class="backdrop" id="backdrop" type="button" aria-label="Đóng menu" hidden></button>
+  <aside class="sidebar" id="sidebar" aria-label="Điều hướng tuyển sinh">
+    <button class="close-menu" id="close-menu" type="button" aria-label="Đóng menu">Đóng menu</button>
     <div><div class="brand">CampusAI</div><div class="brand-sub">UET Admissions</div></div>
     <button class="new" id="new-chat" type="button">＋ Cuộc trò chuyện mới</button>
     <nav class="nav" aria-label="Chủ đề tuyển sinh">
@@ -20,7 +22,7 @@
       <button type="button" data-question="Cần nộp minh chứng gì khi nhập học?">Hồ sơ nhập học</button>
       <a href="https://tuyensinh.uet.vnu.edu.vn/">Cổng tuyển sinh UET ↗</a>
     </nav>
-    <footer><strong>Dự án sinh viên độc lập</strong>Thông tin dùng để tham khảo.</footer>
+    <footer><strong>Dự án sinh viên độc lập</strong>Không phải cổng tuyển sinh chính thức của UET.<p id="coverage">Đang đọc thông tin nguồn…</p></footer>
   </aside>
   <main class="main">
     <header class="top">
@@ -44,10 +46,12 @@
     </section>
     <div class="bottom">
       <form class="composer" id="composer">
-        <input id="question" aria-label="Câu hỏi tuyển sinh" maxlength="1500" placeholder="Hỏi về tuyển sinh UET..." required>
+        <textarea id="question" aria-label="Câu hỏi tuyển sinh" maxlength="1500" rows="1" placeholder="Hỏi về tuyển sinh UET..." required></textarea>
+        <button class="stop" id="stop" type="button" hidden>Dừng chờ</button>
         <button class="send" id="send" type="submit" aria-label="Gửi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
       </form>
-      <div class="fine">Hãy kiểm tra thông báo tuyển sinh chính thức trước khi đăng ký.</div>
+      <p id="service-status" class="service-status" role="status"></p>
+      <div class="fine">Câu hỏi được gửi đến nhà cung cấp AI. Không nhập CCCD, số điện thoại hoặc hồ sơ cá nhân. Hãy kiểm tra thông báo chính thức trước khi đăng ký.</div>
     </div>
   </main>
 </div>

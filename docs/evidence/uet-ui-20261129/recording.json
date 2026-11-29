@@ -1,0 +1,82 @@
+{
+  "started_utc": "2026-11-29T01:57:28.007744+00:00",
+  "ended_utc": "2026-11-29T01:57:30.356878+00:00",
+  "browser_target": {
+    "id": "176EB1F394AD9D14F6F972EA6F88C1EC",
+    "url": "http://127.0.0.1:63644/"
+  },
+  "actual_browser_viewport": true,
+  "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+  "path": "web-session.mp4",
+  "fps": 5,
+  "frames": [
+    {
+      "capture_seconds": 0.05043579999983194,
+      "jpeg_sha256": "a473a49a208c45cb063415585013bc9c7de3a1cb75812fff73d00b00a49a785c",
+      "encoded_frames": 1
+    },
+    {
+      "capture_seconds": 0.23897660000011456,
+      "jpeg_sha256": "a473a49a208c45cb063415585013bc9c7de3a1cb75812fff73d00b00a49a785c",
+      "encoded_frames": 2
+    },
+    {
+      "capture_seconds": 0.4792026000000078,
+      "jpeg_sha256": "f478796b74042b80e7cd0fb1ec8230b937a7768ab36c40b23ef3053753677fdd",
+      "encoded_frames": 3
+    },
+    {
+      "capture_seconds": 0.6585017000002154,
+      "jpeg_sha256": "f478796b74042b80e7cd0fb1ec8230b937a7768ab36c40b23ef3053753677fdd",
+      "encoded_frames": 4
+    },
+    {
+      "capture_seconds": 0.8534595000000991,
+      "jpeg_sha256": "4d43fda500c232005e24558c68095e76bb4d08dbed960194fac4e0168a5c875f",
+      "encoded_frames": 5
+    },
+    {
+      "capture_seconds": 1.0594584000000395,
+      "jpeg_sha256": "66679d1f671f5322dacb40ff07d311f3cac56bd71e8d240f616ab166f98cd673",
+      "encoded_frames": 6
+    },
+    {
+      "capture_seconds": 1.239134699999795,
+      "jpeg_sha256": "6ddbdd5ada84c95bec4946a067c0938f9aa52d8e36b5ab88451faf5bd09b0cd9",
+      "encoded_frames": 7
+    },
+    {
+      "capture_seconds": 1.478505099999893,
+      "jpeg_sha256": "3ba4c190720b0ad53ae14262959df0bb3028db2524450ae5ab1bba9c5c2d4a12",
+      "encoded_frames": 8
+    },
+    {
+      "capture_seconds": 1.6418898000001718,
+      "jpeg_sha256": "3ba4c190720b0ad53ae14262959df0bb3028db2524450ae5ab1bba9c5c2d4a12",
+      "encoded_frames": 9
+    },
+    {
+      "capture_seconds": 1.8558140000000094,
+      "jpeg_sha256": "1912d872e4cd14cffb987bf094194c6ed3593635f1834d7794b8f423045961aa",
+      "encoded_frames": 10
+    },
+    {
+      "capture_seconds": 2.077378899999985,
+      "jpeg_sha256": "f41f7319de8f5a91d16761846a08d195e51026eb1c7f10f72c962633e2bb7746",
+      "encoded_frames": 11
+    },
+    {
+      "capture_seconds": 2.2371250000001055,
+      "jpeg_sha256": "f41f7319de8f5a91d16761846a08d195e51026eb1c7f10f72c962633e2bb7746",
+      "encoded_frames": 12
+    }
+  ],
+  "error": null,
+  "encoded_frames": 12,
+  "elapsed_seconds": 2.31075009999995,
+  "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+  "bytes": 416870,
+  "sha256": "e5832921f3df0dacf25900403ab5ee68e276c32290ad26a73d9a1183f8ec2f16",
+  "decoded_frames": 12,
+  "sampled_fps": 5.193118892432487
+}

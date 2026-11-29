@@ -58,6 +58,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None):
         row = by_id[identifier]
         metadata = row["metadata"]
         citations.append({
+            "title": " / ".join(row.get("heading_path", [])) or "Thông báo tuyển sinh UET",
+            "admission_year": metadata["admission_year"],
             "url": metadata["canonical_url"],
             "attachment_url": metadata.get("attachment_url"),
             "page": row.get("page"),
