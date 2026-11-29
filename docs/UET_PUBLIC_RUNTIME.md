@@ -42,6 +42,26 @@ Remaining gates: authenticated owner hosting; current provider entitlement/relia
 
 ## Safe provider feedback follow-up - 29 November 2026
 
+For the subsequent complete-site hosting request and current allocation blockers, see the [hosting follow-up](#complete-public-site-follow-up---29-november-2026). The earlier runtime and fixture measurements remain unchanged.
+
 The UET adapter preserves legacy HTTP/error values and adds only the existing classifier's allowlisted `error_code` and optional positive `retry_after_seconds`. An actual provider/circuit retry hint reaches `Retry-After`; rate limiting retains the prior 60-second fallback only without a valid hint. Quota/circuit state is never reset; failed admitted requests are still charged. Error messages, URLs, credentials, raw bodies and internal traces remain private.
 
 Vietnamese UI distinguishes overload and provider timeout, preserves source-validation 502/quota 429/generic 503 states and never automatically resends a failure. This is post-dev generic fix 1/2; no generation, schema, validator, retrieval, corpus, model or dependency change. No new inference score, public deployment or provider-recovery claim follows. 49 focused tests, 47 actual-Chrome fixture checks and 3,544 full offline passes/1 Windows symlink skip support this limited scope. Earlier production/static measurements above remain historical. [Follow-up evidence and limitations](evidence/uet-provider-feedback-20261129/README.md).
+
+## Complete public site follow-up - 29 November 2026
+
+The owner requests a complete public admissions chatbot comparable in use to SEAS, with actual inference and no newly paid infrastructure. A static preview or registered origin does not meet that request. The existing UI, fixed provider, pinned BGE-M3 and durable state requirements remain the deployment target.
+
+One Sites project was registered during the initial frontend investigation. Its retained native state is private (`custom`), with zero saved versions and `current_live_url: null`. No source was pushed, archive saved or version deployed. The identity is preserved in the local ignored manifest and the [sanitized receipt](evidence/uet-release-blockers-20261129/hosting-followup.json); reuse it if appropriate instead of creating another project. There is no public website URL to deliver from this registration.
+
+| Option | Verified boundary | Deployment decision |
+| --- | --- | --- |
+| Sites | The installed workflow supports static UI and Workers with 128 MB per isolate. | Frontend capability exists; the unchanged Python/Torch/BGE-M3 backend cannot run there. No inactive preview published. |
+| Vercel Hobby | [Official plan](https://vercel.com/docs/plans/hobby) permits free personal noncommercial hosting; the integration is not connected. | No authenticated deployment. Existing Vercel configuration retained; no Pro trial or duplicate suggestion. |
+| Render Free | [Compute plans](https://render.com/docs/compute-plans) list 512 MB memory. | Does not fit the current measured process; no service or paid upgrade. |
+| Hugging Face Spaces | [Spaces documentation](https://huggingface.co/docs/hub/en/spaces-overview) now requires a paid plan to create ordinary Gradio/Docker compute Spaces, even though CPU Basic has no hourly charge. Static Spaces remain free. | Do not promise an unconditionally free Docker deployment or activate a paid plan. The limited ZeroGPU exception is not the current service. |
+| OCI Always Free A1 | [Official resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) list a 2 OCPU/12 GB monthly equivalent, subject to allocation. [Signup](https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm) can require owner email/phone/card verification and a temporary verification hold. | Candidate only: no allocated VM, authenticated access, exact-stack ARM validation or deployed persistence/ingress evidence. No trial compute provisioned. |
+
+These observations reuse this follow-up's completed official-policy checks; terms and availability are not perpetual guarantees. Process checks found no Vercel/Hugging Face token or Vercel/HF/OCI/Docker executable. This describes current tool access, not all accounts the owner might have elsewhere. No eligible backend allocation is accessible through the environment.
+
+Two independent prerequisites remain. The owner must complete any required hosting-account verification and connect an actually allocated, eligible free backend. Separately, qualification readiness is NOT MET (2/7 complete responses); retrieval variants, generic trials and fresh buffer are exhausted. Additional quality work needs an explicitly bounded owner-approved revision of budget/protocol, with existing locks preserved. The latest website request does not waive quality/security gates. No model substitution, notebook server, personal tunnel, provider call, quota reset, payment or account upgrade was used. Overall status remains `LOCAL_MVP` / `BLOCKED_HOSTING`, not DONE.

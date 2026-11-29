@@ -1,0 +1,107 @@
+{
+  "kind": "complete_public_site_hosting_followup",
+  "observation_date": "2026-11-29",
+  "source_head": "5c2aa5ff513fd9aeafda89431d2655d18f90a6d8",
+  "requested_deliverable": "A complete public CampusAI admissions chatbot with real inference and no newly paid infrastructure; an inactive/static preview does not satisfy the request.",
+  "status": "BLOCKED_HOSTING_AND_QUALITY",
+  "unpublished_site": {
+    "project_id": "appgprj_6b0bffd8b0508191b82c349358ec4497",
+    "created_at": "2026-11-29T10:35:19.649391+00:00",
+    "state_observed_updated_at": "2026-11-29T10:35:27.971788+00:00",
+    "state_source": "Previously completed native Sites get_site response retained in session memory; not a new deployment or repeated provisioning call.",
+    "status": "active",
+    "access_mode": "custom",
+    "latest_version_number": 0,
+    "current_live_url": null,
+    "source_pushed": false,
+    "version_saved": false,
+    "deployed": false,
+    "inference_verified": false,
+    "local_identity_manifest": ".local_artifacts/uet-public-preview-20261129/site/.openai/hosting.json",
+    "decision": "Retain and reuse this identity if eligible. Do not create a duplicate or present an anticipated origin as a live website."
+  },
+  "accessible_backend_allocation_verified": false,
+  "access_observation": {
+    "method": "Nonsecret process capability checks and previously completed integration discovery; does not enumerate browser sessions or prove absence of accounts elsewhere.",
+    "executable_found": {
+      "vercel": false,
+      "hf": false,
+      "oci": false,
+      "docker": false
+    },
+    "environment_variable_present": {
+      "VERCEL_TOKEN": false,
+      "HF_TOKEN": false,
+      "HUGGING_FACE_HUB_TOKEN": false,
+      "OCI_CLI_CONFIG_FILE": false
+    },
+    "vercel_integration_installed": false,
+    "render_integration_installed": false,
+    "hugging_face_plugin_found": false,
+    "vercel_suggestion_repeated": false
+  },
+  "hosting_options": [
+    {
+      "name": "Sites",
+      "source": "Installed Sites SKILL.md and prior native responses",
+      "worker_memory_mb": 128,
+      "assessment": "Frontend hosting capability exists; its Worker cannot run the current pinned Python/Torch/BGE-M3 backend. No version has been published."
+    },
+    {
+      "name": "Vercel Hobby",
+      "sources": [
+        "https://vercel.com/docs/plans/hobby",
+        "https://vercel.com/pricing"
+      ],
+      "assessment": "Personal noncommercial frontend option; no authenticated owner deployment access. Do not activate a Pro trial."
+    },
+    {
+      "name": "Render Free",
+      "sources": [
+        "https://render.com/docs/compute-plans"
+      ],
+      "memory_mb": 512,
+      "assessment": "Does not fit the measured current BGE-M3 process; no provisioned service or paid upgrade."
+    },
+    {
+      "name": "Hugging Face Spaces",
+      "sources": [
+        "https://huggingface.co/docs/hub/en/spaces-overview",
+        "https://huggingface.co/docs/huggingface_hub/guides/manage-spaces"
+      ],
+      "assessment": "Current documentation says ordinary Gradio/Docker compute creation requires a paid plan despite CPU Basic having no hourly charge. Static is free; the limited ZeroGPU exception is not this Docker service. No paid plan, new model or framework workaround authorized."
+    },
+    {
+      "name": "OCI Always Free A1",
+      "sources": [
+        "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+        "https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm"
+      ],
+      "assessment": "Unallocated candidate only. Current documentation lists a 2 OCPU/12 GB monthly equivalent. Capacity, home-region allocation, ARM compatibility and application ingress/persistence are unverified. Signup may require owner email/phone/card verification and a temporary verification hold. No account or trial compute was created."
+    }
+  ],
+  "policy_evidence": "Official-documentation results already retained in session stores campusai_host_preflight_1, campusai_backend_discovery_1 and campusai_final_hostcheck_0; re-used without another search/provisioning loop. Policies and capacity must be rechecked before an eventual deployment.",
+  "local_resource_evidence": "docs/evidence/uet-linux-startup-20261129/accepted/README.md",
+  "quality": {
+    "readiness": "NOT MET",
+    "strict_complete_responses": {
+      "n": 2,
+      "N": 7
+    },
+    "evidence": "docs/evidence/uet-qualification-contract-20261129/semantic-review.json",
+    "retrieval_variants_consumed": 4,
+    "retrieval_variant_limit": 4,
+    "generic_trials_consumed": 2,
+    "generic_trial_limit": 2,
+    "eligible_buffer_remaining": 0,
+    "held_out_opened": false
+  },
+  "authorization_boundary": "Owner-side account verification and an actual eligible allocation/connection are required before host deployment. Quality work also requires an owner-approved bounded budget/protocol revision; a request for a website does not waive the frozen release gates.",
+  "provider_or_evaluation_requests_in_followup": 0,
+  "billing_enabled": false,
+  "paid_plan_or_trial_activated": false,
+  "public_inference_opened": false,
+  "public_url": null,
+  "completion_claim": false,
+  "retention": "Existing videos, source snapshots, result journals and question locks retained. No additional browser recording created."
+}
