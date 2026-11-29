@@ -106,6 +106,8 @@ def main():
     source.add_argument("--cohort", choices=['baseline20', 'development_check40', 'buffer_max20'])
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--browser", type=Path, required=True)
+    parser.add_argument("--existing-browser-profile", type=Path,
+                        help="Attach to a dedicated Chrome already launched with unchanged security flags")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--journal", type=Path, required=True)
     parser.add_argument("--preflight-only", action="store_true")
@@ -154,6 +156,7 @@ def main():
                "lock_preflight": locks, "responses": [],
                "model": "gemini-3.5-flash-lite", "provider": "gemini",
                "video_review": "pending", "real_provider": True,
+               "browser_execution": "attached_dedicated_loopback" if args.existing_browser_profile else "collector_child",
                "deployment_profile": os.environ.get("CAMPUSAI_UET_RETRIEVAL_PROFILE", "hybrid-bge-m3"),
                "generation_mode": os.environ.get("CAMPUSAI_UET_GENERATION_MODE", "legacy_claims"),
                "real_encoder_and_provider": os.environ.get("CAMPUSAI_UET_RETRIEVAL_PROFILE", "hybrid-bge-m3") == "hybrid-bge-m3",
@@ -164,6 +167,8 @@ def main():
                              root / "configs/free_llm.yaml", root / "configs/uet_lite_bm25.yaml", root / 'uv.lock',
                              root / 'scripts/evaluation/check_uet_native_ui.py',
                              root / 'scripts/evaluation/uet_native_observation.py',
+                             root / 'scripts/release/headless_local.py',
+                             root / 'scripts/release/browser_video.py',
                              root / 'scripts/operations/serve_uet.py',
                              root / 'scripts/operations/encoder_assets.py',
                              args.index.resolve() / "dense.json", args.index.resolve() / "bm25.json",
@@ -244,7 +249,7 @@ def main():
         server = make_local_server("127.0.0.1", 0, observed)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
-        browser = HeadlessLocal(args.browser, out)
+        browser = HeadlessLocal(args.browser, out, existing_profile=args.existing_browser_profile)
         video = BrowserVideo(out, fps=10)
         browser.call("Page.navigate", {"url": f"http://127.0.0.1:{server.server_port}/"})
         browser.wait_for("document.querySelector('#year')?.options.length > 1", 15, "real readiness")

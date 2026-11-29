@@ -1,5 +1,7 @@
 # CampusAI UET quality and release report
 
+Latest verified progress: the native evidence execution environment has changed. Dedicated Chrome with unchanged security flags is launched separately; sandbox attachment, DOM/screenshot and actual video encoding/decoding all PASS with zero questions/calls. The existing harness now supports explicit loopback attachment;15 focused tests PASS. Production context/guard/model/source inputs are unchanged from a75670a4. Clean harness CI remains required before original G2. [Experiment and prior errors](evidence/uet-v33-ci-repair-20261129/browser-attachment-experiment.json). This supersedes the earlier execution-blocker next action below; all historical errors remain retained.
+
 Status on 30 November 2026: **LOCAL_MVP - NOT DONE.** Quality acceptance is incomplete and no public HTTPS inference endpoint exists. The contract remains root [plan.md](../plan.md); [checkpoint](UET_CHECKPOINT.md) records continuation constraints. Repository documentation describes measured results, not a production certification.
 
 Continuation: after the owner reiterated original12 and a separate cleanup/commit approval succeeded, one renewed native launch request still timed out in automatic review before execution. Total actual new collector launches/questions/provider calls remain0. Both original timeout receipts and the [renewed request outcome](evidence/uet-v33-ci-repair-20261129/owner-continuation-launch.json) are retained. An actual host execution path is still required; do not repeat identical timeout loops.

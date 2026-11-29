@@ -8,22 +8,37 @@ from urllib.request import urlopen
 
 
 class HeadlessLocal:
-    def __init__(self,executable,output):
+    def __init__(self,executable,output,*,existing_profile=None):
         self.output=Path(output);self.events=[];self.sequence=0;self.ws=None;self.process=None
         self.log=(self.output/'chrome.log').open('w')
         try:
-            profile=self.output/'browser-profile'
-            self.process=subprocess.Popen([str(executable),'--headless=new','--no-first-run',
-                '--no-default-browser-check','--disable-background-networking','--disable-gpu',
-                '--remote-debugging-port=0','--remote-debugging-address=127.0.0.1',
-                '--user-data-dir='+str(profile),'about:blank'],stdout=self.log,stderr=self.log,
-                creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-            deadline=time.monotonic()+30
-            while not (profile/'DevToolsActivePort').exists():
-                if self.process.poll() is not None:raise RuntimeError('test_browser_exited')
-                if time.monotonic()>deadline:raise TimeoutError('browser_startup')
-                time.sleep(.2)
-            port=(profile/'DevToolsActivePort').read_text().splitlines()[0]
+            profile=(self.output/'browser-profile').resolve()
+            if existing_profile is None:
+                self.process=subprocess.Popen([str(executable),'--headless=new','--no-first-run',
+                    '--no-default-browser-check','--disable-background-networking','--disable-gpu',
+                    '--remote-debugging-port=0','--remote-debugging-address=127.0.0.1',
+                    '--user-data-dir='+str(profile),'about:blank'],stdout=self.log,stderr=self.log,
+                    creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                deadline=time.monotonic()+30
+                while not (profile/'DevToolsActivePort').exists():
+                    if self.process.poll() is not None:raise RuntimeError('test_browser_exited')
+                    if time.monotonic()>deadline:raise TimeoutError('browser_startup')
+                    time.sleep(.2)
+                port_text=(profile/'DevToolsActivePort').read_text()
+            else:
+                # A dedicated owner-launched Chrome may require Windows rights
+                # the collector does not need. Attach over loopback only; never
+                # adopt or terminate that process. Copy its port marker so the
+                # existing independent video recorder sees the same target.
+                external=Path(existing_profile)
+                if not external.is_absolute():raise ValueError('absolute_browser_profile_required')
+                port_text=(external/'DevToolsActivePort').read_text()
+            port=int(port_text.splitlines()[0])
+            if not 1<=port<=65535:raise ValueError('invalid_browser_debug_port')
+            if existing_profile is not None:
+                profile.mkdir()
+                (profile/'DevToolsActivePort').write_text(port_text)
+                self.log.write('Attached to dedicated loopback Chrome; external process ownership retained.\n')
             with urlopen(f'http://127.0.0.1:{port}/json') as response:
                 target=next(t for t in json.load(response) if t['type']=='page')
             from websockets.sync.client import connect

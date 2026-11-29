@@ -244,7 +244,8 @@
     "browser_transport_after_previous_connection_reset": "PASS: escalated absolute-profile CDP/video preflight; unchanged security flags",
     "heldout40": "CLOSED until T6 and H1-H3 all pass",
     "lock_preflight": "PASS: original12 fresh against registry and all135 journals; immediate segment checks remain mandatory",
-    "host_execution_approval": "BLOCKED: initial request/retry and one later owner-reaffirmed launch all timed out in automatic review before process launch; zero new G2 attempts"
+    "host_execution_approval": "PASS for standalone unchanged-security Chrome; sandbox CDP/DOM/screenshot and real video preflight PASS. Collector needs no elevated execution.",
+    "native_harness_CI": "PENDING for new attach option; production runtime remains a75670a4"
   },
   "heldout_opened": false,
   "question_retries": 0,

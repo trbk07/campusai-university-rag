@@ -59,3 +59,7 @@ Final crosschecks: `candidate-gate-crosscheck-a75670a4.json` verifies recorded d
 A later owner-reaffirmed launch request, after successful cleanup/commit execution, also timed out before process launch (`owner-continuation-launch.json`). Its source export and copied key were cleaned up; no native outputs/journals were created. `hosting-access-observation-20261130.json` separately records visible repository environments/deployments and host/KV environment-variable presence. None proves free-host eligibility. RemoteKV remains unimplemented until host verification, per owner instruction.
 
 Follow-up83e43007 passes all six CI jobs in run46291454165 (`ci-followup-83e43007.json`), including the actual-process local restart tests. Runtime source/configuration diff from a75670a4 is empty. Final ledger upper-bound wall time is 6.8856h within20h, not an exact active-effort claim. Completion checkboxes stop at verified T1-T5/T6.1; diagnostics, hosting, readiness, held-out and release remain open.
+
+## Verified execution-environment change
+
+`browser-attachment-experiment.json` records the baseline, hypothesis, fixed zero-question checks, actual result and keep decision. Standalone unchanged-security Chrome can be attached from sandbox over loopback; actual video passes. The new harness option adds no dependency, provider request, production behavior or question retry.15 focused tests PASS. Original execution failures remain historical evidence; clean harness CI and immediate quota/all-journal locks precede original G2.

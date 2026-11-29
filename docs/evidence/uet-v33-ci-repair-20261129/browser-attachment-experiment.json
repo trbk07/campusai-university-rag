@@ -1,0 +1,23 @@
+{
+  "kind": "native_evidence_execution_environment_experiment",
+  "recorded_utc": "2026-11-29T17:57:52.806579+00:00",
+  "baseline": "Restricted Chrome exited with GPU ACCESS_DENIED; monolithic escalated collector approval timed out before process launch. All original failures retained.",
+  "hypothesis": "Launch a dedicated unchanged-security Chrome separately, then attach existing collector/video via loopback inside sandbox; no privileged collector required.",
+  "fixed_tests": "15 offline harness/accounting tests, actual sandbox CDP/DOM/screenshot and encoded/decoded video preflight; zero questions or provider calls.",
+  "result": "PASS",
+  "decision": "KEEP evidence-infrastructure option only; require clean CI and immediate native lock/quota checks before original G2.",
+  "production_runtime_changed": false,
+  "question_retries": 0,
+  "new_cohort": false,
+  "total_questions": 0,
+  "total_provider_calls": 0,
+  "generation_accuracy_claim": false,
+  "artifacts": [
+    "browser-sandbox-attachment.json",
+    "browser-attachment-tests.xml",
+    "browser-attachment-video.json",
+    "browser-attachment-video.png"
+  ],
+  "external_browser_process": ".local_artifacts/uet-native-shared-browser-20261130/process.json",
+  "video_retention": "Local MP4 retained pending owner review; no video deletion."
+}

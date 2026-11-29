@@ -1,0 +1,10 @@
+{
+  "kind": "attached_browser_actual_video_preflight",
+  "recorded_utc": "2026-11-29T17:56:31.170079+00:00",
+  "status": "PASS",
+  "total_questions": 0,
+  "total_provider_calls": 0,
+  "video": null,
+  "screenshot_sha256": "379079b936dc7d8549c512a6f4fd46b2010c520c1b466dec4accdfc0b46eb927",
+  "external_process_not_owned_or_terminated": true
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "standalone_browser_sandbox_attachment",
+  "recorded_utc": "2026-11-29T17:55:15.790308+00:00",
+  "status": "PASS",
+  "browser_launched_outside_restricted_sandbox": true,
+  "CDP_client_executed_inside_sandbox": true,
+  "browser_security_flags_unchanged": true,
+  "total_questions": 0,
+  "total_provider_calls": 0,
+  "screenshot_sha256": "4a6979f86f5f2f6b2901846b2a1db9ecf6319a4c2a18cd0fde2513965afa2f42",
+  "target_id": "5CCB26B4A51D64CAE2920BAC9FF53BA7"
+}

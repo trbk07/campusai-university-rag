@@ -33,6 +33,7 @@ def main():
     parser.add_argument("--start-segment", type=int, choices=[1, 2, 3], default=1)
     parser.add_argument("--index", type=Path, default=Path("data/uet/index-release-reviewed-final-20261129"))
     parser.add_argument("--browser", type=Path, default=Path("C:/Program Files/Google/Chrome/Application/chrome.exe"))
+    parser.add_argument("--existing-browser-profile", type=Path)
     args = parser.parse_args()
     root = Path.cwd().resolve()
     bank = root / "benchmarks/uet/recovery"
@@ -124,6 +125,8 @@ def main():
                    "scripts.evaluation.check_uet_native_ui", "--case", str(case_path),
                    "--index", str(args.index), "--browser", str(args.browser),
                    "--output", str(out), "--journal", str(journal)]
+        if args.existing_browser_profile is not None:
+            command.extend(["--existing-browser-profile", str(args.existing_browser_profile)])
         print(f"Starting {args.cohort} segment {segment}/3; unchanged candidate, four reserved fresh turns.", flush=True)
         result = subprocess.run(command, env=env, cwd=root)
         path = out / "results.json"

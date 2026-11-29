@@ -42,9 +42,9 @@
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": false,
-  "status": "T1_T5_CI_RUNTIME_PASS_G2_EXECUTION_APPROVAL_BLOCKED",
+  "status": "T1_T5_PASS_ATTACHED_BROWSER_VIDEO_PASS_HARNESS_CI_PENDING",
   "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-29T17:50:34.960612+00:00",
+  "last_updated_utc": "2026-11-29T17:57:52.806579+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -52,7 +52,7 @@
     },
     "G2": {
       "hypothesis": "Resolve full natural-language questions and inherit only genuinely missing user context; treat academic-year ranges as a single period.",
-      "decision": "Keep bounded context after 33 tests, dev80 66/70, G3-only replay and exact-source six-job CI PASS. No native inference yet: Chrome/CDP/video preflight passes in escalated environment, but native execution approval timed out twice before launch."
+      "decision": "Context unchanged after verified33 tests/dev80/replay. Original native approval failures retained; dedicated Chrome with sandbox attachment/video now passes zero-question preflight. Actual G2 still unmeasured."
     },
     "G3": {
       "hypothesis": "A single natural grounded answer contract with source markers and deterministic critical checks can reduce validation rejection while preserving historical valid drafts.",
@@ -60,7 +60,7 @@
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 6.8856,
+    "phase_wall_elapsed_hours_upper_bound": 7.0072,
     "inactive_waits": "Not individually separated; conservative upper bound is elapsed wall time from authorized start through latest verified checkpoint."
   },
   "generation_B": "Opt-in natural_grounded schema/guard implementation; offline replay passed, but no provider/native measurement or readiness approval. One verified provider configuration remains recorded.",
@@ -142,7 +142,7 @@
   },
   "t6_schedule": {
     "path": "benchmarks/uet/recovery/t6_remaining36.json",
-    "sha256": "c88d7644e7e3cc1fca51fcfb389c62b18c113b87bff9fd3b6cd4c3f0f2c338c4",
+    "sha256": "420f58e09cc9254b01c0b5afe25192390a104b9420f45d6ce896a92d996f4035",
     "remaining_total_questions": 36,
     "maximum_new_provider_calls": 72,
     "development_diagnostic_questions": 12,
@@ -177,5 +177,10 @@
     "run_id": 46291454165,
     "status": "PASS: all six jobs including process-restart tests",
     "runtime_sources_equal_a75670a4": true
+  },
+  "native_browser_attachment": {
+    "status": "PASS zero-question actual video preflight; harness CI pending",
+    "experiment": "docs/evidence/uet-v33-ci-repair-20261129/browser-attachment-experiment.json",
+    "production_runtime_changed": false
   }
 }
