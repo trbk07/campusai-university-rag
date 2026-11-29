@@ -41,3 +41,46 @@ attempt journals before any new live evaluation request. Review saved answers
 offline; use genuinely unasked questions for further live checks. Do not combine
 predictions from different candidates into a new accuracy score. An existing
 question can be sent again only if the owner explicitly changes this instruction.
+
+# Final Quality Recovery & Public Release guardrails
+
+The owner-approved recovery phase is governed by root `plan.md` section 9 and
+the following requirements:
+
+- Optimize the real UET admissions experience. Prefer the smallest maintainable
+  solution, challenge existing architecture, and remove complexity only when
+  rollback and measurements support the change.
+- Diagnose the failing layer before changing code: source coverage, retrieval,
+  context/evidence packing, generation, completeness, abstention, validation,
+  provider transport, or deployment. Every material experiment records its
+  baseline, hypothesis, fixed cohort and rubric, result, error analysis, and
+  keep/reject decision.
+- Answers should be natural, direct, complete, and useful. Keep essential source,
+  year, programme, number, condition, privacy, and citation checks; do not weaken
+  grounding or citation integrity to raise answer rate.
+- Preserve the UET undergraduate-admissions scope and approved interface.
+  Learn from SEAS, ViettelPay Chatbot, and other credible projects only where
+  their demonstrated methods fit this product. Avoid unrelated features,
+  unproven heuristics, new frameworks, and unnecessary retrieval/ingestion work.
+- Preserve source snapshots, Git identity, all historical results and journals,
+  normalized question locks, and held-out isolation. Check the registry and all
+  retained journals before each live cohort. Never replay a locked question,
+  edit frozen gold after seeing outputs, tune on held-out data, cherry-pick, or
+  pool scores from different candidates. Compare fresh, predeclared cohorts
+  under equivalent distributions and a common rubric; call comparisons paired
+  only when questions were validly paired.
+- Hard limits for this phase: 20 effort-hours, three evidence-backed technical
+  groups, 60 new native development turns, and two verified free-tier generation
+  configurations including baseline. Count failed, refused, interrupted, and
+  provider-error attempts. Do not extend the allowance automatically.
+- AI quality/local product and public hosting are independent workstreams.
+  Continue useful local work while hosting is unavailable. Use only lawful
+  no-cost capacity and verified quotas; do not activate paid plans/trials,
+  exceed quota, create accounts without authority, expose credentials, or use a
+  static preview/fixture as proof of real inference.
+- Reuse proven code, isolate rollback candidates, and remove legacy runtime
+  paths only when evidence shows a product benefit. Keep `plan.md` tracked and
+  update it after each verified milestone.
+- Report evidence and limitations honestly. `DONE` requires every acceptance
+  gate, a secure public HTTPS website performing real inference, and complete
+  documentation; tests, code, or a planned URL alone are insufficient.

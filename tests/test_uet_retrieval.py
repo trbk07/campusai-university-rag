@@ -61,6 +61,16 @@ def test_scholarship_and_contact_hints_do_not_hide_joint_tuition_requests():
     assert _scope("Học phí và học bổng năm học 2026–2027", None) == (2026, None)
 
 
+def test_academic_year_is_one_period_and_excluded_years_do_not_override_target():
+    from campusai.rag.uet_evidence import _scope, requested_academic_period
+
+    question = "Học phí năm học 2027-2028, đừng lấy mức 2026-2027 thay thế."
+    assert _scope(question, None) == (2027, "tuition")
+    assert requested_academic_period(question) == (2027, 2028)
+    assert _scope("Học phí năm học 2026–2027", None) == (2026, "tuition")
+    assert _scope("Học phí so sánh năm học 2026–2027 và 2027–2028", None) == (None, None)
+
+
 def test_followups_preserve_user_slots_and_explicit_switches():
     from campusai.rag.uet_evidence import resolve_uet_question
 
@@ -79,3 +89,31 @@ def test_followups_preserve_user_slots_and_explicit_switches():
     assert resolve_uet_question("Ngành đó thì sao?")[3]
     assert resolve_uet_question("Học phí ngành đó?", [{"role": "user", "content": "Điểm chuẩn CN1 và CN2?"}])[3]
     assert not resolve_uet_question("Học phí CN3 năm 2026", history)[3]
+
+
+def test_same_turn_antecedents_and_scoped_questions_do_not_require_history():
+    from campusai.rag.uet_evidence import resolve_uet_question
+
+    question = ("Trong danh sách UET tuyển năm 2026, CN10 ứng với ngành gì, mã ngành "
+                "và chỉ tiêu thế nào? Dấu sao ở ngành này có ý nghĩa gì?")
+    query, year, topic, clarify = resolve_uet_question(question)
+    assert not clarify and year == 2026 and topic == "programmes"
+    assert "CN10" in query
+
+    scholarship = ("Thông tin học bổng UET 2026 nói là đương nhiên được nhận, "
+                   "hay chỉ được xem xét và còn chờ trường thông báo?")
+    query, year, topic, clarify = resolve_uet_question(scholarship)
+    assert not clarify and year == 2026 and topic == "scholarships"
+
+
+def test_contextual_continuations_keep_topic_and_inherit_year_without_false_clarification():
+    from campusai.rag.uet_evidence import resolve_uet_question
+
+    history = [{"role": "user", "content": "Em thi SAT để xét tuyển UET năm 2026."}]
+    query, year, topic, clarify = resolve_uet_question("Còn yêu cầu ngưỡng gì?", history)
+    assert not clarify and year == 2026 and topic == "entry_threshold"
+    assert "SAT" in query
+
+    full = "Em thi SAT để xét UET năm 2026, còn yêu cầu ngưỡng gì?"
+    assert not resolve_uet_question(full)[3]
+    assert resolve_uet_question("Ngành đó thì sao?")[3]

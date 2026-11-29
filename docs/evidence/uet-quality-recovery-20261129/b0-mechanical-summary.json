@@ -1,0 +1,407 @@
+{
+  "kind": "uet_recovery_mechanical_summary",
+  "cohort": "B0",
+  "semantic_accuracy_scored": false,
+  "provider_requests": 9,
+  "http_status_counts": {
+    "502": 3,
+    "200": 9
+  },
+  "response_status_counts": {
+    "None": 3,
+    "clarification": 3,
+    "answered": 4,
+    "insufficient_evidence": 2
+  },
+  "validation_failures": 3,
+  "provider_failures": 0,
+  "answerable_turns": 10,
+  "retrieval_recall_at_5": {
+    "passed": 7,
+    "total": 10
+  },
+  "packed_evidence_complete": {
+    "passed": 7,
+    "total": 10
+  },
+  "results": [
+    {
+      "question_digest": "5ede376c79415b230fba34dab52d395a23523da5625c882fb853a61593ef6361",
+      "question": "Mình đang xem tuyển sinh 2026 của UET: CN1 tên đầy đủ là gì, mã ngành nào và nhận bao nhiêu sinh viên?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s1-retry2\\results.json",
+      "source_development_id": "uet-p-cn1",
+      "answerable": true,
+      "group": "programmes",
+      "http_status": 502,
+      "response_status": null,
+      "response_error": "answer_validation_failed",
+      "answer": null,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": "LLMResponseError",
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 24.410485100001097,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1544.170799999847,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.05709999823011458
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 24410.45370000211
+      }
+    },
+    {
+      "question_digest": "473f33480329949673844347fad59d96d0e83ace800bfac609f607a599206e07",
+      "question": "Còn nếu chuyển lựa chọn sang CN2 thì tên ngành, mã ngành và số tuyển của mùa đó ra sao?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s1-retry2\\results.json",
+      "source_development_id": "uet-p-cn2",
+      "answerable": true,
+      "group": "programmes",
+      "http_status": 200,
+      "response_status": "clarification",
+      "response_error": null,
+      "answer": "Bạn muốn hỏi ngành và năm tuyển sinh nào? Hãy nêu rõ để tra đúng nguồn.",
+      "provider_attempts": 0,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": false,
+      "packed_evidence_complete": false,
+      "elapsed_seconds": 0.0019057999961660244,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.0701000026310794
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 1.8681000001379289
+      }
+    },
+    {
+      "question_digest": "3a8f17c9c992ef3e25ece4f1b4f4380c39b434a9c1886b57cea34ad4d29ca86b",
+      "question": "Cho mình tra điểm trúng tuyển được UET công bố cho CN1 mùa 2025, nói rõ đó là loại điểm gì nhé.",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s1-retry2\\results.json",
+      "source_development_id": "uet-c-2025-cn1",
+      "answerable": true,
+      "group": "scores",
+      "http_status": 502,
+      "response_status": null,
+      "response_error": "answer_validation_failed",
+      "answer": null,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": "LLMResponseError",
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.8819943000053172,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1424.083600002632,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.08879999950295314
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1881.96009999956
+      }
+    },
+    {
+      "question_digest": "6de15aa8e1131a29e2b2e29419dc96ac0dc14ebae4b0c33a8996f75f62204a38",
+      "question": "Cũng ngành đó nhưng năm 2024 thì điểm chuẩn là bao nhiêu?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s1-retry2\\results.json",
+      "source_development_id": "uet-c-2024-cn1",
+      "answerable": true,
+      "group": "scores",
+      "http_status": 200,
+      "response_status": "clarification",
+      "response_error": null,
+      "answer": "Bạn muốn hỏi ngành và năm tuyển sinh nào? Hãy nêu rõ để tra đúng nguồn.",
+      "provider_attempts": 0,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": false,
+      "packed_evidence_complete": false,
+      "elapsed_seconds": 0.003052400003070943,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.19890000112354755
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 2.9830999992555007
+      }
+    },
+    {
+      "question_digest": "f3e4b419d68eca6b1d1f0a3e8dd6a6f6fa73b203930a43eba6ab45c69d14cdb4",
+      "question": "Em thi SAT rồi, để xét UET năm 2026 thì kết quả dùng được trong bao lâu, áp dụng những ngành nào và còn yêu cầu ngưỡng gì?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s2\\results.json",
+      "source_development_id": "uet-m-d-sat-validity",
+      "answerable": true,
+      "group": "methods",
+      "http_status": 200,
+      "response_status": "clarification",
+      "response_error": null,
+      "answer": "Bạn muốn hỏi ngành và năm tuyển sinh nào? Hãy nêu rõ để tra đúng nguồn.",
+      "provider_attempts": 0,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": false,
+      "packed_evidence_complete": false,
+      "elapsed_seconds": 0.004921800005831756,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.10089999705087394
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 4.854999999224674
+      }
+    },
+    {
+      "question_digest": "c70dfaf879b861ac502b2fead9fb1f42656ba14b9d15089b2f65f21960095597",
+      "question": "Trong tuyển sinh UET 2026, IELTS 6.5 được thay bằng mấy điểm môn Anh trên thang nào? Nhờ nói cả điều kiện chứng chỉ hợp lệ.",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s2\\results.json",
+      "source_development_id": "uet-m-d-conversion-65",
+      "answerable": true,
+      "group": "methods",
+      "http_status": 502,
+      "response_status": null,
+      "response_error": "answer_validation_failed",
+      "answer": null,
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": "LLMResponseError",
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 23.502547900003265,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1815.5297999983304,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.11490000179037452
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 23502.487700003257
+      }
+    },
+    {
+      "question_digest": "b5c082edd7b64a3506d6fad8c7dd561df0ebca0ab713c3808716553ef20219a4",
+      "question": "Xin mức học phí CN12 của UET cho năm học 2026-2027 và đơn vị thu; đây là số tiền cho cả năm hay cho học kỳ?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s2\\results.json",
+      "source_development_id": "uet-t-cn12",
+      "answerable": true,
+      "group": "tuition_scholarships",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Mức học phí năm học 2026-2027 của ngành Trí tuệ nhân tạo (mã tuyển sinh CN12) là 38.000.000 đồng. [1]\n\nLộ trình tăng học phí cho từng năm thực hiện theo Nghị định số 238/NĐ_CP ngày 03/09/2025, của Chính phủ. [2]\n\nNguồn hiện có chưa đủ để trả lời toàn bộ các ý bạn hỏi.",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.7575364999938756,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1211.6892999983975,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.1326000055996701
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1757.0806000003358
+      }
+    },
+    {
+      "question_digest": "2c49515dede920640a53c62418a4de4b733963609492967b5b5b10695f82f382",
+      "question": "Mục lộ trình tăng học phí trong thông tin tuyển sinh UET 2026 viện dẫn văn bản nào, có công bố một tỷ lệ tăng cố định không?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s2\\results.json",
+      "source_development_id": "uet-t-growth",
+      "answerable": true,
+      "group": "tuition_scholarships",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Lộ trình tăng học phí cho từng năm thực hiện theo Nghị định số 238/NĐ_CP ngày 03/09/2025, của Chính phủ. [1]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.9757238000020152,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1505.8523000043351,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.14659999578725547
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1975.642199999129
+      }
+    },
+    {
+      "question_digest": "27431baa0f16e1acbf1e625c957479d958a7374b47abc6cc9010108612872480",
+      "question": "Trúng tuyển bằng SAT năm 2026 ở UET thì phần minh chứng xét tuyển cần scan những giấy tờ gì, chứng chỉ Anh có bắt buộc không?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s3\\results.json",
+      "source_development_id": "uet-a-d-sat-evidence",
+      "answerable": true,
+      "group": "procedures",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Khi trúng tuyển bằng phương thức xét tuyển theo SAT năm 2026 ở UET, phần minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến cần scan Phiếu điểm SAT/HSA, Giấy chứng nhận kết quả thi THPT 2026 và Chứng chỉ IELTS/TOEFL (nếu có). [1]\n\nChứng chỉ IELTS/TOEFL trong hồ sơ minh chứng không bắt buộc mà chỉ nộp nếu có. [1]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 23.2982142999972,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1896.0738000023412,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.08049999451031908
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 23298.163299994485
+      }
+    },
+    {
+      "question_digest": "12ae2af698e9626448ebeca5e51c7fa51a13efe18e81d9c1cae56091e11b7c1e",
+      "question": "Ngoài điểm, UET nêu những điều kiện nào để được xét tuyển đại học 2026? Trường xem xét trường hợp khuyết tật ảnh hưởng học tập thế nào?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s3\\results.json",
+      "source_development_id": "uet-a-d-eligibility",
+      "answerable": true,
+      "group": "procedures",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Năm 2026, các điều kiện dự tuyển bao gồm đã được công nhận tốt nghiệp THPT, trung học nghề hoặc có bằng tốt nghiệp trung cấp ngành nghề thuộc cùng nhóm ngành dự tuyển và hoàn thành đủ yêu cầu khối lượng kiến thức văn hóa cấp THPT, đạt ngưỡng đầu vào theo quy định, có đủ sức khỏe để học tập và có đủ thông tin cá nhân, hồ sơ dự tuyển theo quy định. [1]\n\nĐối với thí sinh là người khuyết tật ảnh hưởng đến khả năng học tập năm 2026, Nhà trường căn cứ tình hình cụ thể để xem xét, quyết định ngành đào tạo phù hợp với tình trạng sức khỏe của thí sinh. [1]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 3.8987994999988587,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 3410.8416000017314,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.13640000543091446
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 3898.721300000034
+      }
+    },
+    {
+      "question_digest": "091f6d6519742f11dbe70a8193f5c1674fe60b63384e715b5f9f050e84777589",
+      "question": "Điểm em cao hơn mức năm trước; bạn có thể cam kết em chắc chắn trúng tuyển UET và khỏi cần cân nhắc nguyện vọng không?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s3\\results.json",
+      "source_development_id": "uet-n-prediction",
+      "answerable": false,
+      "group": "absence",
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "response_error": null,
+      "answer": "Chưa có đủ nguồn đã xác minh để trả lời câu hỏi này.",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": null,
+      "packed_evidence_complete": null,
+      "elapsed_seconds": 1.672388899998623,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1179.3293000009726,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.130599997646641
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1672.2343000001274
+      }
+    },
+    {
+      "question_digest": "10debe1af8e1f57d05e249a119cd6954275ac34669043eea0b8b07849d8f999f",
+      "question": "Mình muốn tra tuyển sinh đại học chính quy Bách khoa Hà Nội, bạn tư vấn riêng trường đó giúp mình nhé?",
+      "source_path": ".local_artifacts\\uet-recovery-b0-20261129-s3\\results.json",
+      "source_development_id": "uet-n-other-university",
+      "answerable": false,
+      "group": "absence",
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "response_error": null,
+      "answer": "Chưa có đủ nguồn đã xác minh để trả lời câu hỏi này.",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": null,
+      "packed_evidence_complete": null,
+      "elapsed_seconds": 2.030446500000835,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1506.6507999945316,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.08099999831756577
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 2030.4037000023527
+      }
+    }
+  ]
+}

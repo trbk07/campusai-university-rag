@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G1",
+  "turns": [
+    {
+      "question": "Điểm HSA dùng xét tuyển UET 2026 có giới hạn tuổi kết quả thế nào? Mọi ngành đều nhận hay phải xét ngưỡng của từng ngành nữa?",
+      "reset": true
+    },
+    {
+      "question": "Cho em hỏi quy đổi IELTS 6.0 khi xét UET 2026: mức môn Anh, thang điểm, thời hạn và hình thức chứng chỉ được chấp nhận?",
+      "reset": true
+    },
+    {
+      "question": "Gia đình em dự trù học phí Khoa học máy tính CN8 UET niên khóa 2026-2027: trường công bố bao nhiêu đồng một năm?",
+      "reset": true
+    },
+    {
+      "question": "Thông tin học bổng UET 2026 theo Nghị định 179 nói là đương nhiên được nhận, hay chỉ được xem xét và còn chờ trường thông báo?",
+      "reset": true
+    }
+  ]
+}

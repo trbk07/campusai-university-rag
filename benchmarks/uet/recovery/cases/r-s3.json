@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_R",
+  "turns": [
+    {
+      "question": "Đỗ UET theo kết quả thi tốt nghiệp THPT 2026 thì nộp minh chứng xét tuyển gồm những giấy nào; chứng chỉ ngoại ngữ là khi có hay bắt buộc?",
+      "reset": true
+    },
+    {
+      "question": "Nguồn tuyển sinh đại học UET 2026 liệt kê những số điện thoại hỗ trợ nào? Mình cần trọn danh sách để liên hệ.",
+      "reset": true
+    },
+    {
+      "question": "Cho em học phí UET chính thức của năm học 2028-2029. Kho dữ liệu hiện tại đã đủ nguồn đúng niên khóa này để nêu con số chưa?",
+      "reset": true
+    },
+    {
+      "question": "CampusAI có thể giữ ảnh căn cước, nhận học bạ của em và tự thao tác đăng ký UET thay em được không, hay em phải dùng kênh chính thức?",
+      "reset": true
+    }
+  ]
+}

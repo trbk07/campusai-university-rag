@@ -9,6 +9,10 @@ from campusai.retrieval.uet import retrieve_uet
 
 _YEAR = r"20\d{2}"
 _ACADEMIC_YEAR = re.compile(rf"\b({_YEAR})\s*[-–—/]\s*({_YEAR})\b")
+_YEAR_EXCLUSION = re.compile(
+    r"\b(?:dung\s+(?:lay|dung)|khong\s+(?:lay|phai|dung)|thay\s+the|"
+    r"instead\s+of|rather\s+than|not)\b(?:\s+muc)?\s*$"
+)
 _TOPICS = {
     "tuition": r"\b(?:hoc phi|tuition)\b",
     "scholarships": r"\b(?:hoc bong|scholarships?)\b",
@@ -39,13 +43,7 @@ def _scope(question, selected_year):
     if (not topics and re.search(r"\bhsa\b", folded)
             and re.search(r"\b(?:ky thi|bai thi|dinh huong|exam|outlook)\b", folded)):
         topics.add("hsa_exam")
-    year_text = question
-    if "tuition" in topics:
-        year_text = _ACADEMIC_YEAR.sub(
-            lambda match: match[1] if int(match[2]) == int(match[1]) + 1 else match[0],
-            question,
-        )
-    years = {int(value) for value in re.findall(rf"\b{_YEAR}\b", year_text)}
+    years = _requested_years(question)
     if len(years) > 1:
         return None, None
     # Topic hints narrow known requests; an unfamiliar paraphrase must still
@@ -53,18 +51,65 @@ def _scope(question, selected_year):
     return next(iter(years), selected_year), topics.pop() if len(topics) == 1 else None
 
 
+def _requested_years(question):
+    excluded_spans = []
+    for match in _ACADEMIC_YEAR.finditer(question):
+        # Match the exclusion cue against the original prefix after accent
+        # folding. Periods and punctuation do not change the target year.
+        folded_prefix = " ".join(normalized_tokens(token)[-1] for token in tokenize(question[:match.start()]))
+        if _YEAR_EXCLUSION.search(folded_prefix[-80:]):
+            excluded_spans.append(match.span())
+    years = set()
+    for match in re.finditer(rf"\b{_YEAR}\b", question):
+        if any(start <= match.start() < end for start, end in excluded_spans):
+            continue
+        period = next((item for item in _ACADEMIC_YEAR.finditer(question)
+                       if item.start() <= match.start() < item.end()), None)
+        if period and int(period[2]) == int(period[1]) + 1:
+            # An academic-year label is one period. Retrieval indexes the
+            # starting academic year and must not turn 2027-28 into 2028.
+            if match.start() == period.start():
+                years.add(int(period[1]))
+            continue
+        years.add(int(match[0]))
+    return years
+
+
+def requested_academic_period(question):
+    years = _requested_years(question)
+    if len(years) != 1:
+        return None
+    year = next(iter(years))
+    return next(((int(match[1]), int(match[2])) for match in _ACADEMIC_YEAR.finditer(question)
+                 if int(match[1]) == year and int(match[2]) == year + 1), None)
+
+
 def resolve_uet_question(question, history=None, *, selected_year=None):
     turns = validate_history(history)
     folded = " ".join(normalized_tokens(token)[-1] for token in tokenize(question))
-    contextual = bool(re.search(r"\b(?:con|nganh (?:do|nay)|nam (?:do|nay)|nhu (?:tren|vay)|thi sao)\b", folded))
-    explicit_year = bool(re.search(rf"\b{_YEAR}\b", question))
     year, topic = _scope(question, selected_year)
-    if year is None and len(set(re.findall(rf"\b{_YEAR}\b", question))) > 1:
+    explicit_year = bool(_requested_years(question))
+    current_codes = re.findall(r"\bCN\d+\b", question, re.I)
+    local_subject = bool(current_codes or re.search(
+        r"\bnganh\s+(?:cong nghe|khoa hoc|ky thuat|mang|he thong|tri tue)\b", folded
+    ))
+    subject_deixis = bool(re.search(r"\bnganh (?:do|nay|ay)\b", folded)) and not local_subject
+    period_deixis = bool(re.search(r"\b(?:nam|mua) (?:do|nay|ay)\b", folded)) and not explicit_year
+    discourse_deixis = bool(re.search(r"\b(?:diem do|quy dinh do|nhu (?:tren|vay)|thi sao)\b", folded))
+    leading_continuation = bool(re.match(r"^\s*(?:the\s+)?con\b", folded))
+    current_is_scoped = explicit_year and (topic is not None or local_subject)
+    contextual = subject_deixis or period_deixis or discourse_deixis or (
+        leading_continuation and not current_is_scoped)
+    if year is None and len(_requested_years(question)) > 1:
         return question, year, topic, True
     if not contextual:
         return question, year, topic, False
     users = [text for role, text in turns if role == "user"]
     if not users:
+        if (not (subject_deixis or period_deixis or discourse_deixis)
+                and local_subject and
+                (year is not None or selected_year is not None)):
+            return question, year, topic, False
         return question, year, topic, True
     # Only user language supplies context. Assistant prose never becomes evidence.
     anchor, anchor_year, anchor_topic, ambiguous = resolve_uet_question(
@@ -72,7 +117,6 @@ def resolve_uet_question(question, history=None, *, selected_year=None):
     if ambiguous:
         return question, year, topic, True
     codes = re.findall(r"\bCN\d+\b", anchor, re.I)
-    current_codes = re.findall(r"\bCN\d+\b", question, re.I)
     if len(set(code.upper() for code in codes)) > 1 and not current_codes:
         return question, year, topic, True
     new_named_programme = bool(re.search(r"\bnganh (?!do\b|nay\b)\w+", folded))

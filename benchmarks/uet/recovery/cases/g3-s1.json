@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G3",
+  "turns": [
+    {
+      "question": "Mã CN18 của UET trong năm tuyển 2026 là ngành tên gì, mã ngành đầy đủ và chỉ tiêu bao nhiêu? Xin giải thích luôn dấu sao kèm theo.",
+      "reset": true
+    },
+    {
+      "question": "Nếu đổi sang CN4 thì tên, mã ngành và chỉ tiêu trong mùa đó là gì nhỉ?",
+      "reset": false
+    },
+    {
+      "question": "UET đã công bố điểm chuẩn THPT ngành Công nghệ thông tin CN1 năm 2021 là bao nhiêu vậy?",
+      "reset": true
+    },
+    {
+      "question": "Vẫn ngành đó, còn mức điểm của năm 2022?",
+      "reset": false
+    }
+  ]
+}

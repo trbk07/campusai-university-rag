@@ -2,6 +2,10 @@
 
 Status on 29 November 2026: **LOCAL_MVP - NOT DONE.** Quality acceptance is incomplete and no public HTTPS inference endpoint exists. The contract remains root [plan.md](../plan.md); [checkpoint](UET_CHECKPOINT.md) records continuation constraints. Repository documentation describes measured results, not a production certification.
 
+The owner has now authorized the bounded **Final Quality Recovery & Public Release** phase (root plan section 9). The earlier exhausted-budget decision remains historical evidence. New authorized AI work proceeds independently of hosting, within 20 effort-hours, three improvement groups, 60 genuinely fresh native development turns and two generation configurations including baseline. No recovery prediction or quality improvement is claimed by this authorization entry.
+
+Latest recovery milestone: the offline validator replay passes, preserving 32/32 reviewed valid historical drafts and blocking all six required synthetic adversarial controls. Eight provider-failure records are marked N/A and excluded from the validator denominator. The complete offline suite passes (3,611 passed, 1 skipped). This establishes validator behavior only; no new generation-accuracy score is claimed. The new natural-grounded path remains opt-in and has not been measured with the provider. Native readiness is blocked by the missing Lite runtime/development retrieval receipts and unavailable Docker/WSL execution environment. Public HTTPS inference remains unavailable, so the product is still **LOCAL_MVP, NOT DONE**. See the [five-group replay report](evidence/uet-quality-recovery-20261129/README.md) and [current checkpoint](UET_CHECKPOINT.md).
+
 | Requirement | Actual evidence | Status |
 | --- | --- | --- |
 | Official sources |242 reviewed records,15-document catalog, physical PDF fragments/conditions,11 source-declared dates | Source regression verified; coverage gaps remain |

@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_R",
+  "turns": [
+    {
+      "question": "Em có kết quả HSA, muốn dùng vào UET 2026 thì có hiệu lực mấy năm tính từ đâu, ngành nào nhận và ngưỡng đầu vào có bắt buộc không?",
+      "reset": true
+    },
+    {
+      "question": "UET xét 2026 cộng điểm IELTS 8.5 thế nào: mức cộng, thang tính, điều kiện tổ hợp/HSA, đủ kỹ năng, hạn sử dụng và thi online?",
+      "reset": true
+    },
+    {
+      "question": "Mức học phí được công bố cho Cơ kỹ thuật CN4 tại UET năm học 2026-2027 là bao nhiêu đồng mỗi năm, có phải mức học kỳ không?",
+      "reset": true
+    },
+    {
+      "question": "Em nhắm Khoa học máy tính CN8 của UET năm 2026. Ngành có trong diện cơ hội học bổng không, đã bảo đảm được nhận hay còn xét và thông báo sau?",
+      "reset": true
+    }
+  ]
+}

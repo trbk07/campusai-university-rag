@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G1",
+  "turns": [
+    {
+      "question": "Trong danh sách UET tuyển năm 2026, CN10 ứng với ngành gì, mã ngành và chỉ tiêu thế nào? Dấu sao ở ngành này có ý nghĩa gì?",
+      "reset": true
+    },
+    {
+      "question": "Thế còn CN13 trong cùng danh sách: tên, mã, chỉ tiêu và chú thích sao của ngành ấy là gì?",
+      "reset": false
+    },
+    {
+      "question": "Mình đang đối chiếu lịch sử: CN1 UET xét bằng thi THPT năm 2022 có điểm chuẩn bao nhiêu?",
+      "reset": true
+    },
+    {
+      "question": "Quay lại năm 2021 của ngành đó thì điểm trúng tuyển là mấy?",
+      "reset": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_B0",
+  "turns": [
+    {
+      "question": "Mình đang xem tuyển sinh 2026 của UET: CN1 tên đầy đủ là gì, mã ngành nào và nhận bao nhiêu sinh viên?",
+      "reset": true
+    },
+    {
+      "question": "Còn nếu chuyển lựa chọn sang CN2 thì tên ngành, mã ngành và số tuyển của mùa đó ra sao?",
+      "reset": false
+    },
+    {
+      "question": "Cho mình tra điểm trúng tuyển được UET công bố cho CN1 mùa 2025, nói rõ đó là loại điểm gì nhé.",
+      "reset": true
+    },
+    {
+      "question": "Cũng ngành đó nhưng năm 2024 thì điểm chuẩn là bao nhiêu?",
+      "reset": false
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 """Read-only UET admissions HTTP application."""
 
 import json
+import os
 from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -17,6 +18,9 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
     if not dense.items or bm25.items != dense.items:
         raise ValueError("UET indexes must contain the same nonempty corpus")
     slots = BoundedSemaphore(max_concurrent_queries)
+    generation_mode = os.environ.get("CAMPUSAI_UET_GENERATION_MODE", "legacy_claims")
+    if generation_mode not in {"legacy_claims", "natural_grounded"}:
+        raise ValueError("Invalid CAMPUSAI_UET_GENERATION_MODE")
     snapshot = dense.manifest["corpus_id"]
     years = {row["metadata"]["admission_year"] for row in dense.items}
     official_years = {row["metadata"]["admission_year"] for row in dense.items
@@ -77,7 +81,8 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
         if not slots.acquire(blocking=False):
             return respond({"error": "busy"}, 429, retry_after=1)
         try:
-            answer = answer_uet(question.strip(), bm25, dense, llm, selected_year=year, history=history)
+            answer = answer_uet(question.strip(), bm25, dense, llm, selected_year=year,
+                                history=history, generation_mode=generation_mode)
             return respond({**answer, "snapshot": snapshot})
         except LLMRateLimitError as error:
             failure = public_provider_failure(error)

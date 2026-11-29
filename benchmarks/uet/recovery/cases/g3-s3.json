@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G3",
+  "turns": [
+    {
+      "question": "Diện tuyển thẳng UET năm 2026 cần những minh chứng giấy tờ nào để scan, gồm cả giấy kết quả THPT phải không?",
+      "reset": true
+    },
+    {
+      "question": "Hồ sơ dự tuyển UET 2026 cần đáp ứng những điều kiện chung gì, kể cả sức khỏe và trường hợp người khuyết tật cần ngành phù hợp?",
+      "reset": true
+    },
+    {
+      "question": "Bạn kết luận giúp mình chắc chắn đỗ UET dựa trên điểm cũ được không, dù mình chưa cung cấp toàn bộ điều kiện và thứ tự nguyện vọng?",
+      "reset": true
+    },
+    {
+      "question": "Mình cần số chỉ tiêu chính thức từng ngành của UET mùa 2028, bạn có thể cung cấp ngay từ dữ liệu đã kiểm chứng không?",
+      "reset": true
+    }
+  ]
+}

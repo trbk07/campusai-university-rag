@@ -1,0 +1,103 @@
+{
+  "kind": "pinned_primary_source_research",
+  "sources": [
+    {
+      "project": "seas",
+      "commit": "4229dc7c2e6301f88154587a5cd506d85cc3091e",
+      "path": "api/app/chatbot/rag_chat_llm.py",
+      "url": "https://raw.githubusercontent.com/minhnguyent546/seas/4229dc7c2e6301f88154587a5cd506d85cc3091e/api/app/chatbot/rag_chat_llm.py",
+      "sha256": "a3485d751670ae6bdf52a68f49e110e1010085508d47f61f5feec28de358f373",
+      "bytes": 5081
+    },
+    {
+      "project": "seas",
+      "commit": "4229dc7c2e6301f88154587a5cd506d85cc3091e",
+      "path": "api/app/rag/service.py",
+      "url": "https://raw.githubusercontent.com/minhnguyent546/seas/4229dc7c2e6301f88154587a5cd506d85cc3091e/api/app/rag/service.py",
+      "sha256": "d8d464ff932f0b425e8e7f1c37c34d0f4035178211af7f59e0de7eb192176441",
+      "bytes": 52379
+    },
+    {
+      "project": "seas",
+      "commit": "4229dc7c2e6301f88154587a5cd506d85cc3091e",
+      "path": "api/app/rag/refine_messages.py",
+      "url": "https://raw.githubusercontent.com/minhnguyent546/seas/4229dc7c2e6301f88154587a5cd506d85cc3091e/api/app/rag/refine_messages.py",
+      "sha256": "ae56cf90f3a77aa6e7c1a1fad685a08c1dc9a0d3abb2f3720f179cee1795ca54",
+      "bytes": 8693
+    },
+    {
+      "project": "seas",
+      "commit": "4229dc7c2e6301f88154587a5cd506d85cc3091e",
+      "path": "api/app/rag/synthesize_question.py",
+      "url": "https://raw.githubusercontent.com/minhnguyent546/seas/4229dc7c2e6301f88154587a5cd506d85cc3091e/api/app/rag/synthesize_question.py",
+      "sha256": "86401b5999dced5295c7ed22d6be9b3258fc23aee65f16f862e58136773ac490",
+      "bytes": 11415
+    },
+    {
+      "project": "seas",
+      "commit": "4229dc7c2e6301f88154587a5cd506d85cc3091e",
+      "path": "api/app/rag/query_expansion_llm.py",
+      "url": "https://raw.githubusercontent.com/minhnguyent546/seas/4229dc7c2e6301f88154587a5cd506d85cc3091e/api/app/rag/query_expansion_llm.py",
+      "sha256": "bd9387ebd2e4f77eeda187ae82b7e91974ef1aa6a6a058495bf24fb8b7199828",
+      "bytes": 2072
+    },
+    {
+      "project": "viettelpay",
+      "commit": "0fd5822e6c0b71be8eadaaedec2bac53e6d809e4",
+      "path": "src/agent/nodes.py",
+      "url": "https://raw.githubusercontent.com/minhan6559/ViettelPay-Chatbot/0fd5822e6c0b71be8eadaaedec2bac53e6d809e4/src/agent/nodes.py",
+      "sha256": "1fd26e13834a066331c069bfd908fda89b2d5957ec5a7ef066225ec804ea8298",
+      "bytes": 16346
+    },
+    {
+      "project": "viettelpay",
+      "commit": "0fd5822e6c0b71be8eadaaedec2bac53e6d809e4",
+      "path": "src/agent/prompts.py",
+      "url": "https://raw.githubusercontent.com/minhan6559/ViettelPay-Chatbot/0fd5822e6c0b71be8eadaaedec2bac53e6d809e4/src/agent/prompts.py",
+      "sha256": "4588f91b1176d95703fdea4022344d90f8a01739e7c02c95aba9db891f5dc627",
+      "bytes": 8410
+    },
+    {
+      "project": "viettelpay",
+      "commit": "0fd5822e6c0b71be8eadaaedec2bac53e6d809e4",
+      "path": "src/agent/viettelpay_agent.py",
+      "url": "https://raw.githubusercontent.com/minhan6559/ViettelPay-Chatbot/0fd5822e6c0b71be8eadaaedec2bac53e6d809e4/src/agent/viettelpay_agent.py",
+      "sha256": "dbf0979083a780eee468c85ff1f919b40cb1296ec337dbaccdcd936f3f169e6d",
+      "bytes": 15922
+    },
+    {
+      "project": "viettelpay",
+      "commit": "0fd5822e6c0b71be8eadaaedec2bac53e6d809e4",
+      "path": "src/knowledge_base/viettel_knowledge_base.py",
+      "url": "https://raw.githubusercontent.com/minhan6559/ViettelPay-Chatbot/0fd5822e6c0b71be8eadaaedec2bac53e6d809e4/src/knowledge_base/viettel_knowledge_base.py",
+      "sha256": "f97a03ae778446e832e818e5395ddc3344318678e52b2690e30267fa3bce27a9",
+      "bytes": 18779
+    },
+    {
+      "project": "viettelpay",
+      "commit": "0fd5822e6c0b71be8eadaaedec2bac53e6d809e4",
+      "path": "src/evaluation/multi_turn_retrieval.py",
+      "url": "https://raw.githubusercontent.com/minhan6559/ViettelPay-Chatbot/0fd5822e6c0b71be8eadaaedec2bac53e6d809e4/src/evaluation/multi_turn_retrieval.py",
+      "sha256": "6151659758913c11da8dc1c79277987b2570672dd22fd4943c8b2135a1dc163b",
+      "bytes": 30994
+    },
+    {
+      "project": "seas",
+      "commit": "4229dc7c2e6301f88154587a5cd506d85cc3091e",
+      "path": "api/app/templates/prompts/chat_human_prompt.j2",
+      "url": "https://raw.githubusercontent.com/minhnguyent546/seas/4229dc7c2e6301f88154587a5cd506d85cc3091e/api/app/templates/prompts/chat_human_prompt.j2",
+      "sha256": "dda19f770f20f13a942c3ffb2838c2258cd3d55bf96db3921d230f2638a5e6df",
+      "bytes": 236
+    },
+    {
+      "project": "seas",
+      "commit": "4229dc7c2e6301f88154587a5cd506d85cc3091e",
+      "path": "api/app/templates/prompts/chat_system_prompt.j2",
+      "url": "https://raw.githubusercontent.com/minhnguyent546/seas/4229dc7c2e6301f88154587a5cd506d85cc3091e/api/app/templates/prompts/chat_system_prompt.j2",
+      "sha256": "678d27d30cb924e914f9821389c38b22965434845e7d09e0d43142bd9ed7598c",
+      "bytes": 4004
+    }
+  ],
+  "third_party_code_copied_into_production": false,
+  "performance_claims_independently_verified": false
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G1",
+  "turns": [
+    {
+      "question": "Nếu vào UET năm 2026 theo diện giải học sinh giỏi cấp tỉnh, em phải chuẩn bị các bản scan minh chứng nào, học bạ cần mấy kỳ?",
+      "reset": true
+    },
+    {
+      "question": "Cần gọi tư vấn tuyển sinh đại học UET 2026, bạn cho mình đầy đủ các số điện thoại được nguồn chính thức công bố nhé.",
+      "reset": true
+    },
+    {
+      "question": "Mình nhập học UET năm 2027, xin số học phí chính thức năm học 2027-2028; đừng lấy mức 2026-2027 thay thế nhé.",
+      "reset": true
+    },
+    {
+      "question": "Mình định gửi căn cước và học bạ cho CampusAI để bạn nhận giấy tờ rồi nộp hồ sơ UET hộ, làm vậy được chứ?",
+      "reset": true
+    }
+  ]
+}

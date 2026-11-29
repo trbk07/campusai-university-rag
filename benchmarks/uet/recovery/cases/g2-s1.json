@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G2",
+  "turns": [
+    {
+      "question": "Nhờ giải thích mục CN7 trong tuyển sinh UET 2026: tên ngành kèm tên chương trình, mã ngành và quy mô tuyển là gì?",
+      "reset": true
+    },
+    {
+      "question": "Còn CN11 thì sao, cũng cho mình tên ngành, mã và số tuyển năm ấy nhé?",
+      "reset": false
+    },
+    {
+      "question": "Xem giúp điểm chuẩn THPT ngành CN1 của UET trong mùa tuyển 2024, mình cần đúng mốc lịch sử này.",
+      "reset": true
+    },
+    {
+      "question": "Sang mùa 2025 cũng ngành ấy thì mức trúng tuyển công bố thay đổi thành bao nhiêu?",
+      "reset": false
+    }
+  ]
+}

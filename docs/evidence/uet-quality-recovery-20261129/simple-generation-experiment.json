@@ -1,0 +1,52 @@
+{
+  "kind": "frozen_current_vs_simple_generation_experiment",
+  "frozen_utc": "2026-11-29T13:14:38+00:00",
+  "phase": "Final Quality Recovery & Public Release",
+  "technical_group": "G3",
+  "hypothesis": "The current claims/qualifications plus exact-per-claim quote contract and numeric validator reject some otherwise correct provider drafts and fragment useful prose. One natural answer string with one server-mapped source marker per factual paragraph can reduce schema/quote false rejection and produce more coherent answers while preserving source/year/programme/number grounding and citation quality.",
+  "baseline_before_change": "G2 candidate A: current claims/qualifications generation contract, current context resolver, pinned BGE-M3 index, same verified Gemini Free Tier model and exact options.",
+  "candidate_under_test": "G3 candidate B: same model, temperature, token cap, single provider call, corpus/index, retrieval, context resolver, evidence packing, policy and UI; response schema is a single natural Vietnamese answer string, with one internal server-resolved evidence marker per factual paragraph. Each paragraph is bound to exactly one packed record. Keep source/year/programme/number marker checks and server-owned citation cards; remove exact-quote arrays, microclaim array, qualifications array and generic missing-information footer.",
+  "candidate_configuration_limit": "This is the sole alternative to generation A; no alternative model or further prompt sweep.",
+  "cohort_assignment": {
+    "G2": "Candidate A, current claims/qualifications pipeline; 12 precommitted turns.",
+    "G3": "Candidate B, simple natural-answer pipeline; 12 different precommitted turns.",
+    "R": "Reserved final same-candidate readiness cohort; do not consume unless G3 passes development readiness prerequisites and budget/quota remain."
+  },
+  "topic_balance": {
+    "G2": {
+      "turns": 12,
+      "answerable": 10,
+      "absence": 2,
+      "groups": {
+        "absence": 2,
+        "methods": 1,
+        "procedures": 2,
+        "programmes": 2,
+        "scores": 3,
+        "tuition_scholarships": 2
+      }
+    },
+    "G3": {
+      "turns": 12,
+      "answerable": 10,
+      "absence": 2,
+      "groups": {
+        "absence": 2,
+        "methods": 2,
+        "procedures": 2,
+        "programmes": 2,
+        "scores": 2,
+        "tuition_scholarships": 2
+      }
+    }
+  },
+  "same_rubric_file": "benchmarks/uet/recovery/scoring_rubric.json",
+  "same_rubric_sha256": "8234bd8799d1c85e18d8b832b08a585e251b474a8d04d0358cff0529fdc73009",
+  "bank_commitment_sha256": "bf401b6a2d7d2e6b2b2ede2894281caf88a009e8379f6724e42f3e1f9f6d5426",
+  "questions_sha256": "1c43160923abf64e09fd4222372b96f30a85b416b7461a0b9593fc061b0b5a78",
+  "gold_sha256": "ce142b3144c98dc03aa1cca1f7c97e7be923398d2d26b5b9cf050cd6eedafbcf",
+  "heldout_opened": false,
+  "question_reuse": "Zero. Each precommitted turn may be submitted once. All failures are retained; no retry or question replacement.",
+  "selection_rule": "Do not select a winner by one attractive answer. G3 is retained only if supported factual correctness, citation integrity and critical misinformation remain intact and the G2/G3 per-cohort results show a meaningful improvement in completeness/false rejection without provider or latency regression that makes it unusable. Otherwise keep the best justified prior candidate and report NOT MET.",
+  "no_pooled_score": true
+}

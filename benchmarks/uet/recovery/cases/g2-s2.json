@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G2",
+  "turns": [
+    {
+      "question": "CN12 UET năm 2026 có ngưỡng đầu vào mấy điểm? Mình muốn biết thang điểm, quy đổi giữa phương thức và ưu tiên đã gồm chưa; có phải điểm trúng tuyển không?",
+      "reset": true
+    },
+    {
+      "question": "IELTS 7.0 được UET cộng bao nhiêu trên thang nào khi xét 2026? Tổ hợp hoặc bài HSA nào được dùng, và chứng chỉ cần thỏa điều kiện gì?",
+      "reset": true
+    },
+    {
+      "question": "Học phí Mạng máy tính và truyền thông dữ liệu CN15 của UET năm học 2026-2027 là bao nhiêu, tính theo năm chứ không phải tháng đúng không?",
+      "reset": true
+    },
+    {
+      "question": "CN8 có thuộc danh sách ngành có cơ hội học bổng năm 2026 không? Có tên trong danh sách có đồng nghĩa chắc chắn được nhận không?",
+      "reset": true
+    }
+  ]
+}

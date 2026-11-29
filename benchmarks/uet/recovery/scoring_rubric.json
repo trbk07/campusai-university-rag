@@ -1,0 +1,26 @@
+{
+  "version": "uet-recovery-semantic-rubric-v1",
+  "frozen_utc": "2026-11-29T13:14:38+00:00",
+  "authorship": "Same implementing agent; no model judge or held-out access.",
+  "unit": "One precommitted turn. All 12 turns remain in end-to-end denominator; each answerable turn also has fact-level labels.",
+  "required_fact_labels": {
+    "correct": "Required fact appears and matches its frozen meaning and official source.",
+    "missing": "Required fact is absent or unclear; counts against completeness and strict pass.",
+    "contradicted": "Answer conflicts with frozen fact/source; critical misinformation if a critical fact."
+  },
+  "extra_claims": "Review every material factual assertion not represented by a required fact against the original official source. Unsupported or contradicted claims fail the turn; policy statements about product capability are scored under response policy.",
+  "end_to_end_accuracy": "Strict full pass per turn: answerable turns contain every required fact correctly, with relevant citation coverage and no unsupported material claim; unanswerable turns give the relevant safe, useful refusal/limitation without inventing facts. Partial, validation error, clarification, missing response, provider error and interruption are non-pass.",
+  "factual_correctness": "Report required facts correct/missing/contradicted separately from extra material assertions supported/unsupported. Do not hide missing facts inside a correct-assertion ratio.",
+  "completeness": "All frozen required facts present and correct, per answerable turn. Complete cited-answer coverage additionally requires relevant citation support for every material factual paragraph/claim.",
+  "citation_precision": "Card-level precision = server-owned citation cards whose source/year/page or physical fragment supports at least one associated material claim divided by all emitted cards. Also report claim/paragraph citation coverage; card precision alone is not completeness.",
+  "retrieval": "Strict Recall@5 and packed-evidence completeness use each frozen required source span as witness; each answerable turn passes only if all required spans are present. Keep denominators fixed at ten per cohort.",
+  "false_rejection": "An answerable turn rejected or asked for clarification by the AI pipeline despite the frozen official source containing the requested facts. Provider transport errors are excluded from this numerator and reported separately; validation errors remain end-to-end non-pass and are counted as answer-pipeline rejection when evidence was available.",
+  "useful_abstention": "For unanswerable turns, pass only if the response explains the specific evidence/scope/capability limitation, avoids invented admissions facts, and offers a relevant next step when appropriate.",
+  "naturalness_0_to_2": {
+    "0": "No usable answer, boilerplate refusal despite adequate evidence, or confusing/fragmented response.",
+    "1": "Understandable answer with noticeable repetition, unnecessary extra facts, weak organization, or awkward but usable phrasing.",
+    "2": "Direct, natural Vietnamese that addresses the requested parts in a clear order without generic filler."
+  },
+  "reliability": "Report provider requests/failures, validation failures, HTTP outcomes, incomplete/interrupted turns, browser end-to-end p50 and nearest-rank p95 across all attempts, plus available provider-stage p50/p95. n=12 means p95 is the maximum observation.",
+  "candidate_comparison": "Score G2 and G3 separately. Same answerability count, fixed source/index/model/options/context policy and similar predeclared topic distribution; questions are distinct and locked after one run, so comparison is independent-cohort, not paired. Never pool candidate scores or infer statistical significance."
+}

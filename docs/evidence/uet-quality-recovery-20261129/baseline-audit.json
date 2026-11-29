@@ -1,0 +1,1643 @@
+{
+  "kind": "recovery_immutable_baseline_audit",
+  "recorded_utc": "2026-11-29T10:57:26.706619+00:00",
+  "baseline_commit": "b9b036e7a0c8fbb353a0d9209fabfac3f63e3a31",
+  "protected_hashes": {
+    "src/campusai/retrieval/identity_anchors.py": "84ca53dd1a1fcbc1ce8e14c6fe2ed3b604febee0ed7adf5130f8269553cf43f4",
+    "tests/test_identity_vocabulary_cache.py": "7a83daa3c2f185f151f338c79035e20041d28e06533be175fd836af9fbd80593",
+    "benchmarks/uet/holdout.questions.jsonl": "c29f94f5e6bf6741915bc85e02d5f6e76474bc9ee0d40acb147adc18c74ddf41",
+    "benchmarks/uet/holdout.gold.jsonl": "5b436708c888decae34bdfa2c455ee2ca0fcb0bb1ca64e2ac898a3fd55ff6fa9",
+    "evaluation/results/campusai_100_remediation_20261103/results.json": "268c1488d77c46737a2c88d06d46615dce12e23222d30919b7e2b32d5b171e8f",
+    "src/campusai/rag/uet_answer.py": "382414f8a7519458480b8e92e6c7e3d5a706405c1e71f832f168219be7b7690d"
+  },
+  "original_budget_8_3_sha256": "b52b28392c5814eef8337eb60190ae52452e232bcf7f4ae6f43cc55dfb471218",
+  "historical_evidence_inventory": [
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/before.json",
+      "bytes": 4332,
+      "sha256": "e3ddc4bb4c88ec16567a348a8cfb8612bfd42db83d6ac1ff70d6874de13c8ecb",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "counts",
+        "raw_junit_sha256",
+        "receipt",
+        "suite_seconds",
+        "notable_cases"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/case-1.json",
+      "bytes": 778,
+      "sha256": "c2a8034eea9bfae776a5d1bfca4c388fd9839e6fcdef0cb33d972ee20d9d8fda",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "turns"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/case-2.json",
+      "bytes": 549,
+      "sha256": "255d4593cbda97d4a322b8e20642de2093776165e5d48e58e98e53d6ce955e03",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "turns"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/ci.json",
+      "bytes": 17974,
+      "sha256": "d633fbbf534f060bfcbdc6d1d686d6a59fcf203fdcef96f0bed51f2900c1a2a1",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "source_commit",
+        "authenticated",
+        "workflow_run",
+        "jobs",
+        "provider_requests",
+        "heldout_requests",
+        "per_case_artifacts_downloaded"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/cleanup.json",
+      "bytes": 2204,
+      "sha256": "0bde837f46fa4a66ad07757034b936bb87135afa03380158d94bf2236464224e",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "recorded_utc",
+        "targets",
+        "acl_changed",
+        "videos_deleted",
+        "raw_results_logs_junit_journals_recording_metadata_retained",
+        "note"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/collection-control.json",
+      "bytes": 20061,
+      "sha256": "e4fc7093a1cfe541a5a2190423dc303994c3dbcb2e0f9e6b96f7fc66dafd8aba",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "recorded_utc",
+        "candidate_commit",
+        "candidate_core_sha256",
+        "status",
+        "planned_segments",
+        "max_questions",
+        "stop_globally_on_service_error",
+        "question_retries",
+        "provider_retries",
+        "fallbacks",
+        "quota_or_circuit_reset",
+        "credential_file_changed",
+        "lock_preflight",
+        "owner_entitlement_record_sha256",
+        "first_launch"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/contract-audit.json",
+      "bytes": 683,
+      "sha256": "1f189989a533fc6001c84ce12fd7c1eabca669e5a5da594b73287308fd7cdf26",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "validator_ast_identical_to_parent",
+        "claim_and_qualification_total_cap",
+        "one_generate_json_call",
+        "new_external_dependencies",
+        "generation_options_changed",
+        "ranking_or_packing_changed",
+        "public_response_schema_changed",
+        "automatic_retry_added",
+        "runtime_has_benchmark_gold_or_answer_injection",
+        "limitation"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/focused.json",
+      "bytes": 1219,
+      "sha256": "0c2d0a357b23b140708decfca3d106e0a13cb0b1a27e6cc1ff556a64e2e24728",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "counts",
+        "raw_junit_sha256",
+        "receipt",
+        "suite_seconds",
+        "notable_cases"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/full.json",
+      "bytes": 1415,
+      "sha256": "7cc41181b45e4c7a9fb4368c0e910e19f566d272f7b0aa7d0fbba988fc572a15",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "counts",
+        "raw_junit_sha256",
+        "receipt",
+        "suite_seconds",
+        "notable_cases"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/http-trace-s1.json",
+      "bytes": 1164,
+      "sha256": "2cd61e4cef2f8d48cc9186e2d0365d63818793b6a1d6b367a2a3d40f2d9edf60",
+      "json_parsed": true,
+      "top_level_keys": null
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/http-trace-s2.json",
+      "bytes": 1037,
+      "sha256": "28c44df28597e80e1beac94da23ae8d329928d2fbc6ecad7c7df3ae3c5f60a2e",
+      "json_parsed": true,
+      "top_level_keys": null
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/lock-audit.json",
+      "bytes": 6482,
+      "sha256": "c63a3a83590531b83f6939f45bd1d363507dd4d8cbc8b6de4a695a6bc137d2ac",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "status",
+        "old_journals_checked",
+        "old_journals_byte_identical",
+        "current_journals",
+        "prior_registry",
+        "segment2_preflight_registry",
+        "segment1_journal_unchanged_after_segment2",
+        "registry_sha256",
+        "distinct_locked_questions",
+        "eligible_preselected_buffer_turns_remaining",
+        "new_questions",
+        "new_journals_sha256",
+        "questions_resent",
+        "heldout_requests",
+        "stopped_dev40_resumed",
+        "bank_and_index_match_frozen_commitment",
+        "historical_scores_rewritten"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/native-summary.json",
+      "bytes": 5241,
+      "sha256": "2b058e0c01f36c30cd616dda2ba9cf1a642c79ad1abf4e8548ebc8333bf78cc5",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "candidate_commit",
+        "recorded_utc",
+        "questions",
+        "segments",
+        "http_200",
+        "provider_attempts",
+        "provider_successes",
+        "provider_errors",
+        "validation_errors",
+        "question_retries",
+        "provider_retries",
+        "fallbacks",
+        "answered",
+        "insufficient_evidence",
+        "strict_complete_responses",
+        "partial_responses",
+        "failed_responses",
+        "complete_cited_answerable_responses",
+        "false_rejections_among_answerable",
+        "supported_emitted_citation_cards",
+        "answered_turns_with_generated_qualifications",
+        "actual_latency_seconds",
+        "tokens",
+        "turns",
+        "eligible_buffer_remaining",
+        "post_dev_generic_trials_consumed",
+        "retrieval_variants_consumed",
+        "final_readiness",
+        "heldout_requests",
+        "stopped_dev40_resumed",
+        "statistically_paired_improvement_claim",
+        "pooled_historical_score",
+        "independent_accuracy_score",
+        "latency_limitations",
+        "availability_limitations",
+        "tier_caveat",
+        "retained_candidate"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/preselection.json",
+      "bytes": 21875,
+      "sha256": "979244aa5e293b2fe9e310170c98164b5ce58d5cf1d077b9a9b437485e69b466",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "recorded_utc",
+        "prepared_from_parent_commit",
+        "candidate_source_sha256",
+        "candidate_code_change",
+        "planned_questions",
+        "case_files_sha256",
+        "bank_commitment_sha256",
+        "lock_preflight",
+        "source_index_match_frozen_commitment",
+        "preselected_before_predictions",
+        "max_questions",
+        "segments",
+        "segment_reason",
+        "independent_accuracy_score",
+        "paired_ab",
+        "resume_stopped_dev40",
+        "heldout_requests",
+        "new_retrieval_variants",
+        "question_retries",
+        "provider_retries",
+        "provider_fallbacks",
+        "candidate_commit_must_be_bound_before_generation"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/publication-bindings.json",
+      "bytes": 2979,
+      "sha256": "b3632c9467db4fabc29b8ff68e31d4e7f5694d698fb841b6bb68e0940f2f91a4",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "candidate_commit",
+        "recorded_utc",
+        "raw_files_unmodified",
+        "redaction",
+        "segments",
+        "working_tree_caveat",
+        "ci_per_case_artifacts_downloaded",
+        "raw_recordings_and_journals_retained",
+        "no_video_in_git"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/README.md",
+      "bytes": 11047,
+      "sha256": "c03dcf11ee8aa586468de05d26da54d783c0c1331ee3e4fa400132a032614613"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/receipt.json",
+      "bytes": 13178,
+      "sha256": "37284d4e9e70dbb1035276ad48f2d2a62df5623e4eb4b21a9204a4f231596c61",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "recorded_utc",
+        "source_commit",
+        "source_core_sha256",
+        "publication_scope",
+        "release_status",
+        "final_heldout_status",
+        "source_ci",
+        "native",
+        "allowances",
+        "video_review",
+        "cleanup",
+        "owner_unrelated_files_unchanged_sha256",
+        "plan_section_8_3_sha256",
+        "raw_local_files_sha256",
+        "files_sha256",
+        "report_files_sha256",
+        "report_working_tree_files_sha256",
+        "report_hash_note",
+        "publication_audit_history",
+        "caveats"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/recording-s1.json",
+      "bytes": 1030,
+      "sha256": "b9f5eac8ae8375401a750b87ea660de3d1be4226bad0e68b6f27f346d5f62cb2",
+      "json_parsed": true,
+      "top_level_keys": [
+        "started_utc",
+        "ended_utc",
+        "actual_browser_viewport",
+        "capture",
+        "path",
+        "fps",
+        "error",
+        "encoded_frames",
+        "elapsed_seconds",
+        "retention",
+        "bytes",
+        "sha256",
+        "decoded_frames",
+        "sampled_fps",
+        "local_path",
+        "raw_recording_sha256",
+        "encoded_duration_seconds",
+        "review_status",
+        "frame_metadata_omitted_from_public_receipt",
+        "provider_is_fixture",
+        "external_public_deployment"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/recording-s2.json",
+      "bytes": 1027,
+      "sha256": "addb28f31931d04c99d82c2a967e0225fb7ff6f0bdcef8dd4db041065216695b",
+      "json_parsed": true,
+      "top_level_keys": [
+        "started_utc",
+        "ended_utc",
+        "actual_browser_viewport",
+        "capture",
+        "path",
+        "fps",
+        "error",
+        "encoded_frames",
+        "elapsed_seconds",
+        "retention",
+        "bytes",
+        "sha256",
+        "decoded_frames",
+        "sampled_fps",
+        "local_path",
+        "raw_recording_sha256",
+        "encoded_duration_seconds",
+        "review_status",
+        "frame_metadata_omitted_from_public_receipt",
+        "provider_is_fixture",
+        "external_public_deployment"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/results-s1.json",
+      "bytes": 323444,
+      "sha256": "6cf1dfdd8ae2535c6ca4012ca8a6c935490bc1d4c15df26fecfd88c64582767e",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "independent_accuracy_score",
+        "started_utc",
+        "expected_turns",
+        "segment_expected_turns",
+        "prior_attempted_digests",
+        "continuation",
+        "stop_policy",
+        "journal_path",
+        "lock_preflight",
+        "responses",
+        "model",
+        "provider",
+        "video_review",
+        "real_encoder_and_provider",
+        "cohort",
+        "bank_commitment_sha256",
+        "case_turns",
+        "production_behavior_changed",
+        "runtime_sha256",
+        "runtime_environment",
+        "provider_preflight",
+        "status",
+        "browser_exceptions",
+        "http_trace",
+        "ended_utc"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/results-s2.json",
+      "bytes": 254590,
+      "sha256": "d02649f0860a7ba8fb676821f9b3e503344bbf91e06330368320a867f041a906",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "independent_accuracy_score",
+        "started_utc",
+        "expected_turns",
+        "segment_expected_turns",
+        "prior_attempted_digests",
+        "continuation",
+        "stop_policy",
+        "journal_path",
+        "lock_preflight",
+        "responses",
+        "model",
+        "provider",
+        "video_review",
+        "real_encoder_and_provider",
+        "cohort",
+        "bank_commitment_sha256",
+        "case_turns",
+        "production_behavior_changed",
+        "runtime_sha256",
+        "runtime_environment",
+        "provider_preflight",
+        "status",
+        "browser_exceptions",
+        "http_trace",
+        "ended_utc"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s1/turn-1-answer.png",
+      "bytes": 114292,
+      "sha256": "ac86337808f6e2c10b050f1a9ae4404681b498cae1cc776401416622ef68eddc"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s1/turn-1-source.png",
+      "bytes": 117802,
+      "sha256": "1453015dcd4f4a78d03071e2ade5dffb6cff6d7e29220621d60ff98efc2ec52b"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s1/turn-2-answer.png",
+      "bytes": 67544,
+      "sha256": "0a7c060c22f7380163b94fa2da27178c0a1d219a422ec55214f5cf05d670c85d"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s1/turn-3-answer.png",
+      "bytes": 90986,
+      "sha256": "b6a4061d688514301acdd751fcef9b6ea63a5753fb80d02a1e03cd587506f131"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s1/turn-3-source.png",
+      "bytes": 102867,
+      "sha256": "f791a52850411fd9642b90497a0225b23e5a1966dd57e5a02ae359d187521d96"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s1/turn-4-answer.png",
+      "bytes": 91864,
+      "sha256": "47ae2073cfb11884bc134a8a29c3623f2c2ce0337f47710b07a22fbc32cc90b5"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s1/turn-4-source.png",
+      "bytes": 128105,
+      "sha256": "95f10f28e0e4a08a6de18ea071df5af2613a3efd81500e7be2660caa438d0ab5"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s1/welcome.png",
+      "bytes": 79264,
+      "sha256": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s2/turn-1-answer.png",
+      "bytes": 67241,
+      "sha256": "aa14237813a9438f236243e2cb6b2e5e68b3148f7e07c2fa8ae395b1ca847d15"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s2/turn-2-answer.png",
+      "bytes": 66523,
+      "sha256": "b1562544a1ad7e2b919ee416a681c68b107fa2d0ebc5438e2a453e531baa10bf"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s2/turn-3-answer.png",
+      "bytes": 67283,
+      "sha256": "b404a685072bd74d32ec8fcbc3c5709e020472e315410d05487d2806b69f1af4"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/s2/welcome.png",
+      "bytes": 79264,
+      "sha256": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51"
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/segment2-preflight.json",
+      "bytes": 19821,
+      "sha256": "8c8b8e454f1da78589eeda85637051dbaa99534c3d7a37589404edc0da785f31",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "candidate_commit",
+        "segment1_status",
+        "segment1_actual_turns",
+        "segment1_results_sha256",
+        "segment1_journal_sha256",
+        "runtime_sha256_all_unchanged",
+        "first_segment_service_errors",
+        "case2_sha256",
+        "lock_preflight",
+        "stopped_dev40_resume",
+        "question_or_provider_retry",
+        "new_selection_after_outcomes",
+        "provider_requests_in_this_preflight"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/semantic-review.json",
+      "bytes": 13796,
+      "sha256": "4b52937195755c56188437f40915cb92ebe0947a5d3d05a88a60eee546bc456a",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "candidate_commit",
+        "recorded_utc",
+        "reviewer_independent",
+        "model_judge_requests",
+        "rubric_or_gold_changed",
+        "heldout_opened",
+        "independent_accuracy_score",
+        "all_partial_and_failed_outputs_remain_non_pass",
+        "reviews",
+        "conclusions"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-qualification-contract-20261129/source-verification.json",
+      "bytes": 6384,
+      "sha256": "86198c1c7560d9b6d5f2fe75e14c3e53daacb0432726b287f26ae79b5e8558c9",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "recorded_utc",
+        "reviewer_independent",
+        "external_source_requests",
+        "sources",
+        "quarantined_schedule_note",
+        "pdf_page_numbers_are_physical"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/deployment-access.json",
+      "bytes": 1133,
+      "sha256": "8487c9b63fc19e2986a217ef13ba50c5032432db67be958eb2bc60124193a22c",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "source",
+        "queries",
+        "vercel",
+        "backend_integrations_found",
+        "eligible_free_backend_verified",
+        "resource_provisioned",
+        "billing_or_permission_changed",
+        "decision"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/hosting-followup.json",
+      "bytes": 5392,
+      "sha256": "fefda05b1a8736202bbeec83e97ed8d297995ca3a5e6f8ee2458464a5ad54b64",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observation_date",
+        "source_head",
+        "requested_deliverable",
+        "status",
+        "unpublished_site",
+        "accessible_backend_allocation_verified",
+        "access_observation",
+        "hosting_options",
+        "policy_evidence",
+        "local_resource_evidence",
+        "quality",
+        "authorization_boundary",
+        "provider_or_evaluation_requests_in_followup",
+        "billing_enabled",
+        "paid_plan_or_trial_activated",
+        "public_inference_opened",
+        "public_url",
+        "completion_claim",
+        "retention"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/model-metadata.json",
+      "bytes": 2792,
+      "sha256": "9788e5b573522d3b64a71bd7e6bf8d315904f6800750c3ceeff8a58ccf1b4767",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "source_commit",
+        "method",
+        "endpoint",
+        "attempts",
+        "retries",
+        "question_payload_sent",
+        "generate_content_requests",
+        "credential_source",
+        "reference",
+        "metadata",
+        "inference_recovery_verified",
+        "free_tier_entitlement_verified",
+        "limits",
+        "http_status",
+        "protected_evaluation_sha256",
+        "protected_evaluation_unchanged",
+        "local_deployment_capabilities"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/offline-generation-audit.json",
+      "bytes": 34951,
+      "sha256": "affa5fa46daa52f708821e9e251fc28220200c77391bdd5ca9617d3cd2e08697",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "source_commit",
+        "reviewer",
+        "provider_generation_requests",
+        "new_retrieval_calls",
+        "heldout_queries",
+        "locked_questions_resent",
+        "runtime_changed",
+        "post_dev_generic_fixes_consumed_by_this_audit",
+        "post_dev_generic_fixes_remaining",
+        "summary_sha256",
+        "original_leaf_sha256",
+        "validator_source_sha256",
+        "replay_rows",
+        "decision"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/owner-entitlement-addendum.json",
+      "bytes": 952,
+      "sha256": "fb9ed6539c78bede0116c296cc762038b8ae6b67f9c09bd45523218c98096668",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "original_record",
+        "original_record_sha256",
+        "reason",
+        "raw_owner_reply",
+        "independent_authenticated_dashboard_observation",
+        "credential_shared",
+        "billing_enabled_by_agent",
+        "quota_reset"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/owner-entitlement.json",
+      "bytes": 1513,
+      "sha256": "722decfbff96f9b8f34b88e79c9fd223a3fbaf7a897be8aed10fd6bcedff3d0f",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "recorded_utc",
+        "source",
+        "project_display_name",
+        "model",
+        "tier",
+        "billing_set_up",
+        "verification_or_upgrade_request_seen",
+        "reported_limits",
+        "reported_displayed_usage",
+        "display_time_window",
+        "raw_owner_reply",
+        "credential_shared",
+        "provider_reliability_proven",
+        "generation_requests_in_this_record",
+        "quota_reset",
+        "decision"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/provider-policy.json",
+      "bytes": 3753,
+      "sha256": "6b6d5a3e69d89fcf8e45d4745350ef0562829d1be52bd1ecb78ebff1b776227e",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "source_commit",
+        "fixed_model",
+        "sources",
+        "owner_project_status",
+        "owner_active_limits",
+        "owner_question_sent",
+        "owner_question_status_at_recording",
+        "generation_decision",
+        "code_decision",
+        "new_authenticated_metadata_gets",
+        "new_provider_generation_requests",
+        "new_retrieval_requests",
+        "heldout_queries",
+        "locked_questions_resent",
+        "runtime_changed",
+        "additional_generic_application_fixes",
+        "remaining_post_dev_generic_fixes",
+        "hosting_prerequisite",
+        "release_status"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/README.md",
+      "bytes": 6362,
+      "sha256": "d04dd91c272ce9b0b5913bb0785f93a27d02cf4b8d21a4fe957031ad9bf70609"
+    },
+    {
+      "path": "docs/evidence/uet-release-blockers-20261129/receipt.json",
+      "bytes": 1170,
+      "sha256": "2b83bd30761a29a677aca2ca9abb0094e1789dffc469a58dc4724c6024c53201",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "base_commit",
+        "tested_production_source_commit",
+        "new_authenticated_provider_metadata_gets",
+        "new_provider_generation_requests",
+        "new_retrieval_requests",
+        "locked_questions_resent",
+        "heldout_queries",
+        "new_native_accuracy_score",
+        "runtime_changed",
+        "new_post_dev_generic_fixes",
+        "remaining_post_dev_generic_fixes",
+        "artifact_sha256",
+        "acceptance",
+        "temporary_files_created"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/ci.json",
+      "bytes": 27851,
+      "sha256": "f1846432459013630f78c833511a27170a115ea8d469f28a3b898e6e8eb37d9a",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "method",
+        "run",
+        "jobs",
+        "scope",
+        "per_case_artifacts_downloaded",
+        "limits"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/cleanup.json",
+      "bytes": 2243,
+      "sha256": "838f643559b5b1c021249f36e7bed2ad70f51fecc3cf12f6171c0cdc443f4903",
+      "json_parsed": true,
+      "top_level_keys": [
+        "retained_evidence",
+        "observed_utc",
+        "temporary_targets",
+        "kind"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/native-error-taxonomy.json",
+      "bytes": 4041,
+      "sha256": "7292843b1d258f92ee45cdf783fd02fe8ad906772f4b404cbd649eb737e393a4",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "provider_requests",
+        "generation_requests",
+        "retrieval_requests",
+        "holdout_queries_executed",
+        "summary_sha256",
+        "historical_classifier_bytes_verified",
+        "original_leaf_sha256",
+        "results",
+        "interpretation",
+        "raw_upstream_status_and_body_retained",
+        "correction",
+        "stop_policy"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/README.md",
+      "bytes": 7009,
+      "sha256": "1bf509107208f698ef577b2a4a67a8da9a26728c23e0e9efbe8cab5e83d7b181"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/receipt.json",
+      "bytes": 3223,
+      "sha256": "462240d7d3c51f1493cc4db83ab3b1bc821b4cf0803075216e949f92ce6e57ac",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "base_commit",
+        "post_dev_generic_fix",
+        "maximum_post_dev_generic_fixes",
+        "scope",
+        "provider_requests",
+        "live_evaluation_questions_sent",
+        "holdout_queries_executed",
+        "source_sha256",
+        "native_taxonomy_audit_sha256",
+        "before",
+        "focused_after",
+        "full_offline",
+        "browser",
+        "unchanged_native_results",
+        "limitations",
+        "ci_status",
+        "source_commit",
+        "ci_receipt",
+        "cleanup_receipt"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/desktop-answer-fixture.png",
+      "bytes": 97968,
+      "sha256": "4be1bcad24623db4dea81c2ef6e5cc8bb222f3b4f9d87fce127eb6f4a2cad9b9"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/desktop-welcome.png",
+      "bytes": 65841,
+      "sha256": "11f18abd3dbb10835c24edbe25730dad72dcbe04de29d4eac3e38ca06da08c57"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/mobile-answer-fixture.png",
+      "bytes": 47467,
+      "sha256": "f583e662bb7c2957fd84d820abb42a027408c29ae634a9b93ba87a3f57f86c85"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/mobile-welcome-360.png",
+      "bytes": 37221,
+      "sha256": "5e7349c752ad091138cf0fa8f76327505b953e8a201bc44e59dec5fed57854f8"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/overloaded-desktop-fixture.png",
+      "bytes": 65001,
+      "sha256": "6f45b2a8825ba360d42d0f9611687b7511f981326c33dd4ae0f9d014a213ce8b"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/overloaded-mobile-fixture.png",
+      "bytes": 35949,
+      "sha256": "aea1e9e283566160a2773204eea049463a79f7c0d9c14c7e3702c8be69476eb4"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/provider-error-fixture.png",
+      "bytes": 66852,
+      "sha256": "1e1e73499dc775698758835da6392bf556b27937434b106a95da9b7c7eb5555b"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/provider_timeout-desktop-fixture.png",
+      "bytes": 65591,
+      "sha256": "3e20b7fb4661df0222fae0c7c5e4a1b4f82300c5960f89db5b898be963223bf0"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/provider_timeout-mobile-fixture.png",
+      "bytes": 35228,
+      "sha256": "e9c84a4de8e84dbd601aff7959e4aff0131328c63382bb71e8eb0e8c5ac61e12"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/recording.json",
+      "bytes": 14511,
+      "sha256": "41671891b3c1efa49a921583d280f40b51d9f1cfd06dff4b47d88a225f5ea437",
+      "json_parsed": true,
+      "top_level_keys": [
+        "started_utc",
+        "ended_utc",
+        "browser_target",
+        "actual_browser_viewport",
+        "capture",
+        "path",
+        "fps",
+        "frames",
+        "error",
+        "encoded_frames",
+        "elapsed_seconds",
+        "retention",
+        "bytes",
+        "sha256",
+        "decoded_frames",
+        "sampled_fps"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/results.json",
+      "bytes": 7884,
+      "sha256": "372f309c4f3ac6cae26827241c874e09a54b680760c62f566ba76bd5456205ea",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "provider_attempts",
+        "real_encoder_loaded",
+        "admissions_accuracy_measured",
+        "started_utc",
+        "checks",
+        "source_sha256",
+        "status",
+        "browser_exceptions",
+        "http_trace",
+        "ended_utc"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129/validation-error-fixture.png",
+      "bytes": 66434,
+      "sha256": "63844777c9283290397fe7e48accc39d964b0798a1eee151a2379194c9e47265"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/desktop-answer-fixture.png",
+      "bytes": 97968,
+      "sha256": "4be1bcad24623db4dea81c2ef6e5cc8bb222f3b4f9d87fce127eb6f4a2cad9b9"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/desktop-welcome.png",
+      "bytes": 65841,
+      "sha256": "11f18abd3dbb10835c24edbe25730dad72dcbe04de29d4eac3e38ca06da08c57"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/mobile-answer-fixture.png",
+      "bytes": 47467,
+      "sha256": "f583e662bb7c2957fd84d820abb42a027408c29ae634a9b93ba87a3f57f86c85"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/mobile-welcome-360.png",
+      "bytes": 37225,
+      "sha256": "0e3c280c9029afed5b7fd6e247d33463eba4f789151821c6237d8a88f3a33b9b"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/overloaded-desktop-fixture.png",
+      "bytes": 50255,
+      "sha256": "62f06281c70bfedae59b5cd6709120bb5738c8ae2d660b477ed03a64c14676b0"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/overloaded-mobile-fixture.png",
+      "bytes": 24556,
+      "sha256": "cf133fe4fa23f01cf56ad2d9b2742a9777be5ec0b99ceb56be6004c5cca9ca5f"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/provider-error-fixture.png",
+      "bytes": 66852,
+      "sha256": "1e1e73499dc775698758835da6392bf556b27937434b106a95da9b7c7eb5555b"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/provider_timeout-desktop-fixture.png",
+      "bytes": 50706,
+      "sha256": "59630a35c320118b01078e29e6ad1ead76e243fab69e4c974bd04116606f40e2"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/provider_timeout-mobile-fixture.png",
+      "bytes": 25003,
+      "sha256": "70280a2b69ed5c996f8b1f9db6123a19cc93411b29ac911f6f00aefcadab3a68"
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/recording.json",
+      "bytes": 14511,
+      "sha256": "a914ede69f776080b484f59ce35fae70f5c3c8f0da04ab144c0fa78cf1d4dc1b",
+      "json_parsed": true,
+      "top_level_keys": [
+        "started_utc",
+        "ended_utc",
+        "browser_target",
+        "actual_browser_viewport",
+        "capture",
+        "path",
+        "fps",
+        "frames",
+        "error",
+        "encoded_frames",
+        "elapsed_seconds",
+        "retention",
+        "bytes",
+        "sha256",
+        "decoded_frames",
+        "sampled_fps"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/results.json",
+      "bytes": 8078,
+      "sha256": "d5469ec5be70e5f3ce2d7f2bbe1b4310554174c749a222a890251d10e3c2e4f6",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "provider_attempts",
+        "real_encoder_loaded",
+        "admissions_accuracy_measured",
+        "started_utc",
+        "checks",
+        "source_sha256",
+        "status",
+        "browser_exceptions",
+        "http_trace",
+        "ended_utc"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-feedback-20261129/uet-provider-feedback-20261129-r2/validation-error-fixture.png",
+      "bytes": 58104,
+      "sha256": "a088a50db77e9b2dd5debf66f9ddc544918507dc846f6611a428be24d610bb12"
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/case.json",
+      "bytes": 513,
+      "sha256": "afcd253c8eaeee5d074d574a6d0662c4bfd04addb2f633a94686349ea28794f3",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "source_id",
+        "bank_commitment_sha256",
+        "selection",
+        "turns"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/http-trace.json",
+      "bytes": 821,
+      "sha256": "78d703b85e818b1da647146fd41eb76c82c9f117fdb2f311778d0d9b59f15efe",
+      "json_parsed": true,
+      "top_level_keys": null
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/lock-audit.json",
+      "bytes": 1107,
+      "sha256": "6adbe027836e3e31a8109539b60c1c1ec88297ce2f36f470c778a4b0829a6974",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "status",
+        "preselection_registry_sha256",
+        "current_registry_sha256",
+        "old_registry_reconstructed_exactly",
+        "old_journals_checked",
+        "old_journals_unchanged",
+        "new_question_digest",
+        "new_lock_entry",
+        "new_journal_sha256",
+        "distinct_locked_questions",
+        "eligible_preselected_buffer_turns_remaining",
+        "stopped_dev40_resumed",
+        "questions_resent",
+        "heldout_requests"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/owner-review.json",
+      "bytes": 621,
+      "sha256": "122d3af93e40584b69cb559064b8a57ae368e542bef3256c923747edeedda8bf",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "recorded_utc",
+        "owner_reply",
+        "source",
+        "local_video_path",
+        "sha256",
+        "bytes",
+        "status",
+        "other_videos_deleted",
+        "screenshots_trace_raw_results_recording_metadata_and_journal_retained"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/preselection.json",
+      "bytes": 19192,
+      "sha256": "95df8733ad2a7fd40119df5d094589c6d4e816936a60f868ac8752fef94dd8f6",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "recorded_utc",
+        "source_commit",
+        "owner_entitlement_report_sha256",
+        "case_sha256",
+        "source_id",
+        "question_sha256",
+        "registry_sha256",
+        "retained_journals_checked",
+        "retained_journals_sha256",
+        "bank_and_index_match_commitment",
+        "all_genuinely_unasked",
+        "live_status",
+        "max_questions",
+        "max_retries",
+        "heldout_queries",
+        "new_retrieval_variants",
+        "additional_generic_fixes",
+        "independent_accuracy_score",
+        "stopped_dev40_unchanged"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/README.md",
+      "bytes": 4769,
+      "sha256": "e0ea9d1443ab7eca92a2c22e5c98c51aea7e822f90e31de2abc61cd55061a8da"
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/receipt.json",
+      "bytes": 2706,
+      "sha256": "d6e1a984291ad2d99c868ecc4682d48bb60f26b88f30c5f64b10723c499e3249",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "source_commit",
+        "working_tree_runtime_binding",
+        "status",
+        "raw_results_sha256",
+        "published_results_sha256",
+        "redacted_field_paths",
+        "raw_result_status_preserved",
+        "provider_attempts",
+        "provider_successes",
+        "retries",
+        "fallbacks",
+        "questions_attempted",
+        "model",
+        "heldout_requests",
+        "stopped_dev40_resumed",
+        "pooled_accuracy_score",
+        "new_retrieval_variants",
+        "additional_generic_fixes",
+        "owner_dashboard_report",
+        "owner_verbatim_encoding_addendum",
+        "tier_caveat",
+        "files_sha256"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/recording.json",
+      "bytes": 1058,
+      "sha256": "372a4fcfe5766d02ad807e9e9feb5b71368ed6141a666397a9aed635ba1d2fa5",
+      "json_parsed": true,
+      "top_level_keys": [
+        "started_utc",
+        "ended_utc",
+        "actual_browser_viewport",
+        "capture",
+        "path",
+        "fps",
+        "error",
+        "encoded_frames",
+        "elapsed_seconds",
+        "retention",
+        "bytes",
+        "sha256",
+        "decoded_frames",
+        "sampled_fps",
+        "local_video_path",
+        "raw_recording_metadata_sha256",
+        "encoded_duration_seconds",
+        "answer_hold_seconds",
+        "expanded_source_hold_seconds",
+        "edited",
+        "owner_review"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/results.json",
+      "bytes": 122706,
+      "sha256": "a986bf5b74a1cd4fb539bfc769779461794866940ba5561af1ebc6e48e076afe",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "independent_accuracy_score",
+        "started_utc",
+        "expected_turns",
+        "segment_expected_turns",
+        "prior_attempted_digests",
+        "continuation",
+        "stop_policy",
+        "journal_path",
+        "lock_preflight",
+        "responses",
+        "model",
+        "provider",
+        "video_review",
+        "real_encoder_and_provider",
+        "cohort",
+        "bank_commitment_sha256",
+        "case_turns",
+        "production_behavior_changed",
+        "runtime_sha256",
+        "runtime_environment",
+        "provider_preflight",
+        "status",
+        "browser_exceptions",
+        "http_trace",
+        "ended_utc"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/semantic-review.json",
+      "bytes": 2116,
+      "sha256": "aec7d4e4db4d2817a1db826d4d2a1f11a3b3635bdab378c465c879a0d881b458",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "reviewer_independent",
+        "model_judge_requests",
+        "independent_accuracy_score",
+        "source_id",
+        "question_digest",
+        "question",
+        "delivered_answer",
+        "required_fact",
+        "verdict",
+        "reason",
+        "source_url",
+        "source_sha256",
+        "source_physical_pages",
+        "verified_physical_page",
+        "heading",
+        "verified_source_quote",
+        "citation_review",
+        "latency_seconds",
+        "latency_interpretation",
+        "known_development_completeness_defects_resolved"
+      ]
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/turn-1-answer.png",
+      "bytes": 74029,
+      "sha256": "7148466be75eb8cb6de056c2ca3f505d79067a7739096cc6c0da7722ca97328a"
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/turn-1-source.png",
+      "bytes": 85647,
+      "sha256": "3a9cdb48e9eea2a396ddde9367ebbba9fe42a1c410cdef2b4047d36b0bdff28b"
+    },
+    {
+      "path": "docs/evidence/uet-provider-recovery-20261129/welcome.png",
+      "bytes": 79264,
+      "sha256": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51"
+    },
+    {
+      "path": "benchmarks/uet/results/native-baseline-20261129/completed-summary.json",
+      "bytes": 74807,
+      "sha256": "041b8ce16b0523a62ed1348a57e34fd530f619d112bd6c70f4f09cf93b2557cd",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "cohort",
+        "expected_turns",
+        "collected_turns",
+        "unattempted_turns",
+        "final_accuracy",
+        "reason",
+        "provider_attempts",
+        "provider_failures",
+        "http_status_counts",
+        "production_files_sha256",
+        "bank_commitment_sha256",
+        "segments",
+        "recordings",
+        "rows"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-baseline-20261129/draft-replay.json",
+      "bytes": 1491,
+      "sha256": "f9fc6a580b2afb678cb6cdd29d5d2a68206d1fadebfb16578253b9743ee714db",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "question_id",
+        "provider_requests",
+        "generated_answer",
+        "production_changed",
+        "native_score",
+        "whole_draft",
+        "claims",
+        "source_results_sha256"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-baseline-20261129/partial-README.md",
+      "bytes": 5810,
+      "sha256": "c6514995de294863696999ece176571a5c61a3775a955dd0a862f7f845348656"
+    },
+    {
+      "path": "benchmarks/uet/results/native-baseline-20261129/README.md",
+      "bytes": 5059,
+      "sha256": "b1eb37a60b32421eaaad399c2081d9ec0c050f27932d3a2ec2260bc25a806baa"
+    },
+    {
+      "path": "benchmarks/uet/results/native-baseline-20261129/remediation-draft-replay.json",
+      "bytes": 17322,
+      "sha256": "52884d66f9577736bb506d92da252283c7ba00b865b716e9950f86643c1ae22b",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "provider_requests",
+        "native_score",
+        "original_drafts_unchanged",
+        "validator_sha256",
+        "replays"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-baseline-20261129/semantic-observations.json",
+      "bytes": 1458,
+      "sha256": "e0f3f54599123813b6f288fe646c8176c4a19b0b8dace61b2453a9c9854593b3",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "reviewer",
+        "expected_denominator",
+        "unattempted",
+        "full_cohort_accuracy",
+        "observations",
+        "critical_error_conclusion",
+        "different_candidates_pooled"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-baseline-20261129/semantic-review.json",
+      "bytes": 7385,
+      "sha256": "b93f3a088a308cc09d5860a8d92b8446d3316a10bac773f69d9283d95ddd2251",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "cohort",
+        "summary_sha256",
+        "reviewer",
+        "denominator",
+        "passed",
+        "complete_cited_answers",
+        "citation_semantic_precision",
+        "strict_evidence_recall5",
+        "packed_evidence_complete",
+        "validation_rejections",
+        "provider_errors",
+        "incomplete_delivered_answers",
+        "critical_wrong_facts_observed",
+        "latency_seconds",
+        "final_gate",
+        "rows"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-baseline-20261129/summary.json",
+      "bytes": 39460,
+      "sha256": "8c4a6cf65039a5448dc2adbcb0be4a0c0a8f7b6b95c023fc8ffe3fa7d897a58d",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "cohort",
+        "expected_turns",
+        "collected_turns",
+        "unattempted_turns",
+        "final_accuracy",
+        "reason",
+        "provider_attempts",
+        "provider_failures",
+        "http_status_counts",
+        "production_files_sha256",
+        "bank_commitment_sha256",
+        "segments",
+        "recordings",
+        "rows"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-dev40-20261129/partial-summary.json",
+      "bytes": 49243,
+      "sha256": "7d740ce03918e0c3a8e95aeff833235c6f99cb07711d438e030b5f4b439f28b1",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "cohort",
+        "expected_turns",
+        "collected_turns",
+        "unattempted_turns",
+        "final_accuracy",
+        "reason",
+        "provider_attempts",
+        "provider_failures",
+        "http_status_counts",
+        "production_files_sha256",
+        "bank_commitment_sha256",
+        "segments",
+        "recordings",
+        "rows"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-dev40-20261129/partial28-semantic-review.json",
+      "bytes": 15265,
+      "sha256": "ccf06a1cd4067a9eead94f66278e772c5f99312b471cc575fa95516422fe9944",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "cohort",
+        "summary_sha256",
+        "reviewer",
+        "planned_denominator",
+        "collected_turns",
+        "unattempted_turns",
+        "complete_responses_in_collected_turns",
+        "planned_cohort_status",
+        "http200",
+        "provider_failures",
+        "validation_failures",
+        "incomplete_delivered_answers",
+        "citation_semantic_precision",
+        "strict_evidence_recall5",
+        "packed_evidence_complete",
+        "critical_wrong_delivered_facts_observed",
+        "latency_seconds",
+        "final_gate",
+        "stop_reason",
+        "per_group",
+        "rows"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-dev40-20261129/partial28-summary.json",
+      "bytes": 121805,
+      "sha256": "5cb52c041c1e4db0874555fdcd0b052361574cf36f06250d52132dd56ac29c51",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "cohort",
+        "expected_turns",
+        "collected_turns",
+        "unattempted_turns",
+        "final_accuracy",
+        "reason",
+        "provider_attempts",
+        "provider_failures",
+        "http_status_counts",
+        "production_files_sha256",
+        "bank_commitment_sha256",
+        "segments",
+        "recordings",
+        "rows"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/native-dev40-20261129/README.md",
+      "bytes": 4352,
+      "sha256": "e199c565814e1dd69df79dbac21d064f8b19f271e5c538e5075e15b635f28219"
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/ci.json",
+      "bytes": 1234,
+      "sha256": "97284bf98b9cec1dbca7bfa99641ee3822868057f38b15a3d69d54c782aa10b2",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "source_commit",
+        "run_id",
+        "observed_utc",
+        "url",
+        "status",
+        "total_duration",
+        "matrix_jobs_completed",
+        "package_duration",
+        "container_duration",
+        "verification_route",
+        "scope",
+        "per_case_artifacts",
+        "warning",
+        "followup"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/manual-decisions.json",
+      "bytes": 30676,
+      "sha256": "f39cae143e47af255457e0670add096e2a03e7752e5d4f14fee2aae6ad159f57",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "reviewer",
+        "scope",
+        "partial_relevance_policy",
+        "results"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/merged-qrels.json",
+      "bytes": 670115,
+      "sha256": "4e8ca94c923a90a7075d60fe64b956f3b23c24a09b4e38e03ad616bcf4bc0e07",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "provider_requests",
+        "generation_requests",
+        "retrieval_requests",
+        "holdout_queries_executed",
+        "corpus_hash",
+        "reviewer",
+        "inputs_sha256",
+        "results"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/protocol.json",
+      "bytes": 2273,
+      "sha256": "4b5a3bba7259e93252495a416f29d5ba11f8b5f146b8e62651631519952bbfab",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "scope",
+        "reviewer",
+        "candidate_selection",
+        "grading",
+        "original_qrels_immutable",
+        "original_qrels_sha256",
+        "development_gold_sha256",
+        "raw_rankings_sha256",
+        "corpus_hash",
+        "new_pairs",
+        "questions_with_new_pairs",
+        "unique_new_records",
+        "provider_requests",
+        "holdout_queries_executed",
+        "packet_sha256",
+        "status",
+        "manual_decisions_sha256"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/README.md",
+      "bytes": 8003,
+      "sha256": "fc218b49a22304091480691d1e8898a7a9a45e1a2c6982998e3787766627b51b"
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/receipt.json",
+      "bytes": 3690,
+      "sha256": "26ff2f0af83e357f54c3f37f26e841ee073a71d32224df2f8c94ec7af68cb2d3",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "observed_utc",
+        "scope",
+        "base_commit",
+        "provider_requests",
+        "retrieval_requests",
+        "generation_requests",
+        "holdout_queries_executed",
+        "original_judgments_unchanged",
+        "original_qrels_sha256",
+        "output_json_sha256",
+        "new_scorer_sha256",
+        "unchanged_metric_sources",
+        "validation_trials",
+        "local_owner_tests_in_full_run",
+        "owner_changes_excluded_from_commit",
+        "validation_limit",
+        "video_review",
+        "status"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/review-packet.json",
+      "bytes": 53858,
+      "sha256": "29420f6798c154d791d2a9239cc988f177fc72662d537db9371f4396c05f0cf8",
+      "json_parsed": true,
+      "top_level_keys": null
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/scores.json",
+      "bytes": 486643,
+      "sha256": "a379dcc6e8d8524e027b636205cdef729635aef6af648689111940b05c4a4359",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "provider_requests",
+        "generation_requests",
+        "retrieval_requests",
+        "holdout_queries_executed",
+        "corpus_hash",
+        "reviewer",
+        "inputs_sha256",
+        "original_judgments",
+        "supplemental_judgments",
+        "supplemental_grade_counts",
+        "total_judgments",
+        "interpretation",
+        "variants"
+      ]
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/source-catalog.json",
+      "bytes": 233156,
+      "sha256": "ba5af91103f98d30ea1602ad85a9a1d16efb7eabce080897b29917a20040c0cd",
+      "json_parsed": true,
+      "top_level_keys": null
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/supplemental-qrels.json",
+      "bytes": 328510,
+      "sha256": "3bc7b047de6f34f00b7478a3e1ef2e6caf6a4ccb2d702d447867bddf56d59e3f",
+      "json_parsed": true,
+      "top_level_keys": [
+        "kind",
+        "provider_requests",
+        "generation_requests",
+        "retrieval_requests",
+        "holdout_queries_executed",
+        "corpus_hash",
+        "reviewer",
+        "inputs_sha256",
+        "results"
+      ]
+    }
+  ],
+  "json_artifacts_parsed": 66,
+  "heldout_question_or_gold_content_exposed_to_engineering": false,
+  "provider_requests": 0,
+  "note": "Read and hash historical evidence; no native attempts, rescoring, model instantiation or held-out prediction. Source/root cause analysis is recorded separately."
+}

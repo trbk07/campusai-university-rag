@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_B0",
+  "turns": [
+    {
+      "question": "Em thi SAT rồi, để xét UET năm 2026 thì kết quả dùng được trong bao lâu, áp dụng những ngành nào và còn yêu cầu ngưỡng gì?",
+      "reset": true
+    },
+    {
+      "question": "Trong tuyển sinh UET 2026, IELTS 6.5 được thay bằng mấy điểm môn Anh trên thang nào? Nhờ nói cả điều kiện chứng chỉ hợp lệ.",
+      "reset": true
+    },
+    {
+      "question": "Xin mức học phí CN12 của UET cho năm học 2026-2027 và đơn vị thu; đây là số tiền cho cả năm hay cho học kỳ?",
+      "reset": true
+    },
+    {
+      "question": "Mục lộ trình tăng học phí trong thông tin tuyển sinh UET 2026 viện dẫn văn bản nào, có công bố một tỷ lệ tăng cố định không?",
+      "reset": true
+    }
+  ]
+}

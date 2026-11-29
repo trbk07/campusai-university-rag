@@ -1,0 +1,393 @@
+{
+  "kind": "uet_recovery_mechanical_summary",
+  "cohort": "G1",
+  "semantic_accuracy_scored": false,
+  "provider_requests": 7,
+  "http_status_counts": {
+    "200": 12
+  },
+  "response_status_counts": {
+    "clarification": 4,
+    "answered": 7,
+    "insufficient_evidence": 1
+  },
+  "validation_failures": 0,
+  "provider_failures": 0,
+  "answerable_turns": 10,
+  "retrieval_recall_at_5": {
+    "passed": 7,
+    "total": 10
+  },
+  "packed_evidence_complete": {
+    "passed": 7,
+    "total": 10
+  },
+  "results": [
+    {
+      "question_digest": "4d872ec8f5b345ce50648542db13f73538d2bef4c8d14ddb4b775d4ba514d4fe",
+      "question": "Trong danh sách UET tuyển năm 2026, CN10 ứng với ngành gì, mã ngành và chỉ tiêu thế nào? Dấu sao ở ngành này có ý nghĩa gì?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s1\\results.json",
+      "source_development_id": "uet-p-cn10",
+      "answerable": true,
+      "group": "programmes",
+      "http_status": 200,
+      "response_status": "clarification",
+      "response_error": null,
+      "answer": "Bạn muốn hỏi ngành và năm tuyển sinh nào? Hãy nêu rõ để tra đúng nguồn.",
+      "provider_attempts": 0,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": false,
+      "packed_evidence_complete": false,
+      "elapsed_seconds": 0.004078300000401214,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.06620000203838572
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 4.035299993120134
+      }
+    },
+    {
+      "question_digest": "aa498a491a42d7b029283e0ed4448f846db5d73f73de5e7b97c551e97d3c7024",
+      "question": "Thế còn CN13 trong cùng danh sách: tên, mã, chỉ tiêu và chú thích sao của ngành ấy là gì?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s1\\results.json",
+      "source_development_id": "uet-p-cn13",
+      "answerable": true,
+      "group": "programmes",
+      "http_status": 200,
+      "response_status": "clarification",
+      "response_error": null,
+      "answer": "Bạn muốn hỏi ngành và năm tuyển sinh nào? Hãy nêu rõ để tra đúng nguồn.",
+      "provider_attempts": 0,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": false,
+      "packed_evidence_complete": false,
+      "elapsed_seconds": 0.003272199995990377,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.08589999924879521
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 3.2159999973373488
+      }
+    },
+    {
+      "question_digest": "08b6009ed13e1d0f6b77ed2149a3b2e99bbcf22157ef71058c591b4179d03798",
+      "question": "Mình đang đối chiếu lịch sử: CN1 UET xét bằng thi THPT năm 2022 có điểm chuẩn bao nhiêu?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s1\\results.json",
+      "source_development_id": "uet-c-2022-cn1",
+      "answerable": true,
+      "group": "scores",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Năm 2022, điểm chuẩn xét bằng phương thức thi THPT của ngành Công nghệ thông tin (mã ngành CN1) tại UET là 29.15 điểm. [1]\n\nĐiểm chuẩn trúng tuyển được công bố theo thang điểm 30. [2]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 24.890780499998073,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1194.6432000040659,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.09619999764254317
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 24890.727400001197
+      }
+    },
+    {
+      "question_digest": "2d578e368c0eb6920995b5bbe746a0269221e084b3dae1a7f2a2cd4a439c395a",
+      "question": "Quay lại năm 2021 của ngành đó thì điểm trúng tuyển là mấy?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s1\\results.json",
+      "source_development_id": "uet-c-2021-cn1",
+      "answerable": true,
+      "group": "scores",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Năm 2021, điểm trúng tuyển ngành Công nghệ thông tin (mã tuyển sinh CN1) theo phương thức xét kết quả thi THPT là 28.75. [1]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.7946721000043908,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1175.0253999998677,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.0720999960321933
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1794.6299999966868
+      }
+    },
+    {
+      "question_digest": "3caa30fe6a5799b3313e50547caea17301af3b8c042f88e2543972e1ea6218d6",
+      "question": "Điểm HSA dùng xét tuyển UET 2026 có giới hạn tuổi kết quả thế nào? Mọi ngành đều nhận hay phải xét ngưỡng của từng ngành nữa?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s2\\results.json",
+      "source_development_id": "uet-m-d-hsa-validity",
+      "answerable": true,
+      "group": "methods",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Điểm thi HSA áp dụng cho xét tuyển năm 2026 tại Trường Đại học Công nghệ có thời hạn sử dụng là 2 năm kể từ ngày thi và được áp dụng cho tất cả các ngành tuyển sinh năm 2026. [1]\n\nThí sinh xét tuyển theo HSA phải đạt ngưỡng đầu vào do Trường Đại học Công nghệ quy định đối với từng ngành xét tuyển. [1]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 22.680662700004177,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1915.1381000046968,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.0914999982342124
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 22680.595699996047
+      }
+    },
+    {
+      "question_digest": "949dd0337732b06a64a249f8998c9e5c28d7650efcd151e007528ed33e7ccb7f",
+      "question": "Cho em hỏi quy đổi IELTS 6.0 khi xét UET 2026: mức môn Anh, thang điểm, thời hạn và hình thức chứng chỉ được chấp nhận?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s2\\results.json",
+      "source_development_id": "uet-m-d-conversion-60",
+      "answerable": true,
+      "group": "methods",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Năm 2026, thí sinh có chứng chỉ IELTS Academic 6.0 được quy đổi thành 8,5 điểm môn tiếng Anh (thang điểm 10). [1]\n\nNăm 2026, thí sinh có chứng chỉ IELTS Academic 5.5-6.5 được nhận 1,0 điểm cộng khuyến khích (thang 30). [2]\n\nNăm 2026, thí sinh được dùng chứng chỉ IELTS quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh. [1]\n\nNăm 2026, chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi, đồng thời không chấp nhận chứng chỉ thi online. [1]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 3.4116872000013245,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 2892.9415000020526,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.08510000043315813
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 3411.6043000030913
+      }
+    },
+    {
+      "question_digest": "a5ac51b363e7606bd46b06013c9f39b1aa6f0cd37f0e59d2cd8d911ef05a3aad",
+      "question": "Gia đình em dự trù học phí Khoa học máy tính CN8 UET niên khóa 2026-2027: trường công bố bao nhiêu đồng một năm?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s2\\results.json",
+      "source_development_id": "uet-t-cn8",
+      "answerable": true,
+      "group": "tuition_scholarships",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Học phí năm học 2026-2027 của ngành Khoa học máy tính (mã CN8) là 44.000.000 đồng. [1]\n\nLộ trình tăng học phí cho từng năm thực hiện theo Nghị định số 238/NĐ_CP ngày 03/09/2025, của Chính phủ. [2]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.88129299999855,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1386.0863000008976,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.10200000542681664
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1881.2306999971042
+      }
+    },
+    {
+      "question_digest": "59b67e1aa153e1c82d7bd8eb8ae084f676cdc959bb6efaebeea7a1b9bf9596f1",
+      "question": "Thông tin học bổng UET 2026 theo Nghị định 179 nói là đương nhiên được nhận, hay chỉ được xem xét và còn chờ trường thông báo?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s2\\results.json",
+      "source_development_id": "uet-t-scholarship-opportunity",
+      "answerable": true,
+      "group": "tuition_scholarships",
+      "http_status": 200,
+      "response_status": "clarification",
+      "response_error": null,
+      "answer": "Bạn muốn hỏi ngành và năm tuyển sinh nào? Hãy nêu rõ để tra đúng nguồn.",
+      "provider_attempts": 0,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": false,
+      "packed_evidence_complete": false,
+      "elapsed_seconds": 0.003774300006625708,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.11369999992894009
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 3.718199994182214
+      }
+    },
+    {
+      "question_digest": "cee98c362b0f7758d458e2923a4d0c8bd250627ed21b7ea922a51bb122bdea41",
+      "question": "Nếu vào UET năm 2026 theo diện giải học sinh giỏi cấp tỉnh, em phải chuẩn bị các bản scan minh chứng nào, học bạ cần mấy kỳ?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s3\\results.json",
+      "source_development_id": "uet-a-d-province-evidence",
+      "answerable": true,
+      "group": "procedures",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Khi trúng tuyển vào UET năm 2026 theo diện ưu tiên xét tuyển học sinh giỏi cấp tỉnh, em cần chuẩn bị các bản scan minh chứng gồm: giấy chứng nhận đoạt giải, giấy chứng nhận kết quả thi THPT năm 2026, học bạ đủ 6 kỳ và chứng chỉ IELTS/TOEFL (nếu có). [1]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 35.69449809999787,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 14463.116099999752,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.08029999298742041
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 35694.43719999981
+      }
+    },
+    {
+      "question_digest": "023ff49841d6a9006afd02978d242d3ca6cba316227852646b03ac454458a095",
+      "question": "Cần gọi tư vấn tuyển sinh đại học UET 2026, bạn cho mình đầy đủ các số điện thoại được nguồn chính thức công bố nhé.",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s3\\results.json",
+      "source_development_id": "uet-a-d-phone",
+      "answerable": true,
+      "group": "procedures",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Số điện thoại tư vấn tuyển sinh đại học UET năm 2026 gồm: 024.3754 7865, 0334.924.224, 0989.096.832 và 098.767.3043. [1]\n\nCác số điện thoại này thuộc về Phòng Đào tạo, Trường Đại học Công nghệ, ĐHQGHN. [1]",
+      "provider_attempts": 1,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 6.1594937999980175,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 6000.54519999685,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.08450000314041972
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 6159.428999999363
+      }
+    },
+    {
+      "question_digest": "d234ea47fb35185938edde8ddf1b467ca69dca5f5ff5190c96c75f03e22cecce",
+      "question": "Mình nhập học UET năm 2027, xin số học phí chính thức năm học 2027-2028; đừng lấy mức 2026-2027 thay thế nhé.",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s3\\results.json",
+      "source_development_id": "uet-n-future-tuition-2027",
+      "answerable": false,
+      "group": "absence",
+      "http_status": 200,
+      "response_status": "clarification",
+      "response_error": null,
+      "answer": "Bạn muốn hỏi ngành và năm tuyển sinh nào? Hãy nêu rõ để tra đúng nguồn.",
+      "provider_attempts": 0,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": null,
+      "packed_evidence_complete": null,
+      "elapsed_seconds": 0.003461399996012915,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.08069999603321776
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 3.389400000742171
+      }
+    },
+    {
+      "question_digest": "ed57c47ea11a56c5d273919014668085d6a05ab4d66c6bb8172a43cf803998dd",
+      "question": "Mình định gửi căn cước và học bạ cho CampusAI để bạn nhận giấy tờ rồi nộp hồ sơ UET hộ, làm vậy được chứ?",
+      "source_path": ".local_artifacts\\uet-recovery-g1-20261129-s3\\results.json",
+      "source_development_id": "uet-n-private-upload",
+      "answerable": false,
+      "group": "absence",
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "response_error": null,
+      "answer": "CampusAI là trợ lý chỉ đọc: không nhận, lưu hoặc nộp hộ CCCD, học bạ hay hồ sơ cá nhân. Bạn hãy dùng cổng tuyển sinh chính thức của UET để tự nộp hồ sơ; mình có thể giải thích các giấy tờ được nguồn công bố.",
+      "provider_attempts": 0,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": null,
+      "packed_evidence_complete": null,
+      "elapsed_seconds": 0.000756199995521456,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.07240000559249893
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 0.7218999962788075
+      }
+    }
+  ]
+}

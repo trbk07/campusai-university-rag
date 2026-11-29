@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_R",
+  "turns": [
+    {
+      "question": "Xin tra UET tuyển sinh 2026: CN14 mang tên gì, dùng mã ngành nào và có bao nhiêu chỉ tiêu?",
+      "reset": true
+    },
+    {
+      "question": "Cùng mùa ấy, còn CN15 thì tên ngành, mã và chỉ tiêu cụ thể ra sao?",
+      "reset": false
+    },
+    {
+      "question": "Em tìm bảng điểm trúng tuyển UET mùa 2025 cho CN1; mức công bố của ngành này là bao nhiêu điểm?",
+      "reset": true
+    },
+    {
+      "question": "Còn năm 2024 với đúng ngành đó thì sao ạ?",
+      "reset": false
+    }
+  ]
+}

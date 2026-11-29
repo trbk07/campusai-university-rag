@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G3",
+  "turns": [
+    {
+      "question": "Nộp điểm SAT vào UET mùa 2026 thì trường tính thời hạn kết quả kể từ lúc nào, dùng cho những ngành nào và yêu cầu điểm từng ngành ra sao?",
+      "reset": true
+    },
+    {
+      "question": "TOEFL iBT 102 được đổi ra điểm tiếng Anh thế nào ở UET 2026? Cho mình cả thang điểm, đủ kỹ năng, tuổi chứng chỉ và quy định thi trực tuyến.",
+      "reset": true
+    },
+    {
+      "question": "Cho mình con số học phí cả năm của CN13 ở UET niên khóa 2026-2027, kèm đơn vị tiền và kỳ tính phí.",
+      "reset": true
+    },
+    {
+      "question": "Nhà trường ghi gì về cơ sở pháp lý tăng học phí trong thông tin UET 2026; có đủ căn cứ để nói mỗi năm tăng một phần trăm cố định không?",
+      "reset": true
+    }
+  ]
+}

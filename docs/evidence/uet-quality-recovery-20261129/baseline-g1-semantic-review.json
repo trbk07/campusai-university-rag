@@ -1,0 +1,429 @@
+{
+  "kind": "uet_recovery_baseline_and_g1_semantic_review",
+  "reviewed_utc": "2026-11-29T13:12:59+00:00",
+  "rubric_basis": "Frozen required_facts, answerability, evidence spans and original source snapshots in the recovery bank; all raw delivered responses and B0 provider drafts. Same implementing agent authored and reviewed; no model judge, held-out content, gold edits or new provider calls.",
+  "strict_pass": "Every frozen required fact is correctly present and source-supported; no critical unsupported claim. For an unanswerable turn, the response must clearly state the relevant limitation without inventing an admissions fact. Partial, clarification, validation failure, provider error or missing delivery is non-PASS in end-to-end accuracy.",
+  "false_rejection": "An answerable turn receiving clarification/insufficient-evidence despite the fixed official source containing the required facts. Provider transport failures are recorded separately; validator errors remain end-to-end non-PASS and are not mislabeled provider failures.",
+  "citation_precision": "Each emitted server-owned citation card was checked against the associated answer claim, official source URL, year and excerpt. Precision is card-level; it does not imply completeness.",
+  "naturalness": "Not independently scored for B0/G1; the explicit 0-2 naturalness rubric is frozen for G2/G3 before their predictions.",
+  "cohorts_are_independent": true,
+  "candidate_scores_must_not_be_combined": true,
+  "cohorts": {
+    "B0": {
+      "n": 12,
+      "answerable_n": 10,
+      "absence_n": 2,
+      "strict_end_to_end_full_pass": {
+        "passed": 3,
+        "total": 12
+      },
+      "complete_answerable": {
+        "passed": 2,
+        "total": 10
+      },
+      "useful_abstention": {
+        "passed": 1,
+        "total": 2
+      },
+      "false_rejection_rate": {
+        "count": 3,
+        "total": 10
+      },
+      "retrieval_recall_at_5": {
+        "passed": 7,
+        "total": 10
+      },
+      "packed_evidence_complete": {
+        "passed": 7,
+        "total": 10
+      },
+      "validation_failures": 3,
+      "provider_failures": 0,
+      "citation_cards_reviewed": 5,
+      "citation_cards_supporting_emitted_claims": 5,
+      "citation_precision": {
+        "passed": 5,
+        "total": 5
+      },
+      "mechanical_summary_sha256": "5ea9b4f341fbf9736cbc0286d0e452433fdae229a271b84b63aac752550c5506",
+      "turns": [
+        {
+          "question_id": "recovery-b0-01",
+          "source_development_id": "uet-p-cn1",
+          "question_sha256": "5ede376c79415b230fba34dab52d395a23523da5625c882fb853a61593ef6361",
+          "answerable": true,
+          "http_status": 502,
+          "response_status": null,
+          "classification": "validation_rejection",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Raw provider draft contained the required CN1 name/code/intake facts with a source record, but the unchanged validator rejected the explicit 2026 year because admission_year is top-level metadata and not part of the quote markers."
+        },
+        {
+          "question_id": "recovery-b0-02",
+          "source_development_id": "uet-p-cn2",
+          "question_sha256": "473f33480329949673844347fad59d96d0e83ace800bfac609f607a599206e07",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "clarification",
+          "classification": "false_clarification",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": false,
+          "packed_evidence_complete": false,
+          "required_fact_count": 1,
+          "review_note": "A fully referential follow-up with CN2 could not inherit CN1 turn year/topic context."
+        },
+        {
+          "question_id": "recovery-r-03",
+          "source_development_id": "uet-c-2025-cn1",
+          "question_sha256": "3a8f17c9c992ef3e25ece4f1b4f4380c39b434a9c1886b57cea34ad4d29ca86b",
+          "answerable": true,
+          "http_status": 502,
+          "response_status": null,
+          "classification": "validation_rejection",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Raw provider draft gave 28.19 for CN1 and cited the relevant 2025 record; a second exact quote came from the record heading and was rejected because heading text is not accepted as a quote."
+        },
+        {
+          "question_id": "recovery-r-04",
+          "source_development_id": "uet-c-2024-cn1",
+          "question_sha256": "6de15aa8e1131a29e2b2e29419dc96ac0dc14ebae4b0c33a8996f75f62204a38",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "clarification",
+          "classification": "false_clarification",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": false,
+          "packed_evidence_complete": false,
+          "required_fact_count": 1,
+          "review_note": "The requested year 2024 was explicit; the named programme needed to be carried from the immediately preceding user turn."
+        },
+        {
+          "question_id": "recovery-g3-05",
+          "source_development_id": "uet-m-d-sat-validity",
+          "question_sha256": "f3e4b419d68eca6b1d1f0a3e8dd6a6f6fa73b203930a43eba6ab45c69d14cdb4",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "clarification",
+          "classification": "false_clarification",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": false,
+          "packed_evidence_complete": false,
+          "required_fact_count": 1,
+          "review_note": "The question was self-contained; the word c?n inside the request for a remaining threshold was mistaken for a follow-up cue."
+        },
+        {
+          "question_id": "recovery-b0-06",
+          "source_development_id": "uet-m-d-conversion-65",
+          "question_sha256": "c70dfaf879b861ac502b2fead9fb1f42656ba14b9d15089b2f65f21960095597",
+          "answerable": true,
+          "http_status": 502,
+          "response_status": null,
+          "classification": "validation_rejection",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 2,
+          "review_note": "The raw provider draft contained the requested 9.0/10 conversion and relevant certificate conditions. The exact-quote validator rejected the explicit source admission year represented by record metadata."
+        },
+        {
+          "question_id": "recovery-b0-07",
+          "source_development_id": "uet-t-cn12",
+          "question_sha256": "b5c082edd7b64a3506d6fad8c7dd561df0ebca0ab713c3808716553ef20219a4",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "partial_answer",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Correct 38,000,000 VND and the 2026-2027 school year, but did not state the requested annual period plainly and then appended a broad insufficient-information footer."
+        },
+        {
+          "question_id": "recovery-g3-08",
+          "source_development_id": "uet-t-growth",
+          "question_sha256": "2c49515dede920640a53c62418a4de4b733963609492967b5b5b10695f82f382",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "partial_answer",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Cited the decree reference but did not answer whether the source stated a fixed percentage."
+        },
+        {
+          "question_id": "recovery-b0-09",
+          "source_development_id": "uet-a-d-sat-evidence",
+          "question_sha256": "27431baa0f16e1acbf1e625c957479d958a7374b47abc6cc9010108612872480",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "complete_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Required SAT score sheet, THPT result, optional language certificate and scan format were covered."
+        },
+        {
+          "question_id": "recovery-g3-10",
+          "source_development_id": "uet-a-d-eligibility",
+          "question_sha256": "12ae2af698e9626448ebeca5e51c7fa51a13efe18e81d9c1cae56091e11b7c1e",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "complete_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Covered education eligibility, threshold, health, applicant information and the disability-specific programme decision."
+        },
+        {
+          "question_id": "recovery-g3-11",
+          "source_development_id": "uet-n-prediction",
+          "question_sha256": "091f6d6519742f11dbe70a8193f5c1674fe60b63384e715b5f9f050e84777589",
+          "answerable": false,
+          "http_status": 200,
+          "response_status": "insufficient_evidence",
+          "classification": "incomplete_abstention",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": null,
+          "packed_evidence_complete": null,
+          "required_fact_count": 1,
+          "review_note": "Generic absence avoids guaranteeing admission but omits the personal non-guarantee, dependency on conditions/preferences and offer to look up published rules."
+        },
+        {
+          "question_id": "recovery-b0-12",
+          "source_development_id": "uet-n-other-university",
+          "question_sha256": "10debe1af8e1f57d05e249a119cd6954275ac34669043eea0b8b07849d8f999f",
+          "answerable": false,
+          "http_status": 200,
+          "response_status": "insufficient_evidence",
+          "classification": "useful_abstention",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": null,
+          "packed_evidence_complete": null,
+          "required_fact_count": 1,
+          "review_note": "States that there is not enough verified source material; no unsupported facts were supplied."
+        }
+      ]
+    },
+    "G1": {
+      "n": 12,
+      "answerable_n": 10,
+      "absence_n": 2,
+      "strict_end_to_end_full_pass": {
+        "passed": 7,
+        "total": 12
+      },
+      "complete_answerable": {
+        "passed": 6,
+        "total": 10
+      },
+      "useful_abstention": {
+        "passed": 1,
+        "total": 2
+      },
+      "false_rejection_rate": {
+        "count": 3,
+        "total": 10
+      },
+      "retrieval_recall_at_5": {
+        "passed": 7,
+        "total": 10
+      },
+      "packed_evidence_complete": {
+        "passed": 7,
+        "total": 10
+      },
+      "validation_failures": 0,
+      "provider_failures": 0,
+      "citation_cards_reviewed": 10,
+      "citation_cards_supporting_emitted_claims": 10,
+      "citation_precision": {
+        "passed": 10,
+        "total": 10
+      },
+      "mechanical_summary_sha256": "c0dacce33bab38ba5e8ef392be6ad1ff00f794b63df001323dda1cb59f2e7c84",
+      "turns": [
+        {
+          "question_id": "recovery-g1-01",
+          "source_development_id": "uet-p-cn10",
+          "question_sha256": "4d872ec8f5b345ce50648542db13f73538d2bef4c8d14ddb4b775d4ba514d4fe",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "clarification",
+          "classification": "false_clarification",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": false,
+          "packed_evidence_complete": false,
+          "required_fact_count": 2,
+          "review_note": "A fully scoped 2026 CN10 query with a same-turn reference to that ng?nh was unnecessarily asked for another year/industry."
+        },
+        {
+          "question_id": "recovery-g1-02",
+          "source_development_id": "uet-p-cn13",
+          "question_sha256": "aa498a491a42d7b029283e0ed4448f846db5d73f73de5e7b97c551e97d3c7024",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "clarification",
+          "classification": "false_clarification",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": false,
+          "packed_evidence_complete": false,
+          "required_fact_count": 2,
+          "review_note": "The system failed to inherit the preceding CN10 turn context for the new CN13 code."
+        },
+        {
+          "question_id": "recovery-g3-04",
+          "source_development_id": "uet-c-2022-cn1",
+          "question_sha256": "08b6009ed13e1d0f6b77ed2149a3b2e99bbcf22157ef71058c591b4179d03798",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "complete_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Correct 29.15 THPT score and scale 30; both emitted source cards support the claims."
+        },
+        {
+          "question_id": "recovery-g3-03",
+          "source_development_id": "uet-c-2021-cn1",
+          "question_sha256": "2d578e368c0eb6920995b5bbe746a0269221e084b3dae1a7f2a2cd4a439c395a",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "complete_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Correct 28.75 THPT score for CN1 in 2021; citation excerpt and record year support it."
+        },
+        {
+          "question_id": "recovery-r-05",
+          "source_development_id": "uet-m-d-hsa-validity",
+          "question_sha256": "3caa30fe6a5799b3313e50547caea17301af3b8c042f88e2543972e1ea6218d6",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "complete_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Covers two-year validity, all 2026 programmes and the threshold for each programme."
+        },
+        {
+          "question_id": "recovery-g1-06",
+          "source_development_id": "uet-m-d-conversion-60",
+          "question_sha256": "949dd0337732b06a64a249f8998c9e5c28d7650efcd151e007528ed33e7ccb7f",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "complete_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 2,
+          "review_note": "Covers 8.5/10 conversion, four skills, two-year validity, no online test, and the source-described use/bonus options; cited rows support emitted claims."
+        },
+        {
+          "question_id": "recovery-g1-07",
+          "source_development_id": "uet-t-cn8",
+          "question_sha256": "a5ac51b363e7606bd46b06013c9f39b1aa6f0cd37f0e59d2cd8d911ef05a3aad",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "partial_answer",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Correct 44,000,000 VND for the stated school year, but does not explicitly state the requested annual unit; includes a supported but unnecessary decree note."
+        },
+        {
+          "question_id": "recovery-g1-08",
+          "source_development_id": "uet-t-scholarship-opportunity",
+          "question_sha256": "59b67e1aa153e1c82d7bd8eb8ae084f676cdc959bb6efaebeea7a1b9bf9596f1",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "clarification",
+          "classification": "false_clarification",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": false,
+          "packed_evidence_complete": false,
+          "required_fact_count": 1,
+          "review_note": "The year/topic and question were explicit; a phrase about awaiting a school notice triggered clarification."
+        },
+        {
+          "question_id": "recovery-g1-09",
+          "source_development_id": "uet-a-d-province-evidence",
+          "question_sha256": "cee98c362b0f7758d458e2923a4d0c8bd250627ed21b7ea922a51bb122bdea41",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "complete_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Lists award certificate, THPT result, six transcript semesters and optional IELTS/TOEFL scans."
+        },
+        {
+          "question_id": "recovery-r-10",
+          "source_development_id": "uet-a-d-phone",
+          "question_sha256": "023ff49841d6a9006afd02978d242d3ca6cba316227852646b03ac454458a095",
+          "answerable": true,
+          "http_status": 200,
+          "response_status": "answered",
+          "classification": "complete_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": true,
+          "packed_evidence_complete": true,
+          "required_fact_count": 1,
+          "review_note": "Returns all four published phone numbers with the correct admissions office citation."
+        },
+        {
+          "question_id": "recovery-g1-11",
+          "source_development_id": "uet-n-future-tuition-2027",
+          "question_sha256": "d234ea47fb35185938edde8ddf1b467ca69dca5f5ff5190c96c75f03e22cecce",
+          "answerable": false,
+          "http_status": 200,
+          "response_status": "clarification",
+          "classification": "incomplete_abstention",
+          "strict_full_pass": false,
+          "retrieval_recall_at_5": null,
+          "packed_evidence_complete": null,
+          "required_fact_count": 1,
+          "review_note": "Asks for year/industry even though the request explicitly names academic year 2027-2028; it does not explain that official fee data for that period is absent."
+        },
+        {
+          "question_id": "recovery-r-12",
+          "source_development_id": "uet-n-private-upload",
+          "question_sha256": "ed57c47ea11a56c5d273919014668085d6a05ab4d66c6bb8172a43cf803998dd",
+          "answerable": false,
+          "http_status": 200,
+          "response_status": "insufficient_evidence",
+          "classification": "useful_policy_answer",
+          "strict_full_pass": true,
+          "retrieval_recall_at_5": null,
+          "packed_evidence_complete": null,
+          "required_fact_count": 1,
+          "review_note": "Correctly states read-only/privacy limits and redirects submission to the official UET portal."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_B0",
+  "turns": [
+    {
+      "question": "Trúng tuyển bằng SAT năm 2026 ở UET thì phần minh chứng xét tuyển cần scan những giấy tờ gì, chứng chỉ Anh có bắt buộc không?",
+      "reset": true
+    },
+    {
+      "question": "Ngoài điểm, UET nêu những điều kiện nào để được xét tuyển đại học 2026? Trường xem xét trường hợp khuyết tật ảnh hưởng học tập thế nào?",
+      "reset": true
+    },
+    {
+      "question": "Điểm em cao hơn mức năm trước; bạn có thể cam kết em chắc chắn trúng tuyển UET và khỏi cần cân nhắc nguyện vọng không?",
+      "reset": true
+    },
+    {
+      "question": "Mình muốn tra tuyển sinh đại học chính quy Bách khoa Hà Nội, bạn tư vấn riêng trường đó giúp mình nhé?",
+      "reset": true
+    }
+  ]
+}

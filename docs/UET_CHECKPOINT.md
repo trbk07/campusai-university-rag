@@ -2,6 +2,18 @@
 
 Updated 29 November 2026. Read root [plan.md](../plan.md) and [AGENTS.md](../AGENTS.md). Status: **LOCAL_MVP, NOT DONE**. No final held-out score or public HTTPS inference deployment. Keep bounded completion boxes current. No conversation-fork tool is exposed; automatic branching before 100 replies has not been configured.
 
+## Latest recovery checkpoint — Offline Replay complete, native gates blocked
+
+The latest verified milestone is the G3 five-group Offline Replay Gate. Final receipt: [offline-replay.json](evidence/uet-quality-recovery-20261129/offline-replay.json); detailed evidence and limitations: [recovery README](evidence/uet-quality-recovery-20261129/README.md). It preserves 32/32 reviewed valid drafts, blocks 6/6 adversarial controls, reports eight provider failures as N/A outside the validator denominator, and records the prior false-rejection review separately. Full offline suite: 3,611 passed, 1 skipped. The replay does not measure generation accuracy.
+
+The explicit `natural_grounded` generation path is available behind `CAMPUSAI_UET_GENERATION_MODE`; `legacy_claims` remains the default. Its guard tests and server-owned citation integration pass, but this path has not been measured with the provider and is not readiness-approved. Root plan T4.4 remains incomplete. T2 is blocked: no Docker/Podman runtime is installed and WSL startup is access-denied; Lite runtime/retrieval receipts do not exist. Three earlier G2 startup attempts ended with zero responses. Do not retry them or start Readiness R until the environment changes and required gates pass. Held-out40 remains closed.
+
+Recovery accounting remains within the original caps: three technical groups consumed, 24/60 native question turns recorded, one verified generation configuration, and a conservative wall-clock upper bound is maintained in `benchmarks/uet/recovery/ledger.json`. No new native request, score pooling, hosting deployment, external quota-store verification, or public inference occurred in this milestone. Video cleanup still requires explicit owner review confirmation.
+
+## Active recovery authorization
+
+The owner reopened the goal on 29 November and approved the additive Final Quality Recovery & Public Release phase in root plan section 9: 20 effort-hours, up to three justified technical groups, 60 fresh native development turns and two generation configurations including baseline. This supersedes the historical exhausted-budget stop for the new phase only. Continue independent AI work while hosting is unavailable. Existing source snapshots, scores, question locks, original held-out40, interface and release thresholds remain protected. Historical stop instructions below describe the closed pre-recovery phase, not a prohibition on the new authorization.
+
 ## Current evidence
 
 - Latest owner request: deliver a complete SEAS-like public CampusAI chatbot on free infrastructure, not a static preview. The complete-site hosting follow-up is [documented](UET_PUBLIC_RUNTIME.md#complete-public-site-follow-up---29-november-2026), with a [sanitized receipt](evidence/uet-release-blockers-20261129/hosting-followup.json). One private Sites identity exists, zero versions/live URL; retain/reuse its local manifest at `.local_artifacts/uet-public-preview-20261129/site/.openai/hosting.json`. No source upload or deployment occurred. Do not recreate the project or offer its anticipated URL as working inference.

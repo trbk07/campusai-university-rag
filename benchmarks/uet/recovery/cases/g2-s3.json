@@ -1,0 +1,22 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "cohort": "recovery_G2",
+  "turns": [
+    {
+      "question": "UET tuyển bằng HSA năm 2026: các bản scan cần đưa vào minh chứng xét tuyển gồm những gì, IELTS hoặc TOEFL có phải ai cũng nộp?",
+      "reset": true
+    },
+    {
+      "question": "Mình muốn viết thư hỏi bộ phận tuyển sinh UET năm 2026. Email liên hệ công bố trong nguồn là địa chỉ nào?",
+      "reset": true
+    },
+    {
+      "question": "Lịch mở cổng UET 2026 có chỗ ghi 10/5, có chỗ lại 11/5; bạn chốt chắc giúp mình ngày nào được không?",
+      "reset": true
+    },
+    {
+      "question": "Mình đã tốt nghiệp đại học và đang hỏi điều kiện tuyển thạc sĩ UET, CampusAI có tư vấn được đợt cao học này không?",
+      "reset": true
+    }
+  ]
+}
