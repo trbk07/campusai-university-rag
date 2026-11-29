@@ -92,3 +92,30 @@ def test_uet_rankers_receive_only_the_requested_programme_candidates():
     ]
     index = RecordingIndex(items)
     assert retrieve_uet("Điểm chuẩn cn1", index, index, year=2026, topic="cutoff", top_k=1) == [items[1]]
+
+
+def test_multi_page_quotes_cannot_bridge_fragments_and_citations_keep_each_page():
+    from campusai.rag.uet_answer import _validate_claims
+
+    fragments = [{"page": 9, "content": "Điểm cộng: 1,5 điểm."},
+                 {"page": 10, "content": "Cùng môn chỉ tính thành tích cao nhất."}]
+    item = {"chunk_id": "award", "page": 9, "heading_path": ["Awards"],
+            "content": "\n\n".join(fragment["content"] for fragment in fragments), "fragments": fragments,
+            "metadata": {"admission_year": 2026, "topic": "methods", "status": "official",
+                         "canonical_url": "https://uet.vnu.edu.vn/source.pdf"}}
+    draft = {"claims": [{"text": "Điểm cộng là 1,5 điểm.", "support": [
+        {"id": 1, "quote": fragments[0]["content"]}]}], "missing_information": False}
+    assert _validate_claims(draft, {1: item})
+
+    class Generator:
+        def generate_json(self, prompt, *, schema):
+            return draft
+
+    dense = DenseIndex()
+    dense.build([item])
+    result = answer_uet("Phương thức xét tuyển 2026", BM25Index([item]), dense, Generator())
+    assert result["citations"][0]["fragments"] == fragments
+    assert result["citations"][0]["page"] == 9
+    draft["claims"][0]["support"][0]["quote"] = item["content"]
+    with pytest.raises(LLMResponseError, match="support quote"):
+        _validate_claims(draft, {1: item})

@@ -56,7 +56,9 @@ def _validate_claims(draft, by_id):
             if (not isinstance(support, dict) or set(support) != {"id", "quote"}
                     or type(support["id"]) is not int or support["id"] not in by_id
                     or not isinstance(support["quote"], str) or not support["quote"].strip()
-                    or not validate_quote(support["quote"], by_id[support["id"]]["content"])):
+                    or not any(validate_quote(support["quote"], fragment["content"])
+                               for fragment in by_id[support["id"]].get(
+                                   "fragments", [by_id[support["id"]]]))):
                 raise LLMResponseError("Invalid UET support quote")
             ids.append(support["id"])
             quotes.append(support["quote"])
@@ -129,12 +131,15 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None):
         row = by_id[identifier]
         metadata = row["metadata"]
         citations.append({
-            "title": " / ".join(row.get("heading_path", [])) or "Thông báo tuyển sinh UET",
+            "title": " / ".join(filter(None, [metadata.get("source_title"), *row.get("heading_path", [])])) or "Thông báo tuyển sinh UET",
             "admission_year": metadata["admission_year"],
             "url": metadata["canonical_url"], "attachment_url": metadata.get("attachment_url"),
             "page": row.get("page"), "section_id": metadata.get("section_id"),
             "row_index": metadata.get("row_index"), "status": metadata["status"],
             "excerpt": row["content"],
+            "source_date": metadata.get("published_at"),
+            "source_date_status": metadata.get("publication_status"),
+            **({"fragments": row["fragments"]} if row.get("fragments") else {}),
         })
     numbers = {identifier: number for number, identifier in enumerate(selected, 1)}
     answer = "\n\n".join(text + " " + " ".join(f"[{numbers[i]}]" for i in ids)

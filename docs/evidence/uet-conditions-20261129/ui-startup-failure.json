@@ -1,0 +1,22 @@
+{
+  "kind": "uet_ui_controlled_fixture_browser_check",
+  "provider_attempts": 0,
+  "real_encoder_loaded": false,
+  "admissions_accuracy_measured": false,
+  "started_utc": "2026-11-29T03:14:40.036229+00:00",
+  "checks": [],
+  "source_sha256": {
+    "src/campusai/ui/pages/admissions.html": "d5e4ba34a2d11a84facdfe239a946bc8c548f5f72f956efb19ede9bea3aa3e16",
+    "src/campusai/ui/styles/admissions.css": "72a813bf03bb2a4936cdff8cf3ae326b10cc882b89df425137920bff33670e4f",
+    "src/campusai/ui/scripts/admissions.js": "02f73fcdc3b23b81ebf93186f46747ae608a4e1c22b1fec90c72f203a676447c",
+    "src/campusai/uet_web.py": "c19a9bbf465936918c75b3f9fdf51742016542342c9192ba0cbdc0a8f240a82a",
+    "src/campusai/rag/uet_answer.py": "67d07d6f643689322e430cf3c631484794162298ab171c8f056a0c42dff7127b"
+  },
+  "status": "FAIL",
+  "error": {
+    "type": "ConnectionClosedError",
+    "message": "no close frame received or sent"
+  },
+  "http_trace": [],
+  "ended_utc": "2026-11-29T03:15:03.324651+00:00"
+}

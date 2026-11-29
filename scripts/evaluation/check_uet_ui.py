@@ -36,7 +36,7 @@ class FixtureSelector:
             self.entered.set()
             if not self.release.wait(20):
                 raise LLMError("fixture release timed out")
-        content = json.loads(prompt.split("\n", 1)[1])["evidence"][0]["content"]
+        content = json.loads(prompt.split("\n", 1)[1])["evidence"][0]["content"].split("\n\n", 1)[0]
         return {"claims": [{"text": content[-1100:], "support": [
             {"id": 1, "quote": content[-1100:]}]}], "missing_information": False}
 
@@ -56,8 +56,14 @@ def main():
         "content": ("Dữ liệu kiểm thử giao diện, không phải câu trả lời tuyển sinh. " * 24
                     + '<img src=x onerror="window.__fixture_xss=1">'),
         "metadata": {"admission_year": 2026, "status": "official", "topic": "tuition",
+                     "published_at": "2026-05-20T00:00:00Z", "publication_status": "declared_by_source_metadata",
                      "canonical_url": "https://uet.vnu.edu.vn/"},
     }]
+    items[0]["fragments"] = [
+        {"page": 1, "content": items[0]["content"]},
+        {"page": 2, "content": "Ghi chú kiểm thử: nguồn nhiều trang; không phải thông tin tuyển sinh."},
+    ]
+    items[0]["content"] = "\n\n".join(fragment["content"] for fragment in items[0]["fragments"])
     dense = DenseIndex()  # Hash fixture only; no real encoder/provider is loaded.
     dense.build(items, corpus_id="ui-fixture-not-admissions")
     app = make_uet_wsgi_app(BM25Index(items), dense, fixture)
@@ -130,6 +136,9 @@ def main():
         submit("Học phí — kiểm thử giao diện, không phải đánh giá tuyển sinh")
         settled()
         check("source_metadata_and_pdf_anchor", "document.querySelector('.source a').hash === '#page=1' && document.querySelector('.source-meta').textContent.includes('2026')")
+        check("physical_page_links_preserved", "[...document.querySelectorAll('.source-excerpt a')].map(a => a.hash).join(',') === '#page=1,#page=2'")
+        check("physical_page_excerpts_escaped", "document.querySelector('.source-excerpt').textContent.includes('Trang 2') && document.querySelector('.source-excerpt').textContent.includes('nguồn nhiều trang') && !document.querySelector('.source-excerpt img')")
+        check("source_date_label_is_distinct_from_index_date", "document.querySelector('.source-meta').textContent.includes('Nguồn ghi ngày')")
         check("untrusted_answer_is_text", "!document.querySelector('.conversation img') && !window.__fixture_xss && document.querySelector('.answer p').textContent.includes('<img')")
         click(".source summary")
         check("source_excerpt_expands", "document.querySelector('.source details').open")
@@ -143,6 +152,7 @@ def main():
         click(".copy")
         browser.wait_for("document.querySelector('#service-status').textContent.includes('Đã sao chép')", 5, "copy")
         check("copy_contains_source", "navigator.clipboard.readText().then(text => text.includes('https://uet.vnu.edu.vn/#page=1'))")
+        check("copy_includes_all_physical_pages", "navigator.clipboard.readText().then(text => text.includes('https://uet.vnu.edu.vn/#page=2'))")
 
         click("#new-chat")
         check("reset_clears_turns", "!document.querySelector('#welcome').hidden && document.querySelector('#conversation').childElementCount === 0")

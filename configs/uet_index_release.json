@@ -1,5 +1,5 @@
 {
-  "snapshot_id": "uet-release-source-candidate-20261129",
+  "snapshot_id": "uet-release-reviewed-source-candidate-20261129",
   "reviewed_admissions_pdfs": [
     {
       "file": "2026-admissions-amended.pdf",
@@ -11,6 +11,14 @@
         6
       ],
       "programme_count": 20,
+      "programme_footnotes": [
+        {
+          "marker": "*",
+          "page": 6,
+          "start": "(-) *",
+          "end": "(-) Tổ hợp xét tuyển"
+        }
+      ],
       "total_places": 4020,
       "method_tables": [
         {
@@ -102,6 +110,35 @@
         }
       ],
       "sections": [
+        {"page": 1, "topic": "applications", "start": "2. Mã cơ sở đào tạo trong tuyển sinh:", "end": "3. Địa chỉ các trụ sở:"},
+        {"page": 1, "topic": "methods", "start": "II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC", "end_of_page": "với tình trạng sức khỏe của thí sinh."},
+        {"page": 10, "topic": "applications", "start": "9. Cam kết của cơ sở đào tạo đối với thí sinh:", "end": "10. Thông tin khác"},
+        {
+          "page": 9,
+          "topic": "methods",
+          "start": "7.2. Ưu tiên xét tuyển:",
+          "end": "b. Đối với các thí sinh",
+          "continuations": [
+            {
+              "page": 10,
+              "start": "Ghi chú: - Với cùng môn thi đạt giải",
+              "end": "8. Lệ phí xét tuyển:"
+            }
+          ]
+        },
+        {
+          "page": 9,
+          "topic": "methods",
+          "start": "b. Đối với các thí sinh tốt nghiệp THPT năm 2026",
+          "end_of_page": "được cộng 0,5 điểm",
+          "continuations": [
+            {
+              "page": 10,
+              "start": "Ghi chú: - Với cùng môn thi đạt giải",
+              "end": "8. Lệ phí xét tuyển:"
+            }
+          ]
+        },
         {
           "page": 2,
           "topic": "methods",
@@ -546,5 +583,217 @@
       ],
       "historical_records_unchanged": true
     }
-  ]
+  ],
+  "source_metadata": {
+    "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/huong-dan-nhap-hoc-va-nop-minh-chung-xet-tuyen-dhcq-nam-2026/",
+      "title": "Hướng dẫn nhập học và nộp minh chứng xét tuyển ĐHCQ năm 2026 (cập nhật)",
+      "retrieved_at": "2026-11-28T13:23:05.035470+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2026-08-09T11:12:43+00:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2026-08-09T11:12:43+00:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991": {
+      "canonical_url": "https://uet.vnu.edu.vn/mo-cong-dang-ky-ho-so-xet-tuyen-dai-hoc-chinh-quy-nam-2026/",
+      "title": "Mở cổng đăng ký hồ sơ xét tuyển đại học chính quy năm 2026",
+      "retrieved_at": "2026-11-28T13:23:24.739610+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2026-05-15T10:34:16+07:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2026-05-15T10:34:16+07:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+      "title": "THÔNG BÁO NGƯỠNG BẢO ĐẢM CHẤT LƯỢNG ĐẦU VÀO VÀ QUY ĐỔI ĐIỂM TRONG XÉT TUYỂN ĐHCQ NĂM 2026",
+      "retrieved_at": "2026-11-28T13:23:01.025763+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2026-07-02T23:56:01+00:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2026-07-02T23:56:01+00:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/tra-cuu/de-an-tuyen-sinh-nam-2022/",
+      "title": "ĐỀ ÁN TUYỂN SINH NĂM 2022",
+      "retrieved_at": "2026-11-28T13:21:58.583818+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2022-03-15T03:20:23+00:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2022-03-15T03:20:23+00:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59": {
+      "canonical_url": "https://uet.vnu.edu.vn/diem-trung-tuyen-vao-dai-hoc-chinh-quy-nam-2022-theo-cac-phuong-thuc/",
+      "title": "Điểm trúng tuyển vào đại học chính quy năm 2022 theo các phương thức",
+      "retrieved_at": "2026-11-28T13:24:05.148428+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2023-01-18T16:16:50+07:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2023-01-18T16:16:50+07:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8": {
+      "canonical_url": "https://uet.vnu.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-theo-ket-qua-thi-thpt-nam-2023/",
+      "title": "Điểm chuẩn trúng tuyển Đại học chính quy theo kết quả thi THPT năm 2023",
+      "retrieved_at": "2026-11-28T13:23:57.362861+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2023-08-22T15:56:51+07:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2023-08-22T15:56:51+07:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+      "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT",
+      "retrieved_at": "2026-11-28T13:22:29.051821+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2024-08-17T11:09:52+00:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2024-08-17T11:09:52+00:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2025/",
+      "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2025",
+      "retrieved_at": "2026-11-28T13:22:50.608992+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2025-08-22T07:14:12+00:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2025-08-22T07:14:12+00:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+      "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2026",
+      "retrieved_at": "2026-11-28T13:23:04.198970+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2026-08-09T11:25:20+00:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2026-08-09T11:25:20+00:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687": {
+      "canonical_url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+      "title": "HSA 2026: ĐHQGHN tiếp tục nâng cao chất lượng kỳ thi đánh giá năng lực theo hướng chuẩn hóa, hiện đại",
+      "retrieved_at": "2026-11-28T13:30:13.172713+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": null,
+      "publication_evidence": null,
+      "publication_status": "not_verified",
+      "document_type": "html",
+      "authority": "VNU"
+    },
+    "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/gioithieu/thong-bao-dieu-chinh-cap-nhat-thong-tin-tuyen-sinh-dai-hoc-2026/",
+      "title": "Thông báo điều chỉnh, cập nhật Thông tin tuyển sinh đại học 2026",
+      "retrieved_at": "2026-11-28T13:23:00.195536+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2026-06-30T02:41:14+00:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2026-06-30T02:41:14+00:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/ban-nen-biet/thong-tin-ve-cac-nganh-dao-tao-duoc-ap-dung-chinh-sach-hoc-bong-theo-nghi-dinh-so-179-2026-nd-cp/",
+      "title": "Các ngành tuyển sinh đại học 2026 tại Trường Đại học công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP",
+      "retrieved_at": "2026-11-28T13:23:01.825828+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": "2026-07-05T04:35:51+00:00",
+      "publication_evidence": {
+        "element": "meta",
+        "property": "article:published_time",
+        "value": "2026-07-05T04:35:51+00:00"
+      },
+      "publication_status": "declared_by_source_metadata",
+      "document_type": "html",
+      "authority": "VNU-UET"
+    },
+    "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4": {
+      "canonical_url": "https://uet.vnu.edu.vn/wp-content/uploads/2020/10/cats-1.jpg",
+      "title": "Trường Đại học Công nghệ công bố điểm chuẩn đại học chính quy năm 2020",
+      "retrieved_at": null,
+      "announcement_retrieved_at": "2026-11-28T13:30:13.398038+00:00",
+      "published_at": null,
+      "publication_evidence": null,
+      "publication_status": "not_verified",
+      "document_type": "image",
+      "authority": "VNU-UET"
+    },
+    "ae24e61d9e3fb29480357218e4de3d92f13e16c30ffed0d1a87678db6cf959a4": {
+      "canonical_url": "https://uet.vnu.edu.vn/wp-content/uploads/2020/10/Dc-1.jpg",
+      "title": "Trường Đại học Công nghệ công bố điểm chuẩn đại học chính quy năm 2020",
+      "retrieved_at": null,
+      "announcement_retrieved_at": "2026-11-28T13:30:13.398038+00:00",
+      "published_at": null,
+      "publication_evidence": null,
+      "publication_status": "not_verified",
+      "document_type": "image",
+      "authority": "VNU-UET"
+    },
+    "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9": {
+      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+      "title": "Thông tin tuyển sinh đại học năm 2026 — bản điều chỉnh",
+      "retrieved_at": "2026-11-28T13:24:53.459797+00:00",
+      "announcement_retrieved_at": null,
+      "published_at": null,
+      "publication_evidence": null,
+      "publication_status": "not_verified",
+      "document_type": "pdf",
+      "authority": "VNU-UET",
+      "page_count": 12
+    }
+  }
 }

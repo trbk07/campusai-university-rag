@@ -76,6 +76,21 @@ def reviewed_excerpt(text, selection, page):
     return (start + excerpt).strip()
 
 
+def apply_source_metadata(items, catalog):
+    """Attach reviewed document metadata without overwriting evidence scope."""
+    if not catalog:
+        return
+    for item in items:
+        metadata = item["metadata"]
+        source = catalog[metadata["source_sha256"]]
+        if source["canonical_url"] != (metadata.get("attachment_url") or metadata["canonical_url"]):
+            raise ValueError("Document metadata URL does not match the evidence source")
+        for name in ("published_at", "retrieved_at", "publication_status", "authority", "document_type", "page_count"):
+            if name in source:
+                metadata[name] = source[name]
+        metadata["source_title"] = source.get("title")
+
+
 def admissions_records(source, attachments_dir):
     path = attachments_dir / source["file"]
     digest = source["sha256"]
@@ -83,8 +98,8 @@ def admissions_records(source, attachments_dir):
         raise ValueError("Admissions PDF provenance mismatch")
     items = []
 
-    def append(page, topic, label, content, row=None):
-        items.append({
+    def append(page, topic, label, content, row=None, fragments=None):
+        item = {
             "chunk_id": f"{digest}:{topic}:{page}:{label}:{row}",
             "doc_id": digest,
             "page": page,
@@ -99,7 +114,11 @@ def admissions_records(source, attachments_dir):
                 "topic": topic,
                 "row_index": row,
             },
-        })
+        }
+        if fragments:
+            item["fragments"] = fragments
+            item["content"] = "\n\n".join(fragment["content"] for fragment in fragments)
+        items.append(item)
 
     with pdfplumber.open(path) as pdf:
         total = 0
@@ -116,13 +135,22 @@ def admissions_records(source, attachments_dir):
                 if int(ordinal.rstrip(".")) != programme_count or not re.fullmatch(r"CN\d+", code):
                     raise ValueError(f"Programme layout changed on page {page}")
                 total += int(places)
-                append(page, "programmes", "4. Số lượng tuyển sinh", " | ".join((
+                content = " | ".join((
                     f"Mã xét tuyển: {code}",
                     f"Tên ngành xét tuyển: {' '.join(programme.split())}",
                     f"Mã ngành: {major}",
                     f"Nhóm ngành: {' '.join(group.split())}",
                     f"Số lượng tuyển sinh: {places}",
-                )), programme_count)
+                ))
+                fragments = [{"page": page, "content": content}]
+                for note in source.get("programme_footnotes", []):
+                    if note["marker"] in programme:
+                        note_page = note["page"]
+                        text = " ".join(pdf.pages[note_page - 1].extract_text().split())
+                        fragments.append({"page": note_page,
+                                          "content": reviewed_excerpt(text, note, note_page)})
+                append(page, "programmes", "4. Số lượng tuyển sinh", content, programme_count,
+                       fragments if len(fragments) > 1 else None)
         if (programme_count, total) != (source["programme_count"], source["total_places"]):
             raise ValueError("Admissions programme totals changed")
         for section in source["methods"]:
@@ -137,7 +165,15 @@ def admissions_records(source, attachments_dir):
         for section in source.get("sections", []):
             page = section["page"]
             text = " ".join(pdf.pages[page - 1].extract_text().split())
-            append(page, section["topic"], section["start"], reviewed_excerpt(text, section, page))
+            content = reviewed_excerpt(text, section, page)
+            fragments = [{"page": page, "content": content}]
+            for continuation in section.get("continuations", []):
+                next_page = continuation["page"]
+                next_text = " ".join(pdf.pages[next_page - 1].extract_text().split())
+                fragments.append({"page": next_page,
+                                  "content": reviewed_excerpt(next_text, continuation, next_page)})
+            append(page, section["topic"], section["start"], content,
+                   fragments=fragments if len(fragments) > 1 else None)
         for selection in source.get("method_tables", []):
             page = selection["page"]
             headers = selection["headers"]
@@ -337,6 +373,7 @@ def main():
     parser.add_argument("raw_dir", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--previous-index", type=Path, help="Reuse compatible vectors through DenseIndex's existing verified cache")
     parser.add_argument("--review-dir", type=Path, default=Path("configs/uet_review"))
     parser.add_argument("--attachments-dir", type=Path, default=Path("data/uet/raw"))
     parser.add_argument("--model-manifest", type=Path, default=Path("configs/local/dense-manifest.json"))
@@ -352,6 +389,7 @@ def main():
         items.extend(tuition_records(source, args.attachments_dir))
     for source in manifest.get("reviewed_admissions_pdfs", []):
         items.extend(admissions_records(source, args.attachments_dir))
+    apply_source_metadata(items, manifest.get("source_metadata"))
     if len({item["chunk_id"] for item in items}) != len(items):
         raise ValueError("Duplicate evidence IDs")
     model_raw = args.model_manifest.read_bytes()
@@ -369,7 +407,10 @@ def main():
         target.mkdir()
         BM25Index(items, "vi").save(target / "bm25.json")
         dense = DenseIndex(model_name=model["model"], model_revision=model["revision"])
-        dense.build(items, corpus_id=manifest["snapshot_id"])
+        previous = (DenseIndex.load(args.previous_index, expected_model_name=model["model"],
+                                   expected_model_revision=model["revision"])
+                    if args.previous_index else None)
+        dense.build(items, corpus_id=manifest["snapshot_id"], previous=previous)
         dense.save(target / "dense.json")
         (target / "sources.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
         target.rename(args.output)

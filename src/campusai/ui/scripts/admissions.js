@@ -47,11 +47,28 @@ function sourceCard(citation, index) {
   link.href = url.href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  const details = [url.hostname, citation.admission_year, citation.page ? "Trang " + citation.page : "Nguồn HTML",
+  const fragments = Array.isArray(citation.fragments) ? citation.fragments.filter((fragment) =>
+    Number.isInteger(fragment.page) && fragment.page > 0 && typeof fragment.content === "string") : [];
+  const pages = [...new Set(fragments.map((fragment) => fragment.page))];
+  const sourceDate = citation.source_date ? new Date(citation.source_date) : null;
+  const details = [url.hostname, citation.admission_year, pages.length ? "Trang " + pages.join(", ") :
+    citation.page ? "Trang " + citation.page : "Nguồn HTML",
+    sourceDate && !Number.isNaN(sourceDate.valueOf()) ? "Nguồn ghi ngày " + sourceDate.toLocaleDateString("vi-VN") : null,
     citation.status === "provisional" ? "Dự kiến" : null].filter(Boolean).join(" · ");
   card.append(link, element("p", "source-meta", details));
   const excerpt = element("details", "source-excerpt", "");
-  excerpt.append(element("summary", "", "Xem đoạn trích"), element("p", "", citation.excerpt || ""));
+  excerpt.append(element("summary", "", "Xem đoạn trích"));
+  if (fragments.length) {
+    for (const fragment of fragments) {
+      const pageUrl = new URL(url.href);
+      pageUrl.hash = "page=" + fragment.page;
+      const pageLink = element("a", "", "Trang " + fragment.page);
+      pageLink.href = pageUrl.href;
+      pageLink.target = "_blank";
+      pageLink.rel = "noopener noreferrer";
+      excerpt.append(pageLink, element("p", "", fragment.content));
+    }
+  } else excerpt.append(element("p", "", citation.excerpt || ""));
   card.append(excerpt);
   return card;
 }
@@ -100,7 +117,8 @@ byId("new-chat").addEventListener("click", () => {
 });
 stop.addEventListener("click", () => activeRequest?.abort("stop"));
 
-const topics = {cutoff: "điểm chuẩn", tuition: "học phí", programmes: "ngành/chỉ tiêu", methods: "phương thức",
+const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: "học bổng", contact: "liên hệ",
+  programmes: "ngành/chỉ tiêu", methods: "phương thức",
   entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến"};
 fetch("/ready").then(async (response) => {
   if (!response.ok) throw new Error("readiness");
@@ -177,7 +195,7 @@ form.addEventListener("submit", async (event) => {
     copy.type = "button";
     copy.addEventListener("click", async () => {
       try {
-        const sources = cards.map((card) => card.querySelector("a").href);
+        const sources = [...new Set(cards.flatMap((card) => [...card.querySelectorAll("a")].map((link) => link.href)))];
         await navigator.clipboard.writeText([result.answer, ...sources].join("\n\n"));
         status.textContent = "Đã sao chép câu trả lời và liên kết nguồn.";
       } catch {

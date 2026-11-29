@@ -72,3 +72,18 @@ Scholarship rows from the [official programme list](https://tuyensinh.uet.vnu.ed
 ```
 
 Use a new output directory for a rebuild; existing snapshots are not overwritten. The adapted development diagnostic updates PDF evidence identities and verifies every gold span against the new records before ranking. It found all required evidence for 19/19 answerable turns and correct corpus absence for 1/1, with zero provider requests. This source regression is not the 80-turn ablation or answer accuracy. [Source audit and image digests](evidence/uet-source-20261129/receipt.json) · [Diagnostic receipt](../benchmarks/uet/results/release-source-diagnostic.json)
+
+## Complete cross-page conditions — 29 November
+
+The latest source candidate has **242 records** and corpus fingerprint `f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d`. It adds national/provincial award bonus sections together with the page-10 same-subject highest-achievement restriction; the provincial section retains award age, 2026 graduation, all-three-year academic results and subject matching. Four starred programme rows retain the pilot-programme footnote from physical page 6. Each combined record stores exact page-specific fragments. A support quote must fit within one original fragment; it cannot cross an invented page join. Citation cards display each fragment with its own physical-page link, and copying includes all those links.
+
+Three additional reviewed sections cover UET's QHI admissions code, general applicant eligibility and the university's admissions commitments. Earlier 237-record evidence remains present. Only four existing content strings change to attach programme footnotes; document metadata is now attached to all evidence records, so the corpus fingerprint changes. Historical source snapshots remain preserved.
+
+The source catalog covers 15 documents. Eleven saved official HTML pages declare `article:published_time`; the manifest retains the original declaration and the UI labels it as a date stated by the source. Admission year still comes from document applicability, not publication year. The PDF, two cutoff images and VNU HSA outlook have no verified publication date here. No date is inferred for them. The two images retain their announcement retrieval dates separately; an image retrieval timestamp is not invented. Source titles, document types, authority and PDF page count are recorded.
+
+```powershell
+.venv/Scripts/python.exe -m scripts.operations.build_uet_index configs/uet_index_release.json data/uet/crawl-20261128/raw data/uet/index-release-reviewed-final-20261129 --model models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181
+.venv/Scripts/python.exe -m scripts.evaluation.check_uet_retrieval data/uet/index-release-reviewed-final-20261129 benchmarks/uet/release_source_diagnostic.json benchmarks/uet/results/reviewed-source-diagnostic.json
+```
+
+For a compatible prior index, `--previous-index <path/to/dense.json>` reuses the existing DenseIndex content/model/revision verification. The final 242-record snapshot reused all vectors from the immediately preceding verified build after the snapshot label changed; no embedding content changed. Offline source regression remains 19/19 answerable and 1/1 absence, zero provider calls. Remaining gaps include historical methods/tuition/procedures and unresolved application opening dates. [Fragment/source audit](evidence/uet-conditions-20261129/source-audit.json) · [Current retrieval receipt](../benchmarks/uet/results/reviewed-source-diagnostic.json)

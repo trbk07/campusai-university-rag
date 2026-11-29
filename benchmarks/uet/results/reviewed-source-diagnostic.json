@@ -1,0 +1,285 @@
+{
+  "kind": "uet_offline_development_diagnostic",
+  "provider_attempts": 0,
+  "bank_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "model": "BAAI/bge-m3",
+  "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "strict_recall_at_5": {
+    "passed": 19,
+    "total": 19
+  },
+  "insufficient_evidence": {
+    "passed": 1,
+    "total": 1
+  },
+  "results": [
+    {
+      "id": "uet-diagnostic-01",
+      "answerable": true,
+      "year": 2020,
+      "topic": "cutoff",
+      "status": "evidence_ready",
+      "top_5": [
+        "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4:2020:2"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-02",
+      "answerable": true,
+      "year": 2021,
+      "topic": "cutoff",
+      "status": "evidence_ready",
+      "top_5": [
+        "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe:2021:27:3"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-03",
+      "answerable": true,
+      "year": 2022,
+      "topic": "cutoff",
+      "status": "evidence_ready",
+      "top_5": [
+        "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:8"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-04",
+      "answerable": true,
+      "year": 2023,
+      "topic": "cutoff",
+      "status": "evidence_ready",
+      "top_5": [
+        "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:4",
+        "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:9",
+        "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:16",
+        "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:6",
+        "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:10"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-05",
+      "answerable": true,
+      "year": 2026,
+      "topic": "cutoff",
+      "status": "evidence_ready",
+      "top_5": [
+        "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-06",
+      "answerable": true,
+      "year": 2026,
+      "topic": "tuition",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:2",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:19",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-07",
+      "answerable": true,
+      "year": 2026,
+      "topic": "tuition",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:16"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-08",
+      "answerable": true,
+      "year": 2026,
+      "topic": "entry_threshold",
+      "status": "evidence_ready",
+      "top_5": [
+        "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:1"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-09",
+      "answerable": true,
+      "year": 2026,
+      "topic": "enrolment",
+      "status": "evidence_ready",
+      "top_5": [
+        "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+        "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+        "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+        "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+        "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-10",
+      "answerable": true,
+      "year": 2026,
+      "topic": "applications",
+      "status": "evidence_ready",
+      "top_5": [
+        "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:10:9. Cam kết của cơ sở đào tạo đối với thí sinh::None",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:1:2. Mã cơ sở đào tạo trong tuyển sinh::None",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:10:8. Lệ phí xét tuyển::None"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-11",
+      "answerable": true,
+      "year": 2027,
+      "topic": "hsa_exam",
+      "status": "evidence_ready",
+      "top_5": [
+        "adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687:2027:3:None",
+        "adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687:2027:43:None"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-diagnostic-12",
+      "answerable": false,
+      "year": 2027,
+      "topic": "tuition",
+      "status": "insufficient_evidence",
+      "top_5": [],
+      "pass": true
+    },
+    {
+      "id": "uet-methods-diagnostic-01",
+      "answerable": true,
+      "year": 2026,
+      "topic": "methods",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.3.:None",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.2.:None",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-methods-diagnostic-02",
+      "answerable": true,
+      "year": 2026,
+      "topic": "methods",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-methods-diagnostic-03",
+      "answerable": true,
+      "year": 2026,
+      "topic": "methods",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-methods-diagnostic-04",
+      "answerable": true,
+      "year": 2026,
+      "topic": "methods",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-methods-diagnostic-05",
+      "answerable": true,
+      "year": 2026,
+      "topic": "methods",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-methods-diagnostic-06",
+      "answerable": true,
+      "year": 2026,
+      "topic": "methods",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-methods-diagnostic-07",
+      "answerable": true,
+      "year": 2026,
+      "topic": "methods",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+      ],
+      "pass": true
+    },
+    {
+      "id": "uet-methods-diagnostic-08",
+      "answerable": true,
+      "year": 2026,
+      "topic": "methods",
+      "status": "evidence_ready",
+      "top_5": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+      ],
+      "pass": true
+    }
+  ]
+}

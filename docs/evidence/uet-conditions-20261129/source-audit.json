@@ -1,0 +1,142 @@
+{
+  "kind": "uet_reviewed_cross_page_source_audit",
+  "provider_attempts": 0,
+  "source_manifest_sha256": "222bf73598d00d2aadd84c49588b0652642ee5adc7f4270ba6937796a298c50f",
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "evidence_records": 242,
+  "topics": {
+    "enrolment": 5,
+    "applications": 5,
+    "entry_threshold": 21,
+    "cutoff": 121,
+    "hsa_exam": 2,
+    "scholarships": 20,
+    "contact": 1,
+    "tuition": 21,
+    "programmes": 23,
+    "methods": 23
+  },
+  "previous_source_candidate_corpus_hash": "cd7224621a05f8530a47ffadb4c571eb9a054ebcb2e66825fdbd8bbd36f1309f",
+  "previous_records_removed": 0,
+  "previous_content_changed_only_for_programme_footnotes": [
+    "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:10",
+    "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13",
+    "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:16",
+    "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:17"
+  ],
+  "cross_page_records": [
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:10",
+      "fragments": [
+        {
+          "page": 5,
+          "content": "Mã xét tuyển: CN10 | Tên ngành xét tuyển: Công nghệ nông nghiệp* | Mã ngành: 7519002 | Nhóm ngành: Khác | Số lượng tuyển sinh: 60"
+        },
+        {
+          "page": 6,
+          "content": "(-) * Chương trình đào tạo thí điểm."
+        }
+      ]
+    },
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13",
+      "fragments": [
+        {
+          "page": 6,
+          "content": "Mã xét tuyển: CN13 | Tên ngành xét tuyển: Kỹ thuật năng lượng* | Mã ngành: 7520406 | Nhóm ngành: Vật lý kỹ thuật | Số lượng tuyển sinh: 60"
+        },
+        {
+          "page": 6,
+          "content": "(-) * Chương trình đào tạo thí điểm."
+        }
+      ]
+    },
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:16",
+      "fragments": [
+        {
+          "page": 6,
+          "content": "Mã xét tuyển: CN17 | Tên ngành xét tuyển: Kỹ thuật Robot* | Mã ngành: 7520107 | Nhóm ngành: Kỹ thuật điện, điện tử và viễn thông | Số lượng tuyển sinh: 140"
+        },
+        {
+          "page": 6,
+          "content": "(-) * Chương trình đào tạo thí điểm."
+        }
+      ]
+    },
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:17",
+      "fragments": [
+        {
+          "page": 6,
+          "content": "Mã xét tuyển: CN18 | Tên ngành xét tuyển: Thiết kế công nghiệp và Đồ họa* | Mã ngành: 75290A1 | Nhóm ngành: Khác | Số lượng tuyển sinh: 240"
+        },
+        {
+          "page": 6,
+          "content": "(-) * Chương trình đào tạo thí điểm."
+        }
+      ]
+    },
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+      "fragments": [
+        {
+          "page": 9,
+          "content": "7.2. Ưu tiên xét tuyển: a. Đối với các thí sinh đạt giải HSG quốc gia, quốc tế không dùng quyền xét tuyển thẳng được ưu tiên cộng điểm với mức điểm thưởng theo thang điểm 30, như sau: - Giải nhất HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 3,0 điểm; - Giải nhì HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 2,5 điểm; - Giải ba HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 2,0 điểm. - Giải khuyến khích HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 1,5 điểm."
+        },
+        {
+          "page": 10,
+          "content": "Ghi chú: - Với cùng môn thi đạt giải thí sinh đạt nhiều thành tích, có nhiều điểm cộng, chỉ được tính 01 lần với mức điểm/thành tích cao nhất;"
+        }
+      ]
+    },
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:b. Đối với các thí sinh tốt nghiệp THPT năm 2026:None",
+      "fragments": [
+        {
+          "page": 9,
+          "content": "b. Đối với các thí sinh tốt nghiệp THPT năm 2026 đạt giải HSG bậc THPT cấp ĐHQGHN, đạt giải Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương (thời gian đạt giải không quá 3 năm tính theo năm đến thời điểm xét tuyển), có kết quả học tập cả 3 năm cấp THPT được đánh giá mức tốt (học lực xếp loại giỏi trở lên) được ưu tiên cộng điểm xét thưởng khi xét tuyển vào các ngành đào tạo phù hợp, như sau: TT Môn thi đạt giải Ngành phù hợp được cộng điểm 1 Toán Tất cả các ngành 2 Tin học Tất cả các ngành 3 Vật lý Tất cả các ngành 4 Hóa học Tất cả các ngành 5 Sinh học Công nghệ nông nghiệp; Công nghệ sinh học - Giải nhất (HSG bậc THPT cấp ĐHQGHN, Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương): được cộng 1,5 điểm; - Giải nhì (HSG bậc THPT cấp ĐHQGHN, Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương): được cộng 1,0 điểm; - Giải ba (HSG bậc THPT cấp ĐHQGHN, Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương): được cộng 0,5 điểm"
+        },
+        {
+          "page": 10,
+          "content": "Ghi chú: - Với cùng môn thi đạt giải thí sinh đạt nhiều thành tích, có nhiều điểm cộng, chỉ được tính 01 lần với mức điểm/thành tích cao nhất;"
+        }
+      ]
+    }
+  ],
+  "source_documents": 15,
+  "source_declared_publication_dates": 11,
+  "unknown_publication_dates": 4,
+  "model_manifest": {
+    "schema_version": 2,
+    "index_type": "dense",
+    "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+    "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+    "document_id": null,
+    "model_name": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "provider": "sentence-transformers",
+    "embedding_dimension": 1024,
+    "metric": "cosine",
+    "normalized": true,
+    "item_count": 242,
+    "created_at": "2026-11-29T03:22:29Z",
+    "build_seconds": 0.08744759999990492,
+    "content_fingerprint": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+    "format": "json",
+    "reused_vectors": 242,
+    "encoded_vectors": 0
+  },
+  "index_file_sha256": {
+    "dense.json": "1cd4f6a74554680962c350ef95692a317f6d6d0f87339273218d6fce0f998726",
+    "bm25.json": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4",
+    "sources.json": "5cb51d0528243d8623d18fec450352617c3b70dfc150a8eb416eea392ae55a48"
+  },
+  "remaining_source_gaps": [
+    "Application opening dates conflict and remain quarantined.",
+    "Historical methods, tuition and procedures coverage remains incomplete.",
+    "PDF/image publication dates and the VNU outlook publication date are not verified."
+  ],
+  "reviewer": "implementing agent; not independent or human review",
+  "live_evaluation_questions_sent": 0
+}

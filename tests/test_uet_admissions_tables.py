@@ -112,3 +112,56 @@ def test_html_rows_retain_reviewed_policy_context_and_its_coordinates(tmp_path):
     source["blocks"][0]["context_blocks"][0]["expected_text"] = "Guaranteed award."
     with pytest.raises(ValueError, match="context changed"):
         builder.records([source], tmp_path)
+
+
+def test_cross_page_conditions_and_programme_footnotes_keep_their_physical_pages(tmp_path, monkeypatch):
+    raw = b"reviewed multi-page PDF fixture"
+    (tmp_path / "notice.pdf").write_bytes(raw)
+    headers = ["TT", "Mã xét tuyển", "Tên ngành xét tuyển", "Mã ngành1",
+               "Tên nhóm ngành2", "Số lượng tuyển sinh", "Phương thức tuyển sinh"]
+    pages = [
+        SimpleNamespace(extract_tables=lambda: [[headers, ["1.", "CN1", "Programme*", "123", "Group", "1", "Methods"]]],
+                        extract_text=lambda: "Awards: eligibility and amount. Next section"),
+        SimpleNamespace(extract_text=lambda: "Note: same subject counted once. Stop"),
+    ]
+
+    class PDF:
+        def __enter__(self):
+            return SimpleNamespace(pages=pages)
+
+        def __exit__(self, *_):
+            pass
+
+    monkeypatch.setattr(builder.pdfplumber, "open", lambda _: PDF())
+    continuation = {"page": 2, "start": "Note:", "end": "Stop"}
+    source = {"file": "notice.pdf", "sha256": sha256(raw).hexdigest(),
+              "url": "https://uet.vnu.edu.vn/notice.pdf", "year": 2026,
+              "programme_pages": [1], "programme_count": 1, "total_places": 1, "methods": [],
+              "programme_footnotes": [{"marker": "*", **continuation}],
+              "sections": [{"page": 1, "topic": "methods", "start": "Awards:", "end": "Next section",
+                            "continuations": [continuation]}]}
+    programme, awards = builder.admissions_records(source, tmp_path)
+    for record in (programme, awards):
+        assert [fragment["page"] for fragment in record["fragments"]] == [1, 2]
+        assert record["fragments"][1]["content"] == "Note: same subject counted once."
+        assert record["content"].endswith("\n\nNote: same subject counted once.")
+        assert record["page"] == 1
+    source["sections"][0]["continuations"][0]["end"] = "Missing boundary"
+    with pytest.raises(ValueError, match="section end changed on page 2"):
+        builder.admissions_records(source, tmp_path)
+
+
+def test_document_metadata_cannot_replace_scope_or_attach_to_another_url():
+    item = {"metadata": {"source_sha256": "source", "canonical_url": "https://uet.vnu.edu.vn/source.pdf",
+                         "admission_year": 2026, "topic": "methods", "status": "official"}}
+    source = {"canonical_url": "https://uet.vnu.edu.vn/source.pdf", "title": "Source notice",
+              "published_at": None, "retrieved_at": "2026-11-28T00:00:00Z", "publication_status": "not_verified",
+              "authority": "VNU-UET", "document_type": "pdf", "page_count": 12,
+              "admission_year": 2099, "status": "provisional"}
+    builder.apply_source_metadata([item], {"source": source})
+    assert item["metadata"]["admission_year"] == 2026 and item["metadata"]["status"] == "official"
+    assert item["metadata"]["published_at"] is None
+    assert item["metadata"]["source_title"] == "Source notice"
+    source["canonical_url"] = "https://uet.vnu.edu.vn/other.pdf"
+    with pytest.raises(ValueError, match="metadata URL"):
+        builder.apply_source_metadata([item], {"source": source})

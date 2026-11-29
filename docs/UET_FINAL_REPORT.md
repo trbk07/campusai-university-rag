@@ -4,14 +4,14 @@ Status on 29 November 2026: **LOCAL_MVP — acceptance incomplete; no public inf
 
 | Requirement | Current evidence | Status |
 | --- | --- | --- |
-| Official, versioned sources | Preserved 205-record pilot; separate 237-record amended-source candidate, checked replacement provenance and physical PDF/HTML locations | Source regression verified; full coverage incomplete |
+| Official, versioned sources | Preserved pilot; latest 242-record source candidate with exact cross-page conditions, document catalog and 11 source-declared publication dates | Source regression verified; historical coverage incomplete |
 | Retrieval | Original diagnostic: 11/11 answerable hits and 1/1 correct absence; separate methods diagnostic: 8/8 required evidence hits at five, including certificate conditions | Diagnostics PASS; 80-turn ablation NOT RUN |
 | Native answer quality | Concise Vietnamese generation with literal support quotes and server-owned citations; a four-turn actual-browser probe produced three supported answers and one corpus-absence response | Functional smoke verified; final accuracy NOT VERIFIED |
 | Final benchmark | Planned 80 development / 40 held-out turns and fact-level separation are not yet frozen | NOT RUN; no final accuracy score |
 | Read-only backend | Dedicated UET WSGI app, bounded body/concurrency, source-derived citations, legacy mutation/metrics routes absent | Offline tests PASS; public rate/daily-budget and isolation gates incomplete |
-| Responsive UI | Rechecked 28/28 fixture checks after generation/history integration; real browser probe includes a CN13 → CN15 follow-up and source expansion | Local functional evidence; public/mobile native acceptance incomplete |
-| QA | After amended-source changes: 3,408 offline tests passed in 77.75 seconds; source boundary/replacement/context checks and secret scan passed | PASS for that test scope |
-| Docker / CI | `fbc4ab02`: all six CI jobs passed, including four OS/Python test jobs, packaging and CPU Docker smoke | CI PASS for that commit; amended-source candidate CI pending; real-index deployment NOT VERIFIED |
+| Responsive UI | 32/32 fixture checks include separate page links, copied multi-page URLs and source dates; earlier native follow-up retained | Local functional evidence; public/mobile native acceptance incomplete |
+| QA | Conditions changes: 3,411 offline tests passed in 92.29 seconds; focused post-build checks 17/17; secret scan passed | PASS for that test scope |
+| Docker / CI | `c6af3203`: all six CI jobs passed, including four OS/Python test jobs, packaging and CPU Docker smoke | CI PASS for that commit; new conditions-candidate CI pending; real-index deployment NOT VERIFIED |
 | Hosting | Owner confirmed no existing account/host; Vercel integration suggested but not connected; no authorised backend tenancy available | BLOCKED_HOSTING |
 | Public HTTPS inference, external browser smoke, demo video | No deployed endpoint or corresponding evidence | NOT RUN |
 
@@ -28,6 +28,14 @@ The source review found a material version gap before benchmark freeze: UET's am
 Corpus fingerprint: `cd7224621a05f8530a47ffadb4c571eb9a054ebcb2e66825fdbd8bbd36f1309f`. Real BGE-M3, its revision and 1,024 dimensions remain fixed; all vectors were regenerated. Existing development questions were checked offline against updated source IDs: strict evidence hits 19/19 answerable, correct absence 1/1. These are same-candidate retrieval results, with no provider requests, question-lock changes or answer-accuracy claim. Scholarship/contact topic hints also prevent a joint tuition/scholarship request from being restricted to tuition alone. [Retrieval receipt](../benchmarks/uet/results/release-source-diagnostic.json)
 
 The current-tree regression passed 3,408 tests in 77.75 seconds. New negative controls reject changed amendment links/digests, an active superseded source, shifted section boundaries and altered HTML policy context. Earlier `fbc4ab02` CI completed successfully across all six jobs. The native video below remains evidence for the earlier pilot, not for this source candidate. No new browser/inference test was run in this source phase.
+
+## Cross-page condition and citation verification
+
+The latest source candidate contains 242 records, corpus fingerprint `f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d`. Two award-bonus records preserve page-9 eligibility/amounts together with the page-10 highest-achievement-only note. Four programme records preserve the pilot footnote on physical page 6. Exact fragments retain their own page coordinates, and quotes crossing a page join are rejected. Source cards and copied text include links for all fragments. A 15-document catalog adds verified retrieval provenance, titles and 11 source-declared publication dates; unverified dates stay null. General applicant eligibility, QHI and admissions commitments were also added. [Source audit](evidence/uet-conditions-20261129/source-audit.json) · [Data/reproduction](UET_DATA.md#complete-cross-page-conditions--29-november)
+
+The 242-record candidate independently retained 19/19 answerable evidence hits and 1/1 correct corpus absence on the existing development source regression, with zero provider calls. The full offline suite passed 3,411 tests in 92.29 seconds; focused source/generation tests after the final build passed 17/17. These checks do not measure semantic answer accuracy on the added facts. [Retrieval receipt](../benchmarks/uet/results/reviewed-source-diagnostic.json)
+
+An actual local Chrome session with controlled fixtures passed 32/32 UI checks, including physical-page links, escaped fragment text, distinct source dates, copied links and responsive/error states. The first startup failed before HTTP requests because the sandboxed Chrome GPU process could not start. The approved elevated local rerun succeeded; both receipts are retained. Its 2.20-second video is a fast automated regression, not an inference demo. Local video `.local_artifacts/uet-ui-fragments-20261129-r2/videos/web-session.mp4`, SHA-256 `963486322e3599a338693269a4bfb668d321c9365da69bb7ed7fae50a4269b3a`, remains pending owner review. No new evaluation question was sent, and question locks were unchanged. [Checks/trace](evidence/uet-conditions-20261129/ui-results.json) · [Startup failure](evidence/uet-conditions-20261129/ui-startup-failure.json) · [Recording](evidence/uet-conditions-20261129/recording.json) · [Desktop source card](evidence/uet-conditions-20261129/desktop-answer-fixture.png) · [Mobile fixture](evidence/uet-conditions-20261129/mobile-answer-fixture.png)
 
 ## Browser and CI evidence
 

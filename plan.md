@@ -13,10 +13,10 @@ The roadmap below remains the acceptance contract. A task's implementation does 
 | Milestone | Verified progress | Remaining gate |
 | --- | --- | --- |
 | D1 audit | Canonical origin and unchanged Git identity checked; audited tree passed 3,392 offline tests | Complete module/support and hosting audit |
-| D2 corpus | Preserved 205-record pilot; separate 237-record amended-source candidate with real BGE-M3, version checks and extraction receipt | Broader historical/topic coverage and final release manifest |
+| D2 corpus | Preserved pilot/source candidates; 242-record reviewed-source candidate with award conditions, physical-page fragments and source metadata | Broader historical/topic coverage and final release manifest |
 | D3–D5 quality | Separate retrieval diagnostics: 11/11 answerable plus 1/1 absence; methods 8/8; concise generation with literal quote/ID controls | Freeze 80 dev / 40 test bank, ablation, semantic grounding and complete native evaluation |
-| D6 UI/backend | Read-only app; bounded user context; 28/28 fixture checks; native browser probe: three supported answers plus one absence response, with a 114.79-second local video | Broader native/mobile acceptance and remaining public safety gates |
-| D7–D8 acceptance/QA | 3,408 offline tests PASS after source update; CI/container/package PASS for `fbc4ab02`; historical artifacts preserved | New source-candidate CI, candidate freeze, held-out evaluation and public inference demo |
+| D6 UI/backend | Read-only app; bounded user context; 32/32 fixture checks including physical-page links and source dates; earlier native probe retained | Broader native/mobile acceptance and remaining public safety gates |
+| D7–D8 acceptance/QA | 3,411 offline tests PASS after conditions update; all CI jobs PASS for `c6af3203`; historical artifacts preserved | Conditions-candidate CI, candidate freeze, held-out evaluation and public inference demo |
 | D9–D10 public release | Owner confirmed no existing host; free-tier preflight documented | Authenticated Vercel and eligible backend hosting, security gates, public HTTPS inference |
 
 Current status: `LOCAL_MVP`, acceptance incomplete. No final answer-accuracy score, public URL or DONE claim. Hosting remains unresolved; continue independent local work. Do not upgrade accounts, buy resources or change the embedding model to bypass the hosting constraint.
@@ -43,6 +43,10 @@ Checked items below describe completed, bounded tasks. The D1–D10 checkboxes r
 - [x] D2: build the separate 237-record amended-source candidate; verify supersession, preserve 150 unaffected records exactly and publish the [extraction receipt](docs/evidence/uet-source-20261129/receipt.json).
 - [x] D4: verify the amended-source candidate on existing development questions offline: 19/19 answerable evidence hits and 1/1 absence; zero provider calls, no final accuracy claim.
 - [x] D8: pass 3,408 offline tests after the amended-source changes (77.75 seconds); secret scan passed.
+- [x] D2/D5: preserve cross-page award-bonus restrictions and programme pilot footnotes with exact physical-page fragments; reject quotes spanning fabricated page joins.
+- [x] D2/D6: attach source titles/retrieval metadata and 11 source-declared publication dates; expose source dates and separate page links in citations without guessing missing dates.
+- [x] D6/D8: pass 32/32 controlled browser checks and 3,411 offline tests for the conditions changes; retain the startup-failure receipt and successful screenshot/trace/video evidence.
+- [x] D8: verify all six CI jobs for `c6af3203` ([CI evidence](https://github.com/trbk07/campusai-university-rag/actions/runs/46218774860)).
 - [ ] D3/D4: freeze the 80/40 bank with fact-family separation, then run the offline retrieval ablation.
 - [ ] D7: freeze and evaluate one final candidate; no final accuracy gate has passed yet.
 - [ ] D9/D10: obtain eligible free hosting, complete public safety gates, deploy and verify HTTPS inference.
