@@ -56,6 +56,12 @@ HTTP502 `answer_validation_failed` now differs from provider503 and quota429 in 
 - Cleanup removed both temporary Chrome profiles. Four pytest temporary directories remain local/Git-ignored because Windows denied deletion; no ACL change was attempted. See `docs/evidence/uet-provider-feedback-20261129/cleanup.json`.
 - New fixture videos are local and pending review: `.local_artifacts/uet-provider-feedback-20261129-r2/videos/web-session.mp4` (final) and the same path without `-r2` (intermediate), approximately 15.4 seconds each. They do not demonstrate inference recovery. Native dev r1-r5 were already reviewed; do not ask again.
 
+## Read-only release-prerequisite audit
+
+- Exactly one authenticated official model-metadata GET returned HTTP 200 for fixed `gemini-3.5-flash-lite` (reported version `3.5-flash-lite-07-2026`). Zero generation/question payloads. Metadata reachability does not prove generation recovery, current Free Tier quota/entitlement or billing tier. Protected registry/journal/bank/native-summary hashes were unchanged. Do not re-run this observation merely for a status update; it does not authorize resuming the stopped cohort.
+- Replay of four saved drafts with original packed input matches all original validator outcomes: SAT/bonus accepted despite semantic omissions, CN10 rejected for a numeric two-record claim, CN7 accepted with a redundant missing-information footer. Prompts already request restrictions; no blind prompt edit, guard relaxation, fifth retrieval variant or source-answer injection was made. One generic fix remains.
+- Vercel plugin remains available but unconnected and was already suggested; no suggestion repeated. Backend integrations found do not establish eligible free allocation. No Vercel/Docker/OCI CLI or Vercel/Hugging Face token is available to this process. Hosting, entitlement and real inference gates remain open. No new browser/video. [Audit and exact limitations](evidence/uet-release-blockers-20261129/README.md).
+
 ## Next work
 
 1. Historical source/evidence commits 69bd4656 and 8e599156 passed all six CI jobs. The documentation commit bc6ef513 also passed all six: https://github.com/trbk07/campusai-university-rag/actions/runs/46230076415. The production/static candidate phase above supersedes older transport status; its production source is committed/pushed as `ff2b7546` with all six CI jobs PASS. Preserve unrelated identity files outside staging.

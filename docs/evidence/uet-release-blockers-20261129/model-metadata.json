@@ -1,0 +1,50 @@
+{
+  "kind": "uet_fixed_model_authenticated_metadata_observation",
+  "observed_utc": "2026-11-29T07:26:26.349527+00:00",
+  "source_commit": "703daba644775327d8b41dd852eb002af3f9b7ad",
+  "method": "GET",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite",
+  "attempts": 1,
+  "retries": 0,
+  "question_payload_sent": false,
+  "generate_content_requests": 0,
+  "credential_source": "Existing Git-ignored owner local key via read_key; value and fingerprint not retained.",
+  "reference": "https://aistudio.google.com/api-reference/models",
+  "metadata": {
+    "name": "models/gemini-3.5-flash-lite",
+    "version": "3.5-flash-lite-07-2026",
+    "displayName": "Gemini 3.5 Flash Lite",
+    "inputTokenLimit": 1048576,
+    "outputTokenLimit": 65536,
+    "supportedGenerationMethods": [
+      "generateContent",
+      "countTokens",
+      "createCachedContent",
+      "batchGenerateContent"
+    ],
+    "thinking": true
+  },
+  "inference_recovery_verified": false,
+  "free_tier_entitlement_verified": false,
+  "limits": "A successful metadata GET establishes authenticated model-metadata reachability only. It does not prove generation availability, current owner Free Tier generation quota, billing tier or answer quality.",
+  "http_status": 200,
+  "protected_evaluation_sha256": {
+    "evaluation/results/campusai_100_remediation_20261103/results.json": "bd038fb3a0b5143937a628bd61d28bb64fdb3a9a5c2d3bca407633096095b4c9",
+    "benchmarks/uet/bank_commitment.json": "3ecc68966433cde45275c9e0f4e980a43a77e005250f17208cded3f60f6aead5",
+    "benchmarks/uet/native_cohorts.json": "06315f767a20010274705c20eded5ee3d5c11a353542f0c0ab7fe77038a56db3",
+    "benchmarks/uet/results/native-dev40-20261129/partial28-summary.json": "5cb52c041c1e4db0874555fdcd0b052361574cf36f06250d52132dd56ac29c51",
+    "evaluation/uet-dev40-20261129-r1/attempts.sqlite3": "c8a194826d730b0dfbaeed56d97f0942840c8f8abac53ace1d0a1588331a967b",
+    "evaluation/uet-dev40-20261129-r2/attempts.sqlite3": "8ef1a6353e41151cbf975ba612437a2a73dd8133932edc8af43e044032ff07bb",
+    "evaluation/uet-dev40-20261129-r3/attempts.sqlite3": "0aa31d90441c4c77107f1a62d4d3694863ff645235dd28addf9962bf257b6a74",
+    "evaluation/uet-dev40-20261129-r4/attempts.sqlite3": "1da0f4b89591a53f00735821d32afdf6593bbf805b86a23e9f0dbec5aa016d88",
+    "evaluation/uet-dev40-20261129-r5/attempts.sqlite3": "7718aa7f5f687bbb726e9d1c0c723631331c2a34575904425cbacf9a9671b0b5"
+  },
+  "protected_evaluation_unchanged": true,
+  "local_deployment_capabilities": {
+    "vercel_cli_available": false,
+    "docker_cli_available": false,
+    "oci_cli_available": false,
+    "vercel_token_present_in_environment": false,
+    "huggingface_token_present_in_environment": false
+  }
+}

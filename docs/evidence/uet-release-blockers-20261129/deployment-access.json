@@ -1,0 +1,30 @@
+{
+  "kind": "deployment_integration_access_observation",
+  "observed_utc": "2026-11-29T07:28:43.567794+00:00",
+  "source": "Plugin Management search results and local nonsecret capability booleans in model-metadata.json. No account, project or resource was created.",
+  "queries": [
+    "Vercel",
+    "Render Hugging Face cloud hosting"
+  ],
+  "vercel": {
+    "plugin_id": "plugin_connector_690a90ec05c881918afb6a55dc9bbaa1",
+    "available": true,
+    "installed": false,
+    "last_suggested_at": "2026-11-29T01:26:44.188388Z",
+    "suggestion_repeated": false
+  },
+  "backend_integrations_found": [
+    {
+      "name": "Render",
+      "installed": false
+    },
+    {
+      "name": "Railway",
+      "installed": false
+    }
+  ],
+  "eligible_free_backend_verified": false,
+  "resource_provisioned": false,
+  "billing_or_permission_changed": false,
+  "decision": "Frontend integration still requires owner connection. Backend discovery is not proof of resource eligibility or entitlement. Follow the existing no-extra-infrastructure-sprint stop rule; no alternative host or paid plan was provisioned."
+}

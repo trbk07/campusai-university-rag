@@ -1,0 +1,573 @@
+{
+  "kind": "saved_development_generation_contract_audit",
+  "observed_utc": "2026-11-29T07:28:43.542871+00:00",
+  "source_commit": "703daba644775327d8b41dd852eb002af3f9b7ad",
+  "reviewer": "Same implementing agent; targeted diagnostic of known saved development defects, not a blind evaluation or new native accuracy score.",
+  "provider_generation_requests": 0,
+  "new_retrieval_calls": 0,
+  "heldout_queries": 0,
+  "locked_questions_resent": 0,
+  "runtime_changed": false,
+  "post_dev_generic_fixes_consumed_by_this_audit": 0,
+  "post_dev_generic_fixes_remaining": 1,
+  "summary_sha256": "5cb52c041c1e4db0874555fdcd0b052361574cf36f06250d52132dd56ac29c51",
+  "original_leaf_sha256": {
+    ".local_artifacts/uet-dev40-20261129-r1/results.json": "d9d75d6671be7e0717d5b79a6ea74e7c8a3deb71deca5d92f6f525e4f6720409",
+    ".local_artifacts/uet-dev40-20261129-r2/results.json": "cfe6b0980775f6abc3b94ab5c334d650544d419322b1360c051f33d071f731bd",
+    ".local_artifacts/uet-dev40-20261129-r3/results.json": "ab4d341c486ceebbe3c5cf942c7c40f176f3f6b3f15dd26ee99863410e5b7596",
+    ".local_artifacts/uet-dev40-20261129-r4/results.json": "89462f56c12c55c48a2b5ef82315fd2f1932f59b1a8402169045ff46158259d8"
+  },
+  "validator_source_sha256": "7e9a2cdee3560988edf8fa383a03e661c7a6cc74ba64873b37eb76ee7d069a0e",
+  "replay_rows": [
+    {
+      "id": "uet-m-d-sat-validity",
+      "original_leaf": ".local_artifacts/uet-dev40-20261129-r3/results.json",
+      "question": "SAT để nộp UET 2026 có hạn bao lâu và áp dụng ngành nào?",
+      "original_http_status": 200,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Điểm thi SAT xét tuyển năm 2026 có thời hạn sử dụng 2 năm kể từ ngày thi.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "2.2.3. Xét tuyển theo SAT áp dụng cho thí sinh có điểm thi SAT còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN."
+              }
+            ]
+          },
+          {
+            "text": "Phương thức xét tuyển theo SAT áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường Đại học Công nghệ.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "2.2.3. Xét tuyển theo SAT áp dụng cho thí sinh có điểm thi SAT còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN."
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "by_id": {
+        "1": {
+          "id": 1,
+          "content": "2.2.3. Xét tuyển theo SAT áp dụng cho thí sinh có điểm thi SAT còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN.",
+          "admission_year": 2026,
+          "headings": [
+            "2.2.3."
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "2": {
+          "id": 2,
+          "content": "2.2.2. Xét tuyển theo HSA áp dụng cho thí sinh có điểm thi HSA còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN.",
+          "admission_year": 2026,
+          "headings": [
+            "2.2.2."
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "3": {
+          "id": 3,
+          "content": "TT: 4 | Phương thức trúng tuyển: – Xét tuyển theo SAT; – Xét tuyển theo HSA. | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Phiếu điểm SAT/HSA (bản Scan ). – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan). – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)",
+          "admission_year": 2026,
+          "headings": [
+            "Hướng dẫn nhập học và nộp minh chứng xét tuyển ĐHCQ năm 2026 (cập nhật)",
+            "3, Minh chứng cần nộp theo từng phương thức xét trúng tuyển"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "4": {
+          "id": 4,
+          "content": "TT: 12. | Mã xét tuyển: CN7 | Tên ngành xét tuyển: Kỹ thuật không gian (chương trình Kỹ thuật hàng không vũ trụ) | Mã ngành [1]: 7520121 | Tên nhóm ngành [2]: Kỹ thuật cơ khí và cơ kỹ thuật | Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm ). | Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược",
+          "admission_year": 2026,
+          "headings": [
+            "Các ngành tuyển sinh đại học 2026 tại Trường Đại học công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "5": {
+          "id": 5,
+          "content": "TT: 2 | Phương thức trúng tuyển: Theo kết quả thi THPT năm 2026 | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan); – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)",
+          "admission_year": 2026,
+          "headings": [
+            "Hướng dẫn nhập học và nộp minh chứng xét tuyển ĐHCQ năm 2026 (cập nhật)",
+            "3, Minh chứng cần nộp theo từng phương thức xét trúng tuyển"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "6": {
+          "id": 6,
+          "content": "TT: 13. | Mã xét tuyển: CN9 | Tên ngành xét tuyển: Kỹ thuật điện tử – viễn thông | Mã ngành [1]: 7520207 | Tên nhóm ngành [2]: Kỹ thuật điện, điện tử và viễn thông | Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm ). | Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược",
+          "admission_year": 2026,
+          "headings": [
+            "Các ngành tuyển sinh đại học 2026 tại Trường Đại học công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "7": {
+          "id": 7,
+          "content": "Thí sinh nộp Online tại Website Studenthub => Thông tin đào tạo => Thông tin cá nhân => Minh chứng xét tuyển từ ngày 15/08/2026 đến ngày 03/09/2026",
+          "admission_year": 2026,
+          "headings": [
+            "Hướng dẫn nhập học và nộp minh chứng xét tuyển ĐHCQ năm 2026 (cập nhật)",
+            "2, Nộp minh chứng xét tuyển"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "8": {
+          "id": 8,
+          "content": "TT: 16. | Mã xét tuyển: CN3 | Tên ngành xét tuyển: Vật lý kỹ thuật | Mã ngành [1]: 7520401 | Tên nhóm ngành [2]: Vật lý kỹ thuật | Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm ). | Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược",
+          "admission_year": 2026,
+          "headings": [
+            "Các ngành tuyển sinh đại học 2026 tại Trường Đại học công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        }
+      },
+      "original_validation": {
+        "stage": "validation",
+        "result": [
+          [
+            "Điểm thi SAT xét tuyển năm 2026 có thời hạn sử dụng 2 năm kể từ ngày thi.",
+            [
+              1
+            ]
+          ],
+          [
+            "Phương thức xét tuyển theo SAT áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường Đại học Công nghệ.",
+            [
+              1
+            ]
+          ]
+        ],
+        "elapsed_seconds": 0.00013050000052317046
+      },
+      "prompt_already_requests_material_restrictions": true,
+      "prompt_sha256": "9d9e3fbb03d2dbc5331b3c27084b871e3ebf8b167bdce1979a6091b0c2f7364e",
+      "replayed_validation": {
+        "status": "accepted",
+        "claims": [
+          [
+            "Điểm thi SAT xét tuyển năm 2026 có thời hạn sử dụng 2 năm kể từ ngày thi.",
+            [
+              1
+            ]
+          ],
+          [
+            "Phương thức xét tuyển theo SAT áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường Đại học Công nghệ.",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "semantic_verdict_unchanged": "FAIL",
+      "reviewed_omissions": [
+        {
+          "unit": "Per-programme entry threshold",
+          "source_id": 1,
+          "char_start": 105,
+          "char_end": 179,
+          "verbatim_span": "và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển",
+          "present_in_selected_support_quote": true,
+          "semantic_judgment": "Required qualification absent from delivered claim text; full span already occurs in the model-selected quote. Exact quote validity did not establish answer completeness."
+        }
+      ]
+    },
+    {
+      "id": "uet-m-d-bonus-application",
+      "original_leaf": ".local_artifacts/uet-dev40-20261129-r4/results.json",
+      "question": "Điểm khuyến khích chứng chỉ tiếng Anh UET 2026 dùng cho tổ hợp và bài HSA nào?",
+      "original_http_status": 200,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Năm 2026, thí sinh có thể sử dụng cộng điểm khuyến khích chứng chỉ tiếng Anh quốc tế đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh"
+              }
+            ]
+          }
+        ],
+        "missing_information": false
+      },
+      "by_id": {
+        "1": {
+          "id": 1,
+          "content": "IELTS Academic: 5.5-6.5 | TOEFL iBT: 72-95 | Khung năng lực ngoại ngữ: Bậc 4 | Điểm cộng khuyến khích (thang 30): 1,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "admission_year": 2026,
+          "headings": [
+            "Điểm cộng khuyến khích IELTS/TOEFL iBT"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "2": {
+          "id": 2,
+          "content": "IELTS Academic: 7.0-8.0 | TOEFL iBT: 96-113 | Khung năng lực ngoại ngữ: Bậc 5 | Điểm cộng khuyến khích (thang 30): 1,25 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "admission_year": 2026,
+          "headings": [
+            "Điểm cộng khuyến khích IELTS/TOEFL iBT"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "3": {
+          "id": 3,
+          "content": "IELTS Academic: 8.5-9.0 | TOEFL iBT: 114-120 | Khung năng lực ngoại ngữ: Bậc 6 | Điểm cộng khuyến khích (thang 30): 1,5 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "admission_year": 2026,
+          "headings": [
+            "Điểm cộng khuyến khích IELTS/TOEFL iBT"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "4": {
+          "id": 4,
+          "content": "TT: 2 | IELTS Academic: 6.0 | TOEFL iBT: 79-87 | Điểm quy đổi (thang 10): 8,5 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "admission_year": 2026,
+          "headings": [
+            "Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "5": {
+          "id": 5,
+          "content": "TT: 1 | IELTS Academic: 5.5 | TOEFL iBT: 72-78 | Điểm quy đổi (thang 10): 8,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "admission_year": 2026,
+          "headings": [
+            "Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "6": {
+          "id": 6,
+          "content": "TT: 5 | IELTS Academic: 7.5-9.0 | TOEFL iBT: 102-120 | Điểm quy đổi (thang 10): 10 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "admission_year": 2026,
+          "headings": [
+            "Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "7": {
+          "id": 7,
+          "content": "TT: 3 | IELTS Academic: 6.5 | TOEFL iBT: 88-95 | Điểm quy đổi (thang 10): 9,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "admission_year": 2026,
+          "headings": [
+            "Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "8": {
+          "id": 8,
+          "content": "TT: 4 | IELTS Academic: 7.0 | TOEFL iBT: 96-101 | Điểm quy đổi (thang 10): 9,5 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "admission_year": 2026,
+          "headings": [
+            "Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        }
+      },
+      "original_validation": {
+        "stage": "validation",
+        "result": [
+          [
+            "Năm 2026, thí sinh có thể sử dụng cộng điểm khuyến khích chứng chỉ tiếng Anh quốc tế đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh.",
+            [
+              1
+            ]
+          ]
+        ],
+        "elapsed_seconds": 0.0001156999987870222
+      },
+      "prompt_already_requests_material_restrictions": true,
+      "prompt_sha256": "2424f60a6885ee963cbc5641a288a9645747f35c5d015cb7926753c79285898d",
+      "replayed_validation": {
+        "status": "accepted",
+        "claims": [
+          [
+            "Năm 2026, thí sinh có thể sử dụng cộng điểm khuyến khích chứng chỉ tiếng Anh quốc tế đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh.",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "semantic_verdict_unchanged": "FAIL",
+      "reviewed_omissions": [
+        {
+          "unit": "English-score conversion alternative",
+          "source_id": 1,
+          "char_start": 190,
+          "char_end": 245,
+          "verbatim_span": "quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển",
+          "present_in_selected_support_quote": true,
+          "semantic_judgment": "Absent from delivered claim text although retained in packed input and selected quote."
+        },
+        {
+          "unit": "Certificate four-skills/two-year/no-online conditions",
+          "source_id": 1,
+          "char_start": 413,
+          "char_end": 552,
+          "verbatim_span": "Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;",
+          "present_in_selected_support_quote": false,
+          "semantic_judgment": "Absent from delivered claim text and selected support quote, although complete in packed input."
+        }
+      ]
+    },
+    {
+      "id": "uet-p-cn10",
+      "original_leaf": ".local_artifacts/uet-dev40-20261129-r2/results.json",
+      "question": "Ngành Công nghệ nông nghiệp UET 2026 có mã ngành, chỉ tiêu và dấu sao nghĩa là gì?",
+      "original_http_status": 502,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Ngành Công nghệ nông nghiệp năm 2026 có mã xét tuyển là CN10 và mã ngành là 7519002.",
+            "support": [
+              {
+                "id": 1,
+                "quote": "Mã xét tuyển: CN10 | Tên ngành: Công nghệ nông nghiệp"
+              },
+              {
+                "id": 2,
+                "quote": "Mã ngành: 7519002 | Ngành đào tạo: Công nghệ nông nghiệp | Mã xét tuyển: CN10"
+              }
+            ]
+          }
+        ],
+        "missing_information": true
+      },
+      "by_id": {
+        "1": {
+          "id": 1,
+          "content": "TT: 14. | Mã xét tuyển: CN10 | Tên ngành: Công nghệ nông nghiệp | Ngưỡng đầu vào: 22",
+          "admission_year": 2026,
+          "headings": [
+            "THÔNG BÁO NGƯỠNG BẢO ĐẢM CHẤT LƯỢNG ĐẦU VÀO VÀ QUY ĐỔI ĐIỂM TRONG XÉT TUYỂN ĐHCQ NĂM 2026",
+            "2. Ngưỡng bảo đảm chất lượng đầu vào"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "2": {
+          "id": 2,
+          "content": "Nhóm ngành: Khác | Mã ngành: 7519002 | Ngành đào tạo: Công nghệ nông nghiệp | Mã xét tuyển: CN10 | Điểm trúng tuyển: 22",
+          "admission_year": 2026,
+          "headings": [
+            "THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2026"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "3": {
+          "id": 3,
+          "content": "Mã tuyển sinh: CN10 | Ngành/chương trình: Công nghệ nông nghiệp | Học phí năm học 2026-2027: 44.000.000 đồng",
+          "admission_year": 2026,
+          "headings": [
+            "10.2. Học phí"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "4": {
+          "id": 4,
+          "content": "TT: 6 | Tổ hợp môn xét tuyển: A02: Toán, Lý, Sinh | Ngành xét tuyển: Công nghệ nông nghiệp; Công nghệ sinh học",
+          "admission_year": 2026,
+          "headings": [
+            "Tổ hợp môn xét tuyển THPT 2026"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "5": {
+          "id": 5,
+          "content": "TT: 13. | Mã xét tuyển: CN9 | Tên ngành xét tuyển: Kỹ thuật điện tử – viễn thông | Mã ngành [1]: 7520207 | Tên nhóm ngành [2]: Kỹ thuật điện, điện tử và viễn thông | Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm ). | Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược",
+          "admission_year": 2026,
+          "headings": [
+            "Các ngành tuyển sinh đại học 2026 tại Trường Đại học công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "6": {
+          "id": 6,
+          "content": "Nhóm ngành: Khác | Mã ngành: 75290A1 | Ngành đào tạo: Thiết kế công nghiệp và Đồ họa | Mã xét tuyển: CN18 | Điểm trúng tuyển: 23 | Tiêu chí phụ: NV<=2",
+          "admission_year": 2026,
+          "headings": [
+            "THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2026"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "7": {
+          "id": 7,
+          "content": "TT: 14. | Mã xét tuyển: CN11 | Tên ngành xét tuyển: Kỹ thuật điều khiển và tự động hoá | Mã ngành [1]: 7520216 | Tên nhóm ngành [2]: Kỹ thuật điện, điện tử và viễn thông | Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm ). | Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược",
+          "admission_year": 2026,
+          "headings": [
+            "Các ngành tuyển sinh đại học 2026 tại Trường Đại học công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "8": {
+          "id": 8,
+          "content": "TT: 2. | Mã xét tuyển: CN20 | Tên ngành xét tuyển: Khoa học dữ liệu (Chương trình Khoa học và Kỹ thuật dữ liệu) | Mã ngành [1]: 7460108 | Tên nhóm ngành [2]: Toán học | Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm ). | Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược",
+          "admission_year": 2026,
+          "headings": [
+            "Các ngành tuyển sinh đại học 2026 tại Trường Đại học công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        }
+      },
+      "original_validation": {
+        "stage": "validation",
+        "error_type": "LLMResponseError",
+        "elapsed_seconds": 0.00013049999870418105
+      },
+      "prompt_already_requests_material_restrictions": true,
+      "prompt_sha256": "cae8f720b3eb701d0426b6e4679b270c706f4554027502f48b42143df51f03d7",
+      "replayed_validation": {
+        "status": "rejected",
+        "type": "LLMResponseError",
+        "reason": "Numeric UET claims must bind to one source record"
+      },
+      "semantic_verdict_unchanged": "FAIL",
+      "interpretation": "Numeric claim merges two source IDs and remains rejected by the same-record guard. Packed evidence also lacks required quota/pilot facts; splitting claims alone would not make the response complete."
+    },
+    {
+      "id": "uet-p-cn7",
+      "original_leaf": ".local_artifacts/uet-dev40-20261129-r1/results.json",
+      "question": "CN7 ở UET sau điều chỉnh 2026 là ngành/chương trình gì, mã ngành và chỉ tiêu bao nhiêu?",
+      "original_http_status": 200,
+      "raw_draft": {
+        "claims": [
+          {
+            "text": "Mã xét tuyển CN7 ở UET năm 2026 là ngành Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ), mã ngành là 7520121 và số lượng tuyển sinh là 120.",
+            "support": [
+              {
+                "id": 2,
+                "quote": "Mã xét tuyển: CN7 | Tên ngành xét tuyển: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ) | Mã ngành: 7520121 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 120"
+              }
+            ]
+          }
+        ],
+        "missing_information": true
+      },
+      "by_id": {
+        "1": {
+          "id": 1,
+          "content": "5.3. Tiêu chí phân ngành, chương trình đào tạo đối với các mã tuyển sinh theo nhóm ngành: Trường ĐHCN tuyển sinh theo từng ngành; mỗi ngành tương ứng với một chương trình đào tạo và một mã tuyển sinh. Thí sinh trúng tuyển vào ngành nào sẽ theo học chương trình đào tạo của ngành đó.",
+          "admission_year": 2026,
+          "headings": [
+            "5.3."
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "2": {
+          "id": 2,
+          "content": "Mã xét tuyển: CN7 | Tên ngành xét tuyển: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ) | Mã ngành: 7520121 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 120",
+          "admission_year": 2026,
+          "headings": [
+            "4. Số lượng tuyển sinh"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "3": {
+          "id": 3,
+          "content": "5.4. Điều chuyển linh hoạt số lượng tuyển sinh: Số lượng tuyển sinh theo từng phương thức và từng ngành có thể được điều chỉnh phù hợp với thực tế nguồn tuyển, bảo đảm không làm ảnh hưởng đến quyền lợi của thí sinh, không thay đổi tổng số lượng tuyển sinh của Nhà trường và không vượt quá năng lực đào tạo của từng ngành",
+          "admission_year": 2026,
+          "headings": [
+            "5.4."
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        },
+        "4": {
+          "id": 4,
+          "content": "10.1. Địa điểm học Địa điểm 1: Số 144 Xuân Thủy, Cầu Giấy, Hà Nội; Địa điểm 2: Số 8 Tôn Thất Thuyết, Hà Nội; Địa điểm 3: Số 12 Kiều Mai, Hà Nội; Địa điểm 4: Hòa Lạc, Thạch Thất, Hà Nội. (Dành cho sinh viên QH-2026-K71)",
+          "admission_year": 2026,
+          "headings": [
+            "10.1. Địa điểm học"
+          ],
+          "metadata": {
+            "admission_year": 2026
+          }
+        }
+      },
+      "original_validation": {
+        "stage": "validation",
+        "result": [
+          [
+            "Mã xét tuyển CN7 ở UET năm 2026 là ngành Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ), mã ngành là 7520121 và số lượng tuyển sinh là 120.",
+            [
+              2
+            ]
+          ]
+        ],
+        "elapsed_seconds": 8.850000085658394e-05
+      },
+      "prompt_already_requests_material_restrictions": true,
+      "prompt_sha256": "910ebed6235c021478ab6124f41e3fed57e97334d04a150801f840dfbc193a20",
+      "replayed_validation": {
+        "status": "accepted",
+        "claims": [
+          [
+            "Mã xét tuyển CN7 ở UET năm 2026 là ngành Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ), mã ngành là 7520121 và số lượng tuyển sinh là 120.",
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "semantic_verdict_unchanged": "PASS",
+      "interpretation": "Requested facts are present; model missing_information=true adds an unnecessary footer. No automatic semantic override or score change is made."
+    }
+  ],
+  "decision": "Preserve guards and the tested candidate. Do not spend the last generic fix on duplicate instructions, question-specific keyword rules or automatic verbatim-answer injection. Native effectiveness of any later generation change remains unproven; provider/free-tier and hosting prerequisites remain open."
+}

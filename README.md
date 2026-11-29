@@ -22,6 +22,8 @@ The four saved development retrieval variants now share a fully reviewed common 
 
 The latest bounded change (post-dev generic fix 1/2) preserves safe provider-overload/timeout reasons and actual Retry-After hints in the Vietnamese UI, with no automatic resend. All five historical dev provider failures retain normalized overload tags; raw upstream wire data and current availability remain unverified. Validation passes 49 focused tests, 47 actual-Chrome fixture checks and 3,544 full offline tests/1 Windows symlink skip. All six CI jobs for source `82341854` PASS (Linux/Windows matrix, package and container/public Compose fixtures). [CI receipt](docs/evidence/uet-provider-feedback-20261129/ci.json). This changes feedback only; inference recovery, two answer-completeness gaps and public deployment remain open. [Scoped evidence](docs/evidence/uet-provider-feedback-20261129/README.md).
 
+A later read-only preflight confirms authenticated model-metadata reachability, while saved-draft replay retains the known semantic failures. This is not a generation-recovery check or final accuracy measurement; hosting access and Free Tier generation entitlement remain unverified. [Release-prerequisite audit](docs/evidence/uet-release-blockers-20261129/README.md).
+
 ## Data and retrieval
 
 - Reviewed evidence records carry source URLs, SHA-256 digests, admissions years and document locations. Sources include public HTML pages, PDFs and image tables.

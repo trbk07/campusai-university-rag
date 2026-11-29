@@ -1,0 +1,23 @@
+{
+  "kind": "uet_read_only_release_prerequisites_receipt",
+  "observed_utc": "2026-11-29T07:29:59.846049+00:00",
+  "base_commit": "703daba644775327d8b41dd852eb002af3f9b7ad",
+  "tested_production_source_commit": "82341854072a9fd1e3c230b08db250aa46a691f0",
+  "new_authenticated_provider_metadata_gets": 1,
+  "new_provider_generation_requests": 0,
+  "new_retrieval_requests": 0,
+  "locked_questions_resent": 0,
+  "heldout_queries": 0,
+  "new_native_accuracy_score": false,
+  "runtime_changed": false,
+  "new_post_dev_generic_fixes": 0,
+  "remaining_post_dev_generic_fixes": 1,
+  "artifact_sha256": {
+    "deployment-access.json": "8487c9b63fc19e2986a217ef13ba50c5032432db67be958eb2bc60124193a22c",
+    "model-metadata.json": "9788e5b573522d3b64a71bd7e6bf8d315904f6800750c3ceeff8a58ccf1b4767",
+    "offline-generation-audit.json": "affa5fa46daa52f708821e9e251fc28220200c77391bdd5ca9617d3cd2e08697",
+    "README.md": "d04dd91c272ce9b0b5913bb0785f93a27d02cf4b8d21a4fe957031ad9bf70609"
+  },
+  "acceptance": "NOT DONE; metadata reachability is not generation recovery, Free Tier quota entitlement or public release.",
+  "temporary_files_created": false
+}
