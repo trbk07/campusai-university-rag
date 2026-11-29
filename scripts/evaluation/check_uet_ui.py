@@ -11,9 +11,10 @@ import json
 from pathlib import Path
 import threading
 import time
+from urllib.error import HTTPError, URLError
 
 from campusai.deployment.local_server import make_local_server
-from campusai.llm.client import LLMError, LLMRateLimitError, LLMResponseError
+from campusai.llm.client import LLMError, LLMProviderError, LLMRateLimitError, LLMResponseError
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
 from campusai.uet_web import make_uet_wsgi_app
@@ -32,6 +33,11 @@ class FixtureSelector:
             raise LLMRateLimitError("controlled UI fixture")
         if self.mode == "unavailable":
             raise LLMError("controlled UI fixture")
+        if self.mode == "overloaded":
+            raise LLMProviderError("controlled overload fixture") from HTTPError(
+                "https://provider.invalid", 503, "controlled fixture", {"Retry-After": "37"}, None)
+        if self.mode == "provider_timeout":
+            raise LLMProviderError("controlled timeout fixture") from URLError(TimeoutError())
         if self.mode == "invalid_answer":
             raise LLMResponseError("controlled invalid-answer fixture")
         if self.mode == "pending":
@@ -74,7 +80,9 @@ def main():
     def recording_app(environ, start_response):
         def start(status, headers, exc_info=None):
             trace.append({"method": environ["REQUEST_METHOD"], "path": environ["PATH_INFO"],
-                          "status": status, "at_utc": datetime.now(timezone.utc).isoformat()})
+                          "status": status, "fixture_mode": fixture.mode,
+                          "retry_after": dict(headers).get("Retry-After"),
+                          "at_utc": datetime.now(timezone.utc).isoformat()})
             return start_response(status, headers, exc_info)
         return app(environ, start)
 
@@ -90,7 +98,7 @@ def main():
                "source_sha256": {name: sha256((root / name).read_bytes()).hexdigest() for name in [
                    "src/campusai/ui/pages/admissions.html", "src/campusai/ui/styles/admissions.css",
                    "src/campusai/ui/scripts/admissions.js", "src/campusai/uet_web.py",
-                   "src/campusai/rag/uet_answer.py"]}}
+                   "src/campusai/rag/uet_answer.py", "src/campusai/llm/failures.py"]}}
 
     def check(label, expression):
         result = browser.evaluate(expression)
@@ -171,6 +179,30 @@ def main():
             settled()
             check(mode + "_displayed_as_error", f"document.querySelector('.answer:last-child').classList.contains('error') && document.querySelector('.answer:last-child').textContent.includes({json.dumps(expected)})")
         browser.screenshot("provider-error-fixture.png")
+        for mode, expected, retry in [("overloaded", "qu\u00e1 t\u1ea3i", "37"),
+                                      ("provider_timeout", "qu\u00e1 th\u1eddi gian ch\u1edd", None)]:
+            fixture.mode = mode
+            click("#new-chat")
+            before = len([row for row in trace if row["method"] == "POST"])
+            submit("H\u1ecdc ph\u00ed - controlled provider-feedback UI fixture")
+            settled()
+            check(mode + "_distinct_reason_visible",
+                  f"document.querySelector('.answer:last-child').classList.contains('error') && document.querySelector('.answer:last-child').textContent.includes({json.dumps(expected)})")
+            check(mode + "_http_503", "true" if trace[-1]["status"].startswith("503 ") else "false")
+            check(mode + "_retry_after_preserved", "true" if trace[-1]["retry_after"] == retry else "false")
+            if retry:
+                check("overload_retry_delay_readable", "document.querySelector('.answer:last-child').textContent.includes('37 gi\u00e2y')")
+            browser.screenshot(mode + "-desktop-fixture.png")
+            viewport(390, 844)
+            browser.evaluate("document.querySelector('#chat').scrollTop = document.querySelector('#chat').scrollHeight")
+            check(mode + "_mobile_no_horizontal_overflow", "document.documentElement.scrollWidth <= innerWidth")
+            check(mode + "_mobile_message_fully_visible", "(() => { const panel = document.querySelector('.answer:last-child').getBoundingClientRect(); const chat = document.querySelector('#chat').getBoundingClientRect(); return panel.top >= chat.top - 1 && panel.bottom <= chat.bottom + 1; })()")
+            browser.screenshot(mode + "-mobile-fixture.png")
+            # Hold the actual browser state long enough for owner review.
+            time.sleep(6)
+            after = len([row for row in trace if row["method"] == "POST"])
+            check(mode + "_no_automatic_resend", "true" if after == before + 1 else "false")
+            viewport(1440, 900)
         fixture.mode = "invalid_answer"
         submit("Học phí — controlled validation fixture")
         settled()

@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="12" time="0.485" timestamp="2026-11-29T13:58:35.573175+07:00" hostname="Bao_Kien"><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error0-503-provider_unavailable-provider_overloaded-37]" time="0.038"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F81E69E0&gt;
+error = LLMProviderError('private provider message and credential')
+status = 503, legacy = 'provider_unavailable', code = 'provider_overloaded'
+delay = 37
+
+    @pytest.mark.parametrize('error,status,legacy,code,delay', [
+        (failure(HTTPError('https://provider.invalid/?credential=private', 503, 'private',
+                           {'Retry-After': '37'}, BytesIO(b'private upstream body'))),
+         503, 'provider_unavailable', 'provider_overloaded', 37),
+        (failure(URLError(TimeoutError('private timeout'))),
+         503, 'provider_unavailable', 'provider_timeout', None),
+        (failure(HTTPError('https://provider.invalid', 500, 'private', {}, None)),
+         503, 'provider_unavailable', 'provider_unavailable', None),
+        (failure(authentication=True),
+         503, 'provider_unavailable', 'provider_authentication_failed', None),
+        (failure(rate=True, delay=300.2),
+         429, 'provider_rate_limit', 'provider_rate_limited', 301),
+        (failure(rate=True, delay=2, code='provider_busy'),
+         429, 'provider_rate_limit', 'provider_busy', 2),
+    ])
+    def test_provider_reason_and_actual_retry_delay_survive_without_private_details(
+            monkeypatch, error, status, legacy, code, delay):
+        result = request(application(monkeypatch, error))
+        assert result['status'] == status
+        assert result['body']['error'] == legacy
+&gt;       assert result['body']['error_code'] == code
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:75: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error1-503-provider_unavailable-provider_timeout-None]" time="0.001"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F81E62C0&gt;
+error = LLMProviderError('private provider message and credential')
+status = 503, legacy = 'provider_unavailable', code = 'provider_timeout'
+delay = None
+
+    @pytest.mark.parametrize('error,status,legacy,code,delay', [
+        (failure(HTTPError('https://provider.invalid/?credential=private', 503, 'private',
+                           {'Retry-After': '37'}, BytesIO(b'private upstream body'))),
+         503, 'provider_unavailable', 'provider_overloaded', 37),
+        (failure(URLError(TimeoutError('private timeout'))),
+         503, 'provider_unavailable', 'provider_timeout', None),
+        (failure(HTTPError('https://provider.invalid', 500, 'private', {}, None)),
+         503, 'provider_unavailable', 'provider_unavailable', None),
+        (failure(authentication=True),
+         503, 'provider_unavailable', 'provider_authentication_failed', None),
+        (failure(rate=True, delay=300.2),
+         429, 'provider_rate_limit', 'provider_rate_limited', 301),
+        (failure(rate=True, delay=2, code='provider_busy'),
+         429, 'provider_rate_limit', 'provider_busy', 2),
+    ])
+    def test_provider_reason_and_actual_retry_delay_survive_without_private_details(
+            monkeypatch, error, status, legacy, code, delay):
+        result = request(application(monkeypatch, error))
+        assert result['status'] == status
+        assert result['body']['error'] == legacy
+&gt;       assert result['body']['error_code'] == code
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:75: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error2-503-provider_unavailable-provider_unavailable-None]" time="0.000"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F820E570&gt;
+error = LLMProviderError('private provider message and credential')
+status = 503, legacy = 'provider_unavailable', code = 'provider_unavailable'
+delay = None
+
+    @pytest.mark.parametrize('error,status,legacy,code,delay', [
+        (failure(HTTPError('https://provider.invalid/?credential=private', 503, 'private',
+                           {'Retry-After': '37'}, BytesIO(b'private upstream body'))),
+         503, 'provider_unavailable', 'provider_overloaded', 37),
+        (failure(URLError(TimeoutError('private timeout'))),
+         503, 'provider_unavailable', 'provider_timeout', None),
+        (failure(HTTPError('https://provider.invalid', 500, 'private', {}, None)),
+         503, 'provider_unavailable', 'provider_unavailable', None),
+        (failure(authentication=True),
+         503, 'provider_unavailable', 'provider_authentication_failed', None),
+        (failure(rate=True, delay=300.2),
+         429, 'provider_rate_limit', 'provider_rate_limited', 301),
+        (failure(rate=True, delay=2, code='provider_busy'),
+         429, 'provider_rate_limit', 'provider_busy', 2),
+    ])
+    def test_provider_reason_and_actual_retry_delay_survive_without_private_details(
+            monkeypatch, error, status, legacy, code, delay):
+        result = request(application(monkeypatch, error))
+        assert result['status'] == status
+        assert result['body']['error'] == legacy
+&gt;       assert result['body']['error_code'] == code
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:75: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error3-503-provider_unavailable-provider_authentication_failed-None]" time="0.001"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F81EFCE0&gt;
+error = LLMAuthenticationError('private provider message and credential')
+status = 503, legacy = 'provider_unavailable'
+code = 'provider_authentication_failed', delay = None
+
+    @pytest.mark.parametrize('error,status,legacy,code,delay', [
+        (failure(HTTPError('https://provider.invalid/?credential=private', 503, 'private',
+                           {'Retry-After': '37'}, BytesIO(b'private upstream body'))),
+         503, 'provider_unavailable', 'provider_overloaded', 37),
+        (failure(URLError(TimeoutError('private timeout'))),
+         503, 'provider_unavailable', 'provider_timeout', None),
+        (failure(HTTPError('https://provider.invalid', 500, 'private', {}, None)),
+         503, 'provider_unavailable', 'provider_unavailable', None),
+        (failure(authentication=True),
+         503, 'provider_unavailable', 'provider_authentication_failed', None),
+        (failure(rate=True, delay=300.2),
+         429, 'provider_rate_limit', 'provider_rate_limited', 301),
+        (failure(rate=True, delay=2, code='provider_busy'),
+         429, 'provider_rate_limit', 'provider_busy', 2),
+    ])
+    def test_provider_reason_and_actual_retry_delay_survive_without_private_details(
+            monkeypatch, error, status, legacy, code, delay):
+        result = request(application(monkeypatch, error))
+        assert result['status'] == status
+        assert result['body']['error'] == legacy
+&gt;       assert result['body']['error_code'] == code
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:75: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error4-429-provider_rate_limit-provider_rate_limited-301]" time="0.001"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F8320270&gt;
+error = LLMRateLimitError('private provider message and credential')
+status = 429, legacy = 'provider_rate_limit', code = 'provider_rate_limited'
+delay = 301
+
+    @pytest.mark.parametrize('error,status,legacy,code,delay', [
+        (failure(HTTPError('https://provider.invalid/?credential=private', 503, 'private',
+                           {'Retry-After': '37'}, BytesIO(b'private upstream body'))),
+         503, 'provider_unavailable', 'provider_overloaded', 37),
+        (failure(URLError(TimeoutError('private timeout'))),
+         503, 'provider_unavailable', 'provider_timeout', None),
+        (failure(HTTPError('https://provider.invalid', 500, 'private', {}, None)),
+         503, 'provider_unavailable', 'provider_unavailable', None),
+        (failure(authentication=True),
+         503, 'provider_unavailable', 'provider_authentication_failed', None),
+        (failure(rate=True, delay=300.2),
+         429, 'provider_rate_limit', 'provider_rate_limited', 301),
+        (failure(rate=True, delay=2, code='provider_busy'),
+         429, 'provider_rate_limit', 'provider_busy', 2),
+    ])
+    def test_provider_reason_and_actual_retry_delay_survive_without_private_details(
+            monkeypatch, error, status, legacy, code, delay):
+        result = request(application(monkeypatch, error))
+        assert result['status'] == status
+        assert result['body']['error'] == legacy
+&gt;       assert result['body']['error_code'] == code
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:75: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error5-429-provider_rate_limit-provider_busy-2]" time="0.000"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F824E150&gt;
+error = LLMRateLimitError('private provider message and credential')
+status = 429, legacy = 'provider_rate_limit', code = 'provider_busy', delay = 2
+
+    @pytest.mark.parametrize('error,status,legacy,code,delay', [
+        (failure(HTTPError('https://provider.invalid/?credential=private', 503, 'private',
+                           {'Retry-After': '37'}, BytesIO(b'private upstream body'))),
+         503, 'provider_unavailable', 'provider_overloaded', 37),
+        (failure(URLError(TimeoutError('private timeout'))),
+         503, 'provider_unavailable', 'provider_timeout', None),
+        (failure(HTTPError('https://provider.invalid', 500, 'private', {}, None)),
+         503, 'provider_unavailable', 'provider_unavailable', None),
+        (failure(authentication=True),
+         503, 'provider_unavailable', 'provider_authentication_failed', None),
+        (failure(rate=True, delay=300.2),
+         429, 'provider_rate_limit', 'provider_rate_limited', 301),
+        (failure(rate=True, delay=2, code='provider_busy'),
+         429, 'provider_rate_limit', 'provider_busy', 2),
+    ])
+    def test_provider_reason_and_actual_retry_delay_survive_without_private_details(
+            monkeypatch, error, status, legacy, code, delay):
+        result = request(application(monkeypatch, error))
+        assert result['status'] == status
+        assert result['body']['error'] == legacy
+&gt;       assert result['body']['error_code'] == code
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:75: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[0]" time="0.001"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F824E650&gt;
+delay = 0
+
+    @pytest.mark.parametrize('delay', [0, -1, float('inf'), float('nan'), 'private'])
+    def test_invalid_provider_delay_uses_existing_rate_limit_fallback(monkeypatch, delay):
+        result = request(application(monkeypatch, failure(rate=True, delay=delay)))
+        assert result['headers']['Retry-After'] == '60'
+        assert 'retry_after_seconds' not in result['body']
+&gt;       assert result['body']['error_code'] == 'provider_rate_limited'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:87: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[-1]" time="0.000"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F830B980&gt;
+delay = -1
+
+    @pytest.mark.parametrize('delay', [0, -1, float('inf'), float('nan'), 'private'])
+    def test_invalid_provider_delay_uses_existing_rate_limit_fallback(monkeypatch, delay):
+        result = request(application(monkeypatch, failure(rate=True, delay=delay)))
+        assert result['headers']['Retry-After'] == '60'
+        assert 'retry_after_seconds' not in result['body']
+&gt;       assert result['body']['error_code'] == 'provider_rate_limited'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:87: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[inf]" time="0.000"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F83347D0&gt;
+delay = inf
+
+    @pytest.mark.parametrize('delay', [0, -1, float('inf'), float('nan'), 'private'])
+    def test_invalid_provider_delay_uses_existing_rate_limit_fallback(monkeypatch, delay):
+        result = request(application(monkeypatch, failure(rate=True, delay=delay)))
+        assert result['headers']['Retry-After'] == '60'
+        assert 'retry_after_seconds' not in result['body']
+&gt;       assert result['body']['error_code'] == 'provider_rate_limited'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:87: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[nan]" time="0.000"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F823A350&gt;
+delay = nan
+
+    @pytest.mark.parametrize('delay', [0, -1, float('inf'), float('nan'), 'private'])
+    def test_invalid_provider_delay_uses_existing_rate_limit_fallback(monkeypatch, delay):
+        result = request(application(monkeypatch, failure(rate=True, delay=delay)))
+        assert result['headers']['Retry-After'] == '60'
+        assert 'retry_after_seconds' not in result['body']
+&gt;       assert result['body']['error_code'] == 'provider_rate_limited'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:87: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[private]" time="0.000"><failure message="KeyError: 'error_code'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F823A0B0&gt;
+delay = 'private'
+
+    @pytest.mark.parametrize('delay', [0, -1, float('inf'), float('nan'), 'private'])
+    def test_invalid_provider_delay_uses_existing_rate_limit_fallback(monkeypatch, delay):
+        result = request(application(monkeypatch, failure(rate=True, delay=delay)))
+        assert result['headers']['Retry-After'] == '60'
+        assert 'retry_after_seconds' not in result['body']
+&gt;       assert result['body']['error_code'] == 'provider_rate_limited'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error_code'
+
+tests\test_uet_provider_feedback.py:87: KeyError</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_overload_hint_crosses_exact_cors_without_refunding_admission" time="0.024"><failure message="TypeError: request.&lt;locals&gt;.start() takes 2 positional arguments but 3 were given">args = ('Controlled operational fixture', namespace(items=[{'metadata': {'admission_year': 2032, 'status': 'official', 'topic...l', 'topic': 'methods'}}], manifest={'corpus_id': 'provider-feedback-fixture'}), &lt;object object at 0x000001C9D05DAA20&gt;)
+kwargs = {'history': None, 'selected_year': None}
+
+    def fail(*args, **kwargs):
+&gt;       raise error
+E       campusai.llm.client.LLMProviderError: private provider message and credential
+
+tests\test_uet_provider_feedback.py:30: LLMProviderError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001C9F83607A0&gt;
+tmp_path = WindowsPath('D:/Project/.local_artifacts/pytest-provider-feedback-red-20261129/test_overload_hint_crosses_exa0')
+
+    def test_overload_hint_crosses_exact_cors_without_refunding_admission(monkeypatch, tmp_path):
+        app = application(monkeypatch, failure(delay=23, code='provider_overloaded'))
+        ingress = public_uet_ingress(app, DurableQueryAdmission(tmp_path, daily_limit=1),
+            host='api.example.test', origin='https://ui.example.test', trusted_proxy='127.0.0.1')
+&gt;       result = request(ingress, public=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_uet_provider_feedback.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_uet_provider_feedback.py:50: in request
+    result['raw'] = b''.join(app(env, start))
+                             ^^^^^^^^^^^^^^^
+src\campusai\deployment\uet_ingress.py:87: in dispatch
+    return app(downstream, cors_start)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\campusai\uet_web.py:86: in dispatch
+    return respond({"error": "provider_unavailable"}, 503)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\campusai\uet_web.py:35: in respond
+    return _json_response({**body, "request_id": request_id}, start_response, status, extra=headers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\campusai\request_timings.py:48: in call
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\campusai\web.py:284: in _json_response
+    return _bytes_response(json.dumps(value, ensure_ascii=False).encode("utf-8"), start_response, "application/json; charset=utf-8", status, extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\campusai\web.py:29: in _bytes_response
+    start_response(f"{status} {'OK' if status &lt; 400 else 'Error'}", [
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+status = '503 Error'
+headers = [('Content-Type', 'application/json; charset=utf-8'), ('Content-Length', '83'), ('X-Content-Type-Options', 'nosniff'), ('Referrer-Policy', 'same-origin'), ('Cache-Control', 'no-store'), ('X-Frame-Options', 'SAMEORIGIN'), ...]
+exc_info = None
+
+    def cors_start(status, headers, exc_info=None):
+        if supplied_origin:
+            headers = [*headers, ('Access-Control-Allow-Origin', origin), ('Vary', 'Origin'),
+                       ('Access-Control-Expose-Headers', 'Retry-After')]
+&gt;       return start_response(status, headers, exc_info)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: request.&lt;locals&gt;.start() takes 2 positional arguments but 3 were given
+
+src\campusai\deployment\uet_ingress.py:84: TypeError</failure></testcase></testsuite></testsuites>

@@ -178,7 +178,11 @@ form.addEventListener("submit", async (event) => {
       const wait = Number(response.headers.get("Retry-After"));
       const retry = Number.isFinite(wait) && wait > 0 ? " Thử lại sau " + Math.ceil(wait) + " giây." : " Vui lòng thử lại sau.";
       const validationFailed = response.status === 502 && failure.error === "answer_validation_failed";
-      message.textContent = validationFailed ? "Câu trả lời AI chưa vượt qua kiểm tra nguồn nên chưa được hiển thị." :
+      const overloaded = response.status === 503 && failure.error_code === "provider_overloaded";
+      const providerTimeout = response.status === 503 && failure.error_code === "provider_timeout";
+      message.textContent = overloaded ? "Nhà cung cấp AI đang quá tải." + retry :
+        providerTimeout ? "Nhà cung cấp AI phản hồi quá thời gian chờ." + retry :
+        validationFailed ? "Câu trả lời AI chưa vượt qua kiểm tra nguồn nên chưa được hiển thị." :
         response.status === 429 ? "Dịch vụ đang bận hoặc đã chạm hạn mức." + retry :
         failure.error === "admission_unavailable" ? "Hệ thống kiểm soát hạn mức tạm thời không khả dụng." + retry :
         response.status === 503 ? "Nhà cung cấp AI hiện chưa khả dụng." + retry : "Không thể xử lý yêu cầu." + retry;

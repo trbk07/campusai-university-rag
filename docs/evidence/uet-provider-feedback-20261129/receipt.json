@@ -1,0 +1,60 @@
+{
+  "kind": "uet_safe_provider_feedback_candidate_receipt",
+  "observed_utc": "2026-11-29T07:09:02.030050+00:00",
+  "base_commit": "41e318760403f455043b7cd56fdbe1570fc76a08",
+  "post_dev_generic_fix": 1,
+  "maximum_post_dev_generic_fixes": 2,
+  "scope": "Preserve existing safe provider taxonomy and actual retry hints through UET HTTP/UI. No prompt/schema/validator/retrieval/corpus/model/dependency change; no automatic retry or quota reset.",
+  "provider_requests": 0,
+  "live_evaluation_questions_sent": 0,
+  "holdout_queries_executed": 0,
+  "source_sha256": {
+    "src/campusai/uet_web.py": "788126efb1b6d1101a50343a52454141f22c3cb3d00a1d924dffa65f32029f11",
+    "src/campusai/ui/scripts/admissions.js": "70b6eac35e219a6bfbfb67a2a06b2d7d79fc5baa7cd639d08540cbd54b9057ec",
+    "scripts/evaluation/check_uet_ui.py": "4abaf7c37b19326c1c1d406b4cbe76b74aba8871bd7ef3eae495be01f3f96d21",
+    "src/campusai/llm/failures.py": "e991528f55570916612d095a477b30dc6b6370a64e596f736573ac8446986a84",
+    "tests/test_uet_provider_feedback.py": "8a8ce2477cc909470a531a005dd49c0f3e543718d16a3b789c416645130f0b99"
+  },
+  "native_taxonomy_audit_sha256": "7292843b1d258f92ee45cdf783fd02fe8ad906772f4b404cbd649eb737e393a4",
+  "before": {
+    "tests": 12,
+    "failed": 12,
+    "receipt": "../uet-validation-20261129/provider-feedback-before.xml",
+    "note": "Preceding test-fixture callback signature mistake also retained separately; it is not a product failure."
+  },
+  "focused_after": {
+    "passed": 49,
+    "failed": 0,
+    "elapsed_seconds": 0.96,
+    "receipt": "../uet-validation-20261129/provider-feedback-after.xml"
+  },
+  "full_offline": {
+    "passed": 3544,
+    "skipped": 1,
+    "failed": 0,
+    "elapsed_seconds": 101.8,
+    "receipt": "../uet-validation-20261129/provider-feedback-full.xml",
+    "local_owner_tests": 5,
+    "owner_files_excluded_from_commit": [
+      "src/campusai/retrieval/identity_anchors.py",
+      "tests/test_identity_vocabulary_cache.py"
+    ]
+  },
+  "browser": {
+    "first_attempt_functional_checks": 45,
+    "first_attempt_visual_capture": "Latest error not visible in mobile framing; not accepted as final visual proof. Original evidence/video retained.",
+    "accepted_attempt": "uet-provider-feedback-20261129-r2",
+    "accepted_checks": 47,
+    "actual_browser": true,
+    "fixture_encoder_and_provider": true,
+    "provider_requests": 0,
+    "visually_inspected": [
+      "overloaded-mobile-fixture.png",
+      "provider_timeout-mobile-fixture.png"
+    ],
+    "hold_seconds_per_feedback_state": 6
+  },
+  "unchanged_native_results": "Stopped dev40 remains20 complete of28 collected,5 provider failures,1 validation failure,2 incomplete,12 NOT_RUN. No new answer-accuracy measurement or prediction pooling.",
+  "limitations": "Provider stability/entitlement and raw upstream wire status/body remain unverified. Historical normalized overload tags are verified. Two generation completeness gaps and intermittent Windows socket-reset root cause remain open. No public HTTPS inference deployment or final candidate gate.",
+  "ci_status": "PENDING_FOR_THIS_SOURCE"
+}

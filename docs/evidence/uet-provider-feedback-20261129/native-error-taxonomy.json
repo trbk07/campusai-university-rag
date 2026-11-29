@@ -1,0 +1,72 @@
+{
+  "kind": "offline_saved_native_provider_failure_taxonomy_audit",
+  "observed_utc": "2026-11-29T07:06:38.990298+00:00",
+  "provider_requests": 0,
+  "generation_requests": 0,
+  "retrieval_requests": 0,
+  "holdout_queries_executed": 0,
+  "summary_sha256": "5cb52c041c1e4db0874555fdcd0b052361574cf36f06250d52132dd56ac29c51",
+  "historical_classifier_bytes_verified": {
+    "src/campusai/llm/client.py": "130b3847ac84f320a8d9b4506059771f5905f1788437c258f544fb18b8b96e94",
+    "src/campusai/llm/failures.py": "e991528f55570916612d095a477b30dc6b6370a64e596f736573ac8446986a84",
+    "scripts/evaluation/uet_native_observation.py": "164728d7f21979d08febb5c018c17d8a5d701ead5de69a7d9a886396d3959950"
+  },
+  "original_leaf_sha256": {
+    ".local_artifacts/uet-dev40-20261129-r1/results.json": "d9d75d6671be7e0717d5b79a6ea74e7c8a3deb71deca5d92f6f525e4f6720409",
+    ".local_artifacts/uet-dev40-20261129-r2/results.json": "cfe6b0980775f6abc3b94ab5c334d650544d419322b1360c051f33d071f731bd",
+    ".local_artifacts/uet-dev40-20261129-r3/results.json": "ab4d341c486ceebbe3c5cf942c7c40f176f3f6b3f15dd26ee99863410e5b7596",
+    ".local_artifacts/uet-dev40-20261129-r4/results.json": "89462f56c12c55c48a2b5ef82315fd2f1932f59b1a8402169045ff46158259d8",
+    ".local_artifacts/uet-dev40-20261129-r5/results.json": "56342ff0bd58d6106bdd8cb1d4c8f08a39c256dcf98ccde505c12da6911a67fa"
+  },
+  "results": [
+    {
+      "id": "uet-p-cn8",
+      "application_http_status": 503,
+      "normalized_failure": "provider_overloaded",
+      "provider_transport_error_type": "LLMProviderError",
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 1402.3933999997098,
+      "leaf": ".local_artifacts/uet-dev40-20261129-r1/results.json"
+    },
+    {
+      "id": "uet-p-cn14",
+      "application_http_status": 503,
+      "normalized_failure": "provider_overloaded",
+      "provider_transport_error_type": "LLMProviderError",
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 5188.067600000068,
+      "leaf": ".local_artifacts/uet-dev40-20261129-r2/results.json"
+    },
+    {
+      "id": "uet-m-d-certificate-four-skills",
+      "application_http_status": 503,
+      "normalized_failure": "provider_overloaded",
+      "provider_transport_error_type": "LLMProviderError",
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 990.9324000000197,
+      "leaf": ".local_artifacts/uet-dev40-20261129-r3/results.json"
+    },
+    {
+      "id": "uet-th-cn1",
+      "application_http_status": 503,
+      "normalized_failure": "provider_overloaded",
+      "provider_transport_error_type": "LLMProviderError",
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 6888.14420000017,
+      "leaf": ".local_artifacts/uet-dev40-20261129-r4/results.json"
+    },
+    {
+      "id": "uet-t-cn8",
+      "application_http_status": 503,
+      "normalized_failure": "provider_overloaded",
+      "provider_transport_error_type": "LLMProviderError",
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 7044.405299999198,
+      "leaf": ".local_artifacts/uet-dev40-20261129-r5/results.json"
+    }
+  ],
+  "interpretation": "All five saved native failures explicitly retain provider_inference_failure.provider_overloaded. The classifier and observer bytes match the measured candidate; this is stronger evidence than the generic application503 or exception class alone. Under that classifier the attempted transport is consistent with an upstream HTTP503 overload. It is not a new availability measurement or proof of quota exhaustion.",
+  "raw_upstream_status_and_body_retained": false,
+  "correction": "Supersedes the earlier interpretation that no retained cause classification existed. The raw wire status/body were not retained, but the normalized overload classification was present in request timings. Original native predictions/reviews/denominators remain untouched.",
+  "stop_policy": "Keep the stopped cohort stopped and all question locks. Do not reset quota, change provider/model or resend failures. No inference recovery or answer-accuracy improvement claim."
+}

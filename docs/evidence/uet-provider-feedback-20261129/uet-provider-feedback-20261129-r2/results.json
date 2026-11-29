@@ -1,0 +1,322 @@
+{
+  "kind": "uet_ui_controlled_fixture_browser_check",
+  "provider_attempts": 0,
+  "real_encoder_loaded": false,
+  "admissions_accuracy_measured": false,
+  "started_utc": "2026-11-29T07:04:02.647962+00:00",
+  "checks": [
+    {
+      "check": "desktop_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "desktop_primary_token",
+      "pass": true
+    },
+    {
+      "check": "welcome_800_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "welcome_390_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "welcome_360_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "source_metadata_and_pdf_anchor",
+      "pass": true
+    },
+    {
+      "check": "physical_page_links_preserved",
+      "pass": true
+    },
+    {
+      "check": "physical_page_excerpts_escaped",
+      "pass": true
+    },
+    {
+      "check": "source_date_label_is_distinct_from_index_date",
+      "pass": true
+    },
+    {
+      "check": "untrusted_answer_is_text",
+      "pass": true
+    },
+    {
+      "check": "source_excerpt_expands",
+      "pass": true
+    },
+    {
+      "check": "long_answer_360_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "copy_contains_source",
+      "pass": true
+    },
+    {
+      "check": "copy_includes_all_physical_pages",
+      "pass": true
+    },
+    {
+      "check": "reset_clears_turns",
+      "pass": true
+    },
+    {
+      "check": "insufficient_evidence_is_visible",
+      "pass": true
+    },
+    {
+      "check": "clarification_is_visible",
+      "pass": true
+    },
+    {
+      "check": "rate_limit_displayed_as_error",
+      "pass": true
+    },
+    {
+      "check": "unavailable_displayed_as_error",
+      "pass": true
+    },
+    {
+      "check": "overloaded_distinct_reason_visible",
+      "pass": true
+    },
+    {
+      "check": "overloaded_http_503",
+      "pass": true
+    },
+    {
+      "check": "overloaded_retry_after_preserved",
+      "pass": true
+    },
+    {
+      "check": "overload_retry_delay_readable",
+      "pass": true
+    },
+    {
+      "check": "overloaded_mobile_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "overloaded_mobile_message_fully_visible",
+      "pass": true
+    },
+    {
+      "check": "overloaded_no_automatic_resend",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_distinct_reason_visible",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_http_503",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_retry_after_preserved",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_mobile_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_mobile_message_fully_visible",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_no_automatic_resend",
+      "pass": true
+    },
+    {
+      "check": "validation_failure_is_not_provider_unavailability",
+      "pass": true
+    },
+    {
+      "check": "validation_failure_is_http_502",
+      "pass": true
+    },
+    {
+      "check": "pending_disables_duplicate_send",
+      "pass": true
+    },
+    {
+      "check": "abort_discloses_server_work",
+      "pass": true
+    },
+    {
+      "check": "reset_after_abort_restores_composer",
+      "pass": true
+    },
+    {
+      "check": "no_browser_exceptions",
+      "pass": true
+    }
+  ],
+  "source_sha256": {
+    "src/campusai/ui/pages/admissions.html": "d5e4ba34a2d11a84facdfe239a946bc8c548f5f72f956efb19ede9bea3aa3e16",
+    "src/campusai/ui/styles/admissions.css": "72a813bf03bb2a4936cdff8cf3ae326b10cc882b89df425137920bff33670e4f",
+    "src/campusai/ui/scripts/admissions.js": "70b6eac35e219a6bfbfb67a2a06b2d7d79fc5baa7cd639d08540cbd54b9057ec",
+    "src/campusai/uet_web.py": "788126efb1b6d1101a50343a52454141f22c3cb3d00a1d924dffa65f32029f11",
+    "src/campusai/rag/uet_answer.py": "7e9a2cdee3560988edf8fa383a03e661c7a6cc74ba64873b37eb76ee7d069a0e",
+    "src/campusai/llm/failures.py": "e991528f55570916612d095a477b30dc6b6370a64e596f736573ac8446986a84"
+  },
+  "status": "PASS",
+  "browser_exceptions": [],
+  "http_trace": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": "200 OK",
+      "fixture_mode": "answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:02.947812+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/uet-assets/admissions.css",
+      "status": "200 OK",
+      "fixture_mode": "answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:02.959746+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/uet-assets/admissions.js",
+      "status": "200 OK",
+      "fixture_mode": "answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:02.959956+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "status": "200 OK",
+      "fixture_mode": "answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:03.008451+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": "404 Error",
+      "fixture_mode": "answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:03.010524+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "fixture_mode": "answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:03.699394+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "fixture_mode": "answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:04.091762+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "fixture_mode": "answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:04.346544+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "429 Error",
+      "fixture_mode": "rate_limit",
+      "retry_after": "60",
+      "at_utc": "2026-11-29T07:04:04.609600+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "503 Error",
+      "fixture_mode": "unavailable",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:04.866703+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "503 Error",
+      "fixture_mode": "overloaded",
+      "retry_after": "37",
+      "at_utc": "2026-11-29T07:04:05.162097+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "503 Error",
+      "fixture_mode": "provider_timeout",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:11.531685+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "502 Error",
+      "fixture_mode": "invalid_answer",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:17.926549+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "fixture_mode": "pending",
+      "retry_after": null,
+      "at_utc": "2026-11-29T07:04:18.244745+00:00"
+    }
+  ],
+  "ended_utc": "2026-11-29T07:04:19.244041+00:00"
+}

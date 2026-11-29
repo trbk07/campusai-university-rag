@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="12" time="0.490" timestamp="2026-11-29T13:59:01.744102+07:00" hostname="Bao_Kien"><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error0-503-provider_unavailable-provider_overloaded-37]" time="0.047"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:75: in test_provider_reason_and_actual_retry_delay_survive_without_private_details
+    assert result['body']['error_code'] == code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error1-503-provider_unavailable-provider_timeout-None]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:75: in test_provider_reason_and_actual_retry_delay_survive_without_private_details
+    assert result['body']['error_code'] == code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error2-503-provider_unavailable-provider_unavailable-None]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:75: in test_provider_reason_and_actual_retry_delay_survive_without_private_details
+    assert result['body']['error_code'] == code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error3-503-provider_unavailable-provider_authentication_failed-None]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:75: in test_provider_reason_and_actual_retry_delay_survive_without_private_details
+    assert result['body']['error_code'] == code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error4-429-provider_rate_limit-provider_rate_limited-301]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:75: in test_provider_reason_and_actual_retry_delay_survive_without_private_details
+    assert result['body']['error_code'] == code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_provider_reason_and_actual_retry_delay_survive_without_private_details[error5-429-provider_rate_limit-provider_busy-2]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:75: in test_provider_reason_and_actual_retry_delay_survive_without_private_details
+    assert result['body']['error_code'] == code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[0]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:87: in test_invalid_provider_delay_uses_existing_rate_limit_fallback
+    assert result['body']['error_code'] == 'provider_rate_limited'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[-1]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:87: in test_invalid_provider_delay_uses_existing_rate_limit_fallback
+    assert result['body']['error_code'] == 'provider_rate_limited'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[inf]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:87: in test_invalid_provider_delay_uses_existing_rate_limit_fallback
+    assert result['body']['error_code'] == 'provider_rate_limited'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[nan]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:87: in test_invalid_provider_delay_uses_existing_rate_limit_fallback
+    assert result['body']['error_code'] == 'provider_rate_limited'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_invalid_provider_delay_uses_existing_rate_limit_fallback[private]" time="0.001"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:87: in test_invalid_provider_delay_uses_existing_rate_limit_fallback
+    assert result['body']['error_code'] == 'provider_rate_limited'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase><testcase classname="tests.test_uet_provider_feedback" name="test_overload_hint_crosses_exact_cors_without_refunding_admission" time="0.019"><failure message="KeyError: 'error_code'">tests\test_uet_provider_feedback.py:96: in test_overload_hint_crosses_exact_cors_without_refunding_admission
+    assert result['body']['error_code'] == 'provider_overloaded'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error_code'</failure></testcase></testsuite></testsuites>
