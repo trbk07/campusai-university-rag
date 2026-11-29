@@ -233,13 +233,17 @@
     "cases/r-s3.json": "d132aebd86e46411d63db8bde912d2220841c5b99a86ff68b7b64e0113ba2069"
   },
   "prerequisites_status": "NOT_MET",
-  "prerequisites": [
-    "T1 coverage and accounting",
-    "T2 actual Lite Linux runtime plus dev80",
-    "T3 full context contract",
-    "T4 bounded quota-accounted repair",
-    "T5 G3-only replay plus clean CI"
-  ],
+  "prerequisites": {
+    "T1_accounting": "PASS: 25 original bank files and 135 retained journal hashes unchanged; registry unchanged",
+    "T2": "PASS at b254df4f; current-source runtime rerun pending",
+    "T3": "PASS local: 33 context tests and full regression",
+    "T4_4": "PASS: bounded repair, 429/503 propagation and two-call durable accounting",
+    "T5": "PASS local: replay 32/32 and 6/6; full 3682 pass, 1 skip",
+    "current_source_clean_CI": "PENDING",
+    "current_provider_free_entitlement": "NOT_VERIFIED",
+    "browser_transport_after_previous_connection_reset": "NOT_VERIFIED: no new browser launch; do not retry unchanged environment",
+    "heldout40": "CLOSED until T6 and H1-H3 all pass"
+  },
   "heldout_opened": false,
   "question_retries": 0,
   "provider_transport_retries": 0,

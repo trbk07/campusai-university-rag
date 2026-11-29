@@ -1,0 +1,45 @@
+{
+  "kind": "bounded_g2_contract_completion_and_general_guard_controls",
+  "recorded_utc": "2026-11-29T17:13:13.554092+00:00",
+  "baseline_commit": "b254df4fa89424de10c1d8dfd0a19616c7312d19",
+  "baseline": "Every consecutive dashed year pair was collapsed and recursive user history had no two-user cutoff; prior user factual prose was appended as retrieval context.",
+  "hypothesis": "Semantic academic-period labels and a two-user window with year/programme/method-only referents satisfy the existing G2 contract without retrieval tuning.",
+  "fixed_checks": {
+    "context_cases": 33,
+    "general_guard_cases": 24,
+    "transport_cases": 22,
+    "dev80_total_questions": 80,
+    "dev80_answerable_denominator": 70,
+    "dev80_common_qrels": 1390,
+    "rubric": "Existing strict fully-supported evidence Recall@5; any unjudged ranked result fails. Existing G3 clause/slot/citation/polarity checks.",
+    "no_provider_or_heldout": true
+  },
+  "results": {
+    "context_cases": "PASS",
+    "general_guard_cases": "PASS: three positive value/ID families, eighteen critical mutations and three polarity controls",
+    "transport_focused": "PASS",
+    "dev80_strict_recall_at_5": "66/70; unchanged",
+    "replay": "32/32 historical valid preserved; 6/6 required negative controls blocked; eight provider failures N/A",
+    "full_offline_suite": "PASS: 3682 passed, 1 skipped in 92.89 seconds; owner-local tests included"
+  },
+  "error_analysis": [
+    "An initial context fixture incorrectly labelled a cutoff row as tuition; fixed fixture metadata. An old season-only cutoff test now states the aggregate-programme request explicitly; a dedicated missing-programme test preserves clarification.",
+    "Sandbox default pytest temp access was denied; subsequent runs use explicit workspace basetemp.",
+    "Full Windows suites exposed early-close TCP races in oversized-body/header test clients. Waitress 3.0.2 rejects from Content-Length or 8192 received header bytes; trailing unread client bytes can hide 413/431 with RST. Test requests now avoid that race; runtime caps unchanged and actual-body WSGI rejection still tested."
+  ],
+  "decision": "KEEP bounded G2 contract completion and generic controls; no BM25 or Critical Guard rule changes. Current-source CI/runtime and native preflight remain required.",
+  "limits": [
+    "Thirty-three context cases and a small metamorphic guard matrix are not semantic completeness proof.",
+    "No generation-accuracy or deployed-host claim."
+  ],
+  "working_tree_code_sha256": {
+    "src/campusai/rag/uet_evidence.py": "5c9be0376816f4a6ade3d7aa72639261232da1decab9326cf091ee10e4ba2905",
+    "src/campusai/rag/uet_answer.py": "964dcc55b7e44f3ea2924eff34c6e1f04e8a19eb734aff2b978fd58e0a50d1ad",
+    "tests/unit/test_uet_context.py": "724a0cbf2f90e0b2892e6c6353816a959077b2a14f319c842cf8ab23089d9b54",
+    "tests/unit/test_uet_g3_general_controls.py": "8f570a263bd33f640882d45bd5e19f2b00343159ab142f61dad5649716deac75",
+    "tests/test_uet_public_server.py": "48615488e649c9d009155d8ff366e881fbd83471e94140c6d64ad4b670adc0e6"
+  },
+  "new_total_questions": 0,
+  "new_total_provider_calls": 0,
+  "heldout_opened": false
+}

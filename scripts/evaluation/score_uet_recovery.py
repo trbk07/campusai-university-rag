@@ -9,6 +9,7 @@ from hashlib import sha256
 import argparse
 import json
 from pathlib import Path
+import math
 
 from scripts.release.native_journal import question_digest
 
@@ -16,6 +17,19 @@ from scripts.release.native_journal import question_digest
 def contains(evidence, spans):
     return all(any(row.get("chunk_id") == item["chunk_id"] and item["span"] in row.get("content", "")
                    for row in evidence) for item in spans)
+
+
+def latency_summary(values):
+    values = sorted(value for value in values if isinstance(value, (int, float))
+                    and not isinstance(value, bool) and math.isfinite(value) and value >= 0)
+    def percentile(fraction):
+        if not values:
+            return None
+        position = (len(values) - 1) * fraction
+        lower, upper = math.floor(position), math.ceil(position)
+        return values[lower] + (values[upper] - values[lower]) * (position - lower)
+    return {'n': len(values), 'p50_seconds': percentile(.5), 'p95_seconds': percentile(.95),
+            'maximum_seconds': max(values, default=None), 'method': 'linear interpolation; observed sample only'}
 
 
 def main():
@@ -34,7 +48,8 @@ def main():
         if question:
             gold[question["question"]] = {**row, **question}
     results = []
-    for path in sorted((root / ".local_artifacts").glob(f"uet-recovery-{args.cohort.lower()}-20261129-s*/results.json")):
+    series = 'v33-' if args.cohort in {'G2', 'G3', 'R'} else ''
+    for path in sorted((root / ".local_artifacts").glob(f"uet-recovery-{series}{args.cohort.lower()}-20261129-s*/results.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         if data.get("status") != "COLLECTED_NOT_SCORED":
             continue
@@ -59,11 +74,14 @@ def main():
                 "http_status": record.get("http_status"), "response_status": response.get("status"),
                 "response_error": response.get("error"), "answer": delivered_answer,
                 "provider_attempts": len(pipeline.get("provider_attempts", [])),
+                "generation_calls": len(pipeline.get("generation_attempts", [])),
+                "repair_used": len(pipeline.get("generation_attempts", [])) > 1,
                 "provider_failures": sum("error_type" in row for row in pipeline.get("provider_attempts", [])),
                 "validation_failure": pipeline.get("validation", {}).get("error_type"),
                 "retrieval_recall_at_5": contains(retrieved[:5], reference["evidence"]) if reference["answerable"] else None,
                 "packed_evidence_complete": contains(packed_records, reference["evidence"]) if reference["answerable"] else None,
                 "elapsed_seconds": record.get("elapsed_seconds"), "timings": pipeline.get("timings"),
+                "retrieval_service_seconds": pipeline.get("routing_and_retrieval", {}).get("elapsed_seconds"),
             })
     if len(results) != 12 or len({row["question_digest"] for row in results}) != 12:
         raise ValueError("recovery_cohort_incomplete_or_repeated")
@@ -73,6 +91,11 @@ def main():
         "semantic_accuracy_scored": False, "provider_requests": sum(row["provider_attempts"] for row in results),
         "total_questions": len(results),
         "total_provider_calls": sum(row["provider_attempts"] for row in results),
+        "repair_rate": {'repaired_questions': sum(row['repair_used'] for row in results),
+                        'total_questions': len(results)},
+        "server_end_to_end_latency": latency_summary(row['elapsed_seconds'] for row in results),
+        "retrieval_service_latency": latency_summary(row['retrieval_service_seconds'] for row in results),
+        "completeness_and_false_abstention": 'Require separate frozen-source semantic review; not inferred from HTTP status.',
         "http_status_counts": dict(Counter(str(row["http_status"]) for row in results)),
         "response_status_counts": dict(Counter(str(row["response_status"]) for row in results)),
         "validation_failures": sum(bool(row["validation_failure"]) for row in results),

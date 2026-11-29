@@ -1,0 +1,137 @@
+{
+  "kind": "frozen_bank_and_retained_lock_integrity",
+  "bank_files": [
+    {
+      "file": "benchmarks/uet/bank_seed.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/development.questions.jsonl",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/development.gold.jsonl",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/holdout.questions.jsonl",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/holdout.gold.jsonl",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/native_cohorts.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/bank_lock_preflight.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/development.questions.jsonl",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/development.gold.jsonl",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/b0-s1.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/b0-s2.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/b0-s3.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g1-s1.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g1-s2.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g1-s3.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g2-s1.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g2-s2.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g2-s3.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g3-s1.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g3-s2.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/g3-s3.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/r-s1.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/r-s2.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/cases/r-s3.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    },
+    {
+      "file": "benchmarks/uet/recovery/bank_lock_preflight.json",
+      "matches": true,
+      "read_mode": "bytes_sha256_only"
+    }
+  ],
+  "retained_journals_checked": 135,
+  "changed_journals": [],
+  "registry_unchanged": true,
+  "heldout_content_opened": false,
+  "original_family_exclusion_commitment": "preserved through unchanged original bank commitment and files",
+  "new_questions": 0,
+  "new_provider_calls": 0
+}

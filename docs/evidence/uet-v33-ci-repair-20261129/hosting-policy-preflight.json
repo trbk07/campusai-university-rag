@@ -1,0 +1,99 @@
+{
+  "kind": "public_policy_and_local_connection_preflight",
+  "recorded_utc": "2026-11-29T17:05:46.551674+00:00",
+  "status": "PUBLIC_POLICIES_CHECKED_ACCOUNT_AND_REMOTE_RESTART_UNVERIFIED",
+  "external_mutations": 0,
+  "native_questions": 0,
+  "total_provider_calls": 0,
+  "environment_presence_only": {
+    "QUOTA_STORE_URL": false,
+    "QUOTA_STORE_TOKEN": false,
+    "RENDER_API_KEY": false,
+    "KOYEB_TOKEN": false,
+    "UPSTASH_REDIS_REST_URL": false,
+    "UPSTASH_REDIS_REST_TOKEN": false
+  },
+  "policies": [
+    {
+      "provider": "Render Free",
+      "source": "https://render.com/docs/free",
+      "facts": [
+        "15-minute idle spin-down; wake-up described as about one minute, not measured here.",
+        "Ephemeral filesystem loses SQLite changes on restart, redeploy and spin-down; no free persistent disk.",
+        "750 free instance-hours per workspace/calendar month.",
+        "Free services are suspended at exhausted bandwidth if no payment method; adding billing can enable charges."
+      ],
+      "account_verified": false
+    },
+    {
+      "provider": "Koyeb Free",
+      "source": "https://www.koyeb.com/docs/reference/instances",
+      "facts": [
+        "One free instance per organization; 512MB RAM, 0.1 vCPU, 2GB SSD.",
+        "No persistent volume; scales to zero after one hour without traffic.",
+        "Limited to Frankfurt or Washington, D.C.; vendor describes free instances as hobby/testing, not production."
+      ],
+      "account_verified": false
+    },
+    {
+      "provider": "Upstash Redis Free",
+      "source": "https://upstash.com/pricing/redis",
+      "facts": [
+        "Pricing lists $0, 250MB data, 10GB monthly bandwidth and 500K commands/month.",
+        "Monthly commands are not a guaranteed daily entitlement.",
+        "Adding a card upgrades to pay-as-you-go according to the pricing FAQ; do not do so."
+      ],
+      "account_verified": false
+    },
+    {
+      "provider": "Upstash persistence",
+      "source": "https://upstash.com/docs/redis/features/durability",
+      "facts": [
+        "Vendor documents persistence for every write in memory and block storage.",
+        "Free tier lacks the additional multi-instance redundancy of paid tiers.",
+        "This is a vendor policy statement, not a restart test of this application or account."
+      ],
+      "account_verified": false
+    },
+    {
+      "provider": "Vercel Hobby",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "facts": [
+        "Official docs describe Hobby as free.",
+        "Included fast data transfer: first 100GB; CDN requests: first 1,000,000; deployments: 100/day.",
+        "Limits, account status and deployment protection must be verified for the actual owner account."
+      ],
+      "account_verified": false
+    },
+    {
+      "provider": "Cloudflare Pages Free",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "facts": [
+        "500 builds/month, one concurrent build, 20-minute build timeout.",
+        "20,000 files/site and 25MiB maximum single asset.",
+        "Functions have separate Workers quotas; intended frontend remains static."
+      ],
+      "account_verified": false
+    }
+  ],
+  "durable_quota_status": {
+    "local_sqlite_restart_and_two_call_repair": "PASS: tests/test_uet_grounded_repair.py; mocked provider transport",
+    "remote_backend_implemented": false,
+    "remote_service_connected": false,
+    "remote_restart_verified": false,
+    "open_design_requirements": [
+      "Atomic global/client admission and provider reservations across replicas; no process-local read-increment-write.",
+      "Only daily_quota_counter and circuit_breaker_state technical state; no chat, accounts, raw IPs or PII.",
+      "Persistent identity/policy binding; charge failures and repairs, no quota/circuit reset during migration.",
+      "Unavailable/corrupt remote storage fails closed before provider transport.",
+      "Verify actual quotas and no automatic billing; then verify restart/redeploy on the real host."
+    ]
+  },
+  "gates": {
+    "H1": "NOT_MET",
+    "H2": "NOT_MET",
+    "H3": "NOT_MET",
+    "heldout40": "CLOSED"
+  },
+  "decision": "Do not deploy the existing SQLite-dependent public wrapper to an ephemeral free host. Continue local work independently."
+}

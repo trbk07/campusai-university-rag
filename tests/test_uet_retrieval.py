@@ -25,7 +25,7 @@ def test_season_boundaries_and_provisional_hsa_scope():
     assert retrieve_uet("HSA", bm25, dense, year=2027) == []
     assert retrieve_uet("HSA", bm25, dense, year=2027, topic="hsa_exam") == [items[2]]
 
-    selection = collect_uet_evidence("Điểm chuẩn năm 2025", bm25, dense, selected_year=2026)
+    selection = collect_uet_evidence("Điểm chuẩn các ngành năm 2025", bm25, dense, selected_year=2026)
     assert selection["evidence"] == [items[0]]
     assert collect_uet_evidence("Điểm chuẩn 2025 và 2026", bm25, dense)["status"] == "clarification"
     assert collect_uet_evidence("Học phí năm học 2026–2027", bm25, dense)["year"] == 2026

@@ -1,12 +1,24 @@
 # UET public runtime boundary
 
-## v3.3 Lite packaging checkpoint - 29 November 2026
+## Verified Lite runtime and hosting checkpoint - 30 November 2026 (Asia/Bangkok)
 
-Lite packaging/import isolation and frozen dev80 Recall@5 66/70 are verified locally. The standard public-repository GitHub Linux workflow measures a real 512 MB / one-CPU container with no provider call; its first run is pending. Local Docker remains unavailable. No backend allocation or remote quota-store access is present, and no staging/public host is deployed. See the [repair report](evidence/uet-v33-ci-repair-20261129/README.md).
+Selected intended launch profile: **Track B (`uet-lite-bm25`)**, explicitly preapproved by the owner's Final Execution Directives while no suitable free Track A VM is allocated. Hybrid remains available for rollback and remains the default unless the explicit Lite environment profile is set.
 
-## v3.3 intended deployment profile - 29 November 2026
+Clean CI at `b254df4f` passed all four test jobs, package and container (run `46286806679`). Actual Lite Linux runtime also passed (run `46286806736`): startup 0.3454 seconds, process current/peak RSS 40,050,688 bytes, cgroup charged-memory peak 28,700,672 bytes, nonroot and read-only under 512 MiB / one CPU. No dense/GPU packages or modules were present. This was a provider-free startup/readiness measurement, not inference RAM or hosting acceptance. The later context source changes require a new CI/runtime receipt. [Measurements and limitations](evidence/uet-lite-runtime/README.md).
 
-Selected intended launch profile: **Track B (`uet-lite-bm25`)**. The owner's Final Execution Directives explicitly preapprove this choice while no suitable free Track A VM is allocated. This records the intended profile only: Lite packaging, actual 512 MB Linux-container measurements and the frozen dev80 retrieval gate remain incomplete. The current runtime is still the historical hybrid candidate; it has not been silently switched. No Track B readiness, host eligibility, deployment or public inference result is claimed. Preserve the hybrid implementation and historical measurements for rollback.
+No owner backend or remote quota-store connection is available in the execution environment. Public policy review is separate from actual account, billing and restart verification. [Sanitized preflight](evidence/uet-v33-ci-repair-20261129/hosting-policy-preflight.json).
+
+| Candidate | Current official public policy checked | Still unverified for this project |
+| --- | --- | --- |
+| [Render Free](https://render.com/docs/free) | 750 instance-hours/workspace/month; sleeps after 15 idle minutes; documented wake-up about one minute; filesystem changes lost at restart/redeploy/spin-down; no free persistent disk | Owner account/eligible allocation, RAM/CPU allocation, actual cold start, outbound API allowance and safe no-billing configuration |
+| [Koyeb Free](https://www.koyeb.com/docs/reference/instances) | One free instance/organization, 512MB, 0.1 vCPU, 2GB SSD; no volumes; sleeps after one idle hour; Frankfurt/Washington only; vendor limits intended use to hobby/testing | Owner account/no-card eligibility and real latency at 0.1 vCPU; the one-CPU CI measurement is not equivalent |
+| [Upstash Redis Free](https://upstash.com/pricing/redis) | $0, 250MB, 10GB bandwidth and 500K commands per month; adding a card upgrades to pay-as-you-go | Actual owner database/limits, auto-upgrade settings, command budget per request and application restart durability; monthly commands are not a daily entitlement |
+| [Vercel Hobby](https://vercel.com/docs/plans/hobby) | Official free plan; included first 100GB fast data transfer and 1M CDN requests; 100 deployments/day | Owner account eligibility, current usage and actual staging access protection |
+| [Cloudflare Pages Free](https://developers.cloudflare.com/pages/platform/limits/) | 500 builds/month, one concurrent build, 20-minute timeout, 20,000 files/site and 25MiB/asset; Functions have separate Workers quotas | Owner account connection, actual static deployment and security/header behavior |
+
+Upstash [documents persistent writes to memory and block storage](https://upstash.com/docs/redis/features/durability), but the free tier lacks paid multi-instance redundancy. Vendor documentation is not proof that this application's counter survives redeployment. No cloud resource, account, payment method, plan or trial was created or changed.
+
+**Durable quota remains an open release gate.** Local SQLite restart and two-call repair accounting pass with mocked provider transport. `RemoteKVQuotaStore` is not implemented or connected. It must atomically enforce global/client admission and provider attempts, persist policy/identity and circuit state, charge failures/repairs, fail closed on unavailable state, and store only the two permitted technical keys without chat, raw IPs or PII. The current public wrapper also requires persistent admission/HMAC and provider circuit state; migrating only the daily provider count would be insufficient. Do not deploy that SQLite-dependent wrapper on an ephemeral host. H1-H3 and held-out40 remain closed.
 
 Status: bounded production entrypoint and static build verified locally; **no public deployment**. See [plan.md](../plan.md) and [release report](UET_FINAL_REPORT.md). The existing `compose.uet.yaml` remains a private development container and must not be exposed as a public API. `compose.uet.public.yaml` is a separate candidate configuration, pending deployed safety and quality gates.
 

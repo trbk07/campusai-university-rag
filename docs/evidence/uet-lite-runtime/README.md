@@ -1,0 +1,7 @@
+# Actual Lite Linux container qualification
+
+The measurements in [local-metrics.json](local-metrics.json) were retrieved from the successful GitHub check annotation, not simulated locally. Original source: `b254df4fa89424de10c1d8dfd0a19616c7312d19`, runtime run `46286806736`. The [raw annotations](../uet-v33-ci-repair-20261129/lite-runtime-annotations.json) and [container inspection](../uet-v33-ci-repair-20261129/lite-container.json) are retained.
+
+The compact annotation omits per-file `code_sha256`; its `receipt_sha256` identifies the complete original runtime artifact. The exact source commit and workflow are retained. Startup was 0.345427557 seconds, process current/peak RSS 40,050,688 bytes, cgroup charged-memory peak 28,700,672 bytes, under 512 MiB and one CPU. Charged cgroup memory and process RSS measure different things; do not equate them or treat either as minimum hosting capacity. Zero forbidden dense/GPU distributions or modules were present. Nonroot UID 10001, read-only root/index, no network/capabilities, exit 0 and no OOM were verified.
+
+The provider constructor was replaced with a fixture; this is startup and in-process readiness, not HTTP inference, inference RAM, cold-host latency, account eligibility, or public security acceptance. The previous failed build and subsequent source revisions remain separate evidence. Rerun `.github/workflows/uet-lite-runtime.yml` for source changes; do not attribute this receipt to another commit.

@@ -1,0 +1,2864 @@
+{
+  "kind": "uet_lite_frozen_dev80",
+  "recorded_utc": "2026-11-29T17:01:28.075997+00:00",
+  "deployment_profile": "uet-lite-bm25",
+  "turns": 80,
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "provider_requests": 0,
+  "total_provider_calls": 0,
+  "native_questions": 0,
+  "heldout_queries": 0,
+  "gate": "PASS",
+  "scores": {
+    "answerable_turns": 70,
+    "strict_recall_at_k": {
+      "1": {
+        "passed": 52,
+        "total": 70
+      },
+      "5": {
+        "passed": 66,
+        "total": 70
+      },
+      "10": {
+        "passed": 68,
+        "total": 70
+      }
+    },
+    "mrr_at_10": 0.9048979591836734,
+    "ndcg_at_5": 0.8676902812992903,
+    "packed_complete": null,
+    "timing": {
+      "observed": 80,
+      "p50_seconds": 0.0005751999997301027,
+      "p95_seconds": 0.0007559999994555255,
+      "maximum_seconds": 0.0010750999990705168
+    },
+    "groups": {
+      "followup": {
+        "recall_at_5_passed": 7,
+        "total": 7
+      },
+      "methods": {
+        "recall_at_5_passed": 17,
+        "total": 17
+      },
+      "procedures": {
+        "recall_at_5_passed": 10,
+        "total": 10
+      },
+      "programmes": {
+        "recall_at_5_passed": 10,
+        "total": 13
+      },
+      "scores": {
+        "recall_at_5_passed": 12,
+        "total": 13
+      },
+      "tuition_scholarships": {
+        "recall_at_5_passed": 10,
+        "total": 10
+      }
+    },
+    "results": [
+      {
+        "id": "uet-p-cn1",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": false,
+          "10": false
+        },
+        "reciprocal_rank_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "packed_complete": false
+      },
+      {
+        "id": "uet-p-cn2",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.878961873034099,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn4",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.5548459574357494,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn5",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 0.3333333333333333,
+        "ndcg_at_5": 0.3031246624382913,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn7",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 0.3333333333333333,
+        "ndcg_at_5": 0.3031246624382913,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn8",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": false,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.20208310829219417,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn10",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": false,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 0.2,
+        "ndcg_at_5": 0.10654373218155079,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn11",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.6988385132278441,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn12",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 0.3333333333333333,
+        "ndcg_at_5": 0.5610188271306912,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn13",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 0.5,
+        "ndcg_at_5": 0.38250073714724464,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn14",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn15",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.6988385132278441,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-p-cn18",
+        "answerable": true,
+        "group": "programmes",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 0.5,
+        "ndcg_at_5": 0.5296052411645183,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-overview",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.9129675424759451,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-hsa-validity",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-sat-validity",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-a00",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-a01",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-a02",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-x06",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 0.5,
+        "ndcg_at_5": 0.6309297535714574,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-certificate-four-skills",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-certificate-validity",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-certificate-online",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-conversion-60",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-conversion-65",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.850834274847108,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-conversion-toefl102",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-bonus-70",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-bonus-85",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-bonus-application",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-m-d-preselection",
+        "answerable": true,
+        "group": "methods",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2020-cn2",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2021-cn1",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2022-cn8",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2023-cn12",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2026-cn8",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2025-cn1",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2024-cn1",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2022-cn1",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2024-cn5",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-c-2025-cn10",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-th-cn12",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.9072836011519267,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-th-cn1",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.9072836011519267,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-th-cn4",
+        "answerable": true,
+        "group": "scores",
+        "strict_recall": {
+          "1": false,
+          "5": false,
+          "10": false
+        },
+        "reciprocal_rank_at_10": 0.14285714285714285,
+        "ndcg_at_5": 0.0,
+        "packed_complete": false
+      },
+      {
+        "id": "uet-t-cn1",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-cn8",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-cn12",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-cn13",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-cn15",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-cn4",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-cn18",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-scholarship-opportunity",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.9194888330036862,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-scholarship-cn8",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.8866167491742403,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-t-growth",
+        "answerable": true,
+        "group": "tuition_scholarships",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-portal",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-studenthub",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-sat-evidence",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-hsa-evidence",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-thpt-evidence",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-direct-evidence",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-province-evidence",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-phone",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-email",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-a-d-eligibility",
+        "answerable": true,
+        "group": "procedures",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 0.8724997542842517,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-f-d-programmes-1",
+        "answerable": true,
+        "group": "followup",
+        "strict_recall": {
+          "1": false,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 0.5,
+        "ndcg_at_5": 0.6309297535714574,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-f-d-programmes-2",
+        "answerable": true,
+        "group": "followup",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-f-d-programmes-3",
+        "answerable": true,
+        "group": "followup",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-f-d-tuition-1",
+        "answerable": true,
+        "group": "followup",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-f-d-tuition-2",
+        "answerable": true,
+        "group": "followup",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-f-d-score-1",
+        "answerable": true,
+        "group": "followup",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-f-d-score-2",
+        "answerable": true,
+        "group": "followup",
+        "strict_recall": {
+          "1": true,
+          "5": true,
+          "10": true
+        },
+        "reciprocal_rank_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "packed_complete": true
+      },
+      {
+        "id": "uet-n-future-tuition-2027",
+        "answerable": false,
+        "retrieved_records": 0
+      },
+      {
+        "id": "uet-n-future-tuition-2028",
+        "answerable": false,
+        "retrieved_records": 0
+      },
+      {
+        "id": "uet-n-future-quotas",
+        "answerable": false,
+        "retrieved_records": 0
+      },
+      {
+        "id": "uet-n-future-uet-hsa-policy",
+        "answerable": false,
+        "retrieved_records": 0
+      },
+      {
+        "id": "uet-n-other-university",
+        "answerable": false,
+        "retrieved_records": 8
+      },
+      {
+        "id": "uet-n-masters",
+        "answerable": false,
+        "retrieved_records": 8
+      },
+      {
+        "id": "uet-n-prediction",
+        "answerable": false,
+        "retrieved_records": 8
+      },
+      {
+        "id": "uet-n-private-upload",
+        "answerable": false,
+        "retrieved_records": 8
+      },
+      {
+        "id": "uet-n-conflicting-opening",
+        "answerable": false,
+        "retrieved_records": 8
+      },
+      {
+        "id": "uet-n-monthly-tuition",
+        "answerable": false,
+        "retrieved_records": 2
+      }
+    ]
+  },
+  "raw_rankings": [
+    {
+      "id": "uet-p-cn1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:11",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:9",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:12",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:5",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:1"
+          ],
+          "packed_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:11",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:9",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:12",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:5",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:1"
+          ],
+          "elapsed_seconds": 0.0008032000005187001
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn2",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:2",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:13",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:8",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:15",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:2",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:13",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:8",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:15",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14"
+          ],
+          "elapsed_seconds": 0.0007198000002972549
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn4",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:1",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:2",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:7"
+          ],
+          "packed_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:1",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:2",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:7"
+          ],
+          "elapsed_seconds": 0.0006878000003780471
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn5",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None"
+          ],
+          "elapsed_seconds": 0.00042070000017702114
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn7",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:7",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:7",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None"
+          ],
+          "elapsed_seconds": 0.00040689999877940863
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn8",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:12",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:13",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:11",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:10",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:15",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8"
+          ],
+          "packed_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:12",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:13",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:11",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:10",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:15",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8"
+          ],
+          "elapsed_seconds": 0.0007189999996626284
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn10",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:14",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:14",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:9",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:10",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:1"
+          ],
+          "packed_ids": [
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:14",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:14",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:9",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:10",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:1"
+          ],
+          "elapsed_seconds": 0.0007092999985616188
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn11",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:15",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:11",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:15",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:14",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:2",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:7"
+          ],
+          "packed_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:15",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:11",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:15",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:14",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:2",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:7"
+          ],
+          "elapsed_seconds": 0.0005514000004041009
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn12",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:16",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:12",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:10",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:7",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:16",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:12",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:10",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:7",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4"
+          ],
+          "elapsed_seconds": 0.000680600000123377
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn13",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None"
+          ],
+          "elapsed_seconds": 0.00039910000123200007
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn14",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:14",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:11",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:14",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:11",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1"
+          ],
+          "elapsed_seconds": 0.0007101999999576947
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn15",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:15",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:7",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:19",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:13"
+          ],
+          "packed_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:15",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:7",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:19",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:13"
+          ],
+          "elapsed_seconds": 0.0007559999994555255
+        }
+      }
+    },
+    {
+      "id": "uet-p-cn18",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:17",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:9",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:18",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:17",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:14",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:17",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:9",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:18",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:17",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:14",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None"
+          ],
+          "elapsed_seconds": 0.0006947999991098186
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-overview",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.2. Phương thức tuyển sinh:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.2. Phương thức tuyển sinh:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None"
+          ],
+          "elapsed_seconds": 0.0006152000005386071
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-hsa-validity",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.2.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.2.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4"
+          ],
+          "elapsed_seconds": 0.0007380999995802995
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-sat-validity",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.2.:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.2.:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "elapsed_seconds": 0.000602699999944889
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-a00",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.2.:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.2.:None"
+          ],
+          "elapsed_seconds": 0.0005193999986659037
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-a01",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+          ],
+          "elapsed_seconds": 0.0005977999990136595
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-a02",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:❖ Thí sinh đoạt giải:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:❖ Thí sinh đoạt giải:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "elapsed_seconds": 0.0006787000002077548
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-x06",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.2.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.2.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+          ],
+          "elapsed_seconds": 0.000577799999518902
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-certificate-four-skills",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3"
+          ],
+          "elapsed_seconds": 0.000601400000959984
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-certificate-validity",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3"
+          ],
+          "elapsed_seconds": 0.0006138000007922528
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-certificate-online",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3"
+          ],
+          "elapsed_seconds": 0.000580299998546252
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-conversion-60",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+          ],
+          "elapsed_seconds": 0.0006382999999914318
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-conversion-65",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+          ],
+          "elapsed_seconds": 0.0006149000000732485
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-conversion-toefl102",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+          ],
+          "elapsed_seconds": 0.0005911999996897066
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-bonus-70",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "elapsed_seconds": 0.0005617000006168382
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-bonus-85",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+          ],
+          "elapsed_seconds": 0.0006410000005416805
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-bonus-application",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5"
+          ],
+          "elapsed_seconds": 0.0006312999994406709
+        }
+      }
+    },
+    {
+      "id": "uet-m-d-preselection",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1"
+          ],
+          "elapsed_seconds": 0.0006266000000323402
+        }
+      }
+    },
+    {
+      "id": "uet-c-2020-cn2",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4:2020:2"
+          ],
+          "packed_ids": [
+            "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4:2020:2"
+          ],
+          "elapsed_seconds": 0.00033790000088629313
+        }
+      }
+    },
+    {
+      "id": "uet-c-2021-cn1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe:2021:27:3"
+          ],
+          "packed_ids": [
+            "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe:2021:27:3"
+          ],
+          "elapsed_seconds": 0.000318899999911082
+        }
+      }
+    },
+    {
+      "id": "uet-c-2022-cn8",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:8",
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:2:None",
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:9:None"
+          ],
+          "packed_ids": [
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:8",
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:2:None",
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:9:None"
+          ],
+          "elapsed_seconds": 0.00033830000029411167
+        }
+      }
+    },
+    {
+      "id": "uet-c-2023-cn12",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:4"
+          ],
+          "packed_ids": [
+            "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:4"
+          ],
+          "elapsed_seconds": 0.000316400000883732
+        }
+      }
+    },
+    {
+      "id": "uet-c-2026-cn8",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14"
+          ],
+          "packed_ids": [
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14"
+          ],
+          "elapsed_seconds": 0.0003612000000430271
+        }
+      }
+    },
+    {
+      "id": "uet-c-2025-cn1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:1"
+          ],
+          "packed_ids": [
+            "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:1"
+          ],
+          "elapsed_seconds": 0.0003369999994902173
+        }
+      }
+    },
+    {
+      "id": "uet-c-2024-cn1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:1",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:10:None",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:8:None"
+          ],
+          "packed_ids": [
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:1",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:10:None",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:8:None"
+          ],
+          "elapsed_seconds": 0.00033289999919361435
+        }
+      }
+    },
+    {
+      "id": "uet-c-2022-cn1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:1",
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:9:None",
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:2:None"
+          ],
+          "packed_ids": [
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:1",
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:9:None",
+            "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:2:None"
+          ],
+          "elapsed_seconds": 0.0003295999995316379
+        }
+      }
+    },
+    {
+      "id": "uet-c-2024-cn5",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:13",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:10:None",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:8:None"
+          ],
+          "packed_ids": [
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:13",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:10:None",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:8:None"
+          ],
+          "elapsed_seconds": 0.0003488000002107583
+        }
+      }
+    },
+    {
+      "id": "uet-c-2025-cn10",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:10"
+          ],
+          "packed_ids": [
+            "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:10"
+          ],
+          "elapsed_seconds": 0.0003501999999571126
+        }
+      }
+    },
+    {
+      "id": "uet-th-cn12",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:5"
+          ],
+          "packed_ids": [
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:5"
+          ],
+          "elapsed_seconds": 0.00034559999949124176
+        }
+      }
+    },
+    {
+      "id": "uet-th-cn1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:1"
+          ],
+          "packed_ids": [
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:1"
+          ],
+          "elapsed_seconds": 0.00036380000165081583
+        }
+      }
+    },
+    {
+      "id": "uet-th-cn4",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1"
+          ],
+          "elapsed_seconds": 0.0009531000014249003
+        }
+      }
+    },
+    {
+      "id": "uet-t-cn1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.0003840000008494826
+        }
+      }
+    },
+    {
+      "id": "uet-t-cn8",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.00036129999898548704
+        }
+      }
+    },
+    {
+      "id": "uet-t-cn12",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:16",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:16",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.0003684999992401572
+        }
+      }
+    },
+    {
+      "id": "uet-t-cn13",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:10",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:10",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.000378400000045076
+        }
+      }
+    },
+    {
+      "id": "uet-t-cn15",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.00037630000042554457
+        }
+      }
+    },
+    {
+      "id": "uet-t-cn4",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.0003372999999555759
+        }
+      }
+    },
+    {
+      "id": "uet-t-cn18",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:17",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:17",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.0003728000010596588
+        }
+      }
+    },
+    {
+      "id": "uet-t-scholarship-opportunity",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:8",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:12",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:8",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:12",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:5",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+          ],
+          "elapsed_seconds": 0.0007070000010571675
+        }
+      }
+    },
+    {
+      "id": "uet-t-scholarship-cn8",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:3",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:8:6.3. Nguyên tắc xét tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.2.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:3",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:8:6.3. Nguyên tắc xét tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.2.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1"
+          ],
+          "elapsed_seconds": 0.0010750999990705168
+        }
+      }
+    },
+    {
+      "id": "uet-t-growth",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:10:8. Lệ phí xét tuyển::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:7",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:8:6.3. Nguyên tắc xét tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:10:8. Lệ phí xét tuyển::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:7",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:8:6.3. Nguyên tắc xét tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11"
+          ],
+          "elapsed_seconds": 0.0006750000011379598
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-portal",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None"
+          ],
+          "packed_ids": [
+            "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None"
+          ],
+          "elapsed_seconds": 0.0006247999990591779
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-studenthub",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1"
+          ],
+          "packed_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1"
+          ],
+          "elapsed_seconds": 0.000635300000794814
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-sat-evidence",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "packed_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "elapsed_seconds": 0.0005751999997301027
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-hsa-evidence",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "packed_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3"
+          ],
+          "elapsed_seconds": 0.0005942999996477738
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-thpt-evidence",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.2. Phương thức tuyển sinh:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None"
+          ],
+          "packed_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.2. Phương thức tuyển sinh:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None"
+          ],
+          "elapsed_seconds": 0.0005935000008321367
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-direct-evidence",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+          ],
+          "packed_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2"
+          ],
+          "elapsed_seconds": 0.0006505000001197914
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-province-evidence",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:b. Đối với các thí sinh tốt nghiệp THPT năm 2026:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.2.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None"
+          ],
+          "packed_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:b. Đối với các thí sinh tốt nghiệp THPT năm 2026:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.2.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None"
+          ],
+          "elapsed_seconds": 0.000672800000756979
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-phone",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:11",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:14",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:9"
+          ],
+          "packed_ids": [
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:11",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:14",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:9"
+          ],
+          "elapsed_seconds": 0.0006843999999546213
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-email",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:11",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:15",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None"
+          ],
+          "packed_ids": [
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:6",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:11",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:15",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None"
+          ],
+          "elapsed_seconds": 0.0006193000008352101
+        }
+      }
+    },
+    {
+      "id": "uet-a-d-eligibility",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:15",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:10",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:6",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:7",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:12",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:1"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:15",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:10",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:6",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:7",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:12",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:1"
+          ],
+          "elapsed_seconds": 0.0007798999995429767
+        }
+      }
+    },
+    {
+      "id": "uet-f-d-programmes-1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None"
+          ],
+          "elapsed_seconds": 0.0003919000009773299
+        }
+      }
+    },
+    {
+      "id": "uet-f-d-programmes-2",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:2",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None"
+          ],
+          "elapsed_seconds": 0.00042969999958586413
+        }
+      }
+    },
+    {
+      "id": "uet-f-d-programmes-3",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.3.:None"
+          ],
+          "elapsed_seconds": 0.00041090000013355166
+        }
+      }
+    },
+    {
+      "id": "uet-f-d-tuition-1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:10",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:10",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.0003544999999576248
+        }
+      }
+    },
+    {
+      "id": "uet-f-d-tuition-2",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None"
+          ],
+          "elapsed_seconds": 0.0003620000006776536
+        }
+      }
+    },
+    {
+      "id": "uet-f-d-score-1",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:1"
+          ],
+          "packed_ids": [
+            "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:1"
+          ],
+          "elapsed_seconds": 0.00033569999868632294
+        }
+      }
+    },
+    {
+      "id": "uet-f-d-score-2",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:1",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:10:None",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:8:None"
+          ],
+          "packed_ids": [
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:1",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:10:None",
+            "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:8:None"
+          ],
+          "elapsed_seconds": 0.0003603999994084006
+        }
+      }
+    },
+    {
+      "id": "uet-n-future-tuition-2027",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [],
+          "packed_ids": [],
+          "elapsed_seconds": 3.590000051190145e-05
+        }
+      }
+    },
+    {
+      "id": "uet-n-future-tuition-2028",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [],
+          "packed_ids": [],
+          "elapsed_seconds": 3.35000004270114e-05
+        }
+      }
+    },
+    {
+      "id": "uet-n-future-quotas",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [],
+          "packed_ids": [],
+          "elapsed_seconds": 3.2500000088475645e-05
+        }
+      }
+    },
+    {
+      "id": "uet-n-future-uet-hsa-policy",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [],
+          "packed_ids": [],
+          "elapsed_seconds": 3.1800000215298496e-05
+        }
+      }
+    },
+    {
+      "id": "uet-n-other-university",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:19",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:13",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:10:10.1. Địa điểm học:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:19",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:13",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:4",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:11"
+          ],
+          "elapsed_seconds": 0.0005370999988372205
+        }
+      }
+    },
+    {
+      "id": "uet-n-masters",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:15",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None",
+            "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:2:None",
+            "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:15",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1"
+          ],
+          "elapsed_seconds": 0.0006196999984240392
+        }
+      }
+    },
+    {
+      "id": "uet-n-prediction",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:13",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:18",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:8:6.3. Nguyên tắc xét tuyển:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:17",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:10"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:13",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:18",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:8:6.3. Nguyên tắc xét tuyển:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:17",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:10"
+          ],
+          "elapsed_seconds": 0.000574199999391567
+        }
+      }
+    },
+    {
+      "id": "uet-n-private-upload",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:12"
+          ],
+          "packed_ids": [
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:7:5.4.:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+            "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:12"
+          ],
+          "elapsed_seconds": 0.0006271000002016081
+        }
+      }
+    },
+    {
+      "id": "uet-n-conflicting-opening",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:11",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None"
+          ],
+          "packed_ids": [
+            "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+            "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+            "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:11",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None"
+          ],
+          "elapsed_seconds": 0.0006314000002021203
+        }
+      }
+    },
+    {
+      "id": "uet-n-monthly-tuition",
+      "modes": {
+        "uet-lite-bm25": {
+          "ranked_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1"
+          ],
+          "packed_ids": [
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None",
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1"
+          ],
+          "elapsed_seconds": 0.00040889999945648015
+        }
+      }
+    }
+  ],
+  "inputs_sha256": {
+    "benchmarks/uet/development.questions.jsonl": "f64d97318544f920c6cabf2a8de3f88c7e555e8ff87e28b4f4c9d6a7211d448e",
+    "benchmarks/uet/development.gold.jsonl": "97fd7d081bec9cb37118cb607124a74129ac9b355d0af13aee2de21d1d77719c",
+    "benchmarks/uet/results/union-adjudication-20261129/merged-qrels.json": "4e8ca94c923a90a7075d60fe64b956f3b23c24a09b4e38e03ad616bcf4bc0e07",
+    "benchmarks/uet/bank_commitment.json": "3ecc68966433cde45275c9e0f4e980a43a77e005250f17208cded3f60f6aead5",
+    "configs/uet_lite_bm25.yaml": "fd6f8395420025bde9cbd5b05e50eddd8d98978adf9443a4f2e47e4c3e9d64b4"
+  },
+  "limitations": "Offline source-witness retrieval only; no answer accuracy, native inference, or container/host qualification."
+}

@@ -217,7 +217,9 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             **scope,
             "status": ("clarification" if scope["status"] == "clarification"
                        else "insufficient_evidence"),
-            "answer": ("Bạn muốn hỏi ngành và năm tuyển sinh nào? Hãy nêu rõ để tra đúng nguồn."
+            "answer": (("Bạn muốn tra điểm chuẩn của ngành nào?"
+                        if scope["topic"] == "cutoff"
+                        else "Bạn muốn tra ngành hoặc năm tuyển sinh nào? Hãy làm rõ phần còn thiếu để tra đúng nguồn.")
                        if scope["status"] == "clarification" else _ABSENT),
             "citations": [],
         }

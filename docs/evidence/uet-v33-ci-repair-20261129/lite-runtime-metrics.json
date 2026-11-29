@@ -1,0 +1,35 @@
+﻿{
+    "browser_sessions":  0,
+    "cgroup":  {
+                   "cpu.max":  "100000 100000",
+                   "memory.events":  "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                   "memory.max":  "536870912",
+                   "memory.peak":  "28700672"
+               },
+    "deployment_profile":  "uet-lite-bm25",
+    "forbidden_installed_distributions":  [
+
+                                          ],
+    "forbidden_loaded_modules":  [
+
+                                 ],
+    "gate":  "PASS",
+    "installed_distributions":  {
+                                    "PyYAML":  "6.0.3",
+                                    "pip":  "25.0.1",
+                                    "tzdata":  "2026.3",
+                                    "waitress":  "3.0.2"
+                                },
+    "kind":  "uet_lite_actual_linux_container_startup",
+    "limitation":  "Startup and in-process readiness only; provider constructor patched. Not inference RAM, public-host cold start, hosting entitlement or security acceptance.",
+    "native_questions":  0,
+    "process_peak_rss_bytes":  40050688,
+    "process_rss_bytes":  40050688,
+    "provider_constructed":  false,
+    "receipt_sha256":  "149ba1da2c491e709cb2007301edcc81966feb2a0926df9faf6cff216235fe82",
+    "recorded_utc":  "2026-11-29T16:57:06.084242+00:00",
+    "source_commit":  "b254df4fa89424de10c1d8dfd0a19616c7312d19",
+    "startup_seconds":  0.3454275570000007,
+    "total_provider_calls":  0,
+    "uid":  10001
+}

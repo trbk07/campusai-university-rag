@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="106" time="1.036" timestamp="2026-11-30T00:00:49.278051+07:00" hostname="Bao_Kien"><testcase classname="tests.unit.test_uet_context" name="test_single_academic_period_uses_its_start_year[H\u1ecdc ph\xed n\u0103m h\u1ecdc 2024-2025]" time="0.040" /><testcase classname="tests.unit.test_uet_context" name="test_single_academic_period_uses_its_start_year[H\u1ecdc ph\xed ni\xean kh\xf3a 2024\u20132025]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_single_academic_period_uses_its_start_year[H\u1ecdc ph\xed kh\xf3a 2024\u20142025]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_single_academic_period_uses_its_start_year[H\u1ecdc ph\xed 2024/2025]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_single_academic_period_uses_its_start_year[academic year 2024-2025]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_comparisons_and_nonacademic_ranges_are_not_collapsed[So s\xe1nh \u0111i\u1ec3m chu\u1ea9n 2024 v\xe0 2025-years0]" time="0.001" /><testcase classname="tests.unit.test_uet_context" name="test_comparisons_and_nonacademic_ranges_are_not_collapsed[\u0110i\u1ec3m chu\u1ea9n 2024-2025-years1]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_comparisons_and_nonacademic_ranges_are_not_collapsed[\u0110i\u1ec3m chu\u1ea9n 2024\u20132025-years2]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_comparisons_and_nonacademic_ranges_are_not_collapsed[So s\xe1nh \u0111i\u1ec3m chu\u1ea9n 2024/2025-years3]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_comparisons_and_nonacademic_ranges_are_not_collapsed[\u0110i\u1ec3m chu\u1ea9n t\u1eeb 2023 \u0111\u1ebfn 2025-years4]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_comparisons_and_nonacademic_ranges_are_not_collapsed[H\u1ecdc ph\xed n\u0103m h\u1ecdc 2024-2026-years5]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_comparisons_and_nonacademic_ranges_are_not_collapsed[H\u1ecdc ph\xed n\u0103m h\u1ecdc 2024-2025 v\xe0 n\u0103m h\u1ecdc 2025-2026-years6]" time="0.001" /><testcase classname="tests.unit.test_uet_context" name="test_explicitly_excluded_period_is_not_a_requested_year" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_explicit_programme_switch_overrides_previous_code" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_explicit_year_switch_overrides_previous_and_selected_year" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_two_user_followups_keep_nearest_programme_and_earlier_year" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_third_user_cannot_supply_an_expired_antecedent" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_assistant_cannot_supply_or_override_slots" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_assistant_only_history_does_not_resolve_referents" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_only_slots_and_intent_are_inherited_not_old_factual_prose" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_explicit_method_switch_discards_old_method" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_named_programme_switch_discards_old_code" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_fully_scoped_question_ignores_ambiguous_old_subjects" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_ambiguous_prior_programmes_require_clarification" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_missing_programme_for_cutoff_requires_clarification" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_explicit_all_programmes_cutoff_is_not_missing_a_programme" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_clear_subject_without_year_uses_latest_official_season[H\u1ecdc ph\xed CN1?-tuition]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_clear_subject_without_year_uses_latest_official_season[C\xf2n h\u1ecdc ph\xed CN1?-tuition]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_clear_subject_without_year_uses_latest_official_season[\u0110i\u1ec3m chu\u1ea9n CN1?-cutoff]" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_named_programme_does_not_require_a_code" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_current_turn_antecedent_needs_no_history" time="0.000" /><testcase classname="tests.unit.test_uet_context" name="test_invalid_history_is_still_rejected_before_windowing" time="0.000" /><testcase classname="tests.test_uet_retrieval" name="test_season_boundaries_and_provisional_hsa_scope" time="0.004" /><testcase classname="tests.test_uet_retrieval" name="test_certificate_and_subject_combination_scope" time="0.000" /><testcase classname="tests.test_uet_retrieval" name="test_unrecognized_paraphrase_reaches_authorized_retrieval" time="0.001" /><testcase classname="tests.test_uet_retrieval" name="test_scholarship_and_contact_hints_do_not_hide_joint_tuition_requests" time="0.000" /><testcase classname="tests.test_uet_retrieval" name="test_academic_year_is_one_period_and_excluded_years_do_not_override_target" time="0.000" /><testcase classname="tests.test_uet_retrieval" name="test_followups_preserve_user_slots_and_explicit_switches" time="0.001" /><testcase classname="tests.test_uet_retrieval" name="test_same_turn_antecedents_and_scoped_questions_do_not_require_history" time="0.000" /><testcase classname="tests.test_uet_retrieval" name="test_contextual_continuations_keep_topic_and_inherit_year_without_false_clarification" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_uet_answer_uses_only_selected_evidence_and_preserves_pdf_citation" time="0.003" /><testcase classname="tests.test_uet_answer" name="test_generated_claim_rejects_unsupported_markers_and_forged_sources[CN1: 55.000.000 \u0111\u1ed3ng-CN1 | H\u1ecdc ph\xed: 44.000.000 \u0111\u1ed3ng-1]" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_generated_claim_rejects_unsupported_markers_and_forged_sources[CN2: 44.000.000 \u0111\u1ed3ng-CN1 | H\u1ecdc ph\xed: 44.000.000 \u0111\u1ed3ng-1]" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_generated_claim_rejects_unsupported_markers_and_forged_sources[CN1: 44.000.000 \u0111\u1ed3ng [9]-CN1 | H\u1ecdc ph\xed: 44.000.000 \u0111\u1ed3ng-1]" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_generated_claim_rejects_unsupported_markers_and_forged_sources[Xem https://example.com-CN1 | H\u1ecdc ph\xed: 44.000.000 \u0111\u1ed3ng-1]" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_generated_claim_rejects_unsupported_markers_and_forged_sources[CN1: 44.000.000 \u0111\u1ed3ng-CN1 | H\u1ecdc ph\xed: 55.000.000 \u0111\u1ed3ng-1]" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_generated_claim_rejects_unsupported_markers_and_forged_sources[CN1: 44.000.000 \u0111\u1ed3ng--1]" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_generated_claim_rejects_unsupported_markers_and_forged_sources[CN1: 44.000.000 \u0111\u1ed3ng-CN1 | H\u1ecdc ph\xed: 44.000.000 \u0111\u1ed3ng-True]" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_supported_paraphrase_is_rendered_with_server_citations" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_uet_rankers_receive_only_the_requested_programme_candidates" time="0.000" /><testcase classname="tests.test_uet_answer" name="test_multi_page_quotes_cannot_bridge_fragments_and_citations_keep_each_page" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_legacy_adapter_keeps_raw_text_and_quote_without_adding_facts" time="0.000" /><testcase classname="tests.test_uet_g3_replay" name="test_historical_valid_draft_replays_with_bound_year_and_metrics" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_required_adversarial_controls_are_blocked[cross_row_value_swap]" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_required_adversarial_controls_are_blocked[same_row_slot_swap]" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_required_adversarial_controls_are_blocked[same_row_metric_swap]" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_required_adversarial_controls_are_blocked[negation_polarity_flip]" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_required_adversarial_controls_are_blocked[uncited_critical_clause]" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_required_adversarial_controls_are_blocked[scope_unit_and_injection]" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_wrong_unit_is_blocked_even_when_the_number_exists" time="0.000" /><testcase classname="tests.test_uet_g3_replay" name="test_provider_failure_is_na_and_never_enters_validator_denominator" time="0.003"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\LEGION\\AppData\\Local\\Temp\\pytest-of-Bao Kien'&quot;">cls = &lt;class '_pytest.runner.CallInfo'&gt;
+func = &lt;function call_and_report.&lt;locals&gt;.&lt;lambda&gt; at 0x0000026D30BC1C70&gt;
+when = 'setup'
+reraise = (&lt;class '_pytest.outcomes.Exit'&gt;, &lt;class 'KeyboardInterrupt'&gt;)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -&gt; CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        instant = timing.Instant()
+        try:
+&gt;           result: TResult | None = func()
+                                     ^^^^^^
+
+.venv\Lib\site-packages\_pytest\runner.py:344:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\runner.py:246: in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\logging.py:843: in pytest_runtest_setup
+    yield
+.venv\Lib\site-packages\_pytest\capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+.venv\Lib\site-packages\_pytest\runner.py:164: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+.venv\Lib\site-packages\_pytest\runner.py:514: in setup
+    col.setup()
+.venv\Lib\site-packages\_pytest\python.py:1674: in setup
+    self._request._fillfixtures()
+.venv\Lib\site-packages\_pytest\fixtures.py:720: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+.venv\Lib\site-packages\_pytest\fixtures.py:1128: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_callers.py:53: in run_old_style_hookwrapper
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_callers.py:38: in run_old_style_hookwrapper
+    res = yield
+          ^^^^^
+.venv\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+.venv\Lib\site-packages\_pytest\fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\fixtures.py:923: in call_fixture_func
+    fixture_result = next(generator)
+                     ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:264: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:251: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:130: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:111: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:186: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+.venv\Lib\site-packages\_pytest\pathlib.py:407: in make_numbered_dir_with_cleanup
+    raise e
+.venv\Lib\site-packages\_pytest\pathlib.py:388: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\pathlib.py:229: in make_numbered_dir
+    max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\pathlib.py:188: in extract_suffixes
+    for entry in iter:
+                 ^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/LEGION/AppData/Local/Temp/pytest-of-Bao Kien')
+prefix = 'pytest-'
+
+    def find_prefixed(root: Path, prefix: str) -&gt; Iterator[os.DirEntry[str]]:
+        """Find all elements in root that begin with the prefix, case-insensitive."""
+        l_prefix = prefix.lower()
+&gt;       for x in os.scandir(root):
+                 ^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\LEGION\\AppData\\Local\\Temp\\pytest-of-Bao Kien'
+
+.venv\Lib\site-packages\_pytest\pathlib.py:176: PermissionError</error></testcase><testcase classname="tests.test_uet_g3_replay" name="test_five_group_names_are_exact_and_provider_free" time="0.001" /><testcase classname="tests.test_uet_g3_replay" name="test_retained_history_passes_the_five_group_replay_gate" time="0.013" /><testcase classname="tests.test_uet_g3_replay" name="test_g3_acceptance_is_independent_of_legacy_single_record_restriction" time="0.000" /><testcase classname="tests.test_uet_g3_replay" name="test_g3_rejection_is_not_masked_by_a_legacy_acceptance" time="0.000" /><testcase classname="tests.test_uet_g3_replay" name="test_negation_control_fails_for_polarity_not_a_mismatched_id" time="0.001" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response0-rows0]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response1-rows1]" time="0.001" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response2-rows2]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response3-rows3]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response4-rows4]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response5-rows5]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response6-rows6]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response7-rows7]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response8-rows8]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_positive_grounded_controls[response9-rows9]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response0-rows0]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response1-rows1]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response2-rows2]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response3-rows3]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response4-rows4]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response5-rows5]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response6-rows6]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response7-rows7]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response8-rows8]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response9-rows9]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response10-rows10]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response11-rows11]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response12-rows12]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response13-rows13]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response14-rows14]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response15-rows15]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response16-rows16]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response17-rows17]" time="0.000" /><testcase classname="tests.unit.test_uet_g3_grounding" name="test_negative_grounded_controls[response18-rows18]" time="0.000" /><testcase classname="tests.test_uet_grounded_repair" name="test_valid_first_answer_has_no_repair" time="0.000" /><testcase classname="tests.test_uet_grounded_repair" name="test_one_invalid_response_can_be_repaired_with_the_same_client" time="0.000" /><testcase classname="tests.test_uet_grounded_repair" name="test_two_invalid_responses_stop_without_a_third_call" time="0.000" /><testcase classname="tests.test_uet_grounded_repair" name="test_provider_errors_never_trigger_a_retry[False-failure0]" time="0.000" /><testcase classname="tests.test_uet_grounded_repair" name="test_provider_errors_never_trigger_a_retry[False-failure1]" time="0.000" /><testcase classname="tests.test_uet_grounded_repair" name="test_provider_errors_never_trigger_a_retry[True-failure0]" time="0.000" /><testcase classname="tests.test_uet_grounded_repair" name="test_provider_errors_never_trigger_a_retry[True-failure1]" time="0.000" /><testcase classname="tests.test_uet_grounded_repair" name="test_actual_client_charges_both_attempts_and_preserves_quota_after_reopen" time="0.001"><error message="failed on setup with &quot;PermissionError: [WinError 5] Access is denied: 'C:\\Users\\LEGION\\AppData\\Local\\Temp\\pytest-of-Bao Kien'&quot;">cls = &lt;class '_pytest.runner.CallInfo'&gt;
+func = &lt;function call_and_report.&lt;locals&gt;.&lt;lambda&gt; at 0x0000026D30C09D20&gt;
+when = 'setup'
+reraise = (&lt;class '_pytest.outcomes.Exit'&gt;, &lt;class 'KeyboardInterrupt'&gt;)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -&gt; CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        instant = timing.Instant()
+        try:
+&gt;           result: TResult | None = func()
+                                     ^^^^^^
+
+.venv\Lib\site-packages\_pytest\runner.py:344:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\runner.py:246: in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\logging.py:843: in pytest_runtest_setup
+    yield
+.venv\Lib\site-packages\_pytest\capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+.venv\Lib\site-packages\_pytest\runner.py:164: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+.venv\Lib\site-packages\_pytest\runner.py:514: in setup
+    col.setup()
+.venv\Lib\site-packages\_pytest\python.py:1674: in setup
+    self._request._fillfixtures()
+.venv\Lib\site-packages\_pytest\fixtures.py:720: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+.venv\Lib\site-packages\_pytest\fixtures.py:1128: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_callers.py:53: in run_old_style_hookwrapper
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pluggy\_callers.py:38: in run_old_style_hookwrapper
+    res = yield
+          ^^^^^
+.venv\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+.venv\Lib\site-packages\_pytest\fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\fixtures.py:923: in call_fixture_func
+    fixture_result = next(generator)
+                     ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:264: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:251: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:130: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:111: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:186: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+.venv\Lib\site-packages\_pytest\pathlib.py:407: in make_numbered_dir_with_cleanup
+    raise e
+.venv\Lib\site-packages\_pytest\pathlib.py:388: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\pathlib.py:229: in make_numbered_dir
+    max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\pathlib.py:188: in extract_suffixes
+    for entry in iter:
+                 ^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/LEGION/AppData/Local/Temp/pytest-of-Bao Kien')
+prefix = 'pytest-'
+
+    def find_prefixed(root: Path, prefix: str) -&gt; Iterator[os.DirEntry[str]]:
+        """Find all elements in root that begin with the prefix, case-insensitive."""
+        l_prefix = prefix.lower()
+&gt;       for x in os.scandir(root):
+                 ^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\LEGION\\AppData\\Local\\Temp\\pytest-of-Bao Kien'
+
+.venv\Lib\site-packages\_pytest\pathlib.py:176: PermissionError</error></testcase><testcase classname="tests.test_uet_lite" name="test_lexical_serving_keeps_programme_year_and_status_filters" time="0.000" /><testcase classname="tests.test_uet_lite" name="test_lexical_entrypoint_does_not_import_ingestion_or_dense_dependencies" time="0.298" /><testcase classname="tests.test_uet_remaining36" name="test_remaining36_preserves_original_bank_and_full_readiness24" time="0.002" /></testsuite></testsuites>

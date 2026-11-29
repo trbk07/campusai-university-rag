@@ -1,5 +1,19 @@
 # UET v3.3 prerequisite repair - 29 November 2026
 
+## Latest verified milestone - 30 November 2026 (Asia/Bangkok)
+
+Clean CI `46286806679` at `b254df4f` passed all four test jobs plus package/container. [Run receipt](ci-clean-b254df4f.json). The earlier four-job failure mechanism is fixed. Actual Lite runtime `46286806736` also passed: 0.3454 seconds startup, process RSS/peak 40,050,688 bytes, cgroup charged peak 28,700,672 bytes, 512 MiB/one CPU, no dense/GPU packages/modules, nonroot and read-only. [Measurements and limitations](../uet-lite-runtime/README.md). Current context source requires a fresh CI/runtime check; no old candidate acceptance is transferred.
+
+G2 now distinguishes one academic year from comparisons and limits referents to two recent user turns, with explicit switches and no assistant facts or old factual prose. **33 context cases** pass. **24 additional generic guard controls** pass across new synthetic values, programme codes and evidence IDs; guard production rules are unchanged. Dev80 remains **66/70**. Latest G3-only replay preserves **32/32** valid drafts and blocks **6/6** required controls, with eight provider failures N/A. Latest full local suite: **3,682 passed, 1 skipped in 92.89 seconds**, including preserved owner-local tests excluded from staging.
+
+The initial context fixture/contract expectation and sandbox-temp failures are retained, as are two full-suite Windows early-close failures and the subsequent header-race failure. Waitress rejects oversized Content-Length and headers before reading trailing bytes; the test client could race the close and see TCP RST. Body-limit tests now send only the rejecting Content-Length and the header test fills the exact parser limit without trailing bytes. Actual oversized-body WSGI rejection and 413/431 assertions remain; runtime security limits are unchanged. No test skip or retry was added. [Experiment and error analysis](context-experiment.json), [full pass](full-complete.xml), [context/general controls](context-and-controls-final.xml), [transport pass](transport-exact-final.xml), [post-context dev80](../../../benchmarks/uet/results/uet-lite-bm25/dev80_context_scores.json), [post-context replay](offline-replay-context-g3-only.json).
+
+T1 final accounting verifies all 25 original bank-file hashes, all 135 retained journal hashes and the unchanged registry. Held-out is checked only by byte hashes. Consumption remains **24 questions / 16 provider calls**, leaving **36 questions** split into 12 diagnostics and 24 same-candidate Readiness. [Integrity receipt](final-accounting-integrity.json). No new native/provider request, browser session, hosting/account mutation or video deletion. Native remains NOT_MET pending final-source checks, changed browser transport and current free entitlement. Held-out40 remains closed until T6 and H1-H3 all pass.
+
+Official hosting/KV policies were checked independently; [sanitized evidence](hosting-policy-preflight.json). No backend/KV connection is available, remote atomic quota/circuit storage is not implemented, and no real-host restart/security or public inference acceptance is claimed. Local SQLite repair accounting remains a distinct passing test. The project is not DONE.
+
+The sections below retain the earlier checkpoint and intermediate failures.
+
 ## Baseline and diagnosis
 
 Exact source `26e175c88d8880187929879c6675fd6de97a8df9`, CI run `46281686748`: four test jobs failed in the offline test step; package/container jobs passed. Run/job log download returned HTTP 403 and JUnit download HTTP 401. The four retained annotations expose only exit code 1; original CI tracebacks were not accessible. A clean-environment reproduction confirms `FileNotFoundError` because the historical-replay integration test reads ignored workstation `.local_artifacts`. The prior local full pass did not test a clean checkout. This identifies a concrete CI failure mechanism; confirmation on all four repaired matrix jobs is pending.
@@ -23,3 +37,9 @@ G3-only replay: 32/32 valid drafts preserved, 6/6 adversarial controls blocked, 
 ## First actual Linux build
 
 Run 46286540219 verified the frozen index, then failed before the runtime probe at the image-build step. Log download still returns HTTP 403. Inspection found that the existing allowlist-only `.dockerignore` excludes all three new Lite COPY inputs. The narrow fix includes those public inputs and makes build diagnostics readable in check annotations. This failed build consumed no native questions or provider calls and supplies no RAM/startup measurement. Receipt: [initial build failure](lite-initial-build-failure.json).
+
+## Collection instrumentation and browser prerequisite (30 November 2026)
+
+69 focused tests pass, including synthetic percentile, repair/call accounting, v3.3 path isolation and incomplete-cohort rejection. The initial test command hit a Windows temp permission error before fixtures; `collection-temp-permission.xml` is retained, and the passing run uses a workspace-local temp directory (`collection-instrumentation.xml`).
+
+Restricted-sandbox Chrome logs diagnosed GPU ACCESS_DENIED. The first escalation approval timed out without execution; its one permitted retry ran but used a relative profile path and failed startup (`browser-preflight-escalated.json`). The corrected absolute-path, escalated preflight passes CDP, screenshot and encoded/decoded video checks (`browser-preflight-absolute.json`, `browser-preflight.png`). Zero questions/provider calls. Video remains local at `.local_artifacts/uet-v33-browser-preflight-absolute-20261130/videos/web-session.mp4`, pending owner review. Browser security flags are unchanged. Native execution still waits for current-source clean CI/runtime, durable quota inspection and final lock preflight.

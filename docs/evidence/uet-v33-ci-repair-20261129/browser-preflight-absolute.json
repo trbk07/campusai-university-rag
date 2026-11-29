@@ -1,0 +1,16 @@
+{
+  "kind": "zero_question_browser_video_preflight",
+  "recorded_utc": "2026-11-29T17:26:35.142222+00:00",
+  "execution_environment": "approved escalation; absolute writable profile path",
+  "total_questions": 0,
+  "total_provider_calls": 0,
+  "browser_security_flags_unchanged": true,
+  "document_title": "CampusAI preflight",
+  "video": null,
+  "status": "PASS",
+  "evidence_sha256": {
+    "preflight.png": "41699b3d98c0558ab79b3cf468e8a120370503ce77034b08829a49b8b8aaf770",
+    "chrome.log": "389131875154f44a9da3f54ce842118ba00464ccd19d1e7da46a0e7acee8d88a",
+    "videos/recording.json": "8a8973cfaeab50a1631ede512713e22c2773a3ab7a7a18b7878c2c625aa60375"
+  }
+}

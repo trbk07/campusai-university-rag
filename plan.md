@@ -145,11 +145,11 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
   * Cập nhật: `plan.md` (v3.3 này), `benchmarks/uet/recovery/ledger.json`, `docs/UET_PUBLIC_RUNTIME.md`
 * **Checklist thực thi:**
   - [x] **T1.1:** Lưu nguyên văn hợp đồng v3.0 vào `docs/UET_CONTRACT_v3_0.md` và chuyển lịch sử checkbox sang `docs/UET_EXECUTION_LOG.md`; kiểm tra 0 link bị gãy.
-  - [ ] **T1.2:** Finalize Recovery effort accounting with the preserved conservative wall-time upper bound; bind the remaining-36 schedule (24 already attempted, 12 diagnostics + 24 Readiness) to the original frozen bank, registry and all journals. Preserve held-out hashes and the original metadata-only family-exclusion commitment; never expose held-out gold to development.
+  - [x] **T1.2:** Finalize Recovery effort accounting with the preserved conservative wall-time upper bound; bind the remaining-36 schedule (24 already attempted, 12 diagnostics + 24 Readiness) to the original frozen bank, registry and all journals. Preserve held-out hashes and the original metadata-only family-exclusion commitment; never expose held-out gold to development.
   - [x] **T1.3:** **Owner xác nhận 1 Deployment Profile dự kiến** cho đợt launch (`Track B: uet-lite-bm25` hoặc `Track A: hybrid-bge-m3`) vào `docs/UET_PUBLIC_RUNTIME.md`.
   - [x] **T1.4:** Audit độ phủ P0 trên 242 bản ghi hiện có theo 5 nhóm nghiệp vụ và các năm 2020-2026. Nếu bắt buộc bổ sung nguồn chính thức thiết yếu có bằng chứng -> **adjudicate toàn bộ cặp `(query, new_record)` xuất hiện trong top-k ranking** (không tự coi record chưa chấm là irrelevant); ngược lại khóa `corpus_frozen = true`.
 
-**Verified status (29 Nov 2026):** T1.1 archives the complete v3.0 contract verbatim and relocates the historical progress log; all 36 original local Markdown targets are present. T1.3 records the owner-preapproved intended Track B profile in `docs/UET_PUBLIC_RUNTIME.md`. T1 remains incomplete: the P0 coverage audit and final accounting checks are still open; the owner-required remaining-36 schedule is now bound. The ledger already records 24/60 native turns consumed; the new 12+24+24 allocation cannot be treated as 60 additional turns.
+**Verified status (30 Nov 2026, Asia/Bangkok):** T1 is complete. The full v3.0 contract/history and original family-exclusion commitment are preserved. All 25 committed bank-file hashes, all 135 retained journal hashes and the normalized registry match the prior lock audit; held-out files were hashed as bytes only. Exactly 24/60 native questions and 16 provider calls are consumed; the remaining-36 schedule is 12 diagnostics + 24 Readiness, not an additional 60. Conservative phase wall-time upper bound at this checkpoint: 6.2846 hours within the unchanged 20-hour ceiling; this is not a claim of exact human active effort. Integrity receipt: `docs/evidence/uet-v33-ci-repair-20261129/final-accounting-integrity.json`.
 
 * **Exit Gate T1:** Hợp đồng v3.0 và lịch sử được bảo toàn nguyên vẹn; `ledger.json` khóa hash và giờ thực tế; 1 Profile duy nhất đã được owner duyệt để tách 2 luồng song song.
 
@@ -161,29 +161,27 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
 * **File thao tác (nếu Track B):** `configs/uet_lite_bm25.yaml`, `Dockerfile.lite`, `requirements-lite.txt` (hoặc extra `uet-lite`), `scripts/operations/verify_lite_runtime.py`, cập nhật lazy-import tại `src/campusai/retrieval/`
 * **Checklist thực thi:**
   - [x] **T2.1 (Nếu Track B):** Tạo `configs/uet_lite_bm25.yaml` tái sử dụng nguyên vẹn BM25 + explicit programme/year/method scoping hiện có (**không** mở sprint tối ưu BM25 mới); tách lazy-import để đường chạy BM25 không kéo `torch`/`sentence-transformers`.
-  - [ ] **T2.2 (Nếu Track B):** Audit import graph thực tế trong `Dockerfile.lite` (`pip freeze` + `sys.modules`): xác nhận **0** `torch`, `transformers`, `sentence_transformers`, `BGE-M3`, `nvidia-*`.
-  - [ ] **T2.3 (Nếu Track B):** Build và đo thực tế trong Linux container giới hạn `512 MB`:
-    ```bash
-    docker build -f Dockerfile.lite -t campusai-uet-lite .
-    docker run --rm --memory=512m --cpus=1 campusai-uet-lite python scripts/operations/verify_lite_runtime.py
-    ```
-    Lưu số đo thật vào `docs/evidence/uet-lite-runtime/local-metrics.json`: startup local ($\le 5\text{ s}$), process RSS ($\le 150\text{ MB}$ kỳ vọng), peak container memory ($< 300\text{ MB}$ an toàn trong `512 MB`).
+  - [x] **T2.2 (Nếu Track B):** Audit import graph thực tế trong `Dockerfile.lite` (`pip freeze` + `sys.modules`): xác nhận **0** `torch`, `transformers`, `sentence_transformers`, `BGE-M3`, `nvidia-*`.
+  - [x] **T2.3 (Nếu Track B):** Build và đo thực tế trong Linux container giới hạn `512 MB`:
+    Reproduce with `.github/workflows/uet-lite-runtime.yml`: it verifies the frozen lexical archive, builds the Lite image and invokes `verify_lite_runtime` through an explicit Python entrypoint with read-only index/root, nonroot UID 10001, no network, 512 MiB and one CPU. Canonical receipt: `docs/evidence/uet-lite-runtime/local-metrics.json`.
   - [x] **T2.4 (Nếu Track B):** Chạy đánh giá offline trên toàn bộ `80` dev (`1,390` common qrels, **0 lượt LLM**), lưu tại `benchmarks/uet/results/uet-lite-bm25/dev80_scores.json`: xác nhận Strict Evidence Recall@5 $\ge 90\%$ (tối thiểu `63/70`). Nếu không đạt mà không cần mở sprint tune mới -> dừng báo owner.
   - [ ] **T2.5 (Nếu Track A):** Xác minh container BGE-M3 hiện có khớp config/hash và lưu receipt vào `docs/evidence/uet-track-a-runtime/local-metrics.json`.
+**Verified qualification:** At `b254df4f`, actual Linux startup was 0.3454 seconds, process peak RSS 40,050,688 bytes and cgroup charged-memory peak 28,700,672 bytes; zero prohibited dense/GPU packages/modules. Frozen dev80 remains 66/70 after context changes. Startup/readiness only, not inference RAM or host acceptance. Current context source must pass CI/runtime again before native. **T2.5 is not applicable** to the selected Track B; retain Hybrid as rollback.
+
 * **Exit Gate T2:** Container local đạt yêu cầu tài nguyên của profile đã chọn **VÀ** Strict Evidence Recall@5 trên 80 dev offline $\ge 90\%$.
 
 #### `T3` — Code G2: Active Call Graph, Context & Clarification (`1.5h`)
 * **File thao tác:** `src/campusai/rag/context.py`, active UET service module, `tests/unit/test_uet_context.py`
 * **Checklist thực thi:**
   - [x] **T3.1:** Audit active UET call graph từ `web.py` -> `api.py` -> active UET service; ghi danh sách module active vào `docs/evidence/uet-quality-recovery-20261129/call-graph.md` để không chạm runtime legacy.
-  - [ ] **T3.2:** Cài đặt `normalize_academic_year_ranges` (chỉ gộp niên khóa đơn, **giữ tách** câu so sánh 2 năm như `2024 và 2025`).
-  - [ ] **T3.3:** Cài đặt `resolve_user_referents` (tối đa 2 lượt user gần nhất, explicit switch ghi đè ngay, bỏ qua assistant text) và thu hẹp điều kiện `clarify` theo Mục 2.1.
-  - [ ] **T3.4:** Viết $\ge 18$ unit tests trong `tests/unit/test_uet_context.py` (bao gồm negative test cho câu so sánh 2 năm) và chạy PASS:
+  - [x] **T3.2:** Cài đặt `normalize_academic_year_ranges` (chỉ gộp niên khóa đơn, **giữ tách** câu so sánh 2 năm như `2024 và 2025`).
+  - [x] **T3.3:** Cài đặt `resolve_user_referents` (tối đa 2 lượt user gần nhất, explicit switch ghi đè ngay, bỏ qua assistant text) và thu hẹp điều kiện `clarify` theo Mục 2.1.
+  - [x] **T3.4:** Viết $\ge 18$ unit tests trong `tests/unit/test_uet_context.py` (bao gồm negative test cho câu so sánh 2 năm) và chạy PASS:
     ```bash
     uv run --no-sync python -m pytest -q tests/unit/test_uet_context.py
     ```
 
-**Verified status (29 Nov 2026):** T3.1 source audit is recorded in `docs/evidence/uet-quality-recovery-20261129/call-graph.md`. Existing academic-year/context code is partial; T3.2-T3.4 remain open until the semantic range and two-user-turn requirements and dedicated tests pass.
+**Verified status (30 Nov 2026, Asia/Bangkok):** T3.1-T3.4 are complete locally. Semantic academic periods preserve comparisons; context takes at most two user turns and only missing year/programme/method referents, ignoring assistant facts and honoring explicit switches. Missing programme cutoff requests clarify without asking again for a supplied year; clear missing-year requests use the latest official season. All 33 dedicated context tests pass; dev80 remains 66/70 and full local regression passes. Evidence: `docs/evidence/uet-v33-ci-repair-20261129/context-experiment.json`.
 
 * **Exit Gate T3:** `100%` tests G2 PASS, 0 regression trên active runtime.
 
@@ -226,7 +224,7 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
     ```
 * **HARD EXIT GATE T5:** `0` ca adversarial lọt guard; `100%` historical valid drafts được bảo toàn; full offline suite PASS. Nếu FAIL -> **DỪNG sửa T3/T4, không chạy T6**.
 
-**Current verified evidence (29 Nov 2026):** The G3-only replay (legacy result reported separately) preserves 32/32 valid drafts and blocks 6/6 controls; eight provider-failure records remain N/A. New receipt: `docs/evidence/uet-v33-ci-repair-20261129/offline-replay-g3-only.json`. Focused regression: 64 passed. Full local suite: 3,625 passed, 1 skipped (includes preserved owner-local tests). T4.4 bounded repair and durable provider-call accounting pass. Lite dev80 Recall@5 is 66/70, with unchanged corpus and BM25/scoping. Clean CI and actual 512 MB Linux runtime are pending; T2 is not yet a passed gate. No new native request or held-out access.
+**Current verified evidence (30 Nov 2026, Asia/Bangkok):** G3-only replay after context changes preserves 32/32 valid drafts, blocks 6/6 mandatory adversarial controls and excludes eight provider failures as N/A. Additional general controls pass 24/24 across synthetic programmes, values, IDs and polarity, with no new guard rule. Full local suite passes **3,682 tests, 1 skipped** (including preserved owner-local tests). Initial context/fixture and Windows early-close test-client failures remain in the audit; no runtime security cap was relaxed. Clean CI at `b254df4f` passed four test jobs, package and container; current context source awaits its own CI/runtime receipt. T4.4 durable repair/call accounting passes. No new native request or held-out content access. Report: `docs/evidence/uet-v33-ci-repair-20261129/README.md`.
 
 #### `T6` - Remaining 36 Native Turns: 12 Diagnostics + 24 Readiness R
 **Owner budget reconciliation (29 Nov 2026):** The original frozen bank remains byte-identical. B0/G1 already consumed **24/60 questions and 16 provider calls**. Only **36 fresh questions** remain: the original G2 cohort (12) is the natural-grounded development diagnostic; the original G3 and R cohorts (12+12) form one predeclared **24-turn Readiness R** on the same final Lite candidate. All six Readiness thresholds below remain unchanged. Historical B0/G1 results are separate diagnostics and receive no final-profile readiness credit. No additional legacy/Lite baseline or extra cohort is authorized. Binding: `benchmarks/uet/recovery/t6_remaining36.json`.

@@ -43,6 +43,23 @@ def request(port, path='/api/query', *, method='POST', body=b'{}', **headers):
         connection.close()
 
 
+def request_at_header_limit(port):
+    # Fill the 8 KiB parser boundary exactly, with no unread trailing body or
+    # header bytes when Waitress closes the rejected connection on Windows.
+    connection = HTTPConnection('127.0.0.1', port, timeout=5)
+    prefix = b'GET /api/query HTTP/1.1\r\nHost: api.example.test\r\nX-Too-Large: '
+    try:
+        connection.putrequest('GET', '/api/query', skip_host=True, skip_accept_encoding=True)
+        connection.putheader('Host', 'api.example.test')
+        connection.putheader('X-Too-Large', 'x' * (8192 - len(prefix) - len(b'\r\n\r\n')))
+        connection.endheaders()
+        result = connection.getresponse()
+        result.read()
+        return result.status
+    finally:
+        connection.close()
+
+
 def test_socket_body_header_caps_and_unmodified_proxy_identity(tmp_path):
     calls = []
     def core(env, start):
@@ -56,8 +73,12 @@ def test_socket_body_header_caps_and_unmodified_proxy_identity(tmp_path):
         assert status == 200
         assert headers['Access-Control-Allow-Origin'] == 'https://ui.example.test'
         assert calls == [('192.0.2.1', 'https')]
-        assert request(port, body=b'x' * (16384 + 1))[0] == 413
-        assert request(port, **{'X-Too-Large': 'x' * 8193})[0] == 431
+        # Waitress rejects an oversized Content-Length before reading the body.
+        # Sending that body concurrently races its immediate close on Windows
+        # (TCP RST can hide the 413). Verify early rejection without that race;
+        # actual oversized-body handling is also covered at the WSGI boundary.
+        assert request(port, body=b'', **{'Content-Length': str(16384 + 1)})[0] == 413
+        assert request_at_header_limit(port) == 431
         assert len(calls) == 1
         # Middleware still sees actual peer127.0.0.1; XFF cannot become peer.
         assert request(port, **{'X-Forwarded-For': '192.0.2.1, 127.0.0.1'})[0] == 403

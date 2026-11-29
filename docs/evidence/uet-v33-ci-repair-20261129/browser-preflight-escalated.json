@@ -1,0 +1,16 @@
+{
+  "kind": "zero_question_browser_video_preflight",
+  "recorded_utc": "2026-11-29T17:25:19.842825+00:00",
+  "execution_environment": "approved escalation outside restricted Windows sandbox",
+  "total_questions": 0,
+  "total_provider_calls": 0,
+  "browser_security_flags_unchanged": true,
+  "status": "FAIL",
+  "error": {
+    "type": "TimeoutError",
+    "message": "browser_startup"
+  },
+  "evidence_sha256": {
+    "chrome.log": "4012811f7f2e6d0c3d23750ed16b7abd901a255e17d2403d69e5d7a23c378a34"
+  }
+}

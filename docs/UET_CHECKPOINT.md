@@ -1,10 +1,14 @@
 # CampusAI continuation checkpoint
 
-## Latest v3.3 P0 prerequisite repair - 29 November 2026
+## Latest verified prerequisite checkpoint - 30 November 2026 (Asia/Bangkok)
 
-See the [P0 repair report](evidence/uet-v33-ci-repair-20261129/README.md). G3-only replay 32/32 valid and 6/6 adversarial PASS; bounded repair/durable call accounting PASS; Lite dev80 66/70 PASS; focused 64 and full local 3,625/1 skip. Clean CI and actual Linux Lite runtime remain pending, so no native start. T3 context requirements remain incomplete. The original bank is unchanged; 24/60 questions and 16 provider calls consumed, exactly 36 questions remain (12 diagnostics + 24 Readiness). Collector prerequisites are NOT_MET. Historical combined-replay and old 12+24+24 descriptions below are superseded. Held-out40 remains closed; no hosting/security/public inference PASS.
+T1 accounting/archive/coverage, T2 Lite qualification, T3 bounded context, T4.4 repair and T5 local replay/regression are now checked in root [plan.md](../plan.md). Full local suite: **3,682 passed, 1 skipped**, including owner-local tests excluded from staging; context 33/33, general guard controls 24/24, dev80 strict Recall@5 unchanged 66/70, G3-only replay 32/32 valid and 6/6 required controls. [Current report](evidence/uet-v33-ci-repair-20261129/README.md).
 
-Updated 29 November 2026. Read root [plan.md](../plan.md) and [AGENTS.md](../AGENTS.md). Status: **LOCAL_MVP, NOT DONE**. No final held-out score or public HTTPS inference deployment. Keep bounded completion boxes current. No conversation-fork tool is exposed; automatic branching before 100 replies has not been configured.
+Clean CI at `b254df4f` passed all four test jobs plus package/container, and actual Linux Lite startup/readiness passed under 512 MiB / one CPU (0.3454 seconds, peak RSS 40,050,688 bytes, charged cgroup peak 28,700,672 bytes, no forbidden dense packages). Current context source must obtain its own CI/runtime receipt. These are provider-free startup measurements, not inference or real-host cold start.
+
+Original bank, registry and all 135 retained journals are unchanged; 25 original bank-file hashes match, with held-out checked as bytes only. Consumption remains **24/60 questions and 16 provider calls**; **36 questions remain: 12 diagnostics + 24 Readiness**. Conservative phase elapsed upper bound: 6.2846 hours, not exact human effort. Native launch remains NOT_MET: current-source CI/runtime, browser transport after previous ConnectionResetError and current provider entitlement need verification. No retry of an unchanged browser environment.
+
+H1-H3 are open. Official free-host/KV policies are recorded, but no owner backend/KV connection exists; remote atomic quota/circuit storage and real-host restart/security acceptance remain unimplemented/unverified. Held-out40 remains closed. Status: **LOCAL_MVP, NOT DONE**. Historical sections below retain their original milestone states and are superseded by this checkpoint. No new native/provider call, browser launch, account creation, deployment or video deletion occurred.
 
 ## v3.3 checkbox reconciliation - 29 November 2026
 

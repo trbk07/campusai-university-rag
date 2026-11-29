@@ -153,17 +153,21 @@ def main():
                "journal_path": str(journal_path.relative_to(root)),
                "lock_preflight": locks, "responses": [],
                "model": "gemini-3.5-flash-lite", "provider": "gemini",
-               "video_review": "pending", "real_encoder_and_provider": True,
+               "video_review": "pending", "real_provider": True,
+               "deployment_profile": os.environ.get("CAMPUSAI_UET_RETRIEVAL_PROFILE", "hybrid-bge-m3"),
+               "generation_mode": os.environ.get("CAMPUSAI_UET_GENERATION_MODE", "legacy_claims"),
+               "real_encoder_and_provider": os.environ.get("CAMPUSAI_UET_RETRIEVAL_PROFILE", "hybrid-bge-m3") == "hybrid-bge-m3",
                "cohort": case.get('cohort'), "bank_commitment_sha256": case.get('bank_commitment_sha256'),
                "case_turns": case['turns'], "production_behavior_changed": False,
                "runtime_sha256": {str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest()
                    for p in [*root.glob("src/campusai/**/*.py"), *root.glob("src/campusai/ui/**/*.*"),
-                             root / "configs/free_llm.yaml", root / 'uv.lock',
+                             root / "configs/free_llm.yaml", root / "configs/uet_lite_bm25.yaml", root / 'uv.lock',
                              root / 'scripts/evaluation/check_uet_native_ui.py',
                              root / 'scripts/evaluation/uet_native_observation.py',
                              root / 'scripts/operations/serve_uet.py',
                              root / 'scripts/operations/encoder_assets.py',
-                             args.index.resolve() / "dense.json", args.index.resolve() / "bm25.json"]}}
+                             args.index.resolve() / "dense.json", args.index.resolve() / "bm25.json",
+                             args.index.resolve() / "sources.json"]}}
     app = close = server = browser = video = None
     pending, trace = {}, []
     guard = threading.Lock()
@@ -179,17 +183,22 @@ def main():
         # credentials from the workstation and silently activate SmartAIRouter.
         os.environ['CAMPUSAI_MULTI_PROVIDER'] = 'false'
         receipt['runtime_environment'] = {'CAMPUSAI_MULTI_PROVIDER': 'false',
-            'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'}
+            'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
+            'CAMPUSAI_UET_RETRIEVAL_PROFILE': receipt['deployment_profile'],
+            'CAMPUSAI_UET_GENERATION_MODE': receipt['generation_mode']}
         os.environ["HF_HUB_OFFLINE"] = "1"
         os.environ["TRANSFORMERS_OFFLINE"] = "1"
         configure_cpu_budget(os.environ)
-        print("Loading verified index and pinned BGE-M3; existing provider/quota profile unchanged.", flush=True)
+        print("Loading verified frozen index for " + receipt['deployment_profile'] + "; existing provider path, no fallback.", flush=True)
         real_factory = serve_uet.create_llm
 
         def checked_factory(*a, **kw):
             llm = real_factory(*a, **kw)
             try:
                 receipt['provider_preflight'] = provider_preflight(llm)
+                owner_report = root / 'docs/evidence/uet-release-blockers-20261129/owner-entitlement.json'
+                receipt['owner_entitlement_report_sha256'] = sha256(owner_report.read_bytes()).hexdigest()
+                receipt['entitlement_basis'] = 'Existing owner-reported Free Tier; not independent dashboard verification. No billing/plan change.'
                 save()
                 return llm
             except BaseException:
