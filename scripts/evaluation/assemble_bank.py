@@ -10,6 +10,82 @@ def read_rows(path):
     return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
 
 
+def assemble_uet(seed, items):
+    """Bind authored UET fact families to reviewed PDF/HTML records, without inference."""
+    from scripts.release.native_journal import question_digest
+
+    by_id = {item['chunk_id']: item for item in items}
+    selected = sorted({item['doc_id'] for item in items})
+    questions, gold = [], []
+    ids, digests = set(), set()
+    family_splits, conversations = {}, {}
+    closed, previous = set(), None
+    for case in seed['cases']:
+        split = case['split']
+        if split not in {'development', 'holdout'}:
+            raise ValueError('invalid_uet_split')
+        identity, text = case['id'], case['question']
+        session = case.get('conversation_id', identity)
+        if any(not isinstance(value, str) or not value.strip() for value in (identity, text, session)):
+            raise ValueError('question_identity_or_text_missing')
+        digest = question_digest(text)
+        if identity in ids or digest in digests:
+            raise ValueError('duplicate_uet_question')
+        ids.add(identity); digests.add(digest)
+        if not case['facts'] or any(not isinstance(f, str) or not f.strip() for f in case['facts']):
+            raise ValueError('required_gold_facts_missing')
+        if not case['fact_families'] or any(
+                not isinstance(f, str) or not f.strip() for f in case['fact_families']):
+            raise ValueError('fact_family_missing')
+        for family in case['fact_families']:
+            if family_splits.setdefault(family, split) != split:
+                raise ValueError('fact_family_split_leakage')
+            if split == 'holdout' and family in seed.get('development_exposed_families', []):
+                raise ValueError('previously_exposed_holdout_family')
+        session_split, turns = conversations.setdefault(session, (split, []))
+        if session_split != split:
+            raise ValueError('conversation_split_leakage')
+        if session != previous:
+            if session in closed:
+                raise ValueError('interleaved_conversations')
+            if previous is not None:
+                closed.add(previous)
+        previous = session
+        turn = case.get('turn', 1)
+        if type(turn) is not int or turn != len(turns) + 1:
+            raise ValueError('conversation_turns_invalid')
+        turns.append(turn)
+        refs = []
+        for ref in case['refs']:
+            item = by_id[ref['chunk_id']]
+            fragments = item.get('fragments', [item])
+            if not ref['span'] or not any(ref['span'] in fragment['content'] for fragment in fragments):
+                raise ValueError('uet_gold_span_not_in_physical_fragment')
+            meta = item['metadata']
+            if meta['admission_year'] != case['year']:
+                raise ValueError('uet_gold_year_mismatch')
+            fragment = next(f for f in fragments if ref['span'] in f['content'])
+            start = fragment['content'].index(ref['span'])
+            refs.append(dict(chunk_id=item['chunk_id'], source_id=item['doc_id'],
+                source_sha256=meta['source_sha256'], canonical_url=meta['canonical_url'],
+                attachment_url=meta.get('attachment_url'), page=fragment.get('page', meta.get('page')),
+                section_id=meta.get('section_id'), block_index=meta.get('block_index'),
+                row_index=meta.get('row_index'), char_start=start, char_end=start + len(ref['span']), span=ref['span'],
+                span_sha256=hashlib.sha256(ref['span'].encode()).hexdigest()))
+        if type(case['answerable']) is not bool or (case['answerable'] and not refs):
+            raise ValueError('answerable_uet_case_requires_evidence')
+        if not case['answerable'] and not case.get('absence_basis'):
+            raise ValueError('absence_basis_missing')
+        questions.append(dict(id=identity, conversation_id=session, turn=turn,
+                              question=text, selected_sources=selected))
+        gold.append(dict(id=identity, split=split, group=case['group'], year=case['year'],
+            answerable=case['answerable'], fact_families=case['fact_families'],
+            required_facts=case['facts'], reference_answer=' '.join(case['facts']), evidence=refs,
+            critical=case.get('critical', False), version_sensitive=case.get('version_sensitive', False),
+            absence_basis=case.get('absence_basis'), reviewer=seed['reviewer']))
+    return questions, gold
+
+
 def assemble(seed,manifest,source_dir,ocr_dir,split,prior_questions=(),prior_gold=(),quarantine=()):
     sources={s['id']:s for s in manifest['sources']}
     selected=[s['id'] for s in manifest['sources'] if s['split']==split]
@@ -79,8 +155,9 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--root',type=Path,default=Path('benchmarks/vdt'))
     parser.add_argument('--additional',type=Path,required=True)
-    parser.add_argument('--sources',type=Path,required=True)
-    parser.add_argument('--ocr',type=Path,required=True)
+    parser.add_argument('--sources',type=Path)
+    parser.add_argument('--ocr',type=Path)
+    parser.add_argument('--uet-index',type=Path)
     parser.add_argument('--split',choices=('development','holdout'),required=True)
     parser.add_argument('--output-prefix',type=Path,required=True)
     parser.add_argument('--include-prior',action='store_true')
@@ -89,9 +166,21 @@ def main():
         prior_q=read_rows(args.root/(args.split+'.questions.jsonl'));prior_g=read_rows(args.root/(args.split+'.gold.jsonl'))
         quarantine=[r['id'] for r in json.loads((args.root/'gold_review.json').read_text(encoding='utf-8'))['items']
             if r['status']=='GOLD_REVIEW']
-    questions,gold=assemble(json.loads(args.additional.read_text(encoding='utf-8')),
-        json.loads((args.root/'source_manifest.json').read_text(encoding='utf-8')),args.sources,args.ocr,
-        args.split,prior_q,prior_g,quarantine)
+    seed=json.loads(args.additional.read_text(encoding='utf-8'))
+    if args.uet_index:
+        if args.include_prior:raise ValueError('uet_bank_does_not_mix_legacy_questions')
+        from campusai.retrieval.dense_index import DenseIndex
+        index=DenseIndex.load(args.uet_index)
+        if seed.get('corpus_hash') != index.manifest['corpus_hash']:
+            raise ValueError('uet_bank_corpus_mismatch')
+        all_questions,all_gold=assemble_uet(seed,index.items)
+        pairs=[(q,g) for q,g in zip(all_questions,all_gold) if g['split']==args.split]
+        if not pairs:raise ValueError('split_has_no_questions')
+        questions,gold=map(list,zip(*pairs))
+    else:
+        if args.sources is None or args.ocr is None:parser.error('--sources and --ocr are required for PDF bank assembly')
+        questions,gold=assemble(seed,json.loads((args.root/'source_manifest.json').read_text(encoding='utf-8')),
+            args.sources,args.ocr,args.split,prior_q,prior_g,quarantine)
     paths=[Path(str(args.output_prefix)+suffix) for suffix in ('.questions.jsonl','.gold.jsonl')]
     if any(p.exists() for p in paths):raise FileExistsError('bank_output_already_exists')
     args.output_prefix.parent.mkdir(parents=True,exist_ok=True)

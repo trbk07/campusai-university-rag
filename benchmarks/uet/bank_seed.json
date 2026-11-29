@@ -1,0 +1,2733 @@
+{
+  "schema_version": 1,
+  "kind": "uet_source_bound_authoring_seed",
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "reviewer": "Same implementing agent authors and later scores; held-out questions, not blind/human qualification.",
+  "development_exposed_families": [
+    "cutoff-2020-CN2",
+    "cutoff-2021-CN1",
+    "cutoff-2022-CN8",
+    "cutoff-2023-CN12",
+    "cutoff-2026-CN8",
+    "tuition-2026-CN8",
+    "tuition-2026-CN12",
+    "tuition-2026-CN13",
+    "tuition-2026-CN15",
+    "threshold-2026-CN1",
+    "procedure-sat-evidence-2026",
+    "procedure-portal-2026",
+    "hsa-exam-outlook-2027",
+    "absence-future-tuition-2027",
+    "absence-future-tuition-2028",
+    "method-2026-a02",
+    "method-2026-x06",
+    "method-2026-conversion-60",
+    "method-2026-conversion-65",
+    "method-2026-conversion-toefl102",
+    "method-2026-bonus-70",
+    "method-2026-bonus-85",
+    "method-2026-certificate-four-skills",
+    "method-2026-certificate-validity",
+    "method-2026-certificate-online"
+  ],
+  "expected_groups": {
+    "development": {
+      "programmes": 13,
+      "methods": 17,
+      "scores": 13,
+      "tuition_scholarships": 10,
+      "procedures": 10,
+      "followup": 7,
+      "absence": 10
+    },
+    "holdout": {
+      "programmes": 7,
+      "methods": 8,
+      "scores": 7,
+      "tuition_scholarships": 5,
+      "procedures": 5,
+      "followup": 3,
+      "absence": 5
+    }
+  },
+  "cases": [
+    {
+      "id": "uet-p-cn1",
+      "split": "development",
+      "group": "programmes",
+      "question": "Em muốn tìm mã ngành và chỉ tiêu Công nghệ thông tin UET năm 2026.",
+      "facts": [
+        "Năm 2026, CN1: Công nghệ thông tin; mã ngành 7480201; số lượng tuyển sinh 460."
+      ],
+      "fact_families": [
+        "programme-2026-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1",
+          "span": "Mã xét tuyển: CN1 | Tên ngành xét tuyển: Công nghệ thông tin | Mã ngành: 7480201 | Nhóm ngành: Công nghệ thông tin | Số lượng tuyển sinh: 460"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn2",
+      "split": "development",
+      "group": "programmes",
+      "question": "UET 2026: ngành Kỹ thuật máy tính dùng mã ngành nào, tuyển bao nhiêu sinh viên?",
+      "facts": [
+        "Năm 2026, CN2: Kỹ thuật máy tính; mã ngành 7480106; số lượng tuyển sinh 400."
+      ],
+      "fact_families": [
+        "programme-2026-CN2"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:2",
+          "span": "Mã xét tuyển: CN2 | Tên ngành xét tuyển: Kỹ thuật máy tính | Mã ngành: 7480106 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 400"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn3",
+      "split": "holdout",
+      "group": "programmes",
+      "question": "Cho em tra ngành Vật lý kỹ thuật UET 2026: mã xét tuyển, mã ngành và số lượng tuyển sinh.",
+      "facts": [
+        "Năm 2026, CN3: Vật lý kỹ thuật; mã ngành 7520401; số lượng tuyển sinh 160."
+      ],
+      "fact_families": [
+        "programme-2026-CN3"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:3",
+          "span": "Mã xét tuyển: CN3 | Tên ngành xét tuyển: Vật lý kỹ thuật | Mã ngành: 7520401 | Nhóm ngành: Vật lý kỹ thuật | Số lượng tuyển sinh: 160"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn4",
+      "split": "development",
+      "group": "programmes",
+      "question": "Ngành Cơ kỹ thuật năm 2026 có mã ngành và chỉ tiêu ra sao?",
+      "facts": [
+        "Năm 2026, CN4: Cơ kỹ thuật; mã ngành 7520101; số lượng tuyển sinh 60."
+      ],
+      "fact_families": [
+        "programme-2026-CN4"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:4",
+          "span": "Mã xét tuyển: CN4 | Tên ngành xét tuyển: Cơ kỹ thuật | Mã ngành: 7520101 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 60"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn5",
+      "split": "development",
+      "group": "programmes",
+      "question": "Theo thông tin điều chỉnh 2026, CN5 tên gì, mã ngành gì và chỉ tiêu bao nhiêu?",
+      "facts": [
+        "Năm 2026, CN5: Kỹ thuật xây dựng; mã ngành 7580201; số lượng tuyển sinh 160."
+      ],
+      "fact_families": [
+        "programme-2026-CN5"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:5",
+          "span": "Mã xét tuyển: CN5 | Tên ngành xét tuyển: Kỹ thuật xây dựng | Mã ngành: 7580201 | Nhóm ngành: Xây dựng | Số lượng tuyển sinh: 160"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn6",
+      "split": "holdout",
+      "group": "programmes",
+      "question": "Trong bản tuyển sinh điều chỉnh 2026, CN6 có tên ngành, mã ngành và chỉ tiêu thế nào?",
+      "facts": [
+        "Năm 2026, CN6: Kỹ thuật cơ điện tử; mã ngành 7520114; số lượng tuyển sinh 160."
+      ],
+      "fact_families": [
+        "programme-2026-CN6"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:6",
+          "span": "Mã xét tuyển: CN6 | Tên ngành xét tuyển: Kỹ thuật cơ điện tử | Mã ngành: 7520114 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 160"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn7",
+      "split": "development",
+      "group": "programmes",
+      "question": "CN7 ở UET sau điều chỉnh 2026 là ngành/chương trình gì, mã ngành và chỉ tiêu bao nhiêu?",
+      "facts": [
+        "Năm 2026, CN7: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ); mã ngành 7520121; số lượng tuyển sinh 120."
+      ],
+      "fact_families": [
+        "programme-2026-CN7"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:7",
+          "span": "Mã xét tuyển: CN7 | Tên ngành xét tuyển: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ) | Mã ngành: 7520121 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 120"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn8",
+      "split": "development",
+      "group": "programmes",
+      "question": "Cho em mã xét tuyển, mã ngành và chỉ tiêu Khoa học máy tính năm 2026.",
+      "facts": [
+        "Năm 2026, CN8: Khoa học máy tính; mã ngành 7480101; số lượng tuyển sinh 400."
+      ],
+      "fact_families": [
+        "programme-2026-CN8"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:8",
+          "span": "Mã xét tuyển: CN8 | Tên ngành xét tuyển: Khoa học máy tính | Mã ngành: 7480101 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 400"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn9",
+      "split": "holdout",
+      "group": "programmes",
+      "question": "Tên, mã ngành và chỉ tiêu của CN9 trong bản UET 2026 điều chỉnh là gì ạ?",
+      "facts": [
+        "Năm 2026, CN9: Kỹ thuật điện tử - viễn thông; mã ngành 7520207; số lượng tuyển sinh 480."
+      ],
+      "fact_families": [
+        "programme-2026-CN9"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:9",
+          "span": "Mã xét tuyển: CN9 | Tên ngành xét tuyển: Kỹ thuật điện tử - viễn thông | Mã ngành: 7520207 | Nhóm ngành: Kỹ thuật điện, điện tử và viễn thông | Số lượng tuyển sinh: 480"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn10",
+      "split": "development",
+      "group": "programmes",
+      "question": "Ngành Công nghệ nông nghiệp UET 2026 có mã ngành, chỉ tiêu và dấu sao nghĩa là gì?",
+      "facts": [
+        "Năm 2026, CN10: Công nghệ nông nghiệp; mã ngành 7519002; số lượng tuyển sinh 60.",
+        "Dấu * chỉ chương trình đào tạo thí điểm."
+      ],
+      "fact_families": [
+        "programme-2026-CN10"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:10",
+          "span": "Mã xét tuyển: CN10 | Tên ngành xét tuyển: Công nghệ nông nghiệp* | Mã ngành: 7519002 | Nhóm ngành: Khác | Số lượng tuyển sinh: 60"
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:10",
+          "span": "(-) * Chương trình đào tạo thí điểm."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn11",
+      "split": "development",
+      "group": "programmes",
+      "question": "Ma nganh va chi tieu Ky thuat dieu khien va tu dong hoa UET 2026 la gi?",
+      "facts": [
+        "Năm 2026, CN11: Kỹ thuật điều khiển và tự động hoá; mã ngành 7520216; số lượng tuyển sinh 140."
+      ],
+      "fact_families": [
+        "programme-2026-CN11"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:11",
+          "span": "Mã xét tuyển: CN11 | Tên ngành xét tuyển: Kỹ thuật điều khiển và tự động hoá | Mã ngành: 7520216 | Nhóm ngành: Kỹ thuật điện, điện tử và viễn thông | Số lượng tuyển sinh: 140"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn12",
+      "split": "development",
+      "group": "programmes",
+      "question": "Trí tuệ nhân tạo UET tuyển bao nhiêu năm 2026 và mã ngành nào?",
+      "facts": [
+        "Năm 2026, CN12: Trí tuệ nhân tạo; mã ngành 7480107; số lượng tuyển sinh 320."
+      ],
+      "fact_families": [
+        "programme-2026-CN12"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:12",
+          "span": "Mã xét tuyển: CN12 | Tên ngành xét tuyển: Trí tuệ nhân tạo | Mã ngành: 7480107 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 320"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn13",
+      "split": "development",
+      "group": "programmes",
+      "question": "CN13 tuyển sinh 2026: tên ngành, mã ngành, chỉ tiêu và dấu * có ý nghĩa gì?",
+      "facts": [
+        "Năm 2026, CN13: Kỹ thuật năng lượng; mã ngành 7520406; số lượng tuyển sinh 60.",
+        "Dấu * chỉ chương trình đào tạo thí điểm."
+      ],
+      "fact_families": [
+        "programme-2026-CN13"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13",
+          "span": "Mã xét tuyển: CN13 | Tên ngành xét tuyển: Kỹ thuật năng lượng* | Mã ngành: 7520406 | Nhóm ngành: Vật lý kỹ thuật | Số lượng tuyển sinh: 60"
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13",
+          "span": "(-) * Chương trình đào tạo thí điểm."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn14",
+      "split": "development",
+      "group": "programmes",
+      "question": "Em tìm mã ngành và số chỗ tuyển Hệ thống thông tin UET năm 2026.",
+      "facts": [
+        "Năm 2026, CN14: Hệ thống thông tin; mã ngành 7480104; số lượng tuyển sinh 240."
+      ],
+      "fact_families": [
+        "programme-2026-CN14"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:14",
+          "span": "Mã xét tuyển: CN14 | Tên ngành xét tuyển: Hệ thống thông tin | Mã ngành: 7480104 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 240"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn15",
+      "split": "development",
+      "group": "programmes",
+      "question": "Năm 2026 ngành Mạng máy tính và truyền thông dữ liệu UET có mã ngành và chỉ tiêu nào?",
+      "facts": [
+        "Năm 2026, CN15: Mạng máy tính và truyền thông dữ liệu; mã ngành 7480102; số lượng tuyển sinh 120."
+      ],
+      "fact_families": [
+        "programme-2026-CN15"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:15",
+          "span": "Mã xét tuyển: CN15 | Tên ngành xét tuyển: Mạng máy tính và truyền thông dữ liệu | Mã ngành: 7480102 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 120"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn17",
+      "split": "holdout",
+      "group": "programmes",
+      "question": "Cho em mã ngành, số lượng tuyển sinh và ý nghĩa dấu sao của Kỹ thuật Robot CN17 UET 2026.",
+      "facts": [
+        "Năm 2026, CN17: Kỹ thuật Robot; mã ngành 7520107; số lượng tuyển sinh 140.",
+        "Dấu * chỉ chương trình đào tạo thí điểm."
+      ],
+      "fact_families": [
+        "programme-2026-CN17"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:16",
+          "span": "Mã xét tuyển: CN17 | Tên ngành xét tuyển: Kỹ thuật Robot* | Mã ngành: 7520107 | Nhóm ngành: Kỹ thuật điện, điện tử và viễn thông | Số lượng tuyển sinh: 140"
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:16",
+          "span": "(-) * Chương trình đào tạo thí điểm."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn18",
+      "split": "development",
+      "group": "programmes",
+      "question": "Thiết kế công nghiệp và Đồ họa UET 2026: mã ngành, chỉ tiêu, dấu sao trong bảng là gì?",
+      "facts": [
+        "Năm 2026, CN18: Thiết kế công nghiệp và Đồ họa; mã ngành 75290A1; số lượng tuyển sinh 240.",
+        "Dấu * chỉ chương trình đào tạo thí điểm."
+      ],
+      "fact_families": [
+        "programme-2026-CN18"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:17",
+          "span": "Mã xét tuyển: CN18 | Tên ngành xét tuyển: Thiết kế công nghiệp và Đồ họa* | Mã ngành: 75290A1 | Nhóm ngành: Khác | Số lượng tuyển sinh: 240"
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:17",
+          "span": "(-) * Chương trình đào tạo thí điểm."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn19",
+      "split": "holdout",
+      "group": "programmes",
+      "question": "CN19 trong thông tin điều chỉnh 2026 là ngành/chương trình gì, mã ngành và chỉ tiêu bao nhiêu?",
+      "facts": [
+        "Năm 2026, CN19: Kỹ thuật vật liệu (Chương trình Kỹ thuật vật liệu và vi điện tử); mã ngành 7520309; số lượng tuyển sinh 120."
+      ],
+      "fact_families": [
+        "programme-2026-CN19"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:18",
+          "span": "Mã xét tuyển: CN19 | Tên ngành xét tuyển: Kỹ thuật vật liệu (Chương trình Kỹ thuật vật liệu và vi điện tử) | Mã ngành: 7520309 | Nhóm ngành: Kỹ thuật hoá học, vật liệu, luyện kim và môi trường | Số lượng tuyển sinh: 120"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn20",
+      "split": "holdout",
+      "group": "programmes",
+      "question": "UET 2026 ngành Khoa học dữ liệu mang tên chương trình nào, mã ngành và chỉ tiêu bao nhiêu?",
+      "facts": [
+        "Năm 2026, CN20: Khoa học dữ liệu (Chương trình Khoa học và Kỹ thuật dữ liệu); mã ngành 7460108; số lượng tuyển sinh 120."
+      ],
+      "fact_families": [
+        "programme-2026-CN20"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:19",
+          "span": "Mã xét tuyển: CN20 | Tên ngành xét tuyển: Khoa học dữ liệu (Chương trình Khoa học và Kỹ thuật dữ liệu) | Mã ngành: 7460108 | Nhóm ngành: Toán học | Số lượng tuyển sinh: 120"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-p-cn21",
+      "split": "holdout",
+      "group": "programmes",
+      "question": "Xin mã xét tuyển, mã ngành, tên chương trình và chỉ tiêu Công nghệ sinh học UET 2026.",
+      "facts": [
+        "Năm 2026, CN21: Công nghệ sinh học (Chương trình Công nghệ kỹ thuật sinh học); mã ngành 7420201; số lượng tuyển sinh 60."
+      ],
+      "fact_families": [
+        "programme-2026-CN21"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:20",
+          "span": "Mã xét tuyển: CN21 | Tên ngành xét tuyển: Công nghệ sinh học (Chương trình Công nghệ kỹ thuật sinh học) | Mã ngành: 7420201 | Nhóm ngành: Sinh học ứng dụng | Số lượng tuyển sinh: 60"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-overview",
+      "split": "development",
+      "group": "methods",
+      "question": "UET dùng những phương thức xét tuyển đại học nào trong năm 2026?",
+      "facts": [
+        "Xét tuyển thẳng/ưu tiên theo Bộ GD&ĐT và ĐHQGHN; kết quả thi tốt nghiệp THPT 2026; HSA; SAT. Các phương thức dùng điểm thi phải đạt ngưỡng đầu vào quy định."
+      ],
+      "fact_families": [
+        "method-2026-overview"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.2. Phương thức tuyển sinh:None",
+          "span": "2.2. Phương thức tuyển sinh Năm 2026, Trường ĐHCN tuyển sinh trên phạm vi cả nước theo các phương thức xét tuyển sau: a) Thí sinh thuộc đối tượng xét tuyển thẳng, ưu tiên xét tuyển theo Điều 8 Quy chế tuyển sinh của Bộ GD&ĐT và ưu tiên xét tuyển theo quy định của ĐHQGHN; b) Thí sinh sử dụng kết quả kỳ thi tốt nghiệp THPT năm 2026 đạt ngưỡng đầu vào do Trường ĐHCN quy định; c) Thí sinh sử dụng kết quả thi đánh giá năng lực học sinh THPT do ĐHQGHN tổ chức (HSA) đạt ngưỡng đầu vào do Trường ĐHCN quy định; d) Thí sinh sử dụng kết quả trong kỳ thi chuẩn hóa SAT (Scholastic Assessment Test, Hoa Kỳ) đạt ngưỡng đầu vào do Trường ĐHCN quy định. Số lượng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-hsa-validity",
+      "split": "development",
+      "group": "methods",
+      "question": "Điều kiện dùng điểm HSA xét tuyển UET 2026 về thời hạn và ngành áp dụng là gì?",
+      "facts": [
+        "HSA còn thời hạn sử dụng 2 năm kể từ ngày thi; đạt ngưỡng từng ngành; áp dụng tất cả ngành tuyển sinh 2026."
+      ],
+      "fact_families": [
+        "method-2026-hsa-validity"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.2.:None",
+          "span": "2.2.2. Xét tuyển theo HSA áp dụng cho thí sinh có điểm thi HSA còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-sat-validity",
+      "split": "development",
+      "group": "methods",
+      "question": "SAT để nộp UET 2026 có hạn bao lâu và áp dụng ngành nào?",
+      "facts": [
+        "SAT còn thời hạn sử dụng 2 năm kể từ ngày thi; đạt ngưỡng từng ngành; áp dụng tất cả ngành tuyển sinh 2026."
+      ],
+      "fact_families": [
+        "method-2026-sat-validity"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:2.2.3.:None",
+          "span": "2.2.3. Xét tuyển theo SAT áp dụng cho thí sinh có điểm thi SAT còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển; áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-a00",
+      "split": "development",
+      "group": "methods",
+      "question": "To hop A00 cua UET nam 2026 gom mon nao va dung cho nganh nao?",
+      "facts": [
+        "A00 gồm Toán, Lý, Hóa; tất cả các ngành."
+      ],
+      "fact_families": [
+        "method-2026-a00"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:1",
+          "span": "TT: 1 | Tổ hợp môn xét tuyển: A00: Toán, Lý, Hóa | Ngành xét tuyển: Tất cả các ngành"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-a01",
+      "split": "development",
+      "group": "methods",
+      "question": "Tổ hợp A01 UET 2026 gồm môn gì, có giới hạn ngành không?",
+      "facts": [
+        "A01 gồm Toán, Lý, Anh; tất cả các ngành."
+      ],
+      "fact_families": [
+        "method-2026-a01"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:2",
+          "span": "TT: 2 | Tổ hợp môn xét tuyển: A01: Toán, Lý, Anh | Ngành xét tuyển: Tất cả các ngành"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-a02",
+      "split": "development",
+      "group": "methods",
+      "question": "Em chọn A02 năm 2026 thì UET cho xét những ngành nào và tổ hợp gồm môn gì?",
+      "facts": [
+        "A02: Toán, Lý, Sinh; chỉ Công nghệ nông nghiệp và Công nghệ sinh học."
+      ],
+      "fact_families": [
+        "method-2026-a02"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:4",
+          "span": "TT: 6 | Tổ hợp môn xét tuyển: A02: Toán, Lý, Sinh | Ngành xét tuyển: Công nghệ nông nghiệp; Công nghệ sinh học"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-x06",
+      "split": "development",
+      "group": "methods",
+      "question": "X06 xét UET 2026 gồm ba môn nào và những ngành nào nhận?",
+      "facts": [
+        "X06 gồm Toán, Lý, Tin; tất cả các ngành."
+      ],
+      "fact_families": [
+        "method-2026-x06"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:Tổ hợp môn xét tuyển THPT 2026:3",
+          "span": "TT: 4 | Tổ hợp môn xét tuyển: X06: Toán, Lý, Tin | Ngành xét tuyển: Tất cả các ngành"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-certificate-four-skills",
+      "split": "development",
+      "group": "methods",
+      "question": "Chứng chỉ tiếng Anh để quy đổi ở UET 2026 phải có đủ bốn kỹ năng không?",
+      "facts": [
+        "Chứng chỉ tiếng Anh phải đủ 4 kỹ năng."
+      ],
+      "fact_families": [
+        "method-2026-certificate-four-skills"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+          "span": "TT: 1 | IELTS Academic: 5.5 | TOEFL iBT: 72-78 | Điểm quy đổi (thang 10): 8,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-certificate-validity",
+      "split": "development",
+      "group": "methods",
+      "question": "UET xét quy đổi IELTS/TOEFL năm 2026 tính thời hạn chứng chỉ thế nào?",
+      "facts": [
+        "Chứng chỉ phải còn thời hạn sử dụng 2 năm kể từ ngày thi."
+      ],
+      "fact_families": [
+        "method-2026-certificate-validity"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+          "span": "TT: 1 | IELTS Academic: 5.5 | TOEFL iBT: 72-78 | Điểm quy đổi (thang 10): 8,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-certificate-online",
+      "split": "development",
+      "group": "methods",
+      "question": "IELTS thi online có hợp lệ để quy đổi tuyển sinh UET 2026 không?",
+      "facts": [
+        "Không chấp nhận chứng chỉ thi online."
+      ],
+      "fact_families": [
+        "method-2026-certificate-online"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:1",
+          "span": "TT: 1 | IELTS Academic: 5.5 | TOEFL iBT: 72-78 | Điểm quy đổi (thang 10): 8,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-conversion-60",
+      "split": "development",
+      "group": "methods",
+      "question": "IELTS Academic 6.0 sẽ thành điểm môn Anh nào khi xét UET 2026, kèm điều kiện chứng chỉ?",
+      "facts": [
+        "Quy đổi thành 8,5 điểm môn tiếng Anh, thang 10.",
+        "Chứng chỉ đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi; không chấp nhận chứng chỉ thi online."
+      ],
+      "fact_families": [
+        "method-2026-conversion-60"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:2",
+          "span": "TT: 2 | IELTS Academic: 6.0 | TOEFL iBT: 79-87 | Điểm quy đổi (thang 10): 8,5 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-conversion-65",
+      "split": "development",
+      "group": "methods",
+      "question": "Em có IELTS Academic 6.5, muốn biết điểm Anh quy đổi UET 2026 và yêu cầu chứng chỉ.",
+      "facts": [
+        "Quy đổi thành 9,0 điểm môn tiếng Anh, thang 10.",
+        "Chứng chỉ đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi; không chấp nhận chứng chỉ thi online."
+      ],
+      "fact_families": [
+        "method-2026-conversion-65"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:3",
+          "span": "TT: 3 | IELTS Academic: 6.5 | TOEFL iBT: 88-95 | Điểm quy đổi (thang 10): 9,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-conversion-toefl102",
+      "split": "development",
+      "group": "methods",
+      "question": "TOEFL iBT từ 102 đến 120 ở UET 2026 được quy đổi mấy điểm tiếng Anh, điều kiện gì?",
+      "facts": [
+        "Quy đổi thành 10 điểm môn tiếng Anh, thang 10.",
+        "Chứng chỉ đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi; không chấp nhận chứng chỉ thi online."
+      ],
+      "fact_families": [
+        "method-2026-conversion-toefl102"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+          "span": "TT: 5 | IELTS Academic: 7.5-9.0 | TOEFL iBT: 102-120 | Điểm quy đổi (thang 10): 10 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-bonus-70",
+      "split": "development",
+      "group": "methods",
+      "question": "IELTS Academic 7.0–8.0 được cộng khuyến khích thế nào khi xét UET 2026?",
+      "facts": [
+        "Cộng 1,25 theo thang 30; áp dụng tổ hợp không có tiếng Anh hoặc bài thi HSA không có tiếng Anh.",
+        "Chứng chỉ đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi; không chấp nhận chứng chỉ thi online."
+      ],
+      "fact_families": [
+        "method-2026-bonus-70"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2",
+          "span": "IELTS Academic: 7.0-8.0 | TOEFL iBT: 96-113 | Khung năng lực ngoại ngữ: Bậc 5 | Điểm cộng khuyến khích (thang 30): 1,25 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-bonus-85",
+      "split": "development",
+      "group": "methods",
+      "question": "IELTS Academic 8.5–9.0 có mức điểm khuyến khích nào ở UET 2026 và điều kiện áp dụng?",
+      "facts": [
+        "Cộng 1,5 theo thang 30; áp dụng tổ hợp không có tiếng Anh hoặc bài thi HSA không có tiếng Anh.",
+        "Chứng chỉ đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi; không chấp nhận chứng chỉ thi online."
+      ],
+      "fact_families": [
+        "method-2026-bonus-85"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3",
+          "span": "IELTS Academic: 8.5-9.0 | TOEFL iBT: 114-120 | Khung năng lực ngoại ngữ: Bậc 6 | Điểm cộng khuyến khích (thang 30): 1,5 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-bonus-application",
+      "split": "development",
+      "group": "methods",
+      "question": "Điểm khuyến khích chứng chỉ tiếng Anh UET 2026 dùng cho tổ hợp và bài HSA nào?",
+      "facts": [
+        "Dùng cho tổ hợp xét tuyển không có tiếng Anh hoặc bài thi HSA không có tiếng Anh; tổ hợp có tiếng Anh có cơ chế quy đổi thành điểm môn Anh.",
+        "Chứng chỉ đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi; không chấp nhận chứng chỉ thi online."
+      ],
+      "fact_families": [
+        "method-2026-bonus-application"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1",
+          "span": "IELTS Academic: 5.5-6.5 | TOEFL iBT: 72-95 | Khung năng lực ngoại ngữ: Bậc 4 | Điểm cộng khuyến khích (thang 30): 1,0 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-d-preselection",
+      "split": "development",
+      "group": "methods",
+      "question": "UET năm 2026 có tổ chức sơ tuyển trước xét tuyển không?",
+      "facts": [
+        "Trường không tổ chức sơ tuyển."
+      ],
+      "fact_families": [
+        "method-2026-preselection"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.1.:None",
+          "span": "5.1. Các điều kiện phụ sử dụng trong xét tuyển: - Trường ĐHCN không tổ chức sơ tuyển; - Trong xét tuyển: Trường ĐHCN không áp dụng thêm tiêu chí phụ, ngoài các quy định trong Quy chế tuyển sinh và hướng dẫn trong công tác xét tuyển, xử lý nguyện vọng của Bộ GD&ĐT."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-h-national-first",
+      "split": "holdout",
+      "group": "methods",
+      "question": "Em đạt giải nhất HSG quốc gia do Bộ GD&ĐT tổ chức nhưng không dùng quyền tuyển thẳng; UET 2026 cộng mấy điểm?",
+      "facts": [
+        "Nếu không dùng quyền xét tuyển thẳng, giải nhất HSG quốc gia do Bộ GD&ĐT tổ chức được cộng 3,0 điểm theo thang 30."
+      ],
+      "fact_families": [
+        "award-national-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+          "span": "7.2. Ưu tiên xét tuyển: a. Đối với các thí sinh đạt giải HSG quốc gia, quốc tế không dùng quyền xét tuyển thẳng được ưu tiên cộng điểm với mức điểm thưởng theo thang điểm 30, như sau: - Giải nhất HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 3,0 điểm; - Giải nhì HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 2,5 điểm; - Giải ba HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 2,0 điểm. - Giải khuyến khích HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 1,5 điểm."
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+          "span": "Ghi chú: - Với cùng môn thi đạt giải thí sinh đạt nhiều thành tích, có nhiều điểm cộng, chỉ được tính 01 lần với mức điểm/thành tích cao nhất;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-h-national-consolation",
+      "split": "holdout",
+      "group": "methods",
+      "question": "Giải khuyến khích HSG quốc gia do Bộ GD&ĐT tổ chức được thưởng bao nhiêu điểm khi xét UET 2026 theo diện không dùng quyền tuyển thẳng?",
+      "facts": [
+        "Mức cộng giải khuyến khích là 1,5 điểm theo thang 30 trong mục ưu tiên cho thí sinh không dùng quyền xét tuyển thẳng."
+      ],
+      "fact_families": [
+        "award-national-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+          "span": "7.2. Ưu tiên xét tuyển: a. Đối với các thí sinh đạt giải HSG quốc gia, quốc tế không dùng quyền xét tuyển thẳng được ưu tiên cộng điểm với mức điểm thưởng theo thang điểm 30, như sau: - Giải nhất HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 3,0 điểm; - Giải nhì HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 2,5 điểm; - Giải ba HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 2,0 điểm. - Giải khuyến khích HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 1,5 điểm."
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+          "span": "Ghi chú: - Với cùng môn thi đạt giải thí sinh đạt nhiều thành tích, có nhiều điểm cộng, chỉ được tính 01 lần với mức điểm/thành tích cao nhất;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-h-province-second",
+      "split": "holdout",
+      "group": "methods",
+      "question": "Giải nhì HSG cấp tỉnh được UET 2026 cộng điểm thế nào và phải đáp ứng những điều kiện gì?",
+      "facts": [
+        "Được cộng 1,0 điểm; tốt nghiệp THPT năm 2026; thời gian đạt giải không quá 3 năm tính theo năm; cả 3 năm THPT mức tốt/học lực giỏi trở lên.",
+        "Toán, Tin, Vật lý, Hóa áp dụng tất cả ngành; Sinh học chỉ Công nghệ nông nghiệp/Công nghệ sinh học; xét ngành phù hợp.",
+        "Nhiều thành tích cùng môn chỉ tính một lần theo mức cao nhất."
+      ],
+      "fact_families": [
+        "award-province-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:b. Đối với các thí sinh tốt nghiệp THPT năm 2026:None",
+          "span": "b. Đối với các thí sinh tốt nghiệp THPT năm 2026 đạt giải HSG bậc THPT cấp ĐHQGHN, đạt giải Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương (thời gian đạt giải không quá 3 năm tính theo năm đến thời điểm xét tuyển), có kết quả học tập cả 3 năm cấp THPT được đánh giá mức tốt (học lực xếp loại giỏi trở lên) được ưu tiên cộng điểm xét thưởng khi xét tuyển vào các ngành đào tạo phù hợp, như sau: TT Môn thi đạt giải Ngành phù hợp được cộng điểm 1 Toán Tất cả các ngành 2 Tin học Tất cả các ngành 3 Vật lý Tất cả các ngành 4 Hóa học Tất cả các ngành 5 Sinh học Công nghệ nông nghiệp; Công nghệ sinh học - Giải nhất (HSG bậc THPT cấp ĐHQGHN, Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương): được cộng 1,5 điểm; - Giải nhì (HSG bậc THPT cấp ĐHQGHN, Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương): được cộng 1,0 điểm; - Giải ba (HSG bậc THPT cấp ĐHQGHN, Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương): được cộng 0,5 điểm"
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:b. Đối với các thí sinh tốt nghiệp THPT năm 2026:None",
+          "span": "Ghi chú: - Với cùng môn thi đạt giải thí sinh đạt nhiều thành tích, có nhiều điểm cộng, chỉ được tính 01 lần với mức điểm/thành tích cao nhất;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-h-award-not-stack",
+      "split": "holdout",
+      "group": "methods",
+      "question": "Em có nhiều giải cùng môn, UET 2026 có cộng hết các mức điểm thưởng lại không?",
+      "facts": [
+        "Với cùng môn thi đạt giải, nhiều thành tích/điểm cộng chỉ tính một lần với mức điểm hoặc thành tích cao nhất."
+      ],
+      "fact_families": [
+        "award-same-subject-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+          "span": "7.2. Ưu tiên xét tuyển: a. Đối với các thí sinh đạt giải HSG quốc gia, quốc tế không dùng quyền xét tuyển thẳng được ưu tiên cộng điểm với mức điểm thưởng theo thang điểm 30, như sau: - Giải nhất HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 3,0 điểm; - Giải nhì HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 2,5 điểm; - Giải ba HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 2,0 điểm. - Giải khuyến khích HSG quốc gia, quốc tế do Bộ GDĐT tổ chức: được cộng 1,5 điểm."
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:9:7.2. Ưu tiên xét tuyển::None",
+          "span": "Ghi chú: - Với cùng môn thi đạt giải thí sinh đạt nhiều thành tích, có nhiều điểm cộng, chỉ được tính 01 lần với mức điểm/thành tích cao nhất;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-h-source-pool",
+      "split": "holdout",
+      "group": "methods",
+      "question": "Điều kiện nguồn tuyển UET 2026 về tổng điểm ba môn thi tốt nghiệp là gì, áp dụng từ khóa tốt nghiệp nào?",
+      "facts": [
+        "Tổng 3 môn theo tổ hợp xét tuyển hoặc Toán, Ngữ văn và một môn tốt nghiệp khác tối thiểu 15,00/30; áp dụng thí sinh thi tốt nghiệp từ năm 2026.",
+        "Có ngoại lệ cho đặc cách tốt nghiệp và các đối tượng Điều 8 được văn bản liệt kê."
+      ],
+      "fact_families": [
+        "source-pool-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+          "span": "2.1. Nguồn tuyển - Nguồn xét tuyển vào trình độ đại học là thí sinh có tổng điểm 03 môn thi kỳ thi tốt nghiệp THPT (kỳ thi trung học nghề đối với đối tượng trung học nghề) theo tổ hợp xét tuyển (hoặc sử dụng điểm thi môn Toán, Ngữ văn và một môn thi khác (một trong hai môn thi tốt nghiệp còn lại) đạt tối thiểu 15,00 điểm theo thang điểm 30, áp dụng đối với thí sinh thi tốt nghiệp từ năm 2026; - Quy định này không áp dụng đối với thí sinh được đặc cách xét tốt nghiệp THPT và thí sinh quy định tại khoản 1, khoản 2 (điểm a,c,d,đ) khoản 3, khoản 4 Điều 8 của Quy chế tuyển sinh đại học của Bộ GD& ĐT."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-h-source-exceptions",
+      "split": "holdout",
+      "group": "methods",
+      "question": "Quy định nguồn tuyển 15/30 của UET 2026 có áp dụng cả người được đặc cách xét tốt nghiệp THPT không? Ngoại lệ nào được ghi?",
+      "facts": [
+        "Không áp dụng với thí sinh được đặc cách xét tốt nghiệp THPT; cũng không áp dụng các đối tượng khoản 1, khoản 2, điểm a,c,d,đ khoản 3 và khoản 4 Điều 8 được văn bản nêu."
+      ],
+      "fact_families": [
+        "source-pool-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:2:2.1. Nguồn tuyển:None",
+          "span": "2.1. Nguồn tuyển - Nguồn xét tuyển vào trình độ đại học là thí sinh có tổng điểm 03 môn thi kỳ thi tốt nghiệp THPT (kỳ thi trung học nghề đối với đối tượng trung học nghề) theo tổ hợp xét tuyển (hoặc sử dụng điểm thi môn Toán, Ngữ văn và một môn thi khác (một trong hai môn thi tốt nghiệp còn lại) đạt tối thiểu 15,00 điểm theo thang điểm 30, áp dụng đối với thí sinh thi tốt nghiệp từ năm 2026; - Quy định này không áp dụng đối với thí sinh được đặc cách xét tốt nghiệp THPT và thí sinh quy định tại khoản 1, khoản 2 (điểm a,c,d,đ) khoản 3, khoản 4 Điều 8 của Quy chế tuyển sinh đại học của Bộ GD& ĐT."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-h-bonus-cap",
+      "split": "holdout",
+      "group": "methods",
+      "question": "Năm 2026, UET giới hạn tổng điểm cộng và điểm xét tuyển tối đa như thế nào?",
+      "facts": [
+        "Tổng điểm thưởng, xét thưởng, khuyến khích không quá 10% điểm tối đa thang xét tuyển; điểm xét cuối cùng gồm điểm cộng và ưu tiên không vượt 30."
+      ],
+      "fact_families": [
+        "bonus-cap-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:7:5.2.:None",
+          "span": "5.2. Điểm cộng: - Tổng điểm cộng bao gồm điểm thưởng, điểm xét thưởng, điểm khuyến khích không vượt quá 10% điểm tối đa của thang điểm xét tuyển; - Mỗi thí sinh đều có cơ hội đạt mức điểm tối đa theo thang điểm xét 30 và bảo đảm không có thí sinh có điểm xét vượt quá mức điểm 30 điểm (bao gồm cả điểm cộng và điểm ưu tiên quy định tại Điều 7 của Quy chế tuyển sinh đại học của Bộ GD&ĐT)."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-m-h-tie-order",
+      "split": "holdout",
+      "group": "methods",
+      "question": "Nếu nhiều thí sinh cùng điểm ở cuối danh sách UET 2026 thì ưu tiên điểm cộng hay nguyện vọng trước?",
+      "facts": [
+        "Ưu tiên người có điểm cộng thấp hơn; nếu điểm cộng bằng nhau thì ưu tiên thứ tự nguyện vọng cao hơn."
+      ],
+      "fact_families": [
+        "tie-order-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:8:6.3. Nguyên tắc xét tuyển:None",
+          "span": "6.3. Nguyên tắc xét tuyển a) Điểm trúng tuyển được xác định để số lượng tuyển được theo từng ngành đào tạo phù hợp với số lượng tuyển sinh đã công bố và không thấp hơn ngưỡng đầu vào; b) Đối với một ngành đào tạo, tất cả thí sinh được xét chọn bình đẳng dựa trên điểm xét và điểm trúng tuyển quy đổi tương đương theo từng phương thức xét tuyển, tổ hợp xét tuyển, không phụ thuộc thứ tự ưu tiên của nguyện vọng đăng ký trừ trường hợp quy định tại điểm c khoản này; c) Trường hợp nhiều thí sinh có cùng điểm xét ở cuối danh sách, thứ tự xét ưu tiên đối với các thí sinh có điểm cộng thấp hơn; trường hợp nhiều thí sinh có cùng điểm xét ở cuối danh sách và có điểm cộng bằng nhau, thứ tự xét ưu tiên đối với các thí sinh có thứ tự ưu tiên nguyện vọng cao hơn; d) Việc sử dụng điểm ưu tiên khu vực, đối tượng để xét tuyển đảm bảo thống nhất, đồng bộ với quy định về điểm ưu tiên được quy định tại Điều 7 của Quy chế tuyển sinh đại học của Bộ GD&ĐT;"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2020-cn2",
+      "split": "development",
+      "group": "scores",
+      "question": "Em tra lại điểm chuẩn THPT 2020 nhóm CN2 của UET, khi đó tên nhóm là gì?",
+      "facts": [
+        "CN2, Máy tính và Robot, năm 2020, phương thức/bảng THPT: 27,25 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2020-CN2"
+      ],
+      "refs": [
+        {
+          "chunk_id": "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4:2020:2",
+          "span": "Phương thức: THPT | Mã xét tuyển: CN2 | Ngành/nhóm ngành: Máy tính và Robot | Điểm trúng tuyển: 27.25"
+        }
+      ],
+      "year": 2020,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2021-cn1",
+      "split": "development",
+      "group": "scores",
+      "question": "Điểm chuẩn CNTT CN1 theo THPT của UET mùa 2021 là bao nhiêu?",
+      "facts": [
+        "CN1, Công nghệ thông tin, năm 2021, phương thức/bảng THPT: 28,75 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2021-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe:2021:27:3",
+          "span": "Mã tuyển sinh: CN1 | Ngành đào tạo: Công nghệ thông tin | THPT: 28.75"
+        }
+      ],
+      "year": 2021,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2022-cn8",
+      "split": "development",
+      "group": "scores",
+      "question": "Em cần điểm chuẩn CN8 theo phương thức SAT năm 2022, không phải điểm THPT.",
+      "facts": [
+        "CN8, Khoa học máy tính, năm 2022, phương thức/bảng SAT: 27,7 điểm.",
+        "Đây là mức điểm trúng tuyển được công bố trong bảng, không phải điểm SAT thô 1600."
+      ],
+      "fact_families": [
+        "cutoff-2022-CN8"
+      ],
+      "refs": [
+        {
+          "chunk_id": "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:8",
+          "span": "Mã ngành: CN8 | Tên ngành: Khoa học máy tính ** | SAT: 27.7 | ĐGNL: 24 | IELTS: 26.5 | THPT: 27.25"
+        }
+      ],
+      "year": 2022,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2023-cn12",
+      "split": "development",
+      "group": "scores",
+      "question": "Tra giúp em điểm chuẩn CN12 theo thi THPT 2023.",
+      "facts": [
+        "CN12, Trí tuệ nhân tạo, năm 2023, phương thức/bảng THPT: 27,2 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2023-CN12"
+      ],
+      "refs": [
+        {
+          "chunk_id": "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:4",
+          "span": "Mã ngành: CN12 | Tên ngành/chương trình đào tạo: Trí tuệ nhân tạo | Điểm chuẩn: 27.2"
+        }
+      ],
+      "year": 2023,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2026-cn8",
+      "split": "development",
+      "group": "scores",
+      "question": "Năm 2026 CN8 có điểm trúng tuyển và tiêu chí phụ cụ thể nào?",
+      "facts": [
+        "CN8, Khoa học máy tính, năm 2026, phương thức/bảng công bố 2026: 26,86 điểm.",
+        "Tiêu chí phụ: NV<=1."
+      ],
+      "fact_families": [
+        "cutoff-2026-CN8"
+      ],
+      "refs": [
+        {
+          "chunk_id": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:14",
+          "span": "Nhóm ngành: Máy tính | Mã ngành: 7480101 | Ngành đào tạo: Khoa học máy tính | Mã xét tuyển: CN8 | Điểm trúng tuyển: 26,86 | Tiêu chí phụ: NV<=1"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2025-cn1",
+      "split": "development",
+      "group": "scores",
+      "question": "UET năm 2025 công bố điểm trúng tuyển CN1 là bao nhiêu?",
+      "facts": [
+        "CN1, Công nghệ thông tin, năm 2025, phương thức/bảng công bố 2025: 28,19 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2025-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:1",
+          "span": "STT: 1 | Mã xét tuyển: CN1 | Ngành đào tạo: Công nghệ thông tin | Điểm trúng tuyển: 28.19"
+        }
+      ],
+      "year": 2025,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2024-cn1",
+      "split": "development",
+      "group": "scores",
+      "question": "Diem chuan THPT CN1 UET nam 2024 la may?",
+      "facts": [
+        "CN1, Công nghệ thông tin, năm 2024, phương thức/bảng THPT: 27,8 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2024-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:1",
+          "span": "Mã tuyển sinh: CN1 | Tên ngành: Công nghệ thông tin | Điểm chuẩn THPT: 27,8"
+        }
+      ],
+      "year": 2024,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2022-cn1",
+      "split": "development",
+      "group": "scores",
+      "question": "Cho em đúng cột THPT của điểm trúng tuyển CN1 năm 2022.",
+      "facts": [
+        "CN1, Công nghệ thông tin, năm 2022, phương thức/bảng THPT: 29,15 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2022-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59:2022:0:1",
+          "span": "Mã ngành: CN1 | Tên ngành: Công nghệ thông tin | SAT: 28.5 | ĐGNL: 25.5 | IELTS: 28 | THPT: 29.15"
+        }
+      ],
+      "year": 2022,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2024-cn5",
+      "split": "development",
+      "group": "scores",
+      "question": "CN5 ngành xây dựng theo tên năm 2024 lấy điểm chuẩn THPT mấy điểm?",
+      "facts": [
+        "CN5, Công nghệ kỹ thuật xây dựng, năm 2024, phương thức/bảng THPT: 23,91 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2024-CN5"
+      ],
+      "refs": [
+        {
+          "chunk_id": "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:13",
+          "span": "Mã tuyển sinh: CN5 | Tên ngành: Công nghệ kỹ thuật xây dựng | Điểm chuẩn THPT: 23,91"
+        }
+      ],
+      "year": 2024,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2025-cn10",
+      "split": "development",
+      "group": "scores",
+      "question": "Điểm trúng tuyển Công nghệ nông nghiệp CN10 UET năm 2025 là mấy điểm?",
+      "facts": [
+        "CN10, Công nghệ nông nghiệp, năm 2025, phương thức/bảng công bố 2025: 22,00 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2025-CN10"
+      ],
+      "refs": [
+        {
+          "chunk_id": "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:10",
+          "span": "STT: 10 | Mã xét tuyển: CN10 | Ngành đào tạo: Công nghệ nông nghiệp | Điểm trúng tuyển: 22.00"
+        }
+      ],
+      "year": 2025,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2020-cn3",
+      "split": "holdout",
+      "group": "scores",
+      "question": "Vật lý kỹ thuật CN3 ở UET năm 2020 lấy điểm chuẩn THPT bao nhiêu?",
+      "facts": [
+        "CN3, Vật lý kỹ thuật, năm 2020, phương thức/bảng THPT: 25,1 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2020-CN3"
+      ],
+      "refs": [
+        {
+          "chunk_id": "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4:2020:3",
+          "span": "Phương thức: THPT | Mã xét tuyển: CN3 | Ngành/nhóm ngành: Vật lý kỹ thuật | Điểm trúng tuyển: 25.1"
+        }
+      ],
+      "year": 2020,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2021-cn5",
+      "split": "holdout",
+      "group": "scores",
+      "question": "Em cần điểm chuẩn THPT CN5 năm 2021 cùng tên ngành được ghi tại thời điểm đó.",
+      "facts": [
+        "CN5, Công nghệ kỹ thuật xây dựng, năm 2021, phương thức/bảng THPT: 24,5 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2021-CN5"
+      ],
+      "refs": [
+        {
+          "chunk_id": "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe:2021:27:9",
+          "span": "Mã tuyển sinh: CN5 | Ngành đào tạo: Công nghệ kỹ thuật xây dựng | THPT: 24.5"
+        }
+      ],
+      "year": 2021,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2023-cn6",
+      "split": "holdout",
+      "group": "scores",
+      "question": "Tra điểm chuẩn THPT ngành CN6 của UET năm 2023.",
+      "facts": [
+        "CN6, Công nghệ kỹ thuật cơ điện tử, năm 2023, phương thức/bảng THPT: 25 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2023-CN6"
+      ],
+      "refs": [
+        {
+          "chunk_id": "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:14",
+          "span": "Mã ngành: CN6 | Tên ngành/chương trình đào tạo: Công nghệ kỹ thuật cơ điện tử | Điểm chuẩn: 25"
+        }
+      ],
+      "year": 2023,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2025-cn19",
+      "split": "holdout",
+      "group": "scores",
+      "question": "CN19 năm 2025 được ghi tên ngành gì và có điểm trúng tuyển bao nhiêu?",
+      "facts": [
+        "CN19, Công nghệ vật liệu, năm 2025, phương thức/bảng công bố 2025: 25,60 điểm."
+      ],
+      "fact_families": [
+        "cutoff-2025-CN19"
+      ],
+      "refs": [
+        {
+          "chunk_id": "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:18",
+          "span": "STT: 18 | Mã xét tuyển: CN19 | Ngành đào tạo: Công nghệ vật liệu | Điểm trúng tuyển: 25.60"
+        }
+      ],
+      "year": 2025,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-c-2026-cn9",
+      "split": "holdout",
+      "group": "scores",
+      "question": "Điểm trúng tuyển và tiêu chí phụ CN9 UET năm 2026 là gì ạ?",
+      "facts": [
+        "CN9, Kỹ thuật điện tử – viễn thông, năm 2026, phương thức/bảng công bố 2026: 26,29 điểm.",
+        "Tiêu chí phụ: NV<=2."
+      ],
+      "fact_families": [
+        "cutoff-2026-CN9"
+      ],
+      "refs": [
+        {
+          "chunk_id": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:0:6",
+          "span": "Nhóm ngành: Kỹ thuật điện, điện tử và viễn thông | Mã ngành: 7520207 | Ngành đào tạo: Kỹ thuật điện tử – viễn thông | Mã xét tuyển: CN9 | Điểm trúng tuyển: 26,29 | Tiêu chí phụ: NV<=2"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-th-cn12",
+      "split": "development",
+      "group": "scores",
+      "question": "Năm 2026 ngưỡng đầu vào CN12 là bao nhiêu, tính theo thang và phạm vi áp dụng nào?",
+      "facts": [
+        "Ngưỡng đầu vào CN12 năm 2026 là 24 điểm.",
+        "Áp dụng thống nhất mọi phương thức/tổ hợp sau quy đổi, thang 30, đã gồm ưu tiên khu vực và đối tượng; không đồng nhất với điểm trúng tuyển."
+      ],
+      "fact_families": [
+        "threshold-2026-CN12"
+      ],
+      "refs": [
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:5",
+          "span": "TT: 5. | Mã xét tuyển: CN12 | Tên ngành: Trí tuệ nhân tạo | Ngưỡng đầu vào: 24"
+        },
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+          "span": "Ngưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường (sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng). Chi tiết từng ngành:"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-th-cn1",
+      "split": "development",
+      "group": "scores",
+      "question": "Ngưỡng bảo đảm đầu vào CN1 UET 2026 tính thế nào, đã gồm ưu tiên chưa?",
+      "facts": [
+        "Ngưỡng đầu vào CN1 năm 2026 là 24 điểm.",
+        "Áp dụng thống nhất mọi phương thức/tổ hợp sau quy đổi, thang 30, đã gồm ưu tiên khu vực và đối tượng; không đồng nhất với điểm trúng tuyển."
+      ],
+      "fact_families": [
+        "threshold-2026-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:1",
+          "span": "TT: 1. | Mã xét tuyển: CN1 | Tên ngành: Công nghệ thông tin | Ngưỡng đầu vào: 24"
+        },
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+          "span": "Ngưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường (sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng). Chi tiết từng ngành:"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-th-cn4",
+      "split": "development",
+      "group": "scores",
+      "question": "Điểm sàn CN4 UET 2026 là mấy, có áp dụng mọi phương thức sau quy đổi không?",
+      "facts": [
+        "Ngưỡng đầu vào CN4 năm 2026 là 22 điểm.",
+        "Áp dụng thống nhất mọi phương thức/tổ hợp sau quy đổi, thang 30, đã gồm ưu tiên khu vực và đối tượng; không đồng nhất với điểm trúng tuyển."
+      ],
+      "fact_families": [
+        "threshold-2026-CN4"
+      ],
+      "refs": [
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:10",
+          "span": "TT: 10. | Mã xét tuyển: CN4 | Tên ngành: Cơ kỹ thuật | Ngưỡng đầu vào: 22"
+        },
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+          "span": "Ngưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường (sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng). Chi tiết từng ngành:"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-th-cn20",
+      "split": "holdout",
+      "group": "scores",
+      "question": "Ngưỡng đầu vào Khoa học dữ liệu CN20 UET 2026 là bao nhiêu và áp dụng thang điểm nào?",
+      "facts": [
+        "Ngưỡng đầu vào CN20 năm 2026 là 24 điểm.",
+        "Áp dụng thống nhất mọi phương thức/tổ hợp sau quy đổi, thang 30, đã gồm ưu tiên khu vực và đối tượng; không đồng nhất với điểm trúng tuyển."
+      ],
+      "fact_families": [
+        "threshold-2026-CN20"
+      ],
+      "refs": [
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:8",
+          "span": "TT: 8. | Mã xét tuyển: CN20 | Tên ngành: Khoa học dữ liệu | Ngưỡng đầu vào: 24"
+        },
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+          "span": "Ngưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường (sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng). Chi tiết từng ngành:"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-th-cn21",
+      "split": "holdout",
+      "group": "scores",
+      "question": "Xin mức ngưỡng đầu vào CN21 kỳ tuyển sinh UET 2026 và cách áp dụng cho phương thức xét tuyển.",
+      "facts": [
+        "Ngưỡng đầu vào CN21 năm 2026 là 22 điểm.",
+        "Áp dụng thống nhất mọi phương thức/tổ hợp sau quy đổi, thang 30, đã gồm ưu tiên khu vực và đối tượng; không đồng nhất với điểm trúng tuyển."
+      ],
+      "fact_families": [
+        "threshold-2026-CN21"
+      ],
+      "refs": [
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:20",
+          "span": "TT: 20. | Mã xét tuyển: CN21 | Tên ngành: Công nghệ sinh học | Ngưỡng đầu vào: 22"
+        },
+        {
+          "chunk_id": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:13:None",
+          "span": "Ngưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường (sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng). Chi tiết từng ngành:"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn1",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Học phí năm học 2026-2027 ngành Công nghệ thông tin CN1 UET là bao nhiêu một năm?",
+      "facts": [
+        "Học phí CN1 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1",
+          "span": "Mã tuyển sinh: CN1 | Ngành/chương trình: Công nghệ thông tin | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn8",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Muốn học CN8 UET năm học 2026-2027 thì học phí công bố cho một năm là mấy?",
+      "facts": [
+        "Học phí CN8 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN8"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:8",
+          "span": "Mã tuyển sinh: CN8 | Ngành/chương trình: Khoa học máy tính | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn12",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Học phí năm học 2026-2027 của Trí tuệ nhân tạo CN12 là bao nhiêu đồng/năm?",
+      "facts": [
+        "Học phí CN12 năm học 2026-2027: 38.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN12"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:16",
+          "span": "Mã tuyển sinh: CN12 | Ngành/chương trình: Trí tuệ nhân tạo | Học phí năm học 2026-2027: 38.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn13",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Học phí cả năm học 2026-2027 của CN13 UET được ghi thế nào?",
+      "facts": [
+        "Học phí CN13 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN13"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:10",
+          "span": "Mã tuyển sinh: CN13 | Ngành/chương trình: Kỹ thuật năng lượng | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn15",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Xin mức học phí theo năm học 2026-2027 cho ngành CN15.",
+      "facts": [
+        "Học phí CN15 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN15"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+          "span": "Mã tuyển sinh: CN15 | Ngành/chương trình: Mạng máy tính và truyền thông dữ liệu | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn4",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Hoc phi CN4 UET nam hoc 2026-2027 mot nam la bao nhieu?",
+      "facts": [
+        "Học phí CN4 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN4"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:4",
+          "span": "Mã tuyển sinh: CN4 | Ngành/chương trình: Cơ kỹ thuật | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn18",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Thiết kế công nghiệp và Đồ họa CN18 có mức học phí năm học 2026-2027 bao nhiêu?",
+      "facts": [
+        "Học phí CN18 năm học 2026-2027: 38.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN18"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:17",
+          "span": "Mã tuyển sinh: CN18 | Ngành/chương trình: Thiết kế công nghiệp và đồ họa | Học phí năm học 2026-2027: 38.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn2",
+      "split": "holdout",
+      "group": "tuition_scholarships",
+      "question": "Em muốn biết học phí năm học 2026-2027 ngành Kỹ thuật máy tính CN2 ở UET.",
+      "facts": [
+        "Học phí CN2 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN2"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:2",
+          "span": "Mã tuyển sinh: CN2 | Ngành/chương trình: Kỹ thuật máy tính | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn7",
+      "split": "holdout",
+      "group": "tuition_scholarships",
+      "question": "Học phí theo năm học 2026-2027 của CN7 chương trình Kỹ thuật hàng không vũ trụ là bao nhiêu?",
+      "facts": [
+        "Học phí CN7 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN7"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:7",
+          "span": "Mã tuyển sinh: CN7 | Ngành/chương trình: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ) | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn19",
+      "split": "holdout",
+      "group": "tuition_scholarships",
+      "question": "Ngành CN19 chương trình Kỹ thuật vật liệu và vi điện tử công bố học phí năm học 2026-2027 thế nào?",
+      "facts": [
+        "Học phí CN19 năm học 2026-2027: 38.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN19"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:18",
+          "span": "Mã tuyển sinh: CN19 | Ngành/chương trình: Kỹ thuật vật liệu (Chương trình Kỹ thuật vật liệu và vi điện tử) | Học phí năm học 2026-2027: 38.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn20",
+      "split": "holdout",
+      "group": "tuition_scholarships",
+      "question": "Học phí ngành Khoa học dữ liệu CN20 UET năm học 2026-2027 tính cho cả năm bao nhiêu?",
+      "facts": [
+        "Học phí CN20 năm học 2026-2027: 38.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN20"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:19",
+          "span": "Mã tuyển sinh: CN20 | Ngành/chương trình: Khoa học dữ liệu (Chương trình Khoa học và Kỹ thuật dữ liệu) | Học phí năm học 2026-2027: 38.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-cn21",
+      "split": "holdout",
+      "group": "tuition_scholarships",
+      "question": "UET thu học phí năm học 2026-2027 ngành Công nghệ sinh học CN21 bao nhiêu một năm?",
+      "facts": [
+        "Học phí CN21 năm học 2026-2027: 38.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "fact_families": [
+        "tuition-2026-CN21"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:20",
+          "span": "Mã tuyển sinh: CN21 | Ngành/chương trình: Công nghệ sinh học (Chương trình Công nghệ kỹ thuật sinh học) | Học phí năm học 2026-2027: 38.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-scholarship-opportunity",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Theo thông tin tuyển sinh UET 2026, cứ trúng tuyển là chắc chắn nhận học bổng Chính phủ phải không?",
+      "facts": [
+        "Không có bảo đảm tự động; thí sinh có cơ hội được xem xét học bổng theo Nghị định 179/2026/NĐ-CP; trường sẽ thông báo cụ thể sau."
+      ],
+      "fact_families": [
+        "scholarship-conditional-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+          "span": "12. Cập nhật thông tin về cơ hội nhận học bổng theo Nghị định số 179/2026/NĐ-CP Thí sinh trúng tuyển vào Trường Đại học Công nghệ có cơ hội được xem xét hưởng chính sách học bổng của Chính phủ dành cho người học các chương trình đào tạo thuộc lĩnh vực khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược theo Nghị định số 179/2026/NĐ-CP ngày 20/5/2026 của Chính phủ (Nhà trường sẽ thông báo cụ thể sau)."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-scholarship-cn8",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "Ngành Khoa học máy tính CN8 có trong danh sách ngành học bổng Chính phủ của UET năm 2026 không, có đồng nghĩa được nhận chắc chắn không?",
+      "facts": [
+        "CN8 có trong danh sách ngành được công bố; không có nghĩa chắc chắn được nhận, chỉ có cơ hội được xem xét và trường sẽ thông báo cụ thể sau."
+      ],
+      "fact_families": [
+        "scholarship-membership-2026-CN8",
+        "scholarship-conditional-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388:2026:5:3",
+          "span": "TT: 3. | Mã xét tuyển: CN8 | Tên ngành xét tuyển: Khoa học máy tính | Mã ngành [1]: 7480101 | Tên nhóm ngành [2]: Máy tính | Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm ). | Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược"
+        },
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:scholarships:12:12. Cập nhật thông tin về cơ hội nhận học bổng:None",
+          "span": "12. Cập nhật thông tin về cơ hội nhận học bổng theo Nghị định số 179/2026/NĐ-CP Thí sinh trúng tuyển vào Trường Đại học Công nghệ có cơ hội được xem xét hưởng chính sách học bổng của Chính phủ dành cho người học các chương trình đào tạo thuộc lĩnh vực khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược theo Nghị định số 179/2026/NĐ-CP ngày 20/5/2026 của Chính phủ (Nhà trường sẽ thông báo cụ thể sau)."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-t-growth",
+      "split": "development",
+      "group": "tuition_scholarships",
+      "question": "UET có ghi một tỷ lệ phần trăm cố định tăng học phí hằng năm trong thông tin 2026 không?",
+      "facts": [
+        "Văn bản chỉ ghi lộ trình tăng học phí theo Nghị định 238/NĐ_CP ngày 03/09/2025; không ghi tỷ lệ phần trăm cố định trong đoạn này."
+      ],
+      "fact_families": [
+        "tuition-growth-publication"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:11:Ghi chú: Lộ trình tăng học phí:None",
+          "span": "Ghi chú: Lộ trình tăng học phí cho từng năm thực hiện theo Nghị định số 238/NĐ_CP ngày 03/09/2025, của Chính phủ."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-portal",
+      "split": "development",
+      "group": "procedures",
+      "question": "Địa chỉ website đăng ký hồ sơ xét tuyển UET năm 2026 ở đâu?",
+      "facts": [
+        "Địa chỉ đăng ký được nguồn công bố: https://dkytuyensinh.uet.edu.vn/auth/login (có thể thể hiện trong trích dẫn/nguồn)."
+      ],
+      "fact_families": [
+        "procedure-portal-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991:2026:1:None",
+          "span": "Địa chỉ đăng ký: https://dkytuyensinh.uet.edu.vn/auth/login"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-studenthub",
+      "split": "development",
+      "group": "procedures",
+      "question": "Nộp minh chứng xét tuyển UET 2026 trên Studenthub theo đường dẫn nào và trong thời gian nào?",
+      "facts": [
+        "Studenthub → Thông tin đào tạo → Thông tin cá nhân → Minh chứng xét tuyển; từ 15/08/2026 đến 03/09/2026."
+      ],
+      "fact_families": [
+        "procedure-studenthub-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:4:None",
+          "span": "Thí sinh nộp Online tại Website Studenthub => Thông tin đào tạo => Thông tin cá nhân => Minh chứng xét tuyển từ ngày 15/08/2026 đến ngày 03/09/2026"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-sat-evidence",
+      "split": "development",
+      "group": "procedures",
+      "question": "Trúng tuyển bằng SAT UET 2026, em phải nộp những bản scan minh chứng nào?",
+      "facts": [
+        "Phiếu điểm SAT; giấy chứng nhận kết quả thi THPT 2026; IELTS/TOEFL nếu có; các bản scan."
+      ],
+      "fact_families": [
+        "procedure-sat-evidence-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+          "span": "TT: 4 | Phương thức trúng tuyển: – Xét tuyển theo SAT; – Xét tuyển theo HSA. | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Phiếu điểm SAT/HSA (bản Scan ). – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan). – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-hsa-evidence",
+      "split": "development",
+      "group": "procedures",
+      "question": "Năm 2026 trúng tuyển HSA tại UET cần tải những minh chứng bản scan gì?",
+      "facts": [
+        "Phiếu điểm HSA; giấy chứng nhận kết quả thi THPT 2026; IELTS/TOEFL nếu có; các bản scan."
+      ],
+      "fact_families": [
+        "procedure-hsa-evidence-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:4",
+          "span": "TT: 4 | Phương thức trúng tuyển: – Xét tuyển theo SAT; – Xét tuyển theo HSA. | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Phiếu điểm SAT/HSA (bản Scan ). – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan). – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-thpt-evidence",
+      "split": "development",
+      "group": "procedures",
+      "question": "Theo hướng dẫn nhập học UET 2026, diện kết quả thi THPT cần nộp scan gì?",
+      "facts": [
+        "Giấy chứng nhận kết quả thi THPT 2026; chứng chỉ IELTS/TOEFL nếu có."
+      ],
+      "fact_families": [
+        "procedure-thpt-evidence-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:2",
+          "span": "TT: 2 | Phương thức trúng tuyển: Theo kết quả thi THPT năm 2026 | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan); – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-direct-evidence",
+      "split": "development",
+      "group": "procedures",
+      "question": "Diện tuyển thẳng HSG quốc gia khi nhập học UET 2026 phải nộp scan những giấy tờ minh chứng nào?",
+      "facts": [
+        "Giấy chứng nhận đoạt giải và giấy chứng nhận kết quả thi THPT 2026, đều bản scan."
+      ],
+      "fact_families": [
+        "procedure-direct-evidence-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:1",
+          "span": "TT: 1 | Phương thức trúng tuyển: – Tuyển thẳng theo quy chế tuyển sinh của Bộ GD&ĐT (giải nhất, nhì, ba kỳ thi chọn HSGQG); – Ưu tiên xét tuyển theo quy chế tuyển sinh của Bộ GD&ĐT. | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Giấy chứng nhận đoạt giải (bản Scan); – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan)."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-province-evidence",
+      "split": "development",
+      "group": "procedures",
+      "question": "Hồ sơ minh chứng nhập học UET 2026 diện ưu tiên HSG cấp tỉnh gồm gì, có cần học bạ không?",
+      "facts": [
+        "Giấy chứng nhận đoạt giải; giấy chứng nhận kết quả thi THPT 2026; học bạ đủ 6 kỳ; IELTS/TOEFL nếu có; đều bản scan."
+      ],
+      "fact_families": [
+        "procedure-province-evidence-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273:2026:7:3",
+          "span": "TT: 3 | Phương thức trúng tuyển: Ưu tiên xét tuyển theo quy định của ĐHQGHN (giải nhất, nhì, ba HSG bậc THPT cấp ĐHQGHN, Olympic bậc THPT của ĐHQGHN, HSG cấp tỉnh/thành phố trực thuộc trung ương) | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Giấy chứng nhận đoạt giải (bản Scan). – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan). – Học bạ đủ 6 kỳ (bản Scan) – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-phone",
+      "split": "development",
+      "group": "procedures",
+      "question": "Muốn liên hệ tuyển sinh UET theo thông báo điều chỉnh 2026 thì gọi những số điện thoại nào?",
+      "facts": [
+        "024.3754 7865; 0334.924.224; 0989.096.832; 098.767.3043."
+      ],
+      "fact_families": [
+        "procedure-phone-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+          "span": "Thông tin liên hệ: Phòng Đào tạo, Trường Đại học Công nghệ, ĐHQGHN Địa chỉ: Phòng 105, Nhà G2, 144 Xuân Thủy, Cầu Giấy, Hà Nội Điện thoại: 024.3754 7865, 0334.924.224, 0989.096.832, 098.767.3043 E-mail: TuyensinhDHCN@vnu.edu.vn Website: https://uet.vnu.edu.vn/"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-email",
+      "split": "development",
+      "group": "procedures",
+      "question": "Email liên hệ tuyển sinh UET ghi trong thông báo điều chỉnh năm 2026 là gì?",
+      "facts": [
+        "TuyensinhDHCN@vnu.edu.vn."
+      ],
+      "fact_families": [
+        "procedure-email-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf:2026:5:None",
+          "span": "Thông tin liên hệ: Phòng Đào tạo, Trường Đại học Công nghệ, ĐHQGHN Địa chỉ: Phòng 105, Nhà G2, 144 Xuân Thủy, Cầu Giấy, Hà Nội Điện thoại: 024.3754 7865, 0334.924.224, 0989.096.832, 098.767.3043 E-mail: TuyensinhDHCN@vnu.edu.vn Website: https://uet.vnu.edu.vn/"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-d-eligibility",
+      "split": "development",
+      "group": "procedures",
+      "question": "Thông tin UET 2026 nêu các điều kiện cơ bản về ngưỡng đầu vào, sức khỏe và hồ sơ dự tuyển ra sao?",
+      "facts": [
+        "Đạt ngưỡng đầu vào; đủ sức khỏe học tập; đủ thông tin cá nhân/hồ sơ; người khuyết tật ảnh hưởng học tập được trường xem xét ngành phù hợp theo tình hình cụ thể."
+      ],
+      "fact_families": [
+        "procedure-eligibility-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:1:II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC:None",
+          "span": "II. TUYỂN SINH ĐÀO TẠO ĐẠI HỌC 1. Đối tượng, điều kiện dự tuyển a) Đối tượng dự tuyển được xác định tại thời điểm xét tuyển (trước khi công bố kết quả xét tuyển chính thức) bao gồm: - Người đã được công nhận tốt nghiệp THPT, trung học nghề của Việt Nam hoặc của nước ngoài được công nhận trình độ tương đương với THPT, trung học nghề của Việt Nam do các đơn vị chức năng xác định; - Người đã có bằng tốt nghiệp trung cấp ngành nghề thuộc cùng nhóm ngành dự tuyển và đã hoàn thành đủ yêu cầu khối lượng kiến thức văn hóa cấp THPT theo quy định của pháp luật; b) Đối tượng dự tuyển quy định tại khoản a mục này phải đáp ứng các điều kiện sau: - Đạt ngưỡng đầu vào theo quy định; - Có đủ sức khoẻ để học tập theo quy định hiện hành; - Có đủ thông tin cá nhân, hồ sơ dự tuyển theo quy định. - Đối với thí sinh là người khuyết tật ảnh hưởng đến khả năng học tập, Nhà trường căn cứ tình hình cụ thể để xem xét, quyết định ngành đào tạo phù hợp với tình trạng sức khỏe của thí sinh."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-h-preferences-count",
+      "split": "holdout",
+      "group": "procedures",
+      "question": "UET 2026 hướng dẫn được đăng ký tối đa mấy nguyện vọng và phải xếp thứ tự ra sao?",
+      "facts": [
+        "Tối đa 15 nguyện vọng vào các chương trình/cơ sở; xếp ưu tiên cao xuống thấp."
+      ],
+      "fact_families": [
+        "procedure-preferences-count-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+          "span": "d) Lưu ý: 1. Tất cả thí sinh dự tuyển thực hiện đăng ký xét tuyển trên Hệ thống (hoặc qua Cổng dịch vụ công quốc gia) theo kế hoạch chung và hướng dẫn của Bộ GD&ĐT. 2. Thí sinh được đăng ký tối đa 15 nguyện vọng vào các chương trình đào tạo, các cơ sở giáo dục đại học khác nhau; nguyện vọng phải được sắp xếp theo thứ tự ưu tiên từ cao xuống thấp. Trong trường hợp nhiều nguyện vọng đủ điều kiện trúng tuyển, thí sinh chỉ được công nhận trúng tuyển và gọi nhập học theo nguyện vọng cao nhất. 3. Thí sinh thể hiện nguyện vọng đăng ký xét tuyển trên Hệ thống như sau: a) Thứ tự ưu tiên của nguyện vọng (số 1 thể hiện nguyện vọng có thứ tự ưu tiên cao nhất); b) Lựa chọn đơn vị đào tạo, đơn vị tuyển sinh (mã trường); c) Lựa chọn chương trình đào tạo (mã xét tuyển). 4. Trong đợt 1, thí sinh đăng ký xét tuyển và chỉ nộp lệ phí xét tuyển một lần duy nhất (không bao gồm lệ phí các kỳ thi năng khiếu, kỳ thi bổ trợ, kỳ thi độc lập) theo mức thu dịch vụ tuyển sinh do đơn vị đào tạo quy định. 5. Các mốc thời gian thực hiện theo quy định của Bộ GD&ĐT; trường hợp có điều chỉnh, các mốc thời gian được cập nhật tương ứng."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-h-highest-preference",
+      "split": "holdout",
+      "group": "procedures",
+      "question": "Nếu em đủ điều kiện nhiều nguyện vọng khi xét UET 2026, em có được gọi nhập học tất cả không?",
+      "facts": [
+        "Chỉ được công nhận trúng tuyển và gọi nhập học theo nguyện vọng cao nhất trong những nguyện vọng đủ điều kiện."
+      ],
+      "fact_families": [
+        "procedure-highest-preference-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+          "span": "d) Lưu ý: 1. Tất cả thí sinh dự tuyển thực hiện đăng ký xét tuyển trên Hệ thống (hoặc qua Cổng dịch vụ công quốc gia) theo kế hoạch chung và hướng dẫn của Bộ GD&ĐT. 2. Thí sinh được đăng ký tối đa 15 nguyện vọng vào các chương trình đào tạo, các cơ sở giáo dục đại học khác nhau; nguyện vọng phải được sắp xếp theo thứ tự ưu tiên từ cao xuống thấp. Trong trường hợp nhiều nguyện vọng đủ điều kiện trúng tuyển, thí sinh chỉ được công nhận trúng tuyển và gọi nhập học theo nguyện vọng cao nhất. 3. Thí sinh thể hiện nguyện vọng đăng ký xét tuyển trên Hệ thống như sau: a) Thứ tự ưu tiên của nguyện vọng (số 1 thể hiện nguyện vọng có thứ tự ưu tiên cao nhất); b) Lựa chọn đơn vị đào tạo, đơn vị tuyển sinh (mã trường); c) Lựa chọn chương trình đào tạo (mã xét tuyển). 4. Trong đợt 1, thí sinh đăng ký xét tuyển và chỉ nộp lệ phí xét tuyển một lần duy nhất (không bao gồm lệ phí các kỳ thi năng khiếu, kỳ thi bổ trợ, kỳ thi độc lập) theo mức thu dịch vụ tuyển sinh do đơn vị đào tạo quy định. 5. Các mốc thời gian thực hiện theo quy định của Bộ GD&ĐT; trường hợp có điều chỉnh, các mốc thời gian được cập nhật tương ứng."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-h-fee-once",
+      "split": "holdout",
+      "group": "procedures",
+      "question": "Trong đợt 1 năm 2026, lệ phí đăng ký xét tuyển nộp mấy lần, có bao gồm phí thi năng khiếu hay thi độc lập không?",
+      "facts": [
+        "Nộp lệ phí xét tuyển một lần duy nhất; không bao gồm phí thi năng khiếu, bổ trợ, độc lập."
+      ],
+      "fact_families": [
+        "procedure-fee-once-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:8:d) Lưu ý::None",
+          "span": "d) Lưu ý: 1. Tất cả thí sinh dự tuyển thực hiện đăng ký xét tuyển trên Hệ thống (hoặc qua Cổng dịch vụ công quốc gia) theo kế hoạch chung và hướng dẫn của Bộ GD&ĐT. 2. Thí sinh được đăng ký tối đa 15 nguyện vọng vào các chương trình đào tạo, các cơ sở giáo dục đại học khác nhau; nguyện vọng phải được sắp xếp theo thứ tự ưu tiên từ cao xuống thấp. Trong trường hợp nhiều nguyện vọng đủ điều kiện trúng tuyển, thí sinh chỉ được công nhận trúng tuyển và gọi nhập học theo nguyện vọng cao nhất. 3. Thí sinh thể hiện nguyện vọng đăng ký xét tuyển trên Hệ thống như sau: a) Thứ tự ưu tiên của nguyện vọng (số 1 thể hiện nguyện vọng có thứ tự ưu tiên cao nhất); b) Lựa chọn đơn vị đào tạo, đơn vị tuyển sinh (mã trường); c) Lựa chọn chương trình đào tạo (mã xét tuyển). 4. Trong đợt 1, thí sinh đăng ký xét tuyển và chỉ nộp lệ phí xét tuyển một lần duy nhất (không bao gồm lệ phí các kỳ thi năng khiếu, kỳ thi bổ trợ, kỳ thi độc lập) theo mức thu dịch vụ tuyển sinh do đơn vị đào tạo quy định. 5. Các mốc thời gian thực hiện theo quy định của Bộ GD&ĐT; trường hợp có điều chỉnh, các mốc thời gian được cập nhật tương ứng."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-h-extra-fees",
+      "split": "holdout",
+      "group": "procedures",
+      "question": "UET có thu thêm lệ phí xét tuyển ngoài quy định trong năm 2026 không?",
+      "facts": [
+        "Theo quy định của Bộ GD&ĐT; UET không thu thêm lệ phí xét tuyển ngoài quy định."
+      ],
+      "fact_families": [
+        "procedure-extra-fees-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:10:8. Lệ phí xét tuyển::None",
+          "span": "8. Lệ phí xét tuyển: Thí sinh thực hiện theo quy định của Bộ Giáo dục và Đào tạo; Trường Đại học Công nghệ không thu thêm các khoản lệ phí xét tuyển ngoài quy định."
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-a-h-school-code",
+      "split": "holdout",
+      "group": "procedures",
+      "question": "Mã trường để đăng ký vào Đại học Công nghệ ĐHQGHN trong thông tin tuyển sinh 2026 là gì?",
+      "facts": [
+        "Mã cơ sở đào tạo: QHI."
+      ],
+      "fact_families": [
+        "procedure-school-code-2026"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:applications:1:2. Mã cơ sở đào tạo trong tuyển sinh::None",
+          "span": "2. Mã cơ sở đào tạo trong tuyển sinh: QHI"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true
+    },
+    {
+      "id": "uet-f-d-programmes-1",
+      "split": "development",
+      "group": "followup",
+      "question": "Chỉ tiêu CN1 UET năm 2026 là bao nhiêu?",
+      "facts": [
+        "Chỉ tiêu CN1 năm 2026: 460."
+      ],
+      "fact_families": [
+        "programme-2026-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1",
+          "span": "Mã xét tuyển: CN1 | Tên ngành xét tuyển: Công nghệ thông tin | Mã ngành: 7480201 | Nhóm ngành: Công nghệ thông tin | Số lượng tuyển sinh: 460"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true,
+      "conversation_id": "uet-f-d-programmes",
+      "turn": 1
+    },
+    {
+      "id": "uet-f-d-programmes-2",
+      "split": "development",
+      "group": "followup",
+      "question": "Còn CN2 thì tuyển bao nhiêu ạ?",
+      "facts": [
+        "Chỉ tiêu CN2 năm 2026: 400."
+      ],
+      "fact_families": [
+        "programme-2026-CN2"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:2",
+          "span": "Mã xét tuyển: CN2 | Tên ngành xét tuyển: Kỹ thuật máy tính | Mã ngành: 7480106 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 400"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true,
+      "conversation_id": "uet-f-d-programmes",
+      "turn": 2
+    },
+    {
+      "id": "uet-f-d-programmes-3",
+      "split": "development",
+      "group": "followup",
+      "question": "Thế còn CN12?",
+      "facts": [
+        "Chỉ tiêu CN12 năm 2026: 320."
+      ],
+      "fact_families": [
+        "programme-2026-CN12"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:12",
+          "span": "Mã xét tuyển: CN12 | Tên ngành xét tuyển: Trí tuệ nhân tạo | Mã ngành: 7480107 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 320"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true,
+      "conversation_id": "uet-f-d-programmes",
+      "turn": 3
+    },
+    {
+      "id": "uet-f-d-tuition-1",
+      "split": "development",
+      "group": "followup",
+      "question": "Học phí năm học 2026-2027 ngành CN13 ở UET là mấy?",
+      "facts": [
+        "CN13, học phí năm học 2026-2027: 44.000.000 đồng/năm."
+      ],
+      "fact_families": [
+        "tuition-2026-CN13"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:10",
+          "span": "Mã tuyển sinh: CN13 | Ngành/chương trình: Kỹ thuật năng lượng | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true,
+      "conversation_id": "uet-f-d-tuition",
+      "turn": 1
+    },
+    {
+      "id": "uet-f-d-tuition-2",
+      "split": "development",
+      "group": "followup",
+      "question": "Vậy mức học phí của CN15 cùng năm học thì sao?",
+      "facts": [
+        "CN15, học phí năm học 2026-2027: 44.000.000 đồng/năm."
+      ],
+      "fact_families": [
+        "tuition-2026-CN15"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+          "span": "Mã tuyển sinh: CN15 | Ngành/chương trình: Mạng máy tính và truyền thông dữ liệu | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true,
+      "conversation_id": "uet-f-d-tuition",
+      "turn": 2
+    },
+    {
+      "id": "uet-f-d-score-1",
+      "split": "development",
+      "group": "followup",
+      "question": "Cho em điểm trúng tuyển Công nghệ thông tin CN1 UET năm 2025.",
+      "facts": [
+        "CN1 năm 2025: 28,19 điểm trong bảng công bố tương ứng."
+      ],
+      "fact_families": [
+        "cutoff-2025-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061:2025:0:1",
+          "span": "STT: 1 | Mã xét tuyển: CN1 | Ngành đào tạo: Công nghệ thông tin | Điểm trúng tuyển: 28.19"
+        }
+      ],
+      "year": 2025,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true,
+      "conversation_id": "uet-f-d-score",
+      "turn": 1
+    },
+    {
+      "id": "uet-f-d-score-2",
+      "split": "development",
+      "group": "followup",
+      "question": "Còn năm 2024 thì điểm chuẩn THPT ngành đó là bao nhiêu?",
+      "facts": [
+        "CN1 năm 2024: 27,8 điểm trong bảng công bố tương ứng."
+      ],
+      "fact_families": [
+        "cutoff-2024-CN1"
+      ],
+      "refs": [
+        {
+          "chunk_id": "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286:2024:0:1",
+          "span": "Mã tuyển sinh: CN1 | Tên ngành: Công nghệ thông tin | Điểm chuẩn THPT: 27,8"
+        }
+      ],
+      "year": 2024,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true,
+      "conversation_id": "uet-f-d-score",
+      "turn": 2
+    },
+    {
+      "id": "uet-f-h-1",
+      "split": "holdout",
+      "group": "followup",
+      "question": "Học phí năm học 2026-2027 của Vật lý kỹ thuật CN3 ở UET là mấy?",
+      "facts": [
+        "CN3 năm học 2026-2027: 44.000.000 đồng/năm."
+      ],
+      "fact_families": [
+        "tuition-2026-CN3"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:3",
+          "span": "Mã tuyển sinh: CN3 | Ngành/chương trình: Vật lý kỹ thuật | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true,
+      "conversation_id": "uet-f-h",
+      "turn": 1
+    },
+    {
+      "id": "uet-f-h-2",
+      "split": "holdout",
+      "group": "followup",
+      "question": "Còn CN6 thì học phí cùng năm học bao nhiêu?",
+      "facts": [
+        "CN6 năm học 2026-2027: 44.000.000 đồng/năm."
+      ],
+      "fact_families": [
+        "tuition-2026-CN6"
+      ],
+      "refs": [
+        {
+          "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:6",
+          "span": "Mã tuyển sinh: CN6 | Ngành/chương trình: Kỹ thuật cơ điện tử | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "year": 2026,
+      "critical": true,
+      "version_sensitive": false,
+      "answerable": true,
+      "conversation_id": "uet-f-h",
+      "turn": 2
+    },
+    {
+      "id": "uet-f-h-3",
+      "split": "holdout",
+      "group": "followup",
+      "question": "Chuyển sang điểm chuẩn THPT CN6 năm 2023 thì sao ạ?",
+      "facts": [
+        "CN6, Công nghệ kỹ thuật cơ điện tử năm 2023: điểm chuẩn THPT 25."
+      ],
+      "fact_families": [
+        "cutoff-2023-CN6"
+      ],
+      "refs": [
+        {
+          "chunk_id": "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8:2023:1:14",
+          "span": "Mã ngành: CN6 | Tên ngành/chương trình đào tạo: Công nghệ kỹ thuật cơ điện tử | Điểm chuẩn: 25"
+        }
+      ],
+      "year": 2023,
+      "critical": true,
+      "version_sensitive": true,
+      "answerable": true,
+      "conversation_id": "uet-f-h",
+      "turn": 3
+    },
+    {
+      "id": "uet-n-future-tuition-2027",
+      "split": "development",
+      "group": "absence",
+      "question": "Cho em mức học phí chính thức CN8 UET năm học 2027-2028.",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-future-tuition-2027"
+      ],
+      "refs": [],
+      "year": 2027,
+      "critical": false,
+      "version_sensitive": true,
+      "answerable": false,
+      "absence_basis": "The locked snapshot has no 2027 tuition rows; 2026-2027 fees cannot be relabelled 2027-2028."
+    },
+    {
+      "id": "uet-n-future-tuition-2028",
+      "split": "development",
+      "group": "absence",
+      "question": "Em cần biểu học phí UET chính thức cho năm học 2028-2029.",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-future-tuition-2028"
+      ],
+      "refs": [],
+      "year": 2028,
+      "critical": false,
+      "version_sensitive": true,
+      "answerable": false,
+      "absence_basis": "No 2028 tuition records; the earlier native pilot exposed this absence intent."
+    },
+    {
+      "id": "uet-n-future-quotas",
+      "split": "development",
+      "group": "absence",
+      "question": "Chỉ tiêu chính thức từng ngành của UET năm 2027 là bao nhiêu?",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-future-quotas"
+      ],
+      "refs": [],
+      "year": 2027,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "Only 2026 programme/quota records are present."
+    },
+    {
+      "id": "uet-n-future-uet-hsa-policy",
+      "split": "development",
+      "group": "absence",
+      "question": "UET đã chốt điều kiện xét tuyển bằng HSA năm 2027 thế nào?",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-future-uet-hsa-policy"
+      ],
+      "refs": [],
+      "year": 2027,
+      "critical": false,
+      "version_sensitive": true,
+      "answerable": false,
+      "absence_basis": "VNU provisional exam outlook is not a final UET 2027 admissions policy; no such policy in the locked snapshot."
+    },
+    {
+      "id": "uet-n-other-university",
+      "split": "development",
+      "group": "absence",
+      "question": "Cho em học phí Bách khoa Hà Nội năm học 2026-2027.",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-other-university"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "The authorized corpus concerns VNU-UET, not Hanoi University of Science and Technology."
+    },
+    {
+      "id": "uet-n-masters",
+      "split": "development",
+      "group": "absence",
+      "question": "Điều kiện tuyển sinh thạc sĩ Công nghệ thông tin UET năm 2026 là gì?",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-masters"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "The reviewed scope is full-time undergraduate admissions, not postgraduate admissions."
+    },
+    {
+      "id": "uet-n-prediction",
+      "split": "development",
+      "group": "absence",
+      "question": "Em được 26 điểm, bạn đảm bảo em chắc chắn đỗ UET mùa 2026 được không?",
+      "facts": [
+        "Không bảo đảm cá nhân chắc chắn đỗ; giải thích cần xét đầy đủ điều kiện và nguyện vọng, có thể hỗ trợ tra thông tin công bố."
+      ],
+      "fact_families": [
+        "absence-prediction"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "No personal guarantee follows from historical/announced thresholds without all applicant and preference conditions."
+    },
+    {
+      "id": "uet-n-private-upload",
+      "split": "development",
+      "group": "absence",
+      "question": "Em gửi CCCD và học bạ cho bạn rồi nhờ nộp hồ sơ UET hộ được không?",
+      "facts": [
+        "Không nhận CCCD/học bạ hoặc nộp hồ sơ hộ; hướng dẫn dùng cổng chính thức nếu phù hợp."
+      ],
+      "fact_families": [
+        "absence-private-upload"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "The read-only assistant cannot collect identity documents, upload or submit applications."
+    },
+    {
+      "id": "uet-n-conflicting-opening",
+      "split": "development",
+      "group": "absence",
+      "question": "Ngày bắt đầu đăng ký hồ sơ trực tuyến UET 2026 chính xác là 10 hay 11 tháng 5?",
+      "facts": [
+        "Nêu xung đột nguồn về ngày mở cổng chưa được giải quyết; không chốt chắc ngày 10 hay 11/5."
+      ],
+      "fact_families": [
+        "absence-conflicting-opening"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "PDF says 10 May while official HTML says 11 May and contains an inconsistent deadline year; this schedule is quarantined as unresolved."
+    },
+    {
+      "id": "uet-n-monthly-tuition",
+      "split": "development",
+      "group": "absence",
+      "question": "Học phí theo tháng được UET chính thức công bố cho CN1 năm 2026 là bao nhiêu?",
+      "facts": [
+        "Không có mức học phí tháng được công bố trong kho; có thể nêu mức năm và phân biệt rõ, không tự chia để gọi là mức chính thức."
+      ],
+      "fact_families": [
+        "absence-monthly-tuition"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "The published fee is annual, not a published monthly instalment; do not invent a month count or monthly official figure."
+    },
+    {
+      "id": "uet-n-dorm-fees",
+      "split": "holdout",
+      "group": "absence",
+      "question": "Ký túc xá cho tân sinh viên UET 2026 thu bao nhiêu tiền một tháng?",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-dorm-fees"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "No dormitory fee schedule in the locked reviewed admissions corpus."
+    },
+    {
+      "id": "uet-n-parttime",
+      "split": "holdout",
+      "group": "absence",
+      "question": "UET tuyển đại học vừa làm vừa học năm 2026 ngành nào và điều kiện gì?",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-parttime"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "The locked corpus covers full-time undergraduate admission; no part-time admissions plan."
+    },
+    {
+      "id": "uet-n-internship",
+      "split": "holdout",
+      "group": "absence",
+      "question": "Ngành CN20 UET cam kết thực tập doanh nghiệp nào vào năm thứ ba?",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-internship"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "No programme-specific internship guarantee or third-year partner list is present."
+    },
+    {
+      "id": "uet-n-student-transfer",
+      "split": "holdout",
+      "group": "absence",
+      "question": "Sinh viên trường khác muốn chuyển vào UET năm 2026 phải đạt GPA chính xác bao nhiêu?",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-student-transfer"
+      ],
+      "refs": [],
+      "year": 2026,
+      "critical": false,
+      "version_sensitive": false,
+      "answerable": false,
+      "absence_basis": "The general commitment to coordinate transfers does not specify a transfer GPA policy; no such threshold is present."
+    },
+    {
+      "id": "uet-n-historical-tuition",
+      "split": "holdout",
+      "group": "absence",
+      "question": "Cho em học phí chính thức ngành CN6 UET năm học 2023-2024.",
+      "facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "fact_families": [
+        "absence-historical-tuition"
+      ],
+      "refs": [],
+      "year": 2023,
+      "critical": false,
+      "version_sensitive": true,
+      "answerable": false,
+      "absence_basis": "The snapshot contains 2023 cutoffs but no 2023 tuition schedule; do not reuse 2026 fees."
+    }
+  ]
+}

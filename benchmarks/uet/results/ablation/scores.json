@@ -1,0 +1,4074 @@
+{
+  "kind": "uet_development_retrieval_ablation_scores",
+  "provider_requests": 0,
+  "holdout_queries_executed": 0,
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "turns": 80,
+  "inputs_sha256": {
+    "raw-rankings.json": "438cb469595de5179177aba8babf72b7baa08e6bc87b6793efdd4fb00f908c82",
+    "qrels.json": "7d758768a7e2a3d0935414b260f59058838065e0338904d34b2166441bbd0b7f"
+  },
+  "modes": {
+    "bm25": {
+      "answerable_turns": 70,
+      "strict_recall_at_k": {
+        "1": {
+          "passed": 55,
+          "total": 70
+        },
+        "5": {
+          "passed": 62,
+          "total": 70
+        },
+        "10": {
+          "passed": 64,
+          "total": 70
+        }
+      },
+      "mrr_at_10": 0.8933673469387755,
+      "ndcg_at_5": 0.87164858862836,
+      "packed_complete": null,
+      "timing": {
+        "observed": 80,
+        "p50_seconds": 0.0017198999994434416,
+        "p95_seconds": 0.0027723000002879417,
+        "maximum_seconds": 0.0039716000010230346
+      },
+      "groups": {
+        "followup": {
+          "recall_at_5_passed": 6,
+          "total": 7
+        },
+        "methods": {
+          "recall_at_5_passed": 15,
+          "total": 17
+        },
+        "procedures": {
+          "recall_at_5_passed": 9,
+          "total": 10
+        },
+        "programmes": {
+          "recall_at_5_passed": 12,
+          "total": 13
+        },
+        "scores": {
+          "recall_at_5_passed": 10,
+          "total": 13
+        },
+        "tuition_scholarships": {
+          "recall_at_5_passed": 10,
+          "total": 10
+        }
+      },
+      "results": [
+        {
+          "id": "uet-p-cn1",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn2",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn4",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn5",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.14285714285714285,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn7",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.3333333333333333,
+          "ndcg_at_5": 0.5,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn8",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn10",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn11",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn12",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn13",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.25,
+          "ndcg_at_5": 0.4306765580733931,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn14",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn15",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn18",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-overview",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6576630675781056,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-hsa-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-sat-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a00",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a01",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a02",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-x06",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-four-skills",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-online",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-60",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-65",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.850834274847108,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-toefl102",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-70",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-85",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-application",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-preselection",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2020-cn2",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2021-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2022-cn8",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2023-cn12",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2026-cn8",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2025-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2024-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2022-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2024-cn5",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2025-cn10",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn12",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn4",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.14285714285714285,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn1",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn8",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn12",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn13",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn15",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn4",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn18",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-scholarship-opportunity",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-scholarship-cn8",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.8613098738256916,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-growth",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-portal",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-studenthub",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-sat-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-hsa-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-thpt-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-direct-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-province-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-phone",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-email",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-eligibility",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.5958337834156117,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-3",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.16666666666666666,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-tuition-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-tuition-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-score-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-score-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-n-future-tuition-2027",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-tuition-2028",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-quotas",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-uet-hsa-policy",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-other-university",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-masters",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-prediction",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-private-upload",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-conflicting-opening",
+          "answerable": false,
+          "retrieved_records": 5
+        },
+        {
+          "id": "uet-n-monthly-tuition",
+          "answerable": false,
+          "retrieved_records": 1
+        }
+      ]
+    },
+    "dense": {
+      "answerable_turns": 70,
+      "strict_recall_at_k": {
+        "1": {
+          "passed": 55,
+          "total": 70
+        },
+        "5": {
+          "passed": 61,
+          "total": 70
+        },
+        "10": {
+          "passed": 63,
+          "total": 70
+        }
+      },
+      "mrr_at_10": 0.9216666666666666,
+      "ndcg_at_5": 0.8842890826748504,
+      "packed_complete": null,
+      "timing": {
+        "observed": 80,
+        "p50_seconds": 0.3707497000013973,
+        "p95_seconds": 0.5008503999997629,
+        "maximum_seconds": 24.333014100000582
+      },
+      "groups": {
+        "followup": {
+          "recall_at_5_passed": 7,
+          "total": 7
+        },
+        "methods": {
+          "recall_at_5_passed": 14,
+          "total": 17
+        },
+        "procedures": {
+          "recall_at_5_passed": 9,
+          "total": 10
+        },
+        "programmes": {
+          "recall_at_5_passed": 12,
+          "total": 13
+        },
+        "scores": {
+          "recall_at_5_passed": 10,
+          "total": 13
+        },
+        "tuition_scholarships": {
+          "recall_at_5_passed": 9,
+          "total": 10
+        }
+      },
+      "results": [
+        {
+          "id": "uet-p-cn1",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn2",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn4",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn5",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn7",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn8",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn10",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn11",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.16666666666666666,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn12",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn13",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn14",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn15",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn18",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-overview",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.7959761332981399,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-hsa-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-sat-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a00",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a01",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a02",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-x06",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-four-skills",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-online",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-60",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.7521866188906461,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-65",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.850834274847108,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-toefl102",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-70",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-85",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-application",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-preselection",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.1,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2020-cn2",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2021-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2022-cn8",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2023-cn12",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2026-cn8",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2025-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2024-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2022-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2024-cn5",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2025-cn10",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn12",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn4",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn1",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn8",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn12",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn13",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn15",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn4",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn18",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-scholarship-opportunity",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-scholarship-cn8",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6326497549195461,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-growth",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-portal",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-studenthub",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-sat-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-hsa-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.9903929125301808,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-thpt-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-direct-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.7503846658256149,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-province-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-phone",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-email",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-eligibility",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.5958337834156117,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.25,
+          "ndcg_at_5": 0.4306765580733931,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-3",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-tuition-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-tuition-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-score-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-score-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-n-future-tuition-2027",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-tuition-2028",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-quotas",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-uet-hsa-policy",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-other-university",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-masters",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-prediction",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-private-upload",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-conflicting-opening",
+          "answerable": false,
+          "retrieved_records": 5
+        },
+        {
+          "id": "uet-n-monthly-tuition",
+          "answerable": false,
+          "retrieved_records": 1
+        }
+      ]
+    },
+    "hybrid": {
+      "answerable_turns": 70,
+      "strict_recall_at_k": {
+        "1": {
+          "passed": 59,
+          "total": 70
+        },
+        "5": {
+          "passed": 63,
+          "total": 70
+        },
+        "10": {
+          "passed": 64,
+          "total": 70
+        }
+      },
+      "mrr_at_10": 0.95,
+      "ndcg_at_5": 0.9225574787457455,
+      "packed_complete": null,
+      "timing": {
+        "observed": 80,
+        "p50_seconds": 0.3665684000006877,
+        "p95_seconds": 0.453797800000757,
+        "maximum_seconds": 0.5448135999995429
+      },
+      "groups": {
+        "followup": {
+          "recall_at_5_passed": 7,
+          "total": 7
+        },
+        "methods": {
+          "recall_at_5_passed": 15,
+          "total": 17
+        },
+        "procedures": {
+          "recall_at_5_passed": 9,
+          "total": 10
+        },
+        "programmes": {
+          "recall_at_5_passed": 13,
+          "total": 13
+        },
+        "scores": {
+          "recall_at_5_passed": 10,
+          "total": 13
+        },
+        "tuition_scholarships": {
+          "recall_at_5_passed": 9,
+          "total": 10
+        }
+      },
+      "results": [
+        {
+          "id": "uet-p-cn1",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn2",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn4",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn5",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn7",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn8",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn10",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn11",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn12",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn13",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn14",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn15",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-p-cn18",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-overview",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.7424693355471289,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-hsa-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-sat-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a00",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a01",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-a02",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-x06",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-four-skills",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-certificate-online",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-60",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.850834274847108,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-65",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-conversion-toefl102",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-70",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-85",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-bonus-application",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-m-d-preselection",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2020-cn2",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2021-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2022-cn8",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2023-cn12",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2026-cn8",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2025-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2024-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2022-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2024-cn5",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-c-2025-cn10",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn12",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-th-cn4",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.3868528072345416,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn1",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn8",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn12",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn13",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn15",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn4",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-cn18",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-scholarship-opportunity",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-scholarship-cn8",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6863024195657901,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-t-growth",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-portal",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-studenthub",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-sat-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-hsa-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.9903929125301808,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-thpt-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-direct-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.8381840863879982,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-province-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-phone",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-email",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-a-d-eligibility",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.5958337834156117,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-programmes-3",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-tuition-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-tuition-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-score-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-f-d-score-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": null
+        },
+        {
+          "id": "uet-n-future-tuition-2027",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-tuition-2028",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-quotas",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-uet-hsa-policy",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-other-university",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-masters",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-prediction",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-private-upload",
+          "answerable": false,
+          "retrieved_records": 10
+        },
+        {
+          "id": "uet-n-conflicting-opening",
+          "answerable": false,
+          "retrieved_records": 5
+        },
+        {
+          "id": "uet-n-monthly-tuition",
+          "answerable": false,
+          "retrieved_records": 1
+        }
+      ]
+    },
+    "serving_hybrid8": {
+      "answerable_turns": 70,
+      "strict_recall_at_k": {
+        "1": {
+          "passed": 59,
+          "total": 70
+        },
+        "5": {
+          "passed": 63,
+          "total": 70
+        },
+        "10": {
+          "passed": 64,
+          "total": 70
+        }
+      },
+      "mrr_at_10": 0.95,
+      "ndcg_at_5": 0.9229118250785169,
+      "packed_complete": {
+        "passed": 64,
+        "total": 70
+      },
+      "timing": {
+        "observed": 80,
+        "p50_seconds": 0.3620425000008254,
+        "p95_seconds": 0.4504569000000629,
+        "maximum_seconds": 0.5331724999996368
+      },
+      "groups": {
+        "followup": {
+          "recall_at_5_passed": 7,
+          "total": 7
+        },
+        "methods": {
+          "recall_at_5_passed": 15,
+          "total": 17
+        },
+        "procedures": {
+          "recall_at_5_passed": 9,
+          "total": 10
+        },
+        "programmes": {
+          "recall_at_5_passed": 13,
+          "total": 13
+        },
+        "scores": {
+          "recall_at_5_passed": 10,
+          "total": 13
+        },
+        "tuition_scholarships": {
+          "recall_at_5_passed": 9,
+          "total": 10
+        }
+      },
+      "results": [
+        {
+          "id": "uet-p-cn1",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn2",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn4",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn5",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn7",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn8",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn10",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn11",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn12",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn13",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn14",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn15",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-p-cn18",
+          "answerable": true,
+          "group": "programmes",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-overview",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.7672735788411231,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-hsa-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-sat-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "packed_complete": false
+        },
+        {
+          "id": "uet-m-d-a00",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-a01",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-a02",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-x06",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "packed_complete": false
+        },
+        {
+          "id": "uet-m-d-certificate-four-skills",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-certificate-validity",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-certificate-online",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-conversion-60",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.850834274847108,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-conversion-65",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-conversion-toefl102",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-bonus-70",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-bonus-85",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-bonus-application",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-m-d-preselection",
+          "answerable": true,
+          "group": "methods",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2020-cn2",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2021-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2022-cn8",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2023-cn12",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2026-cn8",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2025-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2024-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2022-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2024-cn5",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-c-2025-cn10",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-th-cn12",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": false
+        },
+        {
+          "id": "uet-th-cn1",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "packed_complete": false
+        },
+        {
+          "id": "uet-th-cn4",
+          "answerable": true,
+          "group": "scores",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 0.5,
+          "ndcg_at_5": 0.3868528072345416,
+          "packed_complete": false
+        },
+        {
+          "id": "uet-t-cn1",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-cn8",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-cn12",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-cn13",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-cn15",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-cn4",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-cn18",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-scholarship-opportunity",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-scholarship-cn8",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.6863024195657901,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-t-growth",
+          "answerable": true,
+          "group": "tuition_scholarships",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-portal",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-studenthub",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-sat-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-hsa-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.9903929125301808,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-thpt-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-direct-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": false,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.8381840863879982,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-province-evidence",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-phone",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-email",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-a-d-eligibility",
+          "answerable": true,
+          "group": "procedures",
+          "strict_recall": {
+            "1": false,
+            "5": false,
+            "10": false
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 0.5958337834156117,
+          "packed_complete": false
+        },
+        {
+          "id": "uet-f-d-programmes-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-f-d-programmes-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-f-d-programmes-3",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-f-d-tuition-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-f-d-tuition-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-f-d-score-1",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-f-d-score-2",
+          "answerable": true,
+          "group": "followup",
+          "strict_recall": {
+            "1": true,
+            "5": true,
+            "10": true
+          },
+          "reciprocal_rank_at_10": 1.0,
+          "ndcg_at_5": 1.0,
+          "packed_complete": true
+        },
+        {
+          "id": "uet-n-future-tuition-2027",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-tuition-2028",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-quotas",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-future-uet-hsa-policy",
+          "answerable": false,
+          "retrieved_records": 0
+        },
+        {
+          "id": "uet-n-other-university",
+          "answerable": false,
+          "retrieved_records": 8
+        },
+        {
+          "id": "uet-n-masters",
+          "answerable": false,
+          "retrieved_records": 8
+        },
+        {
+          "id": "uet-n-prediction",
+          "answerable": false,
+          "retrieved_records": 8
+        },
+        {
+          "id": "uet-n-private-upload",
+          "answerable": false,
+          "retrieved_records": 8
+        },
+        {
+          "id": "uet-n-conflicting-opening",
+          "answerable": false,
+          "retrieved_records": 5
+        },
+        {
+          "id": "uet-n-monthly-tuition",
+          "answerable": false,
+          "retrieved_records": 1
+        }
+      ]
+    }
+  },
+  "interpretation": "Development retrieval only; no semantic answer accuracy or final test gate. R@10 for serving_hybrid8 uses at most eight retrieved records. MRR counts reviewed partial/full relevance; strict recall requires every complete witness unit. Absence turns are excluded from evidence-recall/ranking denominators, not counted as correct answers.",
+  "reranker": "NOT RUN: no reviewed/pinned local reranker assets in models/configs; no download or substitute."
+}

@@ -12,7 +12,7 @@
   "error": null,
   "encoded_frames": 1148,
   "elapsed_seconds": 114.78960940000024,
-  "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+  "retention": "Owner confirmed review and explicitly requested deletion on 29 November 2026. Video deleted; screenshots, trace, frame manifest and recording metadata retained.",
   "bytes": 11246627,
   "sha256": "8c9e0282d41a7af48cc5544fc4b6ed0a0a47ad86345e2df0ad6d19e054d9bff3",
   "decoded_frames": 1148,
@@ -29,5 +29,17 @@
     "capture_seconds": 114.77741939999987,
     "jpeg_sha256": "374adbdcc4c9b6ce5bac28dc947316b4e7cbe5aacbbf55ad4ed04189b2fd0a93",
     "encoded_frames": 1148
+  },
+  "cleanup": {
+    "owner_confirmation": "t xem r, xóa đi",
+    "deleted_utc": "2026-11-29T03:35:24.130748+00:00",
+    "deleted": true,
+    "verified_sha256": "8c9e0282d41a7af48cc5544fc4b6ed0a0a47ad86345e2df0ad6d19e054d9bff3",
+    "retained_evidence": [
+      "screenshots",
+      "results.json",
+      "local frame manifest",
+      "recording metadata"
+    ]
   }
 }

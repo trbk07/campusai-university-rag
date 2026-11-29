@@ -243,7 +243,7 @@
   ],
   "model": "gemini-3.5-flash-lite",
   "provider": "gemini",
-  "video_review": "pending",
+  "video_review": "Owner confirmed review and explicitly authorized deletion on 29 November 2026; MP4 deleted, audit evidence retained.",
   "real_encoder_and_provider": true,
   "runtime_sha256": {
     "src\\campusai\\rag\\uet_answer.py": "940b5555699fe4a6a11bd0c2caa7c04bb44d9f0f3d7914d29976430fdacac922",

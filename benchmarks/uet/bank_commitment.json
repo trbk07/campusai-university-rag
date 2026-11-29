@@ -1,0 +1,76 @@
+{
+  "kind": "uet_80_40_bank_commitment",
+  "corpus_hash": "f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d",
+  "files_sha256": {
+    "bank_seed.json": "a5359c0040c2eec8a820dd83aebd5c2032e7cf621c71868ca5e42c47f2c8599f",
+    "development.questions.jsonl": "f64d97318544f920c6cabf2a8de3f88c7e555e8ff87e28b4f4c9d6a7211d448e",
+    "development.gold.jsonl": "97fd7d081bec9cb37118cb607124a74129ac9b355d0af13aee2de21d1d77719c",
+    "holdout.questions.jsonl": "c29f94f5e6bf6741915bc85e02d5f6e76474bc9ee0d40acb147adc18c74ddf41",
+    "holdout.gold.jsonl": "5b436708c888decae34bdfa2c455ee2ca0fcb0bb1ca64e2ac898a3fd55ff6fa9",
+    "native_cohorts.json": "06315f767a20010274705c20eded5ee3d5c11a353542f0c0ab7fe77038a56db3",
+    "bank_lock_preflight.json": "717a53aba6ebe4994c7fff846c8bfa79897fe355108fdeccb8564144d3545f23"
+  },
+  "splits": {
+    "development": {
+      "turns": 80,
+      "conversations": 76,
+      "answerable": 70,
+      "groups": {
+        "programmes": 13,
+        "methods": 17,
+        "scores": 13,
+        "tuition_scholarships": 10,
+        "procedures": 10,
+        "followup": 7,
+        "absence": 10
+      },
+      "critical": 70,
+      "version_sensitive": 20
+    },
+    "holdout": {
+      "turns": 40,
+      "conversations": 38,
+      "answerable": 35,
+      "groups": {
+        "programmes": 7,
+        "methods": 8,
+        "scores": 7,
+        "tuition_scholarships": 5,
+        "procedures": 5,
+        "followup": 3,
+        "absence": 5
+      },
+      "critical": 35,
+      "version_sensitive": 21
+    }
+  },
+  "index_files_sha256": {
+    "dense.json": "1cd4f6a74554680962c350ef95692a317f6d6d0f87339273218d6fce0f998726",
+    "bm25.json": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4",
+    "sources.json": "5cb51d0528243d8623d18fec450352617c3b70dfc150a8eb416eea392ae55a48"
+  },
+  "source_sha256": [
+    "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+    "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487",
+    "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273",
+    "4b16e83711272ac3351e6ed067954f2ac2fed86a746aa1a08b57d82315897991",
+    "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286",
+    "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf",
+    "7771e8d533cd0cbdc6997dd316c98b4474bec6117862467b38b6404b887875a8",
+    "adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687",
+    "ae24e61d9e3fb29480357218e4de3d92f13e16c30ffed0d1a87678db6cf959a4",
+    "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388",
+    "cb51e3ef4664019d750dc1eb2b82b9dd075e36e220818e302d59e9324167ed59",
+    "d6363dfc7181c3e6d9cb02bd57011a9d0129250f4e8a1e58ab1d76154ad795fe",
+    "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef",
+    "da36ee90ac0f8a9af2010809b24e80d2993c00315ef5af0f56ad7c6194573af4",
+    "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061"
+  ],
+  "reviewer": "Same implementing agent authors and later scores; held-out questions, not blind/human qualification.",
+  "provider_requests": 0,
+  "frozen_at_utc": "2026-11-29T03:43:48.063529+00:00",
+  "frozen": true,
+  "isolation": "Same agent source review/authoring/scoring; held-out question set, not blind.",
+  "source_review": "Previously audited source rows/pages plus physical page 1 reviewed before freeze.",
+  "candidate_frozen": false
+}
