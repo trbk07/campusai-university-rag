@@ -12,7 +12,7 @@ Status on 29 November 2026: **LOCAL_MVP - NOT DONE.** Quality acceptance is inco
 | Read-only backend | Durable admission/ingress plus bounded Waitress/socket fixtures,50 focused passes/1 local skip | Local transport PASS; deployed safety unverified |
 | Responsive UI |34 controlled Chrome checks, separate502 validation/503 provider / 429 quota states; native screenshots retained | Local fixture PASS; broad native mobile/public acceptance incomplete |
 | Offline regression |Latest unchanged-code rerun3,532 PASS/1 Windows symlink skip in80.52seconds; initial full trial had one socket-reset failure | Latest rerun PASS; intermittent reset root cause unresolved; no admissions accuracy inference |
-| CI/container | `ff2b7546` passed all six jobs including static build, CPU container/public entrypoint and Compose fixtures | CI PASS; actual-index public container unverified |
+| CI/container | Offline-review source `3110750e` passed all six jobs; production source remains `ff2b7546`, with static build, CPU container/public entrypoint and Compose fixtures | CI PASS for tested source; actual-index public container unverified |
 | Hosting | No authenticated owner Vercel account or eligible backend allocation available | BLOCKED_HOSTING |
 | Public HTTPS inference / external smoke | No deployed endpoint or external-inference recording | NOT RUN |
 
@@ -43,6 +43,8 @@ Current index: `data/uet/index-release-reviewed-final-20261129`; config `configs
 The 80/40 bank has fact-family/whole-conversation separation, exact source spans, critical/version-sensitive flags and preselected native cohorts. Twelve dev turns are offline-only; optional buffer has only 8 eligible turns. [Protocol](../benchmarks/uet/README.md) ? [Frozen commitment](../benchmarks/uet/bank_commitment.json).
 
 Original common-pool ablation: BM25 62/70, dense 61/70, hybrid 63/70 strict Recall@5; serving packing 64/70. The optional reranker was NOT RUN because pinned assets were unavailable. Three bounded eligibility variants used the remaining four-variant allowance. Selected known-witness serving coverage is66/70 and packing68/70. The retained four-variant union now has 1,390 explicit judgments, preserving all 688 original labels and adding 702 reviewed pairs (665 irrelevant,37 partial,0 complete witnesses). Common-pool selected serving MRR@10 is0.9548 and nDCG@5 is0.8898; baseline is0.9500/0.8744 on the same qrels. Strict recall/packing remain66/70 and68/70, with four programme top-five regressions. This is same-agent whole source-witness development evaluation, not atomic fact recall or a final retrieval PASS. Expanded ideal relevance changes nDCG denominators, so historical nDCG must not be compared directly. [Common-qrels review and all mode results](../benchmarks/uet/results/union-adjudication-20261129/README.md). No further retrieval-variant search is authorized in this phase. [Original scores](../benchmarks/uet/results/ablation/scores.json) ? [All four candidates](../benchmarks/uet/results/eligibility-explicit-20261129/witness-comparison.json).
+
+Offline-review source `3110750e` is committed/pushed and passed all six canonical CI jobs in3m10s: four Linux/Windows matrix jobs, package and container. [CI observation](../benchmarks/uet/results/union-adjudication-20261129/ci.json). Per-case CI artifacts were not independently downloaded. The following documentation-only receipt update does not change the tested source; its automatic run is separate. Production runtime remains `ff2b7546`.
 
 ## Backend boundaries and QA
 

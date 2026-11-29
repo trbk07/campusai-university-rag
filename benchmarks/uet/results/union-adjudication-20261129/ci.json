@@ -1,0 +1,17 @@
+{
+  "kind": "canonical_ci_public_run_observation",
+  "source_commit": "3110750ecdac969ae4af78ba51072212bcea1e9b",
+  "run_id": 46235203610,
+  "observed_utc": "2026-11-29T06:53:50.409954+00:00",
+  "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46235203610?check_suite_focus=true&attempt=1",
+  "status": "Success",
+  "total_duration": "3m 10s",
+  "matrix_jobs_completed": 4,
+  "package_duration": "26s",
+  "container_duration": "3m 8s",
+  "verification_route": "Exact public GitHub run HTML; a distinct attempt query avoided stale cached in-progress snapshots. No workflow restart.",
+  "scope": "Six jobs passed for the JSON-only scorer, source-witness review, reports and unchanged production runtime. Not native inference, actual-index container hosting or final quality acceptance.",
+  "per_case_artifacts": "Upload names/digests visible; per-case artifacts not downloaded because authenticated artifact access is unavailable.",
+  "warning": "Pinned Docker actions target Node20 and were forced to Node24; run succeeded.",
+  "followup": "A subsequent documentation-only receipt commit does not change the tested source. Its automatic CI is separate; do not claim that later run completed from this receipt."
+}
