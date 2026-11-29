@@ -1,0 +1,223 @@
+{
+  "kind": "actual_chrome_static_https_cross_origin_fixture",
+  "started_utc": "2026-11-29T06:19:09.949735+00:00",
+  "provider_requests": 0,
+  "real_encoder_loaded": false,
+  "admissions_accuracy_measured": false,
+  "public_deployment": false,
+  "certificate_validation": "CDP bypass for ephemeral loopback self-signed fixture only",
+  "checks": [
+    {
+      "check": "distinct_https_loopback_origins",
+      "pass": true
+    },
+    {
+      "check": "built_html_exact_api_origin",
+      "pass": true
+    },
+    {
+      "check": "csp_exact_backend_connection",
+      "pass": true
+    },
+    {
+      "check": "readiness_only_on_backend",
+      "pass": true
+    },
+    {
+      "check": "cross_origin_answer_and_source_rendered",
+      "pass": true
+    },
+    {
+      "check": "json_cors_preflight_passed",
+      "pass": true
+    },
+    {
+      "check": "actual_query_reaches_waitress",
+      "pass": true
+    },
+    {
+      "check": "mobile_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "provider_error_visible",
+      "pass": true
+    },
+    {
+      "check": "validation_error_visible",
+      "pass": true
+    },
+    {
+      "check": "quota_error_visible",
+      "pass": true
+    },
+    {
+      "check": "retry_after_exposed_to_browser",
+      "pass": true
+    },
+    {
+      "check": "errors_not_automatically_retried",
+      "pass": true
+    },
+    {
+      "check": "exact_origin_and_no_cookies",
+      "pass": true
+    },
+    {
+      "check": "all_responses_have_exact_cors",
+      "pass": true
+    },
+    {
+      "check": "reset_clears_conversation",
+      "pass": true
+    },
+    {
+      "check": "no_browser_exceptions",
+      "pass": true
+    }
+  ],
+  "http_trace": [
+    {
+      "method": "GET",
+      "path": "/ready",
+      "status": 200,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": "Retry-After",
+      "retry_after": null
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api/query",
+      "status": 200,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": null,
+      "retry_after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": 200,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": "Retry-After",
+      "retry_after": null
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api/query",
+      "status": 200,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": null,
+      "retry_after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": 503,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": "Retry-After",
+      "retry_after": null
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api/query",
+      "status": 200,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": null,
+      "retry_after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": 502,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": "Retry-After",
+      "retry_after": null
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api/query",
+      "status": 200,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": null,
+      "retry_after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": 429,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": "Retry-After",
+      "retry_after": "60"
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api/query",
+      "status": 200,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": null,
+      "retry_after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": 429,
+      "origin": "https://127.0.0.1:58610",
+      "cookie_present": false,
+      "cors_origin": "https://127.0.0.1:58610",
+      "cors_expose": "Retry-After",
+      "retry_after": "63640"
+    }
+  ],
+  "frontend_http_trace": [
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/uet-assets/admissions.css"
+    },
+    {
+      "method": "GET",
+      "path": "/uet-assets/admissions.js"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico"
+    }
+  ],
+  "source_sha256": {
+    "scripts/evaluation/check_uet_static_transport.py": "7c929e0c6d9435109044f06cc06a1ee517ad54214df3602b25ac23722a510c11",
+    "scripts/release/build_uet_frontend.mjs": "e4a6fb297a224dc5a7c7fff151326b14ddf40d6c17dca0c7eace5e8480ba9093",
+    "src/campusai/deployment/uet_ingress.py": "549433d3750b5bf2ed2c0eb33c18866398d478eca1c95f51a2cf50cb54fafc2c",
+    "src/campusai/deployment/uet_admission.py": "5585adbcad86f8c9297cfb0508fed44d273e05ad87e0a5574248816bad87fc84",
+    "src/campusai/uet_web.py": "7e2d28486d19bac45090851f29c1d57ba24a3faa15a547f746dce6c39fa1e2a7",
+    "src/campusai/ui/scripts/admissions.js": "0768ee04207f73b90e1b2c03bf951dfee086ee8d68ec283f2c5b651207804d6f"
+  },
+  "frontend_origin": "https://127.0.0.1:58610",
+  "backend_origin": "https://127.0.0.1:58611",
+  "status": "PASS",
+  "browser_exceptions": [],
+  "fixture_generation_calls": 4,
+  "ended_utc": "2026-11-29T06:19:21.328079+00:00"
+}

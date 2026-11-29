@@ -88,3 +88,5 @@
 /scripts/evaluation/measure_uet_startup.py -text whitespace=cr-at-eol
 /scripts/release/build_uet_frontend.mjs -text whitespace=cr-at-eol
 /docs/evidence/uet-production-20261129/** -text whitespace=cr-at-eol
+/scripts/evaluation/check_uet_static_transport.py -text whitespace=cr-at-eol
+/docs/evidence/uet-static-https-20261129/** -text whitespace=cr-at-eol

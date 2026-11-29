@@ -1,0 +1,32 @@
+{
+  "kind": "uet_static_https_fixture_validation",
+  "status": "PASS",
+  "checks_passed": 17,
+  "provider_requests": 0,
+  "real_encoder_loaded": false,
+  "admissions_accuracy_measured": false,
+  "production_source_unchanged": true,
+  "production_source_commit": "ff2b7546a9cd0f16d93f910b6dd3b15a6c4af99a",
+  "certificate_validation": "Bypassed only for test browser ephemeral loopback self-signed fixture; public TLS remains unverified",
+  "stack": "Built static HTML/CSS/JS -> separate TLS loopback proxy -> actual Waitress -> public ingress/admission -> actual UET HTTP adapter with fixture encoder/provider",
+  "coverage": [
+    "Cross-origin readiness",
+    "CSP exact backend origin",
+    "JSON CORS preflight",
+    "Answer/source rendering",
+    "Mobile overflow",
+    "503/502/429 UI states",
+    "Exposed positive Retry-After",
+    "No automatic query retry",
+    "Exact-origin CORS without cookies",
+    "Reset and browser exceptions"
+  ],
+  "not_verified": [
+    "Real inference quality/availability",
+    "Public certificate/proxy/firewall",
+    "Deployed persistent state",
+    "Public external desktop/mobile inference"
+  ],
+  "recording_local_path": ".local_artifacts/uet-static-https-20261129/videos/web-session.mp4",
+  "recording_sha256": "16592d1773f4aa4dd4696961b68f7c313949ab32f54e633be688d32b7259e2d9"
+}

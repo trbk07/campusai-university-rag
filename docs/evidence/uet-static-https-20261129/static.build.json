@@ -1,0 +1,27 @@
+{
+  "kind": "uet_static_frontend_build",
+  "api_origin": "https://127.0.0.1:58611",
+  "files": {
+    "index.html": {
+      "source": "src/campusai/ui/pages/admissions.html",
+      "source_sha256": "d5e4ba34a2d11a84facdfe239a946bc8c548f5f72f956efb19ede9bea3aa3e16",
+      "sha256": "656c3fa01282f6783d50b18c708c01f19ccd42254cb3680a7f46d3be0322dbc0",
+      "bytes": 4666
+    },
+    "uet-assets/admissions.css": {
+      "source": "src/campusai/ui/styles/admissions.css",
+      "source_sha256": "72a813bf03bb2a4936cdff8cf3ae326b10cc882b89df425137920bff33670e4f",
+      "sha256": "72a813bf03bb2a4936cdff8cf3ae326b10cc882b89df425137920bff33670e4f",
+      "bytes": 10292
+    },
+    "uet-assets/admissions.js": {
+      "source": "src/campusai/ui/scripts/admissions.js",
+      "source_sha256": "0768ee04207f73b90e1b2c03bf951dfee086ee8d68ec283f2c5b651207804d6f",
+      "sha256": "0768ee04207f73b90e1b2c03bf951dfee086ee8d68ec283f2c5b651207804d6f",
+      "bytes": 12217
+    }
+  },
+  "deployed": false,
+  "inference_verified": false,
+  "secrets_included": false
+}
