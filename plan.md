@@ -166,7 +166,7 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
     Reproduce with `.github/workflows/uet-lite-runtime.yml`: it verifies the frozen lexical archive, builds the Lite image and invokes `verify_lite_runtime` through an explicit Python entrypoint with read-only index/root, nonroot UID 10001, no network, 512 MiB and one CPU. Canonical receipt: `docs/evidence/uet-lite-runtime/local-metrics.json`.
   - [x] **T2.4 (Nếu Track B):** Chạy đánh giá offline trên toàn bộ `80` dev (`1,390` common qrels, **0 lượt LLM**), lưu tại `benchmarks/uet/results/uet-lite-bm25/dev80_scores.json`: xác nhận Strict Evidence Recall@5 $\ge 90\%$ (tối thiểu `63/70`). Nếu không đạt mà không cần mở sprint tune mới -> dừng báo owner.
   - [ ] **T2.5 (Nếu Track A):** Xác minh container BGE-M3 hiện có khớp config/hash và lưu receipt vào `docs/evidence/uet-track-a-runtime/local-metrics.json`.
-**Verified qualification:** At `b254df4f`, actual Linux startup was 0.3454 seconds, process peak RSS 40,050,688 bytes and cgroup charged-memory peak 28,700,672 bytes; zero prohibited dense/GPU packages/modules. Frozen dev80 remains 66/70 after context changes. Startup/readiness only, not inference RAM or host acceptance. Current context source must pass CI/runtime again before native. **T2.5 is not applicable** to the selected Track B; retain Hybrid as rollback.
+**Verified qualification:** Exact context candidate `a75670a4` passes all six CI jobs (`46289864399`) and Linux Lite runtime (`46289864120`): startup 0.471022128 seconds, process peak RSS 40,275,968 bytes and charged cgroup peak 28,442,624 bytes under 512 MiB/one CPU, zero forbidden dense/GPU packages/modules. Dev80 remains 66/70. Provider-free startup/readiness only, not inference RAM or host acceptance. **T2.5 is not applicable** to selected Track B; Hybrid remains rollback.
 
 * **Exit Gate T2:** Container local đạt yêu cầu tài nguyên của profile đã chọn **VÀ** Strict Evidence Recall@5 trên 80 dev offline $\ge 90\%$.
 
@@ -234,6 +234,8 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
   - [ ] **T6.2 - Diagnostic (12 new questions):** Run original G2 cases on verified `uet-lite-bm25` with `natural_grounded`; record separate `total_questions` and `total_provider_calls`, videos, traces, source review and KEEP/REJECT decision. At most one authorized generic parser/guard fix, with controls and a repeated T5 gate, before Readiness.
   - [ ] **T6.3 - Readiness R (24 new questions):** Freeze one final candidate before original G3+R cases; preserve all 24 errors/refusals in the denominator. No changes or tuning between the two 12-turn parts. Maximum 36 new questions / 72 additional provider calls across T6.2-T6.3; phase totals remain <=60 / <=120.
 
+**Execution checkpoint (30 November 2026):** T1-T5, exact-source CI/runtime, escalated absolute-profile CDP/video and original12 lock/quota preflight pass. Native execution approval then timed out on the first request and its one permitted retry before process launch. T6.2 remains unchecked: **0/12** diagnostics attempted, **0** new provider calls; consumption stays **24/60** questions and **16** calls. Do not repeat unchanged approval attempts or substitute a cohort. Restore host execution, repeat immediate lock/quota checks, then collect only original G2. Receipt: `docs/evidence/uet-v33-ci-repair-20261129/native-execution-blocker-a75670a4.json`. Latency, repair rate, completeness and false abstention remain **not measured (n=0)** for this candidate.
+
 * **HARD READINESS GATE T6 (Đủ CẢ 6 chỉ số trên Cụm 3 — 24 câu — KHÔNG ngoại lệ):**
 
 | Chỉ số bắt buộc trên `Readiness R` (24 lượt) | Ngưỡng PASS cứng | Mẫu số & Điều kiện |
@@ -265,6 +267,8 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
     * `SQLiteQuotaStore` (mặc định cho local dev, CI và VM có persistent disk).
     * `RemoteKVQuotaStore` (cho free PaaS không có persistent disk, đọc `QUOTA_STORE_URL` / `QUOTA_STORE_TOKEN` từ backend env). **Chỉ lưu đúng 2 khóa kỹ thuật:** `daily_quota_counter` (kèm ngày UTC/VN) và `circuit_breaker_state` — tuyệt đối **không** lưu user account, lịch sử chat hay PII. Fail-closed an toàn nếu store không phản hồi.
   - [ ] **H2.2:** Viết unit test và integration test restart durability: tăng counter lên `N` -> dừng/khởi động lại container/process -> đọc lại xác nhận counter vẫn đúng bằng `N` (không bị reset về `0`).
+
+**Local H2 evidence (partial, not acceptance):** Two actual-process restart tests pass for existing SQLite query/provider/circuit guards, including HMAC continuity and unfinished-call charging (`tests/unit/test_quota_store_restart.py`, `docs/evidence/uet-v33-ci-repair-20261129/quota-process-restart.xml`). RemoteKV implementation/connection and real-host restart proof remain open; H2.1/H2.2 remain unchecked. Verify the owner's actual free-host allocation and KV eligibility before implementing the remote adapter.
 
 #### `H3` — Dựng Staging có Khóa Truy cập Thực sự, Đo Host thật & Security Audit (`0.75h`)
 * **File thao tác:** `vercel.json` (hoặc cấu hình Cloudflare Pages), `src/campusai/ui/scripts/api.js` (warm-up UX theo số đo thật), `docs/evidence/uet-staging-security/audit.json`

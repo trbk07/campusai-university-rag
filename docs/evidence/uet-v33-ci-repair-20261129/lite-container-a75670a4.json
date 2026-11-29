@@ -1,0 +1,38 @@
+{
+  "cap_drop": [
+    "ALL"
+  ],
+  "image_id": "sha256:ebfa3e205e563cf78c35353d495248321ff7f625e6f10424c5c2102668dbed5d",
+  "memory_limit_bytes": 536870912,
+  "mounts": [
+    {
+      "destination": "/index",
+      "writable": false
+    },
+    {
+      "destination": "/output",
+      "writable": true
+    }
+  ],
+  "nano_cpus": 1000000000,
+  "network_mode": "none",
+  "read_only_root": true,
+  "security_opt": [
+    "no-new-privileges"
+  ],
+  "source_commit": "a75670a4d344d091075f27c81f7b77140d30f184",
+  "state": {
+    "Dead": false,
+    "Error": "",
+    "ExitCode": 0,
+    "FinishedAt": "2026-11-29T17:29:44.100481625Z",
+    "OOMKilled": false,
+    "Paused": false,
+    "Pid": 0,
+    "Restarting": false,
+    "Running": false,
+    "StartedAt": "2026-11-29T17:29:43.1506918Z",
+    "Status": "exited"
+  },
+  "uid": "10001:10001"
+}

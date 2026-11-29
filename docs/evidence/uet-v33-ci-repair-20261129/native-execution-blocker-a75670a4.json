@@ -1,0 +1,16 @@
+{
+  "kind": "native_execution_approval_timeout",
+  "recorded_utc": "2026-11-29T17:41:06.786080+00:00",
+  "source_commit": "a75670a4d344d091075f27c81f7b77140d30f184",
+  "requested_cohort": "original G2 twelve, three frozen four-turn cases",
+  "owner_authorized": true,
+  "prerequisite_evidence": "native-preflight-a75670a4.json",
+  "execution_requests": 2,
+  "collector_launches": 0,
+  "total_questions": 0,
+  "total_provider_calls": 0,
+  "automatic_approval_result": "The automatic permission approval review did not finish before its deadline. Do not assume the action is unsafe based on the timeout alone. You may retry once, or ask the user for guidance or explicit approval.",
+  "retry_once_exhausted": true,
+  "next_action": "Restore working host execution approval; rerun immediate lock/quota checks and only original G2. Do not repeat the identical approval timeout loop.",
+  "heldout_opened": false
+}

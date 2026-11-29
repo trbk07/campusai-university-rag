@@ -42,9 +42,9 @@
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": false,
-  "status": "T1_T5_LOCAL_PASS_CURRENT_SOURCE_CI_RUNTIME_PENDING",
+  "status": "T1_T5_CI_RUNTIME_PASS_G2_EXECUTION_APPROVAL_BLOCKED",
   "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-29T17:14:31.363788+00:00",
+  "last_updated_utc": "2026-11-29T17:41:06.786080+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -52,7 +52,7 @@
     },
     "G2": {
       "hypothesis": "Resolve full natural-language questions and inherit only genuinely missing user context; treat academic-year ranges as a single period.",
-      "decision": "Keep bounded academic-period semantics and a maximum two-user referent window; 33 context tests, unchanged dev80 66/70, G3-only replay and full local regression pass. No native evidence; browser ConnectionResetError and current entitlement remain unresolved."
+      "decision": "Keep bounded context after 33 tests, dev80 66/70, G3-only replay and exact-source six-job CI PASS. No native inference yet: Chrome/CDP/video preflight passes in escalated environment, but native execution approval timed out twice before launch."
     },
     "G3": {
       "hypothesis": "A single natural grounded answer contract with source markers and deterministic critical checks can reduce validation rejection while preserving historical valid drafts.",
@@ -60,7 +60,7 @@
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 6.2846,
+    "phase_wall_elapsed_hours_upper_bound": 6.7278,
     "inactive_waits": "Not individually separated; conservative upper bound is elapsed wall time from authorized start through latest verified checkpoint."
   },
   "generation_B": "Opt-in natural_grounded schema/guard implementation; offline replay passed, but no provider/native measurement or readiness approval. One verified provider configuration remains recorded.",
@@ -90,7 +90,7 @@
     "legacy_comparison_affects_gate": false
   },
   "container_runtime_gate": {
-    "status": "PASS_AT_B254DF4F_CURRENT_CONTEXT_SOURCE_RERUN_PENDING",
+    "status": "PASS",
     "docker": "unavailable",
     "podman": "unavailable",
     "wsl": "access denied",
@@ -98,15 +98,15 @@
     "dev80_retrieval_receipt_present": true,
     "dev80_strict_recall_at_5": "66/70",
     "workflow": ".github/workflows/uet-lite-runtime.yml",
-    "source_commit": "b254df4fa89424de10c1d8dfd0a19616c7312d19",
-    "workflow_run_id": 46286806736,
-    "startup_seconds": 0.345427557,
-    "process_peak_rss_bytes": 40050688,
-    "container_charged_peak_bytes": 28700672,
+    "source_commit": "a75670a4d344d091075f27c81f7b77140d30f184",
+    "workflow_run_id": 46289864120,
+    "startup_seconds": 0.4710221280000013,
+    "process_peak_rss_bytes": 40275968,
+    "container_charged_peak_bytes": 28442624,
     "path": "docs/evidence/uet-lite-runtime/local-metrics.json"
   },
   "documentation_verification": {
-    "recorded_utc": "2026-11-29T17:14:31.363788+00:00",
+    "recorded_utc": "2026-11-29T17:41:06.786080+00:00",
     "completed_tasks": [
       "T1.1",
       "T1.2",
@@ -136,13 +136,13 @@
     "new_total_provider_calls": 0,
     "cohort_reconciliation": "24 of the existing 60 native turns already consumed. Do not reinterpret 12+24+24 as an additional allowance. No new cohort sent.",
     "effort_status": "Exact prior active effort unavailable; preserve conservative phase wall-time upper bound rather than inventing exact hours.",
-    "native_prerequisites_status": "NOT_MET",
+    "native_prerequisites_status": "NOT_MET: host execution approval unavailable; source/runtime/video/quota/locks pass",
     "corpus_frozen": true,
     "hosting_policy_preflight": "docs/evidence/uet-v33-ci-repair-20261129/hosting-policy-preflight.json"
   },
   "t6_schedule": {
     "path": "benchmarks/uet/recovery/t6_remaining36.json",
-    "sha256": "7706b1f4b42c4e3fcf40bedf294e119d92f2cbe6f51443b3453ce2c36f5c3be6",
+    "sha256": "bdca5a5544df0feaf4b530014a0392ca4becd76e50148169fd4ad727ed2c6e37",
     "remaining_total_questions": 36,
     "maximum_new_provider_calls": 72,
     "development_diagnostic_questions": 12,
@@ -151,11 +151,19 @@
     "native_prerequisites_met": false
   },
   "clean_ci": {
-    "source_commit": "b254df4fa89424de10c1d8dfd0a19616c7312d19",
-    "run_id": 46286806679,
+    "source_commit": "a75670a4d344d091075f27c81f7b77140d30f184",
+    "run_id": 46289864399,
     "four_test_jobs": "PASS",
     "package": "PASS",
     "container": "PASS",
-    "current_context_source": "PENDING_PUSH_AND_CI"
+    "current_context_source": "PASS: all four matrix tests plus package and container"
+  },
+  "native_execution_blocker": "docs/evidence/uet-v33-ci-repair-20261129/native-execution-blocker-a75670a4.json",
+  "hosting_local_restart_check": {
+    "tests": "tests/unit/test_quota_store_restart.py",
+    "receipt": "docs/evidence/uet-v33-ci-repair-20261129/quota-process-restart.xml",
+    "result": "2 PASS; actual process exit/reopen preserves local query/provider counters, HMAC identity, cooldown and unfinished-call charging",
+    "remote_kv_verified": false,
+    "real_host_restart_verified": false
   }
 }

@@ -1,0 +1,14 @@
+{
+  "kind": "post_attempt_non_execution_integrity",
+  "recorded_utc": "2026-11-29T17:45:04.170692+00:00",
+  "source_commit": "a75670a4d344d091075f27c81f7b77140d30f184",
+  "retained_journals_verified_unchanged": 135,
+  "registry_unchanged": true,
+  "bank_commitment_files_verified": 25,
+  "heldout_read_mode": "byte hashes only; no query or gold content opened",
+  "new_questions": 0,
+  "new_provider_calls": 0,
+  "source_export_removed": true,
+  "duplicated_local_credential_removed": true,
+  "video_deleted": false
+}

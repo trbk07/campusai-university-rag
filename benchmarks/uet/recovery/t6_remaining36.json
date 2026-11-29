@@ -235,14 +235,16 @@
   "prerequisites_status": "NOT_MET",
   "prerequisites": {
     "T1_accounting": "PASS: 25 original bank files and 135 retained journal hashes unchanged; registry unchanged",
-    "T2": "PASS at b254df4f; current-source runtime rerun pending",
+    "T2": "PASS: exact-source Linux Lite CI runtime 46289864120 at a75670a4d344d091075f27c81f7b77140d30f184",
     "T3": "PASS local: 33 context tests and full regression",
     "T4_4": "PASS: bounded repair, 429/503 propagation and two-call durable accounting",
     "T5": "PASS local: replay 32/32 and 6/6; full 3682 pass, 1 skip",
-    "current_source_clean_CI": "PENDING",
-    "current_provider_free_entitlement": "NOT_VERIFIED",
-    "browser_transport_after_previous_connection_reset": "NOT_VERIFIED: no new browser launch; do not retry unchanged environment",
-    "heldout40": "CLOSED until T6 and H1-H3 all pass"
+    "current_source_clean_CI": "PASS: all six jobs in 46289864399 at a75670a4d344d091075f27c81f7b77140d30f184",
+    "current_provider_free_entitlement": "AUTHORIZED_OWNER_REPORTED: Free Tier report and explicit original12 authorization; not independent dashboard verification",
+    "browser_transport_after_previous_connection_reset": "PASS: escalated absolute-profile CDP/video preflight; unchanged security flags",
+    "heldout40": "CLOSED until T6 and H1-H3 all pass",
+    "lock_preflight": "PASS: original12 fresh against registry and all135 journals; immediate segment checks remain mandatory",
+    "host_execution_approval": "BLOCKED: both allowed execution approval attempts timed out before process launch; no G2 question consumed"
   },
   "heldout_opened": false,
   "question_retries": 0,

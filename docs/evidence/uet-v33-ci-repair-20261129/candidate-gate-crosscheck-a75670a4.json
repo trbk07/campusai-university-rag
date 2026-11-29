@@ -1,0 +1,79 @@
+{
+  "kind": "post_context_candidate_gate_crosscheck",
+  "recorded_utc": "2026-11-29T17:44:24.474004+00:00",
+  "source_commit": "a75670a4d344d091075f27c81f7b77140d30f184",
+  "post_context_dev80": "66/70 PASS",
+  "g3_only_replay": "32/32 historical valid;6/6 negative controls;0 current false rejections;8 provider-failure records N/A",
+  "six_job_ci": "PASS",
+  "actual_lite_runtime": "PASS",
+  "artifact_bindings": [
+    {
+      "path": "benchmarks/uet/development.questions.jsonl",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    },
+    {
+      "path": "benchmarks/uet/development.gold.jsonl",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    },
+    {
+      "path": "benchmarks/uet/results/union-adjudication-20261129/merged-qrels.json",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    },
+    {
+      "path": "benchmarks/uet/bank_commitment.json",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    },
+    {
+      "path": "configs/uet_lite_bm25.yaml",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    },
+    {
+      "path": "src/campusai/rag/uet_answer.py",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    },
+    {
+      "path": "src/campusai/rag/grounding.py",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    },
+    {
+      "path": "src/campusai/rag/uet_grounded.py",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    },
+    {
+      "path": "src/campusai/uet_web.py",
+      "recorded_sha256_matches_worktree": true,
+      "candidate_content_matches_git": true,
+      "native_export_content_matches_git": true,
+      "newline_conversion_only": false
+    }
+  ],
+  "context_and_model_config_match_git": true,
+  "heldout_opened": false,
+  "new_questions": 0,
+  "new_provider_calls": 0,
+  "overall_native_permission_gate": "BLOCKED: execution approval timed out before process launch; not all prerequisites pass"
+}

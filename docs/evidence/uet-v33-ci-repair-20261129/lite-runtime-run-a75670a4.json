@@ -1,0 +1,93 @@
+{
+  "conclusion": "success",
+  "databaseId": 46289864120,
+  "headSha": "a75670a4d344d091075f27c81f7b77140d30f184",
+  "jobs": [
+    {
+      "completedAt": "2026-11-29T17:29:48Z",
+      "conclusion": "success",
+      "databaseId": 141430795712,
+      "name": "lite",
+      "startedAt": "2026-11-29T17:29:28Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:29:29Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:29:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:29:32Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "startedAt": "2026-11-29T17:29:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:29:32Z",
+          "conclusion": "success",
+          "name": "Verify and unpack the frozen lexical index",
+          "number": 3,
+          "startedAt": "2026-11-29T17:29:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:29:43Z",
+          "conclusion": "success",
+          "name": "Build the isolated Lite image",
+          "number": 4,
+          "startedAt": "2026-11-29T17:29:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:29:44Z",
+          "conclusion": "success",
+          "name": "Measure the real 512 MB one-CPU container",
+          "number": 5,
+          "startedAt": "2026-11-29T17:29:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:29:44Z",
+          "conclusion": "success",
+          "name": "Retain actual container isolation and exit status",
+          "number": 6,
+          "startedAt": "2026-11-29T17:29:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:29:45Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "number": 7,
+          "startedAt": "2026-11-29T17:29:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:29:46Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 14,
+          "startedAt": "2026-11-29T17:29:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:29:46Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-29T17:29:46Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46289864120/job/141430795712"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-11-29T17:29:49Z",
+  "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46289864120"
+}
