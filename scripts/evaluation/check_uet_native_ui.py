@@ -84,6 +84,21 @@ def remaining_cohort(root, case, result_path, journal_path):
     }
 
 
+def stop_for_service_error(record):
+    """A saved validation failure consumes a turn but does not imply outage.
+
+    Keep its non-PASS HTTP response. Only continue when the actual provider
+    succeeded and the request failed specifically in the observed validator.
+    """
+    pipeline = record['pipeline']
+    validation_failure = (
+        pipeline.get('validation', {}).get('error_type') == 'LLMResponseError'
+        and 'result' in pipeline.get('generation', {})
+        and pipeline['provider_attempts']
+        and all('error_type' not in attempt for attempt in pipeline['provider_attempts']))
+    return record['http_status'] != 200 and not validation_failure
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -134,6 +149,7 @@ def main():
                "started_utc": datetime.now(timezone.utc).isoformat(),
                "expected_turns": len(case['turns']), "segment_expected_turns": len(turns),
                "prior_attempted_digests": prior, "continuation": continuation,
+               "stop_policy": "Stop on service/transport failure; retain validator failures and continue unattempted turns only.",
                "journal_path": str(journal_path.relative_to(root)),
                "lock_preflight": locks, "responses": [],
                "model": "gemini-3.5-flash-lite", "provider": "gemini",
@@ -145,6 +161,8 @@ def main():
                              root / "configs/free_llm.yaml", root / 'uv.lock',
                              root / 'scripts/evaluation/check_uet_native_ui.py',
                              root / 'scripts/evaluation/uet_native_observation.py',
+                             root / 'scripts/operations/serve_uet.py',
+                             root / 'scripts/operations/encoder_assets.py',
                              args.index.resolve() / "dense.json", args.index.resolve() / "bm25.json"]}}
     app = close = server = browser = video = None
     pending, trace = {}, []
@@ -261,7 +279,7 @@ def main():
                 time.sleep(8)
             print("Recorded native turn", number, "HTTP", record["http_status"],
                   record["response"].get("status", record["response"].get("error")), flush=True)
-            if record["http_status"] != 200:
+            if stop_for_service_error(record):
                 receipt["status"] = "STOPPED_SERVICE_ERROR"
                 break
         else:

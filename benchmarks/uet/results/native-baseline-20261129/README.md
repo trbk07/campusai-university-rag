@@ -1,90 +1,40 @@
-# Partial native baseline — 29 November 2026
+# Completed native development baseline - 29 November 2026
 
-Status: **INCOMPLETE / service errors**. The preselected baseline still has 20 turns:
-four attempted once, 16 unattempted. This is development evidence, not final
-accuracy, an independent review or a release acceptance result.
+All 20 preselected turns were collected once on the same frozen serving candidate, across four linked segments. Same-agent source review gives **11/20 complete responses (55%)**, including eight complete cited answers and three correct abstentions. This development baseline does not meet release quality and is not the final held-out evaluation. HTTP success alone is not a semantic PASS.
 
-| Turn | Observed outcome | Strict evidence at 5 / packed | Total seconds |
-| --- | --- | --- | ---: |
-| `uet-p-cn5` | Provider overload; HTTP 503, no draft | Complete / complete | 16.303 |
-| `uet-p-cn11` | Answer includes CN11, 7520216 and 140; correct amended-PDF page-5 row citation | Complete / complete | 28.098 |
-| `uet-p-cn18` | Provider returned a draft; validator rejected it; HTTP 503 labelled provider unavailable | Complete / complete | 9.611 |
-| `uet-m-d-hsa-validity` | Provider overload; HTTP 503, no draft | Complete / complete | 26.312 |
-| Remaining 16 | NOT RUN; remain in the planned denominator | Not measured natively | — |
+| Observation | Result |
+| --- | ---: |
+| Complete delivered responses / planned turns | 11/20 |
+| Complete cited answers / answerable turns | 8/17 |
+| Complete source evidence at five / answerable turns | 17/17 |
+| Complete packed evidence / answerable turns | 17/17 |
+| Supported, correctly located emitted citation cards | 9/9 |
+| Validation failures, with successful provider transport | 6 |
+| Provider transport failures | 2/19 attempts |
+| Incomplete delivered answers | 1 |
 
-Same-agent source review finds one complete delivered answer, three unusable
-responses and 16 uncollected turns. No full-cohort accuracy or final gate is
-reported. Citation quality cannot be generalized from one delivered citation.
-Four actual provider attempts occurred, two transport failures and two transport
-successes. The latter identify the actual model as `gemini-3.5-flash-lite`.
-Cold encoder startup is included in each segment's first turn. These four
-observations do not establish a warm/public p95 or stability SLA.
+The scholarship answer correctly states that eligibility is conditional but omits the required later school announcement, so it fails completeness despite having a supported citation. The tuition answer explicitly says academic-year 2026-2027 tuition, which conveys an annual amount; a literal slash-year token is not required for semantic equivalence. No unsupported critical number was observed in delivered answers. The small emitted-citation denominator does not establish broad grounding reliability.
 
-The corpus/index, serving source, pinned BGE-M3, provider profile and environment
-are identical across the three linked collection segments. The collector gained
-an audited continuation option between segments one and two; this changed no
-serving function, prompt or validation rule. Continuation checks runtime hashes,
-the frozen cohort and durable attempt prefixes, and refuses to restart a partially
-attempted conversation. It checks locks for only the unsent suffix. No question
-was resent, and failures remain locked. The newest preflight checks 116 retained
-journals and finds the remaining 16 question strings unattempted. No held-out
-question has run. This is not the final candidate freeze.
+The old HTTP handler labelled all eight failures as provider unavailable. Six were actually source-validation failures. They remain baseline failures; no saved draft has been substituted for a delivered response. Nineteen provider attempts occurred; the future-year absence turn made no provider request. Segment cold starts remain included in timing. See the exact p50/p95 and per-turn semantic reasons in the review receipt.
 
-The workstation has optional other-provider credentials. Factory inspection
-without an explicit override would select `SmartAIRouter`. Before any baseline
-request, the collector explicitly set `CAMPUSAI_MULTI_PROVIDER=false`, verified
-the concrete Gemini client, and retained that setting. There was no fallback,
-credential rotation, quota-path change, retry or paid request. The local quota
-snapshot initially recorded three previous daily reservations and zero active
-leases/cooldown; its historical provider observations are not a current quota
-entitlement check. A later actual overload was retained, and collection stopped
-before the next question. A continuation used the next new question after the
-existing cooldown, without a provider health probe.
+- [Immutable completed summary and raw runtime bindings](completed-summary.json)
+- [Per-turn semantic judgments and denominators](semantic-review.json)
+- [Historical partial report](partial-README.md) and [partial summary](summary.json)
+- [Browser traces, screenshots and compact recording manifests](../../../../docs/evidence/uet-baseline-20261129/)
+- [20/20 locks and fresh dev40 preflight across 117 journals](../../../../docs/evidence/uet-baseline-20261129/completed-lock-audit.json)
 
-The first elevated setup could not read the newly built index. A sandboxed setup
-then failed because Chrome's GPU process could not start. Neither setup reserved
-or sent a question. Only the exact index files/directory, empty journal and lock
-registry needed by the owner process received read access; no recursive ACL reset
-was performed. The actual browser runs then used the owner process and kept
-screenshots, HTTP trace, ranks, eligibility sets, exact packed inputs, raw provider
-responses, parsed drafts, final responses and validation/timing stages.
+## Evidence and review feedback
 
-## Saved-draft diagnosis
+The final segment is `.local_artifacts/uet-baseline20-20261129-r5/results.json`, with journal `evaluation/uet-baseline20-20261129-r5/attempts.sqlite3`. Its actual-browser video is `.local_artifacts/uet-baseline20-20261129-r5/videos/web-session.mp4`, **381.25 seconds (6 minutes 21 seconds)**, SHA-256 `b8b3291b40c67f6e483c981ff0c7b6b8ef0df966aab46131e2c46e449977a074`. Answers hold for 12 seconds and expanded sources for eight seconds. It contains all remaining 16 turns, including errors; it is not a selected-success montage.
 
-The [offline replay](draft-replay.json) makes no provider request and changes no
-answer or production code. It reproduces two independent CN18 claim failures:
+The owner has reviewed r2/r3/r4 and reported that they mostly show provider-unavailable errors. This feedback is retained in `owner-review.json`. These three videos remain local because no deletion request for them has been received. The r5 and validation-fixture recordings have not yet been reviewed. MP4s remain excluded from Git; compact manifests, screenshots, traces and source bindings remain auditable. The previously reviewed 114.79-second pilot was already deleted under separate explicit authorization.
 
-1. The claim adds admission year 2026 although its exact support quote has no year.
-   The validator therefore rejects an unsupported numeric marker, despite the
-   correct year being present in server scope/source metadata.
-2. The second quote crosses the combined row/footnote separator. The source
-   fragments are individually preserved, so the exact-fragment guard rejects it.
+## Bounded remediation after baseline collection
 
-The packed generator input currently exposes combined content but omits those
-fragment boundaries. A future generic prompt/input change should expose each
-fragment and explain the year/quote contract; the guards should remain enabled.
-The HTTP layer also conflates response validation with provider unavailability.
-Do not fix or retune from held-out questions. Finish or explicitly close this
-partial baseline before measuring a different candidate; do not pool predictions.
+Two development-derived groups are being evaluated: source eligibility/shared conditions, and the generation/validation input contract. No held-out query has run, no locked question is resent, and the frozen bank/source snapshots remain unchanged.
 
-## Evidence and reproduction
+The generator now receives reviewed admission-year metadata and exact fragment boundaries. Explicit year phrases can bind only to that cited record; other numeric markers still require literal support. Cross-fragment fabricated quotes and multi-record numeric claims remain rejected. Offline replay of the 17 unchanged saved drafts accepts four previously rejected year-only drafts and still rejects CN18 fragment crossing and the CN8 multi-record numeric claim. This is a validator diagnostic, **not a new native accuracy score**. [Replay receipt](remediation-draft-replay.json)
 
-- [Summary, denominator and runtime hashes](summary.json).
-- [Browser receipts, screenshots and compact recording manifests](../../../../docs/evidence/uet-baseline-20261129/).
-- Local videos, still retained pending owner review:
-  `.local_artifacts/uet-baseline20-20261129-r2/videos/web-session.mp4` (36.97 s),
-  `-r3/videos/web-session.mp4` (81.79 s), and `-r4/videos/web-session.mp4` (47.09 s),
-  using the same directory-name prefix. MP4s and full frame manifests remain local.
+Validation failures now return HTTP 502 `answer_validation_failed` and a distinct source-check message. Genuine provider failures retain HTTP 503; quota errors retain HTTP 429. A real local Chrome fixture passes **34/34 checks**, including the distinction, with zero provider calls. [Checks and recording metadata](../../../../docs/evidence/uet-validation-20261129/)
 
-Recompute the summary without inference:
-
-```powershell
-.venv/Scripts/python.exe -m scripts.evaluation.summarize_uet_native --leaf .local_artifacts/uet-baseline20-20261129-r4/results.json --output <new-summary.json>
-.venv/Scripts/python.exe -m scripts.evaluation.replay_uet_draft --results .local_artifacts/uet-baseline20-20261129-r3/results.json --question-id uet-p-cn18 --output <new-replay.json>
-```
-
-The current collector can preflight or continue only unattempted turns with
-`--cohort baseline20 --resume-from <r4/results.json> --resume-journal
-evaluation/uet-baseline20-20261129-r4/attempts.sqlite3`, plus the unchanged index,
-Chrome path and new output/journal directories. Never restart the cohort from
-turn one. Retain all historical segments and the 20-turn denominator.
+Recompute the raw summary without inference using `python -m scripts.evaluation.summarize_uet_native --leaf .local_artifacts/uet-baseline20-20261129-r5/results.json --output <new-summary.json>`. Do not restart baseline20: every question is locked. Any fresh native development run must use the preselected development_check40 cohort and pass a new registry/journal preflight.

@@ -1,10 +1,38 @@
 import json
+import pytest
 from io import BytesIO
 from wsgiref.util import setup_testing_defaults
 
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
 from campusai.uet_web import make_uet_wsgi_app
+from campusai.llm.client import LLMError, LLMRateLimitError, LLMResponseError
+
+
+@pytest.mark.parametrize('error,status,kind', [
+    (LLMResponseError('private validation detail'), 502, 'answer_validation_failed'),
+    (LLMError('private provider detail'), 503, 'provider_unavailable'),
+    (LLMRateLimitError('private quota detail'), 429, 'provider_rate_limit'),
+])
+def test_uet_failure_kinds_are_distinct_and_do_not_expose_internal_details(monkeypatch, error, status, kind):
+    def fail(*args, **kwargs):
+        raise error
+    monkeypatch.setattr('campusai.uet_web.answer_uet', fail)
+    dense = DenseIndex()
+    items = [dict(chunk_id='fixture', content='Controlled source',
+                  metadata=dict(admission_year=2026, status='official', topic='tuition'))]
+    dense.build(items, corpus_id='error-fixture')
+    app = make_uet_wsgi_app(BM25Index(items), dense, object())
+    body = json.dumps({'question': 'Fixture transport question'}).encode()
+    environ = {}
+    setup_testing_defaults(environ)
+    environ.update(REQUEST_METHOD='POST', PATH_INFO='/api/query', CONTENT_TYPE='application/json',
+                   CONTENT_LENGTH=str(len(body)), **{'wsgi.input': BytesIO(body)})
+    statuses = []
+    response = b''.join(app(environ, lambda status, headers: statuses.append(status)))
+    assert int(statuses[0].split()[0]) == status
+    assert json.loads(response)['error'] == kind
+    assert b'private' not in response
 
 
 def test_uet_http_serves_citations_and_exposes_no_upload_route():

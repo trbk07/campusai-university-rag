@@ -170,12 +170,16 @@ form.addEventListener("submit", async (event) => {
     });
     if (activeRequest !== controller) return;
     if (!response.ok) {
+      const failure = await response.json().catch(() => ({}));
       const wait = Number(response.headers.get("Retry-After"));
       const retry = Number.isFinite(wait) && wait > 0 ? " Thử lại sau " + Math.ceil(wait) + " giây." : " Vui lòng thử lại sau.";
-      message.textContent = response.status === 429 ? "Dịch vụ đang bận hoặc đã chạm hạn mức." + retry :
+      const validationFailed = response.status === 502 && failure.error === "answer_validation_failed";
+      message.textContent = validationFailed ? "Câu trả lời AI chưa vượt qua kiểm tra nguồn nên chưa được hiển thị." :
+        response.status === 429 ? "Dịch vụ đang bận hoặc đã chạm hạn mức." + retry :
         response.status === 503 ? "Nhà cung cấp AI hiện chưa khả dụng." + retry : "Không thể xử lý yêu cầu." + retry;
       turn.classList.add("error");
-      status.textContent = "Yêu cầu không thành công. Đây là lỗi dịch vụ, không phải câu trả lời.";
+      status.textContent = validationFailed ? "Chưa có câu trả lời được kiểm chứng. Không tự động gửi lại yêu cầu." :
+        "Yêu cầu không thành công. Đây là lỗi dịch vụ, không phải câu trả lời.";
       return;
     }
     const result = await response.json();

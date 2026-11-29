@@ -13,7 +13,7 @@ import threading
 import time
 
 from campusai.deployment.local_server import make_local_server
-from campusai.llm.client import LLMError, LLMRateLimitError
+from campusai.llm.client import LLMError, LLMRateLimitError, LLMResponseError
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
 from campusai.uet_web import make_uet_wsgi_app
@@ -32,6 +32,8 @@ class FixtureSelector:
             raise LLMRateLimitError("controlled UI fixture")
         if self.mode == "unavailable":
             raise LLMError("controlled UI fixture")
+        if self.mode == "invalid_answer":
+            raise LLMResponseError("controlled invalid-answer fixture")
         if self.mode == "pending":
             self.entered.set()
             if not self.release.wait(20):
@@ -169,6 +171,14 @@ def main():
             settled()
             check(mode + "_displayed_as_error", f"document.querySelector('.answer:last-child').classList.contains('error') && document.querySelector('.answer:last-child').textContent.includes({json.dumps(expected)})")
         browser.screenshot("provider-error-fixture.png")
+        fixture.mode = "invalid_answer"
+        submit("Học phí — controlled validation fixture")
+        settled()
+        check("validation_failure_is_not_provider_unavailability",
+              "document.querySelector('.answer:last-child').classList.contains('error') && document.querySelector('.answer:last-child').textContent.includes('kiểm tra nguồn') && !document.querySelector('.answer:last-child').textContent.includes('chưa khả dụng')")
+        check("validation_failure_is_http_502",
+              "true" if trace[-1]["status"].startswith("502 ") else "false")
+        browser.screenshot("validation-error-fixture.png")
 
         fixture.mode = "pending"
         submit("Học phí — controlled abort fixture")

@@ -5,7 +5,7 @@ from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 from uuid import uuid4
 
-from .llm.client import LLMError, LLMRateLimitError
+from .llm.client import LLMError, LLMRateLimitError, LLMResponseError
 from .rag.uet_answer import answer_uet
 from .rag.context import validate_history
 from .web import STATIC, _bytes_response, _json_response, _read
@@ -80,6 +80,8 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
             return respond({**answer, "snapshot": snapshot})
         except LLMRateLimitError:
             return respond({"error": "provider_rate_limit"}, 429, retry_after=60)
+        except LLMResponseError:
+            return respond({"error": "answer_validation_failed"}, 502)
         except LLMError:
             return respond({"error": "provider_unavailable"}, 503)
         finally:

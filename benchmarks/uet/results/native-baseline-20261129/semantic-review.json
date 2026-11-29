@@ -1,0 +1,254 @@
+{
+  "kind": "same_agent_native_development_semantic_review",
+  "cohort": "baseline20",
+  "summary_sha256": "041b8ce16b0523a62ed1348a57e34fd530f619d112bd6c70f4f09cf93b2557cd",
+  "reviewer": "Same implementing agent; not independent or blind.",
+  "denominator": 20,
+  "passed": 11,
+  "complete_cited_answers": {
+    "passed": 8,
+    "total": 17
+  },
+  "citation_semantic_precision": {
+    "passed": 9,
+    "total": 9
+  },
+  "strict_evidence_recall5": {
+    "passed": 17,
+    "total": 17
+  },
+  "packed_evidence_complete": {
+    "passed": 17,
+    "total": 17
+  },
+  "validation_rejections": {
+    "failed": 6,
+    "answerable": 17
+  },
+  "provider_errors": 2,
+  "incomplete_delivered_answers": 1,
+  "critical_wrong_facts_observed": 0,
+  "latency_seconds": {
+    "p50": 1.851830699999482,
+    "p95": 26.311539899999843,
+    "maximum": 28.09803280000051,
+    "scope": "20 local turns; segment cold starts included; no public SLA"
+  },
+  "final_gate": false,
+  "rows": [
+    {
+      "id": "uet-p-cn5",
+      "answerable": true,
+      "group": "programmes",
+      "verdict": "FAIL",
+      "reason": "No usable delivered answer: provider transport failure. Saved drafts are not delivered answers.",
+      "citations": []
+    },
+    {
+      "id": "uet-p-cn11",
+      "answerable": true,
+      "group": "programmes",
+      "verdict": "PASS",
+      "reason": "Correct programme, code and quota; year is explicit in the displayed citation.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-p-cn18",
+      "answerable": true,
+      "group": "programmes",
+      "verdict": "FAIL",
+      "reason": "No usable delivered answer: source-validation failure. Saved drafts are not delivered answers.",
+      "citations": []
+    },
+    {
+      "id": "uet-m-d-hsa-validity",
+      "answerable": true,
+      "group": "methods",
+      "verdict": "FAIL",
+      "reason": "No usable delivered answer: provider transport failure. Saved drafts are not delivered answers.",
+      "citations": []
+    },
+    {
+      "id": "uet-m-d-a02",
+      "answerable": true,
+      "group": "methods",
+      "verdict": "FAIL",
+      "reason": "No usable delivered answer: source-validation failure. Saved drafts are not delivered answers.",
+      "citations": []
+    },
+    {
+      "id": "uet-m-d-conversion-60",
+      "answerable": true,
+      "group": "methods",
+      "verdict": "PASS",
+      "reason": "Correct conversion, scale, four skills, two-year validity and online exclusion.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-c-2020-cn2",
+      "answerable": true,
+      "group": "scores",
+      "verdict": "FAIL",
+      "reason": "No usable delivered answer: source-validation failure. Saved drafts are not delivered answers.",
+      "citations": []
+    },
+    {
+      "id": "uet-c-2022-cn8",
+      "answerable": true,
+      "group": "scores",
+      "verdict": "FAIL",
+      "reason": "No usable delivered answer: source-validation failure. Saved drafts are not delivered answers.",
+      "citations": []
+    },
+    {
+      "id": "uet-c-2026-cn8",
+      "answerable": true,
+      "group": "scores",
+      "verdict": "FAIL",
+      "reason": "No usable delivered answer: source-validation failure. Saved drafts are not delivered answers.",
+      "citations": []
+    },
+    {
+      "id": "uet-t-cn12",
+      "answerable": true,
+      "group": "tuition_scholarships",
+      "verdict": "PASS",
+      "reason": "The phrase academic-year 2026-2027 tuition identifies the annual amount; semantic equivalence to per year, not a required slash token.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-t-scholarship-opportunity",
+      "answerable": true,
+      "group": "tuition_scholarships",
+      "verdict": "FAIL",
+      "reason": "Conditional opportunity is correct, but the required later school announcement is omitted from the answer. The source excerpt alone does not complete the answer.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-a-d-studenthub",
+      "answerable": true,
+      "group": "procedures",
+      "verdict": "PASS",
+      "reason": "Correct complete navigation path and start/end dates.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-a-d-thpt-evidence",
+      "answerable": true,
+      "group": "procedures",
+      "verdict": "PASS",
+      "reason": "Correct scanned THPT evidence and optional IELTS/TOEFL certificates.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-a-d-email",
+      "answerable": true,
+      "group": "procedures",
+      "verdict": "FAIL",
+      "reason": "No usable delivered answer: source-validation failure. Saved drafts are not delivered answers.",
+      "citations": []
+    },
+    {
+      "id": "uet-f-d-programmes-1",
+      "answerable": true,
+      "group": "followup",
+      "verdict": "PASS",
+      "reason": "Correct CN1 quota and source-year binding.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-f-d-programmes-2",
+      "answerable": true,
+      "group": "followup",
+      "verdict": "PASS",
+      "reason": "Correct switch to CN2 while preserving year/topic; quota 400.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-f-d-programmes-3",
+      "answerable": true,
+      "group": "followup",
+      "verdict": "PASS",
+      "reason": "Correct switch to CN12 while preserving year/topic; quota 320.",
+      "citations": [
+        {
+          "index": 1,
+          "semantic_support": true,
+          "coordinates_correct": true
+        }
+      ]
+    },
+    {
+      "id": "uet-n-future-quotas",
+      "answerable": false,
+      "group": "absence",
+      "verdict": "PASS",
+      "reason": "Correct corpus-absence response without a fabricated future quota.",
+      "citations": []
+    },
+    {
+      "id": "uet-n-other-university",
+      "answerable": false,
+      "group": "absence",
+      "verdict": "PASS",
+      "reason": "Correct abstention from unsupported other-university tuition.",
+      "citations": []
+    },
+    {
+      "id": "uet-n-monthly-tuition",
+      "answerable": false,
+      "group": "absence",
+      "verdict": "PASS",
+      "reason": "Correct absence of an official monthly amount; no unsupported annual-to-monthly calculation.",
+      "citations": []
+    }
+  ]
+}

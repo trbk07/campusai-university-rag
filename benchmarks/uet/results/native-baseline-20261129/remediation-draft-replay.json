@@ -1,0 +1,440 @@
+{
+  "kind": "offline_saved_drafts_after_contract_change",
+  "provider_requests": 0,
+  "native_score": null,
+  "original_drafts_unchanged": true,
+  "validator_sha256": "7e9a2cdee3560988edf8fa383a03e661c7a6cc74ba64873b37eb76ee7d069a0e",
+  "replays": [
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-p-cn11",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Ngành Kỹ thuật điều khiển và tự động hoá có mã xét tuyển là CN11, mã ngành là 7520216 và số lượng tuyển sinh là 140.",
+          "support": [
+            {
+              "id": 2,
+              "quote": "Mã xét tuyển: CN11 | Tên ngành xét tuyển: Kỹ thuật điều khiển và tự động hoá | Mã ngành: 7520216 | Nhóm ngành: Kỹ thuật điện, điện tử và viễn thông | Số lượng tuyển sinh: 140"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "f9383a927682f2ccf806dc006c55174c44c405805bd2436639aa060e75c13e62"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-p-cn18",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": false,
+        "reason": "Invalid UET support quote"
+      },
+      "claims": [
+        {
+          "text": "Ngành Thiết kế công nghiệp và Đồ họa có mã xét tuyển là CN18, mã ngành là 75290A1 và chỉ tiêu tuyển sinh năm 2026 là 240.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Mã xét tuyển: CN18 | Tên ngành xét tuyển: Thiết kế công nghiệp và Đồ họa* | Mã ngành: 75290A1 | Nhóm ngành: Khác | Số lượng tuyển sinh: 240"
+            }
+          ],
+          "accepted": true
+        },
+        {
+          "text": "Dấu sao trong tên ngành Thiết kế công nghiệp và Đồ họa biểu thị đây là chương trình đào tạo thí điểm.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Tên ngành xét tuyển: Thiết kế công nghiệp và Đồ họa* | Mã ngành: 75290A1 | Nhóm ngành: Khác | Số lượng tuyển sinh: 240\n\n(-) * Chương trình đào tạo thí điểm."
+            }
+          ],
+          "accepted": false,
+          "reason": "Invalid UET support quote"
+        }
+      ],
+      "native_validation_error": "LLMResponseError",
+      "source_results_sha256": "f9383a927682f2ccf806dc006c55174c44c405805bd2436639aa060e75c13e62"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-m-d-a02",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Năm 2026, tổ hợp môn xét tuyển A02 gồm các môn Toán, Lý, Sinh áp dụng cho các ngành Công nghệ nông nghiệp và Công nghệ sinh học.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "TT: 6 | Tổ hợp môn xét tuyển: A02: Toán, Lý, Sinh | Ngành xét tuyển: Công nghệ nông nghiệp; Công nghệ sinh học"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": "LLMResponseError",
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-m-d-conversion-60",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Chứng chỉ IELTS Academic 6.0 được quy đổi thành 8,5 điểm môn tiếng Anh (thang 10).",
+          "support": [
+            {
+              "id": 2,
+              "quote": "TT: 2 | IELTS Academic: 6.0 | TOEFL iBT: 79-87 | Điểm quy đổi (thang 10): 8,5"
+            }
+          ],
+          "accepted": true
+        },
+        {
+          "text": "Điều kiện đối với chứng chỉ là phải đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi và không chấp nhận chứng chỉ thi online.",
+          "support": [
+            {
+              "id": 2,
+              "quote": "Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-c-2020-cn2",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Năm 2020, mã xét tuyển CN2 thuộc ngành hoặc nhóm ngành Máy tính và Robot theo phương thức THPT với điểm trúng tuyển là 27.25.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Phương thức: THPT | Mã xét tuyển: CN2 | Ngành/nhóm ngành: Máy tính và Robot | Điểm trúng tuyển: 27.25"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": "LLMResponseError",
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-c-2022-cn8",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": false,
+        "reason": "Numeric UET claims must bind to one source record"
+      },
+      "claims": [
+        {
+          "text": "Điểm chuẩn năm 2022 theo phương thức SAT của ngành Khoa học máy tính (mã ngành CN8) là 27.7 điểm trên thang điểm 30.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Mã ngành: CN8 | Tên ngành: Khoa học máy tính ** | SAT: 27.7 | ĐGNL: 24 | IELTS: 26.5 | THPT: 27.25"
+            },
+            {
+              "id": 6,
+              "quote": "Điểm chuẩn trúng tuyển được công bố theo thang điểm 30;"
+            }
+          ],
+          "accepted": false,
+          "reason": "Numeric UET claims must bind to one source record"
+        }
+      ],
+      "native_validation_error": "LLMResponseError",
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-c-2026-cn8",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Năm 2026, ngành Khoa học máy tính (mã xét tuyển CN8) có điểm trúng tuyển là 26,86 và tiêu chí phụ là NV<=1.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Nhóm ngành: Máy tính | Mã ngành: 7480101 | Ngành đào tạo: Khoa học máy tính | Mã xét tuyển: CN8 | Điểm trúng tuyển: 26,86 | Tiêu chí phụ: NV<=1"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": "LLMResponseError",
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-t-cn12",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Học phí năm học 2026-2027 của ngành Trí tuệ nhân tạo (mã tuyển sinh CN12) là 38.000.000 đồng.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Mã tuyển sinh: CN12 | Ngành/chương trình: Trí tuệ nhân tạo | Học phí năm học 2026-2027: 38.000.000 đồng"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-t-scholarship-opportunity",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Thí sinh trúng tuyển vào Trường Đại học Công nghệ có cơ hội được xem xét hưởng chính sách học bổng của Chính phủ theo Nghị định số 179/2026/NĐ-CP chứ không phải chắc chắn nhận được học bổng.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Thí sinh trúng tuyển vào Trường Đại học Công nghệ có cơ hội được xem xét hưởng chính sách học bổng của Chính phủ dành cho người học các chương trình đào tạo thuộc lĩnh vực khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược theo Nghị định số 179/2026/NĐ-CP ngày 20/5/2026 của Chính phủ"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-a-d-studenthub",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Thí sinh nộp minh chứng xét tuyển trực tuyến tại Website Studenthub, mục Thông tin đào tạo, chọn Thông tin cá nhân rồi vào mục Minh chứng xét tuyển, từ ngày 15/08/2026 đến ngày 03/09/2026.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Thí sinh nộp Online tại Website Studenthub => Thông tin đào tạo => Thông tin cá nhân => Minh chứng xét tuyển từ ngày 15/08/2026 đến ngày 03/09/2026"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-a-d-thpt-evidence",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Theo phương thức trúng tuyển bằng kết quả thi THPT năm 2026, thí sinh cần nộp bản scan Giấy chứng nhận kết quả thi THPT 2026 và bản scan Chứng chỉ IELTS/TOEFL nếu có.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Phương thức trúng tuyển: Theo kết quả thi THPT năm 2026 | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan); – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-a-d-email",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Email liên hệ tuyển sinh của Trường Đại học Công nghệ, ĐHQGHN trong thông báo điều chỉnh năm 2026 là TuyensinhDHCN@vnu.edu.vn.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "E-mail: TuyensinhDHCN@vnu.edu.vn"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": "LLMResponseError",
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-f-d-programmes-1",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Chỉ tiêu tuyển sinh của ngành Công nghệ thông tin (mã xét tuyển CN1) là 460.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Mã xét tuyển: CN1 | Tên ngành xét tuyển: Công nghệ thông tin | Mã ngành: 7480201 | Nhóm ngành: Công nghệ thông tin | Số lượng tuyển sinh: 460"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-f-d-programmes-2",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Ngành Kỹ thuật máy tính với mã xét tuyển CN2 có số lượng tuyển sinh là 400 chỉ tiêu.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Mã xét tuyển: CN2 | Tên ngành xét tuyển: Kỹ thuật máy tính | Mã ngành: 7480106 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 400"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-f-d-programmes-3",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [
+        {
+          "text": "Ngành Trí tuệ nhân tạo có mã xét tuyển CN12 với số lượng tuyển sinh là 320.",
+          "support": [
+            {
+              "id": 1,
+              "quote": "Mã xét tuyển: CN12 | Tên ngành xét tuyển: Trí tuệ nhân tạo | Mã ngành: 7480107 | Nhóm ngành: Máy tính | Số lượng tuyển sinh: 320"
+            }
+          ],
+          "accepted": true
+        }
+      ],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-n-other-university",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    },
+    {
+      "kind": "offline_saved_draft_validation",
+      "question_id": "uet-n-monthly-tuition",
+      "provider_requests": 0,
+      "generated_answer": false,
+      "production_changed": false,
+      "native_score": null,
+      "whole_draft": {
+        "accepted": true
+      },
+      "claims": [],
+      "native_validation_error": null,
+      "source_results_sha256": "7c5a9f36505d13c572aa075c75d6846bc879e63b0815d304c840a732a4df7ba5"
+    }
+  ]
+}

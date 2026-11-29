@@ -28,7 +28,10 @@ def build_application(index, *, state_root=None):
     retrieval_runtime().register_encoder_snapshot(
         model, revision, encoder, env["CAMPUSAI_DENSE_MANIFEST_SHA256"]
     )
-    llm = create_llm(root / "configs" / "free_llm.yaml", state_root=state_root)
+    # UET uses the same fixed primary as measured native evaluation. Optional
+    # workstation credentials must not silently enable cross-provider routing.
+    env["CAMPUSAI_MULTI_PROVIDER"] = "false"
+    llm = create_llm(root / "configs" / "free_llm.yaml", environ=env, state_root=state_root)
     try:
         return make_uet_wsgi_app(bm25, dense, llm), llm.close
     except BaseException:

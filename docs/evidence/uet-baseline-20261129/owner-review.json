@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-29",
+  "reviewed": [
+    "uet-baseline20-20261129-r2",
+    "uet-baseline20-20261129-r3",
+    "uet-baseline20-20261129-r4"
+  ],
+  "feedback": "Owner reviewed these three videos and reported that they mostly show AI provider unavailable.",
+  "deletion_authorized": false,
+  "action": "Retain these MP4s. Separate transport failures from source-validation failures. The new r5 recording has not yet been reviewed."
+}

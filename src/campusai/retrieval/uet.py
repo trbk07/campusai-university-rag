@@ -9,8 +9,8 @@ _PROGRAMME_CODE = re.compile(r"\bCN\d+\b", re.IGNORECASE | re.ASCII)
 
 
 def programme_codes(text, topic):
-    if topic not in {"cutoff", "tuition", "entry_threshold"}:
-        return set()
+    # Explicit programme identifiers apply across topics; regex topic hints
+    # must not allow unrelated programme rows to crowd out the requested one.
     return {value.upper() for value in _PROGRAMME_CODE.findall(text)}
 
 
@@ -20,20 +20,27 @@ def retrieve_uet(query, bm25, dense, *, year=None, topic=None, top_k=8):
     by_id = {
         item["chunk_id"]: item
         for item in dense.items
-        if (topic is None or item["metadata"]["topic"] == topic)
-        and (
-            item["metadata"]["status"] == "official"
+        if (item["metadata"]["status"] == "official"
             or (year is not None and topic == "hsa_exam"
+                and item["metadata"]["topic"] == "hsa_exam"
                 and item["metadata"]["status"] == "provisional")
         )
     }
     if year is None:
-        year = max((item["metadata"]["admission_year"] for item in by_id.values()), default=None)
+        seasons = [item["metadata"]["admission_year"] for item in by_id.values()
+                   if topic is None or item["metadata"]["topic"] == topic]
+        year = max(seasons or [item["metadata"]["admission_year"]
+                               for item in by_id.values()], default=None)
     codes = programme_codes(query, topic)
     eligible = {
         key for key, item in by_id.items()
         if item["metadata"]["admission_year"] == year
-        and (not codes or codes.intersection(programme_codes(item["content"], topic)))
+        and (not codes or topic is None or item["metadata"]["topic"] == topic)
+        # A programme and a subject together provide a specific row scope.
+        # Topic alone must not hide cross-section evidence (e.g. eligibility).
+        # Code-free shared conditions remain eligible within that scope.
+        and (not codes or not programme_codes(item["content"], topic)
+             or codes.intersection(programme_codes(item["content"], topic)))
     }
     if not eligible:
         return []

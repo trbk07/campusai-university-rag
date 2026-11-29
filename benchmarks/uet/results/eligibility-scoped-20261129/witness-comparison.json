@@ -1,0 +1,4441 @@
+{
+  "kind": "matched_development_known_source_witness_recall",
+  "provider_requests": 0,
+  "holdout_queries_executed": 0,
+  "reviewed_qrels_sha256": "7d758768a7e2a3d0935414b260f59058838065e0338904d34b2166441bbd0b7f",
+  "interpretation": "Same 80 development queries, 70 answerable. Frozen existing reviewed complete source-witness units only. New union candidates remain unjudged; these are conservative coverage lower bounds, not new MRR/nDCG or answer accuracy. No unknown candidate is automatically labelled irrelevant.",
+  "candidates": {
+    "ablation": {
+      "raw_sha256": "438cb469595de5179177aba8babf72b7baa08e6bc87b6793efdd4fb00f908c82",
+      "modes": {
+        "bm25": {
+          "passed5": 62,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-p-cn5",
+            "uet-m-d-sat-validity",
+            "uet-m-d-x06",
+            "uet-th-cn12",
+            "uet-th-cn1",
+            "uet-th-cn4",
+            "uet-a-d-eligibility",
+            "uet-f-d-programmes-3"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "dense": {
+          "passed5": 61,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-p-cn11",
+            "uet-m-d-sat-validity",
+            "uet-m-d-x06",
+            "uet-m-d-preselection",
+            "uet-th-cn12",
+            "uet-th-cn1",
+            "uet-th-cn4",
+            "uet-t-scholarship-cn8",
+            "uet-a-d-eligibility"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "hybrid": {
+          "passed5": 63,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-m-d-sat-validity",
+            "uet-m-d-x06",
+            "uet-th-cn12",
+            "uet-th-cn1",
+            "uet-th-cn4",
+            "uet-t-scholarship-cn8",
+            "uet-a-d-eligibility"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "serving_hybrid8": {
+          "passed5": 63,
+          "denominator": 70,
+          "packed": 64,
+          "misses": [
+            "uet-m-d-sat-validity",
+            "uet-m-d-x06",
+            "uet-th-cn12",
+            "uet-th-cn1",
+            "uet-th-cn4",
+            "uet-t-scholarship-cn8",
+            "uet-a-d-eligibility"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": false,
+              "packing": true
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": true
+            }
+          ]
+        }
+      }
+    },
+    "eligibility-20261129": {
+      "raw_sha256": "bd888359ad7e3264a20823f4eb5ae20a577f9d1db3ec4a081dc782889c821901",
+      "modes": {
+        "bm25": {
+          "passed5": 60,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-p-cn1",
+            "uet-p-cn5",
+            "uet-p-cn7",
+            "uet-p-cn8",
+            "uet-p-cn10",
+            "uet-p-cn13",
+            "uet-th-cn4",
+            "uet-f-d-programmes-1",
+            "uet-f-d-programmes-2",
+            "uet-f-d-programmes-3"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "dense": {
+          "passed5": 56,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-p-cn1",
+            "uet-p-cn4",
+            "uet-p-cn5",
+            "uet-p-cn7",
+            "uet-p-cn8",
+            "uet-p-cn10",
+            "uet-p-cn11",
+            "uet-p-cn18",
+            "uet-m-d-a00",
+            "uet-m-d-preselection",
+            "uet-th-cn4",
+            "uet-t-scholarship-cn8",
+            "uet-a-d-eligibility",
+            "uet-f-d-programmes-1"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "hybrid": {
+          "passed5": 61,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-p-cn1",
+            "uet-p-cn4",
+            "uet-p-cn5",
+            "uet-p-cn7",
+            "uet-p-cn10",
+            "uet-p-cn11",
+            "uet-th-cn4",
+            "uet-t-scholarship-cn8",
+            "uet-f-d-programmes-1"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "serving_hybrid8": {
+          "passed5": 61,
+          "denominator": 70,
+          "packed": 64,
+          "misses": [
+            "uet-p-cn1",
+            "uet-p-cn4",
+            "uet-p-cn5",
+            "uet-p-cn7",
+            "uet-p-cn10",
+            "uet-p-cn11",
+            "uet-th-cn4",
+            "uet-t-scholarship-cn8",
+            "uet-f-d-programmes-1"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": false,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": false,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": false,
+              "packing": true
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": true
+            }
+          ]
+        }
+      }
+    },
+    "eligibility-scoped-20261129": {
+      "raw_sha256": "a3719dc0fa362af9335195325cbc7e3bed7b0b7d5cf3e3eae867f9436b865f34",
+      "modes": {
+        "bm25": {
+          "passed5": 60,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-p-cn1",
+            "uet-p-cn5",
+            "uet-p-cn7",
+            "uet-p-cn8",
+            "uet-p-cn10",
+            "uet-p-cn13",
+            "uet-th-cn4",
+            "uet-f-d-programmes-1",
+            "uet-f-d-programmes-2",
+            "uet-f-d-programmes-3"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "dense": {
+          "passed5": 58,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-p-cn1",
+            "uet-p-cn4",
+            "uet-p-cn8",
+            "uet-p-cn10",
+            "uet-p-cn11",
+            "uet-p-cn18",
+            "uet-m-d-a00",
+            "uet-m-d-preselection",
+            "uet-th-cn4",
+            "uet-t-scholarship-cn8",
+            "uet-a-d-eligibility",
+            "uet-f-d-programmes-1"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "hybrid": {
+          "passed5": 63,
+          "denominator": 70,
+          "packed": null,
+          "misses": [
+            "uet-p-cn1",
+            "uet-p-cn4",
+            "uet-p-cn5",
+            "uet-p-cn10",
+            "uet-p-cn11",
+            "uet-th-cn4",
+            "uet-f-d-programmes-1"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": false,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": null
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": null
+            }
+          ]
+        },
+        "serving_hybrid8": {
+          "passed5": 63,
+          "denominator": 70,
+          "packed": 65,
+          "misses": [
+            "uet-p-cn1",
+            "uet-p-cn4",
+            "uet-p-cn5",
+            "uet-p-cn7",
+            "uet-p-cn10",
+            "uet-p-cn11",
+            "uet-f-d-programmes-1"
+          ],
+          "rows": [
+            {
+              "id": "uet-p-cn1",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-p-cn2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn4",
+              "recall5": false,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn5",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-p-cn7",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-p-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn10",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-p-cn11",
+              "recall5": false,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn13",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn14",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn15",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-p-cn18",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-overview",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-hsa-validity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-sat-validity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-a00",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-a01",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-a02",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-x06",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-certificate-four-skills",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-certificate-validity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-certificate-online",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-60",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-65",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-conversion-toefl102",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-70",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-85",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-bonus-application",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-m-d-preselection",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2020-cn2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2021-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2022-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2023-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2026-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2025-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2024-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2022-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2024-cn5",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-c-2025-cn10",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-th-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-th-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-th-cn4",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn12",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn13",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn15",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn4",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-cn18",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-scholarship-opportunity",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-scholarship-cn8",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-t-growth",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-portal",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-studenthub",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-sat-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-hsa-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-thpt-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-direct-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-province-evidence",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-phone",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-email",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-a-d-eligibility",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-programmes-1",
+              "recall5": false,
+              "packing": false
+            },
+            {
+              "id": "uet-f-d-programmes-2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-programmes-3",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-tuition-1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-tuition-2",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-score-1",
+              "recall5": true,
+              "packing": true
+            },
+            {
+              "id": "uet-f-d-score-2",
+              "recall5": true,
+              "packing": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

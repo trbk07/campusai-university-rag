@@ -1,0 +1,13 @@
+{
+  "tests_passed": 3457,
+  "seconds": 34.93,
+  "browser_fixture_checks_passed": 34,
+  "browser_provider_calls": 0,
+  "limitations": "Full suite includes legacy and pre-existing local identity-cache tests; not 3457 admissions accuracy cases.",
+  "source_hashes": {
+    "src\\campusai\\rag\\uet_answer.py": "7e9a2cdee3560988edf8fa383a03e661c7a6cc74ba64873b37eb76ee7d069a0e",
+    "src\\campusai\\retrieval\\uet.py": "37650e40104144d1080ed1e3adb9ab85351e501844e456823d9203c65a996b1d",
+    "src\\campusai\\uet_web.py": "7e2d28486d19bac45090851f29c1d57ba24a3faa15a547f746dce6c39fa1e2a7",
+    "scripts\\operations\\serve_uet.py": "4242cb6e3dab07cb8383c16712c41a038c0f106e0ff06b25a81949bfdd3d0169"
+  }
+}

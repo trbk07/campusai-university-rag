@@ -12,7 +12,7 @@ from campusai.llm import client
 from campusai.rag.uet_answer import answer_uet
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
-from scripts.evaluation.check_uet_native_ui import load_cohort, remaining_cohort
+from scripts.evaluation.check_uet_native_ui import load_cohort, remaining_cohort, stop_for_service_error
 from scripts.release.native_journal import question_digest
 from scripts.evaluation.uet_native_observation import observed_request, observe_pipeline
 
@@ -95,3 +95,15 @@ def test_continuation_keeps_failure_locked_and_refuses_candidate_drift_or_partia
     result_path.write_text(json.dumps(result), encoding='utf8')
     with pytest.raises(ValueError, match='interrupted_conversation'):
         remaining_cohort(tmp_path, case, result_path, journal_path)
+
+
+def test_continue_after_observed_validation_failure_but_stop_on_service_failure():
+    record = dict(http_status=503, pipeline=dict(validation={'error_type': 'LLMResponseError'},
+        generation={'result': {'claims': []}}, provider_attempts=[{'result': {}}]))
+    assert stop_for_service_error(record) is False
+    record['pipeline']['provider_attempts'][0] = {'error_type': 'LLMProviderError'}
+    assert stop_for_service_error(record) is True
+    record['pipeline']['provider_attempts'] = []
+    assert stop_for_service_error(record) is True
+    record['http_status'] = 200
+    assert stop_for_service_error(record) is False
