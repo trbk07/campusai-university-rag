@@ -1,0 +1,47 @@
+{
+  "kind": "official_provider_policy_prerequisite_audit",
+  "observed_utc": "2026-11-29T07:55:12.460712+00:00",
+  "source_commit": "7f7c2a74a8262304a9e3927401c00a411e67d311",
+  "fixed_model": "gemini-3.5-flash-lite",
+  "sources": [
+    {
+      "requested_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "resolved_url": "https://aistudio.google.com/docs/pricing",
+      "section": "Gemini 3.5 Flash-Lite / Standard",
+      "finding": "Published pricing lists input and output as free on Free Tier for this exact model. This is product-level pricing, not verification of the owner's project tier, remaining quota or reliability."
+    },
+    {
+      "requested_url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "resolved_url": "https://aistudio.google.com/docs/rate-limits",
+      "section": "How rate limits work / Usage tiers / Gemini API rate limits",
+      "finding": "RPM, input TPM and RPD apply per project. Active limits are visible in AI Studio and depend on tier/account status; published limits do not guarantee actual capacity. Some Free projects require verification. No default RPM/TPM/RPD is inferred for the owner."
+    },
+    {
+      "requested_url": "https://ai.google.dev/gemini-api/docs/troubleshooting",
+      "resolved_url": "https://aistudio.google.com/docs/troubleshooting",
+      "section": "Project restricted or unavailable",
+      "finding": "Some projects/accounts are ineligible for Free Tier. The guide explicitly warns that read-only model metadata (illustrated with models.list) does not check tier/billing eligibility or guarantee inference access. A successful models.get observation is not used here as generation entitlement evidence. No claim is made that the owner is restricted or has a billing problem."
+    },
+    {
+      "requested_url": "https://aistudio.google.com/status",
+      "section": "Public status page",
+      "finding": "The retrieved document exposed only an iframe reference and no readable component/incident state. Current official service status is NOT VERIFIED. Third-party status aggregators were excluded; no operational/recovery claim is made."
+    }
+  ],
+  "owner_project_status": "UNKNOWN; authenticated project dashboard not available to this agent",
+  "owner_active_limits": {"rpm": null, "input_tpm": null, "rpd": null},
+  "owner_question_sent": "Open AI Studio Projects/Rate limits for the existing CampusAI key's project and report Free/nonzero limits, verification or unavailable state, or inability to access. Do not send credentials, enable Billing or upgrade.",
+  "owner_question_status_at_recording": "PENDING",
+  "generation_decision": "Keep provider generation deferred under the existing service-error stop rule. Any permitted later native check must use fresh preselected questions after lock/quota preflight; never resend locked questions or pool a changed-runtime suffix into dev40.",
+  "code_decision": "Saved drafts already include the omitted material conditions in evidence, and the prompt already requests restrictions. No evidence justifies duplicate prompt instructions, benchmark-specific rules, relaxed guards or automatic source-answer injection. Preserve the one remaining post-development generic fix.",
+  "new_authenticated_metadata_gets": 0,
+  "new_provider_generation_requests": 0,
+  "new_retrieval_requests": 0,
+  "heldout_queries": 0,
+  "locked_questions_resent": 0,
+  "runtime_changed": false,
+  "additional_generic_application_fixes": 0,
+  "remaining_post_dev_generic_fixes": 1,
+  "hosting_prerequisite": "Authenticated eligible free Vercel/backend allocation remains unresolved. No new infrastructure/model sprint, upgrade, purchase, paid fallback or notebook/tunnel deployment.",
+  "release_status": "LOCAL_MVP; NOT DONE"
+}
