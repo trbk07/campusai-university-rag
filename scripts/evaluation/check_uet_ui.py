@@ -36,7 +36,9 @@ class FixtureSelector:
             self.entered.set()
             if not self.release.wait(20):
                 raise LLMError("fixture release timed out")
-        return {"evidence_ids": [1]}
+        content = json.loads(prompt.split("\n", 1)[1])["evidence"][0]["content"]
+        return {"claims": [{"text": content[-1100:], "support": [
+            {"id": 1, "quote": content[-1100:]}]}], "missing_information": False}
 
 
 def main():
@@ -147,7 +149,7 @@ def main():
         submit("Học phí năm 2027 — kiểm thử thiếu nguồn")
         settled()
         check("insufficient_evidence_is_visible", "!!document.querySelector('.answer.notice') && !document.querySelector('.source')")
-        submit("Kiểm thử làm rõ")
+        submit("Học phí 2025 và 2026 — kiểm thử làm rõ năm")
         settled()
         check("clarification_is_visible", "document.querySelector('#service-status').textContent.includes('Cần làm rõ')")
 

@@ -1,0 +1,199 @@
+{
+  "kind": "uet_ui_controlled_fixture_browser_check",
+  "provider_attempts": 0,
+  "real_encoder_loaded": false,
+  "admissions_accuracy_measured": false,
+  "started_utc": "2026-11-29T02:20:50.513010+00:00",
+  "checks": [
+    {
+      "check": "desktop_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "desktop_primary_token",
+      "pass": true
+    },
+    {
+      "check": "welcome_800_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "welcome_390_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "welcome_360_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "source_metadata_and_pdf_anchor",
+      "pass": true
+    },
+    {
+      "check": "untrusted_answer_is_text",
+      "pass": true
+    },
+    {
+      "check": "source_excerpt_expands",
+      "pass": true
+    },
+    {
+      "check": "long_answer_360_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "copy_contains_source",
+      "pass": true
+    },
+    {
+      "check": "reset_clears_turns",
+      "pass": true
+    },
+    {
+      "check": "insufficient_evidence_is_visible",
+      "pass": true
+    },
+    {
+      "check": "clarification_is_visible",
+      "pass": true
+    },
+    {
+      "check": "rate_limit_displayed_as_error",
+      "pass": true
+    },
+    {
+      "check": "unavailable_displayed_as_error",
+      "pass": true
+    },
+    {
+      "check": "pending_disables_duplicate_send",
+      "pass": true
+    },
+    {
+      "check": "abort_discloses_server_work",
+      "pass": true
+    },
+    {
+      "check": "reset_after_abort_restores_composer",
+      "pass": true
+    },
+    {
+      "check": "no_browser_exceptions",
+      "pass": true
+    }
+  ],
+  "source_sha256": {
+    "src/campusai/ui/pages/admissions.html": "d5e4ba34a2d11a84facdfe239a946bc8c548f5f72f956efb19ede9bea3aa3e16",
+    "src/campusai/ui/styles/admissions.css": "72a813bf03bb2a4936cdff8cf3ae326b10cc882b89df425137920bff33670e4f",
+    "src/campusai/ui/scripts/admissions.js": "1bcfef3eb8044375f51f013efe08e26ccd90684fca44fb286910ee5ef88ebf59",
+    "src/campusai/uet_web.py": "c19a9bbf465936918c75b3f9fdf51742016542342c9192ba0cbdc0a8f240a82a",
+    "src/campusai/rag/uet_answer.py": "940b5555699fe4a6a11bd0c2caa7c04bb44d9f0f3d7914d29976430fdacac922"
+  },
+  "status": "PASS",
+  "browser_exceptions": [],
+  "http_trace": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T02:20:50.989266+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/uet-assets/admissions.css",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T02:20:50.999477+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/uet-assets/admissions.js",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T02:20:50.999996+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T02:20:51.046448+00:00"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": "404 Error",
+      "at_utc": "2026-11-29T02:20:51.048033+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T02:20:51.728683+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T02:20:52.131366+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T02:20:52.387381+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "429 Error",
+      "at_utc": "2026-11-29T02:20:52.657581+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "503 Error",
+      "at_utc": "2026-11-29T02:20:52.913092+00:00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "status": "200 OK",
+      "at_utc": "2026-11-29T02:20:53.221705+00:00"
+    }
+  ],
+  "ended_utc": "2026-11-29T02:20:53.721096+00:00"
+}

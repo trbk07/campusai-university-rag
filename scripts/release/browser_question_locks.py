@@ -31,3 +31,36 @@ def check_new_questions(root,questions):
         finally:connection.close()
     return dict(question_sha256=digests,registry_sha256=sha(root/'evaluation/results/campusai_100_remediation_20261103/results.json'),
                 retained_journals_sha256=journals,all_genuinely_unasked=True)
+
+
+def persist_attempt_locks(root, journal_path, *, case_id):
+    """Append actual reservations to the canonical registry, never unlock them.
+
+    Idempotent per retained journal. Provider failures and unfinished requests
+    are reservations too. Existing scores and lock entries are preserved.
+    """
+    root = Path(root).resolve()
+    journal_path = Path(journal_path).resolve()
+    relative = journal_path.relative_to(root).as_posix()
+    registry_path = root / 'evaluation/results/campusai_100_remediation_20261103/results.json'
+    registry = json.loads(registry_path.read_text(encoding='utf-8'))
+    entries = registry['question_lock_registry']['entries']
+    connection = sqlite3.connect(journal_path.as_uri() + '?mode=ro', uri=True)
+    try:
+        attempts = connection.execute('SELECT digest,turn FROM attempts').fetchall()
+    finally:
+        connection.close()
+    for digest, turn in attempts:
+        if (not isinstance(digest, str) or len(digest) != 64
+                or any(c not in '0123456789abcdef' for c in digest) or type(turn) is not int):
+            raise ValueError('invalid_reserved_question_binding')
+        entry = entries.setdefault(digest, dict(first_run=relative, first_case=case_id,
+                                               first_turn=turn, attempt_records=0))
+        journals = entry.setdefault('retained_attempt_journals', [])
+        if relative not in journals:
+            journals.append(relative)
+            entry['attempt_records'] += 1
+    registry['question_lock_registry']['distinct_locked_questions'] = len(entries)
+    temporary = registry_path.with_suffix('.json.uet-lock-pending')
+    temporary.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    temporary.replace(registry_path)

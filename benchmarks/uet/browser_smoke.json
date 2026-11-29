@@ -1,0 +1,9 @@
+{
+  "kind": "functional_development_smoke_not_final_benchmark",
+  "turns": [
+    {"question": "Em định học CN13 tại UET, học phí năm học 2026-2027 là bao nhiêu?", "reset": true},
+    {"question": "Còn CN15 thì sao ạ?", "reset": false},
+    {"question": "Chứng chỉ IELTS thi trực tuyến có được UET nhận để quy đổi trong tuyển sinh 2026 không ạ?", "reset": true},
+    {"question": "UET đã có mức học phí chính thức cho năm 2028 chưa ạ?", "reset": true}
+  ]
+}

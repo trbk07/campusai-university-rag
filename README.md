@@ -12,6 +12,8 @@ The target corpus covers programmes, cutoffs, admissions methods, tuition and en
 
 The current pilot contains 205 reviewed evidence records. Separate offline diagnostics retained 11/11 answerable evidence hits plus 1/1 correct absence, and 8/8 certificate/subject-combination evidence hits at five. These are retrieval checks; the planned final answer-accuracy evaluation and public HTTPS demo have not run. [Quality and release report](docs/UET_FINAL_REPORT.md)
 
+A small real-inference browser probe answered CN13 tuition, a CN15 follow-up and the online-IELTS restriction with official PDF citations, then abstained on missing 2028 tuition evidence. This is local functional evidence, not the final benchmark. The native recording lasts 1 minute 55 seconds and stays local under the video-retention policy. [Saved responses and trace](docs/evidence/uet-native-20261129/results.json) · [Actual follow-up screenshot](docs/evidence/uet-native-20261129/turn-2-answer.png)
+
 ## Data and retrieval
 
 - Reviewed evidence records carry source URLs, SHA-256 digests, admissions years and document locations. Sources include public HTML pages, PDFs and image tables.

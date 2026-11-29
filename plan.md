@@ -14,9 +14,9 @@ The roadmap below remains the acceptance contract. A task's implementation does 
 | --- | --- | --- |
 | D1 audit | Canonical origin and unchanged Git identity checked; audited tree passed 3,392 offline tests | Complete module/support and hosting audit |
 | D2 corpus | 205 reviewed pilot records; pinned real BGE-M3; subject/certificate tables visually checked with conditions | Broader historical/topic coverage and release source manifest |
-| D3–D5 quality | Separate retrieval diagnostics: 11/11 answerable plus 1/1 absence; methods 8/8, zero provider calls | Freeze 80 dev / 40 test bank, ablation, complete grounded answers and conversation, native evaluation |
-| D6 UI/backend | Read-only UET app; 28/28 controlled browser UI checks with local video, screenshots and HTTP trace | Real inference, short history and remaining public safety gates |
-| D7–D8 acceptance/QA | Offline baseline verified; CI/container/package PASS for `52cfe466`; historical artifacts preserved | Candidate freeze, one-time held-out evaluation and actual inference demo |
+| D3–D5 quality | Separate retrieval diagnostics: 11/11 answerable plus 1/1 absence; methods 8/8; concise generation with literal quote/ID controls | Freeze 80 dev / 40 test bank, ablation, semantic grounding and complete native evaluation |
+| D6 UI/backend | Read-only app; bounded user context; 28/28 fixture checks; native browser probe: three supported answers plus one absence response, with a 114.79-second local video | Broader native/mobile acceptance and remaining public safety gates |
+| D7–D8 acceptance/QA | 3,403 offline tests PASS after generation/context; CI/container/package PASS for `e604a8e1`; historical artifacts preserved | Candidate freeze, one-time held-out evaluation and public inference demo |
 | D9–D10 public release | Owner confirmed no existing host; free-tier preflight documented | Authenticated Vercel and eligible backend hosting, security gates, public HTTPS inference |
 
 Current status: `LOCAL_MVP`, acceptance incomplete. No final answer-accuracy score, public URL or DONE claim. Hosting remains unresolved; continue independent local work. Do not upgrade accounts, buy resources or change the embedding model to bypass the hosting constraint.

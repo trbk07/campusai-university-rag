@@ -7,6 +7,7 @@ from uuid import uuid4
 
 from .llm.client import LLMError, LLMRateLimitError
 from .rag.uet_answer import answer_uet
+from .rag.context import validate_history
 from .web import STATIC, _bytes_response, _json_response, _read
 from .web_documents import WebError
 
@@ -60,17 +61,22 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
             return respond({"error": "body_too_large" if error.status == 413 else "invalid_body"}, error.status)
         except (ValueError, RecursionError):
             return respond({"error": "invalid_request"}, 400)
-        if not isinstance(payload, dict) or payload.keys() - {"question", "admission_year"}:
+        if not isinstance(payload, dict) or payload.keys() - {"question", "admission_year", "history"}:
             return respond({"error": "invalid_request"}, 400)
         question = payload.get("question")
         year = payload.get("admission_year")
+        history = payload.get("history")
+        try:
+            validate_history(history)
+        except ValueError:
+            return respond({"error": "invalid_history"}, 400)
         if (not isinstance(question, str) or not question.strip() or len(question) > 1500
                 or (year is not None and (type(year) is not int or not 2000 <= year <= 2099))):
             return respond({"error": "invalid_request"}, 400)
         if not slots.acquire(blocking=False):
             return respond({"error": "busy"}, 429, retry_after=1)
         try:
-            answer = answer_uet(question.strip(), bm25, dense, llm, selected_year=year)
+            answer = answer_uet(question.strip(), bm25, dense, llm, selected_year=year, history=history)
             return respond({**answer, "snapshot": snapshot})
         except LLMRateLimitError:
             return respond({"error": "provider_rate_limit"}, 429, retry_after=60)

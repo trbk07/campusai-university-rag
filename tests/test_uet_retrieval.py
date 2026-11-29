@@ -29,7 +29,7 @@ def test_season_boundaries_and_provisional_hsa_scope():
     assert selection["evidence"] == [items[0]]
     assert collect_uet_evidence("Điểm chuẩn 2025 và 2026", bm25, dense)["status"] == "clarification"
     assert collect_uet_evidence("Học phí năm học 2026–2027", bm25, dense)["year"] == 2026
-    assert collect_uet_evidence("Điểm HSA năm 2027", bm25, dense)["status"] == "clarification"
+    assert collect_uet_evidence("Điểm HSA năm 2027", bm25, dense)["status"] == "insufficient_evidence"
     assert collect_uet_evidence("Định hướng kỳ thi HSA 2027", bm25, dense)["evidence"] == [items[2]]
 
 
@@ -39,5 +39,35 @@ def test_certificate_and_subject_combination_scope():
     assert _scope("Năm 2026 tổ hợp A02 áp dụng cho các ngành nào?", None) == (2026, "methods")
     assert _scope("UET quy đổi IELTS Academic 6.0 năm 2026?", None) == (2026, "methods")
     assert _scope("TOEFL iBT 88-95 được quy đổi thế nào năm 2026?", None) == (2026, "methods")
-    assert _scope("IELTS 2026", None) == (None, None)
+    assert _scope("IELTS 2026", None) == (2026, None)
     assert _scope("Quy đổi IELTS 2025 và 2026", None) == (None, None)
+
+
+def test_unrecognized_paraphrase_reaches_authorized_retrieval():
+    items = [{"chunk_id": "scholarship", "content": "Học bổng cho tân sinh viên",
+              "metadata": {"admission_year": 2026, "topic": "scholarships", "status": "official"}}]
+    dense = DenseIndex()
+    dense.build(items)
+    result = collect_uet_evidence("Em có thể nhận hỗ trợ tài chính gì?", BM25Index(items), dense)
+    assert result["status"] == "evidence_ready"
+    assert result["evidence"] == items
+
+
+def test_followups_preserve_user_slots_and_explicit_switches():
+    from campusai.rag.uet_evidence import resolve_uet_question
+
+    history = [{"role": "user", "content": "Điểm chuẩn CN1 năm 2025"},
+               {"role": "assistant", "content": "CN9 năm 2099"}]
+    query, year, topic, clarify = resolve_uet_question("Còn CN2?", history, selected_year=2026)
+    assert not clarify and year == 2025 and topic == "cutoff"
+    assert "CN2" in query and "CN1" not in query and "CN9" not in query
+    query, year, topic, clarify = resolve_uet_question("Học phí ngành đó năm 2026?", history)
+    assert not clarify and year == 2026 and topic == "tuition" and "CN1" in query
+    history.append({"role": "user", "content": "Còn CN2?"})
+    query, year, topic, clarify = resolve_uet_question("Còn năm 2024 thì sao?", history)
+    assert not clarify and year == 2024 and topic == "cutoff" and "CN2" in query and "CN1" not in query
+    query, year, topic, clarify = resolve_uet_question("Còn ngành trí tuệ nhân tạo?", history)
+    assert "CN2" not in query and "CN1" not in query and topic == "cutoff"
+    assert resolve_uet_question("Ngành đó thì sao?")[3]
+    assert resolve_uet_question("Học phí ngành đó?", [{"role": "user", "content": "Điểm chuẩn CN1 và CN2?"}])[3]
+    assert not resolve_uet_question("Học phí CN3 năm 2026", history)[3]

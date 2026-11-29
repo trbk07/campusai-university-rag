@@ -2,6 +2,7 @@
 
 import re
 
+from campusai.rag.context import validate_history
 from campusai.retrieval.tokenizer_vi import normalized_tokens, tokenize
 from campusai.retrieval.uet import retrieve_uet
 
@@ -43,16 +44,51 @@ def _scope(question, selected_year):
             question,
         )
     years = {int(value) for value in re.findall(rf"\b{_YEAR}\b", year_text)}
-    if len(years) > 1 or len(topics) != 1:
+    if len(years) > 1:
         return None, None
-    return next(iter(years), selected_year), topics.pop()
+    # Topic hints narrow known requests; an unfamiliar paraphrase must still
+    # reach the authorized corpus. Multiple topics can also be retrieved together.
+    return next(iter(years), selected_year), topics.pop() if len(topics) == 1 else None
 
 
-def collect_uet_evidence(question, bm25, dense, *, selected_year=None):
+def resolve_uet_question(question, history=None, *, selected_year=None):
+    turns = validate_history(history)
+    folded = " ".join(normalized_tokens(token)[-1] for token in tokenize(question))
+    contextual = bool(re.search(r"\b(?:con|nganh (?:do|nay)|nam (?:do|nay)|nhu (?:tren|vay)|thi sao)\b", folded))
+    explicit_year = bool(re.search(rf"\b{_YEAR}\b", question))
     year, topic = _scope(question, selected_year)
-    if topic is None:
+    if year is None and len(set(re.findall(rf"\b{_YEAR}\b", question))) > 1:
+        return question, year, topic, True
+    if not contextual:
+        return question, year, topic, False
+    users = [text for role, text in turns if role == "user"]
+    if not users:
+        return question, year, topic, True
+    # Only user language supplies context. Assistant prose never becomes evidence.
+    anchor, anchor_year, anchor_topic, ambiguous = resolve_uet_question(
+        users[-1], [{"role": "user", "content": text} for text in users[:-1]])
+    if ambiguous:
+        return question, year, topic, True
+    codes = re.findall(r"\bCN\d+\b", anchor, re.I)
+    current_codes = re.findall(r"\bCN\d+\b", question, re.I)
+    if len(set(code.upper() for code in codes)) > 1 and not current_codes:
+        return question, year, topic, True
+    new_named_programme = bool(re.search(r"\bnganh (?!do\b|nay\b)\w+", folded))
+    if new_named_programme:
+        anchor = ""
+    elif current_codes:
+        anchor = re.sub(r"\bCN\d+\b", "", anchor, flags=re.I)
+    anchor = re.sub(rf"\b{_YEAR}\b", "", anchor)
+    if not explicit_year and anchor_year is not None:
+        year = anchor_year
+    return question + "\nNgữ cảnh từ người hỏi: " + anchor, year, topic or anchor_topic, False
+
+
+def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=None):
+    query, year, topic, clarify = resolve_uet_question(question, history, selected_year=selected_year)
+    if clarify:
         return {"status": "clarification", "year": year, "topic": topic, "evidence": []}
-    evidence = retrieve_uet(question, bm25, dense, year=year, topic=topic)
+    evidence = retrieve_uet(query, bm25, dense, year=year, topic=topic)
     return {
         "status": "evidence_ready" if evidence else "insufficient_evidence",
         "year": evidence[0]["metadata"]["admission_year"] if evidence else year,

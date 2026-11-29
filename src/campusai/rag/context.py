@@ -428,12 +428,8 @@ class ResolvedQuery:
                 "conversation_state": asdict(self.conversation_state)}
 
 
-def resolve_query(question: str, *, history: list[dict] | None = None,
-                  selected_text: str | None = None, requires_context: bool = False) -> ResolvedQuery:
-    if not isinstance(question, str) or not question.strip() or len(question) > 8000:
-        raise ValueError("question must contain 1-8000 characters")
-    if type(requires_context) is not bool:
-        raise ValueError("requires_context must be boolean")
+def validate_history(history):
+    """Validate bounded, untrusted conversation input without resolving its topic."""
     if history is not None and (not isinstance(history, list) or len(history) > 8):
         raise ValueError("history must contain at most eight turns")
     turns = []
@@ -446,6 +442,16 @@ def resolve_query(question: str, *, history: list[dict] | None = None,
         turns.append((turn["role"], turn["content"].strip()))
     if sum(len(content) for _, content in turns) > 16000:
         raise ValueError("conversation context exceeds budget")
+    return turns
+
+
+def resolve_query(question: str, *, history: list[dict] | None = None,
+                  selected_text: str | None = None, requires_context: bool = False) -> ResolvedQuery:
+    if not isinstance(question, str) or not question.strip() or len(question) > 8000:
+        raise ValueError("question must contain 1-8000 characters")
+    if type(requires_context) is not bool:
+        raise ValueError("requires_context must be boolean")
+    turns = validate_history(history)
     if selected_text is not None and (not isinstance(selected_text, str)
                                      or not selected_text.strip() or len(selected_text) > 4000):
         raise ValueError("selected_text must contain 1-4000 characters")

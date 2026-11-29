@@ -6,12 +6,12 @@ Status on 29 November 2026: **LOCAL_MVP — acceptance incomplete; no public inf
 | --- | --- | --- |
 | Official, versioned sources | 205 reviewed pilot records; source digests and physical PDF/HTML locations; pinned BGE-M3, 1,024 dimensions | Pilot verified; full coverage incomplete |
 | Retrieval | Original diagnostic: 11/11 answerable hits and 1/1 correct absence; separate methods diagnostic: 8/8 required evidence hits at five, including certificate conditions | Diagnostics PASS; 80-turn ablation NOT RUN |
-| Native answer quality | Current service selects source excerpts using a structured provider response; complete answer generation, source semantics and short conversation still need acceptance evidence | NOT VERIFIED |
+| Native answer quality | Concise Vietnamese generation with literal support quotes and server-owned citations; a four-turn actual-browser probe produced three supported answers and one corpus-absence response | Functional smoke verified; final accuracy NOT VERIFIED |
 | Final benchmark | Planned 80 development / 40 held-out turns and fact-level separation are not yet frozen | NOT RUN; no final accuracy score |
 | Read-only backend | Dedicated UET WSGI app, bounded body/concurrency, source-derived citations, legacy mutation/metrics routes absent | Offline tests PASS; public rate/daily-budget and isolation gates incomplete |
-| Responsive UI | Actual browser fixture check: 28/28 checks at 1440/800/390/360px, drawer focus/Escape/backdrop, long text/XSS escaping, source cards, copy/reset, 429/503 and abort | Fixture checks PASS; real inference and short history still incomplete |
-| QA | Full offline suite after UI/metadata changes: 3,393 passed in 67.26 seconds; JavaScript syntax, secret scan and diff whitespace checks passed | PASS for that test scope |
-| Docker / CI | Commit `52cfe466`: all CI jobs passed, including four OS/Python test jobs, packaging, CPU Docker build/imports and read-only fixture smoke | CI PASS for that commit; real-index deployment NOT VERIFIED |
+| Responsive UI | Rechecked 28/28 fixture checks after generation/history integration; real browser probe includes a CN13 → CN15 follow-up and source expansion | Local functional evidence; public/mobile native acceptance incomplete |
+| QA | Full offline suite after generation/context changes: 3,403 passed in 87.70 seconds; JavaScript syntax, secret scan and diff whitespace checks passed | PASS for that test scope |
+| Docker / CI | Commits `52cfe466` and `e604a8e1`: all CI jobs passed, including four OS/Python test jobs, packaging, CPU Docker build/imports and read-only fixture smoke | CI PASS for those commits; new candidate CI pending; real-index deployment NOT VERIFIED |
 | Hosting | Owner confirmed no existing account/host; Vercel integration suggested but not connected; no authorised backend tenancy available | BLOCKED_HOSTING |
 | Public HTTPS inference, external browser smoke, demo video | No deployed endpoint or corresponding evidence | NOT RUN |
 
@@ -19,7 +19,7 @@ Status on 29 November 2026: **LOCAL_MVP — acceptance incomplete; no public inf
 
 The corpus fingerprint is `fb0ec46ef7abe7fe8fadc1c9c49202aa2effdeb61023c0ccf2e3bc09ba46dca3`. BGE-M3 revision is `5617a9f61b028005a4858fdac845db406aefb181`. Pages 2-3 of the official admissions PDF were visually reviewed for all 12 added table rows. Conversion/bonus scales and certificate limitations remain attached to each row. [Data report](UET_DATA.md) · [Diagnostic protocol and receipts](../benchmarks/uet/README.md)
 
-All measurements in this update used offline data or controlled UI fixtures. No evaluation question was resent to a provider, no held-out answers were inspected, no question lock or quota state was reset, and no score combines predictions from different candidates. Historical evaluation artifacts remain preserved.
+Retrieval diagnostics and UI fixtures used no provider. The separate native browser probe below made three real generation requests and one retrieval-only absence request. No attempted evaluation question was resent, no held-out answers were inspected, no question lock or quota state was reset, and no score combines predictions from different candidates. Historical evaluation artifacts remain preserved.
 
 ## Browser and CI evidence
 
@@ -29,7 +29,28 @@ The welcome view was inspected at 1440x900 against the design layout; a long ans
 
 [Browser results and HTTP trace](evidence/uet-ui-20261129/results.json) · [Desktop welcome](evidence/uet-ui-20261129/desktop-welcome.png) · [Mobile answer fixture](evidence/uet-ui-20261129/mobile-answer-fixture.png) · [Recording metadata](evidence/uet-ui-20261129/recording.json) · [CI run for 52cfe466](https://github.com/trbk07/campusai-university-rag/actions/runs/46212847711)
 
-Actual browser video is local at `.local_artifacts/uet-ui-20261129-r2/videos/web-session.mp4`, excluded from Git. Owner review is pending; do not delete it before explicit confirmation. Reproduce with `python -m scripts.evaluation.check_uet_ui --browser <Chrome executable> --output <new local artifact directory>`.
+Actual fixture browser video is local at `.local_artifacts/uet-ui-20261129-r2/videos/web-session.mp4`, excluded from Git. On 29 November the owner confirmed review and reported that its approximately 2.3-second duration was too fast and that the visible responses did not demonstrate useful answers. This is valid feedback: the recording checks UI states with a controlled fixture and is not an inference demo. The original video remains retained with its evidence bindings. Subsequent native recordings must allow time to read answers and sources. Reproduce the fixture check with `python -m scripts.evaluation.check_uet_ui --browser <Chrome executable> --output <new local artifact directory>`.
+
+## Native browser development probe
+
+The actual UET UI, read-only WSGI application, 205-record index, pinned BGE-M3 and existing Gemini `gemini-3.5-flash-lite` profile ran together on localhost. Four new functional turns were preselected and checked against the canonical registry and 110 retained journals before the first run. A setup-only attempt failed because `.env` did not contain the Gemini variable; it sent no question. The successful run used the existing ignored credential through `with_gemini_key`, without changing the model, quota paths, retry setting or provider account. Reservations were durably written before browser submission and appended to the canonical lock registry, including the retrieval-only absence turn.
+
+| Turn | Observed result | Source check | Total seconds |
+| --- | --- | --- | ---: |
+| CN13 tuition, academic year 2026–2027 | VND 44,000,000; Energy Engineering; correct programme/year | Decision 659, physical page 10, row 10 | 20.749 |
+| “Còn CN15 thì sao ạ?” | Preserved tuition/year; switched programme to Computer Networks and Data Communications; VND 44,000,000 | Same PDF, page 10, row 12 | 1.613 |
+| Online IELTS accepted for conversion? | Stated that online English certificates are not accepted | Same PDF, page 3; certificate condition retained in the cited excerpt | 1.688 |
+| Official 2028 tuition? | Insufficient verified evidence; no invented amount or citation | Corpus has no 2028 tuition; this does not assert global nonpublication | 0.003 |
+
+The same implementing agent reviewed the saved responses against the reviewed source rows. These four functional observations are not an independent accuracy score, the 80-turn dev baseline or the final 40-turn test. No claims of broad supported-paraphrase acceptance, semantic citation precision or stability follow from this small probe. No HTTP/provider error or browser exception was observed in the four collected turns. The first query includes lazy encoder startup; later requests were warm. No latency SLA is met by this evidence alone.
+
+The new answer path generates short claim text with exact support quotes, validates request-local IDs and quote fidelity, rejects unquoted numeric/code markers and model-provided URLs/citation numbers, and derives source coordinates on the server. Numeric claims must bind to one source record. Packing preserves complete rows and their conditions within 8,000 content characters. These are negative controls, not semantic entailment or completeness proofs: wrong polarity, units, associations and missing qualifications still require the acceptance rubric. Unrecognized topic wording reaches authorized retrieval. Short context uses bounded user turns only; assistant text is never evidence, and explicit user year/topic/code switches take priority. Public abuse controls and complete grounding evaluation remain incomplete.
+
+The actual native recording lasts **114.79 seconds**, with 1,148 encoded/decoded frames at 10 fps and no recording error. Each answer remains visible for 12 seconds, and each expanded source for eight seconds. Video SHA-256: `8c9e0282d41a7af48cc5544fc4b6ed0a0a47ad86345e2df0ad6d19e054d9bff3`. Local video: `.local_artifacts/uet-native-20261129-r2/videos/web-session.mp4`; review is pending and deletion is not authorized. No question needs to be resent to view or assess this evidence. The native recording is localhost development evidence, not a public deployment or a full demo of every P0 function. Its desktop viewport is 1440x1000. The real-encoder process working set was sampled once at approximately 2.46 GB; this is neither a peak-RSS measurement nor a hosting capacity test.
+
+[Saved responses, runtime hashes and HTTP trace](evidence/uet-native-20261129/results.json) · [Recording metadata](evidence/uet-native-20261129/recording.json) · [Follow-up screenshot](evidence/uet-native-20261129/turn-2-answer.png) · [Certificate source screenshot](evidence/uet-native-20261129/turn-3-source.png)
+
+The separate post-integration fixture regression again passed 28/28 checks without a provider call. [Updated fixture receipt](evidence/uet-ui-generation-20261129/results.json). Its local video remains retained pending owner review. A focused lock-persistence regression additionally passed 5/5 tests, checking that completed, failed and interrupted reservations remain locked, writes are idempotent, and historical score/lock data is preserved.
 
 ## Hosting preflight
 

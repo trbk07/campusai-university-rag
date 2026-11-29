@@ -4,6 +4,7 @@ const [form, question, year, send, stop, welcome, conversation, chat, sidebar, m
 const main = document.querySelector("main");
 const mobile = window.matchMedia("(max-width: 899px)");
 let activeRequest = null;
+let userHistory = [];
 
 function showMenu(open, restoreFocus = false) {
   open = open && mobile.matches;
@@ -86,6 +87,7 @@ document.querySelectorAll("[data-question]").forEach((button) => {
 byId("new-chat").addEventListener("click", () => {
   activeRequest?.abort("reset");
   activeRequest = null;
+  userHistory = [];
   conversation.replaceChildren();
   conversation.hidden = true;
   welcome.hidden = false;
@@ -144,7 +146,8 @@ form.addEventListener("submit", async (event) => {
   try {
     const response = await fetch("/api/query", {
       method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question: text, ...(year.value ? {admission_year: Number(year.value)} : {})}),
+      body: JSON.stringify({question: text, history: userHistory,
+        ...(year.value ? {admission_year: Number(year.value)} : {})}),
       signal: controller.signal,
     });
     if (activeRequest !== controller) return;
@@ -161,6 +164,10 @@ form.addEventListener("submit", async (event) => {
     if (activeRequest !== controller) return;
     if (typeof result.answer !== "string" || !Array.isArray(result.citations) ||
         !["answered", "clarification", "insufficient_evidence"].includes(result.status)) throw new Error("invalid_response");
+    if (result.status === "answered") {
+      userHistory.push({role: "user", content: text});
+      while (userHistory.length > 4 || userHistory.reduce((n, turn) => n + turn.content.length, 0) > 2500) userHistory.shift();
+    }
     message.textContent = result.answer;
     if (result.year) turn.append(element("p", "answer-year", "Năm áp dụng: " + result.year));
     if (result.status !== "answered") turn.classList.add("notice");
