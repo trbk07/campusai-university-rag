@@ -53,6 +53,22 @@ jobs:
         run: uv run --no-sync python -m scripts.dev.secret_scan
       - name: Run offline tests
         run: uv run --no-sync python -m pytest -q tests --junitxml=dist/tests.xml
+      - name: Retain failure tracebacks in readable check annotations
+        if: failure()
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          path=Path('dist/tests.xml')
+          if path.exists():
+              for case in ET.parse(path).iter('testcase'):
+                  for node in list(case):
+                      if node.tag in {'failure','error'}:
+                          trace=(node.text or node.get('message',''))[-8000:]
+                          trace=trace.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+                          print('::error title='+case.get('name','offline test')+'::'+trace)
+          PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
         if: always()
         with:

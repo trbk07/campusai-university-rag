@@ -10,20 +10,23 @@ from .llm.client import LLMError, LLMRateLimitError, LLMResponseError
 from .llm.failures import public_provider_failure
 from .rag.uet_answer import answer_uet
 from .rag.context import validate_history
-from .web import STATIC, _bytes_response, _json_response, _read
-from .web_documents import WebError
+from .http_transport import STATIC, WebError, _bytes_response, _json_response, _read
 
 
-def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
-    if not dense.items or bm25.items != dense.items:
+def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=None):
+    items = bm25.items if dense is None else dense.items
+    if not items or bm25.items != items:
         raise ValueError("UET indexes must contain the same nonempty corpus")
+    manifest = manifest if dense is None else dense.manifest
+    if not manifest:
+        raise ValueError("UET corpus manifest is required")
     slots = BoundedSemaphore(max_concurrent_queries)
     generation_mode = os.environ.get("CAMPUSAI_UET_GENERATION_MODE", "legacy_claims")
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
         raise ValueError("Invalid CAMPUSAI_UET_GENERATION_MODE")
-    snapshot = dense.manifest["corpus_id"]
-    years = {row["metadata"]["admission_year"] for row in dense.items}
-    official_years = {row["metadata"]["admission_year"] for row in dense.items
+    snapshot = manifest["corpus_id"]
+    years = {row["metadata"]["admission_year"] for row in items}
+    official_years = {row["metadata"]["admission_year"] for row in items
                       if row["metadata"]["status"] == "official"}
     assets = {
         "/": ("pages/admissions.html", "text/html"),
@@ -48,9 +51,9 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2):
             return respond({"status": "ready", "snapshot": snapshot, "years": sorted(years, reverse=True),
                             "provisional_years": sorted(years - official_years),
                             "latest_official_year": max(official_years, default=None),
-                            "index_built_at": dense.manifest.get("created_at"),
+                            "index_built_at": manifest.get("created_at"),
                             "coverage": {str(year): sorted({row["metadata"].get("topic")
-                                for row in dense.items if row["metadata"]["admission_year"] == year
+                                for row in items if row["metadata"]["admission_year"] == year
                                 and row["metadata"].get("topic")}) for year in sorted(years)}})
         if route != ("POST", "/api/query"):
             return respond({"error": "not_found"}, 404)

@@ -1,5 +1,13 @@
 # UET public runtime boundary
 
+## v3.3 Lite packaging checkpoint - 29 November 2026
+
+Lite packaging/import isolation and frozen dev80 Recall@5 66/70 are verified locally. The standard public-repository GitHub Linux workflow measures a real 512 MB / one-CPU container with no provider call; its first run is pending. Local Docker remains unavailable. No backend allocation or remote quota-store access is present, and no staging/public host is deployed. See the [repair report](evidence/uet-v33-ci-repair-20261129/README.md).
+
+## v3.3 intended deployment profile - 29 November 2026
+
+Selected intended launch profile: **Track B (`uet-lite-bm25`)**. The owner's Final Execution Directives explicitly preapprove this choice while no suitable free Track A VM is allocated. This records the intended profile only: Lite packaging, actual 512 MB Linux-container measurements and the frozen dev80 retrieval gate remain incomplete. The current runtime is still the historical hybrid candidate; it has not been silently switched. No Track B readiness, host eligibility, deployment or public inference result is claimed. Preserve the hybrid implementation and historical measurements for rollback.
+
 Status: bounded production entrypoint and static build verified locally; **no public deployment**. See [plan.md](../plan.md) and [release report](UET_FINAL_REPORT.md). The existing `compose.uet.yaml` remains a private development container and must not be exposed as a public API. `compose.uet.public.yaml` is a separate candidate configuration, pending deployed safety and quality gates.
 
 `build_public_application` in `scripts/operations/uet_public.py` returns `(wsgi_application, close)` for a separately provisioned production WSGI server. It wraps the existing fixed-primary UET application; it does not change the model, prompt, corpus, retrieval or validator. The caller must provide an existing durable state directory, exact backend Host, exact HTTPS frontend origin, trusted TLS-proxy IP and explicit daily query cap. It validates ingress configuration before model/provider construction. No socket, credential or cloud resource is created.

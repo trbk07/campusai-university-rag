@@ -1,0 +1,89 @@
+name: UET Lite actual runtime
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile.lite
+      - requirements-lite.txt
+      - configs/uet_lite_bm25.yaml
+      - src/campusai/**
+      - scripts/operations/serve_uet.py
+      - scripts/operations/uet_lite.py
+      - scripts/operations/verify_lite_runtime.py
+      - .github/workflows/uet-lite-runtime.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: uet-lite-runtime-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  lite:
+    if: github.repository == 'trbk07/campusai-university-rag' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify and unpack the frozen lexical index
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          base=Path('releases/uet')
+          manifest=json.loads((base/'reviewed-index-20261129.manifest.json').read_text())
+          archive=base/manifest['archive']
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==manifest['archive_sha256']
+          bank=json.loads(Path('benchmarks/uet/bank_commitment.json').read_text())
+          assert manifest['files_sha256']==bank['index_files_sha256']
+          output=Path(os.environ['RUNNER_TEMP'])/'uet-lite-index'
+          output.mkdir()
+          with zipfile.ZipFile(archive) as bundle:
+              for name in ['bm25.json','sources.json']:
+                  data=bundle.read(name)
+                  assert hashlib.sha256(data).hexdigest()==bank['index_files_sha256'][name]
+                  (output/name).write_bytes(data)
+          Path(os.environ['RUNNER_TEMP'],'uet-lite-output').mkdir(mode=0o777)
+          os.chmod(Path(os.environ['RUNNER_TEMP'],'uet-lite-output'),0o777)
+          PY
+      - name: Build the isolated Lite image
+        run: docker build -f Dockerfile.lite -t campusai:uet-lite .
+      - name: Measure the real 512 MB one-CPU container
+        run: |
+          docker run --name campusai-uet-lite --memory=512m --cpus=1 --pids-limit=64 \
+            --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges \
+            --tmpfs /tmp:rw,noexec,nosuid,size=16m \
+            -v "$RUNNER_TEMP/uet-lite-index:/index:ro" \
+            -v "$RUNNER_TEMP/uet-lite-output:/output:rw" \
+            -e CAMPUSAI_MEASUREMENT_SOURCE_SHA="$GITHUB_SHA" \
+            --entrypoint python campusai:uet-lite -m scripts.operations.verify_lite_runtime \
+            --index /index --output /output/local-metrics.json
+      - name: Retain actual container isolation and exit status
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,os
+          from pathlib import Path
+          result=subprocess.run(['docker','inspect','campusai-uet-lite'],capture_output=True,text=True)
+          if result.returncode:
+              raise SystemExit(result.stderr)
+          item=json.loads(result.stdout)[0]; host=item['HostConfig']
+          receipt={'source_commit':os.environ['GITHUB_SHA'],'image_id':item['Image'],
+                   'state':item['State'],'uid':item['Config']['User'],
+                   'memory_limit_bytes':host['Memory'],'nano_cpus':host['NanoCpus'],
+                   'network_mode':host['NetworkMode'],'read_only_root':host['ReadonlyRootfs'],
+                   'cap_drop':host['CapDrop'],'security_opt':host['SecurityOpt'],
+                   'mounts':[{'destination':m['Destination'],'writable':m['RW']} for m in item['Mounts']]}
+          Path(os.environ['RUNNER_TEMP'],'uet-lite-output','container.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print('::notice title=CampusAI Lite container::'+json.dumps(receipt,sort_keys=True))
+          assert item['State']['ExitCode']==0 and not item['State']['OOMKilled']
+          assert receipt['uid']=='10001:10001' and host['Memory']==512*1024**2
+          assert host['NanoCpus']==1000000000 and host['NetworkMode']=='none' and host['ReadonlyRootfs']
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: uet-lite-runtime
+          path: ${{ runner.temp }}/uet-lite-output/
+          retention-days: 14

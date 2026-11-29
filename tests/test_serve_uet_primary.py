@@ -3,6 +3,8 @@ from types import SimpleNamespace
 import pytest
 
 from scripts.operations import serve_uet
+from scripts.operations import encoder_assets
+from campusai.retrieval import dense_index, model_runtime
 
 
 def test_serving_pins_primary_without_mutating_workstation_environment(monkeypatch, tmp_path):
@@ -11,11 +13,11 @@ def test_serving_pins_primary_without_mutating_workstation_environment(monkeypat
     def configure(root, env):
         env.update(CAMPUSAI_DENSE_MODEL='fixture', CAMPUSAI_DENSE_REVISION='pinned',
                    CAMPUSAI_DENSE_MANIFEST_SHA256='fixture-hash')
-    monkeypatch.setattr(serve_uet, 'configure_encoder', configure)
-    monkeypatch.setattr(serve_uet, 'verify_encoder', lambda env: tmp_path)
+    monkeypatch.setattr(encoder_assets, 'configure_encoder', configure)
+    monkeypatch.setattr(encoder_assets, 'verify_encoder', lambda env: tmp_path)
     monkeypatch.setattr(serve_uet.BM25Index, 'load', lambda path: object())
-    monkeypatch.setattr(serve_uet.DenseIndex, 'load', lambda *a, **k: object())
-    monkeypatch.setattr(serve_uet, 'retrieval_runtime', lambda: SimpleNamespace(
+    monkeypatch.setattr(dense_index.DenseIndex, 'load', lambda *a, **k: object())
+    monkeypatch.setattr(model_runtime, 'retrieval_runtime', lambda: SimpleNamespace(
         register_encoder_snapshot=lambda *a: None))
     calls = []
     client = SimpleNamespace(close=lambda: None)
@@ -36,16 +38,16 @@ def test_public_preload_finishes_before_provider_or_readiness(monkeypatch, tmp_p
     def configure(root, env):
         env.update(CAMPUSAI_DENSE_MODEL='fixture', CAMPUSAI_DENSE_REVISION='pinned',
                    CAMPUSAI_DENSE_MANIFEST_SHA256='fixture-hash')
-    monkeypatch.setattr(serve_uet, 'configure_encoder', configure)
-    monkeypatch.setattr(serve_uet, 'verify_encoder', lambda env: tmp_path)
+    monkeypatch.setattr(encoder_assets, 'configure_encoder', configure)
+    monkeypatch.setattr(encoder_assets, 'verify_encoder', lambda env: tmp_path)
     monkeypatch.setattr(serve_uet.BM25Index, 'load', lambda path: object())
     def encode(text):
         events.append('encode')
         assert text == 'CampusAI startup readiness check'
         return vector
-    monkeypatch.setattr(serve_uet.DenseIndex, 'load', lambda *a, **k:
+    monkeypatch.setattr(dense_index.DenseIndex, 'load', lambda *a, **k:
         SimpleNamespace(manifest={'embedding_dimension': 2}, encode_query=encode))
-    monkeypatch.setattr(serve_uet, 'retrieval_runtime', lambda: SimpleNamespace(
+    monkeypatch.setattr(model_runtime, 'retrieval_runtime', lambda: SimpleNamespace(
         register_encoder_snapshot=lambda *a: events.append('verified_snapshot')))
     def llm(*a, **k):
         events.append('provider_constructed')

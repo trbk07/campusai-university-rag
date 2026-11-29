@@ -71,6 +71,8 @@ def main():
     receipt = {
         "kind": "uet_recovery_mechanical_summary", "cohort": args.cohort,
         "semantic_accuracy_scored": False, "provider_requests": sum(row["provider_attempts"] for row in results),
+        "total_questions": len(results),
+        "total_provider_calls": sum(row["provider_attempts"] for row in results),
         "http_status_counts": dict(Counter(str(row["http_status"]) for row in results)),
         "response_status_counts": dict(Counter(str(row["response_status"]) for row in results)),
         "validation_failures": sum(bool(row["validation_failure"]) for row in results),

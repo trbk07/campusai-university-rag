@@ -1,0 +1,77 @@
+{
+  "kind": "v33_completed_task_reconciliation",
+  "recorded_utc": "2026-11-29T16:20:38.917658+00:00",
+  "archived_git_revision": "b9b036e7a0c8fbb353a0d9209fabfac3f63e3a31",
+  "original_plan_sha256": "1ec9e1a1e1ecec91e14bb143d274e3366978114d69775ea649571f9da4917aa0",
+  "archive_payload_verbatim": true,
+  "original_root_local_link_targets_checked": 36,
+  "missing_original_targets": [],
+  "completed_tasks": [
+    "T1.1",
+    "T1.3",
+    "T3.1"
+  ],
+  "previous_checks_preserved": [
+    "T4.1",
+    "T4.2",
+    "T4.3",
+    "T4.5",
+    "T5.1",
+    "T5.2",
+    "T5.3"
+  ],
+  "runtime_changed": false,
+  "total_questions": 0,
+  "total_provider_calls": 0,
+  "heldout_opened": false,
+  "protected_owner_files_before": {
+    "src/campusai/retrieval/identity_anchors.py": "84ca53dd1a1fcbc1ce8e14c6fe2ed3b604febee0ed7adf5130f8269553cf43f4",
+    "tests/test_identity_vocabulary_cache.py": "7a83daa3c2f185f151f338c79035e20041d28e06533be175fd836af9fbd80593"
+  },
+  "protected_owner_files_after": {
+    "src/campusai/retrieval/identity_anchors.py": "84ca53dd1a1fcbc1ce8e14c6fe2ed3b604febee0ed7adf5130f8269553cf43f4",
+    "tests/test_identity_vocabulary_cache.py": "7a83daa3c2f185f151f338c79035e20041d28e06533be175fd836af9fbd80593"
+  },
+  "evidence": {
+    "docs/UET_CONTRACT_v3_0.md": "79620d86fc687bba37879428fdccf93b05442258c0807d0cc5b8c32057736fd1",
+    "docs/UET_EXECUTION_LOG.md": "1bf4dfba80408912f78bce581bbb5e5e222e4e4670d4450b4977fba5e8118b75",
+    "docs/evidence/uet-quality-recovery-20261129/call-graph.md": "9b83e3fa5cce1eb7ebedd9a1969ad0c91e4272d58a04a7fe62e6b3a6eac9abd1"
+  },
+  "verification": {
+    "completed_checkboxes": [
+      "T1.1",
+      "T1.3",
+      "T3.1",
+      "T4.1",
+      "T4.2",
+      "T4.3",
+      "T4.5",
+      "T5.1",
+      "T5.2",
+      "T5.3"
+    ],
+    "rendered_archive_log_links_checked": 39,
+    "broken_links": [],
+    "saved_replay_guard_bindings": [
+      {
+        "path": "src/campusai/rag/uet_answer.py",
+        "matches": true
+      },
+      {
+        "path": "src/campusai/rag/grounding.py",
+        "matches": true
+      },
+      {
+        "path": "src/campusai/rag/uet_grounded.py",
+        "matches": true
+      },
+      {
+        "path": "src/campusai/uet_web.py",
+        "matches": true
+      }
+    ],
+    "owner_changes_preserved": true,
+    "new_test_run": false
+  },
+  "superseded_verification_note": "The initial source-hash checks describe the earlier documentation-only point. Current code and replay are bound in the v33 repair report and G3-only receipt."
+}

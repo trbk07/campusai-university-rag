@@ -1,6 +1,14 @@
 # CampusAI continuation checkpoint
 
+## Latest v3.3 P0 prerequisite repair - 29 November 2026
+
+See the [P0 repair report](evidence/uet-v33-ci-repair-20261129/README.md). G3-only replay 32/32 valid and 6/6 adversarial PASS; bounded repair/durable call accounting PASS; Lite dev80 66/70 PASS; focused 64 and full local 3,625/1 skip. Clean CI and actual Linux Lite runtime remain pending, so no native start. T3 context requirements remain incomplete. The original bank is unchanged; 24/60 questions and 16 provider calls consumed, exactly 36 questions remain (12 diagnostics + 24 Readiness). Collector prerequisites are NOT_MET. Historical combined-replay and old 12+24+24 descriptions below are superseded. Held-out40 remains closed; no hosting/security/public inference PASS.
+
 Updated 29 November 2026. Read root [plan.md](../plan.md) and [AGENTS.md](../AGENTS.md). Status: **LOCAL_MVP, NOT DONE**. No final held-out score or public HTTPS inference deployment. Keep bounded completion boxes current. No conversation-fork tool is exposed; automatic branching before 100 replies has not been configured.
+
+## v3.3 checkbox reconciliation - 29 November 2026
+
+Root plan T1.1, T1.3 and T3.1 are now checked against the archived contract, historical execution log, explicit owner Track B preapproval and active UET call-graph audit. T4.1-T4.3, T4.5 and T5.1-T5.3 retain their existing verified checks. T1 and T3 are not complete gates. The year-range resolver and two-user-turn context limit need further work; T4.4, Lite runtime/dev80, native readiness, hosting/security and held-out gates remain open. The [canonical recovery ledger](../benchmarks/uet/recovery/ledger.json) preserves 24/60 consumed native turns; do not add another 60. Master Plan v3.3 supersedes historical section-9 execution references below. No provider call, runtime change, new test run or video cleanup occurred in this documentation milestone.
 
 ## Latest recovery checkpoint — Offline Replay complete, native gates blocked
 

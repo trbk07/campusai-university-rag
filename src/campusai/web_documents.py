@@ -22,13 +22,7 @@ from .ingestion.pipeline import delete_document_full
 from .ingestion.docling_parser import visible_page_text
 from .ingestion.validate import validate_pdf
 from .ingestion.jobs import JobQueueFull, JobStoreUnavailable
-
-
-class WebError(ValueError):
-    def __init__(self, code: str, status: int = 400, retry_after_seconds=None):
-        self.code, self.status = code, status
-        self.retry_after_seconds = retry_after_seconds
-        super().__init__(code)
+from .http_transport import WebError
 
 
 class CorpusAccessLock:

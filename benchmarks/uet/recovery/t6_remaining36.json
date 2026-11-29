@@ -1,0 +1,247 @@
+{
+  "kind": "uet_v33_remaining36_predeclared_schedule",
+  "recorded_utc": "2026-11-29T16:35:48.721296+00:00",
+  "reason": "Owner explicitly requires synchronization with no more than the 36 native turns remaining. Retain the 24-turn Readiness R gate and its original thresholds.",
+  "original_bank_sha256": "bf401b6a2d7d2e6b2b2ede2894281caf88a009e8379f6724e42f3e1f9f6d5426",
+  "original_bank_unchanged": true,
+  "prior_total_questions": 24,
+  "prior_total_provider_calls": 16,
+  "max_total_questions": 60,
+  "max_total_provider_calls": 120,
+  "remaining_total_questions": 36,
+  "maximum_new_provider_calls": 72,
+  "deployment_profile": "uet-lite-bm25",
+  "generation_mode": "natural_grounded",
+  "cohorts": {
+    "G2": {
+      "role": "development_diagnostic",
+      "turns": 12
+    },
+    "G3": {
+      "role": "readiness_part_1",
+      "turns": 12
+    },
+    "R": {
+      "role": "readiness_part_2",
+      "turns": 12
+    }
+  },
+  "readiness": {
+    "cohorts": [
+      "G3",
+      "R"
+    ],
+    "turns": 24,
+    "answerable": 20,
+    "absence_or_policy": 4,
+    "minimum_complete_answers": 22,
+    "all_six_original_gates_required": true,
+    "single_candidate_for_all_24": true,
+    "no_tuning_or_candidate_change_between_parts": true
+  },
+  "questions": [
+    {
+      "id": "recovery-g2-01",
+      "cohort": "G2",
+      "question_digest": "24ef82e0e394cff551c8ec50651f17a0fc72366f407b98393c9af5cbf3e6354d"
+    },
+    {
+      "id": "recovery-g2-02",
+      "cohort": "G2",
+      "question_digest": "fbcaa3a520e0818fd670b079ffe57526cd6535948e092e08891fdac7312541bc"
+    },
+    {
+      "id": "recovery-g2-03",
+      "cohort": "G2",
+      "question_digest": "be143dfaef98701b0d1d6de9a6b1f850cf89e57ab9287a9a9a48c91b4e050446"
+    },
+    {
+      "id": "recovery-g2-04",
+      "cohort": "G2",
+      "question_digest": "585615ee85cf4436312ade5c402fc3ea63d83d2e7c3f07f05d2d32b6657710d0"
+    },
+    {
+      "id": "recovery-g2-05",
+      "cohort": "G2",
+      "question_digest": "9b239bb35678bd8fb14618fca2dfc8c1e9fc3cfc0510e9ac3d45d5e8b6022817"
+    },
+    {
+      "id": "recovery-g2-06",
+      "cohort": "G2",
+      "question_digest": "d46fe644c96d31827799de7f58041871e20c89a4c9362f1c0af3128eee3cc0a4"
+    },
+    {
+      "id": "recovery-g2-07",
+      "cohort": "G2",
+      "question_digest": "8c7a85076d3bbe8e098b56428799ed3501ce70a04d0182c51540b9247a54b8b4"
+    },
+    {
+      "id": "recovery-g2-08",
+      "cohort": "G2",
+      "question_digest": "86f7036397f6ad30f5dc5b7d53eb8562fe274550b7b8523383c2d0dfad2e306e"
+    },
+    {
+      "id": "recovery-g2-09",
+      "cohort": "G2",
+      "question_digest": "a2775b7fa7dff2d71b26afd1c54464c5edb13e7a6cd717d23da5f90c9ad9f77c"
+    },
+    {
+      "id": "recovery-g2-10",
+      "cohort": "G2",
+      "question_digest": "59b25f75db4920235931a9535e2b693829371fae02c69474389fe5c90c4c5eda"
+    },
+    {
+      "id": "recovery-g2-11",
+      "cohort": "G2",
+      "question_digest": "576f16eb1992809d55d0b9508fcaa5701bbc7ff79c93841888f44cd542714e98"
+    },
+    {
+      "id": "recovery-g2-12",
+      "cohort": "G2",
+      "question_digest": "78474b1ab557b390083dcd7c5cf33fafb414b8aa3dd5efdf69598268ca43e5fd"
+    },
+    {
+      "id": "recovery-g3-01",
+      "cohort": "G3",
+      "question_digest": "eb097d70cdae60c864781c0bdb82fc08b56b2fd93688669879242018e13bee7a"
+    },
+    {
+      "id": "recovery-g3-02",
+      "cohort": "G3",
+      "question_digest": "a66426bfa864a7a2be9a4f417267fccc9ae6ac59a9b79b0dc4e8e041430f7a4e"
+    },
+    {
+      "id": "recovery-g3-03",
+      "cohort": "G3",
+      "question_digest": "9defb700cce26e0147bf0c7664efd930c6211972553246183b7211e586e09d37"
+    },
+    {
+      "id": "recovery-g3-04",
+      "cohort": "G3",
+      "question_digest": "a808941fc64c36789bb63a43db07207a5371d26046ac2efa8843cd9e18ce78f5"
+    },
+    {
+      "id": "recovery-g3-05",
+      "cohort": "G3",
+      "question_digest": "086691bc3e5ec32bf24d95fba5a869678ca4c68626d541a648a80b0c82902086"
+    },
+    {
+      "id": "recovery-g3-06",
+      "cohort": "G3",
+      "question_digest": "191167c0c22f8f54acec0d84a0762beffd1f6ff287d6587bb0b81e5934fc32c7"
+    },
+    {
+      "id": "recovery-g3-07",
+      "cohort": "G3",
+      "question_digest": "d598ba39f53c90202d2ade76ddd4c8da2e0936d665237d98510813779f08b597"
+    },
+    {
+      "id": "recovery-g3-08",
+      "cohort": "G3",
+      "question_digest": "439bc909fab5027c2849947194405ce8f9f6000ef5af9cf49b4fbf1dbeea17ef"
+    },
+    {
+      "id": "recovery-g3-09",
+      "cohort": "G3",
+      "question_digest": "45103f99c11f0595320a37687084e4af1890cbd47feb81d857b5c93b32f2a6b8"
+    },
+    {
+      "id": "recovery-g3-10",
+      "cohort": "G3",
+      "question_digest": "45380fe560cf187d18b1f2c3f9323709c36c9b71f9542b7af290bf08ff289fbc"
+    },
+    {
+      "id": "recovery-g3-11",
+      "cohort": "G3",
+      "question_digest": "aeec4e23a71f1e05a50c5869eec7dd9aa173d85f9b4956b82060c72a23fb043c"
+    },
+    {
+      "id": "recovery-g3-12",
+      "cohort": "G3",
+      "question_digest": "6be36d4addc52a48a2c0dfb736aefaa792d89304546f7c6301aa2331971430d3"
+    },
+    {
+      "id": "recovery-r-01",
+      "cohort": "R",
+      "question_digest": "ff59033833fa8e8d559c8e60b8f335ba4ffb4a1fd17585a2142f8aaf637c9d1c"
+    },
+    {
+      "id": "recovery-r-02",
+      "cohort": "R",
+      "question_digest": "0612bfb6c944668538d05b7a6042931cc6a27e2968525d837880d20c720b035c"
+    },
+    {
+      "id": "recovery-r-03",
+      "cohort": "R",
+      "question_digest": "b1609ce6f27809a33743692a33b860e4fafd802ea33b3faee266a9ea23efdd3f"
+    },
+    {
+      "id": "recovery-r-04",
+      "cohort": "R",
+      "question_digest": "1075aeeabbadfb675a260a1f6e4cfdabc45765f40a20289979f7c15e092f7903"
+    },
+    {
+      "id": "recovery-r-05",
+      "cohort": "R",
+      "question_digest": "346cc0951e6137916a7c627e0d0703f20eb4c57ca5f560edb2f51d75d781763b"
+    },
+    {
+      "id": "recovery-r-06",
+      "cohort": "R",
+      "question_digest": "421470c503ff5606bf6f61b7f01bc694f858966512a31149d951093bc6e90d23"
+    },
+    {
+      "id": "recovery-r-07",
+      "cohort": "R",
+      "question_digest": "0a3e055ea185aa1daf402f25014f636324fbce32675ef0f9c971839e690c9cb7"
+    },
+    {
+      "id": "recovery-r-08",
+      "cohort": "R",
+      "question_digest": "8adecf815b4df78c1d19e3a0901885a39b35cad100155df5e18dc0ec4c2b6040"
+    },
+    {
+      "id": "recovery-r-09",
+      "cohort": "R",
+      "question_digest": "f8ca41abf5008a87a8c658d89f7680a19bf859b87196cbc0ae40a851bedcdea6"
+    },
+    {
+      "id": "recovery-r-10",
+      "cohort": "R",
+      "question_digest": "c7eb23d69abaa6fdc5adc48b5d53ea790ac41e59dbded18552f82547e5633f8a"
+    },
+    {
+      "id": "recovery-r-11",
+      "cohort": "R",
+      "question_digest": "7d88e28ece1129d581c9abcfc4b62df09f36c7a86dbaba4339a5deab879cf633"
+    },
+    {
+      "id": "recovery-r-12",
+      "cohort": "R",
+      "question_digest": "d0d1556f5ebcd80d243248fc20f301b89ca42e3111f29a41106e6825494c6504"
+    }
+  ],
+  "case_files_sha256": {
+    "cases/g2-s1.json": "418be037a1cc34f7406a014ed4230d03d2e33174aa3c8b6259a135e195c16b97",
+    "cases/g2-s2.json": "75acc8e14dc24b5a1dfbcd93dc8ebd7124ceb26ad01435809eeade846e49cce1",
+    "cases/g2-s3.json": "d4bc5b1029323307e33849e86b04050c73e2417aedf7a83a99ae7d8d0fdb55f5",
+    "cases/g3-s1.json": "a25e3d525b9d613f106df6e6c5e86eef503628f387830d25d386af2e999ee0e4",
+    "cases/g3-s2.json": "3fb026a74e708a79fe6681730490b2a710f195b875c7d57c6cf8c72072a82952",
+    "cases/g3-s3.json": "67756b03fd272df1bb207971e01a5e8f9928b18d81a699af40f13e0bb268046a",
+    "cases/r-s1.json": "51275caa0c607e4749de2115cc3dc85e916c1b7c6331cd2dcf0d63bb884344f1",
+    "cases/r-s2.json": "07149bceb7afaa09b471a0e928efe66c487201e6ac1c35700a86a997b4cfd02f",
+    "cases/r-s3.json": "d132aebd86e46411d63db8bde912d2220841c5b99a86ff68b7b64e0113ba2069"
+  },
+  "prerequisites_status": "NOT_MET",
+  "prerequisites": [
+    "T1 coverage and accounting",
+    "T2 actual Lite Linux runtime plus dev80",
+    "T3 full context contract",
+    "T4 bounded quota-accounted repair",
+    "T5 G3-only replay plus clean CI"
+  ],
+  "heldout_opened": false,
+  "question_retries": 0,
+  "provider_transport_retries": 0,
+  "quota_or_circuit_reset": false
+}

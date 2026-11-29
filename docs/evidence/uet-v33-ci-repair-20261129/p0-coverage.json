@@ -1,0 +1,165 @@
+{
+  "kind": "uet_v33_p0_existing_source_coverage_audit",
+  "recorded_utc": "2026-11-29T16:46:54.118742+00:00",
+  "corpus_frozen": true,
+  "records": 242,
+  "matrix_official_records": {
+    "2020": {
+      "programmes": 0,
+      "scores": 11,
+      "methods_and_conditions": 0,
+      "fees_and_scholarships": 0,
+      "procedures_and_contact": 0
+    },
+    "2021": {
+      "programmes": 0,
+      "scores": 15,
+      "methods_and_conditions": 0,
+      "fees_and_scholarships": 0,
+      "procedures_and_contact": 0
+    },
+    "2022": {
+      "programmes": 0,
+      "scores": 19,
+      "methods_and_conditions": 0,
+      "fees_and_scholarships": 0,
+      "procedures_and_contact": 0
+    },
+    "2023": {
+      "programmes": 0,
+      "scores": 17,
+      "methods_and_conditions": 0,
+      "fees_and_scholarships": 0,
+      "procedures_and_contact": 0
+    },
+    "2024": {
+      "programmes": 0,
+      "scores": 19,
+      "methods_and_conditions": 0,
+      "fees_and_scholarships": 0,
+      "procedures_and_contact": 0
+    },
+    "2025": {
+      "programmes": 0,
+      "scores": 20,
+      "methods_and_conditions": 0,
+      "fees_and_scholarships": 0,
+      "procedures_and_contact": 0
+    },
+    "2026": {
+      "programmes": 23,
+      "scores": 41,
+      "methods_and_conditions": 23,
+      "fees_and_scholarships": 41,
+      "procedures_and_contact": 11
+    }
+  },
+  "all_topic_year_status_counts": [
+    {
+      "year": "2020",
+      "topic": "cutoff",
+      "status": "official",
+      "records": 11
+    },
+    {
+      "year": "2021",
+      "topic": "cutoff",
+      "status": "official",
+      "records": 15
+    },
+    {
+      "year": "2022",
+      "topic": "cutoff",
+      "status": "official",
+      "records": 19
+    },
+    {
+      "year": "2023",
+      "topic": "cutoff",
+      "status": "official",
+      "records": 17
+    },
+    {
+      "year": "2024",
+      "topic": "cutoff",
+      "status": "official",
+      "records": 19
+    },
+    {
+      "year": "2025",
+      "topic": "cutoff",
+      "status": "official",
+      "records": 20
+    },
+    {
+      "year": "2026",
+      "topic": "applications",
+      "status": "official",
+      "records": 5
+    },
+    {
+      "year": "2026",
+      "topic": "contact",
+      "status": "official",
+      "records": 1
+    },
+    {
+      "year": "2026",
+      "topic": "cutoff",
+      "status": "official",
+      "records": 20
+    },
+    {
+      "year": "2026",
+      "topic": "enrolment",
+      "status": "official",
+      "records": 5
+    },
+    {
+      "year": "2026",
+      "topic": "entry_threshold",
+      "status": "official",
+      "records": 21
+    },
+    {
+      "year": "2026",
+      "topic": "methods",
+      "status": "official",
+      "records": 23
+    },
+    {
+      "year": "2026",
+      "topic": "programmes",
+      "status": "official",
+      "records": 23
+    },
+    {
+      "year": "2026",
+      "topic": "scholarships",
+      "status": "official",
+      "records": 20
+    },
+    {
+      "year": "2026",
+      "topic": "tuition",
+      "status": "official",
+      "records": 21
+    },
+    {
+      "year": "2027",
+      "topic": "hsa_exam",
+      "status": "provisional",
+      "records": 2
+    }
+  ],
+  "source_change_needed_for_diagnosed_failures": false,
+  "basis": [
+    "Existing baseline audit and saved semantic reviews identify omissions and rejection with supporting records already packed.",
+    "Five business groups have official 2026 records; historical coverage is explicitly limited by the matrix. Missing historical groups must abstain, not borrow another year."
+  ],
+  "new_records": 0,
+  "new_qrels": 0,
+  "source_index_sha256": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4",
+  "heldout_opened": false,
+  "limitation": "Metadata coverage and previously reviewed source evidence; not proof of exhaustive coverage of every possible admissions question or all five topics in every historical year."
+}

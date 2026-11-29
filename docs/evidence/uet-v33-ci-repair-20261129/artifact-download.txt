@@ -1,0 +1,2 @@
+error downloading tests-ubuntu-24.04-3.12: HTTP 401: Requires authentication (https://api.github.com/repos/trbk07/campusai-university-rag/actions/artifacts/15318521614/zip)
+Try authenticating with:  gh auth login -h github.com

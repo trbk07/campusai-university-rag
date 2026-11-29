@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from campusai.llm import client
 from campusai.rag import uet_answer, uet_evidence
+from campusai.rag import uet_grounded
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
 from campusai.retrieval import uet
@@ -27,6 +28,8 @@ def observed_request():
             trace['timings'] = timings
             yield trace
     finally:
+        trace['total_questions'] = 1
+        trace['total_provider_calls'] = len(trace['provider_attempts'])
         _active.reset(token)
 
 
@@ -54,6 +57,8 @@ def _observed(name, function, details=None):
             elif name == 'provider_transport':
                 trace['provider_attempts'].append(entry)
             else:
+                if name in {'generation', 'validation'}:
+                    trace.setdefault(name + '_attempts', []).append(entry)
                 trace[name] = entry
     return call
 
@@ -103,6 +108,7 @@ def observe_pipeline():
             (client.GeminiClient, 'generate_json', 'generation', _generation_details),
             (client, '_request_json', 'provider_transport', None),
             (uet_answer, '_validate_claims', 'validation', None),
+            (uet_grounded, 'validate_grounded_response', 'validation', None),
         ]
         for obj, attribute, name, details in targets:
             stack.enter_context(patch.object(obj, attribute,

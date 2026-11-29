@@ -15,11 +15,12 @@ def programme_codes(text, topic):
 
 
 def retrieve_uet(query, bm25, dense, *, year=None, topic=None, top_k=8):
-    if bm25.items != dense.items:
+    items = bm25.items if dense is None else dense.items
+    if bm25.items != items:
         raise ValueError("UET indexes were built from different evidence")
     by_id = {
         item["chunk_id"]: item
-        for item in dense.items
+        for item in items
         if (item["metadata"]["status"] == "official"
             or (year is not None and topic == "hsa_exam"
                 and item["metadata"]["topic"] == "hsa_exam"
@@ -46,6 +47,6 @@ def retrieve_uet(query, bm25, dense, *, year=None, topic=None, top_k=8):
         return []
     ranking = reciprocal_rank_fusion([
         bm25.search(query, top_k, eligible_ids=eligible),
-        dense.search(query, top_k, eligible_ids=eligible),
+        dense.search(query, top_k, eligible_ids=eligible) if dense is not None else [],
     ], top_k=top_k)
     return [by_id[key] for key, _ in ranking]

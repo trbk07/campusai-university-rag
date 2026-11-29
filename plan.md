@@ -26,7 +26,7 @@ Chi tiết 50+ hạng mục hoàn thành ở D1-D9 được lưu tách tại `do
 
 | Hạng mục | Giờ dự kiến | Ghi chú kế toán |
 | :--- | ---: | :--- |
-| Đã tiêu thụ (`R0-R3` + chuẩn bị code `G1`) | `~4.0h` | Xác nhận giờ thực tế từ `docs/evidence/uet-quality-recovery-20261129/ledger.json` tại `T1` |
+| Đã tiêu thụ (`R0-R3` + chuẩn bị code `G1`) | `~4.0h` | Xác nhận giờ thực tế từ `benchmarks/uet/recovery/ledger.json` tại `T1` |
 | **T1** — Lưu bất biến hợp đồng v3.0, dọn plan, chốt Profile & Audit P0 | `1.0h` | Khóa cấu trúc trước khi tách 2 luồng |
 | **Luồng AI (`T2-T6`)** — Đo container local, G2, G3, Replay 5 nhóm, Native 60 lượt | `9.5h` | Chạy ngay trên máy local, **không chờ tài khoản hosting** |
 | **Luồng Hosting (`H1-H3`)** — Xác minh \$0 host, `QuotaStore` bền vững, Staging security | `2.0h` | Chạy song song; bắt buộc hoàn tất trước cổng hội tụ `T7` |
@@ -62,7 +62,7 @@ T1: Bảo toàn hợp đồng v3.0 + Khóa Ledger + Owner chốt 1 Deployment Pr
   T3: Code G2 (Context & Clarification)     H2: External free QuotaStore (HTTP KV)     │
   T4: Code G3 + Critical Guard nâng cấp         & Test bền vững qua restart/sleep      │
   T5: Offline Replay 5 nhóm (0 LLM)         H3: Staging có khóa truy cập thực sự,      │
-  T6: Native (12+24+24) & Readiness R           đo cold start thật & Security Audit    │
+  T6: Remaining 36 native (12 diagnostics + 24 Readiness R)           đo cold start thật & Security Audit    │
         │                                       │                                       │
         └───────────────────┬───────────────────┘                                       │
                             ▼                                                           │
@@ -144,10 +144,13 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
   * Tạo mới: `docs/UET_EXECUTION_LOG.md` (chuyển toàn bộ 50+ checkbox lịch sử từ v3.0 sang đây)
   * Cập nhật: `plan.md` (v3.3 này), `benchmarks/uet/recovery/ledger.json`, `docs/UET_PUBLIC_RUNTIME.md`
 * **Checklist thực thi:**
-  - [ ] **T1.1:** Lưu nguyên văn hợp đồng v3.0 vào `docs/UET_CONTRACT_v3_0.md` và chuyển lịch sử checkbox sang `docs/UET_EXECUTION_LOG.md`; kiểm tra 0 link bị gãy.
-  - [ ] **T1.2:** Hạch toán chính xác số giờ Recovery đã tiêu (`R0-R3 + G1`) và số giờ còn lại vào `ledger.json`. Khóa phân bổ `12 + 24 + 24` cho 60 lượt R3 đã đóng băng; kiểm tra cơ học bằng manifest/hash (tuyệt đối **không đọc file gold `held-out40`** vào ngữ cảnh dev) đảm bảo `0` trùng lặp với 125+ journals (`1,422` locks) và `0` giao thoa fact-family với `held-out40`.
-  - [ ] **T1.3:** **Owner xác nhận 1 Deployment Profile dự kiến** cho đợt launch (`Track B: uet-lite-bm25` hoặc `Track A: hybrid-bge-m3`) vào `docs/UET_PUBLIC_RUNTIME.md`.
-  - [ ] **T1.4:** Audit độ phủ P0 trên 242 bản ghi hiện có theo 5 nhóm nghiệp vụ và các năm 2020-2026. Nếu bắt buộc bổ sung nguồn chính thức thiết yếu có bằng chứng -> **adjudicate toàn bộ cặp `(query, new_record)` xuất hiện trong top-k ranking** (không tự coi record chưa chấm là irrelevant); ngược lại khóa `corpus_frozen = true`.
+  - [x] **T1.1:** Lưu nguyên văn hợp đồng v3.0 vào `docs/UET_CONTRACT_v3_0.md` và chuyển lịch sử checkbox sang `docs/UET_EXECUTION_LOG.md`; kiểm tra 0 link bị gãy.
+  - [ ] **T1.2:** Finalize Recovery effort accounting with the preserved conservative wall-time upper bound; bind the remaining-36 schedule (24 already attempted, 12 diagnostics + 24 Readiness) to the original frozen bank, registry and all journals. Preserve held-out hashes and the original metadata-only family-exclusion commitment; never expose held-out gold to development.
+  - [x] **T1.3:** **Owner xác nhận 1 Deployment Profile dự kiến** cho đợt launch (`Track B: uet-lite-bm25` hoặc `Track A: hybrid-bge-m3`) vào `docs/UET_PUBLIC_RUNTIME.md`.
+  - [x] **T1.4:** Audit độ phủ P0 trên 242 bản ghi hiện có theo 5 nhóm nghiệp vụ và các năm 2020-2026. Nếu bắt buộc bổ sung nguồn chính thức thiết yếu có bằng chứng -> **adjudicate toàn bộ cặp `(query, new_record)` xuất hiện trong top-k ranking** (không tự coi record chưa chấm là irrelevant); ngược lại khóa `corpus_frozen = true`.
+
+**Verified status (29 Nov 2026):** T1.1 archives the complete v3.0 contract verbatim and relocates the historical progress log; all 36 original local Markdown targets are present. T1.3 records the owner-preapproved intended Track B profile in `docs/UET_PUBLIC_RUNTIME.md`. T1 remains incomplete: the P0 coverage audit and final accounting checks are still open; the owner-required remaining-36 schedule is now bound. The ledger already records 24/60 native turns consumed; the new 12+24+24 allocation cannot be treated as 60 additional turns.
+
 * **Exit Gate T1:** Hợp đồng v3.0 và lịch sử được bảo toàn nguyên vẹn; `ledger.json` khóa hash và giờ thực tế; 1 Profile duy nhất đã được owner duyệt để tách 2 luồng song song.
 
 ---
@@ -157,7 +160,7 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
 #### `T2` — Đóng gói & Đo kiểm Local cho Profile đã chốt (`1.5h` Track B / `0.5h` Track A)
 * **File thao tác (nếu Track B):** `configs/uet_lite_bm25.yaml`, `Dockerfile.lite`, `requirements-lite.txt` (hoặc extra `uet-lite`), `scripts/operations/verify_lite_runtime.py`, cập nhật lazy-import tại `src/campusai/retrieval/`
 * **Checklist thực thi:**
-  - [ ] **T2.1 (Nếu Track B):** Tạo `configs/uet_lite_bm25.yaml` tái sử dụng nguyên vẹn BM25 + explicit programme/year/method scoping hiện có (**không** mở sprint tối ưu BM25 mới); tách lazy-import để đường chạy BM25 không kéo `torch`/`sentence-transformers`.
+  - [x] **T2.1 (Nếu Track B):** Tạo `configs/uet_lite_bm25.yaml` tái sử dụng nguyên vẹn BM25 + explicit programme/year/method scoping hiện có (**không** mở sprint tối ưu BM25 mới); tách lazy-import để đường chạy BM25 không kéo `torch`/`sentence-transformers`.
   - [ ] **T2.2 (Nếu Track B):** Audit import graph thực tế trong `Dockerfile.lite` (`pip freeze` + `sys.modules`): xác nhận **0** `torch`, `transformers`, `sentence_transformers`, `BGE-M3`, `nvidia-*`.
   - [ ] **T2.3 (Nếu Track B):** Build và đo thực tế trong Linux container giới hạn `512 MB`:
     ```bash
@@ -165,20 +168,23 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
     docker run --rm --memory=512m --cpus=1 campusai-uet-lite python scripts/operations/verify_lite_runtime.py
     ```
     Lưu số đo thật vào `docs/evidence/uet-lite-runtime/local-metrics.json`: startup local ($\le 5\text{ s}$), process RSS ($\le 150\text{ MB}$ kỳ vọng), peak container memory ($< 300\text{ MB}$ an toàn trong `512 MB`).
-  - [ ] **T2.4 (Nếu Track B):** Chạy đánh giá offline trên toàn bộ `80` dev (`1,390` common qrels, **0 lượt LLM**), lưu tại `benchmarks/uet/results/uet-lite-bm25/dev80_scores.json`: xác nhận Strict Evidence Recall@5 $\ge 90\%$ (tối thiểu `63/70`). Nếu không đạt mà không cần mở sprint tune mới -> dừng báo owner.
+  - [x] **T2.4 (Nếu Track B):** Chạy đánh giá offline trên toàn bộ `80` dev (`1,390` common qrels, **0 lượt LLM**), lưu tại `benchmarks/uet/results/uet-lite-bm25/dev80_scores.json`: xác nhận Strict Evidence Recall@5 $\ge 90\%$ (tối thiểu `63/70`). Nếu không đạt mà không cần mở sprint tune mới -> dừng báo owner.
   - [ ] **T2.5 (Nếu Track A):** Xác minh container BGE-M3 hiện có khớp config/hash và lưu receipt vào `docs/evidence/uet-track-a-runtime/local-metrics.json`.
 * **Exit Gate T2:** Container local đạt yêu cầu tài nguyên của profile đã chọn **VÀ** Strict Evidence Recall@5 trên 80 dev offline $\ge 90\%$.
 
 #### `T3` — Code G2: Active Call Graph, Context & Clarification (`1.5h`)
 * **File thao tác:** `src/campusai/rag/context.py`, active UET service module, `tests/unit/test_uet_context.py`
 * **Checklist thực thi:**
-  - [ ] **T3.1:** Audit active UET call graph từ `web.py` -> `api.py` -> active UET service; ghi danh sách module active vào `docs/evidence/uet-quality-recovery-20261129/call-graph.md` để không chạm runtime legacy.
+  - [x] **T3.1:** Audit active UET call graph từ `web.py` -> `api.py` -> active UET service; ghi danh sách module active vào `docs/evidence/uet-quality-recovery-20261129/call-graph.md` để không chạm runtime legacy.
   - [ ] **T3.2:** Cài đặt `normalize_academic_year_ranges` (chỉ gộp niên khóa đơn, **giữ tách** câu so sánh 2 năm như `2024 và 2025`).
   - [ ] **T3.3:** Cài đặt `resolve_user_referents` (tối đa 2 lượt user gần nhất, explicit switch ghi đè ngay, bỏ qua assistant text) và thu hẹp điều kiện `clarify` theo Mục 2.1.
   - [ ] **T3.4:** Viết $\ge 18$ unit tests trong `tests/unit/test_uet_context.py` (bao gồm negative test cho câu so sánh 2 năm) và chạy PASS:
     ```bash
     uv run --no-sync python -m pytest -q tests/unit/test_uet_context.py
     ```
+
+**Verified status (29 Nov 2026):** T3.1 source audit is recorded in `docs/evidence/uet-quality-recovery-20261129/call-graph.md`. Existing academic-year/context code is partial; T3.2-T3.4 remain open until the semantic range and two-user-turn requirements and dedicated tests pass.
+
 * **Exit Gate T3:** `100%` tests G2 PASS, 0 regression trên active runtime.
 
 #### `T4` — Code G3: Natural Grounded Generation & Critical Guard nâng cấp (`2.5h`)
@@ -187,7 +193,7 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
   - [x] **T4.1:** Thêm cờ `generation_mode = "legacy_claims" | "natural_grounded"` giữ nguyên luồng cũ.
   - [x] **T4.2:** Tạo schema `UETGroundedResponse` (4 trường theo Mục 2.2) và prompt tiếng Việt yêu cầu gắn `[Ei]` ngay cuối mọi mệnh đề trọng yếu, nêu đủ điều kiện/đơn vị/năm.
   - [x] **T4.3:** Cài đặt 5 chốt chặn tất định trong `src/campusai/rag/uet_grounded.py` (clause citation, marker/ID parity, same-record metric/slot/year/unit checks, negation, scope-note checks) + server citations built from packed evidence.
-  - [ ] **T4.4:** Nối luồng tối đa 1 repair trong cùng request, ghi nhận tách biệt `total_questions` và `total_provider_calls`, phân biệt HTTP `502` (validation fail) với `429/503` (provider error).
+  - [x] **T4.4:** Nối luồng tối đa 1 repair trong cùng request, ghi nhận tách biệt `total_questions` và `total_provider_calls`, phân biệt HTTP `502` (validation fail) với `429/503` (provider error).
   - [x] **T4.5:** Viết $\ge 28$ unit tests trong `tests/unit/test_uet_g3_grounding.py` và chạy PASS:
     * $\ge 10$ **Positive controls:** Paraphrase tiếng Việt tự nhiên, nhiều ngành có `[E1]`, `[E2]` tách mệnh đề, chuẩn hóa `27,5` / `27.5`, đủ điều kiện cộng điểm, từ chối thiếu nguồn hợp lệ.
     * $\ge 18$ **Negative controls (bắt buộc đủ 6 ca sau):**
@@ -220,14 +226,16 @@ Schema JSON 4 trường cho `generation_mode = "natural_grounded"`:
     ```
 * **HARD EXIT GATE T5:** `0` ca adversarial lọt guard; `100%` historical valid drafts được bảo toàn; full offline suite PASS. Nếu FAIL -> **DỪNG sửa T3/T4, không chạy T6**.
 
-**Milestone evidence (29 Nov 2026):** T5 PASS on the final saved-draft candidate: 32/32 reviewed valid drafts preserved; 6/6 synthetic adversarial controls blocked; 8 provider-failure records marked N/A and excluded; full suite 3,611 passed, 1 skipped. This is validator-only evidence, not a generation-accuracy result. T4.4 remains incomplete, and T2 is blocked because no usable container runtime is available; do not start T6 until both applicable prerequisites pass.
+**Current verified evidence (29 Nov 2026):** The G3-only replay (legacy result reported separately) preserves 32/32 valid drafts and blocks 6/6 controls; eight provider-failure records remain N/A. New receipt: `docs/evidence/uet-v33-ci-repair-20261129/offline-replay-g3-only.json`. Focused regression: 64 passed. Full local suite: 3,625 passed, 1 skipped (includes preserved owner-local tests). T4.4 bounded repair and durable provider-call accounting pass. Lite dev80 Recall@5 is 66/70, with unchanged corpus and BM25/scoping. Clean CI and actual 512 MB Linux runtime are pending; T2 is not yet a passed gate. No new native request or held-out access.
 
-#### `T6` — Native Cohorts (`12 + 24 + 24`, tối đa 60 câu / 120 calls) & Strict Readiness R (`2.5h`)
-* **Quy tắc thống kê & vận hành:** Chạy qua app/trình duyệt thật trên **đúng Profile đã chốt ở `T1-T2`**, tắt answer cache, khóa từng câu vào journal trước khi gửi, lưu video local (Git-ignored), trace, `total_questions`, `total_provider_calls` và timing từng pha. Cụm 1 (`12` câu) và Cụm 2 (`24` câu) chỉ là *development diagnostics* (không kết luận nhân quả giữa 2 kiến trúc vì bộ câu hỏi khác nhau); chỉ Cụm 3 (`24` câu — `Readiness R`) quyết định quyền mở `held-out40`.
-* **Checklist thực thi:**
-  - [ ] **T6.1 — Cụm 1 (`12` câu, `G1 + G2`, `legacy_claims`):** Chạy và chấm nguồn gốc; lưu `cluster1-g2.json`.
-  - [ ] **T6.2 — Cụm 2 (`24` câu, `G1 + G2 + G3`, `natural_grounded`):** Chạy và chấm nguồn gốc; lưu `cluster2-g3.json` và ghi quyết định `KEEP G3` / `REJECT G3` vào `decision.md`. (Chỉ được sửa tối đa **1 lỗi parser/guard tổng quát** kèm unit test + chạy lại `T5` trước Cụm 3; cấm thêm rule theo câu hỏi).
-  - [ ] **T6.3 — Cụm 3 (`24` câu, `Readiness R`):** Chạy ứng viên cuối trên đúng Deployment Profile; lưu `cluster3-readiness.json`.
+#### `T6` - Remaining 36 Native Turns: 12 Diagnostics + 24 Readiness R
+**Owner budget reconciliation (29 Nov 2026):** The original frozen bank remains byte-identical. B0/G1 already consumed **24/60 questions and 16 provider calls**. Only **36 fresh questions** remain: the original G2 cohort (12) is the natural-grounded development diagnostic; the original G3 and R cohorts (12+12) form one predeclared **24-turn Readiness R** on the same final Lite candidate. All six Readiness thresholds below remain unchanged. Historical B0/G1 results are separate diagnostics and receive no final-profile readiness credit. No additional legacy/Lite baseline or extra cohort is authorized. Binding: `benchmarks/uet/recovery/t6_remaining36.json`.
+
+* **Execution checklist:**
+  - [x] **T6.1 - Accounting and frozen-bank reconciliation:** Preserve the 24 completed historical B0/G1 turns; verify all remaining 36 against the registry and every retained journal; retain original bank and held-out hashes. No replays or score pooling.
+  - [ ] **T6.2 - Diagnostic (12 new questions):** Run original G2 cases on verified `uet-lite-bm25` with `natural_grounded`; record separate `total_questions` and `total_provider_calls`, videos, traces, source review and KEEP/REJECT decision. At most one authorized generic parser/guard fix, with controls and a repeated T5 gate, before Readiness.
+  - [ ] **T6.3 - Readiness R (24 new questions):** Freeze one final candidate before original G3+R cases; preserve all 24 errors/refusals in the denominator. No changes or tuning between the two 12-turn parts. Maximum 36 new questions / 72 additional provider calls across T6.2-T6.3; phase totals remain <=60 / <=120.
+
 * **HARD READINESS GATE T6 (Đủ CẢ 6 chỉ số trên Cụm 3 — 24 câu — KHÔNG ngoại lệ):**
 
 | Chỉ số bắt buộc trên `Readiness R` (24 lượt) | Ngưỡng PASS cứng | Mẫu số & Điều kiện |

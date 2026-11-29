@@ -9,7 +9,7 @@ import sqlite3
 from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 
-from campusai.web import _json_response
+from campusai.http_transport import _json_response
 from .uet_admission import AdmissionDenied
 
 

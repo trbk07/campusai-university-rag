@@ -1,0 +1,7 @@
+deployment_profile: uet-lite-bm25
+corpus_id: uet-release-reviewed-source-candidate-20261129
+corpus_hash: f6a4aa2deb00b8946d5e5ab4058dc75c40c8dff5cada1bbc9e6b58566012b87d
+created_at: "2026-11-29T03:22:29Z"
+item_count: 242
+bm25_sha256: dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4
+sources_sha256: 5cb51d0528243d8623d18fec450352617c3b70dfc150a8eb416eea392ae55a48

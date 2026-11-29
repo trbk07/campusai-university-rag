@@ -161,6 +161,33 @@ def _citation_card(row):
     }
 
 
+def _generate_grounded(llm, prompt, records, requested_codes, topic):
+    """At most one validation repair through the same quota-guarded client."""
+    from campusai.rag.uet_grounded import validate_grounded_response
+
+    original_prompt = prompt
+    for attempt in range(2):
+        try:
+            draft = llm.generate_json(prompt, schema=_GROUNDED_ANSWER_SCHEMA)
+            validate_grounded_response(draft, {f"E{key}": row for key, row in records.items()})
+            selected = [int(key[1:]) for key in draft["cited_evidence_ids"]]
+            if not requested_codes.issubset(set().union(
+                *(programme_codes(records[key]["content"], topic) for key in selected)
+            )):
+                raise LLMResponseError("Grounded response omits requested programme evidence")
+            return draft
+        except LLMResponseError as error:
+            if attempt:
+                raise
+            # Never retry overload, timeout, quota or circuit errors. The same
+            # client reserves quota again for this additional generation call.
+            header, separator, payload = original_prompt.partition("\n")
+            prompt = header + " VALIDATION_REPAIR: " + json.dumps({
+                "validation_error": str(error),
+                "instruction": "Return the same four-field JSON using only the supplied evidence. Correct the validation error; separate cited clauses by source. If evidence is insufficient, abstain. Do not add facts.",
+            }, ensure_ascii=False) + separator + payload
+
+
 def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                generation_mode="legacy_claims"):
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
@@ -255,15 +282,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                              for identifier, row in by_id.items()],
             }, ensure_ascii=False)
         )
-        draft = llm.generate_json(prompt, schema=_GROUNDED_ANSWER_SCHEMA)
-        grounded_records = {f"E{identifier}": row for identifier, row in by_id.items()}
-        from campusai.rag.uet_grounded import validate_grounded_response
-        validate_grounded_response(draft, grounded_records)
+        draft = _generate_grounded(llm, prompt, by_id, codes, topic)
         selected = [int(identifier[1:]) for identifier in draft["cited_evidence_ids"]]
-        if not codes.issubset(set().union(
-            *(programme_codes(by_id[identifier]["content"], topic) for identifier in selected)
-        )):
-            raise LLMResponseError("Grounded response omits requested programme evidence")
         citations = [_citation_card(by_id[identifier]) for identifier in selected]
         citation_numbers = {f"E{identifier}": number for number, identifier in enumerate(selected, 1)}
         answer = re.sub(r"\[E(\d+)\]", lambda match: f"[{citation_numbers[f'E{match.group(1)}']}]",

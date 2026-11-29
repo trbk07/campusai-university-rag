@@ -7,12 +7,15 @@
     "effort_hours": 20,
     "technical_groups": 3,
     "native_development_turns": 60,
-    "generation_configurations": 2
+    "generation_configurations": 2,
+    "native_development_provider_calls": 120
   },
   "consumed": {
     "technical_groups": 3,
     "native_development_turns": 24,
-    "generation_configurations": 1
+    "generation_configurations": 1,
+    "total_questions": 24,
+    "total_provider_calls": 16
   },
   "generation_A": "Unchanged b9b036e application, fixed gemini-3.5-flash-lite; exact options/schema/prompt bound before B0.",
   "native_cohorts": {
@@ -39,9 +42,9 @@
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": false,
-  "status": "T5_PASS_T2_CONTAINER_RUNTIME_BLOCKED_NATIVE_PENDING",
+  "status": "G3_ONLY_REPLAY_REPAIR_AND_DEV80_PASS_CI_LINUX_RUNTIME_PENDING",
   "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-29T15:52:21+00:00",
+  "last_updated_utc": "2026-11-29T16:46:54.118742+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -53,11 +56,11 @@
     },
     "G3": {
       "hypothesis": "A single natural grounded answer contract with source markers and deterministic critical checks can reduce validation rejection while preserving historical valid drafts.",
-      "decision": "Keep as explicit opt-in candidate. Offline replay passed: 32/32 reviewed valid drafts preserved, 6/6 adversarial controls blocked, eight provider-failure records excluded as N/A. No native generation-quality claim; T4.4 and T2 remain incomplete."
+      "decision": "Keep opt-in pending native evidence: G3-only replay preserves 32/32 valid drafts and blocks 6/6 controls. One validation repair uses the same durable client; actual mocked transport accounting persists two calls across quota-store reopen. No generation accuracy claim."
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 4.92,
+    "phase_wall_elapsed_hours_upper_bound": 5.8243,
     "inactive_waits": "Not individually separated; conservative upper bound is elapsed wall time from authorized start through latest verified checkpoint."
   },
   "generation_B": "Opt-in natural_grounded schema/guard implementation; offline replay passed, but no provider/native measurement or readiness approval. One verified provider configuration remains recorded.",
@@ -74,22 +77,50 @@
     "retry_policy": "Do not retry unless the execution environment changes."
   },
   "offline_replay": {
-    "path": "docs/evidence/uet-quality-recovery-20261129/offline-replay.json",
+    "path": "docs/evidence/uet-v33-ci-repair-20261129/offline-replay-g3-only.json",
     "gate": "PASS",
     "provider_calls": 0,
     "historical_valid_preserved": "32/32",
     "adversarial_controls_blocked": "6/6",
     "provider_failures": "8 N/A; excluded",
     "validator_denominator": 47,
-    "full_suite": "3611 passed, 1 skipped",
-    "generation_accuracy_claim": false
+    "full_suite": "3625 passed, 1 skipped; includes preserved owner-local tests",
+    "generation_accuracy_claim": false,
+    "validation_path": "g3_only",
+    "legacy_comparison_affects_gate": false
   },
   "container_runtime_gate": {
-    "status": "BLOCKED",
+    "status": "PENDING_ACTUAL_LINUX_CI",
     "docker": "unavailable",
     "podman": "unavailable",
     "wsl": "access denied",
     "lite_runtime_receipt_present": false,
-    "dev80_retrieval_receipt_present": false
+    "dev80_retrieval_receipt_present": true,
+    "dev80_strict_recall_at_5": "66/70",
+    "workflow": ".github/workflows/uet-lite-runtime.yml"
+  },
+  "documentation_verification": {
+    "recorded_utc": "2026-11-29T16:20:38.917658+00:00",
+    "completed_tasks": [
+      "T1.1",
+      "T1.3",
+      "T3.1"
+    ],
+    "intended_deployment_profile": "uet-lite-bm25",
+    "runtime_profile_changed": false,
+    "new_total_questions": 0,
+    "new_total_provider_calls": 0,
+    "cohort_reconciliation": "24 of the existing 60 native turns already consumed. Do not reinterpret 12+24+24 as an additional allowance. No new cohort sent.",
+    "effort_status": "Exact prior active effort unavailable; preserve conservative phase wall-time upper bound rather than inventing exact hours."
+  },
+  "t6_schedule": {
+    "path": "benchmarks/uet/recovery/t6_remaining36.json",
+    "sha256": "e26a9de92b522823590322eaed47c8e34c25af7210437f3bb038e66dae6e2e72",
+    "remaining_total_questions": 36,
+    "maximum_new_provider_calls": 72,
+    "development_diagnostic_questions": 12,
+    "readiness_questions": 24,
+    "previous_native_results_not_pooled": true,
+    "native_prerequisites_met": false
   }
 }

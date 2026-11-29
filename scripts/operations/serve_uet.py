@@ -8,28 +8,36 @@ from pathlib import Path
 from campusai.deployment.local_server import make_local_server
 from campusai.llm.factory import create_llm
 from campusai.retrieval.bm25_index import BM25Index
-from campusai.retrieval.dense_index import DenseIndex
-from campusai.retrieval.model_runtime import retrieval_runtime
 from campusai.uet_web import make_uet_wsgi_app
 
-from .encoder_assets import configure_encoder, verify_encoder
 
 
 def build_application(index, *, state_root=None, preload_encoder=False):
     root = Path(__file__).resolve().parents[2]
     env = dict(os.environ)
-    env.setdefault("CAMPUSAI_MODEL_CACHE", str(root / "models"))
-    configure_encoder(root, env)
-    encoder = verify_encoder(env)
-    model = env["CAMPUSAI_DENSE_MODEL"]
-    revision = env["CAMPUSAI_DENSE_REVISION"]
-    bm25 = BM25Index.load(index / "bm25.json")
-    dense = DenseIndex.load(index / "dense.json", expected_model_name=model,
-                            expected_model_revision=revision)
-    retrieval_runtime().register_encoder_snapshot(
-        model, revision, encoder, env["CAMPUSAI_DENSE_MANIFEST_SHA256"]
-    )
-    if preload_encoder:
+    profile = env.get("CAMPUSAI_UET_RETRIEVAL_PROFILE", "hybrid-bge-m3")
+    manifest = None
+    if profile == "uet-lite-bm25":
+        from .uet_lite import load_lite_index
+        bm25, manifest = load_lite_index(index)
+        dense = None
+    elif profile == "hybrid-bge-m3":
+        from campusai.retrieval.dense_index import DenseIndex
+        from campusai.retrieval.model_runtime import retrieval_runtime
+        from .encoder_assets import configure_encoder, verify_encoder
+        env.setdefault("CAMPUSAI_MODEL_CACHE", str(root / "models"))
+        configure_encoder(root, env)
+        encoder = verify_encoder(env)
+        model = env["CAMPUSAI_DENSE_MODEL"]
+        revision = env["CAMPUSAI_DENSE_REVISION"]
+        bm25 = BM25Index.load(index / "bm25.json")
+        dense = DenseIndex.load(index / "dense.json", expected_model_name=model,
+                                expected_model_revision=revision)
+        retrieval_runtime().register_encoder_snapshot(
+            model, revision, encoder, env["CAMPUSAI_DENSE_MANIFEST_SHA256"])
+    else:
+        raise ValueError("unknown_uet_retrieval_profile")
+    if preload_encoder and dense is not None:
         # A startup probe is local encoding only, never an admissions question
         # or provider call. Fail before the public server binds/readiness opens.
         vector = dense.encode_query('CampusAI startup readiness check')
@@ -41,7 +49,8 @@ def build_application(index, *, state_root=None, preload_encoder=False):
     env["CAMPUSAI_MULTI_PROVIDER"] = "false"
     llm = create_llm(root / "configs" / "free_llm.yaml", environ=env, state_root=state_root)
     try:
-        return make_uet_wsgi_app(bm25, dense, llm), llm.close
+        options = {"manifest": manifest} if dense is None else {}
+        return make_uet_wsgi_app(bm25, dense, llm, **options), llm.close
     except BaseException:
         llm.close()
         raise
