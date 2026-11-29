@@ -1,0 +1,56 @@
+[
+  {
+    "method": "GET",
+    "path": "/",
+    "status": "200 OK",
+    "utc": "2026-11-29T08:51:34.555924+00:00"
+  },
+  {
+    "method": "GET",
+    "path": "/uet-assets/admissions.css",
+    "status": "200 OK",
+    "utc": "2026-11-29T08:51:34.565676+00:00"
+  },
+  {
+    "method": "GET",
+    "path": "/uet-assets/admissions.js",
+    "status": "200 OK",
+    "utc": "2026-11-29T08:51:34.585923+00:00"
+  },
+  {
+    "method": "GET",
+    "path": "/ready",
+    "status": "200 OK",
+    "utc": "2026-11-29T08:51:34.619320+00:00"
+  },
+  {
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": "404 Error",
+    "utc": "2026-11-29T08:51:34.635964+00:00"
+  },
+  {
+    "method": "POST",
+    "path": "/api/query",
+    "status": "200 OK",
+    "utc": "2026-11-29T08:52:12.632061+00:00"
+  },
+  {
+    "method": "POST",
+    "path": "/api/query",
+    "status": "200 OK",
+    "utc": "2026-11-29T08:52:37.651408+00:00"
+  },
+  {
+    "method": "POST",
+    "path": "/api/query",
+    "status": "200 OK",
+    "utc": "2026-11-29T08:53:02.672974+00:00"
+  },
+  {
+    "method": "POST",
+    "path": "/api/query",
+    "status": "200 OK",
+    "utc": "2026-11-29T08:53:28.304090+00:00"
+  }
+]

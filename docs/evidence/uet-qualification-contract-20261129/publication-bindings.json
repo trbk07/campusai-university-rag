@@ -1,0 +1,47 @@
+{
+  "kind": "native_raw_to_public_evidence_bindings",
+  "candidate_commit": "d892b6646e07686fbc68617f359ab8903cdb8d45",
+  "recorded_utc": "2026-11-29T09:06:12.636855+00:00",
+  "raw_files_unmodified": true,
+  "redaction": "Remove only recursively named thoughtSignature and responseId opaque fields; preserve delivered answers, ranks, pack, provider usage/timings and raw collection status.",
+  "segments": [
+    {
+      "segment": 1,
+      "raw_results_path": ".local_artifacts\\uet-qualification-native-20261129-s1\\results.json",
+      "raw_results_sha256": "0b903721b337ce69c3250462dfb9e7a622f3a30247bd6e8cbab4a5310fb9ee14",
+      "published_results": "results-s1.json",
+      "published_results_sha256": "6cf1dfdd8ae2535c6ca4012ca8a6c935490bc1d4c15df26fecfd88c64582767e",
+      "removed_opaque_field_paths": [
+        "$.responses[0].pipeline.provider_attempts[0].result.candidates[0].content.parts[0].thoughtSignature",
+        "$.responses[0].pipeline.provider_attempts[0].result.responseId",
+        "$.responses[1].pipeline.provider_attempts[0].result.candidates[0].content.parts[0].thoughtSignature",
+        "$.responses[1].pipeline.provider_attempts[0].result.responseId",
+        "$.responses[2].pipeline.provider_attempts[0].result.candidates[0].content.parts[0].thoughtSignature",
+        "$.responses[2].pipeline.provider_attempts[0].result.responseId",
+        "$.responses[3].pipeline.provider_attempts[0].result.candidates[0].content.parts[0].thoughtSignature",
+        "$.responses[3].pipeline.provider_attempts[0].result.responseId"
+      ],
+      "original_status_preserved": "COLLECTED_NOT_SCORED"
+    },
+    {
+      "segment": 2,
+      "raw_results_path": ".local_artifacts\\uet-qualification-native-20261129-s2\\results.json",
+      "raw_results_sha256": "8c52e794b69c518425e25b8c5471bae351efb395bd17ced8b5a681fcf68c9b1f",
+      "published_results": "results-s2.json",
+      "published_results_sha256": "d02649f0860a7ba8fb676821f9b3e503344bbf91e06330368320a867f041a906",
+      "removed_opaque_field_paths": [
+        "$.responses[0].pipeline.provider_attempts[0].result.candidates[0].content.parts[0].thoughtSignature",
+        "$.responses[0].pipeline.provider_attempts[0].result.responseId",
+        "$.responses[1].pipeline.provider_attempts[0].result.candidates[0].content.parts[0].thoughtSignature",
+        "$.responses[1].pipeline.provider_attempts[0].result.responseId",
+        "$.responses[2].pipeline.provider_attempts[0].result.candidates[0].content.parts[0].thoughtSignature",
+        "$.responses[2].pipeline.provider_attempts[0].result.responseId"
+      ],
+      "original_status_preserved": "COLLECTED_NOT_SCORED"
+    }
+  ],
+  "working_tree_caveat": "Runtime file hashes bind the collected tree, including unrelated pre-existing owner identity-cache work excluded from the commit. Not a clean-tree final evaluation.",
+  "ci_per_case_artifacts_downloaded": false,
+  "raw_recordings_and_journals_retained": true,
+  "no_video_in_git": true
+}

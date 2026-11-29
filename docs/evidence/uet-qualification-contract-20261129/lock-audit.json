@@ -1,0 +1,182 @@
+{
+  "kind": "append_only_post_collection_lock_audit",
+  "observed_utc": "2026-11-29T09:06:12.636855+00:00",
+  "status": "PASS",
+  "old_journals_checked": 123,
+  "old_journals_byte_identical": true,
+  "current_journals": 125,
+  "prior_registry": {
+    "expected_sha256": "c172b592b02d8e73f24f34cd86dd36f3340ed38bee89d4179353937ae0f465f5",
+    "reconstruction_sha256": "c172b592b02d8e73f24f34cd86dd36f3340ed38bee89d4179353937ae0f465f5",
+    "matching_line_ending": "CRLF",
+    "exact_match": true
+  },
+  "segment2_preflight_registry": {
+    "expected_sha256": "ebf619ab09b4b3fe4679a3e7becaecb14f3988dfcfd87708f2e1b325535189a6",
+    "reconstruction_sha256": "ebf619ab09b4b3fe4679a3e7becaecb14f3988dfcfd87708f2e1b325535189a6",
+    "matching_line_ending": "CRLF",
+    "exact_match": true
+  },
+  "segment1_journal_unchanged_after_segment2": true,
+  "registry_sha256": "268c1488d77c46737a2c88d06d46615dce12e23222d30919b7e2b32d5b171e8f",
+  "distinct_locked_questions": 1422,
+  "eligible_preselected_buffer_turns_remaining": 0,
+  "new_questions": [
+    {
+      "source_id": "uet-th-cn4",
+      "question_digest": "b4b704be35fe941b050a71d9b989764a73524852cf29ec84e13a6a1af1da1b3e",
+      "segment": 1,
+      "registry_entry": {
+        "first_run": "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3",
+        "first_case": "case-1",
+        "first_turn": 1,
+        "attempt_records": 1,
+        "retained_attempt_journals": [
+          "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3"
+        ]
+      },
+      "actual_attempt_locations": [
+        {
+          "journal": "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3",
+          "table": "attempts",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "source_id": "uet-t-growth",
+      "question_digest": "860ee00f6115fcea5e6182218af3d5ea83554e29f7af125c7114460131f229c0",
+      "segment": 1,
+      "registry_entry": {
+        "first_run": "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3",
+        "first_case": "case-1",
+        "first_turn": 2,
+        "attempt_records": 1,
+        "retained_attempt_journals": [
+          "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3"
+        ]
+      },
+      "actual_attempt_locations": [
+        {
+          "journal": "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3",
+          "table": "attempts",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "source_id": "uet-a-d-phone",
+      "question_digest": "8b17ba80711b649d46ee4ad38b2f0ad9b06ec320815b3d41ca0b37ad8451b9aa",
+      "segment": 1,
+      "registry_entry": {
+        "first_run": "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3",
+        "first_case": "case-1",
+        "first_turn": 3,
+        "attempt_records": 1,
+        "retained_attempt_journals": [
+          "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3"
+        ]
+      },
+      "actual_attempt_locations": [
+        {
+          "journal": "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3",
+          "table": "attempts",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "source_id": "uet-a-d-eligibility",
+      "question_digest": "df76ab7965866ba90f9008650ed1708e2456a8098010e4d337fa39bdd587d3fe",
+      "segment": 1,
+      "registry_entry": {
+        "first_run": "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3",
+        "first_case": "case-1",
+        "first_turn": 4,
+        "attempt_records": 1,
+        "retained_attempt_journals": [
+          "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3"
+        ]
+      },
+      "actual_attempt_locations": [
+        {
+          "journal": "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3",
+          "table": "attempts",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "source_id": "uet-n-prediction",
+      "question_digest": "6861c4d69b3da2f1d3750c7884b3cd691dbc33e4cc06e1f0441aaf1910f1c230",
+      "segment": 2,
+      "registry_entry": {
+        "first_run": "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3",
+        "first_case": "case-2",
+        "first_turn": 1,
+        "attempt_records": 1,
+        "retained_attempt_journals": [
+          "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3"
+        ]
+      },
+      "actual_attempt_locations": [
+        {
+          "journal": "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3",
+          "table": "attempts",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "source_id": "uet-n-private-upload",
+      "question_digest": "f41f4b917c82bac9d8373adff4035c3f3c9d54e2559f3c0d9e4893e4ed51bc0b",
+      "segment": 2,
+      "registry_entry": {
+        "first_run": "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3",
+        "first_case": "case-2",
+        "first_turn": 2,
+        "attempt_records": 1,
+        "retained_attempt_journals": [
+          "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3"
+        ]
+      },
+      "actual_attempt_locations": [
+        {
+          "journal": "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3",
+          "table": "attempts",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "source_id": "uet-n-conflicting-opening",
+      "question_digest": "32c9071af7b38c9c24d5d60e68a3b52f88ba0ca5571d6567687c352e7935650e",
+      "segment": 2,
+      "registry_entry": {
+        "first_run": "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3",
+        "first_case": "case-2",
+        "first_turn": 3,
+        "attempt_records": 1,
+        "retained_attempt_journals": [
+          "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3"
+        ]
+      },
+      "actual_attempt_locations": [
+        {
+          "journal": "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3",
+          "table": "attempts",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "new_journals_sha256": {
+    "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3": "2d489822cdbbdebbed7a711ba56feb5cf0e4438baf1abfccc1d3e42651ab3876",
+    "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3": "9e8c8625eb889b5c01aed4801845c6b1e77f7d82843525f35ef220c477098039"
+  },
+  "questions_resent": 0,
+  "heldout_requests": 0,
+  "stopped_dev40_resumed": false,
+  "bank_and_index_match_frozen_commitment": true,
+  "historical_scores_rewritten": false
+}

@@ -1,0 +1,167 @@
+{
+  "kind": "bounded_fresh_functional_diagnostic_summary_not_final_accuracy",
+  "candidate_commit": "d892b6646e07686fbc68617f359ab8903cdb8d45",
+  "recorded_utc": "2026-11-29T09:06:12.636855+00:00",
+  "questions": 7,
+  "segments": [
+    4,
+    3
+  ],
+  "http_200": 7,
+  "provider_attempts": 7,
+  "provider_successes": 7,
+  "provider_errors": 0,
+  "validation_errors": 0,
+  "question_retries": 0,
+  "provider_retries": 0,
+  "fallbacks": 0,
+  "answered": 3,
+  "insufficient_evidence": 4,
+  "strict_complete_responses": {
+    "n": 2,
+    "N": 7
+  },
+  "partial_responses": 4,
+  "failed_responses": 1,
+  "complete_cited_answerable_responses": {
+    "n": 2,
+    "N": 4
+  },
+  "false_rejections_among_answerable": {
+    "n": 1,
+    "N": 4
+  },
+  "supported_emitted_citation_cards": {
+    "n": 4,
+    "N": 4
+  },
+  "answered_turns_with_generated_qualifications": {
+    "n": 3,
+    "N": 3
+  },
+  "actual_latency_seconds": {
+    "median": 8.62504379999882,
+    "p95_nearest_rank": 29.646706299998186,
+    "p95_method": "Sorted actual browser-request elapsed times; nearest-rank ceil(0.95*n), n=7. All errors/refusals and first requests included.",
+    "sorted_values": [
+      1.6567369000003964,
+      1.9422042999976838,
+      2.192713199998252,
+      8.62504379999882,
+      9.762691899999481,
+      23.32854800000132,
+      29.646706299998186
+    ]
+  },
+  "tokens": {
+    "input_tokens": 11711,
+    "output_tokens": 1078,
+    "total_tokens": 12789
+  },
+  "turns": [
+    {
+      "source_id": "uet-th-cn4",
+      "segment": 1,
+      "http_status": 200,
+      "response_status": "answered",
+      "provider_attempts": 1,
+      "elapsed_seconds": 29.646706299998186,
+      "provider_transport_seconds": 7.1807856000014,
+      "dense_seconds": 22.443109100000584,
+      "input_tokens": 1794,
+      "output_tokens": 337,
+      "total_tokens": 2131
+    },
+    {
+      "source_id": "uet-t-growth",
+      "segment": 1,
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "provider_attempts": 1,
+      "elapsed_seconds": 1.6567369000003964,
+      "provider_transport_seconds": 1.2386436999986472,
+      "dense_seconds": 0.3974023999981,
+      "input_tokens": 1424,
+      "output_tokens": 24,
+      "total_tokens": 1448
+    },
+    {
+      "source_id": "uet-a-d-phone",
+      "segment": 1,
+      "http_status": 200,
+      "response_status": "answered",
+      "provider_attempts": 1,
+      "elapsed_seconds": 9.762691899999481,
+      "provider_transport_seconds": 9.332146200002171,
+      "dense_seconds": 0.4064448999997694,
+      "input_tokens": 1805,
+      "output_tokens": 357,
+      "total_tokens": 2162
+    },
+    {
+      "source_id": "uet-a-d-eligibility",
+      "segment": 1,
+      "http_status": 200,
+      "response_status": "answered",
+      "provider_attempts": 1,
+      "elapsed_seconds": 2.192713199998252,
+      "provider_transport_seconds": 1.7673624000017298,
+      "dense_seconds": 0.4001871000000392,
+      "input_tokens": 1715,
+      "output_tokens": 296,
+      "total_tokens": 2011
+    },
+    {
+      "source_id": "uet-n-prediction",
+      "segment": 2,
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "provider_attempts": 1,
+      "elapsed_seconds": 23.32854800000132,
+      "provider_transport_seconds": 1.3464772000006633,
+      "dense_seconds": 21.959843000000546,
+      "input_tokens": 1792,
+      "output_tokens": 24,
+      "total_tokens": 1816
+    },
+    {
+      "source_id": "uet-n-private-upload",
+      "segment": 2,
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "provider_attempts": 1,
+      "elapsed_seconds": 8.62504379999882,
+      "provider_transport_seconds": 8.21954679999908,
+      "dense_seconds": 0.38213679999898886,
+      "input_tokens": 1445,
+      "output_tokens": 16,
+      "total_tokens": 1461
+    },
+    {
+      "source_id": "uet-n-conflicting-opening",
+      "segment": 2,
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "provider_attempts": 1,
+      "elapsed_seconds": 1.9422042999976838,
+      "provider_transport_seconds": 1.5002495999979146,
+      "dense_seconds": 0.41730850000021746,
+      "input_tokens": 1736,
+      "output_tokens": 24,
+      "total_tokens": 1760
+    }
+  ],
+  "eligible_buffer_remaining": 0,
+  "post_dev_generic_trials_consumed": 2,
+  "retrieval_variants_consumed": 4,
+  "final_readiness": "NOT MET",
+  "heldout_requests": 0,
+  "stopped_dev40_resumed": false,
+  "statistically_paired_improvement_claim": false,
+  "pooled_historical_score": false,
+  "independent_accuracy_score": false,
+  "latency_limitations": "Two separate-process first-query dense stages measured about 22 seconds each. No substage/counterfactual or public SLA inference; do not discard cold observations.",
+  "availability_limitations": "Seven successes in this diagnostic do not establish sustained availability or erase historical overloads.",
+  "tier_caveat": "Owner-reported Free Tier; no independent dashboard authentication. API serviceTier standard is not billing-tier proof. No billing/config/account change.",
+  "retained_candidate": "Bounded experimental d892 candidate; parent 9f90f959 remains rollback. No evidence of statistically better or complete qualification."
+}

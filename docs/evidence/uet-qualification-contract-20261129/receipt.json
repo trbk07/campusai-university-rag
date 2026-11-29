@@ -1,0 +1,163 @@
+{
+  "kind": "bounded_native_qualification_evidence_publication",
+  "recorded_utc": "2026-11-29T09:12:38.069573+00:00",
+  "source_commit": "d892b6646e07686fbc68617f359ab8903cdb8d45",
+  "source_core_sha256": "382414f8a7519458480b8e92e6c7e3d5a706405c1e71f832f168219be7b7690d",
+  "publication_scope": "Evidence and documentation only; no runtime/dependency/config/benchmark changes in this publication.",
+  "release_status": "LOCAL_MVP; NATIVE_COMPLETENESS_NOT_MET; BLOCKED_HOSTING; NOT_DONE",
+  "final_heldout_status": "NOT_RUN; keep unopened while readiness is known NOT MET",
+  "source_ci": {
+    "run_id": 46244311317,
+    "conclusion": "success",
+    "jobs_passed": 6,
+    "jobs_total": 6,
+    "per_case_artifacts_downloaded": false,
+    "terminal_do_not_repeat": true
+  },
+  "native": {
+    "questions": 7,
+    "successful_provider_attempts": 7,
+    "retries": 0,
+    "fallbacks": 0,
+    "strict_complete_responses": {
+      "n": 2,
+      "N": 7
+    },
+    "complete_cited_answerable_responses": {
+      "n": 2,
+      "N": 4
+    },
+    "false_rejections_among_answerable": {
+      "n": 1,
+      "N": 4
+    },
+    "supported_emitted_citation_cards": {
+      "n": 4,
+      "N": 4
+    },
+    "independent_or_final_accuracy": false,
+    "historical_score_pooling": false,
+    "heldout_requests": 0
+  },
+  "allowances": {
+    "retrieval_variants_used": 4,
+    "retrieval_variants_limit": 4,
+    "generic_trials_used": 2,
+    "generic_trials_limit": 2,
+    "eligible_buffer_remaining": 0
+  },
+  "video_review": "Both new native MP4s retained locally/Git-ignored, owner review pending. The distinct 98.3s recovery MP4 was already deleted after explicit authorization.",
+  "cleanup": "Six disposable directories deleted; before-temp absent; raw results/JUnit/logs/recording metadata/journals and both new videos retained; no ACL changes.",
+  "owner_unrelated_files_unchanged_sha256": {
+    "src/campusai/retrieval/identity_anchors.py": "84ca53dd1a1fcbc1ce8e14c6fe2ed3b604febee0ed7adf5130f8269553cf43f4",
+    "tests/test_identity_vocabulary_cache.py": "7a83daa3c2f185f151f338c79035e20041d28e06533be175fd836af9fbd80593"
+  },
+  "plan_section_8_3_sha256": "b52b28392c5814eef8337eb60190ae52452e232bcf7f4ae6f43cc55dfb471218",
+  "raw_local_files_sha256": {
+    ".local_artifacts/uet-qualification-contract-20261129/before.json": "297ff8222917bf8bda5aea70b5aeac0a56c13068cd13fcd78bd73afc57d7a8c7",
+    ".local_artifacts/uet-qualification-contract-20261129/before.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local_artifacts/uet-qualification-contract-20261129/before.stdout.txt": "2aec844d215aecce01b03804f3c0f16b839ae15a0c7d58e8fc1e4e0422bccd48",
+    ".local_artifacts/uet-qualification-contract-20261129/before.xml": "b1ff7adbb1191e0827634adde8a7fb6ff882c29915ed1587e42b1aa54108a34f",
+    ".local_artifacts/uet-qualification-contract-20261129/ci.json": "d633fbbf534f060bfcbdc6d1d686d6a59fcf203fdcef96f0bed51f2900c1a2a1",
+    ".local_artifacts/uet-qualification-contract-20261129/collection-control.json": "e4fc7093a1cfe541a5a2190423dc303994c3dbcb2e0f9e6b96f7fc66dafd8aba",
+    ".local_artifacts/uet-qualification-contract-20261129/finalize_publication.py": "ce01b0fada28ff024a0f1357e56d663140be0a64aeb48a8cc79184e4976c6f85",
+    ".local_artifacts/uet-qualification-contract-20261129/focused.json": "9b35fe55d5a2e0dfc4ff396fe5f89eb36a4ea2b3c832a1afbf66bbf74346a09b",
+    ".local_artifacts/uet-qualification-contract-20261129/focused.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local_artifacts/uet-qualification-contract-20261129/focused.stdout.txt": "c5361dea9b4e0318aea6d398b3c453085be371d6f6cb303867be5d94aa0465f2",
+    ".local_artifacts/uet-qualification-contract-20261129/focused.xml": "27fd27b2c861e053666fa52eda413bce58a400a8cdd5f967f2d620a008afe818",
+    ".local_artifacts/uet-qualification-contract-20261129/full.json": "a125bcd00f841d196df151530d3a48126ac08751fcb60663888f88c851e2fdd1",
+    ".local_artifacts/uet-qualification-contract-20261129/full.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local_artifacts/uet-qualification-contract-20261129/full.stdout.txt": "98440edca0d6d4667e9660d6c51712fbed3b26572db681ecf38760c3c6dfb244",
+    ".local_artifacts/uet-qualification-contract-20261129/full.xml": "489b93202b77d4adf7dcd041a34d3c345a9775ec3857fa2d74d8884a793132a5",
+    ".local_artifacts/uet-qualification-contract-20261129/preflight.json": "9a3890b47e23b6c782145e6114ba709d5c0d1befc7fe5df52e17fa4b9edee75d",
+    ".local_artifacts/uet-qualification-contract-20261129/publish_native_evidence.py": "0dbe8554f16fe497252768d217c56b7ee6bc3d1c3fa9db25569cca34fb383e78",
+    ".local_artifacts/uet-qualification-contract-20261129/segment2-preflight.json": "8c8b8e454f1da78589eeda85637051dbaa99534c3d7a37589404edc0da785f31",
+    ".local_artifacts/uet-qualification-contract-20261129/update_completion_docs.py": "f0c71fc64d91199d673cb932ab5d150ef9b9c8a13b3d86622404152062125292",
+    ".local_artifacts/uet-qualification-native-20261129-s1/chrome.log": "0656cbff718b11074d746433ee762a278b7853336bc3b4ff593ccc9999c64ae9",
+    ".local_artifacts/uet-qualification-native-20261129-s1/results.json": "0b903721b337ce69c3250462dfb9e7a622f3a30247bd6e8cbab4a5310fb9ee14",
+    ".local_artifacts/uet-qualification-native-20261129-s1/turn-1-answer.png": "ac86337808f6e2c10b050f1a9ae4404681b498cae1cc776401416622ef68eddc",
+    ".local_artifacts/uet-qualification-native-20261129-s1/turn-1-source.png": "1453015dcd4f4a78d03071e2ade5dffb6cff6d7e29220621d60ff98efc2ec52b",
+    ".local_artifacts/uet-qualification-native-20261129-s1/turn-2-answer.png": "0a7c060c22f7380163b94fa2da27178c0a1d219a422ec55214f5cf05d670c85d",
+    ".local_artifacts/uet-qualification-native-20261129-s1/turn-3-answer.png": "b6a4061d688514301acdd751fcef9b6ea63a5753fb80d02a1e03cd587506f131",
+    ".local_artifacts/uet-qualification-native-20261129-s1/turn-3-source.png": "f791a52850411fd9642b90497a0225b23e5a1966dd57e5a02ae359d187521d96",
+    ".local_artifacts/uet-qualification-native-20261129-s1/turn-4-answer.png": "47ae2073cfb11884bc134a8a29c3623f2c2ce0337f47710b07a22fbc32cc90b5",
+    ".local_artifacts/uet-qualification-native-20261129-s1/turn-4-source.png": "95f10f28e0e4a08a6de18ea071df5af2613a3efd81500e7be2660caa438d0ab5",
+    ".local_artifacts/uet-qualification-native-20261129-s1/videos/recording.json": "7b044b9aca0b5e6325bff9825d7ce7d9c26d8e23771b7772cd0c091052db5c87",
+    ".local_artifacts/uet-qualification-native-20261129-s1/welcome.png": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51",
+    ".local_artifacts/uet-qualification-native-20261129-s2/chrome.log": "fb701c30edae06edc9883e836b77d638820da2f53b3e5f031c9da43d8b515282",
+    ".local_artifacts/uet-qualification-native-20261129-s2/results.json": "8c52e794b69c518425e25b8c5471bae351efb395bd17ced8b5a681fcf68c9b1f",
+    ".local_artifacts/uet-qualification-native-20261129-s2/turn-1-answer.png": "aa14237813a9438f236243e2cb6b2e5e68b3148f7e07c2fa8ae395b1ca847d15",
+    ".local_artifacts/uet-qualification-native-20261129-s2/turn-2-answer.png": "b1562544a1ad7e2b919ee416a681c68b107fa2d0ebc5438e2a453e531baa10bf",
+    ".local_artifacts/uet-qualification-native-20261129-s2/turn-3-answer.png": "b404a685072bd74d32ec8fcbc3c5709e020472e315410d05487d2806b69f1af4",
+    ".local_artifacts/uet-qualification-native-20261129-s2/videos/recording.json": "944ad0362fbb9bda0cb15b26adc960505db66d595e098f66d401d3ed30e8caad",
+    ".local_artifacts/uet-qualification-native-20261129-s2/welcome.png": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51",
+    "evaluation/uet-qualification-native-20261129-s1/attempts.sqlite3": "2d489822cdbbdebbed7a711ba56feb5cf0e4438baf1abfccc1d3e42651ab3876",
+    "evaluation/uet-qualification-native-20261129-s2/attempts.sqlite3": "9e8c8625eb889b5c01aed4801845c6b1e77f7d82843525f35ef220c477098039"
+  },
+  "files_sha256": {
+    "before.json": "e3ddc4bb4c88ec16567a348a8cfb8612bfd42db83d6ac1ff70d6874de13c8ecb",
+    "case-1.json": "c2a8034eea9bfae776a5d1bfca4c388fd9839e6fcdef0cb33d972ee20d9d8fda",
+    "case-2.json": "255d4593cbda97d4a322b8e20642de2093776165e5d48e58e98e53d6ce955e03",
+    "ci.json": "d633fbbf534f060bfcbdc6d1d686d6a59fcf203fdcef96f0bed51f2900c1a2a1",
+    "cleanup.json": "0bde837f46fa4a66ad07757034b936bb87135afa03380158d94bf2236464224e",
+    "collection-control.json": "e4fc7093a1cfe541a5a2190423dc303994c3dbcb2e0f9e6b96f7fc66dafd8aba",
+    "contract-audit.json": "1f189989a533fc6001c84ce12fd7c1eabca669e5a5da594b73287308fd7cdf26",
+    "focused.json": "0c2d0a357b23b140708decfca3d106e0a13cb0b1a27e6cc1ff556a64e2e24728",
+    "full.json": "7cc41181b45e4c7a9fb4368c0e910e19f566d272f7b0aa7d0fbba988fc572a15",
+    "http-trace-s1.json": "2cd61e4cef2f8d48cc9186e2d0365d63818793b6a1d6b367a2a3d40f2d9edf60",
+    "http-trace-s2.json": "28c44df28597e80e1beac94da23ae8d329928d2fbc6ecad7c7df3ae3c5f60a2e",
+    "lock-audit.json": "c63a3a83590531b83f6939f45bd1d363507dd4d8cbc8b6de4a695a6bc137d2ac",
+    "native-summary.json": "2b058e0c01f36c30cd616dda2ba9cf1a642c79ad1abf4e8548ebc8333bf78cc5",
+    "preselection.json": "979244aa5e293b2fe9e310170c98164b5ce58d5cf1d077b9a9b437485e69b466",
+    "publication-bindings.json": "b3632c9467db4fabc29b8ff68e31d4e7f5694d698fb841b6bb68e0940f2f91a4",
+    "README.md": "c03dcf11ee8aa586468de05d26da54d783c0c1331ee3e4fa400132a032614613",
+    "recording-s1.json": "b9f5eac8ae8375401a750b87ea660de3d1be4226bad0e68b6f27f346d5f62cb2",
+    "recording-s2.json": "addb28f31931d04c99d82c2a967e0225fb7ff6f0bdcef8dd4db041065216695b",
+    "results-s1.json": "6cf1dfdd8ae2535c6ca4012ca8a6c935490bc1d4c15df26fecfd88c64582767e",
+    "results-s2.json": "d02649f0860a7ba8fb676821f9b3e503344bbf91e06330368320a867f041a906",
+    "s1/turn-1-answer.png": "ac86337808f6e2c10b050f1a9ae4404681b498cae1cc776401416622ef68eddc",
+    "s1/turn-1-source.png": "1453015dcd4f4a78d03071e2ade5dffb6cff6d7e29220621d60ff98efc2ec52b",
+    "s1/turn-2-answer.png": "0a7c060c22f7380163b94fa2da27178c0a1d219a422ec55214f5cf05d670c85d",
+    "s1/turn-3-answer.png": "b6a4061d688514301acdd751fcef9b6ea63a5753fb80d02a1e03cd587506f131",
+    "s1/turn-3-source.png": "f791a52850411fd9642b90497a0225b23e5a1966dd57e5a02ae359d187521d96",
+    "s1/turn-4-answer.png": "47ae2073cfb11884bc134a8a29c3623f2c2ce0337f47710b07a22fbc32cc90b5",
+    "s1/turn-4-source.png": "95f10f28e0e4a08a6de18ea071df5af2613a3efd81500e7be2660caa438d0ab5",
+    "s1/welcome.png": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51",
+    "s2/turn-1-answer.png": "aa14237813a9438f236243e2cb6b2e5e68b3148f7e07c2fa8ae395b1ca847d15",
+    "s2/turn-2-answer.png": "b1562544a1ad7e2b919ee416a681c68b107fa2d0ebc5438e2a453e531baa10bf",
+    "s2/turn-3-answer.png": "b404a685072bd74d32ec8fcbc3c5709e020472e315410d05487d2806b69f1af4",
+    "s2/welcome.png": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51",
+    "segment2-preflight.json": "8c8b8e454f1da78589eeda85637051dbaa99534c3d7a37589404edc0da785f31",
+    "semantic-review.json": "4b52937195755c56188437f40915cb92ebe0947a5d3d05a88a60eee546bc456a",
+    "source-verification.json": "86198c1c7560d9b6d5f2fe75e14c3e53daacb0432726b287f26ae79b5e8558c9"
+  },
+  "report_files_sha256": {
+    "README.md": "844f47deaddc554a449ec2b4410997a67d9f4ce56c51dc22dce7a1b11118aaa4",
+    "plan.md": "29ec2f78d84965ec6cd76c8176f8a16a7c18cad9e483d953337fb8a01cce21af",
+    "docs/UET_FINAL_REPORT.md": "c939099e728ae419c6a80d7b74dac25bbeac0d8cf739af7c09562a8541e516f5",
+    "docs/UET_CHECKPOINT.md": "686d129682fb160c52908f2b5ead37b167bebe76a86497f234bba34e6c67173a"
+  },
+  "report_working_tree_files_sha256": {
+    "README.md": "0b368a4837eb1d987d02fe63783256883db408023500b5bc959af4a9cecb4983",
+    "plan.md": "29ec2f78d84965ec6cd76c8176f8a16a7c18cad9e483d953337fb8a01cce21af",
+    "docs/UET_FINAL_REPORT.md": "888f5dc4ef23d473b3038b42c676aa0d5ef4f62bd222462b177737febce453e9",
+    "docs/UET_CHECKPOINT.md": "34da02172ed8367233b0f8add8d99134818933b34210763809df606a8e0e930b"
+  },
+  "report_hash_note": "report_files_sha256 binds exact staged Git blobs; report_working_tree_files_sha256 binds local bytes. Git text normalization changes CRLF to LF for the three prose files; plan.md is -text and remains byte-identical.",
+  "publication_audit_history": [
+    {
+      "check": "Initial exact-index comparison",
+      "result": "REPORT_HASH_MISMATCH_README",
+      "reason": "Receipt originally bound working-tree CRLF bytes; Git stages LF for prose files. No content loss or source change. Separate index and local report hashes now retained; phase artifacts already use -text.",
+      "provider_requests": 0,
+      "tests_repeated": false
+    }
+  ],
+  "caveats": [
+    "Same implementing agent authors and scores development evidence; not blind or independent.",
+    "Runtime hashes include unrelated owner work outside commits; not a clean-tree final evaluation.",
+    "Raw harness collection status is retained separately from semantic judgments.",
+    "Owner-reported Free Tier; no independently authenticated dashboard or billing-tier inference.",
+    "No public inference URL or complete release qualification; no further experiments authorized by this receipt."
+  ]
+}

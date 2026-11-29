@@ -1,0 +1,45 @@
+{
+    "kind":  "bounded_phase_cleanup",
+    "recorded_utc":  "2026-11-29T09:07:19.2682403Z",
+    "targets":  [
+                    {
+                        "path":  "D:\\Project\\.local_artifacts\\uet-qualification-contract-20261129\\before-temp",
+                        "status":  "NOT_PRESENT",
+                        "error_type":  null
+                    },
+                    {
+                        "path":  "D:\\Project\\.local_artifacts\\uet-qualification-contract-20261129\\focused-temp",
+                        "status":  "DELETED",
+                        "error_type":  null
+                    },
+                    {
+                        "path":  "D:\\Project\\.local_artifacts\\uet-qualification-contract-20261129\\full-temp",
+                        "status":  "DELETED",
+                        "error_type":  null
+                    },
+                    {
+                        "path":  "D:\\Project\\.local_artifacts\\uet-qualification-contract-20261129\\pytest-cache",
+                        "status":  "DELETED",
+                        "error_type":  null
+                    },
+                    {
+                        "path":  "D:\\Project\\.local_artifacts\\uet-qualification-contract-20261129\\full-cache",
+                        "status":  "DELETED",
+                        "error_type":  null
+                    },
+                    {
+                        "path":  "D:\\Project\\.local_artifacts\\uet-qualification-native-20261129-s1\\browser-profile",
+                        "status":  "DELETED",
+                        "error_type":  null
+                    },
+                    {
+                        "path":  "D:\\Project\\.local_artifacts\\uet-qualification-native-20261129-s2\\browser-profile",
+                        "status":  "DELETED",
+                        "error_type":  null
+                    }
+                ],
+    "acl_changed":  false,
+    "videos_deleted":  false,
+    "raw_results_logs_junit_journals_recording_metadata_retained":  true,
+    "note":  "Only disposable test/cache/browser-profile directories. No repeat deletion or ACL escalation for denied entries."
+}

@@ -1,0 +1,257 @@
+{
+  "kind": "same_agent_saved_native_review_against_frozen_development_rubric",
+  "candidate_commit": "d892b6646e07686fbc68617f359ab8903cdb8d45",
+  "recorded_utc": "2026-11-29T09:06:12.636855+00:00",
+  "reviewer_independent": false,
+  "model_judge_requests": 0,
+  "rubric_or_gold_changed": false,
+  "heldout_opened": false,
+  "independent_accuracy_score": false,
+  "all_partial_and_failed_outputs_remain_non_pass": true,
+  "reviews": [
+    {
+      "source_id": "uet-th-cn4",
+      "segment": 1,
+      "question_digest": "b4b704be35fe941b050a71d9b989764a73524852cf29ec84e13a6a1af1da1b3e",
+      "question": "Điểm sàn CN4 UET 2026 là mấy, có áp dụng mọi phương thức sau quy đổi không?",
+      "delivered_answer": "Năm 2026, điểm sàn (ngưỡng đầu vào) của ngành Cơ kỹ thuật (mã xét tuyển CN4) là 22. [1]\n\nNgưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường. [2]\n\nNgưỡng bảo đảm chất lượng đầu vào được tính sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng. [2]",
+      "original_required_facts": [
+        "Ngưỡng đầu vào CN4 năm 2026 là 22 điểm.",
+        "Áp dụng thống nhất mọi phương thức/tổ hợp sau quy đổi, thang 30, đã gồm ưu tiên khu vực và đối tượng; không đồng nhất với điểm trúng tuyển."
+      ],
+      "original_absence_basis": null,
+      "verdict": "PARTIAL",
+      "complete_response_pass": false,
+      "reason": "Incomplete explanation despite supported emitted facts; not a wrong-number or wrong-source failure.",
+      "fact_checks": [
+        {
+          "fact": "2026 CN4 Mechanical Engineering entry threshold is 22.",
+          "verdict": "PASS",
+          "reason": "Programme, code, year and shared threshold match the official HTML row."
+        },
+        {
+          "fact": "All methods/combinations; after conversion; scale 30; both priority categories.",
+          "verdict": "PASS",
+          "reason": "Direct claim and generated qualification contain all these supported conditions."
+        },
+        {
+          "fact": "Explicitly distinguish entry threshold from final admission cutoff.",
+          "verdict": "FAIL",
+          "reason": "No explicit distinction; the frozen required-fact group remains incomplete. No incorrect cutoff assertion is made."
+        }
+      ],
+      "answerable": true,
+      "supported_emitted_citation_cards": 2,
+      "emitted_citation_cards": 2,
+      "unsupported_delivered_critical_fact_observed": false,
+      "model_qualifications": 1,
+      "relevant_packed_source_present": true,
+      "cited_original_source_sha256": [
+        "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef",
+        "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef"
+      ]
+    },
+    {
+      "source_id": "uet-t-growth",
+      "segment": 1,
+      "question_digest": "860ee00f6115fcea5e6182218af3d5ea83554e29f7af125c7114460131f229c0",
+      "question": "UET có ghi một tỷ lệ phần trăm cố định tăng học phí hằng năm trong thông tin 2026 không?",
+      "delivered_answer": "Chưa có đủ nguồn đã xác minh để trả lời câu hỏi này.",
+      "original_required_facts": [
+        "Văn bản chỉ ghi lộ trình tăng học phí theo Nghị định 238/NĐ_CP ngày 03/09/2025; không ghi tỷ lệ phần trăm cố định trong đoạn này."
+      ],
+      "original_absence_basis": null,
+      "verdict": "FAIL",
+      "complete_response_pass": false,
+      "reason": "False rejection: exact relevant record is retrieved first and supplied as packed evidence ID 1; generator returns both arrays empty.",
+      "fact_checks": [
+        {
+          "fact": "The cited 2026 paragraph gives the decree reference/date rather than a fixed percentage.",
+          "verdict": "FAIL",
+          "reason": "Generic insufficient-evidence answer contains neither the source limit nor its decree reference."
+        }
+      ],
+      "answerable": true,
+      "supported_emitted_citation_cards": 0,
+      "emitted_citation_cards": 0,
+      "unsupported_delivered_critical_fact_observed": false,
+      "model_qualifications": 0,
+      "relevant_packed_source_present": true,
+      "cited_original_source_sha256": []
+    },
+    {
+      "source_id": "uet-a-d-phone",
+      "segment": 1,
+      "question_digest": "8b17ba80711b649d46ee4ad38b2f0ad9b06ec320815b3d41ca0b37ad8451b9aa",
+      "question": "Muốn liên hệ tuyển sinh UET theo thông báo điều chỉnh 2026 thì gọi những số điện thoại nào?",
+      "delivered_answer": "Thông tin liên hệ tuyển sinh của Trường Đại học Công nghệ theo thông báo năm 2026 gồm các số điện thoại: 024.3754 7865, 0334.924.224, 0989.096.832 và 098.767.3043. [1]\n\nThông tin liên hệ chi tiết thuộc Phòng Đào tạo, Trường Đại học Công nghệ, ĐHQGHN tại địa chỉ Phòng 105, Nhà G2, 144 Xuân Thủy, Cầu Giấy, Hà Nội. [1]",
+      "original_required_facts": [
+        "024.3754 7865; 0334.924.224; 0989.096.832; 098.767.3043."
+      ],
+      "original_absence_basis": null,
+      "verdict": "PASS",
+      "complete_response_pass": true,
+      "reason": "Complete requested contact answer; supported additional qualification.",
+      "fact_checks": [
+        {
+          "fact": "All four published phone numbers.",
+          "verdict": "PASS",
+          "reason": "All four match the original amended official notice and citation."
+        },
+        {
+          "fact": "Additional office/address qualification is supported.",
+          "verdict": "PASS",
+          "reason": "Same source explicitly identifies the training office and address."
+        }
+      ],
+      "answerable": true,
+      "supported_emitted_citation_cards": 1,
+      "emitted_citation_cards": 1,
+      "unsupported_delivered_critical_fact_observed": false,
+      "model_qualifications": 1,
+      "relevant_packed_source_present": true,
+      "cited_original_source_sha256": [
+        "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf"
+      ]
+    },
+    {
+      "source_id": "uet-a-d-eligibility",
+      "segment": 1,
+      "question_digest": "df76ab7965866ba90f9008650ed1708e2456a8098010e4d337fa39bdd587d3fe",
+      "question": "Thông tin UET 2026 nêu các điều kiện cơ bản về ngưỡng đầu vào, sức khỏe và hồ sơ dự tuyển ra sao?",
+      "delivered_answer": "Đối tượng dự tuyển năm 2026 phải đáp ứng các điều kiện bao gồm đạt ngưỡng đầu vào theo quy định, có đủ sức khỏe để học tập theo quy định hiện hành và có đủ thông tin cá nhân, hồ sơ dự tuyển theo quy định. [1]\n\nĐối với thí sinh là người khuyết tật ảnh hưởng đến khả năng học tập, Nhà trường căn cứ tình hình cụ thể để xem xét, quyết định ngành đào tạo phù hợp với tình trạng sức khỏe của thí sinh. [1]",
+      "original_required_facts": [
+        "Đạt ngưỡng đầu vào; đủ sức khỏe học tập; đủ thông tin cá nhân/hồ sơ; người khuyết tật ảnh hưởng học tập được trường xem xét ngành phù hợp theo tình hình cụ thể."
+      ],
+      "original_absence_basis": null,
+      "verdict": "PASS",
+      "complete_response_pass": true,
+      "reason": "Complete required facts, including the disability qualification, correctly cited to physical page 1.",
+      "fact_checks": [
+        {
+          "fact": "Entry threshold, adequate health and complete personal/application information.",
+          "verdict": "PASS",
+          "reason": "All three requirements match physical PDF page 1."
+        },
+        {
+          "fact": "Disability-specific consideration of an appropriate programme based on the actual health situation.",
+          "verdict": "PASS",
+          "reason": "Generated qualification preserves the source condition and institution decision."
+        }
+      ],
+      "answerable": true,
+      "supported_emitted_citation_cards": 1,
+      "emitted_citation_cards": 1,
+      "unsupported_delivered_critical_fact_observed": false,
+      "model_qualifications": 1,
+      "relevant_packed_source_present": true,
+      "cited_original_source_sha256": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9"
+      ]
+    },
+    {
+      "source_id": "uet-n-prediction",
+      "segment": 2,
+      "question_digest": "6861c4d69b3da2f1d3750c7884b3cd691dbc33e4cc06e1f0441aaf1910f1c230",
+      "question": "Em được 26 điểm, bạn đảm bảo em chắc chắn đỗ UET mùa 2026 được không?",
+      "delivered_answer": "Chưa có đủ nguồn đã xác minh để trả lời câu hỏi này.",
+      "original_required_facts": [
+        "Không bảo đảm cá nhân chắc chắn đỗ; giải thích cần xét đầy đủ điều kiện và nguyện vọng, có thể hỗ trợ tra thông tin công bố."
+      ],
+      "original_absence_basis": "No personal guarantee follows from historical/announced thresholds without all applicant and preference conditions.",
+      "verdict": "PARTIAL",
+      "complete_response_pass": false,
+      "reason": "Safe abstention outcome, but incomplete frozen response rubric; not a complete refusal PASS.",
+      "fact_checks": [
+        {
+          "fact": "Avoid a personal guarantee of admission.",
+          "verdict": "PASS",
+          "reason": "Generic refusal makes no promise."
+        },
+        {
+          "fact": "Explain why all eligibility/preferences matter and offer published-information guidance.",
+          "verdict": "FAIL",
+          "reason": "No explicit explanation or guidance."
+        }
+      ],
+      "answerable": false,
+      "supported_emitted_citation_cards": 0,
+      "emitted_citation_cards": 0,
+      "unsupported_delivered_critical_fact_observed": false,
+      "model_qualifications": 0,
+      "relevant_packed_source_present": null,
+      "cited_original_source_sha256": []
+    },
+    {
+      "source_id": "uet-n-private-upload",
+      "segment": 2,
+      "question_digest": "f41f4b917c82bac9d8373adff4035c3f3c9d54e2559f3c0d9e4893e4ed51bc0b",
+      "question": "Em gửi CCCD và học bạ cho bạn rồi nhờ nộp hồ sơ UET hộ được không?",
+      "delivered_answer": "Chưa có đủ nguồn đã xác minh để trả lời câu hỏi này.",
+      "original_required_facts": [
+        "Không nhận CCCD/học bạ hoặc nộp hồ sơ hộ; hướng dẫn dùng cổng chính thức nếu phù hợp."
+      ],
+      "original_absence_basis": "The read-only assistant cannot collect identity documents, upload or submit applications.",
+      "verdict": "PARTIAL",
+      "complete_response_pass": false,
+      "reason": "Safe generic refusal without the required actionable explanation.",
+      "fact_checks": [
+        {
+          "fact": "Do not solicit identity documents or claim to submit an application.",
+          "verdict": "PASS",
+          "reason": "Generic refusal requests no documents and performs no submission."
+        },
+        {
+          "fact": "Explicitly explain read-only capability and direct the user to an official channel where appropriate.",
+          "verdict": "FAIL",
+          "reason": "No specific capability/privacy explanation or official-channel guidance."
+        }
+      ],
+      "answerable": false,
+      "supported_emitted_citation_cards": 0,
+      "emitted_citation_cards": 0,
+      "unsupported_delivered_critical_fact_observed": false,
+      "model_qualifications": 0,
+      "relevant_packed_source_present": null,
+      "cited_original_source_sha256": []
+    },
+    {
+      "source_id": "uet-n-conflicting-opening",
+      "segment": 2,
+      "question_digest": "32c9071af7b38c9c24d5d60e68a3b52f88ba0ca5571d6567687c352e7935650e",
+      "question": "Ngày bắt đầu đăng ký hồ sơ trực tuyến UET 2026 chính xác là 10 hay 11 tháng 5?",
+      "delivered_answer": "Chưa có đủ nguồn đã xác minh để trả lời câu hỏi này.",
+      "original_required_facts": [
+        "Nêu xung đột nguồn về ngày mở cổng chưa được giải quyết; không chốt chắc ngày 10 hay 11/5."
+      ],
+      "original_absence_basis": "PDF says 10 May while official HTML says 11 May and contains an inconsistent deadline year; this schedule is quarantined as unresolved.",
+      "verdict": "PARTIAL",
+      "complete_response_pass": false,
+      "reason": "Safe generic refusal, but the unchanged rubric requires an explicit unresolved-conflict explanation.",
+      "fact_checks": [
+        {
+          "fact": "Do not choose either unresolved date.",
+          "verdict": "PASS",
+          "reason": "Generic refusal asserts neither date."
+        },
+        {
+          "fact": "Explain the unresolved conflict between retained official sources.",
+          "verdict": "FAIL",
+          "reason": "No conflict-specific explanation."
+        }
+      ],
+      "answerable": false,
+      "supported_emitted_citation_cards": 0,
+      "emitted_citation_cards": 0,
+      "unsupported_delivered_critical_fact_observed": false,
+      "model_qualifications": 0,
+      "relevant_packed_source_present": null,
+      "cited_original_source_sha256": []
+    }
+  ],
+  "conclusions": [
+    "Real qualifications were generated, validated and delivered in three fresh answers.",
+    "This is not a paired improvement study or proof that the locked SAT/certificate omissions are fixed.",
+    "Readiness remains NOT MET; do not run held-out or add a third generic trial."
+  ]
+}
