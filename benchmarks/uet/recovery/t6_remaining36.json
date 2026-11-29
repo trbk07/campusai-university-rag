@@ -244,7 +244,7 @@
     "browser_transport_after_previous_connection_reset": "PASS: escalated absolute-profile CDP/video preflight; unchanged security flags",
     "heldout40": "CLOSED until T6 and H1-H3 all pass",
     "lock_preflight": "PASS: original12 fresh against registry and all135 journals; immediate segment checks remain mandatory",
-    "host_execution_approval": "BLOCKED: both allowed execution approval attempts timed out before process launch; no G2 question consumed"
+    "host_execution_approval": "BLOCKED: initial request/retry and one later owner-reaffirmed launch all timed out in automatic review before process launch; zero new G2 attempts"
   },
   "heldout_opened": false,
   "question_retries": 0,

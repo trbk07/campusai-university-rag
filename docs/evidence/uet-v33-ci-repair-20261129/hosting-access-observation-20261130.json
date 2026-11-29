@@ -1,0 +1,26 @@
+{
+  "kind": "hosting_connection_observation",
+  "recorded_utc": "2026-11-29T17:49:48.970994+00:00",
+  "resource_created": false,
+  "remote_kv_implemented": false,
+  "eligible_free_host_verified": false,
+  "note": "Repository metadata and variable presence do not prove account eligibility, billing tier or a running backend.",
+  "backend_environment_presence": {
+    "QUOTA_STORE_URL": false,
+    "QUOTA_STORE_TOKEN": false,
+    "RENDER_API_KEY": false,
+    "KOYEB_TOKEN": false,
+    "UPSTASH_REDIS_REST_URL": false,
+    "UPSTASH_REDIS_REST_TOKEN": false
+  },
+  "repository_environments": {
+    "readable": true,
+    "count": 0,
+    "names": []
+  },
+  "repository_deployments": {
+    "readable": true,
+    "count": 0,
+    "names": []
+  }
+}

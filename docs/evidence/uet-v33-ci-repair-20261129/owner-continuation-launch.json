@@ -1,0 +1,20 @@
+{
+  "kind": "owner_reaffirmed_native_execution_continuation",
+  "recorded_utc": "2026-11-29T17:47:24.865946+00:00",
+  "source_commit": "a75670a4d344d091075f27c81f7b77140d30f184",
+  "prior_timeouts_preserved": true,
+  "reason": "Latest owner instruction explicitly requests original12 when prerequisites pass; host then successfully approved cleanup/commit 83e43007. Single fresh native launch request under renewed instruction, no failed question is retried.",
+  "source_files_exported": 315,
+  "snapshot": ".tmp\\uet-native-a75670a4-owner-continuation",
+  "question_retries": 0,
+  "new_cohort": false,
+  "total_questions_before_launch": 24,
+  "total_provider_calls_before_launch": 16,
+  "quota_or_circuit_reset": false,
+  "outcome": "APPROVAL_REVIEW_TIMEOUT_BEFORE_PROCESS",
+  "collector_launches": 0,
+  "new_questions": 0,
+  "new_provider_calls": 0,
+  "automatic_review_error": "The automatic permission approval review did not finish before its deadline.",
+  "next_action": "Host execution review must be restored; no further identical launch attempts in this continuation."
+}
