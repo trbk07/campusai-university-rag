@@ -1,0 +1,131 @@
+name: UET real-index Linux startup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/uet-linux-startup.yml
+      - releases/uet/reviewed-index-20261129.zip
+      - releases/uet/reviewed-index-20261129.manifest.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uet-real-index-startup-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  startup:
+    if: github.repository == 'trbk07/campusai-university-rag' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify and unpack the unchanged reviewed index
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path
+          base = Path('releases/uet')
+          manifest = json.loads((base/'reviewed-index-20261129.manifest.json').read_text())
+          bank_path = Path('benchmarks/uet/bank_commitment.json')
+          bank = json.loads(bank_path.read_text())
+          assert hashlib.sha256(bank_path.read_bytes()).hexdigest() == manifest['bank_commitment_sha256']
+          assert manifest['files_sha256'] == bank['index_files_sha256']
+          assert manifest['corpus_hash'] == bank['corpus_hash']
+          archive = base/manifest['archive']
+          assert archive.name == 'reviewed-index-20261129.zip'
+          assert archive.stat().st_size == manifest['archive_bytes']
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == manifest['archive_sha256']
+          output = Path(os.environ['RUNNER_TEMP'])/'uet-reviewed-index'
+          output.mkdir(parents=True, exist_ok=False)
+          with zipfile.ZipFile(archive) as bundle:
+              assert sorted(bundle.namelist()) == sorted(['bm25.json', 'dense.json', 'sources.json'])
+              for name, digest in manifest['files_sha256'].items():
+                  info = bundle.getinfo(name)
+                  assert info.file_size == manifest['files_bytes'][name]
+                  content = bundle.read(name)
+                  assert hashlib.sha256(content).hexdigest() == digest
+                  (output/name).write_bytes(content)
+          print('CAMPUSAI_FROZEN_INDEX_BINDING=' + json.dumps(manifest, sort_keys=True))
+          PY
+      - name: Build the existing CPU image without a registry or action cache
+        run: docker build --tag campusai:uet-real-startup .
+      - name: Fetch only checksum-pinned public encoder assets
+        run: |
+          mkdir -p "$RUNNER_TEMP/uet-models" "$RUNNER_TEMP/uet-startup-output"
+          chmod 0777 "$RUNNER_TEMP/uet-models" "$RUNNER_TEMP/uet-startup-output"
+          docker run --rm --user 10001:10001 --cpus=2 --memory=6g \
+            --cap-drop=ALL --security-opt=no-new-privileges \
+            --mount "type=bind,source=$RUNNER_TEMP/uet-models,target=/models" \
+            --entrypoint /app/.venv/bin/python campusai:uet-real-startup \
+            -m scripts.operations.setup_encoder --model-cache /models
+      - name: Measure real index and encoder with network disabled
+        run: |
+          docker run --name campusai-uet-real-startup --read-only --network=none \
+            --user 10001:10001 --cpus=2 --memory=6g --pids-limit=256 \
+            --cap-drop=ALL --security-opt=no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,size=512m \
+            --mount "type=bind,source=$RUNNER_TEMP/uet-reviewed-index,target=/index,readonly" \
+            --mount "type=bind,source=$RUNNER_TEMP/uet-models,target=/models,readonly" \
+            --mount "type=bind,source=$RUNNER_TEMP/uet-startup-output,target=/output" \
+            -e CAMPUSAI_MODEL_CACHE=/models -e CAMPUSAI_CPU_THREADS=2 \
+            -e CAMPUSAI_MEASUREMENT_SOURCE_SHA="$GITHUB_SHA" \
+            --entrypoint /app/.venv/bin/python -i campusai:uet-real-startup - <<'PY'
+          import json, os, resource, runpy, sys
+          from pathlib import Path
+          assert os.geteuid() == 10001
+          assert not os.environ.get('GEMINI_API_KEY')
+          sys.argv = ['measure_uet_startup', '--index', '/index', '--output', '/output/measurement']
+          runpy.run_module('scripts.evaluation.measure_uet_startup', run_name='__main__')
+          measurement = json.loads(Path('/output/measurement/receipt.json').read_text())
+          assert measurement['provider_requests'] == measurement['question_requests'] == 0
+          assert measurement['actual_loaded_models']
+          assert measurement['sampled_peak_process_rss_bytes'] > 0
+          cgroup = {}
+          for name in ['memory.max', 'memory.peak', 'memory.events', 'cpu.max', 'pids.max']:
+              cgroup[name] = Path('/sys/fs/cgroup', name).read_text().strip()
+          assert cgroup['memory.max'] == str(6 * 1024**3)
+          assert 0 < int(cgroup['memory.peak']) <= int(cgroup['memory.max'])
+          quota, period = map(int, cgroup['cpu.max'].split())
+          assert quota == 2 * period
+          assert cgroup['pids.max'] == '256'
+          execution = {
+              'kind': 'real_reviewed_index_linux_container_startup',
+              'source_commit': os.environ['CAMPUSAI_MEASUREMENT_SOURCE_SHA'],
+              'uid': os.geteuid(), 'cgroup': cgroup,
+              'process_max_rss_bytes': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+              'provider_constructed': False, 'provider_generation_requests': 0,
+              'admissions_questions_sent': 0, 'new_retrieval_variants': 0,
+              'scope': 'One startup/local encoder readiness probe; no HTTP sockets, browser, answer accuracy, public deployment or host entitlement verification.'
+          }
+          Path('/output/linux-container.json').write_text(json.dumps(execution, indent=2) + '\n')
+          print('CAMPUSAI_LINUX_STARTUP_RECEIPT=' + json.dumps({'measurement': measurement, 'execution': execution}, sort_keys=True))
+          PY
+      - name: Retain compact container configuration and exit evidence in logs
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          result = subprocess.run(['docker', 'inspect', 'campusai-uet-real-startup'], capture_output=True, text=True)
+          if result.returncode:
+              print('CAMPUSAI_CONTAINER_INSPECT=container_not_created')
+          else:
+              c = json.loads(result.stdout)[0]
+              config = c['HostConfig']
+              proof = {'image_id': c['Image'], 'state': c['State'], 'user': c['Config']['User'],
+                       'read_only_root': config['ReadonlyRootfs'], 'network_mode': config['NetworkMode'],
+                       'memory_limit_bytes': config['Memory'], 'nano_cpus': config['NanoCpus'],
+                       'cap_drop': config['CapDrop'], 'security_opt': config['SecurityOpt'],
+                       'mounts': [{'destination': m['Destination'], 'writable': m['RW']} for m in c['Mounts']]}
+              print('CAMPUSAI_CONTAINER_INSPECT=' + json.dumps(proof, sort_keys=True))
+          PY
+      - name: Remove the completed diagnostic container
+        if: always()
+        run: docker rm --force campusai-uet-real-startup 2>/dev/null || true

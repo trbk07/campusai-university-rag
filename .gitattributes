@@ -103,3 +103,6 @@
 /docs/evidence/uet-validation-20261129/provider-feedback-before.xml whitespace=-blank-at-eol,cr-at-eol
 
 /docs/evidence/uet-release-blockers-20261129/** -text whitespace=cr-at-eol
+
+/releases/uet/** -text whitespace=cr-at-eol
+/.github/workflows/uet-linux-startup.yml -text whitespace=cr-at-eol

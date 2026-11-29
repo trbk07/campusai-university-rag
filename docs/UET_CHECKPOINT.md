@@ -62,6 +62,12 @@ HTTP502 `answer_validation_failed` now differs from provider503 and quota429 in 
 - Replay of four saved drafts with original packed input matches all original validator outcomes: SAT/bonus accepted despite semantic omissions, CN10 rejected for a numeric two-record claim, CN7 accepted with a redundant missing-information footer. Prompts already request restrictions; no blind prompt edit, guard relaxation, fifth retrieval variant or source-answer injection was made. One generic fix remains.
 - Vercel plugin remains available but unconnected and was already suggested; no suggestion repeated. Backend integrations found do not establish eligible free allocation. No Vercel/Docker/OCI CLI or Vercel/Hugging Face token is available to this process. Hosting, entitlement and real inference gates remain open. No new browser/video. [Audit and exact limitations](evidence/uet-release-blockers-20261129/README.md).
 
+## Actual-index Linux startup diagnostic (pending)
+
+- A deterministic 2,336,810-byte ZIP now transports the exact three frozen 242-record index files, all matching the bank commitment; no source/index/model/ranking change. Public UET/VNU records only; credentials/private-path scan and local extraction passed.
+- New isolated workflow `UET real-index Linux startup` is restricted to the canonical public repository and a standard Ubuntu runner. It explicitly fetches checksum-pinned encoder files, then measures the existing CPU image with network disabled, 2 CPUs/6 GiB, UID 10001 and read-only root/index/model mounts. Provider construction is patched, no question or browser session. No added model/cache/large-artifact upload or paid runner.
+- Actual Linux execution is PENDING until the exact run and compact JSON log receipts are inspected. Do not claim startup/hosting/public-inference acceptance from preparation. [Phase preflight](evidence/uet-linux-startup-20261129/README.md).
+
 ## Next work
 
 1. Historical source/evidence commits 69bd4656 and 8e599156 passed all six CI jobs. The documentation commit bc6ef513 also passed all six: https://github.com/trbk07/campusai-university-rag/actions/runs/46230076415. The production/static candidate phase above supersedes older transport status; its production source is committed/pushed as `ff2b7546` with all six CI jobs PASS. Preserve unrelated identity files outside staging.
