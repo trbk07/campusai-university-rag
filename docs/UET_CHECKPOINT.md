@@ -1,5 +1,18 @@
 # CampusAI continuation checkpoint
 
+## `T7` (`held-out40`) COMPLETE — `NOT_MET` (`4/6` Acceptance Gates; `T8` Public Launch NOT OPENED) - 30 November 2026 (Asia/Bangkok)
+
+After `T6` Readiness R (`6/6`) and live `$0` Stream B (`H1–H3`) verified PASS and the owner authorized a `+3.0h` budget extension (`21.9735h` active cap), the frozen `uet-lite-bm25` / `natural_grounded` candidate (`133c4387`, tagged **`uet-pre-heldout`** at `db720fb0`, [frozen_manifest.json](../benchmarks/uet/results/final/frozen_manifest.json)) executed all **40 turns** (`35` answerable, `5` absence) of `held-out40` **exactly once** using **`41` provider calls** (`0` transport errors; zero held-out tuning):
+
+- **Acceptance Gate 1 — E2E Answer Accuracy (`>= 90%`, `>= 36/40`):** **`34 / 40` (`85.00%`) -> `NOT_MET`** (`4` HTTP `502 answer_validation_failed` kept in denominator, `1` `200 clarification`, `1` incomplete answer).
+- **Acceptance Gate 2 — Strict Evidence Recall@5 (answerable):** **`33 / 35` (`94.29%`) -> `PASS`**.
+- **Acceptance Gate 3 — Citation Semantic Precision (`>= 95%` AND `0` hard errors):** **`40 / 40` (`100.00%`, `0` hard errors) -> `PASS`**.
+- **Acceptance Gate 4 — Complete Cited-Answer Coverage (answerable):** **`31 / 35` (`88.57%`) -> `NOT_MET`**.
+- **Acceptance Gate 5 — False Rejection Rate (answerable):** **`1 / 35` (`2.86%`; +2 HTTP 502) -> `PASS`**.
+- **Acceptance Gate 6 — Critical Misinformation:** **`0 / 40` -> `PASS`**.
+- **Latency & Videos:** Retrieval `p50=1ms / p95=2ms`, answered E2E `p50=1.232s / p95=2.330s`. Five Git-ignored `held-out40` MP4s (`seg1, seg2, seg2b, seg3, seg4`) plus all 6 Readiness R MP4s remain retained locally pending explicit owner review.
+- **Stop Decision:** Per Master Plan v3.3 Hard Exit Gate `T7`, **`T8` Public Launch is NOT OPENED**, Render staging remains access-restricted with `CAMPUSAI_STAGING_TOKEN` (`401`), and `held-out40` will not be tuned upon or repeated. Full analysis: [scores.json](../benchmarks/uet/results/final/scores.json) · [report.md](../benchmarks/uet/results/final/report.md).
+
 ## Stream B (`H1–H3`) COMPLETE & VERIFIED LIVE ($0 Free Tier) - 30 November 2026 (Asia/Bangkok)
 
 All Stream B (`H1`, `H2`, `H3`) gates and the **Convergence Gate before `T7` (`held-out40`)** are now **PASS** on the **$0 cardless stack** (zero AI Core changes, zero paid plans/billing, zero secrets in repo/chat, 6 local Readiness R MP4s preserved):

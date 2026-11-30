@@ -1,8 +1,21 @@
 # CampusAI UET quality and release report
 
-## Current checkpoint - 30 November 2026 — Readiness R PASS (`LOCAL_VERIFIED_DEV - NOT DONE`)
+## Current checkpoint - 30 November 2026 — `T7 held-out40` Complete: **`NOT_MET`** (`T8` Public Launch NOT OPENED)
 
-`Readiness R (T6.3)` **PASSED all 6 hard gates** on frozen `uet-lite-bm25` / `natural_grounded` candidate `06981e2a` (`CI` `46349778393` 6/6 SUCCESS, `UET Lite actual runtime` `46349778486` SUCCESS; 24 turns `G3`+`R`, 24 provider calls, 0 transport failures): End-to-end Accuracy & Completeness **22/24 (91.67%)**, Strict Recall@5 **20/20 (100.0%)**, Packed Evidence **20/20 (100.0%)**, Complete Cited-Answer Coverage **18/20 (90.0%)**, Citation Precision **23/23 (100.0%, 0 hard errors)**, False Rejection **2/20 (10.0%)**, Critical Misinformation **0**; local retrieval p95 **6.86 ms**, server E2E p50/p95 **1.182s / 5.271s**. Cumulative Recovery totals: **60/60 questions**, **53/120 provider calls**, conservative wall-time upper bound **17.2296h / 20.0h** (`2.7704h` remaining). All 3 prior G2 MP4s were deleted after owner review; the 6 new Readiness R MP4s remain local and Git-ignored pending owner review. `held-out40` (`T7`) remains **CLOSED** because `H1/H3` (free-tier hosting & external KV) remain blocked on owner access. See [Readiness R report](evidence/uet-v33-readiness-20261130/README.md) and [scorecard](evidence/uet-v33-readiness-20261130/scorecard.json).
+The frozen `uet-lite-bm25` / `natural_grounded` candidate (`133c4387`, manifest frozen at commit `db720fb0`, tag `uet-pre-heldout`, `CI` `46384477891` `6/6` SUCCESS) executed all **40 turns** of `held-out40` **once only** (`41` provider calls, `0` transport errors):
+
+- **End-to-End Accuracy:** **`34 / 40` (`85.00%`) -> `NOT_MET`** (`< 36/40`)
+- **Strict Evidence Recall@5 (answerable):** **`33 / 35` (`94.29%`) -> `PASS`**
+- **Citation Semantic Precision:** **`40 / 40` (`100.00%`, `0` hard errors) -> `PASS`**
+- **Complete Cited-Answer Coverage (answerable):** **`31 / 35` (`88.57%`) -> `NOT_MET`** (`< 90%`)
+- **False Rejection Rate (answerable):** **`1 / 35` (`2.86%`; +2 HTTP 502) -> `PASS`**
+- **Critical Misinformation:** **`0 / 40` -> `PASS`**
+
+Root causes (`0` held-out tuning performed): `3` HTTP `502 answer_validation_failed` rejections of valid `insufficient_evidence` drafts (`T32, T36, T37`), `1` HTTP `502` on `T12` despite retrieved/packed evidence, `1` pre-retrieval `200 clarification` false rejection on legacy code `CN5` (`T17`, `2021`), and `1` omitted subject-to-programme breakdown on `T10`. Retrieval latency `p50=1ms / p95=2ms`, answered E2E `p50=1.232s / p95=2.330s`. Five Git-ignored `held-out40` MP4s (`seg1, seg2, seg2b, seg3, seg4`) and all 6 Readiness R MP4s remain local pending explicit owner review. Per Hard Exit Gate `T7`, **`T8` Public Launch is NOT OPENED** and Render staging remains locked (`CAMPUSAI_STAGING_TOKEN` -> `401`). See [held-out40 report](../benchmarks/uet/results/final/report.md), [scores.json](../benchmarks/uet/results/final/scores.json), and [Final Public Release Receipt](../plan.md#final-public-release-receipt-chỉ-điền-từ-bằng-chứng-thực-tế-sau-t8).
+
+### Prior Convergence Prerequisites (`Readiness R` + `Stream B H1–H3` Staging Verified)
+
+`Readiness R (T6.3)` **PASSED all 6 hard gates** on frozen `uet-lite-bm25` / `natural_grounded` candidate `06981e2a` (`CI` `46349778393` 6/6 SUCCESS, `UET Lite actual runtime` `46349778486` SUCCESS; 24 turns `G3`+`R`, 24 provider calls, 0 transport failures): End-to-end Accuracy & Completeness **22/24 (91.67%)**, Strict Recall@5 **20/20 (100.0%)**, Packed Evidence **20/20 (100.0%)**, Complete Cited-Answer Coverage **18/20 (90.0%)**, Citation Precision **23/23 (100.0%, 0 hard errors)**, False Rejection **2/20 (10.0%)**, Critical Misinformation **0**; local retrieval p95 **6.86 ms**, server E2E p50/p95 **1.182s / 5.271s**. Stream B (`H1–H3`) is live at **$0** in access-restricted staging (`Vercel Hobby + Render Free + Upstash Redis Free`, `11/11` security audit PASS, live restart preserved Upstash quota `5 -> 5 -> 6`, receipt [h3-live-receipt.json](evidence/uet-staging-security/h3-live-receipt.json)). See [Readiness R report](evidence/uet-v33-readiness-20261130/README.md) and [scorecard](evidence/uet-v33-readiness-20261130/scorecard.json).
 
 ### Prior G2 diagnostic (superseded by post-fix Readiness R)
 

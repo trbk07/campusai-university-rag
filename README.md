@@ -4,7 +4,11 @@ CampusAI is an independent student project building a Vietnamese-language assist
 
 [![CI](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml)
 
-The historical 40-turn development check stopped at 28/40 after five provider failures: 20 complete collected answers, one validation failure and two incomplete answers; twelve remain NOT_RUN. The final bounded fresh check now has seven provider successes but only **2/7 complete responses** under its frozen rubric. These distinct development diagnostics are not pooled or final accuracy. [Measured quality and release report](docs/UET_FINAL_REPORT.md).
+> Independent student project — not an official VNU-UET admissions portal (*Dự án sinh viên độc lập — không phải cổng tuyển sinh chính thức của UET*).
+
+**Current status: `NOT_MET` (`T7 held-out40`: `4/6` Acceptance Gates PASS, `2/6` NOT_MET; public launch `T8` NOT OPENED; staging stays access-restricted).**
+
+On the frozen `uet-lite-bm25` / `natural_grounded` candidate (`uet-pre-heldout` tag `db720fb0`, `40` questions / `41` provider calls / `0` transport errors): End-to-End Accuracy **`34/40` (`85.00%`, `NOT_MET`)**, Strict Recall@5 **`33/35` (`94.29%`, `PASS`)**, Citation Semantic Precision **`40/40` (`100.00%`, `0` hard errors, `PASS`)**, Complete Cited-Answer Coverage **`31/35` (`88.57%`, `NOT_MET`)**, False Rejection **`1/35` (`2.86%`, `PASS`)**, and Critical Misinformation **`0/40` (`PASS`)**. Local retrieval latency `p50=1ms / p95=2ms`; `$0` staging (`Vercel Hobby + Render Free + Upstash Redis Free`, `41.32 MB` container startup RSS, `16s` boot, `11/11` live security audit PASS) remains locked with `CAMPUSAI_STAGING_TOKEN`. [Held-out40 report](benchmarks/uet/results/final/report.md) · [Scores JSON](benchmarks/uet/results/final/scores.json) · [Measured quality & release report](docs/UET_FINAL_REPORT.md).
 
 ## Project status
 

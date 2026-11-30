@@ -41,10 +41,10 @@
     }
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
-  "heldout_opened": false,
-  "status": "T7_AUTHORIZED_FREEZING_PRE_HELDOUT",
-  "hosting_status": "PASS: H1-H3 verified live at $0 (Vercel Hobby + Render Free + Upstash Redis Free); staging locked with X-Staging-Token; owner authorized +3.0h extension and T7->T8.",
-  "last_updated_utc": "2026-11-30T08:43:00+00:00",
+  "heldout_opened": true,
+  "status": "T7_COMPLETE_NOT_MET_STAGING_LOCKED",
+  "hosting_status": "PASS: H1-H3 verified live at $0 (Vercel Hobby + Render Free + Upstash Redis Free); staging remains locked with CAMPUSAI_STAGING_TOKEN (T8 NOT OPENED because T7 held-out40 Gate 1 & Gate 4 are NOT_MET).",
+  "last_updated_utc": "2026-11-30T13:50:00+00:00",
   "authorized_budget_extension": {
     "authorized_utc": "2026-11-30T08:41:35+00:00",
     "additional_effort_hours": 3.0,
@@ -292,5 +292,31 @@
     "scorecard": "docs/evidence/uet-v33-readiness-20261130/scorecard.json",
     "report": "docs/evidence/uet-v33-readiness-20261130/README.md",
     "videos_metadata": "docs/evidence/uet-v33-readiness-20261130/videos-metadata.json"
+  },
+  "t7_heldout40": {
+    "status": "NOT_MET",
+    "gates_passed": "4/6",
+    "public_launch_opened": false,
+    "pre_heldout_tag": "uet-pre-heldout",
+    "base_code_git_sha": "133c4387b00265179048be194a6404e78f58e822",
+    "frozen_manifest": "benchmarks/uet/results/final/frozen_manifest.json",
+    "scores": "benchmarks/uet/results/final/scores.json",
+    "report": "benchmarks/uet/results/final/report.md",
+    "questions": 40,
+    "answerable_turns": 35,
+    "absence_turns": 5,
+    "provider_calls": 41,
+    "provider_transport_errors": 0,
+    "http_502_validation_failures": 4,
+    "end_to_end_accuracy": "34/40 (85.00%) -> NOT_MET",
+    "strict_evidence_recall_at_5": "33/35 (94.29%) -> PASS",
+    "citation_semantic_precision": "40/40 (100.00%, 0 hard errors) -> PASS",
+    "complete_cited_coverage": "31/35 (88.57%) -> NOT_MET",
+    "false_rejection_rate": "1/35 (2.86%; +2 HTTP 502) -> PASS",
+    "critical_misinformation": "0/40 -> PASS",
+    "active_t7_effort_hours": 0.42,
+    "active_adjusted_cumulative_hours": 19.3935,
+    "active_adjusted_cap_hours": 21.9735,
+    "videos_retained_local": "6 Readiness R MP4s + 5 held-out40 MP4s (seg1, seg2, seg2b, seg3, seg4) retained locally pending owner review."
   }
 }

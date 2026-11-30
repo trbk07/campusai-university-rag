@@ -307,16 +307,16 @@ The G2 run added 12 questions and 13 successful provider calls, bringing recover
 #### `T7` — Đóng băng Đầy đủ Candidate & Chạy `held-out40` Đúng 1 Lần (`1.5h`)
 * **File đầu ra:** `benchmarks/uet/results/final/frozen_manifest.json`, `benchmarks/uet/results/final/scores.json`, `benchmarks/uet/results/final/report.md`
 * **Checklist thực thi:**
-  - [ ] **T7.1:** Đóng băng đầy đủ vào `frozen_manifest.json`: `git_sha`, `uv_lock_sha256`, `deployment_profile`, `corpus_hash`, `index_hash`, `model_profile`, `model_options`, `generation_mode`, `prompt_hash`, `guard_version`, `runtime_config_hash`, `docker_image_digest`, `rubric_hash`. Commit và gắn tag **`uet-pre-heldout`** trước khi mở `held-out40`.
-  - [ ] **T7.2:** Chạy toàn bộ `40` lượt `held-out40` **đúng 1 lần duy nhất** trên đúng pipeline đã freeze (tối đa `80` provider calls nếu có repair); không auto-retry collector; giữ mọi lỗi/timeout trong mẫu số E2E; lưu đủ video local (Git-ignored), trace và timing.
-  - [ ] **T7.3:** Chấm từng câu theo required facts và nguồn HTML/PDF gốc, xuất đủ bảng điểm 7 nhóm câu hỏi và **6 Acceptance Gates**:
-    1. End-to-end Answer Accuracy $\ge 90\%$ ($\ge 36/40$).
-    2. Strict Evidence Recall@5 $\ge 90\%$ trên answerable.
-    3. Citation Semantic Precision $\ge 95\%$ **VÀ `0` citation giả/sai nguồn/sai năm**.
-    4. Complete Cited-Answer Coverage $\ge 90\%$ trên answerable.
-    5. False Rejection Rate $\le 10\%$ trên answerable.
-    6. Critical Misinformation $= 0$.
-* **HARD EXIT GATE T7:** **CẢ 6 Acceptance Gates trên `held-out40` ĐỒNG THỜI PASS.** Tuyệt đối không tune lại trên `held-out40`. Nếu bất kỳ cổng nào `NOT MET` -> ghi trung thực trạng thái `NOT MET`, không mở public launch.
+  - [x] **T7.1:** Đóng băng đầy đủ vào `frozen_manifest.json`: `git_sha`, `uv_lock_sha256`, `deployment_profile`, `corpus_hash`, `index_hash`, `model_profile`, `model_options`, `generation_mode`, `prompt_hash`, `guard_version`, `runtime_config_hash`, `docker_image_digest`, `rubric_hash`. Commit và gắn tag **`uet-pre-heldout`** trước khi mở `held-out40`.
+  - [x] **T7.2:** Chạy toàn bộ `40` lượt `held-out40` **đúng 1 lần duy nhất** trên đúng pipeline đã freeze (tối đa `80` provider calls nếu có repair); không auto-retry collector; giữ mọi lỗi/timeout trong mẫu số E2E; lưu đủ video local (Git-ignored), trace và timing. *(Thực tế: 40 turns, 41 provider calls, 0 transport errors, 4 HTTP `502 answer_validation_failed` giữ nguyên trong mẫu số; seg2 bị ngắt sau lượt 17 do server restart và tiếp tục sạch từ lượt 18–40 qua `seg2b`, `seg3`, `seg4` với 0 lượt gửi lại).*
+  - [x] **T7.3:** Chấm từng câu theo required facts và nguồn HTML/PDF gốc, xuất đủ bảng điểm 7 nhóm câu hỏi và **6 Acceptance Gates**:
+    1. End-to-end Answer Accuracy $\ge 90\%$ ($\ge 36/40$): **`34 / 40` (`85.00%`) -> `NOT_MET`**.
+    2. Strict Evidence Recall@5 $\ge 90\%$ trên answerable: **`33 / 35` (`94.29%`) -> `PASS`**.
+    3. Citation Semantic Precision $\ge 95\%$ **VÀ `0` citation giả/sai nguồn/sai năm**: **`40 / 40` (`100.00%`, `0` hard errors) -> `PASS`**.
+    4. Complete Cited-Answer Coverage $\ge 90\%$ trên answerable: **`31 / 35` (`88.57%`) -> `NOT_MET`**.
+    5. False Rejection Rate $\le 10\%$ trên answerable: **`1 / 35` (`2.86%`; +2 HTTP 502) -> `PASS`**.
+    6. Critical Misinformation $= 0$: **`0 / 40` -> `PASS`**.
+* **HARD EXIT GATE T7:** **KHÔNG ĐẠT (`NOT_MET`, 4/6 PASS, 2/6 NOT_MET).** Giữ nguyên nguyên tắc không tune lại trên `held-out40` và **KHÔNG mở `T8` Public Launch**; giữ Render staging khóa bằng `CAMPUSAI_STAGING_TOKEN` (`401`). Xem [scores.json](benchmarks/uet/results/final/scores.json) và [report.md](benchmarks/uet/results/final/report.md).
 
 #### `T8` — Public Launch (Bất biến AI), External Smoke & Release `v1.0.0` (`1.0h`)
 * **Quy tắc bất biến sau `T7`:** Mọi chỉnh sửa config/UI/docs tại `T8` **tuyệt đối không được làm thay đổi hành vi** retrieval, packing, prompt, generation hoặc validation đã đóng băng ở `T7`. Đối chiếu chính xác `git_sha` và `docker_image_digest` deployed khớp `frozen_manifest.json`.
@@ -344,18 +344,18 @@ The G2 run added 12 questions and 13 successful provider calls, bringing recover
 
 ```text
 Product: CampusAI — UET Admissions
-Status: PENDING_RECOVERY (PUBLIC_LIVE | LOCAL_VERIFIED_DEV | LOCAL_MVP | NOT_MET)
-Deployed Retrieval Profile: PENDING (uet_lite_bm25 | hybrid_bge_m3)
-Frontend Host ($0) & Live URL: PENDING_DEPLOYMENT
-Backend Host ($0) & Readiness URL: PENDING_DEPLOYMENT
-Persistent QuotaStore ($0) & Restart Test: PENDING
-Measured Host RAM / Real Cold Start / Warm Latency: PENDING
-Git SHA / uv.lock Hash / Docker Image Digest: PENDING
-Corpus Snapshot / Model / Generation Mode: PENDING
-Final held-out40 (6 Gates n/N) + Report: PENDING
-Total Questions vs Total Provider Calls (Dev & Held-out): PENDING
-Public Smoke n/N + Timestamp: PENDING
-Staging Security (Access-Restricted) / CI / Container Checks: PENDING
-Free-Tier Quotas & Limitations: PENDING
-Rollback Reference: PENDING
+Status: NOT_MET (T7 held-out40 4/6 PASS, 2/6 NOT_MET; T8 public launch NOT OPENED; staging access-restricted)
+Deployed Retrieval Profile: uet-lite-bm25 (staging parity)
+Frontend Host ($0) & Live URL: Vercel Hobby — https://uet-admissions.vercel.app (staging-locked backend; Previews Vercel Auth)
+Backend Host ($0) & Readiness URL: Render Free — https://campusai-uet-admissions-api.onrender.com/ready (HTTP 401 staging_auth_required without X-Staging-Token)
+Persistent QuotaStore ($0) & Restart Test: Upstash Redis Free (https://hardy-teal-229374.upstash.io) — live Render ~8s restart preserved admission:daily_count = 5 (5 -> 5 -> 6), strictly 2 keys, 0 PII
+Measured Host RAM / Real Cold Start / Warm Latency: CI Linux Lite container 41.32 MB peak RSS / 29.88 MB cgroup; Render boot 16s / deploy 30.8s; warm /ready p50=235.96ms max=310.0ms; local held-out40 retrieval p95=2ms, answered E2E p50=1.232s p95=2.330s
+Git SHA / uv.lock Hash / Docker Image Digest: base 133c4387b00265179048be194a6404e78f58e822 (tag uet-pre-heldout db720fb0) / 2f0592e21aa048112767145ae2b01b5171cc2d1d1b1b873e29e4dbd047766834 / sha256:ed1bc98731e9020440c0b06e31bc08ecc666b5e43ed693e0504e9c8f4861d62f
+Corpus Snapshot / Model / Generation Mode: uet-release-reviewed-source-candidate-20261129 (f6a4aa2d...) / gemini-3.5-flash-lite / natural_grounded
+Final held-out40 (6 Gates n/N) + Report: Gate1 E2E 34/40 (85.00% NOT_MET); Gate2 R@5 33/35 (94.29% PASS); Gate3 CitPrec 40/40 & 0 err (100% PASS); Gate4 Coverage 31/35 (88.57% NOT_MET); Gate5 FR 1/35 (2.86% PASS); Gate6 CritMisinfo 0/40 (PASS) -> benchmarks/uet/results/final/report.md
+Total Questions vs Total Provider Calls (Dev & Held-out): Dev Recovery 60/60 vs 53/120 calls; Held-out40 40/40 vs 41/80 calls
+Public Smoke n/N + Timestamp: NOT RUN (blocked by T7 NOT_MET stop rule)
+Staging Security (Access-Restricted) / CI / Container Checks: Live audit 11/11 PASS (401/404/403/413/400/429); CI uet-pre-heldout 6/6 PASS (run 46384477891); UET Lite runtime PASS (run 46355348459)
+Free-Tier Quotas & Limitations: Strictly $0 (no cards/billing): Gemini 15 RPM / 300 RPD conservative cap, Render Free 512MB/0.15CPU spin-down, Upstash 500K cmd/mo (projected ~14.78%), Vercel Hobby 100GB BW
+Rollback Reference: Tag uet-pre-heldout (db720fb0) / Staging deploy dep-dc6j4sou01pc73cihevg (1c3e6427) / Readiness R 06981e2a
 ```
