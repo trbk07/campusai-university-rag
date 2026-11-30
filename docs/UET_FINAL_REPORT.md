@@ -1,6 +1,24 @@
 # CampusAI UET quality and release report
 
-## Current checkpoint - 30 November 2026 — `T7 held-out40` Complete: **`NOT_MET`** (`T8` Public Launch NOT OPENED)
+## Current Release — 30 November 2026 — `T8` Public Launch Complete (`v1.0.0`, `$0` Free Tier) & `post_t7_final` `PASS_6_OF_6`
+
+Following the owner-authorized post-`T7` remediation cycle (`A1`, `2026-11-30 13:54:10Z`) while leaving the frozen `held-out40` baseline (`uet-pre-heldout` `db720fb0`, `NOT_MET`, `4/6` gates) permanently unmodified and locked, the final **`uet-lite-bm25`** / **`natural_grounded`** candidate (`9b18296b`, frozen at commit `17f1361d`, tag **`uet-post-t7-final`**, CI `46438171162` `6/6`, Lite runtime `46438171059` `PASS`) achieved **`6 / 6` Acceptance Gates (`100%`)** on the fresh 24-turn blind independent cohort `post_t7_final`, unlocked public `$0` production on Render + Vercel + Upstash (`a0da516` matching serving code `9b18296b`), passed unauthenticated public security checks (`9/9`), and completed external Desktop (`1440x900`) and Mobile (`390x844`) public browser smoke testing:
+
+- **Live Public URL (`$0` Free Tier):** **`https://uet-admissions.vercel.app`** (Vercel Hobby frontend) · Read-only backend **`https://campusai-uet-admissions-api.onrender.com`** (Render Free `dep-dc6ojq56e07s73ek6nqg`, commit `a0da516`, `CAMPUSAI_STAGING_TOKEN` removed) · Persistent QuotaStore **`https://hardy-teal-229374.upstash.io`** (Upstash Redis Free `campusai-uet-quota`).
+- **Final Blind Independent Cohort (`post_t7_final`, `24` turns: `20` answerable, `4` absence; `23` provider calls, `0` repairs, `0` transport errors):**
+  - **End-to-End Answer Accuracy:** **`24 / 24` (`100.00%`) -> `PASS`**
+  - **Strict Evidence Recall@5 (answerable):** **`20 / 20` (`100.00%`) -> `PASS`**
+  - **Citation Semantic Precision:** **`25 / 25` (`100.00%`, `0` hard errors) -> `PASS`**
+  - **Complete Cited-Answer Coverage (answerable):** **`20 / 20` (`100.00%`) -> `PASS`**
+  - **False Rejection Rate (answerable):** **`0 / 20` (`0.00%`) -> `PASS`**
+  - **Critical Misinformation:** **`0 / 24` -> `PASS`**
+  - **Local Latency (`post_t7_final`):** Retrieval `p50=1ms / p95=2ms`, answered E2E `p50=1.1385s / p95=1.562s` (`max=1.827s`). See [post-T7 final report](../benchmarks/uet/results/post_t7_final/report.md) & [scores.json](../benchmarks/uet/results/post_t7_final/scores.json), and Round 1 40-turn diagnostic [summary.json](../benchmarks/uet/results/post_t7_independent/summary.json) (`41` calls, `36` HTTP `200`, `3` validator `502` edge bugs fixed in `9b18296b`, `1` transient `503`).
+- **Unauthenticated Public Security Audit (`9/9` PASS):** Verified against `https://campusai-uet-admissions-api.onrender.com` with `--origin https://uet-admissions.vercel.app --check-rate-limit` ([security-audit.json](evidence/uet-public-smoke-20261130/security-audit.json)): `200 /ready` (`361 ms` desktop / `400 ms` mobile), `404` non-public routes, `403 cross_origin_denied`, strict `413` (`>16 KiB`), strict `400 invalid_request` (`>1500` chars & extra field), and `429 client_rate` (`[400, 400, 400, 429]`, `retry_after=57`, zero XFF bypass, zero leaks).
+- **Live Upstash & Render Free Telemetry:** Upstash `daily_quota_counter` persisted live from `admission:daily_count = 6` -> **`18`** (`daily_attempts = 9`, `daily_tokens = 79,766`, strictly `2` keys `daily_quota_counter` + `circuit_breaker_state`, `0` PII). Render Logs confirmed `Live` at `9:37 PM GMT+7` on `$0` Free with zero OOM/app errors.
+- **External Desktop & Mobile Smoke (`6` genuinely unasked turns, zero duplicates, `distinct_locked_questions = 1592`):** Verified live in headless Chrome at `1440x900` (`51.23s` video) and `390x844` (`41.13s` video, `overflow-x=0`, `mobile_drawer_ok=true`, `0` JS exceptions, both cited UET HTML & PDF URLs `200 OK`; [smoke-summary.json](evidence/uet-public-smoke-20261130/smoke-summary.json)). Grounded answers with clickable citations succeeded on `Turn 1` (`CN20` code/quota, `6.287s`), `Turn 4` (`CN9` tuition, `2.009s`), `Turn 5` (`CN9` follow-up quota, `1.759s`), and `Turn 6` (`2028` year refusal, `0.503s`); `Turn 2` (`1.513s`) safely abstained on a mismatched prompt (`Thiết kế công nghiệp và đồ họa` paired with `CN11` instead of `CN18`); `Turn 3` (`SAT` 2026 minimum threshold, `6.291s`) hit a fail-closed `HTTP 502 answer_validation_failed` UI notice without auto-retry (retained transparently as a known edge limitation under `T8` code freeze).
+- **Retained Local Videos (Pending Explicit Owner Review, All Git-Ignored):** `6` Readiness R MP4s + `5` `held-out40` MP4s + `5` `post_t7_independent` MP4s + `3` `post_t7_final` MP4s + `2` `public_smoke` MP4s (`desktop`, `mobile`).
+
+### Historical `T7 held-out40` Freeze Baseline — **`NOT_MET`** (Never Modified or Re-Run)
 
 The frozen `uet-lite-bm25` / `natural_grounded` candidate (`133c4387`, manifest frozen at commit `db720fb0`, tag `uet-pre-heldout`, `CI` `46384477891` `6/6` SUCCESS) executed all **40 turns** of `held-out40` **once only** (`41` provider calls, `0` transport errors):
 

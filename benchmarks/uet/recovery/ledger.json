@@ -42,9 +42,9 @@
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": true,
-  "status": "T7_COMPLETE_NOT_MET_STAGING_LOCKED",
-  "hosting_status": "PASS: H1-H3 verified live at $0 (Vercel Hobby + Render Free + Upstash Redis Free); staging remains locked with CAMPUSAI_STAGING_TOKEN (T8 NOT OPENED because T7 held-out40 Gate 1 & Gate 4 are NOT_MET).",
-  "last_updated_utc": "2026-11-30T13:50:00+00:00",
+  "status": "T8_PUBLIC_LAUNCH_COMPLETE_V1_0_0",
+  "hosting_status": "PASS_LIVE_PUBLIC_FREE_TIER: https://uet-admissions.vercel.app (Vercel Hobby) + https://campusai-uet-admissions-api.onrender.com (Render Free dep-dc6ojq56e07s73ek6nqg at a0da516, CAMPUSAI_STAGING_TOKEN removed, 9/9 unauthenticated security audit PASS) + https://hardy-teal-229374.upstash.io (Upstash Redis Free, admission:daily_count=18, daily_attempts=9).",
+  "last_updated_utc": "2026-11-30T14:48:00+00:00",
   "authorized_budget_extension": {
     "authorized_utc": "2026-11-30T08:41:35+00:00",
     "additional_effort_hours": 3.0,
@@ -318,5 +318,59 @@
     "active_adjusted_cumulative_hours": 19.3935,
     "active_adjusted_cap_hours": 21.9735,
     "videos_retained_local": "6 Readiness R MP4s + 5 held-out40 MP4s (seg1, seg2, seg2b, seg3, seg4) retained locally pending owner review."
+  },
+  "owner_authorized_post_t7_remediation_and_t8": {
+    "authorized_utc": "2026-11-30T13:54:10+00:00",
+    "authorization_answer": "A1: bounded post-T7 remediation cycle + fresh independent evaluation sets before opening T8; A2: keep all retained local MP4s untouched pending explicit owner review.",
+    "elapsed_hours_post_t7_to_v1_0_0": 0.90,
+    "active_adjusted_cumulative_hours_total": 20.2935,
+    "round1_fix_commit": "28ca4bff15ca429cb8eced50ecfacd58fc4425b4",
+    "round1_diagnostic_cohort": {
+      "tag": "uet-post-t7-eval",
+      "questions": 40,
+      "provider_calls": 41,
+      "http_200": 36,
+      "http_502": 3,
+      "http_503": 1,
+      "strict_recall_at_5": "34/35",
+      "summary": "benchmarks/uet/results/post_t7_independent/summary.json"
+    },
+    "round2_fix_commit": "9b18296b826068f43e5e27e8adab2c98d0dcc437",
+    "round2_offline_checks": {
+      "pytest_full": "3720 passed, 1 skipped",
+      "replay_uet_g3": "32/32 valid preserved, 6/6 negative controls blocked, 0 escapes",
+      "ci_run_id": 46438171162,
+      "lite_runtime_run_id": 46438171059
+    },
+    "post_t7_final_blind_cohort": {
+      "freeze_commit": "17f1361d",
+      "freeze_tag": "uet-post-t7-final",
+      "questions": 24,
+      "answerable_turns": 20,
+      "absence_turns": 4,
+      "provider_calls": 23,
+      "provider_transport_errors": 0,
+      "http_502_validation_failures": 0,
+      "overall_verdict": "PASS_6_OF_6",
+      "end_to_end_accuracy": "24/24 (100.00%)",
+      "strict_recall_at_5": "20/20 (100.00%)",
+      "citation_semantic_precision": "25/25 (100.00%, 0 hard errors)",
+      "complete_cited_coverage": "20/20 (100.00%)",
+      "false_rejection_rate": "0/20 (0.00%)",
+      "critical_misinformation": "0/24",
+      "scores": "benchmarks/uet/results/post_t7_final/scores.json",
+      "report": "benchmarks/uet/results/post_t7_final/report.md"
+    },
+    "t8_public_launch": {
+      "frontend_url": "https://uet-admissions.vercel.app",
+      "backend_url": "https://campusai-uet-admissions-api.onrender.com",
+      "render_deploy_id": "dep-dc6ojq56e07s73ek6nqg",
+      "deployed_git_sha": "a0da516c3e225b149849486093e32062a913cdfd",
+      "unauthenticated_security_audit": "9/9 PASS (docs/evidence/uet-public-smoke-20261130/security-audit.json)",
+      "upstash_post_smoke_counters": "admission:daily_count=18, daily_attempts=9, daily_tokens=79766, strictly 2 keys, 0 PII",
+      "external_smoke": "6 fresh turns (4 PASS answered/followup/2028 absence, 1 safe CN11 mismatch abstention, 1 SAT 502 edge validation block); 200 OK citations; docs/evidence/uet-public-smoke-20261130/smoke-summary.json",
+      "release_tag": "v1.0.0",
+      "all_local_videos_retained": "6 Readiness R + 5 held-out40 + 5 post_t7_independent + 3 post_t7_final + 2 public_smoke MP4s kept locally pending explicit owner review."
+    }
   }
 }

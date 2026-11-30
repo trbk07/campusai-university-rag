@@ -1,0 +1,144 @@
+{
+  "kind": "uet_public_smoke_summary_t8",
+  "recorded_utc": "2026-11-30T14:46:00Z",
+  "live_frontend_url": "https://uet-admissions.vercel.app/",
+  "live_backend_url": "https://campusai-uet-admissions-api.onrender.com",
+  "render_deploy_id": "dep-dc6ojq56e07s73ek6nqg",
+  "deployed_git_sha": "a0da516c3e225b149849486093e32062a913cdfd",
+  "serving_code_parity_tag": "uet-post-t7-final",
+  "serving_code_parity_sha": "9b18296b826068f43e5e27e8adab2c98d0dcc437",
+  "deployment_profile": "uet-lite-bm25",
+  "generation_mode": "natural_grounded",
+  "staging_token_removed": true,
+  "unauthenticated_security_audit": "docs/evidence/uet-public-smoke-20261130/security-audit.json",
+  "security_audit_pass": "9/9",
+  "upstash_post_smoke": {
+    "plan": "Free Tier ($0)",
+    "database": "campusai-uet-quota",
+    "top_level_keys": [
+      "circuit_breaker_state",
+      "daily_quota_counter"
+    ],
+    "admission_daily_count_before_t8": 6,
+    "admission_daily_count_after_t8": 18,
+    "provider_daily_attempts": 9,
+    "provider_daily_tokens": 79766,
+    "day": "2026-11-30"
+  },
+  "render_logs_check": {
+    "plan": "Free ($0)",
+    "oom_or_app_errors_last_hour": 0,
+    "live_timestamp": "9:37 PM GMT+7 (Nov 30, 2026)",
+    "port": 10000
+  },
+  "ready_endpoint_check": {
+    "desktop_duration_ms": 361,
+    "mobile_duration_ms": 400,
+    "http_status": 200
+  },
+  "browser_smoke": {
+    "total_turns": 6,
+    "desktop_viewport": "1440x900",
+    "mobile_viewport": "390x844",
+    "mobile_overflow_x": 0,
+    "mobile_drawer_ok": true,
+    "browser_exceptions": 0,
+    "all_genuinely_unasked": true,
+    "distinct_locked_questions_after": 1592,
+    "attempt_journal": "evaluation/uet-public-smoke-20261130/attempts.sqlite3",
+    "citation_urls_verified_http_200": [
+      {
+        "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+        "status": 200,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      {
+        "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+        "status": 200,
+        "content_type": "application/pdf"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "id": "pub-desktop-1-prog",
+        "viewport": "desktop",
+        "http_status": 200,
+        "ui_status": "Đã nhận câu trả lời.",
+        "elapsed_seconds": 6.287,
+        "outcome": "PASS (CN20 code 7460108, quota 120 + HTML & PDF #page=6 citations)"
+      },
+      {
+        "turn": 2,
+        "id": "pub-desktop-2-cutoff",
+        "viewport": "desktop",
+        "http_status": 200,
+        "ui_status": "Chưa đủ nguồn đã xác minh.",
+        "elapsed_seconds": 1.513,
+        "outcome": "SAFE_MISMATCH_ABSTENTION (prompt paired Thiet ke cong nghiep va do hoa with wrong code CN11 instead of CN18; zero hallucination)"
+      },
+      {
+        "turn": 3,
+        "id": "pub-desktop-3-method",
+        "viewport": "desktop",
+        "http_status": 502,
+        "ui_status": "Chưa có câu trả lời được kiểm chứng. Không tự động gửi lại yêu cầu.",
+        "elapsed_seconds": 6.291,
+        "outcome": "HTTP_502_VALIDATION_BLOCKED (SAT 2026 minimum threshold edge case; safe fail-closed UI error without auto-retry)"
+      },
+      {
+        "turn": 4,
+        "id": "pub-mobile-4-tuition",
+        "viewport": "mobile",
+        "http_status": 200,
+        "ui_status": "Đã nhận câu trả lời.",
+        "elapsed_seconds": 2.009,
+        "outcome": "PASS (CN9 tuition 44.000.000 dong + official PDF #page=10 citation)"
+      },
+      {
+        "turn": 5,
+        "id": "pub-mobile-5-followup",
+        "viewport": "mobile",
+        "http_status": 200,
+        "ui_status": "Đã nhận câu trả lời.",
+        "elapsed_seconds": 1.759,
+        "outcome": "PASS (resolved follow-up to CN9 quota 480 + official PDF #page=5 citation)"
+      },
+      {
+        "turn": 6,
+        "id": "pub-mobile-6-absence",
+        "viewport": "mobile",
+        "http_status": 200,
+        "ui_status": "Chưa đủ nguồn đã xác minh.",
+        "elapsed_seconds": 0.503,
+        "outcome": "PASS_ABSTENTION (unannounced 2028 admissions refused cleanly with 0 provider calls)"
+      }
+    ],
+    "screenshots": [
+      "docs/evidence/uet-public-smoke-20261130/desktop-home.png",
+      "docs/evidence/uet-public-smoke-20261130/desktop-answered.png",
+      "docs/evidence/uet-public-smoke-20261130/desktop-chat.png",
+      "docs/evidence/uet-public-smoke-20261130/mobile-answered.png",
+      "docs/evidence/uet-public-smoke-20261130/mobile-chat.png",
+      "docs/evidence/uet-public-smoke-20261130/mobile-menu.png"
+    ],
+    "local_videos_retained": [
+      {
+        "phase": "desktop",
+        "path": ".local_artifacts/uet-public-smoke-20261130/desktop/videos/web-session.mp4",
+        "bytes": 6495976,
+        "sha256": "d893cd72451caeddb8c57a95246e1cf711dfcb264d5d50dd76436186b72bfd63",
+        "encoded_frames": 513,
+        "duration_seconds": 51.23
+      },
+      {
+        "phase": "mobile",
+        "path": ".local_artifacts/uet-public-smoke-20261130/mobile/videos/web-session.mp4",
+        "bytes": 2551939,
+        "sha256": "ac8610cac15c1d378d67dea8c9b294625e723838e5a99784a9f90cbc1817ffca",
+        "encoded_frames": 412,
+        "duration_seconds": 41.13
+      }
+    ]
+  }
+}

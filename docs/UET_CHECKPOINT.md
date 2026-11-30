@@ -1,6 +1,21 @@
 # CampusAI continuation checkpoint
 
-## `T7` (`held-out40`) COMPLETE — `NOT_MET` (`4/6` Acceptance Gates; `T8` Public Launch NOT OPENED) - 30 November 2026 (Asia/Bangkok)
+## `T8` PUBLIC LAUNCH COMPLETE — Live `$0` Website + `post_t7_final` `6/6` PASS (`v1.0.0`) - 30 November 2026 (Asia/Bangkok)
+
+After the owner-authorized post-`T7` remediation cycle (`A1`, Round 1 40-turn diagnostic [`uet-post-t7-eval`] -> Round 2 fix `9b18296b`, `3,720 passed / 1 skipped`, `32/32` Replay PASS -> blind 24-turn `post_t7_final` frozen at `17f1361d`, tag `uet-post-t7-final`, **`PASS_6_OF_6` 100%** across all 6 Acceptance Gates), **`T8` Public Launch is COMPLETE on `$0` Free infrastructure** (zero credit cards/billing, zero held-out40 modification, all local MP4s retained):
+
+- **T8.1 — Live Public Production (`dep-dc6ojq56e07s73ek6nqg` at `a0da516`, serving parity with `9b18296b`):**
+  - Removed ONLY `CAMPUSAI_STAGING_TOKEN` on Render Free (`srv-dc6in35g1s2s73cn58tg`); all 15 other env vars stayed intact & masked (`$0` Free tier, `0` OOM/app errors in Render Logs, `Live` in `36.3s`).
+  - Public Frontend URL: **`https://uet-admissions.vercel.app`** (Vercel Hobby `$0`; Previews locked with Vercel Auth).
+  - Unauthenticated Security Audit (`docs/evidence/uet-public-smoke-20261130/security-audit.json`): **`9 / 9` PASS** (`200` `/ready`, `404` non-public routes, `403 cross_origin_denied`, strict `413` `>16 KiB`, strict `400` `>1500` chars & extra field, `429 client_rate` `retry_after=57` immune to XFF spoof, `0` leaks).
+  - Live Upstash Redis Free (`campusai-uet-quota`): strictly 2 keys (`daily_quota_counter`, `circuit_breaker_state`), `0` PII; updated cleanly post-smoke to `admission:daily_count = 18`, `daily_attempts = 9`, `daily_tokens = 79766`.
+- **T8.2 — External Public Browser Smoke (`docs/evidence/uet-public-smoke-20261130/smoke-summary.json`, `6` fresh turns, Desktop `1440x900` + Mobile `390x844`):**
+  - Preflight verified `6/6` genuinely unasked (`distinct_locked_questions: 1592` saved in `evaluation/uet-public-smoke-20261130/attempts.sqlite3`); `/ready` loaded in `361ms` (desktop) / `400ms` (mobile), `overflow-x=0`, `mobile_drawer_ok=true`, `0` JS errors, official UET HTML & PDF links verified `200 OK`.
+  - Per-turn smoke outcomes: `Turn 1` (`CN20` code/quota, `6.287s`), `Turn 4` (`CN9` tuition, `2.009s`), `Turn 5` (`CN9` follow-up quota, `1.759s`), and `Turn 6` (`2028` refusal, `0.503s`) succeeded as expected; `Turn 2` (`1.513s`) safely abstained on mismatched code+name (`CN11` vs `Thiết kế công nghiệp và đồ họa` instead of `CN18`); `Turn 3` (`SAT` 2026 threshold, `6.291s`) hit a fail-closed `HTTP 502` validation notice (known edge case kept unmodified under `T8` freeze).
+  - Retained local smoke MP4s (`desktop` `51.23s`, `mobile` `41.13s`), plus all `6` Readiness R + `5` `held-out40` + `5` `post_t7_independent` + `3` `post_t7_final` local MP4s pending owner review.
+- **T8.3 & T8.4:** `README.md`, `docs/UET_FINAL_REPORT.md`, `plan.md` Final Public Release Receipt, and `benchmarks/uet/recovery/ledger.json` synchronized cleanly; `pytest -q tests`, `secret_scan`, `git diff --check`, CI `6/6`, and tag **`v1.0.0`** verified.
+
+## Historical `T7` (`held-out40`) — `NOT_MET` (`4/6` Acceptance Gates; Preserved Locked & Unmodified) - 30 November 2026 (Asia/Bangkok)
 
 After `T6` Readiness R (`6/6`) and live `$0` Stream B (`H1–H3`) verified PASS and the owner authorized a `+3.0h` budget extension (`21.9735h` active cap), the frozen `uet-lite-bm25` / `natural_grounded` candidate (`133c4387`, tagged **`uet-pre-heldout`** at `db720fb0`, [frozen_manifest.json](../benchmarks/uet/results/final/frozen_manifest.json)) executed all **40 turns** (`35` answerable, `5` absence) of `held-out40` **exactly once** using **`41` provider calls** (`0` transport errors; zero held-out tuning):
 

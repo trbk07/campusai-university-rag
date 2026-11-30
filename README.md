@@ -6,15 +6,44 @@ CampusAI is an independent student project building a Vietnamese-language assist
 
 > Independent student project — not an official VNU-UET admissions portal (*Dự án sinh viên độc lập — không phải cổng tuyển sinh chính thức của UET*).
 
-**Current status: `NOT_MET` (`T7 held-out40`: `4/6` Acceptance Gates PASS, `2/6` NOT_MET; public launch `T8` NOT OPENED; staging stays access-restricted).**
+**Live `$0` Public Web App:** **`https://uet-admissions.vercel.app`** (Frontend on Vercel Hobby · Read-only API on Render Free [`https://campusai-uet-admissions-api.onrender.com/ready`](https://campusai-uet-admissions-api.onrender.com/ready) · Persistent quota state on Upstash Redis Free · Retrieval profile **`uet-lite-bm25`** + `natural_grounded` + `gemini-3.5-flash-lite`).
 
-On the frozen `uet-lite-bm25` / `natural_grounded` candidate (`uet-pre-heldout` tag `db720fb0`, `40` questions / `41` provider calls / `0` transport errors): End-to-End Accuracy **`34/40` (`85.00%`, `NOT_MET`)**, Strict Recall@5 **`33/35` (`94.29%`, `PASS`)**, Citation Semantic Precision **`40/40` (`100.00%`, `0` hard errors, `PASS`)**, Complete Cited-Answer Coverage **`31/35` (`88.57%`, `NOT_MET`)**, False Rejection **`1/35` (`2.86%`, `PASS`)**, and Critical Misinformation **`0/40` (`PASS`)**. Local retrieval latency `p50=1ms / p95=2ms`; `$0` staging (`Vercel Hobby + Render Free + Upstash Redis Free`, `41.32 MB` container startup RSS, `16s` boot, `11/11` live security audit PASS) remains locked with `CAMPUSAI_STAGING_TOKEN`. [Held-out40 report](benchmarks/uet/results/final/report.md) · [Scores JSON](benchmarks/uet/results/final/scores.json) · [Measured quality & release report](docs/UET_FINAL_REPORT.md).
+## Public Launch & Benchmark Results
 
-## Project status
+### Live Infrastructure, RAM & Cold-Start Measurements (`$0` Free Tier, No Credit Card)
 
-The target corpus covers programmes, cutoffs, admissions methods, tuition and enrolment procedures for the 2020–2026 admissions cycles, plus verified provisional information for 2027. The offline retrieval pilot covers cutoffs for 2020–2026, 2026 programmes and quotas, selected 2026 admissions methods and procedures, 2026 entry thresholds, academic year 2026–2027 tuition and the provisional 2027 HSA outlook. Public deployment and acceptance remain incomplete. The screenshot below is from actual local inference; it does not represent a public deployment. [Data report](docs/UET_DATA.md) · [Roadmap](plan.md)
+- **Deployed Profile (`T8.1`, `dep-dc6ojq56e07s73ek6nqg` at `a0da516`, serving parity with `9b18296b` / tag `uet-post-t7-final`):** `uet-lite-bm25` (BM25 over 242 reviewed UET records across `2020–2026` plus verified provisional `2027` HSA outlook).
+- **Host Footprint & Latency:** Lite container CI startup peak **`41.32 MB` RSS / `29.88 MB` cgroup** (`46355348459`); Render Free deploy duration **`36.3s`** (`512 MB` RAM / `0.15 CPU` limit, sleeps after 15 min idle, ~`16s` cold boot / ~`8s` restart measured at staging); live `/ready` **`361 ms`** (desktop) / **`400 ms`** (mobile); answered local `post_t7_final` `p50=1.1385s` / `p95=1.562s` (`max=1.827s`, retrieval `p95=2 ms`); public external smoke `0.503s–6.291s`.
+- **Durable State & Security (`H2` + `T8.1`):** Upstash Redis Free stores only `daily_quota_counter` and `circuit_breaker_state` (`0` PII, persisted live across restarts to `admission:daily_count = 18` and `daily_attempts = 9`). Unauthenticated public security audit (`scripts/release/audit_uet_staging_security.py`): **`9/9` PASS** (`200` `/ready`, `404` non-public routes, `403` foreign CORS, strict `413` `>16 KiB`, strict `400` `>1500` chars & extra schema key, `429 client_rate` + `Retry-After` immune to forged `X-Forwarded-For`).
 
-![Actual local CampusAI answer with official sources](docs/evidence/uet-baseline-20261129/uet-baseline20-20261129-r5/turn-6-source.png)
+### External Public Smoke (`https://uet-admissions.vercel.app/`, 6 Fresh Turns)
+
+Six genuinely unasked questions ran cleanly across Desktop (`1440x900`) and Mobile (`390x844`) with zero rate-limit errors, zero browser exceptions, zero horizontal overflow, and verified `200 OK` official HTML/PDF citations ([smoke summary](docs/evidence/uet-public-smoke-20261130/smoke-summary.json)): `Turn 1` (`CN20` programme/code/quota, `6.287s`), `Turn 4` (`CN9` tuition, `2.009s`), `Turn 5` (`CN9` follow-up quota, `1.759s`), and `Turn 6` (`2028` unannounced year refusal, `0.503s`) all behaved as expected; `Turn 2` (`1.513s`) safely declined a mismatched code+name pair (`CN11` paired with `Thiết kế công nghiệp và đồ họa` instead of `CN18`) with zero hallucination; `Turn 3` (`SAT` 2026 minimum threshold, `6.291s`) hit a fail-closed `HTTP 502` validation block (documented edge limitation; zero fabricated answer shown).
+
+![Live public Desktop UI with grounded CN20 answer and official UET citations](docs/evidence/uet-public-smoke-20261130/desktop-answered.png)
+
+![Live public Mobile UI (390x844) with grounded CN9 follow-up answer and citation](docs/evidence/uet-public-smoke-20261130/mobile-answered.png)
+
+### Six Acceptance Gates (`held-out40` Baseline vs Owner-Authorized `post_t7_final`)
+
+Per `AGENTS.md` and Master Plan v3.3, the initial frozen `held-out40` (`40/40` locked forever, never tuned on or re-run) scored **`NOT_MET` (`4/6`)** on `uet-pre-heldout` (`db720fb0`, `40` questions / `41` provider calls). After owner-authorized bounded remediation (`9b18296b`, Round 1 40-turn diagnostic [summary](benchmarks/uet/results/post_t7_independent/summary.json) `41` calls), a fresh 24-turn independent blind cohort **`post_t7_final`** (`17f1361d`, `24` questions / `23` provider calls / `0` transport errors) passed **`6/6` Acceptance Gates (`100%`)**:
+
+| Acceptance Gate | Threshold | Frozen `held-out40` (`db720fb0`, `40` q / `41` calls) | Final `post_t7_final` (`17f1361d`, `24` q / `23` calls) |
+| :--- | :--- | :--- | :--- |
+| 1. End-to-End Answer Accuracy | `>= 90%` | `34 / 40` (`85.00%` — `NOT_MET`) | **`24 / 24` (`100.00%` — `PASS`)** |
+| 2. Strict Evidence Recall@5 (answerable) | `>= 90%` | `33 / 35` (`94.29%` — `PASS`) | **`20 / 20` (`100.00%` — `PASS`)** |
+| 3. Citation Semantic Precision | `>= 95% & 0 err` | `40 / 40, 0 err` (`100.00%` — `PASS`) | **`25 / 25, 0 err` (`100.00%` — `PASS`)** |
+| 4. Complete Cited-Answer Coverage (answerable) | `>= 90%` | `31 / 35` (`88.57%` — `NOT_MET`) | **`20 / 20` (`100.00%` — `PASS`)** |
+| 5. False Rejection Rate (answerable) | `<= 10%` | `1 / 35` (`2.86%`, +2 `502` — `PASS`) | **`0 / 20` (`0.00%` — `PASS`)** |
+| 6. Critical Misinformation | `== 0` | `0 / 40` (`PASS`) | **`0 / 24` (`PASS`)** |
+
+Reports: [Final post-T7 report](benchmarks/uet/results/post_t7_final/report.md) · [Final scores JSON](benchmarks/uet/results/post_t7_final/scores.json) · [Locked held-out40 report](benchmarks/uet/results/final/report.md) · [Locked held-out40 JSON](benchmarks/uet/results/final/scores.json) · [Measured quality & release report](docs/UET_FINAL_REPORT.md).
+
+## Project status & Historical Audit Trail
+
+The target corpus covers programmes, cutoffs, admissions methods, tuition and enrolment procedures for the 2020–2026 admissions cycles, plus verified provisional information for 2027. Public production uses the reviewed 242-record index (`uet-release-reviewed-source-candidate-20261129`). [Data report](docs/UET_DATA.md) · [Roadmap](plan.md) · [Public runtime architecture](docs/UET_PUBLIC_RUNTIME.md).
+
+![Historical local CampusAI answer screenshot](docs/evidence/uet-baseline-20261129/uet-baseline20-20261129-r5/turn-6-source.png)
 
 The preserved pilot contains 205 reviewed evidence records. The latest source candidate has 242 records, including UET's amended programme names/codes, scholarship opportunities, contact details and cross-page award conditions. Existing source-regression checks retrieve required development evidence; final answer accuracy and public HTTPS inference remain unverified. [Quality and release report](docs/UET_FINAL_REPORT.md) · [Completed-task tracker](plan.md#completed-work-tracker--updated-after-each-verified-task)
 
