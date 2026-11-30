@@ -12,10 +12,10 @@
   },
   "consumed": {
     "technical_groups": 3,
-    "native_development_turns": 36,
+    "native_development_turns": 60,
     "generation_configurations": 2,
-    "total_questions": 36,
-    "total_provider_calls": 29
+    "total_questions": 60,
+    "total_provider_calls": 53
   },
   "generation_A": "Unchanged b9b036e application, fixed gemini-3.5-flash-lite; exact options/schema/prompt bound before B0.",
   "native_cohorts": {
@@ -33,18 +33,18 @@
     },
     "G3": {
       "planned": 12,
-      "attempted": 0
+      "attempted": 12
     },
     "R": {
       "planned": 12,
-      "attempted": 0
+      "attempted": 12
     }
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": false,
-  "status": "T6_BOUNDED_G2_FIX_VERIFIED_OFFLINE_READY_FOR_CI_AND_READINESS_R",
+  "status": "T6_READINESS_R_PASS_6_OF_6_HOSTING_BLOCKED_AT_LOCAL_VERIFIED_DEV",
   "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-30T03:52:17.422662+00:00",
+  "last_updated_utc": "2026-11-30T04:11:13.379525+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -60,9 +60,9 @@
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 16.9141,
-    "remaining_to_20_hour_wall_cap": 3.0859,
-    "last_calculated_utc": "2026-11-30T03:52:17.422662+00:00",
+    "phase_wall_elapsed_hours_upper_bound": 17.2296,
+    "remaining_to_20_hour_wall_cap": 2.7704,
+    "last_calculated_utc": "2026-11-30T04:11:13.379525+00:00",
     "verified_g2_collector_execution_seconds": 310.465,
     "inactive_waits": "No explicit sleep/pause interval was recorded during the G2 collection. No inactive interval is subtracted without evidence; unclassified wall intervals remain inside the conservative phase upper bound. Exact human active effort is not measured."
   },
@@ -134,7 +134,8 @@
       "T6.1",
       "T6.2",
       "H2.1",
-      "H2.2"
+      "H2.2",
+      "T6.3"
     ],
     "intended_deployment_profile": "uet-lite-bm25",
     "runtime_profile_changed": false,
@@ -153,7 +154,7 @@
     "original_prior_journal_hashes_unchanged": 135,
     "g2_scorecard": "docs/evidence/uet-v33-g2-diagnostic-20261130/scorecard.json",
     "g2_report": "docs/evidence/uet-v33-g2-diagnostic-20261130/README.md",
-    "videos_review_status": "Reviewed and local G2 MP4s deleted by explicit owner authorization (2026-11-30); metadata/screenshots/traces retained."
+    "videos_review_status": "G2 MP4s deleted after explicit owner confirmation; 6 new Readiness R (G3+R) MP4s retained locally pending explicit owner review."
   },
   "t6_schedule": {
     "path": "benchmarks/uet/recovery/t6_remaining36.json",
@@ -246,5 +247,22 @@
     "dev80_strict_recall_at_5": "67/70",
     "full_suite": "3702 passed, 1 skipped",
     "g2_videos_deleted": "All 3 G2 MP4s verified against sha256 and deleted per explicit owner confirmation; metadata/screenshots/traces retained."
+  },
+  "readiness_r": {
+    "status": "PASS_6_OF_6",
+    "candidate_commit": "06981e2a4cc81a3ee9af1aad7e68fc44e54a794a",
+    "questions": 24,
+    "provider_calls": 24,
+    "provider_transport_errors": 0,
+    "end_to_end_accuracy_completeness": "22/24 (91.67%)",
+    "strict_evidence_recall_at_5": "20/20 (100.0%)",
+    "packed_evidence_complete": "20/20 (100.0%)",
+    "complete_cited_answer_coverage": "18/20 (90.0%)",
+    "citation_semantic_precision": "23/23 (100.0%, 0 hard errors)",
+    "false_rejection_rate": "2/20 (10.0%)",
+    "critical_misinformation": 0,
+    "scorecard": "docs/evidence/uet-v33-readiness-20261130/scorecard.json",
+    "report": "docs/evidence/uet-v33-readiness-20261130/README.md",
+    "videos_metadata": "docs/evidence/uet-v33-readiness-20261130/videos-metadata.json"
   }
 }

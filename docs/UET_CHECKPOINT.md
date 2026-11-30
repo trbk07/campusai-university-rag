@@ -1,6 +1,19 @@
 # CampusAI continuation checkpoint
 
-## Latest executed milestone - 30 November 2026 (Asia/Bangkok) — Post-G2 Owner-Authorized Bounded Fix
+## Latest executed milestone - 30 November 2026 (Asia/Bangkok) — Readiness R PASS (6/6 Hard Gates)
+
+`Readiness R (T6.3)` is **COMPLETE and PASS** across all 6 hard Readiness Gates on the frozen `uet-lite-bm25` / `natural_grounded` candidate `06981e2a4cc81a3ee9af1aad7e68fc44e54a794a` (`CI` `46349778393` 6/6 SUCCESS, `UET Lite actual runtime` `46349778486` SUCCESS), with zero changes between `G3` (12 turns) and `R` (12 turns):
+
+- **End-to-end Answer Accuracy & Completeness:** **22/24 (91.67%)** (`>= 22/24` PASS; includes both HTTP 502 guard rejections `G3-08`, `R-07` in denominator; `G3-07` accepted under established baseline/dev40 annual-tuition semantic-equivalence precedent)
+- **Strict Evidence Recall@5 (answerable):** **20/20 (100.0%)** (`>= 90%` PASS; Packed Evidence **20/20**)
+- **Complete Cited-Answer Coverage (answerable):** **18/20 (90.0%)** (`>= 90%` PASS)
+- **Citation Semantic Precision:** **23/23 (100.0%), 0 hard errors** (`>= 95% AND 0` PASS)
+- **False Rejection Rate (answerable):** **2/20 (10.0%)** (`<= 10%` PASS; `0` false abstentions)
+- **Critical Misinformation:** **0** (`0` PASS)
+- **Accounting & Latency:** `24` questions, `24` provider calls (`4` repairs, `0` provider transport failures); local retrieval p50/p95 **3.31 ms / 6.86 ms**, server E2E p50/p95 **1.182s / 5.271s**. Cumulative Recovery totals: **60/60 questions**, **53/120 provider calls**, conservative wall-time upper bound **17.2296h / 20.0h** (`2.7704h` remaining).
+- **Recordings & Blockers:** The 6 new Readiness R MP4s (`g3-s1-retry2..s3`, `r-s1..s3`) remain local and Git-ignored pending explicit owner review (`videos-metadata.json`). Per the owner's decision (`H1/H3` kept `BLOCKED` until owner free-host/KV access is provided) and the convergence gate before `T7`, `held-out40` remains **CLOSED**. Product status: **`LOCAL_VERIFIED_DEV — NOT DONE`**. See [Readiness R report](evidence/uet-v33-readiness-20261130/README.md) and [scorecard](evidence/uet-v33-readiness-20261130/scorecard.json).
+
+### Post-G2 Owner-Authorized Bounded Fix (30 November 2026)
 
 On 30 November 2026 (`03:46:27 UTC`), the owner explicitly authorized **1 bounded fix** on `uet_grounded.py` and `uet_evidence.py` before running `Readiness R (T6.3)`, confirmed review and deletion of the 3 local G2 MP4s (`s1`, `s2`, `s3`; SHA-256 verified before unlink, metadata/screenshots/traces retained), and directed keeping `H1/H3` blocked until owner free-host/KV access is supplied.
 

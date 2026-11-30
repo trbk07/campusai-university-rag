@@ -1,8 +1,10 @@
 # CampusAI UET quality and release report
 
-## Current checkpoint - 30 November 2026
+## Current checkpoint - 30 November 2026 — Readiness R PASS (`LOCAL_VERIFIED_DEV - NOT DONE`)
 
-Status: **LOCAL_MVP - NOT DONE.** The requested CI run for `4fb63fca20a9833bd30b33b187f5bf70ae39dc82` failed all four test jobs and remains a recorded failure. Descendant `29c71e83b53ff127a4e7911ae1a996110cc719ca` passed all six CI jobs in run `46293625411`; this is the exact source bound to the G2 diagnostic.
+`Readiness R (T6.3)` **PASSED all 6 hard gates** on frozen `uet-lite-bm25` / `natural_grounded` candidate `06981e2a` (`CI` `46349778393` 6/6 SUCCESS, `UET Lite actual runtime` `46349778486` SUCCESS; 24 turns `G3`+`R`, 24 provider calls, 0 transport failures): End-to-end Accuracy & Completeness **22/24 (91.67%)**, Strict Recall@5 **20/20 (100.0%)**, Packed Evidence **20/20 (100.0%)**, Complete Cited-Answer Coverage **18/20 (90.0%)**, Citation Precision **23/23 (100.0%, 0 hard errors)**, False Rejection **2/20 (10.0%)**, Critical Misinformation **0**; local retrieval p95 **6.86 ms**, server E2E p50/p95 **1.182s / 5.271s**. Cumulative Recovery totals: **60/60 questions**, **53/120 provider calls**, conservative wall-time upper bound **17.2296h / 20.0h** (`2.7704h` remaining). All 3 prior G2 MP4s were deleted after owner review; the 6 new Readiness R MP4s remain local and Git-ignored pending owner review. `held-out40` (`T7`) remains **CLOSED** because `H1/H3` (free-tier hosting & external KV) remain blocked on owner access. See [Readiness R report](evidence/uet-v33-readiness-20261130/README.md) and [scorecard](evidence/uet-v33-readiness-20261130/scorecard.json).
+
+### Prior G2 diagnostic (superseded by post-fix Readiness R)
 
 ### G2 diagnostic - complete, Readiness gate not met
 

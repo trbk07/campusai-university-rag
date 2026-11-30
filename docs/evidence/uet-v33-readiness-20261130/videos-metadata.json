@@ -1,0 +1,65 @@
+{
+  "owner_review": "PENDING; retain all 6 local MP4s until explicit owner confirmation",
+  "videos": [
+    {
+      "segment": "uet-recovery-v33-g3-20261129-s1-retry2",
+      "mp4_local_path": ".local_artifacts/uet-recovery-v33-g3-20261129-s1-retry2/videos/web-session.mp4",
+      "bytes": 13462430,
+      "sha256": "744f57c82657450ea1b4aabd2bbd09650529527effd974ebfb108dac03401198",
+      "encoded_frames": 1078,
+      "decoded_frames": 1078,
+      "duration_seconds": null,
+      "review_status": "PENDING_OWNER_REVIEW"
+    },
+    {
+      "segment": "uet-recovery-v33-g3-20261129-s2",
+      "mp4_local_path": ".local_artifacts/uet-recovery-v33-g3-20261129-s2/videos/web-session.mp4",
+      "bytes": 11868921,
+      "sha256": "fb57cbe2686d5e0f624ebe5bd3446384ca646c3094c55348f37dc8e75d2d5e25",
+      "encoded_frames": 995,
+      "decoded_frames": 995,
+      "duration_seconds": null,
+      "review_status": "PENDING_OWNER_REVIEW"
+    },
+    {
+      "segment": "uet-recovery-v33-g3-20261129-s3",
+      "mp4_local_path": ".local_artifacts/uet-recovery-v33-g3-20261129-s3/videos/web-session.mp4",
+      "bytes": 11941140,
+      "sha256": "a979f74bb6dc87aa81373e42348d28113ada000eeed06df27b82916b63ac7899",
+      "encoded_frames": 858,
+      "decoded_frames": 858,
+      "duration_seconds": null,
+      "review_status": "PENDING_OWNER_REVIEW"
+    },
+    {
+      "segment": "uet-recovery-v33-r-20261129-s1",
+      "mp4_local_path": ".local_artifacts/uet-recovery-v33-r-20261129-s1/videos/web-session.mp4",
+      "bytes": 13865945,
+      "sha256": "3bceb1cc37d52e4ba2e328ffb90b39808901814672a2d0b0f534f5bdc46f4ed3",
+      "encoded_frames": 1030,
+      "decoded_frames": 1030,
+      "duration_seconds": null,
+      "review_status": "PENDING_OWNER_REVIEW"
+    },
+    {
+      "segment": "uet-recovery-v33-r-20261129-s2",
+      "mp4_local_path": ".local_artifacts/uet-recovery-v33-r-20261129-s2/videos/web-session.mp4",
+      "bytes": 14128728,
+      "sha256": "353d85df3fcf3daac0f3e8c4e3fd8560278c964e8740872675be9bb3b0e207e9",
+      "encoded_frames": 1040,
+      "decoded_frames": 1040,
+      "duration_seconds": null,
+      "review_status": "PENDING_OWNER_REVIEW"
+    },
+    {
+      "segment": "uet-recovery-v33-r-20261129-s3",
+      "mp4_local_path": ".local_artifacts/uet-recovery-v33-r-20261129-s3/videos/web-session.mp4",
+      "bytes": 10372699,
+      "sha256": "2d6989978d4c1cc486ddee0e30065af0d90387cdcc74c488e20fa1bafbfbceaa",
+      "encoded_frames": 855,
+      "decoded_frames": 855,
+      "duration_seconds": null,
+      "review_status": "PENDING_OWNER_REVIEW"
+    }
+  ]
+}

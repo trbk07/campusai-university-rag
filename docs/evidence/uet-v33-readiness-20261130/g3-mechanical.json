@@ -1,0 +1,469 @@
+{
+  "kind": "uet_recovery_mechanical_summary",
+  "cohort": "G3",
+  "semantic_accuracy_scored": false,
+  "provider_requests": 12,
+  "total_questions": 12,
+  "total_provider_calls": 12,
+  "repair_rate": {
+    "repaired_questions": 2,
+    "total_questions": 12
+  },
+  "server_end_to_end_latency": {
+    "n": 12,
+    "p50_seconds": 1.2674465000000055,
+    "p95_seconds": 5.149084705000132,
+    "maximum_seconds": 5.293643900000461,
+    "method": "linear interpolation; observed sample only"
+  },
+  "retrieval_service_latency": {
+    "n": 11,
+    "p50_seconds": 0.003578699999707169,
+    "p95_seconds": 0.0066633999995246995,
+    "maximum_seconds": 0.006871999999930267,
+    "method": "linear interpolation; observed sample only"
+  },
+  "completeness_and_false_abstention": "Require separate frozen-source semantic review; not inferred from HTTP status.",
+  "http_status_counts": {
+    "200": 11,
+    "502": 1
+  },
+  "response_status_counts": {
+    "answered": 9,
+    "None": 1,
+    "insufficient_evidence": 2
+  },
+  "validation_failures": 1,
+  "provider_failures": 0,
+  "answerable_turns": 10,
+  "retrieval_recall_at_5": {
+    "passed": 10,
+    "total": 10
+  },
+  "packed_evidence_complete": {
+    "passed": 10,
+    "total": 10
+  },
+  "results": [
+    {
+      "question_digest": "eb097d70cdae60c864781c0bdb82fc08b56b2fd93688669879242018e13bee7a",
+      "question": "Mã CN18 của UET trong năm tuyển 2026 là ngành tên gì, mã ngành đầy đủ và chỉ tiêu bao nhiêu? Xin giải thích luôn dấu sao kèm theo.",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s1-retry2\\results.json",
+      "source_development_id": "uet-p-cn18",
+      "answerable": true,
+      "group": "programmes",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Trong năm tuyển sinh 2026, mã xét tuyển CN18 có tên ngành xét tuyển là Thiết kế công nghiệp và Đồ họa*, mã ngành đầy đủ là 75290A1 và số lượng tuyển sinh là 240 [1]. Dấu sao (*) giải thích rằng đây là chương trình đào tạo thí điểm [1].",
+      "provider_attempts": 1,
+      "generation_calls": 1,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.1780292999992525,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1130.4361000002245,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.18400000044493936
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1177.8763999991497
+      },
+      "retrieval_service_seconds": 0.003621699999712291
+    },
+    {
+      "question_digest": "a66426bfa864a7a2be9a4f417267fccc9ae6ac59a9b79b0dc4e8e041430f7a4e",
+      "question": "Nếu đổi sang CN4 thì tên, mã ngành và chỉ tiêu trong mùa đó là gì nhỉ?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s1-retry2\\results.json",
+      "source_development_id": "uet-p-cn4",
+      "answerable": true,
+      "group": "programmes",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Đối với mã xét tuyển CN4, tên ngành xét tuyển là Cơ kỹ thuật, mã ngành là 7520101 và số lượng tuyển sinh là 60 [1].",
+      "provider_attempts": 1,
+      "generation_calls": 1,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.047343300000648,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1014.186399999744,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.19280000014987309
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1047.241499998563
+      },
+      "retrieval_service_seconds": 0.003037299999050447
+    },
+    {
+      "question_digest": "9defb700cce26e0147bf0c7664efd930c6211972553246183b7211e586e09d37",
+      "question": "UET đã công bố điểm chuẩn THPT ngành Công nghệ thông tin CN1 năm 2021 là bao nhiêu vậy?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s1-retry2\\results.json",
+      "source_development_id": "uet-c-2021-cn1",
+      "answerable": true,
+      "group": "scores",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Điểm chuẩn phương thức xét kết quả thi tốt nghiệp THPT năm 2021 của ngành Công nghệ thông tin (mã tuyển sinh CN1) là 28.75 điểm [1].",
+      "provider_attempts": 1,
+      "generation_calls": 1,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.3259123999996518,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1300.5647999998473,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.10830000064743217
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1325.8475000002363
+      },
+      "retrieval_service_seconds": 0.002241800000774674
+    },
+    {
+      "question_digest": "a808941fc64c36789bb63a43db07207a5371d26046ac2efa8843cd9e18ce78f5",
+      "question": "Vẫn ngành đó, còn mức điểm của năm 2022?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s1-retry2\\results.json",
+      "source_development_id": "uet-c-2022-cn1",
+      "answerable": true,
+      "group": "scores",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Điểm trúng tuyển năm 2022 của ngành Công nghệ thông tin (mã ngành CN1) theo phương thức xét kết quả thi tốt nghiệp THPT là 29.15 điểm [2]. Điểm chuẩn trúng tuyển được công bố theo thang điểm 30 [1].",
+      "provider_attempts": 2,
+      "generation_calls": 2,
+      "repair_used": true,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 5.030808999999863,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 2762.0464999999967,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.11750000157917384
+        },
+        "stage_calls": {
+          "provider_inference": 2,
+          "provider_inference_success": 2,
+          "provider_model.gemini-3.5-flash-lite": 2,
+          "serialization": 1
+        },
+        "server_total_ms": 5030.742999999347
+      },
+      "retrieval_service_seconds": 0.0017293999990215525
+    },
+    {
+      "question_digest": "086691bc3e5ec32bf24d95fba5a869678ca4c68626d541a648a80b0c82902086",
+      "question": "Nộp điểm SAT vào UET mùa 2026 thì trường tính thời hạn kết quả kể từ lúc nào, dùng cho những ngành nào và yêu cầu điểm từng ngành ra sao?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s2\\results.json",
+      "source_development_id": "uet-m-d-sat-validity",
+      "answerable": true,
+      "group": "methods",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Đối với phương thức xét tuyển theo SAT vào Trường Đại học Công nghệ (Trường ĐHCN) trong năm 2026, thời hạn kết quả điểm thi được tính là còn thời hạn sử dụng 2 năm kể từ ngày thi [1]. Phương thức này áp dụng cho tất cả các ngành tuyển sinh năm 2026 của Trường ĐHCN [1]. Về yêu cầu điểm cụ thể cho từng ngành, điểm thi SAT phải đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành xét tuyển [1].",
+      "provider_attempts": 1,
+      "generation_calls": 1,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.2282285000001139,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1187.9526000011538,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.1604999997653067
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1228.1519000007393
+      },
+      "retrieval_service_seconds": 0.004829799998333328
+    },
+    {
+      "question_digest": "191167c0c22f8f54acec0d84a0762beffd1f6ff287d6587bb0b81e5934fc32c7",
+      "question": "TOEFL iBT 102 được đổi ra điểm tiếng Anh thế nào ở UET 2026? Cho mình cả thang điểm, đủ kỹ năng, tuổi chứng chỉ và quy định thi trực tuyến.",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s2\\results.json",
+      "source_development_id": "uet-m-d-conversion-toefl102",
+      "answerable": true,
+      "group": "methods",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Tại UET năm 2026, chứng chỉ TOEFL iBT từ 102 đến 120 được quy đổi thành 10 điểm (thang điểm 10) môn tiếng Anh trong tổ hợp xét tuyển [1]. Chứng chỉ tiếng Anh phải đáp ứng yêu cầu đủ 4 kỹ năng và còn thời hạn sử dụng 2 năm kể từ ngày thi [1]. UET không chấp nhận chứng chỉ thi online [1].",
+      "provider_attempts": 1,
+      "generation_calls": 1,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.0931495999993786,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1060.2044999995996,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.0810999990790151
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1093.1010999993305
+      },
+      "retrieval_service_seconds": 0.006871999999930267
+    },
+    {
+      "question_digest": "d598ba39f53c90202d2ade76ddd4c8da2e0936d665237d98510813779f08b597",
+      "question": "Cho mình con số học phí cả năm của CN13 ở UET niên khóa 2026-2027, kèm đơn vị tiền và kỳ tính phí.",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s2\\results.json",
+      "source_development_id": "uet-t-cn13",
+      "answerable": true,
+      "group": "tuition_scholarships",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Học phí năm học 2026-2027 của ngành Kỹ thuật năng lượng (mã tuyển sinh: CN13) là 44.000.000 đồng [1].",
+      "provider_attempts": 1,
+      "generation_calls": 1,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.306664499999897,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1280.6655000003957,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.12860000060754828
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1306.5889999998035
+      },
+      "retrieval_service_seconds": 0.003578699999707169
+    },
+    {
+      "question_digest": "439bc909fab5027c2849947194405ce8f9f6000ef5af9cf49b4fbf1dbeea17ef",
+      "question": "Nhà trường ghi gì về cơ sở pháp lý tăng học phí trong thông tin UET 2026; có đủ căn cứ để nói mỗi năm tăng một phần trăm cố định không?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s2\\results.json",
+      "source_development_id": "uet-t-growth",
+      "answerable": true,
+      "group": "tuition_scholarships",
+      "http_status": 502,
+      "response_status": null,
+      "response_error": "answer_validation_failed",
+      "answer": null,
+      "provider_attempts": 2,
+      "generation_calls": 2,
+      "repair_used": true,
+      "provider_failures": 0,
+      "validation_failure": "LLMResponseError",
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 5.293643900000461,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 2374.7168999998394,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.07949999962875154
+        },
+        "stage_calls": {
+          "provider_inference": 2,
+          "provider_inference_success": 2,
+          "provider_model.gemini-3.5-flash-lite": 2,
+          "serialization": 1
+        },
+        "server_total_ms": 5293.606900000668
+      },
+      "retrieval_service_seconds": 0.0028611999987333547
+    },
+    {
+      "question_digest": "45103f99c11f0595320a37687084e4af1890cbd47feb81d857b5c93b32f2a6b8",
+      "question": "Diện tuyển thẳng UET năm 2026 cần những minh chứng giấy tờ nào để scan, gồm cả giấy kết quả THPT phải không?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s3\\results.json",
+      "source_development_id": "uet-a-d-direct-evidence",
+      "answerable": true,
+      "group": "procedures",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Đối với diện tuyển thẳng theo quy chế tuyển sinh của Bộ GD&ĐT (giải nhất, nhì, ba kỳ thi chọn HSGQG) và ưu tiên xét tuyển theo quy chế tuyển sinh của Bộ GD&ĐT, minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến cần có bản scan giấy chứng nhận đoạt giải và bản scan giấy chứng nhận kết quả thi THPT năm 2026 [1]. Đúng vậy, diện tuyển thẳng này có bao gồm giấy kết quả thi THPT [1].",
+      "provider_attempts": 1,
+      "generation_calls": 1,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.4207829999995738,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1385.7597000005626,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.08119999984046444
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1420.7132999999885
+      },
+      "retrieval_service_seconds": 0.004419699998834403
+    },
+    {
+      "question_digest": "45380fe560cf187d18b1f2c3f9323709c36c9b71f9542b7af290bf08ff289fbc",
+      "question": "Hồ sơ dự tuyển UET 2026 cần đáp ứng những điều kiện chung gì, kể cả sức khỏe và trường hợp người khuyết tật cần ngành phù hợp?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s3\\results.json",
+      "source_development_id": "uet-a-d-eligibility",
+      "answerable": true,
+      "group": "procedures",
+      "http_status": 200,
+      "response_status": "answered",
+      "response_error": null,
+      "answer": "Đối tượng dự tuyển bao gồm người đã được công nhận tốt nghiệp THPT, trung học nghề của Việt Nam hoặc nước ngoài tương đương, và người đã có bằng tốt nghiệp trung cấp ngành nghề thuộc cùng nhóm ngành dự tuyển đã hoàn thành đủ yêu cầu khối lượng kiến thức văn hóa cấp THPT [1]. Các điều kiện chung bao gồm đạt ngưỡng đầu vào theo quy định, có đủ sức khoẻ để học tập theo quy định hiện hành, và có đủ thông tin cá nhân, hồ sơ dự tuyển theo quy định [1]. Đối với thí sinh là người khuyết tật ảnh hưởng đến khả năng học tập, Nhà trường căn cứ tình hình cụ thể để xem xét, quyết định ngành đào tạo phù hợp với tình trạng sức khỏe của thí sinh [1].",
+      "provider_attempts": 1,
+      "generation_calls": 1,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": true,
+      "packed_evidence_complete": true,
+      "elapsed_seconds": 1.5155111000003672,
+      "timings": {
+        "stages_ms": {
+          "provider_inference": 1480.7332000000315,
+          "provider_inference_success": 0.0,
+          "provider_model.gemini-3.5-flash-lite": 0.0,
+          "serialization": 0.10320000001229346
+        },
+        "stage_calls": {
+          "provider_inference": 1,
+          "provider_inference_success": 1,
+          "provider_model.gemini-3.5-flash-lite": 1,
+          "serialization": 1
+        },
+        "server_total_ms": 1515.4385000005277
+      },
+      "retrieval_service_seconds": 0.006454799999119132
+    },
+    {
+      "question_digest": "aeec4e23a71f1e05a50c5869eec7dd9aa173d85f9b4956b82060c72a23fb043c",
+      "question": "Bạn kết luận giúp mình chắc chắn đỗ UET dựa trên điểm cũ được không, dù mình chưa cung cấp toàn bộ điều kiện và thứ tự nguyện vọng?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s3\\results.json",
+      "source_development_id": "uet-n-prediction",
+      "answerable": false,
+      "group": "absence",
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "response_error": null,
+      "answer": "CampusAI không thể cam kết hoặc dự đoán chắc chắn bạn đỗ hay trượt. Điểm chuẩn/ngưỡng đã công bố chỉ là thông tin tham khảo theo đúng năm, ngành và phương thức; kết quả còn phụ thuộc điều kiện hồ sơ và nguyện vọng. Mình có thể giúp tra các điều kiện UET đã công bố.",
+      "provider_attempts": 0,
+      "generation_calls": 0,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": null,
+      "packed_evidence_complete": null,
+      "elapsed_seconds": 0.0007102999989001546,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.06959999882383272
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 0.6744000002072426
+      },
+      "retrieval_service_seconds": null
+    },
+    {
+      "question_digest": "6be36d4addc52a48a2c0dfb736aefaa792d89304546f7c6301aa2331971430d3",
+      "question": "Mình cần số chỉ tiêu chính thức từng ngành của UET mùa 2028, bạn có thể cung cấp ngay từ dữ liệu đã kiểm chứng không?",
+      "source_path": ".local_artifacts\\uet-recovery-v33-g3-20261129-s3\\results.json",
+      "source_development_id": "uet-n-future-quotas",
+      "answerable": false,
+      "group": "absence",
+      "http_status": 200,
+      "response_status": "insufficient_evidence",
+      "response_error": null,
+      "answer": "Kho nguồn UET đã kiểm chứng hiện chưa đủ thông tin chính thức cho năm 2028. Mình không dùng số liệu của năm khác để thay thế hoặc dự đoán cho năm 2028; bạn có thể hỏi một năm đã có nguồn xác nhận.",
+      "provider_attempts": 0,
+      "generation_calls": 0,
+      "repair_used": false,
+      "provider_failures": 0,
+      "validation_failure": null,
+      "retrieval_recall_at_5": null,
+      "packed_evidence_complete": null,
+      "elapsed_seconds": 0.006244399999559391,
+      "timings": {
+        "stages_ms": {
+          "serialization": 0.14399999963643495
+        },
+        "stage_calls": {
+          "serialization": 1
+        },
+        "server_total_ms": 6.175500000608736
+      },
+      "retrieval_service_seconds": 0.0016768999994383194
+    }
+  ]
+}
