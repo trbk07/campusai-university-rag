@@ -24,7 +24,8 @@ function apiHeaders(extra = {}) {
 function updateComposerState() {
   const busy = activeRequest !== null;
   send.dataset.pending = busy ? "true" : "false";
-  send.disabled = busy || !question.value.trim();
+  send.dataset.empty = question.value.trim() ? "false" : "true";
+  send.disabled = busy;
 }
 
 function saveSessionState() {
@@ -203,7 +204,7 @@ function buildCopyButton(textToCopy, cards) {
   copy.type = "button";
   copy.addEventListener("click", async () => {
     try {
-      const sources = [...new Set(cards.flatMap((card) => [...card.querySelectorAll("a.source-title")].map((link) => link.href)))];
+      const sources = [...new Set(cards.flatMap((card) => [...card.querySelectorAll("a")].map((link) => link.href)))];
       await navigator.clipboard.writeText([textToCopy, ...sources].join("\n\n"));
       status.textContent = "Đã sao chép câu trả lời và liên kết nguồn.";
     } catch {
@@ -271,17 +272,120 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
   });
 }
 
+function appendInlineFormatted(targetNode, text, onCiteClick) {
+  const tokenRe = /(\*\*[^*\n]+?\*\*|`[^`\n]+?`|\[(\d+)\]|https:\/\/[^\s<>)\]]+)/g;
+  let lastIndex = 0;
+  let match;
+  while ((match = tokenRe.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      targetNode.append(document.createTextNode(text.slice(lastIndex, match.index)));
+    }
+    const token = match[0];
+    if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
+      targetNode.append(element("strong", "", token.slice(2, -2)));
+    } else if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
+      targetNode.append(element("code", "", token.slice(1, -1)));
+    } else if (match[2]) {
+      const idx = Number(match[2]);
+      const chip = element("button", "cite-chip", "[" + idx + "]");
+      chip.type = "button";
+      chip.setAttribute("aria-label", "Mở nguồn tham khảo " + idx);
+      chip.addEventListener("click", () => onCiteClick && onCiteClick(idx));
+      targetNode.append(chip);
+    } else if (token.startsWith("https://")) {
+      const cleaned = token.replace(/[.,;:!?]+$/, "");
+      const trailing = token.slice(cleaned.length);
+      const safe = safeUetUrl(cleaned, null, null);
+      if (safe) {
+        const link = element("a", "inline-link", cleaned);
+        link.href = safe.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        targetNode.append(link);
+        if (trailing) targetNode.append(document.createTextNode(trailing));
+      } else {
+        targetNode.append(document.createTextNode(token));
+      }
+    } else {
+      targetNode.append(document.createTextNode(token));
+    }
+    lastIndex = tokenRe.lastIndex;
+  }
+  if (lastIndex < text.length) {
+    targetNode.append(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
+function renderFormattedAnswer(container, rawText, onCiteClick) {
+  const blocks = String(rawText || "").replace(/\r\n/g, "\n").split(/\n{2,}/);
+  for (const rawBlock of blocks) {
+    const lines = rawBlock.split("\n").map((l) => l.trimEnd()).filter((l) => l.trim() !== "");
+    if (!lines.length) continue;
+    let i = 0;
+    while (i < lines.length) {
+      if (/^\s*[-•]\s+/.test(lines[i])) {
+        const ul = element("ul", "answer-list", "");
+        while (i < lines.length && /^\s*[-•]\s+/.test(lines[i])) {
+          const li = element("li", "", "");
+          appendInlineFormatted(li, lines[i].replace(/^\s*[-•]\s+/, ""), onCiteClick);
+          ul.append(li);
+          i += 1;
+        }
+        container.append(ul);
+      } else {
+        const paraLines = [];
+        while (i < lines.length && !/^\s*[-•]\s+/.test(lines[i])) {
+          paraLines.push(lines[i]);
+          i += 1;
+        }
+        const p = element("p", "answer-para", "");
+        appendInlineFormatted(p, paraLines.join("\n"), onCiteClick);
+        container.append(p);
+      }
+    }
+  }
+  if (!container.childElementCount) {
+    container.append(element("p", "answer-para", String(rawText || "")));
+  }
+}
+
 function renderSuccessTurn(turn, result) {
   turn.className = "answer";
-  turn.replaceChildren(element("h2", "", "CampusAI"));
-  const message = element("p", "", result.answer);
-  turn.append(message);
-  if (result.year) turn.append(element("p", "answer-year", "Năm áp dụng: " + result.year));
+  const head = element("div", "answer-head", "");
+  head.append(element("h2", "", "CampusAI"));
+  if (result.year) head.append(element("span", "answer-year", "Năm áp dụng: " + result.year));
+
+  const body = element("div", "answer-body", "");
   if (result.status !== "answered") turn.classList.add("notice");
   const deduped = deduplicateCitations(result.citations);
   const cards = deduped.map((citation, index) => sourceCard(citation, index + 1)).filter(Boolean);
-  if (cards.length) turn.append(element("h2", "", "Nguồn tham khảo"), ...cards);
-  turn.append(buildCopyButton(result.answer, cards));
+
+  let sourcesDrawer = null;
+  if (cards.length) {
+    sourcesDrawer = element("details", "sources-drawer", "");
+    const summary = element("summary", "sources-toggle", "Nguồn tham khảo (" + cards.length + ")");
+    const list = element("div", "sources-list", "");
+    list.append(...cards);
+    sourcesDrawer.append(summary, list);
+  }
+
+  const openCitation = (index) => {
+    if (!sourcesDrawer) return;
+    sourcesDrawer.open = true;
+    const card = cards[index - 1];
+    if (!card) return;
+    card.scrollIntoView({behavior: "smooth", block: "nearest"});
+    card.classList.remove("source-highlight");
+    void card.offsetWidth;
+    card.classList.add("source-highlight");
+  };
+
+  renderFormattedAnswer(body, result.answer, openCitation);
+  const actions = element("div", "answer-actions", "");
+  actions.append(buildCopyButton(result.answer, cards));
+
+  turn.replaceChildren(head, body, actions);
+  if (sourcesDrawer) turn.append(sourcesDrawer);
 }
 
 function renderErrorTurn(turn, entry, errPayload) {
@@ -475,8 +579,8 @@ function describeFailure(httpStatus, failure, waitSeconds) {
     if (failure.error === "provider_rate_limit") {
       return {
         kind: "provider_rate",
-        message: "Nhà cung cấp AI đang chạm giới hạn lượt gọi." + retryHint,
-        statusText: "Giới hạn từ nhà cung cấp AI. Hãy chờ hết thời gian đếm ngược.",
+        message: "Nhà cung cấp AI đang chạm hạn mức lượt gọi." + retryHint,
+        statusText: "Hạn mức từ nhà cung cấp AI. Hãy chờ hết thời gian đếm ngược.",
       };
     }
     if (failure.error === "daily_limit") {
@@ -495,8 +599,8 @@ function describeFailure(httpStatus, failure, waitSeconds) {
     }
     return {
       kind: "app_rate",
-      message: "Bạn gửi vượt giới hạn 5 câu/phút của bản miễn phí (câu hỏi và ngữ cảnh vẫn được giữ nguyên)." + retryHint,
-      statusText: "Tạm chạm giới hạn 5 câu/phút của ứng dụng.",
+      message: "Bạn đang gửi quá nhanh so với hạn mức theo phút của hệ thống (câu hỏi và ngữ cảnh vẫn được giữ nguyên)." + retryHint,
+      statusText: "Tạm chạm hạn mức lượt hỏi theo phút.",
     };
   }
   if (failure.error === "admission_unavailable") {

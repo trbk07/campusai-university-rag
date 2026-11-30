@@ -250,8 +250,9 @@ def classify_semantic_intent(question: str, *, has_programme: bool = False, has_
 
     if (
         best_meta == "affiliation"
-        and best_meta_score >= 0.11
-        and best_meta_score >= best_topic_score - 0.02
+        and best_meta_score >= 0.14
+        and best_meta_score > best_topic_score + 0.02
+        and re.search(r"\b(?:chinh thuc|cua truong|cua uet|cong thong tin|nha truong|official|affiliated|unofficial)\b", folded)
     ):
         return {"kind": "meta", "intent": "affiliation", "scores": scores}
 

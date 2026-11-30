@@ -246,15 +246,27 @@ def _try_format_composite_enrolment(packed_rows: list[dict], *, english: bool) -
         return f"[E{used.index(row) + 1}]"
 
     if doc_rows:
+        # Order method rows cleanly by table row number (TT: 1, 2, 3, 4).
+        def _tt_order(r: dict) -> int:
+            tt = _parse_pipe_fields(r.get("content", "")).get("tt", "")
+            m = re.search(r"\d+", tt)
+            return int(m.group(0)) if m else 99
+
         items_text = []
-        for row in doc_rows:
+        for row in sorted(doc_rows, key=_tt_order):
             ref = add_row(row)
-            cleaned = " ".join(row.get("content", "").split())
-            items_text.append(f"- {cleaned} {ref}")
+            fields = _parse_pipe_fields(row.get("content", ""))
+            method_label = fields.get("phương thức trúng tuyển", "").strip()
+            proofs = fields.get("minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến", "").strip()
+            if method_label and proofs:
+                items_text.append(f"- **{method_label}:** {proofs} {ref}")
+            else:
+                cleaned = " ".join(row.get("content", "").split())
+                items_text.append(f"- {cleaned} {ref}")
         intro = (
             "Verified 2026 VNU-UET sources currently publish the list of **online admissions proof documents** (required after admission per method):"
             if english else
-            "Trong kho nguồn UET năm 2026 hiện công bố cụ thể danh mục **minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến (nộp sau khi trúng tuyển)** tùy theo phương thức:"
+            "**Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến (nộp sau khi trúng tuyển)** theo từng phương thức năm 2026:"
         )
         sections.append(intro + "\n" + "\n".join(items_text))
         note = (
@@ -268,23 +280,27 @@ def _try_format_composite_enrolment(packed_rows: list[dict], *, english: bool) -
     if studenthub_row:
         ref = add_row(studenthub_row)
         if english:
-            where_lines.append(f"Online proof submission: {studenthub_row['content'].strip()} {ref}")
+            where_lines.append(f"- **Online proof submission:** {studenthub_row['content'].strip()} {ref}")
         else:
-            where_lines.append(f"Nơi và hạn nộp minh chứng: {studenthub_row['content'].strip()} {ref}")
+            where_lines.append(f"- **Nơi và hạn nộp minh chứng:** {studenthub_row['content'].strip()} {ref}")
     portal_row = next((r for r in app_rows if "địa chỉ đăng ký" in r.get("content", "").lower()), None)
     if portal_row:
         ref = add_row(portal_row)
         if english:
-            where_lines.append(f"Online admissions registration portal: {portal_row['content'].strip()} {ref}")
+            where_lines.append(f"- **Online admissions registration portal:** {portal_row['content'].strip()} {ref}")
         else:
-            where_lines.append(f"Cổng đăng ký xét tuyển trực tuyến: {portal_row['content'].strip()} {ref}")
+            where_lines.append(f"- **Cổng đăng ký xét tuyển trực tuyến:** {portal_row['content'].strip()} {ref}")
     if where_lines:
         sections.append("\n".join(where_lines))
 
     if contact_rows:
         c_row = contact_rows[0]
         ref = add_row(c_row)
-        sections.append(f"{c_row.get('content', '').strip().rstrip('.')} {ref}.")
+        c_fmt = _format_contact_row(c_row, english=english)
+        if c_fmt:
+            sections.append(re.sub(r"\s*\[1\]\.?$", f" {ref}", c_fmt))
+        else:
+            sections.append(f"{c_row.get('content', '').strip().rstrip('.')} {ref}.")
 
     if not sections:
         return None
@@ -627,12 +643,31 @@ def _format_contact_row(row: dict, *, english: bool) -> str | None:
     content = row.get("content", "").strip()
     if "Thông tin liên hệ:" not in content:
         return None
-    if english:
-        return (
-            "VNU-UET Admissions Office contact information: "
-            + content.replace("Thông tin liên hệ:", "").strip()
-            + " [1]."
+    body = content.replace("Thông tin liên hệ:", "").strip()
+    parts: list[str] = []
+    m_org = re.match(r"^(.*?)(?=\s*Địa chỉ:|$)", body)
+    org = m_org.group(1).strip() if m_org else body
+    if org:
+        header = (
+            f"**VNU-UET Admissions Office Contact:** {org}"
+            if english else
+            f"**Thông tin liên hệ tuyển sinh:** {org}"
         )
+    else:
+        header = "**VNU-UET Admissions Office Contact**" if english else "**Thông tin liên hệ tuyển sinh UET**"
+    for label_vi, label_en, key_re in (
+        ("Địa chỉ", "Address", r"Địa chỉ:\s*(.*?)(?=\s*(?:Điện thoại:|E-?mail:|Website:|$))"),
+        ("Điện thoại", "Phone", r"Điện thoại:\s*(.*?)(?=\s*(?:E-?mail:|Website:|$))"),
+        ("E-mail", "Email", r"E-?mail:\s*(.*?)(?=\s*(?:Website:|$))"),
+        ("Website", "Website", r"Website:\s*(.*?)$"),
+    ):
+        m = re.search(key_re, body)
+        if m and m.group(1).strip():
+            parts.append(f"- **{label_en if english else label_vi}:** {m.group(1).strip()}")
+    if parts:
+        return f"{header}\n" + "\n".join(parts) + " [1]"
+    if english:
+        return f"VNU-UET Admissions Office contact information: {body} [1]."
     return content.rstrip(".") + " [1]."
 
 
