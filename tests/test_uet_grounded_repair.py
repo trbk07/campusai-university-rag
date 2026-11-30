@@ -83,3 +83,15 @@ def test_actual_client_charges_both_attempts_and_preserves_quota_after_reopen(tm
         never_wire.assert_not_called()
     finally:
         llm.close()
+
+
+def test_abstention_with_requested_code_is_accepted_without_citations():
+    abstention = {
+        "status": "insufficient_evidence",
+        "answer_vi": "Nguồn hiện có năm 2026 không có thông tin cho mã này.",
+        "cited_evidence_ids": [],
+        "missing_scope_note": "mã này",
+    }
+    client = Client([abstention])
+    assert _generate_grounded(client, "original evidence", RECORDS, {"CN1"}, "programmes") == abstention
+    assert len(client.prompts) == 1

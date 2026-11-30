@@ -180,9 +180,18 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
     folded_answer = _fold(answer)
     if any(pattern in folded_answer for pattern in _INJECTION):
         raise LLMResponseError("UET answer contains prompt injection text")
+    if status != "answered":
+        if re.search(r"https?://|www\.", answer, re.I) or _number_pairs(answer):
+            raise LLMResponseError("Abstaining UET response contains unverified answer")
+        if _NUMBER.search(_CODE.sub("", re.sub(r"\b20\d{2}\b", "", answer))):
+            raise LLMResponseError("Abstaining UET response contains unverified number")
+        if _NUMBER.search(_CODE.sub("", re.sub(r"\b20\d{2}\b", "", note))):
+            raise LLMResponseError("UET scope note contains an unverified fact")
+        return True
     if _is_critical(note):
         raise LLMResponseError("UET scope note contains an unverified fact")
 
+    clauses_by_evidence: dict[str, list[str]] = {}
     for clause in split_clauses(answer):
         clause_markers = [f"E{value}" for value in _MARKER.findall(clause)]
         if _is_critical(clause) and not clause_markers:
@@ -203,7 +212,6 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
                 raise LLMResponseError("Unknown UET evidence marker")
             source = record.get("content", "")
             source_folded = _fold(source)
-            clause_folded = _fold(_CODE.sub("", clause))
             for code in _CODE.findall(clause):
                 if code.casefold() not in source.casefold() and code.casefold() not in source_folded:
                     raise LLMResponseError("UET programme code is not in cited evidence")
@@ -219,5 +227,7 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
                 raise LLMResponseError("UET numeric value is not in cited evidence")
             _year_check(clause, record)
             _same_row_metric_check(clause, record)
-            _negation_check(clause, record)
+            clauses_by_evidence.setdefault(evidence_id, []).append(clause)
+    for evidence_id, cited_clauses in clauses_by_evidence.items():
+        _negation_check(" ".join(cited_clauses), packed_evidence[evidence_id])
     return True

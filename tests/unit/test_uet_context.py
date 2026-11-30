@@ -161,3 +161,10 @@ def test_entry_threshold_contrastive_cutoff_and_method_conversion_keeps_threshol
         "CN12 UET năm 2026 có ngưỡng đầu vào mấy điểm? Quy đổi giữa phương thức và ưu tiên gồm chưa; có phải điểm trúng tuyển không?"
     )
     assert (year, topic, clarify) == (2026, "entry_threshold", False)
+
+
+def test_thoi_diem_do_with_explicit_code_and_year_does_not_clarify():
+    _, year, topic, clarify = resolve_uet_question(
+        "Điểm chuẩn THPT CN9 năm 2022 tại thời điểm đó là bao nhiêu?"
+    )
+    assert (year, topic, clarify) == (2022, "cutoff", False)
