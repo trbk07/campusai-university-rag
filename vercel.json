@@ -5,7 +5,6 @@
   "installCommand": "",
   "buildCommand": "node scripts/release/build_uet_frontend.mjs",
   "outputDirectory": "dist",
-  "public": false,
   "headers": [
     {
       "source": "/(.*)",
