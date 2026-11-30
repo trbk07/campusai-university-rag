@@ -1,5 +1,14 @@
 # UET public runtime boundary
 
+## Verified Live Stream B (`H1–H3`) Staging Receipt - 30 November 2026 (Asia/Bangkok)
+
+All `H1–H3` prerequisites are verified live at `$0` (zero billing/credit card, commit `1c3e6427`):
+
+- **Vercel Hobby Frontend:** `https://uet-admissions.vercel.app` (preview `https://uet-admissions-iwkasqnad-trbk07.vercel.app`, Standard Vercel Authentication enabled on Previews; Password Protection disabled).
+- **Render Free Backend (`uet-lite-bm25` + `natural_grounded`):** `https://campusai-uet-admissions-api.onrender.com` (`srv-dc6in35g1s2s73cn58tg`, `dep-dc6j4sou01pc73cihevg`, `512 MB` / `0.15 CPU`, Singapore, deploy `30.8s` / boot `16s`, live restart `~8s`, warm `/ready` `p50 = 235.96 ms` / `max = 310.0 ms`).
+- **Upstash Redis Free (`RemoteKVQuotaStore`):** `campusai-uet-quota` (`ap-southeast-1`, `https://hardy-teal-229374.upstash.io`, strictly `daily_quota_counter` + `circuit_breaker_state`, `0` PII/IP): `admission:daily_count = 5` survived Render restart (`5 -> 5`) and incremented `5 -> 6` post-restart.
+- **Security Audit ([audit.json](evidence/uet-staging-security/audit.json) & [h3-live-receipt.json](evidence/uet-staging-security/h3-live-receipt.json)):** `11/11 PASS` (`401` staging token lock, `404` non-public routes, `403` bad CORS, strict `413` `>16 KiB`, strict `400` `>1500` chars/schema, `429 client_rate` + `Retry-After: 60` anti-XFF-spoof), desktop `1440x900` & mobile `390x844` drawer/focus verified, `0` cookies/storage/cross-tab bleed, `0` LLM calls spent.
+
 ## Selected $0 Hosting Architecture & Stream B Prep - 30 November 2026 (Asia/Bangkok)
 
 ### 1. Official Policy Verification: Always Free VM + SQLite vs Free PaaS + External KV

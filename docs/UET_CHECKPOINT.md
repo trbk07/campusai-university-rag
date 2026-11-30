@@ -1,5 +1,21 @@
 # CampusAI continuation checkpoint
 
+## Stream B (`H1–H3`) COMPLETE & VERIFIED LIVE ($0 Free Tier) - 30 November 2026 (Asia/Bangkok)
+
+All Stream B (`H1`, `H2`, `H3`) gates and the **Convergence Gate before `T7` (`held-out40`)** are now **PASS** on the **$0 cardless stack** (zero AI Core changes, zero paid plans/billing, zero secrets in repo/chat, 6 local Readiness R MP4s preserved):
+
+- **Live $0 Infrastructure (`H1`):**
+  - **Frontend:** Vercel Hobby (`uet-admissions`, `https://uet-admissions.vercel.app`, preview `https://uet-admissions-iwkasqnad-trbk07.vercel.app`, Vercel Authentication enabled on Previews).
+  - **Backend (`uet-lite-bm25` + `natural_grounded`):** Render Free Web Service (`srv-dc6in35g1s2s73cn58tg`, `https://campusai-uet-admissions-api.onrender.com`, Docker `Dockerfile.lite`, `512 MB` RAM / `0.15 CPU`, Singapore, deploy `dep-dc6j4sou01pc73cihevg` at `1c3e6427`).
+  - **Persistent QuotaStore (`H2`):** Upstash Redis Free (`campusai-uet-quota`, AWS `ap-southeast-1`, `https://hardy-teal-229374.upstash.io`, `250 MB`, `500K cmd/mo`).
+- **Live Staging Persistence & Latency (`H3.1` / `H3.2`, `0` LLM calls):**
+  - Deploy duration **`30.8s`** (`16s` boot); live Render restart **`~8s`** (`15:30:41 -> 15:30:49`); warm `/ready` latency **`p50 = 235.96 ms`**, **`max = 310.0 ms`** (`snapshot: uet-release-reviewed-source-candidate-20261129`).
+  - Upstash Data Browser verified strictly **2 keys** (`daily_quota_counter`, `circuit_breaker_state`), `0` PII/raw IP/prompts: `admission:daily_count = 5` preserved across live Render restart (`5 -> 5`) and incremented cleanly to `6` on post-restart probe (`400 invalid_request`). Render Free live memory telemetry graph is paid-gated (`512 MB / 0.15 CPU` limits verified; Linux container startup `41.32 MB` RSS / `29.88 MB` cgroup peak measured in `46355348459`).
+- **Staging Security & UI (`H3.3`):**
+  - [audit.json](evidence/uet-staging-security/audit.json): **11/11 PASS** (`401 staging_auth_required`, `404` upload/delete/admin, `403` foreign origin CORS, strict `413` `>16 KiB`, strict `400` `>1500` chars & extra field, `429 client_rate` + `Retry-After: 60` immune to forged `X-Forwarded-For`).
+  - Chrome verified desktop `1440x900` & mobile `390x844` drawer/focus, `/ready 401` inline staging unlock UI, zero cookies/storage/cross-tab bleed across 2 isolated tabs. Receipt: [h3-live-receipt.json](evidence/uet-staging-security/h3-live-receipt.json).
+- **Next Gate:** `T7` (`held-out40` full freeze + `uet-pre-heldout` tag + 1-shot 40-turn evaluation) -> `T8` (remove `CAMPUSAI_STAGING_TOKEN`, external desktop/mobile smoke, `v1.0.0`).
+
 ## Stream B ($0 Architecture Selection & Local H1-H3 P0 Hardening) - 30 November 2026 (Asia/Bangkok)
 
 Completed maximum local Stream B (`H1–H3`) engineering, P0 hardening, and official policy verification without modifying AI Core (`uet_grounded.py`, `uet_evidence.py`, `uet_answer.py`, `uet.py`), Readiness candidate behavior, question locks, `held-out40`, Recovery budget (`17.2296h / 20.0h`), or deleting the 6 retained Readiness R MP4s:

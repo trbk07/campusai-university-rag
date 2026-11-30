@@ -1,0 +1,100 @@
+{
+  "kind": "uet_staging_security_audit",
+  "recorded_utc": "2026-11-30T08:28:45.301689+00:00",
+  "target": "https://campusai-uet-admissions-api.onrender.com",
+  "origin": "https://uet-admissions.vercel.app",
+  "probes_all_pre_inference": true,
+  "provider_calls_verification": "blackbox_pre_inference_only",
+  "provider_calls_observed": null,
+  "pass": true,
+  "checks": [
+    {
+      "name": "staging_unauthenticated_blocked",
+      "pass": true,
+      "status": 401,
+      "error_code": "staging_auth_required",
+      "detail": "Expected 401 staging_auth_required without X-Staging-Token",
+      "leaked_markers": []
+    },
+    {
+      "name": "staging_wrong_token_blocked",
+      "pass": true,
+      "status": 401,
+      "error_code": "staging_auth_required",
+      "detail": "Expected 401 staging_auth_required with wrong X-Staging-Token",
+      "leaked_markers": []
+    },
+    {
+      "name": "ready_with_allowed_origin",
+      "pass": true,
+      "status": 200,
+      "error_code": null,
+      "detail": "Expected 200 and exact ACAO header",
+      "leaked_markers": []
+    },
+    {
+      "name": "upload_blocked",
+      "pass": true,
+      "status": 404,
+      "error_code": "not_found",
+      "detail": "Expected 403/404/405 for non-public route",
+      "leaked_markers": []
+    },
+    {
+      "name": "delete_blocked",
+      "pass": true,
+      "status": 404,
+      "error_code": "not_found",
+      "detail": "Expected 403/404/405 for non-public route",
+      "leaked_markers": []
+    },
+    {
+      "name": "admin_blocked",
+      "pass": true,
+      "status": 404,
+      "error_code": "not_found",
+      "detail": "Expected 403/404/405 for non-public route",
+      "leaked_markers": []
+    },
+    {
+      "name": "foreign_origin_preflight_rejected",
+      "pass": true,
+      "status": 403,
+      "error_code": "cross_origin_denied",
+      "detail": "Expected 403 and no ACAO on foreign origin",
+      "leaked_markers": []
+    },
+    {
+      "name": "oversized_payload_413",
+      "pass": true,
+      "status": 413,
+      "error_code": null,
+      "detail": "Expected strict 413 for >16KiB body",
+      "leaked_markers": []
+    },
+    {
+      "name": "overlong_question_rejected",
+      "pass": true,
+      "status": 400,
+      "error_code": "invalid_request",
+      "detail": "Expected strict 400/422 for >1500 chars",
+      "leaked_markers": []
+    },
+    {
+      "name": "invalid_schema_rejected",
+      "pass": true,
+      "status": 400,
+      "error_code": "invalid_request",
+      "detail": "Expected strict 400/422 for unknown schema key",
+      "leaked_markers": []
+    },
+    {
+      "name": "rate_limit_and_xff_anti_spoof",
+      "pass": true,
+      "status": 429,
+      "error_code": "client_rate",
+      "detail": "statuses=[400, 400, 400, 429], retry_after=60",
+      "leaked_markers": []
+    }
+  ]
+}

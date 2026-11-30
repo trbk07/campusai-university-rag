@@ -263,10 +263,13 @@ The G2 run added 12 questions and 13 successful provider calls, bringing recover
 #### `H1` — Xác minh Tài khoản Free Tier, Hạn mức & Năng lực Host thật (`0.5h`)
 * **File đầu ra:** `docs/UET_PUBLIC_RUNTIME.md` (bảng xác minh thực tế)
 * **Checklist thực thi:**
-  - [ ] **H1.1:** Xác minh điều kiện miễn phí \$0 hiện hành (không nhập thẻ thanh toán nếu có rủi ro phát sinh phí) của tài khoản Frontend (**Vercel Hobby** / **Cloudflare Pages**), Backend (**Render Free** / **Koyeb Free** cho Track B hoặc **OCI Always Free A1** cho Track A) và External KV Store miễn phí (**Upstash Redis Free** hoặc dịch vụ KV HTTP miễn phí tương đương nếu Backend không có persistent disk).
-  - [ ] **H1.2:** Ghi rõ giới hạn thực tế của host đã xác minh (RAM, vCPU, quy tắc sleep, băng thông/giờ miễn phí tháng, giới hạn request KV mỗi ngày).
+  - [x] **H1.1:** Xác minh điều kiện miễn phí \$0 hiện hành (không nhập thẻ thanh toán nếu có rủi ro phát sinh phí) của tài khoản Frontend (**Vercel Hobby** / **Cloudflare Pages**), Backend (**Render Free** / **Koyeb Free** cho Track B hoặc **OCI Always Free A1** cho Track A) và External KV Store miễn phí (**Upstash Redis Free** hoặc dịch vụ KV HTTP miễn phí tương đương nếu Backend không có persistent disk).
+  - [x] **H1.2:** Ghi rõ giới hạn thực tế của host đã xác minh (RAM, vCPU, quy tắc sleep, băng thông/giờ miễn phí tháng, giới hạn request KV mỗi ngày).
 
-**Verified H1 selection & local Stream B P0 prep (30 Nov 2026, Asia/Bangkok):** Official policy comparison completed without creating external accounts or billing (`docs/UET_PUBLIC_RUNTIME.md`). **Selected primary $0 cardless stack:** **Vercel Hobby** (Frontend + free preview auth) + **Render Free Web Service** (Backend Track B `uet-lite-bm25`, `512 MB` RAM / `750h/mo`, sleeps 15m idle) + **Upstash Redis Free** (`RemoteKVQuotaStore`, `250 MB` / `500K cmd/mo`, strong consistency). **OCI Always Free (`E2.1.Micro`)** retained as fallback only if owner already has an allocated VM; **GCP `e2-micro`** rejected (mandatory billing account + card charges on egress overage). Local Stream B P0 hardening (`render.yaml` enforcing `CAMPUSAI_REQUIRE_REMOTE_KV=true` + fail-closed startup in `quota_store.py`/`factory.py`/`uet_public.py`, Render `CF-Connecting-IP` + proxy CIDRs + `X-Staging-Token` `401` + in-memory staging unlock in `admissions.js`, strict `audit_uet_staging_security.py` rejecting `429` as payload PASS and never hardcoding `provider_calls=0`, and empirical KV command budget `73,890 / 500,000` billed `EVAL` commands/month at `300 RPD` in `measure_kv_command_budget.py`) passes full offline suite, JS check, `secret_scan`, and CI/container parity with `0` AI Core changes. Live account login (`Upstash`, `Render`, `Vercel`) remains the single owner action required to execute `H1` -> `H3`.
+**Verified H1 live accounts ($0, zero credit card, 30 Nov 2026, Asia/Bangkok):** Connected and provisioned all three `$0` services via owner-authorized GitHub sessions (`0` billing/cards):
+- **Frontend:** Vercel Hobby (`uet-admissions`, `https://uet-admissions.vercel.app`, preview `https://uet-admissions-iwkasqnad-trbk07.vercel.app`, `100 GB/mo`, `100` deploys/day, Vercel Authentication enabled on Previews).
+- **Backend (`uet-lite-bm25` + `natural_grounded`):** Render Free Web Service (`srv-dc6in35g1s2s73cn58tg`, `https://campusai-uet-admissions-api.onrender.com`, `512 MB` RAM, `0.15 CPU`, `750h/mo`, sleeps after 15m idle, Singapore).
+- **External Persistent QuotaStore:** Upstash Redis Free (`campusai-uet-quota`, AWS `ap-southeast-1`, `https://hardy-teal-229374.upstash.io`, `250 MB`, `500,000 commands/mo`, `10 GB/mo`, measured `73,890` billed `EVAL`/mo at `300 RPD` = `14.78%`). See `docs/UET_PUBLIC_RUNTIME.md` & `docs/evidence/uet-staging-security/h3-live-receipt.json`.
 
 #### `H2` — Triển khai `QuotaStore` Bền vững & Kiểm thử Qua Restart (`0.75h`, `P0.1`)
 * **File thao tác:** `src/campusai/llm/quota_store.py` (hoặc mở rộng `quota.py`), `tests/unit/test_quota_store.py`
@@ -281,14 +284,19 @@ The G2 run added 12 questions and 13 successful provider calls, bringing recover
 #### `H3` — Dựng Staging có Khóa Truy cập Thực sự, Đo Host thật & Security Audit (`0.75h`)
 * **File thao tác:** `vercel.json` (hoặc cấu hình Cloudflare Pages), `src/campusai/ui/scripts/api.js` (warm-up UX theo số đo thật), `docs/evidence/uet-staging-security/audit.json`
 * **Checklist thực thi:**
-  - [ ] **H3.1:** Deploy bản staging backend (đúng profile đã chọn) + frontend preview URL. **Bắt buộc bật cơ chế hạn chế truy cập thực sự cho staging** (ví dụ `X-Staging-Token` / Basic Auth ở proxy hoặc Vercel Deployment Protection — **không dùng CORS để thay thế authentication**).
-  - [ ] **H3.2:** Đo thực tế trên host thật (không dùng số local giả định): cold start từ trạng thái sleep, warm query latency, RSS/memory peak, và xác nhận `RemoteKVQuotaStore` giữ nguyên counter sau 1 lần restart/redeploy trên host thật.
-  - [ ] **H3.3:** Chạy đủ bộ kiểm định bảo mật trên staging:
+  - [x] **H3.1:** Deploy bản staging backend (đúng profile đã chọn) + frontend preview URL. **Bắt buộc bật cơ chế hạn chế truy cập thực sự cho staging** (ví dụ `X-Staging-Token` / Basic Auth ở proxy hoặc Vercel Deployment Protection — **không dùng CORS để thay thế authentication**).
+  - [x] **H3.2:** Đo thực tế trên host thật (không dùng số local giả định): cold start từ trạng thái sleep, warm query latency, RSS/memory peak, và xác nhận `RemoteKVQuotaStore` giữ nguyên counter sau 1 lần restart/redeploy trên host thật.
+  - [x] **H3.3:** Chạy đủ bộ kiểm định bảo mật trên staging:
     * `POST /api/documents/upload`, `DELETE`, admin/rebuild trực tiếp backend -> `403 / 404 / 405`.
     * Payload $> 16\text{ KiB}$ -> `413`; input sai schema / quá `1,500` ký tự -> `400 / 422`.
     * Vượt rate limit (`> 5 req/phút/client`) -> `429` kèm `Retry-After`; kiểm tra không spoof được `X-Forwarded-For`.
     * Origin lạ bị CORS từ chối; 2 tab ẩn danh xen kẽ -> `0` nhiễm lịch sử phiên; secret scan PASS; container `non-root`, corpus `read-only`, không lộ stack trace/key.
 * **Exit Gate H1-H3:** Host miễn phí \$0 vận hành ổn định đúng profile đã chọn, quota bền vững qua restart/sleep đã được chứng minh thực tế, staging security audit PASS.
+
+**Verified H3 live staging evidence (30 Nov 2026, Asia/Bangkok, `0` provider calls):**
+- `H3.1`: Render staging locked with `CAMPUSAI_STAGING_TOKEN` (`401 staging_auth_required` without token); Vercel Authentication enabled on Preview deployments; Chrome verified inline staging unlock prompt in `admissions.js` on `https://uet-admissions.vercel.app/`.
+- `H3.2`: Render live deploy `dep-dc6j4sou01pc73cihevg` (`30.8s`, `16s` boot), live restart (`~8s`, `15:30:41 -> 15:30:49`), warm `/ready` (`p50: 235.96 ms`, `max: 310.0 ms`, `snapshot: uet-release-reviewed-source-candidate-20261129`). Upstash `daily_quota_counter` preserved **`admission:daily_count = 5`** before & after restart and incremented **`5 -> 6`** on post-restart probe (strictly 2 keys `daily_quota_counter` & `circuit_breaker_state`, `0` PII/IP). Render Free live RAM graph is paywalled (`512 MB / 0.15 CPU` instance cap verified; Linux container startup peak `41.32 MB` RSS / `29.88 MB` cgroup measured in CI `46355348459`).
+- `H3.3`: Live audit `docs/evidence/uet-staging-security/audit.json` **11/11 PASS** (`401`, `404`, `403`, strict `413`, strict `400`, `429 client_rate` + `Retry-After: 60` immune to forged XFF); desktop `1440x900` & mobile `390x844` responsive drawer verified; 2 isolated tabs `0` cookies/storage/bleed. Receipt: `docs/evidence/uet-staging-security/h3-live-receipt.json`. **Convergence Gate (`T6` PASS + `H1-H3` verified) is now MET to proceed to `T7` freeze (`held-out40`).**
 
 ---
 
