@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-11-30T02:38:55.083262+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "local_policy": {
+    "input_tokens_per_minute": 250000,
+    "max_in_flight": 1,
+    "requests_per_day": 300,
+    "requests_per_minute": 15,
+    "total_tokens_per_day": null
+  },
+  "pacific_quota_day": "2026-11-29",
+  "reservations_today": 37,
+  "reservations_last_minute": 0,
+  "input_tokens_last_minute": 0,
+  "active_leases": 0,
+  "quota_sqlite_integrity": "ok",
+  "circuit_sqlite_integrity": "ok",
+  "active_circuit_cooldowns_or_probe_leases": 0,
+  "cohort_questions": 12,
+  "cohort_provider_calls": 13,
+  "provider_transport_errors": 0,
+  "transport_retries": 0,
+  "fallback": false,
+  "quota_or_circuit_reset": false,
+  "free_tier_independent_dashboard_verified": false,
+  "entitlement_basis": "Existing owner-reported Free Tier; no authenticated current dashboard view.",
+  "owner_entitlement_report_sha256": "722decfbff96f9b8f34b88e79c9fd223a3fbaf7a897be8aed10fd6bcedff3d0f"
+}

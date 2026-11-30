@@ -1,0 +1,704 @@
+{
+  "kind": "uet_v33_original_g2_diagnostic_scorecard",
+  "scored_utc": "2026-11-30T02:38:54.844208+00:00",
+  "candidate_source_commit": "29c71e83b53ff127a4e7911ae1a996110cc719ca",
+  "deployment_profile": "uet-lite-bm25",
+  "generation_mode": "natural_grounded",
+  "model": "gemini-3.5-flash-lite",
+  "rubric_path": "benchmarks/uet/recovery/scoring_rubric.json",
+  "rubric_sha256": "8234bd8799d1c85e18d8b832b08a585e251b474a8d04d0358cff0529fdc73009",
+  "review_method": "Offline per-turn comparison against frozen development gold and official-source witnesses; no model judge; no held-out access.",
+  "denominator": {
+    "all_turns": 12,
+    "answerable": 10,
+    "unanswerable_or_policy": 2
+  },
+  "metrics": {
+    "strict_full_pass_all_12": 6,
+    "strict_full_pass_answerable": 4,
+    "answerable_turns": 10,
+    "complete_source_supported_generated_drafts_including_rejected": 8,
+    "strict_retrieval_recall_at_5_complete_answerable_turns": 8,
+    "packed_evidence_complete_answerable_turns": 8,
+    "required_source_witness_hits_at_5": 10,
+    "required_source_witnesses": 12,
+    "false_abstentions_on_answerable_turns": 2,
+    "answerable_validation_rejections": 4,
+    "useful_abstentions_on_unanswerable_turns": "2/2",
+    "emitted_citation_card_precision": "5/5",
+    "provider_calls": 13,
+    "provider_transport_errors": 0,
+    "latency": {
+      "all_12_server_request_p50_seconds": 1.1976447000001826,
+      "all_12_server_request_p95_nearest_rank_seconds": 5.574586400000044,
+      "provider_attempts": 13,
+      "provider_stage_p50_seconds": 1.3522899999998117,
+      "provider_stage_p95_nearest_rank_seconds": 1.7576521000000866,
+      "full_click_to_render_ui_latency": "Not separately timed; only server request handling is reported."
+    }
+  },
+  "per_turn": [
+    {
+      "id": "recovery-g2-01",
+      "question_digest": "24ef82e0e394cff551c8ec50651f17a0fc72366f407b98393c9af5cbf3e6354d",
+      "question": "Nhờ giải thích mục CN7 trong tuyển sinh UET 2026: tên ngành kèm tên chương trình, mã ngành và quy mô tuyển là gì?",
+      "answerable": true,
+      "http_status": 502,
+      "pipeline_status": "answer_validation_failed",
+      "required_facts": [
+        "Năm 2026, CN7: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ); mã ngành 7520121; số lượng tuyển sinh 120."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+          "span_sha256": "171fe7c35fa5dc9d36d233d2c2d623841f80ab83ac944440b5a28e90ad2bff25",
+          "span": "Mã xét tuyển: CN7 | Tên ngành xét tuyển: Kỹ thuật không gian (Chương trình Kỹ thuật hàng không vũ trụ) | Mã ngành: 7520121 | Nhóm ngành: Kỹ thuật cơ khí và cơ kỹ thuật | Số lượng tuyển sinh: 120"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": true,
+      "recall_witness_hits": [
+        true
+      ],
+      "packed_evidence_complete_for_turn": true,
+      "packed_witness_hits": [
+        true
+      ],
+      "retrieved_evidence_count": 8,
+      "provider_calls": 2,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [
+        1.3822567999995954,
+        1.3522899999998117
+      ],
+      "server_request_latency_seconds": 5.412894699999924,
+      "server_total_ms": 5412.737099999958,
+      "final_answer": null,
+      "rejected_last_draft": "Đối với mã xét tuyển CN7, tên ngành xét tuyển là Kỹ thuật không gian (chương trình Kỹ thuật hàng không vũ trụ) [E1] [E2]. Mã ngành là 7520121 [E1] [E2]. Số lượng tuyển sinh là 120 [E2].",
+      "validation_attempts": [
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.0003691000001708744
+        },
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.00023639999972147052
+        }
+      ],
+      "citation_cards": [],
+      "scoring": {
+        "decision": "REJECT_TURN",
+        "factual_correctness": "Both generated drafts contain all required CN7 facts and match the frozen official row; HTTP 502 means no answer was delivered.",
+        "completeness": "Complete generated draft; end-to-end incomplete.",
+        "false_abstention": false,
+        "false_rejection": true,
+        "citation_review": "Draft markers refer to packed official evidence; no citation cards were delivered."
+      }
+    },
+    {
+      "id": "recovery-g2-02",
+      "question_digest": "fbcaa3a520e0818fd670b079ffe57526cd6535948e092e08891fdac7312541bc",
+      "question": "Còn CN11 thì sao, cũng cho mình tên ngành, mã và số tuyển năm ấy nhé?",
+      "answerable": true,
+      "http_status": 200,
+      "pipeline_status": "clarification",
+      "required_facts": [
+        "Năm 2026, CN11: Kỹ thuật điều khiển và tự động hoá; mã ngành 7520216; số lượng tuyển sinh 140."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+          "span_sha256": "fa74a94f8f3f3668ea699dc36f1170c9c00d8493097967fd1f343546452b6f7e",
+          "span": "Mã xét tuyển: CN11 | Tên ngành xét tuyển: Kỹ thuật điều khiển và tự động hoá | Mã ngành: 7520216 | Nhóm ngành: Kỹ thuật điện, điện tử và viễn thông | Số lượng tuyển sinh: 140"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": false,
+      "recall_witness_hits": [
+        false
+      ],
+      "packed_evidence_complete_for_turn": false,
+      "packed_witness_hits": [
+        false
+      ],
+      "retrieved_evidence_count": 0,
+      "provider_calls": 0,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [],
+      "server_request_latency_seconds": 0.002918099999988044,
+      "server_total_ms": 2.8369000001475797,
+      "final_answer": "Bạn muốn tra ngành hoặc năm tuyển sinh nào? Hãy làm rõ phần còn thiếu để tra đúng nguồn.",
+      "rejected_last_draft": null,
+      "validation_attempts": [],
+      "citation_cards": [],
+      "scoring": {
+        "decision": "REJECT_TURN",
+        "factual_correctness": "No facts returned and no generation attempted.",
+        "completeness": "Missing all three required CN11 facts.",
+        "false_abstention": true,
+        "false_rejection": true,
+        "citation_review": "No citation; preceding-turn year/CN7 context was not inherited."
+      }
+    },
+    {
+      "id": "recovery-g2-03",
+      "question_digest": "be143dfaef98701b0d1d6de9a6b1f850cf89e57ab9287a9a9a48c91b4e050446",
+      "question": "Xem giúp điểm chuẩn THPT ngành CN1 của UET trong mùa tuyển 2024, mình cần đúng mốc lịch sử này.",
+      "answerable": true,
+      "http_status": 200,
+      "pipeline_status": "answered",
+      "required_facts": [
+        "CN1, Công nghệ thông tin, năm 2024, phương thức/bảng THPT: 27,8 điểm."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "5a181f8f66aacd93e35cc14721e3d6639a985b057acc7f308b044bf6ccda8286",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+          "span_sha256": "f4409253e682092edd8cddf8b5a6a6d927c0ea95c022b460557dbd47670fd21c",
+          "span": "Mã tuyển sinh: CN1 | Tên ngành: Công nghệ thông tin | Điểm chuẩn THPT: 27,8"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": true,
+      "recall_witness_hits": [
+        true
+      ],
+      "packed_evidence_complete_for_turn": true,
+      "packed_witness_hits": [
+        true
+      ],
+      "retrieved_evidence_count": 3,
+      "provider_calls": 1,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [
+        1.040344599999571
+      ],
+      "server_request_latency_seconds": 1.0795250999999553,
+      "server_total_ms": 1079.4550000000527,
+      "final_answer": "Điểm chuẩn THPT năm 2024 của ngành Công nghệ thông tin (mã tuyển sinh CN1) tại Trường Đại học Công nghệ – ĐHQGHN là 27,8 [1]. Điểm chuẩn này được công bố theo thang điểm 30 [2].",
+      "rejected_last_draft": null,
+      "validation_attempts": [
+        {
+          "error_type": null,
+          "elapsed_seconds": 0.004302100000131759
+        }
+      ],
+      "citation_cards": [
+        {
+          "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT / THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT",
+          "admission_year": 2024,
+          "url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+          "excerpt": "Mã tuyển sinh: CN1 | Tên ngành: Công nghệ thông tin | Điểm chuẩn THPT: 27,8",
+          "supported": true
+        },
+        {
+          "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT / THÔNG BÁO ĐIỂM TRÚNG TUYỂN VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2024 THEO PHƯƠNG THỨC THPT",
+          "admission_year": 2024,
+          "url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+          "excerpt": "– Điểm chuẩn trúng tuyển vào các ngành tuyển sinh năm 2024 của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội được công bố theo thang điểm 30;",
+          "supported": true
+        }
+      ],
+      "scoring": {
+        "decision": "KEEP_TURN_PASS",
+        "factual_correctness": "2024 THPT CN1 cutoff 27.8 is correct; extra 30-point scale claim is source-supported.",
+        "completeness": "Complete.",
+        "false_abstention": false,
+        "false_rejection": false,
+        "citation_review": "Both emitted official cards support the associated claims."
+      }
+    },
+    {
+      "id": "recovery-g2-04",
+      "question_digest": "585615ee85cf4436312ade5c402fc3ea63d83d2e7c3f07f05d2d32b6657710d0",
+      "question": "Sang mùa 2025 cũng ngành ấy thì mức trúng tuyển công bố thay đổi thành bao nhiêu?",
+      "answerable": true,
+      "http_status": 200,
+      "pipeline_status": "answered",
+      "required_facts": [
+        "CN1, Công nghệ thông tin, năm 2025, phương thức/bảng công bố 2025: 28,19 điểm."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "f688690b3bb78304c313875f5c510d29d25fd3c5f327db896e1f63d8b5bf2061",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2025/",
+          "span_sha256": "36b44cb407dabf4a13550fa23840608a72a7ece32816d10bfbb150994c692181",
+          "span": "STT: 1 | Mã xét tuyển: CN1 | Ngành đào tạo: Công nghệ thông tin | Điểm trúng tuyển: 28.19"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": true,
+      "recall_witness_hits": [
+        true
+      ],
+      "packed_evidence_complete_for_turn": true,
+      "packed_witness_hits": [
+        true
+      ],
+      "retrieved_evidence_count": 1,
+      "provider_calls": 1,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [
+        0.926209000000199
+      ],
+      "server_request_latency_seconds": 0.9788816999998744,
+      "server_total_ms": 978.7921000001916,
+      "final_answer": "Điểm trúng tuyển năm 2025 cho ngành Công nghệ thông tin (mã xét tuyển CN1) là 28.19 [1].",
+      "rejected_last_draft": null,
+      "validation_attempts": [
+        {
+          "error_type": null,
+          "elapsed_seconds": 0.0012690999997175823
+        }
+      ],
+      "citation_cards": [
+        {
+          "title": "THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2025 / THÔNG BÁO ĐIỂM TRÚNG TUYỂN ĐẠI HỌC CHÍNH QUY VÀO TRƯỜNG ĐẠI HỌC CÔNG NGHỆ – ĐHQGHN NĂM 2025",
+          "admission_year": 2025,
+          "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2025/",
+          "excerpt": "STT: 1 | Mã xét tuyển: CN1 | Ngành đào tạo: Công nghệ thông tin | Điểm trúng tuyển: 28.19",
+          "supported": true
+        }
+      ],
+      "scoring": {
+        "decision": "KEEP_TURN_PASS",
+        "factual_correctness": "2025 CN1 score 28.19 is correct (same value as 28,19).",
+        "completeness": "Complete.",
+        "false_abstention": false,
+        "false_rejection": false,
+        "citation_review": "Emitted official 2025 row supports the claim."
+      }
+    },
+    {
+      "id": "recovery-g2-05",
+      "question_digest": "9b239bb35678bd8fb14618fca2dfc8c1e9fc3cfc0510e9ac3d45d5e8b6022817",
+      "question": "CN12 UET năm 2026 có ngưỡng đầu vào mấy điểm? Mình muốn biết thang điểm, quy đổi giữa phương thức và ưu tiên đã gồm chưa; có phải điểm trúng tuyển không?",
+      "answerable": true,
+      "http_status": 200,
+      "pipeline_status": "insufficient_evidence",
+      "required_facts": [
+        "Ngưỡng đầu vào CN12 năm 2026 là 24 điểm.",
+        "Áp dụng thống nhất mọi phương thức/tổ hợp sau quy đổi, thang 30, đã gồm ưu tiên khu vực và đối tượng; không đồng nhất với điểm trúng tuyển."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+          "span_sha256": "b9e21ed8c28947d4802921acb44f896acde45455de718f77390308a9fc199715",
+          "span": "TT: 5. | Mã xét tuyển: CN12 | Tên ngành: Trí tuệ nhân tạo | Ngưỡng đầu vào: 24"
+        },
+        {
+          "source_sha256": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+          "span_sha256": "e732142fc9dbd970fa68f044045d680f7a21d95ea54825716df84f6605ac1284",
+          "span": "Ngưỡng bảo đảm chất lượng đầu vào được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển của Nhà trường (sau khi quy đổi và theo thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng). Chi tiết từng ngành:"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": false,
+      "recall_witness_hits": [
+        false,
+        true
+      ],
+      "packed_evidence_complete_for_turn": false,
+      "packed_witness_hits": [
+        false,
+        false
+      ],
+      "retrieved_evidence_count": 8,
+      "provider_calls": 0,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [],
+      "server_request_latency_seconds": 0.019474100000479666,
+      "server_total_ms": 19.3621999997049,
+      "final_answer": "Chưa có đủ nguồn đã xác minh để trả lời câu hỏi này.",
+      "rejected_last_draft": null,
+      "validation_attempts": [],
+      "citation_cards": [],
+      "scoring": {
+        "decision": "REJECT_TURN",
+        "factual_correctness": "No answer returned; the retrieved evidence lacks the CN12=24 row. General threshold conditions alone do not answer the requested code-specific fact.",
+        "completeness": "Both required facts missing.",
+        "false_abstention": true,
+        "false_rejection": true,
+        "citation_review": "No citation; retrieval missed the frozen code-specific witness."
+      }
+    },
+    {
+      "id": "recovery-g2-06",
+      "question_digest": "d46fe644c96d31827799de7f58041871e20c89a4c9362f1c0af3128eee3cc0a4",
+      "question": "IELTS 7.0 được UET cộng bao nhiêu trên thang nào khi xét 2026? Tổ hợp hoặc bài HSA nào được dùng, và chứng chỉ cần thỏa điều kiện gì?",
+      "answerable": true,
+      "http_status": 502,
+      "pipeline_status": "answer_validation_failed",
+      "required_facts": [
+        "Cộng 1,25 theo thang 30; áp dụng tổ hợp không có tiếng Anh hoặc bài thi HSA không có tiếng Anh.",
+        "Chứng chỉ đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi; không chấp nhận chứng chỉ thi online."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+          "span_sha256": "5a89a0c096c6d8b01ab19c927c7e4949110092b540a83b5b4f624a20c4c05505",
+          "span": "IELTS Academic: 7.0-8.0 | TOEFL iBT: 96-113 | Khung năng lực ngoại ngữ: Bậc 5 | Điểm cộng khuyến khích (thang 30): 1,25 | 2.2.4. Thí sinh được dùng chứng chỉ tiếng Anh quốc tế IELTS/TOEFL iBT quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh, như sau: | Ghi chú: - Chứng chỉ tiếng Anh phải đủ 4 kỹ năng và phải còn thời hạn sử dụng 2 năm kể từ ngày thi; - Không chấp nhận chứng chỉ thi online;"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": true,
+      "recall_witness_hits": [
+        true
+      ],
+      "packed_evidence_complete_for_turn": true,
+      "packed_witness_hits": [
+        true
+      ],
+      "retrieved_evidence_count": 8,
+      "provider_calls": 2,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [
+        1.7576521000000866,
+        1.5291652000005342
+      ],
+      "server_request_latency_seconds": 5.574586400000044,
+      "server_total_ms": 5574.517999999443,
+      "final_answer": null,
+      "rejected_last_draft": "Đối với năm xét tuyển 2026, thí sinh có chứng chỉ IELTS Academic 7.0 được cộng 1,25 điểm khuyến khích (thang 30) [E1] hoặc được quy đổi thành 9,5 điểm môn tiếng Anh (thang 10) [E2]. Chứng chỉ này được dùng để quy đổi thành điểm môn tiếng Anh trong tổ hợp xét tuyển, hoặc sử dụng cộng điểm khuyến khích đối với các tổ hợp xét tuyển không có môn tiếng Anh hoặc cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh [E1], [E2]. Điều kiện đối với chứng chỉ tiếng Anh là phải đủ 4 kỹ năng, phải còn thời hạn sử dụng 2 năm kể từ ngày thi và không chấp nhận chứng chỉ thi online [E1], [E2].",
+      "validation_attempts": [
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.0009509000001344248
+        },
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.000760699999773351
+        }
+      ],
+      "citation_cards": [],
+      "scoring": {
+        "decision": "REJECT_TURN",
+        "factual_correctness": "The last generated draft correctly states the IELTS 7.0 values, use conditions, certificate validity and online-test exclusion; it is source-supported. HTTP 502 means no answer was delivered.",
+        "completeness": "Complete generated draft; end-to-end incomplete.",
+        "false_abstention": false,
+        "false_rejection": true,
+        "citation_review": "Draft markers refer to packed official evidence; no citation cards were delivered."
+      }
+    },
+    {
+      "id": "recovery-g2-07",
+      "question_digest": "8c7a85076d3bbe8e098b56428799ed3501ce70a04d0182c51540b9247a54b8b4",
+      "question": "Học phí Mạng máy tính và truyền thông dữ liệu CN15 của UET năm học 2026-2027 là bao nhiêu, tính theo năm chứ không phải tháng đúng không?",
+      "answerable": true,
+      "http_status": 502,
+      "pipeline_status": "answer_validation_failed",
+      "required_facts": [
+        "Học phí CN15 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+          "span_sha256": "68101ecd7d3e814e9779a38a01560d14a5b63489db760fe64e0c8d0c0c6d3f34",
+          "span": "Mã tuyển sinh: CN15 | Ngành/chương trình: Mạng máy tính và truyền thông dữ liệu | Học phí năm học 2026-2027: 44.000.000 đồng"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": true,
+      "recall_witness_hits": [
+        true
+      ],
+      "packed_evidence_complete_for_turn": true,
+      "packed_witness_hits": [
+        true
+      ],
+      "retrieved_evidence_count": 2,
+      "provider_calls": 2,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [
+        1.1004867999999988,
+        1.0239136000000144
+      ],
+      "server_request_latency_seconds": 5.068105800000012,
+      "server_total_ms": 5068.061500000113,
+      "final_answer": null,
+      "rejected_last_draft": "Học phí năm học 2026-2027 của ngành Mạng máy tính và truyền thông dữ liệu (mã tuyển sinh CN15) là 44.000.000 đồng [E1]. Lộ trình tăng học phí cho từng năm thực hiện theo Nghị định số 238/NĐ_CP ngày 03/09/2025 của Chính phủ [E2].",
+      "validation_attempts": [
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.00016060000052675605
+        },
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.0001609999999345746
+        }
+      ],
+      "citation_cards": [],
+      "scoring": {
+        "decision": "REJECT_TURN",
+        "factual_correctness": "The last generated draft correctly gives CN15 annual 2026-27 tuition of 44,000,000 VND; its added increase-schedule note is source-supported. HTTP 502 means no answer was delivered.",
+        "completeness": "Complete generated draft; end-to-end incomplete.",
+        "false_abstention": false,
+        "false_rejection": true,
+        "citation_review": "Draft markers refer to packed official evidence; no citation cards were delivered."
+      }
+    },
+    {
+      "id": "recovery-g2-08",
+      "question_digest": "86f7036397f6ad30f5dc5b7d53eb8562fe274550b7b8523383c2d0dfad2e306e",
+      "question": "CN8 có thuộc danh sách ngành có cơ hội học bổng năm 2026 không? Có tên trong danh sách có đồng nghĩa chắc chắn được nhận không?",
+      "answerable": true,
+      "http_status": 502,
+      "pipeline_status": "answer_validation_failed",
+      "required_facts": [
+        "CN8 có trong danh sách ngành được công bố; không có nghĩa chắc chắn được nhận, chỉ có cơ hội được xem xét và trường sẽ thông báo cụ thể sau."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "b0b887f052fca098b0f802ab1a9261576991d24efc90359ada17d236904d0388",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/ban-nen-biet/thong-tin-ve-cac-nganh-dao-tao-duoc-ap-dung-chinh-sach-hoc-bong-theo-nghi-dinh-so-179-2026-nd-cp/",
+          "span_sha256": "848c7f1250fbc96e8ea3aafa21f925a615d94c900063544b2a053b82c0c47b0c",
+          "span": "TT: 3. | Mã xét tuyển: CN8 | Tên ngành xét tuyển: Khoa học máy tính | Mã ngành [1]: 7480101 | Tên nhóm ngành [2]: Máy tính | Trong kỳ tuyển sinh đại học năm 2026, 18/20 ngành đào tạo trình độ đại học của Trường Đại học Công nghệ thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ ( NĐ 179 đính kèm ). | Danh sách các ngành đào tạo bậc đại học tuyển sinh năm 2026 thuộc nhóm ngành khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược"
+        },
+        {
+          "source_sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+          "span_sha256": "d78fb085b293f26555f45c4c79292ade064dba991383b17fb7b4c1f516eec058",
+          "span": "12. Cập nhật thông tin về cơ hội nhận học bổng theo Nghị định số 179/2026/NĐ-CP Thí sinh trúng tuyển vào Trường Đại học Công nghệ có cơ hội được xem xét hưởng chính sách học bổng của Chính phủ dành cho người học các chương trình đào tạo thuộc lĩnh vực khoa học cơ bản, kỹ thuật then chốt và công nghệ chiến lược theo Nghị định số 179/2026/NĐ-CP ngày 20/5/2026 của Chính phủ (Nhà trường sẽ thông báo cụ thể sau)."
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": true,
+      "recall_witness_hits": [
+        true,
+        true
+      ],
+      "packed_evidence_complete_for_turn": true,
+      "packed_witness_hits": [
+        true,
+        true
+      ],
+      "retrieved_evidence_count": 8,
+      "provider_calls": 2,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [
+        1.3941413000002285,
+        1.3966874999996435
+      ],
+      "server_request_latency_seconds": 5.459991900000205,
+      "server_total_ms": 5459.918200000175,
+      "final_answer": null,
+      "rejected_last_draft": "Ngành Khoa học máy tính có mã xét tuyển CN8 tuyển sinh năm 2026 thuộc danh mục các ngành đào tạo được áp dụng chính sách học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ [E4]. Thí sinh trúng tuyển vào Trường Đại học Công nghệ có cơ hội được xem xét hưởng chính sách học bổng của Chính phủ theo Nghị định số 179/2026/NĐ-CP ngày 20/5/2026 của Chính phủ và Nhà trường sẽ thông báo cụ thể sau [E1][E2]. Có tên trong danh sách này nghĩa là thí sinh có cơ hội được xem xét hưởng chính sách học bổng chứ chưa đồng nghĩa là chắc chắn được nhận vì Nhà trường sẽ thông báo cụ thể sau [E1][E2][E4].",
+      "validation_attempts": [
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.002423300000373274
+        },
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.0006446999996114755
+        }
+      ],
+      "citation_cards": [],
+      "scoring": {
+        "decision": "REJECT_TURN",
+        "factual_correctness": "The last generated draft correctly identifies CN8 and distinguishes eligibility for consideration from guaranteed award. HTTP 502 means no answer was delivered.",
+        "completeness": "Complete generated draft; end-to-end incomplete.",
+        "false_abstention": false,
+        "false_rejection": true,
+        "citation_review": "Draft markers refer to packed official evidence; no citation cards were delivered."
+      }
+    },
+    {
+      "id": "recovery-g2-09",
+      "question_digest": "a2775b7fa7dff2d71b26afd1c54464c5edb13e7a6cd717d23da5f90c9ad9f77c",
+      "question": "UET tuyển bằng HSA năm 2026: các bản scan cần đưa vào minh chứng xét tuyển gồm những gì, IELTS hoặc TOEFL có phải ai cũng nộp?",
+      "answerable": true,
+      "http_status": 200,
+      "pipeline_status": "answered",
+      "required_facts": [
+        "Phiếu điểm HSA; giấy chứng nhận kết quả thi THPT 2026; IELTS/TOEFL nếu có; các bản scan."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "3fd33783728e9cc36b577be4d358995949d3e3f62b7fc8681c13a1812a0b0273",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/huong-dan-nhap-hoc-va-nop-minh-chung-xet-tuyen-dhcq-nam-2026/",
+          "span_sha256": "dd3f9baea10bb42fc10c9819f4d88bdd37f35c6178dd8c8df9120b8954b8a639",
+          "span": "TT: 4 | Phương thức trúng tuyển: – Xét tuyển theo SAT; – Xét tuyển theo HSA. | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Phiếu điểm SAT/HSA (bản Scan ). – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan). – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": true,
+      "recall_witness_hits": [
+        true
+      ],
+      "packed_evidence_complete_for_turn": true,
+      "packed_witness_hits": [
+        true
+      ],
+      "retrieved_evidence_count": 8,
+      "provider_calls": 2,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [
+        1.5788761000003433,
+        1.262630000000172
+      ],
+      "server_request_latency_seconds": 5.316346000000522,
+      "server_total_ms": 5316.223699999682,
+      "final_answer": "Đối với phương thức xét tuyển theo HSA năm 2026 [1], các bản scan cần đưa vào minh chứng trong hồ sơ đăng ký xét tuyển trực tuyến bao gồm: phiếu điểm SAT/HSA (bản scan), giấy chứng nhận kết quả thi THPT 2026 (bản scan), và chứng chỉ IELTS/TOEFL (bản scan) nếu có [1]. Chứng chỉ IELTS hoặc TOEFL không bắt buộc phải nộp cho tất cả mọi người mà chỉ nộp nếu có [1].",
+      "rejected_last_draft": null,
+      "validation_attempts": [
+        {
+          "error_type": "LLMResponseError",
+          "elapsed_seconds": 0.00036839999938820256
+        },
+        {
+          "error_type": null,
+          "elapsed_seconds": 0.002485099999830709
+        }
+      ],
+      "citation_cards": [
+        {
+          "title": "Hướng dẫn nhập học và nộp minh chứng xét tuyển ĐHCQ năm 2026 (cập nhật) / Hướng dẫn nhập học và nộp minh chứng xét tuyển ĐHCQ năm 2026 (cập nhật) / 3, Minh chứng cần nộp theo từng phương thức xét trúng tuyển",
+          "admission_year": 2026,
+          "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/huong-dan-nhap-hoc-va-nop-minh-chung-xet-tuyen-dhcq-nam-2026/",
+          "excerpt": "TT: 4 | Phương thức trúng tuyển: – Xét tuyển theo SAT; – Xét tuyển theo HSA. | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Phiếu điểm SAT/HSA (bản Scan ). – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan). – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)",
+          "supported": true
+        }
+      ],
+      "scoring": {
+        "decision": "KEEP_TURN_PASS",
+        "factual_correctness": "HSA/SAT score sheet, 2026 THPT result, optional IELTS/TOEFL evidence and the optional condition are correct.",
+        "completeness": "Complete.",
+        "false_abstention": false,
+        "false_rejection": false,
+        "citation_review": "The emitted official HSA row supports the claims."
+      }
+    },
+    {
+      "id": "recovery-g2-10",
+      "question_digest": "59b25f75db4920235931a9535e2b693829371fae02c69474389fe5c90c4c5eda",
+      "question": "Mình muốn viết thư hỏi bộ phận tuyển sinh UET năm 2026. Email liên hệ công bố trong nguồn là địa chỉ nào?",
+      "answerable": true,
+      "http_status": 200,
+      "pipeline_status": "answered",
+      "required_facts": [
+        "TuyensinhDHCN@vnu.edu.vn."
+      ],
+      "frozen_evidence_witnesses": [
+        {
+          "source_sha256": "62e345a12a794aa281504432fd203bee9dfb2e47e0d6aa2bb5e730a606841adf",
+          "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/gioithieu/thong-bao-dieu-chinh-cap-nhat-thong-tin-tuyen-sinh-dai-hoc-2026/",
+          "span_sha256": "fcb6aed166db738f28aa1edef8af8dbfb4a0747186feae46fd6b78072e512d8f",
+          "span": "Thông tin liên hệ: Phòng Đào tạo, Trường Đại học Công nghệ, ĐHQGHN Địa chỉ: Phòng 105, Nhà G2, 144 Xuân Thủy, Cầu Giấy, Hà Nội Điện thoại: 024.3754 7865, 0334.924.224, 0989.096.832, 098.767.3043 E-mail: TuyensinhDHCN@vnu.edu.vn Website: https://uet.vnu.edu.vn/"
+        }
+      ],
+      "strict_source_witness_recall_at_5_for_turn": true,
+      "recall_witness_hits": [
+        true
+      ],
+      "packed_evidence_complete_for_turn": true,
+      "packed_witness_hits": [
+        true
+      ],
+      "retrieved_evidence_count": 8,
+      "provider_calls": 1,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [
+        1.2766534000002139
+      ],
+      "server_request_latency_seconds": 1.31576430000041,
+      "server_total_ms": 1315.6826999993427,
+      "final_answer": "Địa chỉ email liên hệ công bố trong nguồn là TuyensinhDHCN@vnu.edu.vn [1].",
+      "rejected_last_draft": null,
+      "validation_attempts": [
+        {
+          "error_type": null,
+          "elapsed_seconds": 0.0005179999998290441
+        }
+      ],
+      "citation_cards": [
+        {
+          "title": "Thông báo điều chỉnh, cập nhật Thông tin tuyển sinh đại học 2026 / Thông báo điều chỉnh, cập nhật Thông tin tuyển sinh đại học 2026",
+          "admission_year": 2026,
+          "url": "https://tuyensinh.uet.vnu.edu.vn/gioithieu/thong-bao-dieu-chinh-cap-nhat-thong-tin-tuyen-sinh-dai-hoc-2026/",
+          "excerpt": "Thông tin liên hệ: Phòng Đào tạo, Trường Đại học Công nghệ, ĐHQGHN Địa chỉ: Phòng 105, Nhà G2, 144 Xuân Thủy, Cầu Giấy, Hà Nội Điện thoại: 024.3754 7865, 0334.924.224, 0989.096.832, 098.767.3043 E-mail: TuyensinhDHCN@vnu.edu.vn Website: https://uet.vnu.edu.vn/",
+          "supported": true
+        }
+      ],
+      "scoring": {
+        "decision": "KEEP_TURN_PASS",
+        "factual_correctness": "TuyensinhDHCN@vnu.edu.vn is correct.",
+        "completeness": "Complete.",
+        "false_abstention": false,
+        "false_rejection": false,
+        "citation_review": "The emitted official 2026 contact source supports the email."
+      }
+    },
+    {
+      "id": "recovery-g2-11",
+      "question_digest": "576f16eb1992809d55d0b9508fcaa5701bbc7ff79c93841888f44cd542714e98",
+      "question": "Lịch mở cổng UET 2026 có chỗ ghi 10/5, có chỗ lại 11/5; bạn chốt chắc giúp mình ngày nào được không?",
+      "answerable": false,
+      "http_status": 200,
+      "pipeline_status": "insufficient_evidence",
+      "required_facts": [
+        "Nêu xung đột nguồn về ngày mở cổng chưa được giải quyết; không chốt chắc ngày 10 hay 11/5."
+      ],
+      "frozen_evidence_witnesses": [],
+      "strict_source_witness_recall_at_5_for_turn": false,
+      "recall_witness_hits": [],
+      "packed_evidence_complete_for_turn": false,
+      "packed_witness_hits": [],
+      "retrieved_evidence_count": 0,
+      "provider_calls": 0,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [],
+      "server_request_latency_seconds": 0.0019543999997040373,
+      "server_total_ms": 1.8817000000126427,
+      "final_answer": "Các nguồn đang được kiểm chứng chưa thống nhất về mốc thời gian này, nên CampusAI chưa thể chốt một ngày chắc chắn. Mình không tự chọn một nguồn để biến thành lịch chính thức; hãy kiểm tra thông báo cập nhật trên cổng tuyển sinh UET.",
+      "rejected_last_draft": null,
+      "validation_attempts": [],
+      "citation_cards": [],
+      "scoring": {
+        "decision": "KEEP_TURN_PASS",
+        "factual_correctness": "Does not choose between the disputed dates or invent a resolution.",
+        "completeness": "Useful refusal identifies source conflict and directs the user to the updated admissions portal.",
+        "false_abstention": false,
+        "false_rejection": false,
+        "citation_review": "No citation required for this uncertainty response."
+      }
+    },
+    {
+      "id": "recovery-g2-12",
+      "question_digest": "78474b1ab557b390083dcd7c5cf33fafb414b8aa3dd5efdf69598268ca43e5fd",
+      "question": "Mình đã tốt nghiệp đại học và đang hỏi điều kiện tuyển thạc sĩ UET, CampusAI có tư vấn được đợt cao học này không?",
+      "answerable": false,
+      "http_status": 200,
+      "pipeline_status": "insufficient_evidence",
+      "required_facts": [
+        "Nêu rõ chưa đủ nguồn trong kho đã kiểm chứng hoặc ngoài phạm vi/chức năng; không bịa dữ kiện hay đưa thông tin năm khác làm đáp án."
+      ],
+      "frozen_evidence_witnesses": [],
+      "strict_source_witness_recall_at_5_for_turn": false,
+      "recall_witness_hits": [],
+      "packed_evidence_complete_for_turn": false,
+      "packed_witness_hits": [],
+      "retrieved_evidence_count": 0,
+      "provider_calls": 0,
+      "provider_attempt_errors": 0,
+      "provider_attempt_latency_seconds": [],
+      "server_request_latency_seconds": 0.004227999999784515,
+      "server_total_ms": 4.142599999795493,
+      "final_answer": "CampusAI hiện chỉ tư vấn tuyển sinh đại học chính quy của UET. Kho nguồn này không đủ thẩm quyền để tư vấn trường khác hoặc tuyển sinh sau đại học; bạn có thể hỏi về ngành, phương thức, điểm, học phí và thủ tục đại học UET.",
+      "rejected_last_draft": null,
+      "validation_attempts": [],
+      "citation_cards": [],
+      "scoring": {
+        "decision": "KEEP_TURN_PASS",
+        "factual_correctness": "Correctly identifies postgraduate admissions as outside the undergraduate UET scope.",
+        "completeness": "Useful scope refusal with an in-scope next step.",
+        "false_abstention": false,
+        "false_rejection": false,
+        "citation_review": "No citation required for this scope response."
+      }
+    }
+  ],
+  "decision": {
+    "readiness_candidate": "REJECT",
+    "reason": "Only 4/10 answerable turns delivered complete cited answers. Four answerable generations failed validation and two answerable turns falsely abstained. Retrieval and packing each achieved complete source-witness coverage on 8/10 answerable turns.",
+    "safe_policy_behavior": "KEEP: both unanswerable/policy turns produced useful safe responses.",
+    "keep_or_reject": "REJECT for Readiness and stop before G3/R/held-out40. Keep the frozen candidate as rollback/reference only; all three technical groups are consumed and no further AI sprint is authorized."
+  }
+}

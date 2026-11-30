@@ -12,10 +12,10 @@
   },
   "consumed": {
     "technical_groups": 3,
-    "native_development_turns": 24,
+    "native_development_turns": 36,
     "generation_configurations": 1,
-    "total_questions": 24,
-    "total_provider_calls": 16
+    "total_questions": 36,
+    "total_provider_calls": 29
   },
   "generation_A": "Unchanged b9b036e application, fixed gemini-3.5-flash-lite; exact options/schema/prompt bound before B0.",
   "native_cohorts": {
@@ -29,7 +29,7 @@
     },
     "G2": {
       "planned": 12,
-      "attempted": 0
+      "attempted": 12
     },
     "G3": {
       "planned": 12,
@@ -42,9 +42,9 @@
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": false,
-  "status": "T1_T5_PASS_T6_G2_PREREQUISITES_PASS_DIAGNOSTIC_PENDING",
+  "status": "T6_G2_DIAGNOSTIC_COMPLETE_NOT_MET_READINESS_STOPPED",
   "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-30T01:32:17.017199+00:00",
+  "last_updated_utc": "2026-11-30T02:56:56.460695+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -52,7 +52,7 @@
     },
     "G2": {
       "hypothesis": "Resolve full natural-language questions and inherit only genuinely missing user context; treat academic-year ranges as a single period.",
-      "decision": "Context unchanged after verified33 tests/dev80/replay. Original native approval failures retained; dedicated Chrome with sandbox attachment/video now passes zero-question preflight. Actual G2 still unmeasured."
+      "decision": "REJECT for Readiness: only 4/10 answerable turns delivered complete cited answers; four answerable generations were rejected by validation and two falsely abstained. Complete source-witness Recall@5 and packing each passed 8/10 answerable turns. Keep the unchanged candidate only as rollback/reference; do not tune because all three technical groups are consumed."
     },
     "G3": {
       "hypothesis": "A single natural grounded answer contract with source markers and deterministic critical checks can reduce validation rejection while preserving historical valid drafts.",
@@ -60,10 +60,11 @@
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 14.5806,
-    "inactive_waits": "Not individually separated; conservative upper bound is elapsed wall time from authorized start through latest verified checkpoint.",
-    "remaining_to_20_hour_wall_cap": 5.4194,
-    "last_calculated_utc": "2026-11-30T01:32:17.017199+00:00"
+    "phase_wall_elapsed_hours_upper_bound": 15.9916,
+    "remaining_to_20_hour_wall_cap": 4.0084,
+    "last_calculated_utc": "2026-11-30T02:56:56.460695+00:00",
+    "verified_g2_collector_execution_seconds": 310.465,
+    "inactive_waits": "No explicit sleep/pause interval was recorded during the G2 collection. No inactive interval is subtracted without evidence; unclassified wall intervals remain inside the conservative phase upper bound. Exact human active effort is not measured."
   },
   "generation_B": "Opt-in natural_grounded schema/guard implementation; offline replay passed, but no provider/native measurement or readiness approval. One verified provider configuration remains recorded.",
   "native_launch_failures": {
@@ -108,7 +109,7 @@
     "path": "docs/evidence/uet-lite-runtime/local-metrics.json"
   },
   "documentation_verification": {
-    "recorded_utc": "2026-11-30T01:32:17.017199+00:00",
+    "recorded_utc": "2026-11-30T02:56:56.460695+00:00",
     "completed_tasks": [
       "T1.1",
       "T1.2",
@@ -130,32 +131,39 @@
       "T5.1",
       "T5.2",
       "T5.3",
-      "T6.1"
+      "T6.1",
+      "T6.2"
     ],
     "intended_deployment_profile": "uet-lite-bm25",
     "runtime_profile_changed": false,
-    "new_total_questions": 0,
-    "new_total_provider_calls": 0,
-    "cohort_reconciliation": "24 of the existing 60 native turns already consumed. Do not reinterpret 12+24+24 as an additional allowance. No new cohort sent.",
-    "effort_status": "Exact prior active effort unavailable; preserve conservative phase wall-time upper bound rather than inventing exact hours.",
-    "native_prerequisites_status": "PASS for the original G2 diagnostic under the protocol-approved owner-reported Free Tier basis; account state was not independently dashboard-verified.",
+    "new_total_questions": 12,
+    "new_total_provider_calls": 13,
+    "cohort_reconciliation": "Historical B0/G1 account for 24 questions and 16 calls; this checkpoint adds exactly 12 G2 questions and 13 successful provider calls. Totals: 36 questions and 29 calls.",
+    "effort_status": "Conservative phase wall-time upper bound; no inactive interval subtracted without evidence. Exact human active effort remains unmeasured.",
+    "native_prerequisites_status": "Each segment preflight passed for the original G2 diagnostic using the protocol-approved owner-reported Free Tier basis; current entitlement was not independently dashboard-verified.",
     "corpus_frozen": true,
     "hosting_policy_preflight": "docs/evidence/uet-v33-ci-repair-20261129/hosting-policy-preflight.json",
     "native_source_ci_commit": "29c71e83b53ff127a4e7911ae1a996110cc719ca",
     "native_source_ci_run_id": 46293625411,
-    "questions_started_in_this_checkpoint": 0,
-    "provider_calls_started_in_this_checkpoint": 0
+    "questions_started_in_this_checkpoint": 12,
+    "provider_calls_started_in_this_checkpoint": 13,
+    "g2_gate_status": "G2 diagnostic COMPLETE_NOT_MET; Readiness/G3/R and held-out40 remain closed.",
+    "original_prior_journal_hashes_unchanged": 135,
+    "g2_scorecard": "docs/evidence/uet-v33-g2-diagnostic-20261130/scorecard.json",
+    "g2_report": "docs/evidence/uet-v33-g2-diagnostic-20261130/README.md",
+    "videos_review_status": "Pending explicit owner review; retain local Git-ignored MP4s."
   },
   "t6_schedule": {
     "path": "benchmarks/uet/recovery/t6_remaining36.json",
     "sha256": "37105cd026a5ee646fc5db4015aac6a0f75629b717b2c2afb97871d15ba1bce6",
-    "remaining_total_questions": 36,
-    "maximum_new_provider_calls": 72,
-    "development_diagnostic_questions": 12,
+    "remaining_total_questions": 24,
+    "maximum_new_provider_calls": 48,
+    "development_diagnostic_questions": 0,
     "readiness_questions": 24,
     "previous_native_results_not_pooled": true,
     "native_prerequisites_met": true,
-    "prerequisite_receipt": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/README.md"
+    "prerequisite_receipt": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/README.md",
+    "original_schedule_preserved": true
   },
   "clean_ci": {
     "source_commit": "29c71e83b53ff127a4e7911ae1a996110cc719ca",
@@ -203,5 +211,23 @@
   "native_preflight_receipts": {
     "question_locks": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/question-lock-preflight.json",
     "quota_circuit": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/provider-quota-preflight.json"
+  },
+  "g2_diagnostic": {
+    "status": "COMPLETE_NOT_MET",
+    "questions": 12,
+    "provider_calls": 13,
+    "provider_transport_errors": 0,
+    "answerable": 10,
+    "strict_complete_cited_answerable": 4,
+    "useful_unanswerable_responses": "2/2",
+    "false_abstentions": 2,
+    "answerable_validation_rejections": 4,
+    "retrieval_complete_answerable_turns": 8,
+    "packed_complete_answerable_turns": 8,
+    "scorecard": "docs/evidence/uet-v33-g2-diagnostic-20261130/scorecard.json",
+    "report": "docs/evidence/uet-v33-g2-diagnostic-20261130/README.md",
+    "video_metadata": "docs/evidence/uet-v33-g2-diagnostic-20261130/videos/metadata.json",
+    "original_135_journals_unchanged": true,
+    "canonical_registry_sha256": "6d4c23b788fdbec28437458ad9e9b9c724bffb9ea3aacbb4f27c40d10fd2eac6"
   }
 }

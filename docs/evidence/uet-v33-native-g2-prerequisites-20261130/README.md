@@ -1,5 +1,7 @@
 # Native G2 prerequisite checkpoint ? 30 November 2026
 
+> **Superseded checkpoint:** This is the pre-run snapshot. The original 12-question G2 diagnostic was later completed once; the final score, accounting, decision, videos and retained evidence are documented in [the completed G2 report](../uet-v33-g2-diagnostic-20261130/README.md). The earlier `0/12` state below is historical and its failure receipts remain unchanged.
+
 This checkpoint prepares the existing, predeclared 12-turn G2 diagnostic. It does not change the production runtime, question bank, retrieval profile, generation mode, model, validation rules, or provider quota. No G2 question or provider request has been sent. Held-out40 remains closed.
 
 ## Clean CI

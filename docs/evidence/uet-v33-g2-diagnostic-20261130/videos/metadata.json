@@ -1,0 +1,57 @@
+{
+  "kind": "g2_browser_video_metadata",
+  "owner_review": "PENDING; retain all local MP4s until explicit confirmation",
+  "videos": [
+    {
+      "segment": 1,
+      "started_utc": "2026-11-30T02:07:09.469813+00:00",
+      "ended_utc": "2026-11-30T02:08:40.470482+00:00",
+      "browser_target_id": "902C4020B4039E5E5960C1010DE60E55",
+      "browser_page_url": "http://127.0.0.1:62113/",
+      "fps": 10,
+      "encoded_frames": 909,
+      "decoded_frames": 909,
+      "duration_seconds": 90.87010849999979,
+      "sampled_fps": 7.065029530585424,
+      "bytes": 11691707,
+      "sha256": "c9648076da16795b1580c8f5761f007cd98373d0f97807f5fa80c48127dd51e0",
+      "local_path": ".local_artifacts/uet-recovery-v33-g2-20261129-s1/videos/web-session.mp4",
+      "metadata_path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/recording.json",
+      "review_status": "PENDING_OWNER_REVIEW"
+    },
+    {
+      "segment": 2,
+      "started_utc": "2026-11-30T02:11:22.002635+00:00",
+      "ended_utc": "2026-11-30T02:12:45.208486+00:00",
+      "browser_target_id": "902C4020B4039E5E5960C1010DE60E55",
+      "browser_page_url": "http://127.0.0.1:61280/",
+      "fps": 10,
+      "encoded_frames": 831,
+      "decoded_frames": 831,
+      "duration_seconds": 83.10075869999946,
+      "sampled_fps": 8.892818929221217,
+      "bytes": 7878282,
+      "sha256": "70bb1178d03248ad320d54d936e104567193ab6dc8621444a309b720ba5466c0",
+      "local_path": ".local_artifacts/uet-recovery-v33-g2-20261129-s2/videos/web-session.mp4",
+      "metadata_path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/recording.json",
+      "review_status": "PENDING_OWNER_REVIEW"
+    },
+    {
+      "segment": 3,
+      "started_utc": "2026-11-30T02:13:46.494691+00:00",
+      "ended_utc": "2026-11-30T02:15:16.802245+00:00",
+      "browser_target_id": "902C4020B4039E5E5960C1010DE60E55",
+      "browser_page_url": "http://127.0.0.1:60166/",
+      "fps": 10,
+      "encoded_frames": 902,
+      "decoded_frames": 902,
+      "duration_seconds": 90.20199200000025,
+      "sampled_fps": 8.303586022800893,
+      "bytes": 10844530,
+      "sha256": "1f5cde3f3d21808e8dbbff80f54f1bef6fe2e3e5dbc257fde13c38aa10bc1670",
+      "local_path": ".local_artifacts/uet-recovery-v33-g2-20261129-s3/videos/web-session.mp4",
+      "metadata_path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/recording.json",
+      "review_status": "PENDING_OWNER_REVIEW"
+    }
+  ]
+}

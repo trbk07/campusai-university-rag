@@ -1,0 +1,187 @@
+{
+  "kind": "g2_diagnostic_artifact_manifest",
+  "generated_utc": "2026-11-30T02:38:55.138346+00:00",
+  "committed_review_artifacts": [
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/chrome.log",
+      "bytes": 77,
+      "sha256": "51dd3192ae630250f2497ddf93e79739b2b7a54fa223f13334a88e9412b70989"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/recording.json",
+      "bytes": 115931,
+      "sha256": "70fed5e2f688e69fd56e984b056837d5f2d5f106f540e894cc4844b52883c560"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/results.json",
+      "bytes": 190814,
+      "sha256": "6f8478eb66fd6f1db23387d4167662a84dc99c96b3612a7f1a57325583f1e563"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/turn-1-answer.png",
+      "bytes": 68274,
+      "sha256": "780c9986049774b5cfd48020ca23474c5ff42ea2c23b438180844552d5e34b26"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/turn-2-answer.png",
+      "bytes": 77787,
+      "sha256": "ed67ebea08a37c6f358fa553b14a5648c37227b6a9bbde9b7e57fc2def0ecb1a"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/turn-3-answer.png",
+      "bytes": 105810,
+      "sha256": "fd9f0dd8c21550d216d56859da0e1f385c3f79a2e2ef08c535c71e528cdbe293"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/turn-3-source.png",
+      "bytes": 110064,
+      "sha256": "685c2f7d4ddca24ae31209369960b2eb2406342a244779ccb125df3025ad4498"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/turn-4-answer.png",
+      "bytes": 103132,
+      "sha256": "34ece28d6453bf96658230ac858b67392460b784fe86ca810dfa65ba8c2885bd"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/turn-4-source.png",
+      "bytes": 106824,
+      "sha256": "979488b56ddbf83d5661441432097663b94fce84023a81788c0086e11bc28fbb"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/videos--recording.json",
+      "bytes": 115715,
+      "sha256": "17e2cad47d86d2be0c10646677941b6ddafa0c3368b2773981ab0d0484156fd0"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-1/welcome.png",
+      "bytes": 79264,
+      "sha256": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/chrome.log",
+      "bytes": 77,
+      "sha256": "51dd3192ae630250f2497ddf93e79739b2b7a54fa223f13334a88e9412b70989"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/recording.json",
+      "bytes": 133334,
+      "sha256": "8ed09732403af64302ce0605f705a86c95a9215db5bfb0b7baa2842eb80d3251"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/results.json",
+      "bytes": 286621,
+      "sha256": "297d23ea4cfbd2955220a932fcb5b95c6f2cf812f56c9c93f9509414cf4c6d15"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/turn-1-answer.png",
+      "bytes": 71068,
+      "sha256": "ed8551e70c09b4722ea1da74ecc14b7b50d91693bc77ab31891cce40cfabd264"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/turn-2-answer.png",
+      "bytes": 69296,
+      "sha256": "463725b7b6803ece09d5ec27a83c6049958da79404ae05fb05cecd450d5cc688"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/turn-3-answer.png",
+      "bytes": 69025,
+      "sha256": "9368816e3a711b92ee853cb923a6b16b67c847450f618c2ad454f16fc82ce699"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/turn-4-answer.png",
+      "bytes": 68932,
+      "sha256": "3a4b7c47887cae408470cdd303feadea522f418c4ee433aa747268571ce68cd5"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/videos--recording.json",
+      "bytes": 133118,
+      "sha256": "3d7ccf93e41f18868255f15cb4b29e089c6667fafcc4f4d576de6ff20676c03c"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-2/welcome.png",
+      "bytes": 79264,
+      "sha256": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/chrome.log",
+      "bytes": 77,
+      "sha256": "51dd3192ae630250f2497ddf93e79739b2b7a54fa223f13334a88e9412b70989"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/recording.json",
+      "bytes": 135126,
+      "sha256": "4469ac2a93d6622c69d7c26dd47e20f3e686d82179bb11aebcaaf4e0abe654a1"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/results.json",
+      "bytes": 211689,
+      "sha256": "dd034d158ee7b6a25a31ee9df1c312eabcc74af784d2a0f1a5136af6592aa45d"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/turn-1-answer.png",
+      "bytes": 100000,
+      "sha256": "e373482913d41ead02d7245cd6086a8d7ff6b662694ed75d9c8c1bfab1fc0383"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/turn-1-source.png",
+      "bytes": 111584,
+      "sha256": "324029c5e8abb624a8b4c8dfb0f18af107dddfe91623a9abe4b5ff783d7d85a1"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/turn-2-answer.png",
+      "bytes": 79777,
+      "sha256": "1138127381f33c81e1f4f00206d9553b8099db265688d8af1ce7a72affd07a6f"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/turn-2-source.png",
+      "bytes": 91713,
+      "sha256": "7e65597ff22eac49a1abe338db62dd279d9ba766f6c13394ed8c52021e633900"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/turn-3-answer.png",
+      "bytes": 76747,
+      "sha256": "b4a50393eef677553d03e463eeb8c5813614c6f18b2e630a5ad4b08ef9f4b664"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/turn-4-answer.png",
+      "bytes": 75803,
+      "sha256": "06e3ce62668b674bc9b958789bc5ee7f903591fab4b38c2574de2823719d4058"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/videos--recording.json",
+      "bytes": 134910,
+      "sha256": "8c8679b8fc97c64668202e29c89570492da518a23fa0e790c8c44d305d40a631"
+    },
+    {
+      "path": "docs/evidence/uet-v33-g2-diagnostic-20261130/raw/segment-3/welcome.png",
+      "bytes": 79264,
+      "sha256": "af6141ea93e854beb46270851343ebe53dc8d672001c14039b391f6250e7ee51"
+    }
+  ],
+  "local_git_ignored_outputs": [
+    {
+      "path": ".local_artifacts/uet-recovery-v33-g2-20261129-s1",
+      "results_sha256": "6f8478eb66fd6f1db23387d4167662a84dc99c96b3612a7f1a57325583f1e563",
+      "journal_path": "evaluation/uet-recovery-v33-g2-20261129-s1/attempts.sqlite3",
+      "journal_sha256": "25468c6d32c5ed7e92085354dfd35bab9a8855013f25a5d3ac4026a5a819872b",
+      "mp4_path": ".local_artifacts/uet-recovery-v33-g2-20261129-s1/videos/web-session.mp4",
+      "mp4_sha256": "c9648076da16795b1580c8f5761f007cd98373d0f97807f5fa80c48127dd51e0"
+    },
+    {
+      "path": ".local_artifacts/uet-recovery-v33-g2-20261129-s2",
+      "results_sha256": "297d23ea4cfbd2955220a932fcb5b95c6f2cf812f56c9c93f9509414cf4c6d15",
+      "journal_path": "evaluation/uet-recovery-v33-g2-20261129-s2/attempts.sqlite3",
+      "journal_sha256": "bd1a1b85194f032eb57ae165fff9be59d5d0b4ec379b08cc29173aa284f1d008",
+      "mp4_path": ".local_artifacts/uet-recovery-v33-g2-20261129-s2/videos/web-session.mp4",
+      "mp4_sha256": "70bb1178d03248ad320d54d936e104567193ab6dc8621444a309b720ba5466c0"
+    },
+    {
+      "path": ".local_artifacts/uet-recovery-v33-g2-20261129-s3",
+      "results_sha256": "dd034d158ee7b6a25a31ee9df1c312eabcc74af784d2a0f1a5136af6592aa45d",
+      "journal_path": "evaluation/uet-recovery-v33-g2-20261129-s3/attempts.sqlite3",
+      "journal_sha256": "aa73c27936b0af0ccf92f4c45dcd5d0fc6aeaaa340f5dd5e82a77893deece671",
+      "mp4_path": ".local_artifacts/uet-recovery-v33-g2-20261129-s3/videos/web-session.mp4",
+      "mp4_sha256": "1f5cde3f3d21808e8dbbff80f54f1bef6fe2e3e5dbc257fde13c38aa10bc1670"
+    }
+  ]
+}
