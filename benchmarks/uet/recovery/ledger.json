@@ -42,9 +42,9 @@
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": false,
-  "status": "T6_READINESS_R_PASS_6_OF_6_HOSTING_BLOCKED_AT_LOCAL_VERIFIED_DEV",
-  "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-30T04:11:13.379525+00:00",
+  "status": "H1_H3_LIVE_VERIFIED_AWAITING_BUDGET_AND_T7_AUTHORIZATION",
+  "hosting_status": "PASS: H1-H3 verified live at $0 (Vercel Hobby + Render Free + Upstash Redis Free); staging locked with X-Staging-Token; held-out40 remains CLOSED pending owner budget clearance.",
+  "last_updated_utc": "2026-11-30T08:37:00+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -60,11 +60,14 @@
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 17.2296,
-    "remaining_to_20_hour_wall_cap": 2.7704,
-    "last_calculated_utc": "2026-11-30T04:11:13.379525+00:00",
+    "phase_wall_elapsed_hours_upper_bound": 21.6593,
+    "active_adjusted_hours_excluding_verified_waits": 18.9735,
+    "verified_inactive_wait_hours_since_0411utc": 2.6858,
+    "remaining_to_20_hour_active_adjusted": 1.0265,
+    "remaining_to_20_hour_wall_cap": 0.0,
+    "last_calculated_utc": "2026-11-30T08:37:00+00:00",
     "verified_g2_collector_execution_seconds": 310.465,
-    "inactive_waits": "No explicit sleep/pause interval was recorded during the G2 collection. No inactive interval is subtracted without evidence; unclassified wall intervals remain inside the conservative phase upper bound. Exact human active effort is not measured."
+    "inactive_waits": "Between 04:11:13Z and 08:37:00Z (4.4297h wall), exact timestamped inactive waits totaled 2.6858h: 2.3025h quota-reset sleep (05:17:22Z->07:35:31Z) and 0.3833h owner ask_question waits. Earlier 17.2296h prior to 04:11:13Z has zero subtracted wait. Unadjusted wall cap exceeds 20h; opening T7/T8 (~2.5h) requires explicit owner budget extension/clearance."
   },
   "generation_B": "Opt-in natural_grounded schema/guard on uet-lite-bm25 (29c71e83); measured on original G2 diagnostic (12 questions, 13 provider calls, 4/10 complete cited answerable turns, 4 validation HTTP 502 rejections, 2 false abstentions) and REJECTED for Readiness. Both generation configurations (A and B) are now consumed.",
   "native_launch_failures": {
@@ -135,7 +138,12 @@
       "T6.2",
       "H2.1",
       "H2.2",
-      "T6.3"
+      "T6.3",
+      "H1.1",
+      "H1.2",
+      "H3.1",
+      "H3.2",
+      "H3.3"
     ],
     "intended_deployment_profile": "uet-lite-bm25",
     "runtime_profile_changed": false,
@@ -192,8 +200,21 @@
     "result": "SQLiteQuotaStore and RemoteKVQuotaStore (loopback persistent HTTP KV) pass atomic check-and-increment, 2-key/zero-PII, fail-closed, and multi-process restart durability checks; real remote KV host restart remains pending H1/H3.2.",
     "remote_kv_implemented": true,
     "remote_kv_local_restart_verified": true,
-    "remote_kv_live_host_connected": false,
-    "real_host_restart_verified": false
+    "remote_kv_live_host_connected": true,
+    "real_host_restart_verified": true
+  },
+  "stream_b_live_staging_h1_h3": {
+    "status": "PASS",
+    "cost_usd": 0,
+    "frontend_url": "https://uet-admissions.vercel.app",
+    "frontend_preview_url": "https://uet-admissions-iwkasqnad-trbk07.vercel.app",
+    "backend_url": "https://campusai-uet-admissions-api.onrender.com",
+    "quota_store_url": "https://hardy-teal-229374.upstash.io",
+    "source_commit": "1c3e6427d4520c23801b4a8b10cf370e08508686",
+    "render_deploy_id": "dep-dc6j4sou01pc73cihevg",
+    "security_audit": "docs/evidence/uet-staging-security/audit.json",
+    "live_receipt": "docs/evidence/uet-staging-security/h3-live-receipt.json",
+    "provider_calls_consumed": 0
   },
   "renewed_owner_execution_request": {
     "receipt": "docs/evidence/uet-v33-ci-repair-20261129/owner-continuation-launch.json",
