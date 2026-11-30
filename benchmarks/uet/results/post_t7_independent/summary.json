@@ -1,0 +1,133 @@
+{
+  "kind": "uet_post_t7_independent_round1_summary",
+  "recorded_utc": "2026-11-30T14:32:00Z",
+  "purpose": "Honest accounting of Round 1 independent blind diagnostic evaluation (40 fresh turns) before Round 2 architectural fixes.",
+  "candidate": {
+    "base_code_git_sha": "28ca4bff15ca429cb8eced50ecfacd58fc4425b4",
+    "tag": "uet-post-t7-eval",
+    "ci_run_id": 46433975030,
+    "lite_runtime_run_id": 46433975512,
+    "deployment_profile": "uet-lite-bm25",
+    "generation_mode": "natural_grounded",
+    "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+    "model": "gemini-3.5-flash-lite",
+    "frozen_manifest_sha256": "0982a486628bc8fbe819db6a9fd18738fe8fe30c3ea2cb9233321329521ac8ca",
+    "questions_sha256": "54ce74f46f32afcd66097f4c7b295f5cedc18cb4a3458a9b39e05d00581666bc",
+    "gold_sha256": "9597a2c901c1f3644184c247f501500fb8073f5286255df4415beb2080cbe848"
+  },
+  "collection_accounting": {
+    "total_turns": 40,
+    "answerable_turns": 35,
+    "absence_turns": 5,
+    "segments": [
+      "seg1",
+      "seg2",
+      "seg3",
+      "seg4",
+      "seg4b"
+    ],
+    "http_200_count": 36,
+    "http_502_count": 3,
+    "http_503_count": 1,
+    "status_answered": 31,
+    "status_insufficient_evidence": 5,
+    "strict_recall_at_5": "34/35",
+    "total_provider_calls": 41,
+    "provider_transport_errors": 1,
+    "zero_question_retries": true
+  },
+  "latency_seconds": {
+    "retrieval_max": 0.002577,
+    "e2e_p50_all_40": 1.304665,
+    "e2e_max_all_40": 7.119404
+  },
+  "groups_http_200": {
+    "programmes": "6/7",
+    "methods": "8/8",
+    "scores": "7/7",
+    "tuition_scholarships": "5/5",
+    "procedures": "4/5",
+    "followup": "2/3",
+    "absence": "4/5"
+  },
+  "diagnosed_failures": [
+    {
+      "segment": "seg1",
+      "case_id": "pt7-p-campus",
+      "group": "programmes",
+      "http_status": 502,
+      "error": "answer_validation_failed",
+      "root_cause": "Semicolon in _SENTENCE_SPLIT severed multi-campus list items before trailing [E1] citation marker."
+    },
+    {
+      "segment": "seg3",
+      "case_id": "pt7-s-th-cn9",
+      "group": "scores",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "root_cause": "Pre-retrieval prediction guard falsely matched 'bao dam ... dau' inside 'ngưỡng bảo đảm chất lượng đầu vào'."
+    },
+    {
+      "segment": "seg4",
+      "case_id": "pt7-pr-commitment",
+      "group": "procedures",
+      "http_status": 502,
+      "error": "answer_validation_failed",
+      "root_cause": "Year alignment regex missed optional UET between 'tuyển sinh' and '{source_year}'."
+    },
+    {
+      "segment": "seg4",
+      "case_id": "pt7-f-3",
+      "group": "followup",
+      "http_status": 503,
+      "error": "provider_unavailable",
+      "root_cause": "Transient Gemini upstream 503 during segment execution."
+    },
+    {
+      "segment": "seg4b",
+      "case_id": "pt7-n-second-degree",
+      "group": "absence",
+      "http_status": 502,
+      "error": "answer_validation_failed",
+      "root_cause": "Abstention number guard rejected standalone degree label digit '2' in 'văn bằng 2'."
+    }
+  ],
+  "local_videos_retained": [
+    {
+      "segment": "seg1",
+      "local_mp4_path": ".local_artifacts/uet-post-t7-20261130-seg1/videos/web-session.mp4",
+      "bytes": 18897667,
+      "sha256": "4d454f39df5d801b66db43a375e41f66086cb250b9297a93ca04aeaa1bdcbf72",
+      "encoded_frames": 1630
+    },
+    {
+      "segment": "seg2",
+      "local_mp4_path": ".local_artifacts/uet-post-t7-20261130-seg2/videos/web-session.mp4",
+      "bytes": 19210025,
+      "sha256": "ff0662a8a40dd41fa83ba08d2e2eef8537e37a0b01d2482260f341e75a06854e",
+      "encoded_frames": 1480
+    },
+    {
+      "segment": "seg3",
+      "local_mp4_path": ".local_artifacts/uet-post-t7-20261130-seg3/videos/web-session.mp4",
+      "bytes": 20249171,
+      "sha256": "f07217667d91ae972523c8c43abf19dbea1b58fb766cf87b547b9816cbc67500",
+      "encoded_frames": 1468
+    },
+    {
+      "segment": "seg4",
+      "local_mp4_path": ".local_artifacts/uet-post-t7-20261130-seg4/videos/web-session.mp4",
+      "bytes": 9512037,
+      "sha256": "1a906b1e6fdc4869c9bd339b8de355fd2e8a74da2ec4bf9e4e87cb5b13dcf284",
+      "encoded_frames": 757
+    },
+    {
+      "segment": "seg4b",
+      "local_mp4_path": ".local_artifacts/uet-post-t7-20261130-seg4b/videos/web-session.mp4",
+      "bytes": 6248471,
+      "sha256": "3478bba0df5aa6034a179e00ebc96c5b193e6ff2e64799f7b83a7c97a2ac2378",
+      "encoded_frames": 646
+    }
+  ],
+  "resolution": "Four architectural defects fixed in Round 2 (commit 9b18296b) and superseded by clean 24-turn blind validation cohort post_t7_final (6/6 PASS)."
+}
