@@ -13,7 +13,9 @@ from .serve_uet import build_application
 
 
 def build_public_application(index, *, state_root, host, origin, trusted_proxy,
-                             daily_limit, global_rpm=10, client_rpm=5):
+                             daily_limit, global_rpm=10, client_rpm=5,
+                             trusted_proxy_hops=1, client_ip_header=None,
+                             staging_token=None):
     store = build_quota_store_from_env(os.environ, admission_root=state_root)
     admission = DurableQueryAdmission(
         None if isinstance(store, RemoteKVQuotaStore) else state_root,
@@ -22,12 +24,19 @@ def build_public_application(index, *, state_root, host, origin, trusted_proxy,
         client_rpm=client_rpm,
         store=store if isinstance(store, RemoteKVQuotaStore) else None,
     )
+    ingress_kwargs = dict(
+        host=host,
+        origin=origin,
+        trusted_proxy=trusted_proxy,
+        trusted_proxy_hops=trusted_proxy_hops,
+        client_ip_header=client_ip_header,
+        staging_token=staging_token,
+    )
     # Validate ingress before loading assets or constructing the provider client.
-    public_uet_ingress(None, admission, host=host, origin=origin, trusted_proxy=trusted_proxy)
+    public_uet_ingress(None, admission, **ingress_kwargs)
     app, close = build_application(index, state_root=state_root, preload_encoder=True)
     try:
-        return public_uet_ingress(app, admission, host=host, origin=origin,
-                                  trusted_proxy=trusted_proxy), close
+        return public_uet_ingress(app, admission, **ingress_kwargs), close
     except BaseException:
         close()
         raise

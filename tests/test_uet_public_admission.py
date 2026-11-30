@@ -192,3 +192,70 @@ def test_public_factory_validates_before_provider_and_preserves_private_profile(
         trusted_proxy='127.0.0.1', daily_limit=10)
     assert callable(app) and callable(close)
     assert seen == [dict(state_root=tmp_path, preload_encoder=True)]
+
+
+def test_cidr_proxy_cgnat_rightmost_hops_and_edge_header_block_xff_spoofing(tmp_path):
+    calls = []
+    def core(env, start):
+        calls.append(env['REMOTE_ADDR'])
+        start('200 OK', [])
+        return [b'{"ok":true}']
+
+    gate = DurableQueryAdmission(tmp_path, daily_limit=10)
+    with pytest.raises(ValueError, match='public_trusted_proxy_cidr_forbidden'):
+        public_uet_ingress(core, gate, host='api.example.test', origin='https://ui.example.test',
+                           trusted_proxy='198.51.100.0/24')
+    with pytest.raises(ValueError, match='unsafe_trusted_proxy_cidr'):
+        public_uet_ingress(core, gate, host='api.example.test', origin='https://ui.example.test',
+                           trusted_proxy='0.0.0.0/0')
+
+    # Multi-hop XFF strips trusted hops from the right so forged left-side XFF cannot spoof identity.
+    app_hops = public_uet_ingress(core, gate, host='api.example.test', origin='https://ui.example.test',
+        trusted_proxy='100.64.0.0/10, 127.0.0.1/32', trusted_proxy_hops=2)
+    res = request((app_hops, calls), REMOTE_ADDR='100.64.5.9',
+                  HTTP_X_FORWARDED_FOR='9.9.9.9, 198.51.100.44, 172.71.195.123')
+    assert res['status'] == 200 and calls[-1] == '198.51.100.44'
+
+    # Render / Cloudflare edge header ignores caller-supplied X-Forwarded-For entirely.
+    app_edge = public_uet_ingress(core, gate, host='api.example.test', origin='https://ui.example.test',
+        trusted_proxy='10.0.0.0/8, 127.0.0.1/32', client_ip_header='True-Client-IP')
+    res2 = request((app_edge, calls), REMOTE_ADDR='10.226.90.65',
+                   HTTP_TRUE_CLIENT_IP='203.0.113.77',
+                   HTTP_X_FORWARDED_FOR='1.2.3.4, 5.6.7.8')
+    assert res2['status'] == 200 and calls[-1] == '203.0.113.77'
+    assert request((app_edge, calls), REMOTE_ADDR='10.226.90.65', HTTP_TRUE_CLIENT_IP='')['status'] == 403
+
+
+def test_staging_token_locks_public_routes_and_allows_trusted_internal_health(tmp_path):
+    calls = []
+    def core(env, start):
+        calls.append(env['PATH_INFO'])
+        start('200 OK', [])
+        return [b'{"status":"ok"}']
+
+    gate = DurableQueryAdmission(tmp_path, daily_limit=1)
+    lock_header = 'fixture-staging-lock-0001'
+    app = public_uet_ingress(core, gate, host='api.example.test', origin='https://ui.example.test',
+        trusted_proxy='10.0.0.0/8, 127.0.0.1/32', client_ip_header='True-Client-IP',
+        staging_token=lock_header)
+    # Missing or wrong staging token returns 401 without consuming daily quota (limit=1).
+    assert request((app, calls), REMOTE_ADDR='10.1.2.3', HTTP_TRUE_CLIENT_IP='203.0.113.5')['status'] == 401
+    assert request((app, calls), REMOTE_ADDR='10.1.2.3', HTTP_TRUE_CLIENT_IP='203.0.113.5',
+                   HTTP_X_STAGING_TOKEN='wrong')['status'] == 401
+    assert calls == []
+    # CORS preflight works cleanly and authorizes X-Staging-Token header.
+    preflight = request((app, calls), REQUEST_METHOD='OPTIONS', REMOTE_ADDR='10.1.2.3',
+        HTTP_TRUE_CLIENT_IP='203.0.113.5', HTTP_ACCESS_CONTROL_REQUEST_METHOD='POST',
+        HTTP_ACCESS_CONTROL_REQUEST_HEADERS='Content-Type, X-Staging-Token')
+    assert preflight['status'] == 200
+    assert 'X-Staging-Token' in preflight['headers']['Access-Control-Allow-Headers']
+    # Render internal HTTP /health probe succeeds with exact host and no XFF/Origin.
+    health = request((app, calls), REQUEST_METHOD='GET', PATH_INFO='/health',
+        REMOTE_ADDR='10.1.2.3', HTTP_X_FORWARDED_FOR='', HTTP_X_FORWARDED_PROTO='', HTTP_ORIGIN='')
+    assert health['status'] == 200
+    # Valid staging token proceeds to quota & downstream app once.
+    ok = request((app, calls), REMOTE_ADDR='10.1.2.3', HTTP_TRUE_CLIENT_IP='203.0.113.5',
+                 HTTP_X_STAGING_TOKEN=lock_header)
+    assert ok['status'] == 200
+    assert request((app, calls), REMOTE_ADDR='10.1.2.3', HTTP_TRUE_CLIENT_IP='203.0.113.5',
+                   HTTP_X_STAGING_TOKEN=lock_header)['status'] == 429

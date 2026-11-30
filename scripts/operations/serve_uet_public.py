@@ -29,22 +29,53 @@ def server_options(bind, port):
         clear_untrusted_proxy_headers=False)
 
 
+def _env_int(name, default=None):
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    return int(raw.strip())
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--index', type=Path, required=True)
-    parser.add_argument('--state-root', type=Path, required=True)
-    parser.add_argument('--host', required=True, help='Exact HTTPS backend authority')
-    parser.add_argument('--origin', required=True, help='Exact HTTPS frontend origin')
-    parser.add_argument('--trusted-proxy', required=True, help='One actual socket peer IP')
-    parser.add_argument('--daily-limit', type=int, required=True)
-    parser.add_argument('--global-rpm', type=int, default=10)
-    parser.add_argument('--client-rpm', type=int, default=5)
-    parser.add_argument('--bind', default='127.0.0.1')
-    parser.add_argument('--port', type=int, default=8000)
+    parser.add_argument('--index', type=Path,
+        default=Path(os.environ['CAMPUSAI_PUBLIC_INDEX']) if os.environ.get('CAMPUSAI_PUBLIC_INDEX') else None)
+    parser.add_argument('--state-root', type=Path,
+        default=Path(os.environ['CAMPUSAI_STATE_ROOT']) if os.environ.get('CAMPUSAI_STATE_ROOT') else None)
+    parser.add_argument('--host',
+        default=(os.environ.get('CAMPUSAI_PUBLIC_HOST') or os.environ.get('RENDER_EXTERNAL_HOSTNAME') or '').strip() or None,
+        help='Exact HTTPS backend authority')
+    parser.add_argument('--origin',
+        default=(os.environ.get('CAMPUSAI_PUBLIC_ORIGIN') or '').strip() or None,
+        help='Exact HTTPS frontend origin')
+    parser.add_argument('--trusted-proxy',
+        default=(os.environ.get('CAMPUSAI_TRUSTED_PROXY') or '').strip() or None,
+        help='Trusted TLS proxy IP or comma-separated private CIDR allowlist')
+    parser.add_argument('--trusted-proxy-hops', type=int,
+        default=_env_int('CAMPUSAI_TRUSTED_PROXY_HOPS', 1))
+    parser.add_argument('--client-ip-header',
+        default=(os.environ.get('CAMPUSAI_CLIENT_IP_HEADER') or '').strip() or None)
+    parser.add_argument('--staging-token',
+        default=(os.environ.get('CAMPUSAI_STAGING_TOKEN') or '').strip() or None)
+    parser.add_argument('--daily-limit', type=int,
+        default=_env_int('CAMPUSAI_PUBLIC_DAILY_LIMIT'))
+    parser.add_argument('--global-rpm', type=int, default=_env_int('CAMPUSAI_PUBLIC_GLOBAL_RPM', 10))
+    parser.add_argument('--client-rpm', type=int, default=_env_int('CAMPUSAI_PUBLIC_CLIENT_RPM', 5))
+    parser.add_argument('--bind', default=(os.environ.get('CAMPUSAI_PUBLIC_BIND') or '').strip() or '127.0.0.1')
+    parser.add_argument('--port', type=int, default=_env_int('PORT', 8000))
     args = parser.parse_args(argv)
+    missing = [name for name, val in (
+        ('--index', args.index), ('--state-root', args.state_root), ('--host', args.host),
+        ('--origin', args.origin), ('--trusted-proxy', args.trusted_proxy),
+        ('--daily-limit', args.daily_limit),
+    ) if val is None]
+    if missing:
+        parser.error('missing required arguments/env vars: ' + ', '.join(missing))
     options = server_options(args.bind, args.port)
     if not args.state_root.is_absolute() or not args.index.is_absolute():
         raise ValueError('absolute_index_and_persistent_state_required')
+    if (os.environ.get('QUOTA_STORE_URL') or '').strip():
+        args.state_root.mkdir(parents=True, exist_ok=True)
     # Explicitly configured, preloaded assets only; no startup downloads/fallback.
     os.environ['HF_HUB_OFFLINE'] = '1'
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
@@ -54,7 +85,9 @@ def main(argv=None):
     from waitress import serve
     app, close = build_public_application(args.index, state_root=args.state_root,
         host=args.host, origin=args.origin, trusted_proxy=args.trusted_proxy,
-        daily_limit=args.daily_limit, global_rpm=args.global_rpm, client_rpm=args.client_rpm)
+        daily_limit=args.daily_limit, global_rpm=args.global_rpm, client_rpm=args.client_rpm,
+        trusted_proxy_hops=args.trusted_proxy_hops, client_ip_header=args.client_ip_header,
+        staging_token=args.staging_token)
     previous = signal.getsignal(signal.SIGTERM)
     def terminate(*_):
         raise SystemExit(0)

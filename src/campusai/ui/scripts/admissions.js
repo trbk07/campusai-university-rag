@@ -123,29 +123,45 @@ stop.addEventListener("click", () => activeRequest?.abort("stop"));
 const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: "học bổng", contact: "liên hệ",
   programmes: "ngành/chỉ tiêu", methods: "phương thức",
   entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến"};
-fetch(apiUrl("/ready"), {credentials: "omit", cache: "no-store"}).then(async (response) => {
-  if (!response.ok) throw new Error("readiness");
-  const data = await response.json();
-  if (!Array.isArray(data.years)) throw new Error("readiness");
-  const provisional = data.provisional_years || [];
-  for (const value of data.years) {
-    const suffix = provisional.includes(value) ? " · Dự kiến" : value === data.latest_official_year ? " · Mới nhất" : " · Lịch sử";
-    const option = element("option", "", value + suffix);
-    option.value = String(value); year.append(option);
+async function loadReadiness(attempt = 0) {
+  try {
+    const response = await fetch(apiUrl("/ready"), {credentials: "omit", cache: "no-store"});
+    if (response.status === 401 || response.status === 403) {
+      byId("coverage").textContent = "Phiên kiểm thử này đang được khóa quyền truy cập.";
+      status.textContent = "Yêu cầu xác thực truy cập để kiểm tra dữ liệu.";
+      return;
+    }
+    if (!response.ok) throw new Error(response.status >= 500 ? "warming" : "readiness");
+    const data = await response.json();
+    if (!Array.isArray(data.years)) throw new Error("readiness");
+    const provisional = data.provisional_years || [];
+    for (const value of data.years) {
+      const suffix = provisional.includes(value) ? " · Dự kiến" : value === data.latest_official_year ? " · Mới nhất" : " · Lịch sử";
+      const option = element("option", "", value + suffix);
+      option.value = String(value); year.append(option);
+    }
+    const coverage = byId("coverage");
+    coverage.textContent = "Nguồn đã kiểm tra theo năm và chủ đề:";
+    for (const [season, covered] of Object.entries(data.coverage || {}).reverse()) {
+      coverage.append(element("span", "coverage-row", season + ": " + covered.map((name) => topics[name] || name).join(", ")));
+    }
+    const built = new Date(data.index_built_at);
+    if (data.index_built_at && !Number.isNaN(built.valueOf())) {
+      coverage.append(element("span", "coverage-row", "Chỉ mục tạo ngày " + built.toLocaleDateString("vi-VN") + ". Không đồng bộ nguồn trực tiếp."));
+    }
+    if (attempt > 0) status.textContent = "Máy chủ dữ liệu đã sẵn sàng.";
+  } catch (error) {
+    if (attempt < 15 && (!error || error.message !== "readiness")) {
+      byId("coverage").textContent = "Đang khởi động lại máy chủ miễn phí từ trạng thái nghỉ…";
+      status.textContent = "Đang đánh thức máy chủ (có thể mất 30–60 giây cho lượt đầu)…";
+      setTimeout(() => { loadReadiness(attempt + 1); }, 4000);
+      return;
+    }
+    byId("coverage").textContent = "Chưa đọc được thông tin nguồn. Dịch vụ có thể chưa sẵn sàng.";
+    status.textContent = "Không kết nối được thông tin dữ liệu. Vui lòng thử lại sau.";
   }
-  const coverage = byId("coverage");
-  coverage.textContent = "Nguồn đã kiểm tra theo năm và chủ đề:";
-  for (const [season, covered] of Object.entries(data.coverage || {}).reverse()) {
-    coverage.append(element("span", "coverage-row", season + ": " + covered.map((name) => topics[name] || name).join(", ")));
-  }
-  const built = new Date(data.index_built_at);
-  if (data.index_built_at && !Number.isNaN(built.valueOf())) {
-    coverage.append(element("span", "coverage-row", "Chỉ mục tạo ngày " + built.toLocaleDateString("vi-VN") + ". Không đồng bộ nguồn trực tiếp."));
-  }
-}).catch(() => {
-  byId("coverage").textContent = "Chưa đọc được thông tin nguồn. Dịch vụ có thể chưa sẵn sàng.";
-  status.textContent = "Không kết nối được thông tin dữ liệu. Vui lòng thử lại sau.";
-});
+}
+loadReadiness();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();

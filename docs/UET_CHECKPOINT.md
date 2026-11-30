@@ -1,5 +1,17 @@
 # CampusAI continuation checkpoint
 
+## Stream B ($0 Architecture Selection & Local H1-H3 Prep) - 30 November 2026 (Asia/Bangkok)
+
+Completed maximum local Stream B (`H1–H3`) engineering and official policy verification without modifying AI Core (`uet_grounded.py`, `uet_evidence.py`, `uet_answer.py`, `uet.py`), Readiness candidate behavior, question locks, `held-out40`, or Recovery budget (`17.2296h / 20.0h`):
+
+- **Selected $0 Stack ([UET_PUBLIC_RUNTIME.md](UET_PUBLIC_RUNTIME.md)):** **Render Free Web Service** (Docker `Dockerfile.lite`, `512 MB` RAM, `750h/mo`, **no credit card**) + **Upstash Redis Free** (`RemoteKVQuotaStore`, `500K cmd/mo`, **no credit card**) + **Vercel Hobby** (`vercel.json`, `100 GB/mo`, free preview protection, **no credit card**). Always Free VMs analyzed: GCP `e2-micro` rejected (mandatory billing card + overage charges); OCI Always Free `E2.1.Micro` retained only as fallback if owner already holds a VM.
+- **Deployment & Security Prep Implemented Locally:**
+  - [Dockerfile.lite](../Dockerfile.lite) + [.dockerignore](../.dockerignore) + [render.yaml](../render.yaml): embeds SHA-256 verified frozen lexical index (`bm25.json` + `sources.json`, `~336 KB`) read-only at `/app/index` with `CAMPUSAI_UET_RETRIEVAL_PROFILE=uet-lite-bm25` and `CAMPUSAI_UET_GENERATION_MODE=natural_grounded`, preserving CI non-root/512 MiB `/index:ro` checks.
+  - [uet_ingress.py](../src/campusai/deployment/uet_ingress.py), [uet_public.py](../scripts/operations/uet_public.py), [serve_uet_public.py](../scripts/operations/serve_uet_public.py): env-driven `PORT`/`RENDER_EXTERNAL_HOSTNAME`, validated private/CGNAT proxy CIDRs, `True-Client-IP` / right-to-left hop peeling immune to `X-Forwarded-For` spoofing, internal `/health` probe support, and constant-time `X-Staging-Token` `401` lock (`H3.1`).
+  - [admissions.js](../src/campusai/ui/scripts/admissions.js): bounded `GET /ready` wake-up polling for free-host cold start (stops on `401/403`, never auto-retries `POST /api/query`).
+  - [audit_uet_staging_security.py](../scripts/release/audit_uet_staging_security.py): zero-LLM `H3.3` security audit runner verified over Waitress.
+- **Single Remaining Owner Action to Unlock `H1 -> H3 -> T7 -> T8`:** Sign in with free accounts (Upstash + Render + Vercel) and supply `QUOTA_STORE_URL`/`QUOTA_STORE_TOKEN` + live Render/Vercel deploy authorization (plus confirmation to delete the 6 local `Readiness R` MP4s).
+
 ## Latest executed milestone - 30 November 2026 (Asia/Bangkok) — Readiness R PASS (6/6 Hard Gates)
 
 `Readiness R (T6.3)` is **COMPLETE and PASS** across all 6 hard Readiness Gates on the frozen `uet-lite-bm25` / `natural_grounded` candidate `06981e2a4cc81a3ee9af1aad7e68fc44e54a794a` (`CI` `46349778393` 6/6 SUCCESS, `UET Lite actual runtime` `46349778486` SUCCESS), with zero changes between `G3` (12 turns) and `R` (12 turns):

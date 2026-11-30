@@ -21,6 +21,10 @@
 !configs/local/
 !configs/local/dense-manifest.json
 !configs/local/runtime-assets.json
+!releases/
+!releases/uet/
+!releases/uet/reviewed-index-20261129.manifest.json
+!releases/uet/reviewed-index-20261129.zip
 **/__pycache__/**
 **/*.pyc
 **/.env*

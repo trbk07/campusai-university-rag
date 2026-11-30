@@ -1,0 +1,41 @@
+# Render Free Blueprint for Track B (uet-lite-bm25 + natural_grounded + RemoteKVQuotaStore)
+# Requires zero paid plans or trial upgrades; secrets stay sync: false (never committed).
+services:
+  - type: web
+    name: campusai-uet-admissions-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.lite
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: CAMPUSAI_UET_RETRIEVAL_PROFILE
+        value: uet-lite-bm25
+      - key: CAMPUSAI_UET_GENERATION_MODE
+        value: natural_grounded
+      - key: CAMPUSAI_PUBLIC_INDEX
+        value: /app/index
+      - key: CAMPUSAI_STATE_ROOT
+        value: /tmp/campusai-state
+      - key: CAMPUSAI_PUBLIC_BIND
+        value: "0.0.0.0"
+      - key: CAMPUSAI_PUBLIC_DAILY_LIMIT
+        value: "300"
+      - key: CAMPUSAI_TRUSTED_PROXY
+        value: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,127.0.0.1/32"
+      - key: CAMPUSAI_CLIENT_IP_HEADER
+        value: True-Client-IP
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: QUOTA_STORE_URL
+        sync: false
+      - key: QUOTA_STORE_TOKEN
+        sync: false
+      - key: CAMPUSAI_CLIENT_HMAC_KEY
+        sync: false
+      - key: CAMPUSAI_PUBLIC_ORIGIN
+        sync: false
+      - key: CAMPUSAI_STAGING_TOKEN
+        sync: false

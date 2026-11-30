@@ -1,5 +1,26 @@
 # UET public runtime boundary
 
+## Selected $0 Hosting Architecture & Stream B Prep - 30 November 2026 (Asia/Bangkok)
+
+### 1. Official Policy Verification: Always Free VM + SQLite vs Free PaaS + External KV
+
+| Option | Official Verified Terms (Nov 2026) | Card / Billing Risk | Suitability & Decision |
+| :--- | :--- | :--- | :--- |
+| **GCP Always Free (`e2-micro`)** | 1 `e2-micro` (1 GB RAM, 0.25 vCPU shared), 30 GB standard HDD, US-only (`us-west1`/`us-central1`/`us-east1`), **1 GiB/mo North America egress** | **Card + Active Billing Account required**; overages are billed automatically | **Rejected** — violates zero-billing/no-card-risk guardrail |
+| **OCI Always Free (`E2.1.Micro` / `A1.Flex`)** | `E2.1.Micro`: 1 GB RAM AMD; `A1.Flex`: ARM up to 2 OCPU/12 GB Free Tier pool (`Out of Host Capacity` common); 30-day $300 trial on signup; manual Linux/Nginx/DuckDNS domain needed for TLS | **Card + phone SMS required** (`~$1` temp hold; prepaid/virtual cards rejected); no billing without PAYG upgrade | **Secondary Fallback** — viable only if owner already holds an allocated OCI VM (`E2.1.Micro` fits Track B + SQLite) |
+| **Fly.io / HF Spaces Docker** | Fly.io cardless is 7-day $1 trial only; HF Spaces Docker compute requires paid PRO/Team plan | Card or Paid subscription required | **Rejected** |
+| **Render Free Web Service (`Track B`)** | **512 MB RAM**, **750 free instance-hours/mo**, **500 build pipeline min/mo**, sleeps after 15 min idle (~1 min wake-up); fits `uet-lite-bm25` (`40.3 MB` RSS / `28.4 MB` cgroup peak) | **No credit card required**; auto-suspends on limit breach with zero charges | **SELECTED Primary Backend** (`render.yaml` + `Dockerfile.lite`) |
+| **Upstash Redis Free (`H2` Store)** | **250–256 MB**, **500,000 commands/mo**, **10 GB/mo**, strong single-region consistency, native HTTPS REST `EVAL` API | **No credit card required** | **SELECTED Primary QuotaStore** (vs Cloudflare KV's 1,000 writes/day + eventual consistency) |
+| **Vercel Hobby** | **100 GB/mo** transfer, **100 deploys/day**, **Free Standard Deployment Protection (Vercel Auth)** for preview staging lock; `vercel.json` ready | **No credit card required** (strictly non-commercial) | **SELECTED Primary Frontend** (**Cloudflare Pages Free** unlimited static bandwidth + CF Access as secondary backup) |
+
+### 2. Stream B Local Implementation & Parity Ready (Zero AI Core Changes)
+
+- **Container & Index Parity (`Dockerfile.lite`, `.dockerignore`, `render.yaml`):** Builds Python `3.12-slim` with `CAMPUSAI_UET_RETRIEVAL_PROFILE=uet-lite-bm25`, `CAMPUSAI_UET_GENERATION_MODE=natural_grounded`, verifies SHA-256 of `releases/uet/reviewed-index-20261129.zip`, unpacks strictly `bm25.json` + `sources.json` (`~336 KB`) read-only into `/app/index` (`chmod 555`/`444`), excludes `5.8 MB` `dense.json`, and keeps UID `10001:10001` CI compatibility intact.
+- **PaaS Proxy, Anti-Spoofing & Staging Gate (`uet_ingress.py`, `uet_public.py`, `serve_uet_public.py`):** Supports `PORT`/`RENDER_EXTERNAL_HOSTNAME`/env-var configuration, verified private/CGNAT proxy CIDRs (blocking `/0` and wide public CIDRs), right-to-left hop counting or edge-overwritten `True-Client-IP` (immune to caller `X-Forwarded-For` spoofing), Render internal `/health` probes, and optional constant-time `X-Staging-Token` `401` enforcement (`H3.1`).
+- **Cold-Start UX & Security Verifier (`admissions.js`, `scripts/release/audit_uet_staging_security.py`):** Adds bounded `GET /ready` wake-up polling (no retry on `401`/`403`, never auto-retries `POST /api/query`), plus automated `H3.3` security checks verified locally over Waitress with `0` LLM calls.
+
+---
+
 ## Verified Lite runtime and hosting checkpoint - 30 November 2026 (Asia/Bangkok)
 
 Selected intended launch profile: **Track B (`uet-lite-bm25`)**, explicitly preapproved by the owner's Final Execution Directives while no suitable free Track A VM is allocated. Hybrid remains available for rollback and remains the default unless the explicit Lite environment profile is set.

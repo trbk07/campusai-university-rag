@@ -175,8 +175,81 @@ def test_sigterm_restores_handler_and_closes_application(tmp_path, monkeypatch):
     assert signal.getsignal(signal.SIGTERM) == previous
 
 
-def test_dockerfile_lite_pins_readiness_candidate_parity():
+def test_dockerfile_lite_and_render_blueprint_pin_readiness_parity(tmp_path):
     from pathlib import Path
-    text = (Path(__file__).resolve().parents[1] / 'Dockerfile.lite').read_text(encoding='utf-8')
+    import yaml
+    root = Path(__file__).resolve().parents[1]
+    text = (root / 'Dockerfile.lite').read_text(encoding='utf-8')
     assert 'CAMPUSAI_UET_RETRIEVAL_PROFILE=uet-lite-bm25' in text
     assert 'CAMPUSAI_UET_GENERATION_MODE=natural_grounded' in text
+    assert '/app/index' in text
+
+    blueprint = yaml.safe_load((root / 'render.yaml').read_text(encoding='utf-8'))
+    svc = blueprint['services'][0]
+    assert svc['plan'] == 'free' and svc['runtime'] == 'docker'
+    assert svc['dockerfilePath'] == './Dockerfile.lite'
+    assert svc['healthCheckPath'] == '/health'
+    envs = {entry['key']: entry for entry in svc['envVars']}
+    assert envs['CAMPUSAI_UET_RETRIEVAL_PROFILE']['value'] == 'uet-lite-bm25'
+    assert envs['CAMPUSAI_UET_GENERATION_MODE']['value'] == 'natural_grounded'
+    for secret_key in ('GEMINI_API_KEY', 'QUOTA_STORE_URL', 'QUOTA_STORE_TOKEN',
+                       'CAMPUSAI_CLIENT_HMAC_KEY', 'CAMPUSAI_PUBLIC_ORIGIN', 'CAMPUSAI_STAGING_TOKEN'):
+        assert envs[secret_key].get('sync') is False
+
+
+def test_serve_uet_public_accepts_render_env_configuration(tmp_path, monkeypatch):
+    pytest.importorskip('waitress')
+    captured = {}
+    monkeypatch.setattr('scripts.operations.local_state.configure_cpu_budget', lambda _: None)
+    monkeypatch.setattr(serve_uet_public, 'build_public_application',
+        lambda index, **kw: (captured.update(index=index, **kw) or object(), lambda: None))
+    seen_server = {}
+    monkeypatch.setattr('waitress.serve', lambda app, **opts: seen_server.update(opts))
+    state_dir = tmp_path / 'ephemeral-state'
+    monkeypatch.setenv('CAMPUSAI_PUBLIC_INDEX', str(tmp_path))
+    monkeypatch.setenv('CAMPUSAI_STATE_ROOT', str(state_dir))
+    monkeypatch.setenv('RENDER_EXTERNAL_HOSTNAME', 'campusai-staging.onrender.com')
+    monkeypatch.setenv('CAMPUSAI_PUBLIC_ORIGIN', 'https://campusai-ui.vercel.app')
+    monkeypatch.setenv('CAMPUSAI_TRUSTED_PROXY', '10.0.0.0/8,127.0.0.1/32')
+    monkeypatch.setenv('CAMPUSAI_CLIENT_IP_HEADER', 'True-Client-IP')
+    fixture_gate = 'fixture-gate-' + '000011112222'
+    monkeypatch.setenv('CAMPUSAI_STAGING_TOKEN', fixture_gate)
+    monkeypatch.setenv('CAMPUSAI_PUBLIC_DAILY_LIMIT', '300')
+    monkeypatch.setenv('CAMPUSAI_PUBLIC_BIND', '0.0.0.0')
+    monkeypatch.setenv('PORT', '10000')
+    serve_uet_public.main([])
+    assert captured['host'] == 'campusai-staging.onrender.com'
+    assert captured['client_ip_header'] == 'True-Client-IP'
+    assert captured['staging_token'] == fixture_gate
+    assert seen_server['host'] == '0.0.0.0' and seen_server['port'] == 10000
+
+
+def test_staging_security_audit_passes_with_zero_llm_calls(tmp_path, monkeypatch):
+    from campusai.retrieval.bm25_index import BM25Index
+    from campusai.uet_web import make_uet_wsgi_app
+    from scripts.release.audit_uet_staging_security import run_security_audit
+    items = [dict(chunk_id='1', content='Ngành CNTT chỉ tiêu 200', metadata=dict(
+        admission_year=2026, topic='programmes', status='official'))]
+    manifest = dict(corpus_id='uet-lite-test', created_at='2026-11-30T00:00:00Z')
+    monkeypatch.setattr('campusai.uet_web.answer_uet',
+        lambda *a, **k: (_ for _ in ()).throw(AssertionError('llm_must_not_be_called')))
+    core = make_uet_wsgi_app(BM25Index(items), None, object(), manifest=manifest)
+    audit_gate = 'audit-gate-' + 'aaaabbbbcccc'
+    app = public_uet_ingress(core, DurableQueryAdmission(tmp_path, daily_limit=20, client_rpm=3),
+        host='api.example.test', origin='https://ui.example.test',
+        trusted_proxy='127.0.0.1', client_ip_header='True-Client-IP', staging_token=audit_gate)
+    with running(app) as port:
+        report = run_security_audit(
+            f'http://127.0.0.1:{port}',
+            allowed_origin='https://ui.example.test',
+            staging_token=audit_gate,
+            proxy_headers={
+                'Host': 'api.example.test',
+                'X-Forwarded-Proto': 'https',
+                'True-Client-IP': '203.0.113.55',
+            },
+            check_rate_limit=True,
+            rate_limit_burst=5,
+        )
+    assert report['provider_calls'] == 0
+    assert report['pass'] is True, json.dumps(report, indent=2)
