@@ -24,4 +24,6 @@ def test_remaining36_preserves_original_bank_and_full_readiness24():
     assert schedule['readiness']['turns'] == 24
     assert schedule['readiness']['minimum_complete_answers'] == 22
     assert schedule['readiness']['single_candidate_for_all_24']
-    assert schedule['prerequisites_status'] == 'NOT_MET'
+    assert schedule['prerequisites_status'] == 'PASS'
+    assert schedule['original_bank_unchanged']
+    assert not schedule['heldout_opened']

@@ -13,7 +13,7 @@
   "consumed": {
     "technical_groups": 3,
     "native_development_turns": 36,
-    "generation_configurations": 1,
+    "generation_configurations": 2,
     "total_questions": 36,
     "total_provider_calls": 29
   },
@@ -44,7 +44,7 @@
   "heldout_opened": false,
   "status": "T6_G2_DIAGNOSTIC_COMPLETE_NOT_MET_READINESS_STOPPED",
   "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-30T02:56:56.460695+00:00",
+  "last_updated_utc": "2026-11-30T03:22:18.389422+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -60,13 +60,13 @@
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 15.9916,
-    "remaining_to_20_hour_wall_cap": 4.0084,
-    "last_calculated_utc": "2026-11-30T02:56:56.460695+00:00",
+    "phase_wall_elapsed_hours_upper_bound": 16.4144,
+    "remaining_to_20_hour_wall_cap": 3.5856,
+    "last_calculated_utc": "2026-11-30T03:22:18.389422+00:00",
     "verified_g2_collector_execution_seconds": 310.465,
     "inactive_waits": "No explicit sleep/pause interval was recorded during the G2 collection. No inactive interval is subtracted without evidence; unclassified wall intervals remain inside the conservative phase upper bound. Exact human active effort is not measured."
   },
-  "generation_B": "Opt-in natural_grounded schema/guard implementation; offline replay passed, but no provider/native measurement or readiness approval. One verified provider configuration remains recorded.",
+  "generation_B": "Opt-in natural_grounded schema/guard on uet-lite-bm25 (29c71e83); measured on original G2 diagnostic (12 questions, 13 provider calls, 4/10 complete cited answerable turns, 4 validation HTTP 502 rejections, 2 false abstentions) and REJECTED for Readiness. Both generation configurations (A and B) are now consumed.",
   "native_launch_failures": {
     "cohort": "G2",
     "collector_launches": 3,
