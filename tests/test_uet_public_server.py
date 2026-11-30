@@ -173,3 +173,10 @@ def test_sigterm_restores_handler_and_closes_application(tmp_path, monkeypatch):
             '--trusted-proxy', '127.0.0.1', '--daily-limit', '10'])
     assert result.value.code == 0 and closed == [True]
     assert signal.getsignal(signal.SIGTERM) == previous
+
+
+def test_dockerfile_lite_pins_readiness_candidate_parity():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[1] / 'Dockerfile.lite').read_text(encoding='utf-8')
+    assert 'CAMPUSAI_UET_RETRIEVAL_PROFILE=uet-lite-bm25' in text
+    assert 'CAMPUSAI_UET_GENERATION_MODE=natural_grounded' in text
