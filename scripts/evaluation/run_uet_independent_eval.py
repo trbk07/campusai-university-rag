@@ -40,6 +40,8 @@ def run_segment(
     browser_exe: Path,
     out_dir: Path,
     journal_path: Path,
+    manifest_path: Path | None = None,
+    case_prefix: str = "post-t7",
 ) -> dict:
     """Execute one contiguous segment in isolated HeadlessLocal Chrome without duplicate questions."""
     for rel, expected in manifest["serving_files_sha256"].items():
@@ -54,6 +56,7 @@ def run_segment(
     journal.execute("CREATE TABLE attempts(digest TEXT PRIMARY KEY,turn INTEGER,status TEXT,request TEXT,response TEXT)")
 
     locks = check_new_questions(root, [t["question"] for t in turns])
+    mpath = manifest_path or (root / "benchmarks/uet/results/post_t7_independent/frozen_manifest.json")
     receipt = {
         "kind": "uet_post_t7_independent_segment",
         "segment": segment_idx,
@@ -62,7 +65,7 @@ def run_segment(
         "prior_turns": prior_count,
         "deployment_profile": manifest["deployment_profile"],
         "generation_mode": manifest["generation_mode"],
-        "frozen_manifest_sha256": _file_sha256(root / "benchmarks/uet/results/post_t7_independent/frozen_manifest.json"),
+        "frozen_manifest_sha256": _file_sha256(mpath),
         "lock_preflight": locks,
         "responses": [],
     }
@@ -217,8 +220,32 @@ def run_segment(
             receipt["ended_utc"] = datetime.now(timezone.utc).isoformat()
             save()
             journal.close()
-            persist_attempt_locks(root, journal_path, case_id=f"post-t7-seg{segment_idx}")
+            persist_attempt_locks(root, journal_path, case_id=f"{case_prefix}-seg{segment_idx}")
     return receipt
+
+
+def _segment_turns(questions_path: Path, segment_size: int) -> list[list[dict]]:
+    rows = read_rows(questions_path)
+    validate_questions(rows, rows[0]["selected_sources"])
+    convs: list[list[dict]] = []
+    cur_id = None
+    for row in rows:
+        item = {**row, "reset": row["turn"] == 1}
+        if row["conversation_id"] != cur_id:
+            convs.append([item])
+            cur_id = row["conversation_id"]
+        else:
+            convs[-1].append(item)
+    segments: list[list[dict]] = []
+    buf: list[dict] = []
+    for conv in convs:
+        if buf and len(buf) + len(conv) > segment_size:
+            segments.append(buf)
+            buf = []
+        buf.extend(conv)
+    if buf:
+        segments.append(buf)
+    return segments
 
 
 def main():
@@ -226,20 +253,26 @@ def main():
     parser.add_argument("--freeze-only", action="store_true")
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--start-segment", type=int, default=1)
+    parser.add_argument("--questions", type=Path, default=Path("benchmarks/uet/post_t7_independent/questions.jsonl"))
+    parser.add_argument("--gold", type=Path, default=Path("benchmarks/uet/post_t7_independent/gold.jsonl"))
+    parser.add_argument("--manifest", type=Path, default=Path("benchmarks/uet/results/post_t7_independent/frozen_manifest.json"))
+    parser.add_argument("--prefix", default="uet-post-t7-20261130")
+    parser.add_argument("--segment-size", type=int, default=10)
+    parser.add_argument("--tag", default="uet-post-t7-eval")
     parser.add_argument("--index", type=Path, default=Path("data/uet/index-release-reviewed-final-20261129"))
     parser.add_argument("--browser", type=Path, default=Path("C:/Program Files/Google/Chrome/Application/chrome.exe"))
     args = parser.parse_args()
 
     root = Path.cwd().resolve()
     git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
-    manifest_path = root / "benchmarks/uet/results/post_t7_independent/frozen_manifest.json"
-    q_path = root / "benchmarks/uet/post_t7_independent/questions.jsonl"
-    g_path = root / "benchmarks/uet/post_t7_independent/gold.jsonl"
+    manifest_path = args.manifest if args.manifest.is_absolute() else root / args.manifest
+    q_path = args.questions if args.questions.is_absolute() else root / args.questions
+    g_path = args.gold if args.gold.is_absolute() else root / args.gold
 
     if args.freeze_only:
         manifest = build_frozen_manifest(root, root / args.index, git_sha)
         manifest["kind"] = "uet_post_t7_frozen_candidate_manifest"
-        manifest["pre_heldout_tag"] = "uet-post-t7-eval"
+        manifest["pre_heldout_tag"] = args.tag
         manifest["questions_sha256"] = _file_sha256(q_path)
         manifest["gold_sha256"] = _file_sha256(g_path)
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -251,7 +284,7 @@ def main():
         parser.error("Specify --freeze-only or --run")
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    segments = segment_holdout_turns(q_path, segment_size=10)
+    segments = _segment_turns(q_path, segment_size=args.segment_size)
     all_turns = [t for seg in segments for t in seg]
     if args.start_segment == 1:
         check_new_questions(root, [t["question"] for t in all_turns])
@@ -262,8 +295,8 @@ def main():
         if idx > args.start_segment:
             time.sleep(3)
         seg_turns = segments[idx - 1]
-        out_dir = root / f".local_artifacts/uet-post-t7-20261130-seg{idx}"
-        journal_path = root / f"evaluation/uet-post-t7-20261130-seg{idx}/attempts.sqlite3"
+        out_dir = root / f".local_artifacts/{args.prefix}-seg{idx}"
+        journal_path = root / f"evaluation/{args.prefix}-seg{idx}/attempts.sqlite3"
         rec = run_segment(
             root,
             manifest,
@@ -274,6 +307,8 @@ def main():
             browser_exe=args.browser,
             out_dir=out_dir,
             journal_path=journal_path,
+            manifest_path=manifest_path,
+            case_prefix=args.prefix,
         )
         prior += len(seg_turns)
         summary.append({

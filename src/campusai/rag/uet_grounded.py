@@ -12,8 +12,8 @@ _FIELDS = {"status", "answer_vi", "cited_evidence_ids", "missing_scope_note"}
 _CODE = re.compile(r"\bCN\d+[A-Z0-9]*\b", re.IGNORECASE)
 _NUMBER = re.compile(r"(?<![\w])\d+(?:[.,]\d+)*(?![\w])")
 _MARKER = re.compile(r"\[E(\d+)\]")
-_SENTENCE_SPLIT = re.compile(r"[;!?]+|\.(?!\d)\s+|\n+")
-_CONJUNCTION_SPLIT = re.compile(r"\s+(?:và|and|nhưng|but|hoặc)\s+", re.IGNORECASE)
+_SENTENCE_SPLIT = re.compile(r"[!?]+|\.(?!\d)\s+|\n+")
+_CONJUNCTION_SPLIT = re.compile(r"(?:\s+(?:và|and|nhưng|but|hoặc)\s+|;\s*)", re.IGNORECASE)
 _CLAUSE_SPLIT = re.compile(r"(\s+(?:và|and|nhưng|but|hoặc)\s+|[;!?]+|\.(?!\d)\s+|\n+)", re.IGNORECASE)
 
 _METRICS = {
@@ -183,9 +183,10 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
     if status != "answered":
         if re.search(r"https?://|www\.", answer, re.I) or _number_pairs(answer):
             raise LLMResponseError("Abstaining UET response contains unverified answer")
-        if _NUMBER.search(_CODE.sub("", re.sub(r"\b20\d{2}\b", "", answer))):
+        unverified_num = re.compile(r"(?<!\w)\d+(?:[.,]\d+)+|\b\d{2,}\b")
+        if unverified_num.search(_CODE.sub("", re.sub(r"\b20\d{2}\b", "", answer))):
             raise LLMResponseError("Abstaining UET response contains unverified number")
-        if _NUMBER.search(_CODE.sub("", re.sub(r"\b20\d{2}\b", "", note))):
+        if unverified_num.search(_CODE.sub("", re.sub(r"\b20\d{2}\b", "", note))):
             raise LLMResponseError("UET scope note contains an unverified fact")
         return True
     if _is_critical(note):
@@ -219,7 +220,7 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
             source_numbers = {item.group().replace(",", ".") for item in _NUMBER.finditer(_CODE.sub("", source))}
             source_year = record.get("metadata", {}).get("admission_year", record.get("admission_year"))
             if type(source_year) is int and re.search(
-                rf"\b(?:nam(?:\s+(?:hoc|xet\s+tuyen|tuyen\s+sinh))?|tuyen\s+sinh|mua(?:\s+tuyen)?|khoa|year)\s+{source_year}\b(?![./%])",
+                rf"\b(?:nam(?:\s+(?:hoc|xet\s+tuyen|tuyen\s+sinh))?|tuyen\s+sinh|mua(?:\s+tuyen)?|khoa|year)(?:\s+(?:uet|dhcn|dhqghn|dai\s+hoc(?:\s+chinh\s+quy)?))?\s+{source_year}\b(?![./%])",
                 _fold(clause),
             ):
                 source_numbers.add(str(source_year))

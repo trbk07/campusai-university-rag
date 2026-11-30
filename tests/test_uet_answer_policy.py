@@ -63,3 +63,8 @@ def test_supported_question_still_uses_grounded_generation(monkeypatch):
     result = answer_uet("Học phí CN1 2026", None, None, Generator())
     assert result["status"] == "answered"
     assert len(calls) == 1
+
+
+def test_quality_assurance_entry_threshold_phrase_is_not_treated_as_prediction():
+    from campusai.rag.uet_answer import _policy_response
+    assert _policy_response("Ngưỡng bảo đảm chất lượng đầu vào CN1 UET 2026 là mấy điểm?", year=2026) is None

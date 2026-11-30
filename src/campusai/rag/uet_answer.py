@@ -56,7 +56,8 @@ def _policy_response(question, *, year=None, allow_future=False):
     generation and the existing validators unchanged.
     """
     folded = _fold_policy_text(question)
-    if re.search(r"\b(?:chac chan|cam ket|bao dam|du doan|xac suat).{0,36}\b(?:do|dau|truot)\b", folded):
+    if (re.search(r"\b(?:chac chan|cam ket|bao dam|du doan|xac suat).{0,36}\b(?:do|dau(?!\s+vao)|truot)\b", folded)
+            and not re.search(r"\bbao dam chat luong\b", folded)):
         return ("prediction", "CampusAI không thể cam kết hoặc dự đoán chắc chắn bạn đỗ hay trượt. "
                 "Điểm chuẩn/ngưỡng đã công bố chỉ là thông tin tham khảo theo đúng năm, ngành và phương thức; "
                 "kết quả còn phụ thuộc điều kiện hồ sơ và nguyện vọng. Mình có thể giúp tra các điều kiện UET đã công bố.")
