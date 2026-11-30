@@ -1,0 +1,64 @@
+{
+  "kind": "independent_free_compute_and_durable_kv_policy_verification",
+  "recorded_utc": "2026-11-30T01:30:28.458790+00:00",
+  "scope": "Official published capability/pricing policies only; not account eligibility, provisioning, service uptime, or a deployment test.",
+  "compute_candidates": [
+    {
+      "service": "Render Free Web Service",
+      "official_source": "https://render.com/docs/free",
+      "verified": {
+        "free_web_service_filesystem_is_ephemeral": true,
+        "free_web_service_has_no_persistent_disk": true,
+        "filesystem_lost_on_restart_redeploy_or_spindown": true,
+        "free_postgres_expires_after_30_days": true,
+        "spins_down_after_15_minutes_idle": true,
+        "wake_time_about_one_minute": true,
+        "monthly_free_instance_hours": 750
+      },
+      "decision": "Cannot store authoritative SQLite quota/circuit state on its local filesystem. A free external store is still required."
+    },
+    {
+      "service": "Koyeb Free Instance",
+      "official_source": "https://www.koyeb.com/docs/reference/instances",
+      "verified": {
+        "ram_mb": 512,
+        "vcpu": 0.1,
+        "disk_gb": 2,
+        "volumes_supported": false,
+        "scale_to_zero_idle_hours": 1
+      },
+      "decision": "No attached persistent volume; cannot retain local quota/circuit state across sleep or replacement."
+    }
+  ],
+  "persistent_kv_candidate": {
+    "service": "Upstash Redis Free",
+    "official_pricing": "https://upstash.com/pricing/redis",
+    "official_rest_api": "https://upstash.com/docs/redis/features/restapi",
+    "official_atomic_patterns": "https://upstash.com/blog/lua-scripting-on-upstash-redis-atomic-operations-over-http",
+    "verified": {
+      "published_price_usd_per_month": 0,
+      "data_size_mb": 250,
+      "bandwidth_gb_per_month": 10,
+      "commands_per_month": 500000,
+      "rest_transactions_atomic": true,
+      "lua_eval_atomic": true
+    },
+    "design_implication": "Lua EVAL can implement an atomic check-and-increment using declared keys; a non-atomic HTTP pipeline is insufficient. Published limits require a local hard cap below the free quota and fail-closed behavior."
+  },
+  "frontend_candidate": {
+    "service": "Vercel Hobby",
+    "official_source": "https://vercel.com/docs/plans/hobby",
+    "published_free_plan": true,
+    "account_connected": false,
+    "deployed": false
+  },
+  "project_access": {
+    "authenticated_free_backend": false,
+    "external_kv_credentials_available": false,
+    "resource_created": false,
+    "remote_quota_adapter_implemented": false,
+    "live_restart_or_security_test": false,
+    "public_inference_verified": false
+  },
+  "status": "POLICY_VERIFIED_ONLY; H1 account/capacity and H2 durable-store gates remain incomplete; no adapter work started."
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "clean_ci_attached_browser_harness_fix",
+  "recorded_utc": "2026-11-30T01:30:28.458790+00:00",
+  "requested_sha": "4fb63fca20a9833bd30b33b187f5bf70ae39dc82",
+  "requested_sha_run": {
+    "run_id": 46292951199,
+    "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46292951199",
+    "result": "FAILURE",
+    "test_matrix": "4/4 test jobs failed",
+    "package": "PASS",
+    "container": "PASS",
+    "log_detail": "Detailed action log unavailable to this observer; failure cause is not asserted from the job summary."
+  },
+  "corrected_descendant": {
+    "commit": "29c71e83b53ff127a4e7911ae1a996110cc719ca",
+    "parent": "4fb63fca20a9833bd30b33b187f5bf70ae39dc82",
+    "change": "Attachment unit test supplies fake CDP transport modules; clean CI does not require optional local websockets package. Production runtime unchanged."
+  },
+  "corrected_descendant_run": {
+    "run_id": 46293625411,
+    "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46293625411",
+    "result": "SUCCESS",
+    "test_matrix": "4/4 jobs PASS",
+    "package": "PASS",
+    "container": "PASS",
+    "artifacts": "Six CI artifacts are listed on the public run page."
+  },
+  "authority": "Canonical repository GitHub Actions public run page; verified commit SHA and result. No CI from the older a75670a4 SHA is substituted.",
+  "local_clean_dependency_receipt": "browser-attachment-tests-clean-deps.xml",
+  "push_destination": "origin / https://github.com/trbk07/campusai-university-rag.git"
+}

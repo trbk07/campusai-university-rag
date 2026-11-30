@@ -42,9 +42,9 @@
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": false,
-  "status": "T1_T5_PASS_ATTACHED_BROWSER_VIDEO_PASS_HARNESS_CI_PENDING",
+  "status": "T1_T5_PASS_T6_G2_PREREQUISITES_PASS_DIAGNOSTIC_PENDING",
   "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-29T17:57:52.806579+00:00",
+  "last_updated_utc": "2026-11-30T01:32:17.017199+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -60,8 +60,10 @@
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 7.0072,
-    "inactive_waits": "Not individually separated; conservative upper bound is elapsed wall time from authorized start through latest verified checkpoint."
+    "phase_wall_elapsed_hours_upper_bound": 14.5806,
+    "inactive_waits": "Not individually separated; conservative upper bound is elapsed wall time from authorized start through latest verified checkpoint.",
+    "remaining_to_20_hour_wall_cap": 5.4194,
+    "last_calculated_utc": "2026-11-30T01:32:17.017199+00:00"
   },
   "generation_B": "Opt-in natural_grounded schema/guard implementation; offline replay passed, but no provider/native measurement or readiness approval. One verified provider configuration remains recorded.",
   "native_launch_failures": {
@@ -106,7 +108,7 @@
     "path": "docs/evidence/uet-lite-runtime/local-metrics.json"
   },
   "documentation_verification": {
-    "recorded_utc": "2026-11-29T17:41:06.786080+00:00",
+    "recorded_utc": "2026-11-30T01:32:17.017199+00:00",
     "completed_tasks": [
       "T1.1",
       "T1.2",
@@ -136,27 +138,38 @@
     "new_total_provider_calls": 0,
     "cohort_reconciliation": "24 of the existing 60 native turns already consumed. Do not reinterpret 12+24+24 as an additional allowance. No new cohort sent.",
     "effort_status": "Exact prior active effort unavailable; preserve conservative phase wall-time upper bound rather than inventing exact hours.",
-    "native_prerequisites_status": "NOT_MET: host execution approval unavailable; source/runtime/video/quota/locks pass",
+    "native_prerequisites_status": "PASS for the original G2 diagnostic under the protocol-approved owner-reported Free Tier basis; account state was not independently dashboard-verified.",
     "corpus_frozen": true,
-    "hosting_policy_preflight": "docs/evidence/uet-v33-ci-repair-20261129/hosting-policy-preflight.json"
+    "hosting_policy_preflight": "docs/evidence/uet-v33-ci-repair-20261129/hosting-policy-preflight.json",
+    "native_source_ci_commit": "29c71e83b53ff127a4e7911ae1a996110cc719ca",
+    "native_source_ci_run_id": 46293625411,
+    "questions_started_in_this_checkpoint": 0,
+    "provider_calls_started_in_this_checkpoint": 0
   },
   "t6_schedule": {
     "path": "benchmarks/uet/recovery/t6_remaining36.json",
-    "sha256": "420f58e09cc9254b01c0b5afe25192390a104b9420f45d6ce896a92d996f4035",
+    "sha256": "37105cd026a5ee646fc5db4015aac6a0f75629b717b2c2afb97871d15ba1bce6",
     "remaining_total_questions": 36,
     "maximum_new_provider_calls": 72,
     "development_diagnostic_questions": 12,
     "readiness_questions": 24,
     "previous_native_results_not_pooled": true,
-    "native_prerequisites_met": false
+    "native_prerequisites_met": true,
+    "prerequisite_receipt": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/README.md"
   },
   "clean_ci": {
-    "source_commit": "a75670a4d344d091075f27c81f7b77140d30f184",
-    "run_id": 46289864399,
+    "source_commit": "29c71e83b53ff127a4e7911ae1a996110cc719ca",
+    "parent_commit": "4fb63fca20a9833bd30b33b187f5bf70ae39dc82",
+    "run_id": 46293625411,
+    "url": "https://github.com/trbk07/campusai-university-rag/actions/runs/46293625411",
     "four_test_jobs": "PASS",
     "package": "PASS",
     "container": "PASS",
-    "current_context_source": "PASS: all four matrix tests plus package and container"
+    "previous_requested_sha_run": {
+      "source_commit": "4fb63fca20a9833bd30b33b187f5bf70ae39dc82",
+      "run_id": 46292951199,
+      "result": "FAILURE; retained, not counted as green"
+    }
   },
   "native_execution_blocker": "docs/evidence/uet-v33-ci-repair-20261129/native-execution-blocker-a75670a4.json",
   "hosting_local_restart_check": {
@@ -179,8 +192,16 @@
     "runtime_sources_equal_a75670a4": true
   },
   "native_browser_attachment": {
-    "status": "PASS zero-question actual video preflight; harness CI pending",
-    "experiment": "docs/evidence/uet-v33-ci-repair-20261129/browser-attachment-experiment.json",
+    "status": "PASS: fresh standalone Chrome on 127.0.0.1, CDP attachment and actual MP4 metadata verified; zero questions/provider calls.",
+    "experiment": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/browser-target-and-video.json",
+    "recording": "D:/Project/.local_artifacts/uet-native-attachment-video-20261130-r3/videos/web-session.mp4",
+    "sha256": "e90dfb869c7515627fd9007f50653370833fb3399a75e2eea16a6cef8c7729dc",
     "production_runtime_changed": false
+  },
+  "native_prerequisites_status": "PASS for the original G2 diagnostic under the protocol-approved owner-reported Free Tier basis; account state was not independently dashboard-verified.",
+  "hosting_policy_verification": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/hosting-policy-verification.json; published policy only; account/remote store remain unverified",
+  "native_preflight_receipts": {
+    "question_locks": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/question-lock-preflight.json",
+    "quota_circuit": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/provider-quota-preflight.json"
   }
 }

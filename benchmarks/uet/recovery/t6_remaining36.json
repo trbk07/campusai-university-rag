@@ -232,23 +232,25 @@
     "cases/r-s2.json": "07149bceb7afaa09b471a0e928efe66c487201e6ac1c35700a86a997b4cfd02f",
     "cases/r-s3.json": "d132aebd86e46411d63db8bde912d2220841c5b99a86ff68b7b64e0113ba2069"
   },
-  "prerequisites_status": "NOT_MET",
+  "prerequisites_status": "PASS",
   "prerequisites": {
     "T1_accounting": "PASS: 25 original bank files and 135 retained journal hashes unchanged; registry unchanged",
     "T2": "PASS: exact-source Linux Lite CI runtime 46289864120 at a75670a4d344d091075f27c81f7b77140d30f184",
     "T3": "PASS local: 33 context tests and full regression",
     "T4_4": "PASS: bounded repair, 429/503 propagation and two-call durable accounting",
     "T5": "PASS local: replay 32/32 and 6/6; full 3682 pass, 1 skip",
-    "current_source_clean_CI": "PASS: all six jobs in 46289864399 at a75670a4d344d091075f27c81f7b77140d30f184",
-    "current_provider_free_entitlement": "AUTHORIZED_OWNER_REPORTED: Free Tier report and explicit original12 authorization; not independent dashboard verification",
-    "browser_transport_after_previous_connection_reset": "PASS: escalated absolute-profile CDP/video preflight; unchanged security flags",
+    "current_source_clean_CI": "PASS: clean six-job run 46293625411 at 29c71e83b53ff127a4e7911ae1a996110cc719ca; requested 4fb63fc run 46292951199 failed and is retained.",
+    "current_provider_free_entitlement": "PASS per existing explicit owner report and authorization; 15 RPM/250000 input TPM/500 RPD for fixed model; not independently dashboard-verified.",
+    "browser_transport_after_previous_connection_reset": "PASS: fresh dedicated Chrome process, loopback-only CDP target, sandbox attachment and valid encoded/decoded MP4; zero questions/provider calls.",
     "heldout40": "CLOSED until T6 and H1-H3 all pass",
-    "lock_preflight": "PASS: original12 fresh against registry and all135 journals; immediate segment checks remain mandatory",
-    "host_execution_approval": "PASS for standalone unchanged-security Chrome; sandbox CDP/DOM/screenshot and real video preflight PASS. Collector needs no elevated execution.",
-    "native_harness_CI": "PENDING for new attach option; production runtime remains a75670a4"
+    "lock_preflight": "PASS: 12 original G2 questions unique and fresh against unchanged registry and all 135 retained journals; immediate segment checks remain mandatory.",
+    "host_execution_approval": "PASS: dedicated unchanged-security Chrome launched with host execution; sandbox collector attaches over 127.0.0.1 only.",
+    "native_harness_CI": "PASS on corrected test-isolation descendant 29c71e83; 4fb63fc itself failed clean CI. Production runtime unchanged.",
+    "quota_circuit": "PASS: read-only SQLite integrity and policy check; zero recent reservations, leases or cooldown; exact counters retained; recheck immediately before each segment."
   },
   "heldout_opened": false,
   "question_retries": 0,
   "provider_transport_retries": 0,
-  "quota_or_circuit_reset": false
+  "quota_or_circuit_reset": false,
+  "prerequisite_receipt": "docs/evidence/uet-v33-native-g2-prerequisites-20261130/README.md"
 }

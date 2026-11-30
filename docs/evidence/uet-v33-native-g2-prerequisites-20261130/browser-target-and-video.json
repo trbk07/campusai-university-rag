@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-11-30T01:13:27.374726+00:00",
+  "ended_utc": "2026-11-30T01:13:31.046007+00:00",
+  "browser_target": {
+    "id": "902C4020B4039E5E5960C1010DE60E55",
+    "url": "data:text/html,<title>Loopback attachment verification</title><main>Dedicated Chrome target; no inference</main>"
+  },
+  "actual_browser_viewport": true,
+  "capture": "Chrome CDP Page.captureScreenshot JPEG, actual frame timestamps, constant-rate MP4",
+  "fps": 10,
+  "encoded_frames": 18,
+  "decoded_frames": 18,
+  "elapsed_seconds": 1.7922264999999697,
+  "bytes": 50802,
+  "sha256": "e90dfb869c7515627fd9007f50653370833fb3399a75e2eea16a6cef8c7729dc",
+  "error": null,
+  "retention": "Owner review pending. Do not delete without confirmation. Local video excluded from Git.",
+  "questions": 0,
+  "provider_calls": 0,
+  "screenshot_sha256": "472e951c5e36a6100d3cc811403db37f3ff8c1aae0792d37ca016ff4178f740e",
+  "browser_pid": 26064,
+  "cdp_bind_address": "127.0.0.1",
+  "cdp_port": 59142,
+  "cdp_loopback_marker_verified": true,
+  "live_target_count": 1,
+  "live_target_ids": [
+    "902C4020B4039E5E5960C1010DE60E55"
+  ],
+  "live_target_verified_at_utc": "2026-11-30T01:25:48.252668+00:00",
+  "mp4_local_path": ".local_artifacts/uet-native-attachment-video-20261130-r3/videos/web-session.mp4",
+  "mp4_git_ignored": true,
+  "prior_sandbox_launch": {
+    "status": "FAILED_WITHOUT_TARGET",
+    "reason": "Sandbox-launched Chrome exited after GPU process failure; dedicated host execution subsequently succeeded with unchanged security flags.",
+    "total_questions": 0,
+    "total_provider_calls": 0,
+    "stderr_sha256": "71974cfd3a384b2037d056132191db23ab3c584755c8c4570fbc9bde5e2dd17d",
+    "retained": true
+  }
+}
