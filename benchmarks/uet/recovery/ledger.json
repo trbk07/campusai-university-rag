@@ -42,9 +42,16 @@
   },
   "effort_accounting": "Use phase wall elapsed as a conservative upper bound; track long inactive waits separately. Do not claim wall elapsed equals human effort.",
   "heldout_opened": false,
-  "status": "H1_H3_LIVE_VERIFIED_AWAITING_BUDGET_AND_T7_AUTHORIZATION",
-  "hosting_status": "PASS: H1-H3 verified live at $0 (Vercel Hobby + Render Free + Upstash Redis Free); staging locked with X-Staging-Token; held-out40 remains CLOSED pending owner budget clearance.",
-  "last_updated_utc": "2026-11-30T08:37:00+00:00",
+  "status": "T7_AUTHORIZED_FREEZING_PRE_HELDOUT",
+  "hosting_status": "PASS: H1-H3 verified live at $0 (Vercel Hobby + Render Free + Upstash Redis Free); staging locked with X-Staging-Token; owner authorized +3.0h extension and T7->T8.",
+  "last_updated_utc": "2026-11-30T08:43:00+00:00",
+  "authorized_budget_extension": {
+    "authorized_utc": "2026-11-30T08:41:35+00:00",
+    "additional_effort_hours": 3.0,
+    "baseline_active_adjusted_hours": 18.9735,
+    "active_adjusted_cap_hours": 21.9735,
+    "scope": "T7 (held-out40 freeze, 1-shot run, 6-gate scoring) and T8 (public production unlock, external desktop/mobile smoke, v1.0.0)"
+  },
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
