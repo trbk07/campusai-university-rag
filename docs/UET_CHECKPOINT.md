@@ -1,6 +1,21 @@
 # CampusAI continuation checkpoint
 
-## Latest executed milestone - 30 November 2026 (Asia/Bangkok)
+## Latest executed milestone - 30 November 2026 (Asia/Bangkok) — Post-G2 Owner-Authorized Bounded Fix
+
+On 30 November 2026 (`03:46:27 UTC`), the owner explicitly authorized **1 bounded fix** on `uet_grounded.py` and `uet_evidence.py` before running `Readiness R (T6.3)`, confirmed review and deletion of the 3 local G2 MP4s (`s1`, `s2`, `s3`; SHA-256 verified before unlink, metadata/screenshots/traces retained), and directed keeping `H1/H3` blocked until owner free-host/KV access is supplied.
+
+- **Bounded fix (`uet_grounded.py`, `uet_evidence.py`):**
+  1. `split_clauses` splits on Vietnamese conjunctions (`và`/`hoặc`/`nhưng`) only after a `[Ei]` marker so noun phrases like `Mạng máy tính và truyền thông dữ liệu` and multi-condition clauses ending in `[Ei]` are not falsely rejected as uncited clauses, while uncited clauses following `[Ei] và ...` remain blocked.
+  2. Multi-record citations (`[E1][E2]`) are allowed when all cited records independently verify every code, number, metric/value, year, and negation and do not mix distinct programme codes; mixed-programme citations remain blocked.
+  3. Year-phrase matching includes `năm xét tuyển <year>`, `tuyển sinh <year>`, `mùa <year>`, `khóa <year>` against the cited record's `admission_year`.
+  4. `_scope` discards `methods` and contrastive `cutoff` (`có phải điểm trúng tuyển không`) when `entry_threshold` is the requested topic.
+- **Offline qualification gates (zero LLM calls):**
+  - Offline Replay ([offline-replay.json](evidence/uet-v33-g3-replay-20261130/offline-replay.json)): **PASS** (`32/32` historical valid drafts preserved, `6/6` adversarial controls blocked, `0` escapes, `8` provider failures `N/A`, `4/7` original validation rejections recovered).
+  - Dev80 Lite retrieval ([dev80_scores-post-g2-fix.json](../benchmarks/uet/results/uet-lite-bm25/dev80_scores-post-g2-fix.json)): **PASS** (`67/70` Strict Recall@5).
+  - Full local test suite: **3,702 passed, 1 skipped**; `secret_scan` PASS; `git diff --check` clean.
+- **Next step:** Verify clean CI on this exact candidate, then run preflight checks and `Readiness R (T6.3)` (`G3` + `R`, 24 turns). Conservative phase wall-time upper bound: **16.9141 hours** (`3.0859 hours` remaining).
+
+### Earlier G2 diagnostic checkpoint (30 November 2026)
 
 The exact requested CI SHA `4fb63fca20a9833bd30b33b187f5bf70ae39dc82` failed all four test jobs. Its CI result remains failed. The test-isolation descendant `29c71e83b53ff127a4e7911ae1a996110cc719ca` passed all six CI jobs (run `46293625411`) and is the source bound to the diagnostic.
 

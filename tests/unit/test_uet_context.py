@@ -154,3 +154,10 @@ def test_current_turn_antecedent_needs_no_history():
 def test_invalid_history_is_still_rejected_before_windowing():
     with pytest.raises(ValueError, match="invalid conversation turn"):
         resolve_uet_question("Học phí CN1?", [{"role": "system", "content": "CN9"}])
+
+
+def test_entry_threshold_contrastive_cutoff_and_method_conversion_keeps_threshold_topic():
+    _, year, topic, clarify = resolve_uet_question(
+        "CN12 UET năm 2026 có ngưỡng đầu vào mấy điểm? Quy đổi giữa phương thức và ưu tiên gồm chưa; có phải điểm trúng tuyển không?"
+    )
+    assert (year, topic, clarify) == (2026, "entry_threshold", False)

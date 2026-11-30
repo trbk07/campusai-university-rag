@@ -12,6 +12,8 @@ _FIELDS = {"status", "answer_vi", "cited_evidence_ids", "missing_scope_note"}
 _CODE = re.compile(r"\bCN\d+[A-Z0-9]*\b", re.IGNORECASE)
 _NUMBER = re.compile(r"(?<![\w])\d+(?:[.,]\d+)*(?![\w])")
 _MARKER = re.compile(r"\[E(\d+)\]")
+_SENTENCE_SPLIT = re.compile(r"[;!?]+|\.(?!\d)\s+|\n+")
+_CONJUNCTION_SPLIT = re.compile(r"\s+(?:và|and|nhưng|but|hoặc)\s+", re.IGNORECASE)
 _CLAUSE_SPLIT = re.compile(r"(\s+(?:và|and|nhưng|but|hoặc)\s+|[;!?]+|\.(?!\d)\s+|\n+)", re.IGNORECASE)
 
 _METRICS = {
@@ -42,9 +44,23 @@ def _fold(text: str) -> str:
 
 
 def split_clauses(text: str) -> list[str]:
-    """Split on sentence punctuation and explicit conjunctions, retaining text."""
-    return [part.strip() for part in _CLAUSE_SPLIT.split(text) if part and not _CLAUSE_SPLIT.fullmatch(part)
-            and part.strip()]
+    """Split on sentence boundaries, and at conjunctions only after a citation marker."""
+    clauses = []
+    for sentence in _SENTENCE_SPLIT.split(text):
+        sentence = sentence.strip()
+        if not sentence:
+            continue
+        cursor = 0
+        for match in _CONJUNCTION_SPLIT.finditer(sentence):
+            prefix = sentence[cursor:match.start()]
+            if _MARKER.search(prefix):
+                if prefix.strip():
+                    clauses.append(prefix.strip())
+                cursor = match.end()
+        tail = sentence[cursor:].strip()
+        if tail:
+            clauses.append(tail)
+    return clauses
 
 
 def mark_saved_clauses(text: str, evidence_ids: list[str]) -> str:
@@ -174,7 +190,13 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
         if not clause_markers:
             continue
         if len(set(clause_markers)) != 1 and (_NUMBER.search(_CODE.sub("", clause)) or _CODE.search(clause)):
-            raise LLMResponseError("Numeric UET clause cites multiple source records")
+            cited_codes = {
+                code.upper()
+                for evidence_id in dict.fromkeys(clause_markers)
+                for code in _CODE.findall(packed_evidence.get(evidence_id, {}).get("content", ""))
+            }
+            if len(cited_codes) > 1:
+                raise LLMResponseError("Numeric UET clause cites multiple source records")
         for evidence_id in dict.fromkeys(clause_markers):
             record = packed_evidence.get(evidence_id)
             if record is None:
@@ -188,7 +210,10 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
             answer_numbers = {item.group().replace(",", ".") for item in _NUMBER.finditer(_CODE.sub("", clause))}
             source_numbers = {item.group().replace(",", ".") for item in _NUMBER.finditer(_CODE.sub("", source))}
             source_year = record.get("metadata", {}).get("admission_year", record.get("admission_year"))
-            if type(source_year) is int and re.search(rf"\b(?:nam|year)\s+{source_year}\b", _fold(clause)):
+            if type(source_year) is int and re.search(
+                rf"\b(?:nam(?:\s+(?:hoc|xet\s+tuyen|tuyen\s+sinh))?|tuyen\s+sinh|mua(?:\s+tuyen)?|khoa|year)\s+{source_year}\b(?![./%])",
+                _fold(clause),
+            ):
                 source_numbers.add(str(source_year))
             if not answer_numbers.issubset(source_numbers):
                 raise LLMResponseError("UET numeric value is not in cited evidence")

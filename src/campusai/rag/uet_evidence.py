@@ -85,6 +85,10 @@ def _scope(question, selected_year):
     }
     if "enrolment" in topics:
         topics.discard("methods")
+    if "entry_threshold" in topics:
+        topics.discard("methods")
+        if re.search(r"\b(?:co phai|khac|phan biet)\b.{0,24}\b(?:diem chuan|diem trung tuyen)\b", folded):
+            topics.discard("cutoff")
     if topics == {"methods", "programmes"} and re.search(r"\bto hop [a-z]\d{2}\b", folded):
         topics.discard("programmes")
     if not topics and re.search(r"\b(?:ielts|toefl)\b", folded) and re.search(

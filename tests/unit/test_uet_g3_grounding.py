@@ -40,6 +40,20 @@ def _case(answer, ids=("E1",), *, note="", status="answered", rows=None, extra=N
     _case("Thông tin của CN1 [E1] và CN8 [E2].", ("E1", "E2"), rows={
         "E1": {"id": 1, "content": "CN1 | Chỉ tiêu: 100", "metadata": {"admission_year": 2026}},
         "E2": {"id": 2, "content": "CN8 | Chỉ tiêu: 140", "metadata": {"admission_year": 2026}}}),
+    _case("Học phí năm học 2026-2027 của ngành Mạng máy tính và truyền thông dữ liệu (CN15) là 44.000.000 đồng [E1].", rows={
+        "E1": {"id": 1,
+               "content": "Mã tuyển sinh: CN15 | Ngành/chương trình: Mạng máy tính và truyền thông dữ liệu | Học phí năm học 2026-2027: 44.000.000 đồng",
+               "metadata": {"admission_year": 2026}}}),
+    _case("Chứng chỉ đủ 4 kỹ năng, còn hạn 2 năm và không chấp nhận IELTS thi online [E3].", ("E3",), rows={
+        "E3": {"id": 3,
+               "content": "Chứng chỉ phải đủ 4 kỹ năng, còn thời hạn sử dụng 2 năm kể từ ngày thi; Không chấp nhận IELTS thi online.",
+               "metadata": {"admission_year": 2026}}}),
+    _case("Đối với năm xét tuyển 2026, CN1 có ngưỡng đầu vào 22 điểm [E1]."),
+    _case("Đối với mã xét tuyển CN7, mã ngành là 7520121 [E1] [E2].", ("E1", "E2"), rows={
+        "E1": {"id": 1, "content": "Mã xét tuyển: CN7 | Mã ngành: 7520121 | Chỉ tiêu: 120",
+               "metadata": {"admission_year": 2026}},
+        "E2": {"id": 2, "content": "Mã xét tuyển: CN7 | Mã ngành: 7520121 | Học phí: 44.000.000 đồng",
+               "metadata": {"admission_year": 2026}}}),
 ])
 def test_positive_grounded_controls(response, rows):
     assert validate_grounded_response(response, rows)
@@ -66,6 +80,9 @@ def test_positive_grounded_controls(response, rows):
                "content": "Mã xét tuyển: CN1 | Chỉ tiêu: 100 | Ngưỡng đầu vào: 22 điểm | Năm tuyển sinh: 2026",
                "metadata": {"admission_year": 2026}},
         "E2": {"id": 2, "content": "CN8 | Chỉ tiêu: 140", "metadata": {}}}),
+    _case("Chỉ tiêu là 100 [E1][E2].", ("E1", "E2"), rows={
+        "E1": {"id": 1, "content": "CN1 | Chỉ tiêu: 100", "metadata": {"admission_year": 2026}},
+        "E2": {"id": 2, "content": "CN8 | Chỉ tiêu: 100", "metadata": {"admission_year": 2026}}}),
     _case("", ("E1",), status="answered"),
     _case("Chưa đủ thông tin [E1].", ("E1",), status="insufficient_evidence"),
     _case("CN1 có 100 chỉ tiêu [E1].", ("E1", "E1")),
