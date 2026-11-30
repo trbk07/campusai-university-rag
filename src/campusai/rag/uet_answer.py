@@ -5,6 +5,7 @@ import re
 
 from campusai.deployment.config.bot_identity import get_bot_author_statement
 from campusai.llm.client import LLMError, LLMRateLimitError, LLMProviderError, LLMResponseError
+from campusai.rag.context import meaningless_fragment
 from campusai.rag.grounding import validate_quote
 from campusai.rag.uet_direct import build_provider_fallback, try_direct_verified_answer
 from campusai.rag.uet_evidence import (
@@ -49,7 +50,10 @@ _GROUNDED_ANSWER_SCHEMA = {
     }, "required": ["status", "answer_vi", "cited_evidence_ids", "missing_scope_note"],
     "additionalProperties": False,
 }
-_ABSENT = "Chưa có đủ nguồn đã xác minh để trả lời câu hỏi này."
+_ABSENT = (
+    "Kho nguồn tuyển sinh đại học chính quy UET đã kiểm chứng hiện chưa có thông tin trực tiếp cho nội dung này. "
+    "Bạn muốn mình tra cụ thể về ngành đào tạo, chỉ tiêu, điểm chuẩn (2020–2026), ngưỡng đầu vào, phương thức xét tuyển, học phí (2026–2027), học bổng hay hồ sơ nhập học?"
+)
 _MARKER = re.compile(r"\b(?:[a-z]+\d+[a-z\d]*|\d+(?:[.,/]\d+)*)(?:%|\b)", re.I)
 
 
@@ -63,16 +67,37 @@ def _is_english_query(question: str) -> bool:
     return is_english_query(question)
 
 
+def _vague_clarify_prompt(*, english: bool = False) -> str:
+    if english:
+        return (
+            "I'm here to help with VNU-UET undergraduate admissions, though I'm not yet sure what specific detail you need. "
+            "Are you looking for programmes, cutoff scores, tuition fees, admissions methods, scholarships, or enrolment documents (and for which year)?"
+        )
+    return (
+        "Mình sẵn sàng hỗ trợ nhưng chưa rõ bạn đang cần thông tin gì về tuyển sinh UET. "
+        "Bạn muốn hỏi về ngành đào tạo, điểm chuẩn, học phí, phương thức xét tuyển, học bổng hay hồ sơ nhập học (và năm nào nếu có)? Hãy nhắn cụ thể hơn để mình tra đúng nguồn cho bạn nhé."
+    )
+
+
 def _social_response(question: str, *, english: bool = False, semantic_meta: str | None = None):
-    """Reply directly to pure greetings, thanks, goodbyes, capability, and author asks."""
+    """Reply directly to pure greetings, thanks, goodbyes, acknowledgments, vague turns, capability, and author asks."""
     stripped = re.sub(r"[^\w\s]", " ", question, flags=re.U).strip()
     folded = _fold_policy_text(stripped)
-    if not folded:
-        return None
+    if not folded or meaningless_fragment(question):
+        return ("vague_clarify", _vague_clarify_prompt(english=english))
     if semantic_meta == "author":
         return ("author", get_bot_author_statement(english=english))
     if re.search(r"\b(?:20\d{2}|cn\d+|diem|hoc phi|hoc bong|nhap hoc|ho so|chi tieu|phuong thuc|nguong|hsa|sat|ielts|toefl|cntt|khmt|ktmt|khdl|httt|dtvt|hotline)\b", folded):
         return None
+    if semantic_meta == "acknowledgment" or re.fullmatch(
+        r"(?:ok|oke|okie|okay|uhm|um|u|vang|da|a the a|hay qua|tuyet|tuyet voi|duoc roi)(?:\s+(?:nha|nhe|ban|ad|roi|ok|oke))?",
+        folded,
+    ):
+        if english:
+            return ("acknowledgment", "Got it! Feel free to ask anytime if you'd like to check VNU-UET programmes, cutoffs, tuition fees, admissions methods, or enrolment details.")
+        return ("acknowledgment", "Vâng, bạn cứ xem nhé! Nếu cần hỏi thêm về ngành đào tạo, điểm chuẩn, học phí, phương thức xét tuyển hay hồ sơ nhập học UET, bạn cứ nhắn cho mình nha.")
+    if semantic_meta == "vague_chat":
+        return ("vague_clarify", _vague_clarify_prompt(english=english))
     if semantic_meta == "capability" or re.search(r"\b(?:giup\s+(?:minh|em|toi|ban|duoc)?\s*(?:duoc\s+)?gi|lam\s+duoc\s+gi|ho\s+tro(?:\s+duoc)?\s+gi|chuc\s+nang|huong\s+dan\s+su\s+dung|what\s+can\s+you\s+do|how\s+can\s+you\s+help|^help$)\b", folded):
         if english:
             return ("capability", "I am CampusAI, an independent assistant for VNU-UET undergraduate admissions. "
@@ -389,8 +414,26 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
              if scope["topic"] == "cutoff"
              else "Bạn muốn tra ngành hoặc năm tuyển sinh nào? Hãy làm rõ phần còn thiếu để tra đúng nguồn.")
         )
+        unclear_unscoped = (
+            scope["status"] != "clarification"
+            and not codes
+            and topic is None
+            and not _requested_years(effective_question)
+            and not _programme_subject(effective_question, items=items)
+        )
+        if unclear_unscoped:
+            return {
+                "status": "answered",
+                "year": None,
+                "topic": None,
+                "answer": _vague_clarify_prompt(english=effective_english),
+                "citations": [],
+                "policy_reason": "vague_clarify",
+                "direct_response": True,
+            }
         absent_answer = (
-            "Verified UET sources do not contain enough official information to answer this question."
+            "Verified UET undergraduate admissions sources do not currently have direct information for that question. "
+            "What would you like me to check instead — programmes, cutoffs (2020–2026), entry thresholds, admissions methods, tuition fees (2026–2027), scholarships, or enrolment documents?"
             if effective_english else _ABSENT
         )
         return {
@@ -547,7 +590,30 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             prefix = "Scope to clarify: " if effective_english else "Phạm vi cần làm rõ: "
             answer = (answer + "\n\n" if answer else "") + prefix + draft["missing_scope_note"]
         status = "clarification" if draft["status"] == "clarify" else draft["status"]
-        return {**scope, "status": status, "answer": answer or _ABSENT,
+        if (
+            status == "insufficient_evidence"
+            and not codes
+            and not _requested_years(effective_question)
+            and not _programme_subject(effective_question, items=items)
+        ):
+            return {
+                "status": "answered",
+                "year": None,
+                "topic": None,
+                "answer": _vague_clarify_prompt(english=effective_english),
+                "citations": [],
+                "policy_reason": "vague_clarify",
+                "direct_response": True,
+            }
+        final_answer = answer or _ABSENT
+        if status == "insufficient_evidence" and "?" not in final_answer:
+            follow_prompt = (
+                "\n\nWould you like to check another VNU-UET topic (programmes, cutoffs, tuition, methods, scholarships, or enrolment)?"
+                if effective_english else
+                "\n\nBạn có muốn mình tra thêm về ngành học, điểm chuẩn, học phí, phương thức xét tuyển hay hồ sơ nhập học UET không?"
+            )
+            final_answer = final_answer.rstrip() + follow_prompt
+        return {**scope, "status": status, "answer": final_answer,
                 "citations": citations}
 
     draft = llm.generate_json(prompt, schema=_ANSWER_SCHEMA)

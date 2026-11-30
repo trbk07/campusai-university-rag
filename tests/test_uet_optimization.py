@@ -186,6 +186,48 @@ def test_social_goodbye_and_outside_scope_keep_no_year():
     assert never.calls == 0
 
 
+def test_casual_acknowledgments_and_vague_remarks_ask_what_user_needs():
+    bm25 = BM25Index(_reviewed_style_items(), "vi")
+    never = _NeverCalledLLM()
+
+    for ack in ("oke nhé", "ok nha", "ừm", "got it"):
+        res = answer_uet(ack, bm25, None, never, generation_mode="natural_grounded")
+        assert res["status"] == "answered"
+        assert res["policy_reason"] == "acknowledgment"
+        assert res["year"] is None and res["citations"] == []
+
+    for vague in ("cho mình hỏi chút", "tư vấn giúp mình với", "???", "asdfjklm", "mình đang hơi phân vân chút", "học hành dạo này sao rồi"):
+        res = answer_uet(vague, bm25, None, never, generation_mode="natural_grounded")
+        assert res["status"] == "answered"
+        assert res["policy_reason"] in {"vague_clarify", "acknowledgment"}
+        assert res["year"] is None and res["citations"] == []
+        assert "UET" in res["answer"] and "?" in res["answer"] or "nha." in res["answer"]
+
+    # Even if BM25 accidentally matches common tokens and LLM abstains on an unscoped remark, bot asks back cleanly
+    class AbstainingLLM:
+        def generate_json(self, prompt, *, schema):
+            return {
+                "status": "insufficient_evidence",
+                "answer_vi": "Tài liệu không đề cập.",
+                "cited_evidence_ids": [],
+                "missing_scope_note": "",
+            }
+    res_llm_vague = answer_uet(
+        "học bổng UET có dễ nhận không bạn ơi",
+        bm25, None, AbstainingLLM(), generation_mode="natural_grounded",
+    )
+    assert res_llm_vague["status"] == "answered"
+    assert res_llm_vague["policy_reason"] == "vague_clarify"
+    assert "?" in res_llm_vague["answer"]
+
+    # Substantive prefix starting with "ok" must still answer normally
+    real_q = answer_uet("ok cho hỏi điểm chuẩn CNTT 2026", bm25, None, never, generation_mode="natural_grounded")
+    assert real_q["status"] == "answered"
+    assert real_q.get("policy_reason") is None
+    assert "25" in real_q["answer"] and len(real_q["citations"]) == 1
+    assert never.calls == 0
+
+
 def test_versioned_answer_cache_reuses_hits_and_invalidates_on_corpus_change(monkeypatch):
     monkeypatch.setenv("CAMPUSAI_UET_GENERATION_MODE", "natural_grounded")
     items = _reviewed_style_items()

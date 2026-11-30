@@ -26,6 +26,15 @@ _META_PROTOTYPES: dict[str, tuple[str, ...]] = {
         "tam biet tam biet bot nhe bai bai hen gap lai chao tam biet",
         "bye goodbye see you see you later good night",
     ),
+    "acknowledgment": (
+        "ok oke okie oke nhe ok nha ok ban ok ad u um vang da a the a hieu roi ro roi hay qua tuyet voi dung roi nhe",
+        "ok okay got it understood i see alright sounds good cool nice great sure",
+    ),
+    "vague_chat": (
+        "cho minh hoi chut hoi ti nhe tu van giup minh voi minh khong biet hoi gi noi chuyen chut di ha la sao gi co oi ban oi",
+        "minh dang phan van qua muon hoi mot chut xem sao giup voi dao nay sao roi the nao",
+        "can i ask something help me check something i have a question not sure what to ask hey there what",
+    ),
     "capability": (
         "bot nay giup minh duoc gi the ban lam duoc gi ho tro nhung gi chuc nang",
         "huong dan su dung campusai co the tra cuu thong tin gi",
@@ -241,11 +250,11 @@ def classify_semantic_intent(question: str, *, has_programme: bool = False, has_
         if "uet" not in words and "cong nghe" not in folded and "dhcn" not in words:
             return {"kind": "meta", "intent": "outside_scope", "scores": scores}
 
-    # Pure social / capability turns never carry substantive programme or year queries
-    if best_meta in {"greeting", "thanks", "goodbye", "capability"}:
+    # Pure social / acknowledgment / vague conversational turns never carry substantive programme or year queries
+    if best_meta in {"greeting", "thanks", "goodbye", "acknowledgment", "vague_chat", "capability"}:
         if not has_programme and not has_year:
-            is_short_social = len(words) <= 6 and best_meta_score >= 0.12 and best_meta_score >= best_topic_score
-            is_strong_social = best_meta_score >= 0.16 and best_meta_score > best_topic_score + 0.03
+            is_short_social = len(words) <= 7 and best_meta_score >= 0.11 and best_meta_score >= best_topic_score
+            is_strong_social = best_meta_score >= 0.15 and best_meta_score > best_topic_score + 0.025
             if is_short_social or is_strong_social:
                 return {"kind": "meta", "intent": best_meta, "scores": scores}
 
