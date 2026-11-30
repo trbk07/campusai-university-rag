@@ -168,3 +168,22 @@ def test_thoi_diem_do_with_explicit_code_and_year_does_not_clarify():
         "Điểm chuẩn THPT CN9 năm 2022 tại thời điểm đó là bao nhiêu?"
     )
     assert (year, topic, clarify) == (2022, "cutoff", False)
+
+
+def test_shorthand_greeting_followup_and_explicit_year_precedence():
+    q1 = "hi ad, cntt uet lay bn diem 2026 a"
+    _, y1, t1, c1 = resolve_uet_question(q1, selected_year=2025)
+    assert (y1, t1, c1) == (2026, "cutoff", False)
+
+    q2, y2, t2, c2 = resolve_uet_question("còn 2025?", [{"role": "user", "content": q1}], selected_year=2026)
+    assert (y2, t2, c2) == (2025, "cutoff", False)
+    assert "Công nghệ thông tin" in q2
+
+    q3, y3, t3, c3 = resolve_uet_question(
+        "thế AI?", [{"role": "user", "content": q1}, {"role": "user", "content": "còn 2025?"}], selected_year=2026
+    )
+    assert (y3, t3, c3) == (2025, "cutoff", False)
+    assert "Trí tuệ nhân tạo" in q3
+
+    _, y4, t4, c4 = resolve_uet_question("Lịch thi HSA năm 2027 dự kiến khi nào?", selected_year=2026)
+    assert (y4, t4, c4) == (2027, "hsa_exam", False)

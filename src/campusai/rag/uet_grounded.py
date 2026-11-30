@@ -110,7 +110,9 @@ def _number_pairs(text: str):
                     continue
                 number = min(candidates, key=lambda item: abs(item.start() - label.end()))
                 value = number.group().replace(",", ".")
-                nearby = folded[max(0, number.start() - 12):number.end() + 18]
+                # Measurement units follow the numeric value in Vietnamese/English;
+                # scanning before the number wrongly tags `"năm 2026 là 25"` as unit `'year'`.
+                nearby = folded[number.end():number.end() + 18]
                 unit = next((canonical for canonical, aliases in _UNITS.items()
                              if any(re.search(rf"(?<!\w){re.escape(alias)}(?!\w)", nearby)
                                     for alias in aliases)), None)
@@ -125,7 +127,8 @@ def _same_row_metric_check(clause: str, record: dict):
     source_pairs = _number_pairs(record.get("content", ""))
     for metric, value, unit in answer_pairs:
         if not any(source_metric == metric and source_value == value
-                   and (unit is None or source_unit == unit)
+                   and (unit is None or source_unit == unit
+                        or (metric in {"cutoff", "threshold"} and unit == "point" and source_unit is None))
                    for source_metric, source_value, source_unit in source_pairs):
             raise LLMResponseError("UET metric and value do not bind to one source row")
 
@@ -229,7 +232,7 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
             source_numbers = {item.group().replace(",", ".") for item in _NUMBER.finditer(_CODE.sub("", source))}
             source_year = record.get("metadata", {}).get("admission_year", record.get("admission_year"))
             if type(source_year) is int and re.search(
-                rf"\b(?:nam(?:\s+(?:hoc|xet\s+tuyen|tuyen\s+sinh))?|tuyen\s+sinh|mua(?:\s+tuyen)?|khoa|year)(?:\s+(?:uet|dhcn|dhqghn|dai\s+hoc(?:\s+chinh\s+quy)?))?\s+{source_year}\b(?![./%])",
+                rf"\b(?:(?:in|for|admissions?|academic\s+year|year)|(?:nam(?:\s+(?:hoc|xet\s+tuyen|tuyen\s+sinh))?|tuyen\s+sinh|mua(?:\s+tuyen)?|khoa))(?:\s+(?:uet|dhcn|dhqghn|dai\s+hoc(?:\s+chinh\s+quy)?))?\s+{source_year}\b(?![./%])",
                 _fold(clause),
             ):
                 source_numbers.add(str(source_year))

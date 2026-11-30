@@ -81,6 +81,8 @@ def _case(answer, ids=("E1",), *, note="", status="answered", rows=None, extra=N
     _case("Các ngành đào tạo gồm CN1 (7480201) [E1], CN2 (7480106) [E2].", ("E1", "E2"), rows={
         "E1": {"id": 1, "content": "Mã xét tuyển: CN1 | Mã ngành: 7480201", "metadata": {"admission_year": 2026}},
         "E2": {"id": 2, "content": "Mã xét tuyển: CN2 | Mã ngành: 7480106", "metadata": {"admission_year": 2026}}}),
+    _case("Ngành Công nghệ thông tin có điểm trúng tuyển năm 2026 là 25 [E2].", ("E2",), rows={
+        "E2": {"id": 2, "content": "Mã xét tuyển: CN1 | Điểm trúng tuyển: 25", "metadata": {"admission_year": 2026}}}),
 ])
 def test_positive_grounded_controls(response, rows):
     assert validate_grounded_response(response, rows)

@@ -1,3 +1,5 @@
+import pytest
+
 from campusai.rag.uet_answer import answer_uet
 
 
@@ -105,3 +107,95 @@ def test_broad_programmes_overview_collects_full_programme_catalogue(monkeypatch
     res = collect_uet_evidence("UET đào tạo những ngành nào?", FakeBM25(items), None)
     assert res["status"] == "evidence_ready"
     assert len(res["evidence"]) == 20
+
+
+@pytest.mark.parametrize("greeting", [
+    "hello",
+    "hi",
+    "chào ad",
+    "cảm ơn nha",
+    "bye 👋",
+    "bot này giúp mình được gì thế 😅",
+])
+def test_pure_social_and_capability_messages_reply_directly_without_year_or_provider(monkeypatch, greeting):
+    monkeypatch.setattr("campusai.rag.uet_answer.collect_uet_evidence",
+                        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("no retrieval")))
+    result = answer_uet(greeting, None, None, NoCallGenerator(), selected_year=2026)
+    assert result["status"] == "answered"
+    assert result["year"] is None
+    assert result["citations"] == []
+    assert result["direct_response"] is True
+
+
+def test_provisional_hsa_2027_and_citation_merging(monkeypatch):
+    monkeypatch.setattr("campusai.rag.uet_answer.collect_uet_evidence", lambda *args, **kwargs: {
+        "year": 2027, "topic": "hsa_exam", "status": "evidence_ready", "evidence": [
+            {"chunk_id": "hsa-1", "content": "HSA năm 2027 đang nghiên cứu, thảo luận.",
+             "heading_path": ["HSA 2027"], "page": None,
+             "metadata": {"admission_year": 2027, "topic": "hsa_exam", "status": "provisional",
+                          "source_title": "Hội nghị HSA", "canonical_url": "https://uet.vnu.edu.vn/hsa2027"}},
+            {"chunk_id": "hsa-2", "content": "Hoàn thiện cấu trúc bài thi HSA năm 2027.",
+             "heading_path": ["HSA 2027"], "page": None,
+             "metadata": {"admission_year": 2027, "topic": "hsa_exam", "status": "provisional",
+                          "source_title": "Hội nghị HSA", "canonical_url": "https://uet.vnu.edu.vn/hsa2027"}},
+        ]})
+    class GroundedProvisional:
+        def generate_json(self, prompt, *, schema):
+            return {"status": "answered",
+                    "answer_vi": "Nội dung HSA năm 2027 đang ở giai đoạn nghiên cứu [E1], chưa phải phương án chính thức [E2].",
+                    "cited_evidence_ids": ["E1", "E2"], "missing_scope_note": ""}
+    result = answer_uet("Lịch thi HSA năm 2027 dự kiến khi nào?", None, None, GroundedProvisional(),
+                        generation_mode="natural_grounded")
+    assert result["status"] == "answered"
+    assert len(result["citations"]) == 1
+    assert len(result["citations"][0]["excerpts"]) == 2
+    assert result["citations"][0]["status"] == "provisional"
+    assert "dự kiến" in result["answer"].lower()
+    assert "[1]" in result["answer"] and "[2]" not in result["answer"]
+
+
+def test_scored_prediction_uses_reference_and_adds_non_guarantee_caveat(monkeypatch):
+    monkeypatch.setattr("campusai.rag.uet_answer.collect_uet_evidence", lambda *args, **kwargs: {
+        "year": 2026, "topic": "cutoff", "status": "evidence_ready", "evidence": [{
+            "chunk_id": "cut-1", "content": "Mã xét tuyển: CN1 | Công nghệ thông tin | Điểm trúng tuyển: 25",
+            "heading_path": ["Điểm trúng tuyển"], "page": 1,
+            "metadata": {"admission_year": 2026, "topic": "cutoff", "status": "official",
+                         "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/diem2026"}}]})
+    class GroundedRef:
+        def generate_json(self, prompt, *, schema):
+            return {"status": "answered",
+                    "answer_vi": "Năm 2026, điểm trúng tuyển ngành Công nghệ thông tin (CN1) là 25 [E1].",
+                    "cited_evidence_ids": ["E1"], "missing_scope_note": ""}
+    result = answer_uet("em được 25,5 A00, có chắc đỗ CNTT không?", None, None, GroundedRef(),
+                        generation_mode="natural_grounded")
+    assert result["status"] == "answered"
+    assert "không thể cam kết" in result["answer"].lower()
+    assert "25 [1]" in result["answer"]
+
+
+def test_english_query_uses_english_prompt_and_outside_scope_reply(monkeypatch):
+    monkeypatch.setattr("campusai.rag.uet_answer.collect_uet_evidence",
+                        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("no retrieval")))
+    res = answer_uet("What are the graduate master admissions fees at HUST?", None, None, NoCallGenerator())
+    assert res["policy_reason"] == "outside_scope"
+    assert "VNU-UET undergraduate admissions" in res["answer"]
+
+
+def test_vietnamese_shorthand_with_hi_stays_vietnamese(monkeypatch):
+    captured = {}
+    monkeypatch.setattr("campusai.rag.uet_answer.collect_uet_evidence", lambda *args, **kwargs: {
+        "year": 2026, "topic": "cutoff", "status": "evidence_ready", "evidence": [{
+            "chunk_id": "cut-1", "content": "Mã xét tuyển: CN1 | Công nghệ thông tin | Điểm trúng tuyển: 25",
+            "heading_path": ["Điểm trúng tuyển"], "page": 1,
+            "metadata": {"admission_year": 2026, "topic": "cutoff", "status": "official",
+                         "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/diem2026"}}]})
+    class CapturePrompt:
+        def generate_json(self, prompt, *, schema):
+            captured["prompt"] = prompt
+            return {"status": "answered",
+                    "answer_vi": "Năm 2026, điểm trúng tuyển ngành Công nghệ thông tin (CN1) là 25 [E1].",
+                    "cited_evidence_ids": ["E1"], "missing_scope_note": ""}
+    res = answer_uet("hi ad, cntt uet lay bn diem 2026 a", None, None, CapturePrompt(),
+                     generation_mode="natural_grounded")
+    assert res["status"] == "answered"
+    assert "Answer naturally and completely in Vietnamese" in captured["prompt"]

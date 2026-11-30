@@ -1,8 +1,10 @@
 """Read-only UET admissions HTTP application."""
 
+from collections import OrderedDict
+from hashlib import sha256
 import json
 import os
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -10,7 +12,49 @@ from .llm.client import LLMError, LLMRateLimitError, LLMResponseError
 from .llm.failures import public_provider_failure
 from .rag.uet_answer import answer_uet
 from .rag.context import validate_history
+from .request_timings import capture_request
 from .http_transport import STATIC, WebError, _bytes_response, _json_response, _read
+
+_DEFAULT_ANSWER_UET = answer_uet
+
+
+class _VersionedAnswerCache:
+    """In-memory bounded SHA-256 cache bound to corpus version; stores no questions on disk."""
+
+    def __init__(self, version_key: str, *, maxsize: int = 256) -> None:
+        self.version_key = version_key
+        self.maxsize = maxsize
+        self._lock = Lock()
+        self._entries: OrderedDict[str, dict] = OrderedDict()
+
+    def make_key(self, question: str, selected_year: int | None, history: list | None,
+                 generation_mode: str, *, resolved_scope: tuple | None = None) -> str:
+        user_tail = [turn["content"] for turn in (history or []) if turn.get("role") == "user"][-2:]
+        payload = {
+            "v": self.version_key,
+            "mode": generation_mode,
+            "year": selected_year,
+            "q": " ".join(question.split()).casefold(),
+            "h": [" ".join(item.split()).casefold() for item in user_tail],
+            "resolved": resolved_scope,
+        }
+        return sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+    def get(self, key: str) -> dict | None:
+        with self._lock:
+            hit = self._entries.get(key)
+            if hit is not None:
+                self._entries.move_to_end(key)
+            return dict(hit) if hit is not None else None
+
+    def put(self, key: str, value: dict) -> None:
+        if value.get("status") != "answered" or value.get("degraded_fallback"):
+            return
+        with self._lock:
+            self._entries[key] = dict(value)
+            self._entries.move_to_end(key)
+            if len(self._entries) > self.maxsize:
+                self._entries.popitem(last=False)
 
 
 def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=None):
@@ -25,6 +69,10 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
         raise ValueError("Invalid CAMPUSAI_UET_GENERATION_MODE")
     snapshot = manifest["corpus_id"]
+    version_key = "|".join(str(part or "") for part in (
+        snapshot, manifest.get("corpus_hash"), manifest.get("created_at"), len(items)
+    ))
+    answer_cache = _VersionedAnswerCache(version_key)
     years = {row["metadata"]["admission_year"] for row in items}
     official_years = {row["metadata"]["admission_year"] for row in items
                       if row["metadata"]["status"] == "official"}
@@ -84,15 +132,35 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
         if not slots.acquire(blocking=False):
             return respond({"error": "busy"}, 429, retry_after=1)
         try:
-            answer = answer_uet(question.strip(), bm25, dense, llm, selected_year=year,
-                                history=history, generation_mode=generation_mode)
+            unpatched = answer_uet is _DEFAULT_ANSWER_UET
+            cache_key = None
+            if unpatched:
+                cache_key = answer_cache.make_key(question.strip(), year, history, generation_mode)
+                cached = answer_cache.get(cache_key)
+                if cached is not None:
+                    return respond({**cached, "snapshot": snapshot, "cache_hit": True})
+            with capture_request():
+                answer = answer_uet(
+                    question.strip(),
+                    bm25,
+                    dense,
+                    llm,
+                    selected_year=year,
+                    history=history,
+                    generation_mode=generation_mode,
+                    **({"allow_provider_fallback": True} if unpatched else {}),
+                )
+            if unpatched and cache_key is not None:
+                answer_cache.put(cache_key, answer)
             return respond({**answer, "snapshot": snapshot})
         except LLMRateLimitError as error:
             failure = public_provider_failure(error)
             return respond({"error": "provider_rate_limit", **failure}, 429,
                            retry_after=failure.get("retry_after_seconds", 60))
-        except LLMResponseError:
-            return respond({"error": "answer_validation_failed"}, 502)
+        except LLMResponseError as error:
+            suggested = getattr(error, "suggested_sources", None)
+            extra = {"suggested_sources": suggested} if isinstance(suggested, list) and suggested else {}
+            return respond({"error": "answer_validation_failed", **extra}, 502)
         except LLMError as error:
             failure = public_provider_failure(error)
             return respond({"error": "provider_unavailable", **failure}, 503,

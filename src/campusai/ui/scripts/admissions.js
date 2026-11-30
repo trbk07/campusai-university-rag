@@ -1,4 +1,4 @@
-﻿const byId = (id) => document.getElementById(id);
+const byId = (id) => document.getElementById(id);
 const [form, question, year, send, stop, welcome, conversation, chat, sidebar, menu, backdrop, status] =
   ["composer", "question", "year", "send", "stop", "welcome", "conversation", "chat", "sidebar", "menu", "backdrop", "service-status"].map(byId);
 // Static builds set an exact HTTPS API origin; local serving keeps same-origin.
@@ -6,12 +6,57 @@ const apiOrigin = document.documentElement.dataset.apiOrigin || "";
 const apiUrl = (path) => apiOrigin + path;
 const main = document.querySelector("main");
 const mobile = window.matchMedia("(max-width: 899px)");
+const STORAGE_KEY = "campusai_uet_session_v1";
+
 let activeRequest = null;
+let requestSeq = 0;
+let sessionEpoch = 0;
 let userHistory = [];
+let turnLog = [];
+let savedYear = "";
+let composing = false;
 let stagingToken = "";
 
 function apiHeaders(extra = {}) {
   return stagingToken ? {...extra, "X-Staging-Token": stagingToken} : {...extra};
+}
+
+function updateComposerState() {
+  const busy = activeRequest !== null;
+  send.dataset.pending = busy ? "true" : "false";
+  send.disabled = busy || !question.value.trim();
+}
+
+function saveSessionState() {
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+      year: year.value || savedYear || "",
+      userHistory,
+      turns: turnLog,
+    }));
+  } catch {
+    // Ignore private-browsing or quota storage limits cleanly.
+  }
+}
+
+function loadSessionState() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function clearSessionState() {
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage access errors.
+  }
 }
 
 function promptStagingUnlock(container, notice) {
@@ -56,23 +101,30 @@ function showMenu(open, restoreFocus = false) {
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = content;
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
   return node;
 }
 
 function resizeQuestion() {
   question.style.height = "auto";
   question.style.height = Math.min(question.scrollHeight, 144) + "px";
+  updateComposerState();
+}
+
+function safeUetUrl(rawUrl, page, sectionId) {
+  let url;
+  try { url = new URL(rawUrl); } catch { return null; }
+  if (url.protocol !== "https:" || url.username || url.password ||
+      !["uet.vnu.edu.vn", "tuyensinh.uet.vnu.edu.vn", "vnu.edu.vn"].includes(url.hostname)) return null;
+  if (Number.isInteger(page) && page > 0) url.hash = "page=" + page;
+  else if (sectionId) url.hash = sectionId;
+  return url;
 }
 
 function sourceCard(citation, index) {
-  let url;
-  try { url = new URL(citation.attachment_url || citation.url); } catch { return null; }
-  if (url.protocol !== "https:" || url.username || url.password ||
-      !["uet.vnu.edu.vn", "tuyensinh.uet.vnu.edu.vn", "vnu.edu.vn"].includes(url.hostname)) return null;
-  if (Number.isInteger(citation.page) && citation.page > 0) url.hash = "page=" + citation.page;
-  else if (citation.section_id) url.hash = citation.section_id;
+  const url = safeUetUrl(citation.attachment_url || citation.url, citation.page, citation.section_id);
+  if (!url) return null;
   const card = element("div", "source", "");
   const link = element("a", "source-title", "[" + index + "] " + (citation.title || "Thông báo tuyển sinh UET"));
   link.href = url.href;
@@ -80,6 +132,7 @@ function sourceCard(citation, index) {
   link.rel = "noopener noreferrer";
   const fragments = Array.isArray(citation.fragments) ? citation.fragments.filter((fragment) =>
     Number.isInteger(fragment.page) && fragment.page > 0 && typeof fragment.content === "string") : [];
+  const excerpts = Array.isArray(citation.excerpts) ? citation.excerpts.filter((item) => typeof item === "string" && item.trim()) : [];
   const pages = [...new Set(fragments.map((fragment) => fragment.page))];
   const sourceDate = citation.source_date ? new Date(citation.source_date) : null;
   const details = [url.hostname, citation.admission_year, pages.length ? "Trang " + pages.join(", ") :
@@ -99,9 +152,177 @@ function sourceCard(citation, index) {
       pageLink.rel = "noopener noreferrer";
       excerpt.append(pageLink, element("p", "", fragment.content));
     }
-  } else excerpt.append(element("p", "", citation.excerpt || ""));
+  } else if (excerpts.length) {
+    for (const snippet of excerpts) {
+      excerpt.append(element("p", "", snippet));
+    }
+  } else {
+    excerpt.append(element("p", "", citation.excerpt || ""));
+  }
   card.append(excerpt);
   return card;
+}
+
+function deduplicateCitations(citations) {
+  const merged = [];
+  const byKey = new Map();
+  for (const item of citations || []) {
+    const key = [item.attachment_url || item.url || "", item.page || "", item.section_id || ""].join("|");
+    if (!byKey.has(key)) {
+      const clone = {
+        ...item,
+        excerpts: Array.isArray(item.excerpts) ? [...item.excerpts] : (item.excerpt ? [item.excerpt] : []),
+        fragments: Array.isArray(item.fragments) ? [...item.fragments] : undefined,
+      };
+      byKey.set(key, clone);
+      merged.push(clone);
+    } else {
+      const target = byKey.get(key);
+      const candidates = Array.isArray(item.excerpts) ? item.excerpts : (item.excerpt ? [item.excerpt] : []);
+      for (const snippet of candidates) {
+        if (snippet && !target.excerpts.includes(snippet)) {
+          target.excerpts.push(snippet);
+        }
+      }
+      target.excerpt = target.excerpts.join("\n\n");
+      if (Array.isArray(item.fragments)) {
+        target.fragments = target.fragments || [];
+        for (const fragment of item.fragments) {
+          if (!target.fragments.some((f) => f.page === fragment.page && f.content === fragment.content)) {
+            target.fragments.push(fragment);
+          }
+        }
+      }
+    }
+  }
+  return merged;
+}
+
+function buildCopyButton(textToCopy, cards) {
+  const copy = element("button", "copy", "Sao chép câu trả lời");
+  copy.type = "button";
+  copy.addEventListener("click", async () => {
+    try {
+      const sources = [...new Set(cards.flatMap((card) => [...card.querySelectorAll("a.source-title")].map((link) => link.href)))];
+      await navigator.clipboard.writeText([textToCopy, ...sources].join("\n\n"));
+      status.textContent = "Đã sao chép câu trả lời và liên kết nguồn.";
+    } catch {
+      status.textContent = "Trình duyệt chưa cho phép sao chép. Bạn có thể chọn văn bản để sao chép.";
+    }
+  });
+  return copy;
+}
+
+function attachRetryControl(turn, entry, messageNode, initialWaitSeconds = 0) {
+  const actions = element("div", "error-actions", "");
+  const retryBtn = element("button", "retry", "Thử lại");
+  retryBtn.type = "button";
+  actions.append(retryBtn);
+  turn.append(actions);
+
+  const epochAtBind = sessionEpoch;
+  let remaining = Number.isFinite(initialWaitSeconds) && initialWaitSeconds > 0 ? Math.ceil(initialWaitSeconds) : 0;
+
+  const updateButtonLabel = () => {
+    if (remaining > 0) {
+      retryBtn.disabled = true;
+      retryBtn.textContent = "Thử lại sau " + remaining + " giây";
+    } else {
+      retryBtn.disabled = false;
+      retryBtn.textContent = "Thử lại";
+    }
+  };
+
+  updateButtonLabel();
+  if (remaining > 0) {
+    const interval = setInterval(() => {
+      if (sessionEpoch !== epochAtBind || !turn.isConnected) {
+        clearInterval(interval);
+        return;
+      }
+      remaining -= 1;
+      updateButtonLabel();
+      if (remaining > 0) {
+        status.textContent = "Vui lòng chờ " + remaining + " giây trước khi thử lại.";
+      } else {
+        clearInterval(interval);
+        status.textContent = "Đã hết thời gian chờ, bạn có thể bấm Thử lại.";
+      }
+    }, 1000);
+  }
+
+  retryBtn.addEventListener("click", () => {
+    if (retryBtn.disabled || activeRequest) return;
+    sendQuestion(entry.question, {
+      existingTurn: turn,
+      turnEntry: entry,
+      historySnapshot: entry.historySnapshot,
+      yearSnapshot: entry.yearSnapshot,
+    });
+  });
+}
+
+function renderSuccessTurn(turn, result) {
+  turn.className = "answer";
+  turn.replaceChildren(element("h2", "", "CampusAI"));
+  const message = element("p", "", result.answer);
+  turn.append(message);
+  if (result.year) turn.append(element("p", "answer-year", "Năm áp dụng: " + result.year));
+  if (result.status !== "answered") turn.classList.add("notice");
+  const deduped = deduplicateCitations(result.citations);
+  const cards = deduped.map((citation, index) => sourceCard(citation, index + 1)).filter(Boolean);
+  if (cards.length) turn.append(element("h2", "", "Nguồn tham khảo"), ...cards);
+  turn.append(buildCopyButton(result.answer, cards));
+}
+
+function renderErrorTurn(turn, entry, errPayload) {
+  turn.className = "answer error";
+  turn.replaceChildren(element("h2", "", "CampusAI"));
+  const msg = element("p", "", errPayload.message);
+  turn.append(msg);
+  if (Array.isArray(errPayload.suggestedSources) && errPayload.suggestedSources.length) {
+    const box = element("div", "fallback-links", "");
+    box.append(element("p", "", "Bạn có thể kiểm tra trực tiếp tại nguồn UET liên quan:"));
+    for (const hint of errPayload.suggestedSources) {
+      const safe = safeUetUrl(hint.url, hint.page, null);
+      if (!safe) continue;
+      const pageLabel = Number.isInteger(hint.page) && hint.page > 0 ? " (Trang " + hint.page + ")" : "";
+      const link = element("a", "", (hint.title || "Thông báo tuyển sinh UET") + pageLabel);
+      link.href = safe.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      box.append(link);
+    }
+    if (box.querySelector("a")) turn.append(box);
+  }
+  attachRetryControl(turn, entry, msg, errPayload.waitSeconds || 0);
+}
+
+function restorePersistedConversation() {
+  const saved = loadSessionState();
+  if (!saved) return;
+  if (typeof saved.year === "string") savedYear = saved.year;
+  if (Array.isArray(saved.userHistory)) {
+    userHistory = saved.userHistory.filter((item) => item && item.role === "user" && typeof item.content === "string").slice(-4);
+  }
+  if (!Array.isArray(saved.turns) || !saved.turns.length) return;
+  turnLog = saved.turns.filter((item) => item && typeof item.question === "string");
+  if (!turnLog.length) return;
+  welcome.hidden = true;
+  conversation.hidden = false;
+  for (const entry of turnLog) {
+    const userNode = element("p", "user", entry.question);
+    const turn = element("article", "answer", "");
+    conversation.append(userNode, turn);
+    if (entry.kind === "success" && entry.result) {
+      renderSuccessTurn(turn, entry.result);
+    } else if (entry.kind === "error" && entry.error) {
+      renderErrorTurn(turn, entry, {...entry.error, waitSeconds: 0});
+    } else {
+      renderErrorTurn(turn, entry, {message: "Yêu cầu trước đó chưa hoàn tất.", waitSeconds: 0});
+    }
+  }
+  chat.scrollTop = chat.scrollHeight;
 }
 
 menu.addEventListener("click", () => showMenu(!sidebar.classList.contains("open")));
@@ -120,37 +341,62 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault(); first.focus();
   }
 });
+
+question.addEventListener("compositionstart", () => { composing = true; });
+question.addEventListener("compositionend", () => { composing = false; resizeQuestion(); });
 question.addEventListener("input", resizeQuestion);
 question.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
-    event.preventDefault(); form.requestSubmit();
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229 && !composing) {
+    event.preventDefault();
+    if (!send.disabled) form.requestSubmit();
   }
 });
+
+year.addEventListener("change", () => {
+  savedYear = year.value;
+  saveSessionState();
+});
+
 document.querySelectorAll("[data-question]").forEach((button) => {
   button.addEventListener("click", () => {
     question.value = button.dataset.question;
     resizeQuestion(); showMenu(false); question.focus();
   });
 });
+
 byId("new-chat").addEventListener("click", () => {
+  sessionEpoch += 1;
+  requestSeq += 1;
   activeRequest?.abort("reset");
   activeRequest = null;
   userHistory = [];
+  turnLog = [];
+  clearSessionState();
   conversation.replaceChildren();
   conversation.hidden = true;
   welcome.hidden = false;
   question.value = "";
   resizeQuestion();
-  send.disabled = false;
   stop.hidden = true;
+  updateComposerState();
   status.textContent = "Đã xóa cuộc trò chuyện trong tab này.";
   showMenu(false); question.focus();
 });
-stop.addEventListener("click", () => activeRequest?.abort("stop"));
+
+stop.addEventListener("click", () => {
+  if (!activeRequest) return;
+  const controller = activeRequest;
+  requestSeq += 1;
+  activeRequest = null;
+  stop.hidden = true;
+  updateComposerState();
+  controller.abort("stop");
+});
 
 const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: "học bổng", contact: "liên hệ",
   programmes: "ngành/chỉ tiêu", methods: "phương thức",
   entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến"};
+
 async function loadReadiness(attempt = 0) {
   try {
     const response = await fetch(apiUrl("/ready"), {credentials: "omit", cache: "no-store", headers: apiHeaders()});
@@ -162,11 +408,15 @@ async function loadReadiness(attempt = 0) {
     if (!response.ok) throw new Error(response.status >= 500 ? "warming" : "readiness");
     const data = await response.json();
     if (!Array.isArray(data.years)) throw new Error("readiness");
+    while (year.options.length > 1) year.remove(1);
     const provisional = data.provisional_years || [];
     for (const value of data.years) {
       const suffix = provisional.includes(value) ? " · Dự kiến" : value === data.latest_official_year ? " · Mới nhất" : " · Lịch sử";
       const option = element("option", "", value + suffix);
       option.value = String(value); year.append(option);
+    }
+    if (savedYear && [...year.options].some((opt) => opt.value === savedYear)) {
+      year.value = savedYear;
     }
     const coverage = byId("coverage");
     coverage.textContent = "Nguồn đã kiểm tra theo năm và chủ đề:";
@@ -189,95 +439,188 @@ async function loadReadiness(attempt = 0) {
     status.textContent = "Không kết nối được thông tin dữ liệu. Vui lòng thử lại sau.";
   }
 }
+
+restorePersistedConversation();
+updateComposerState();
 loadReadiness();
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const text = question.value.trim();
+function describeFailure(httpStatus, failure, waitSeconds) {
+  const retryHint = Number.isFinite(waitSeconds) && waitSeconds > 0
+    ? " Thử lại sau " + Math.ceil(waitSeconds) + " giây."
+    : " Bạn có thể bấm Thử lại.";
+  if (httpStatus === 401 && failure.error === "staging_auth_required") {
+    return {kind: "auth", message: "Phiên staging yêu cầu mã xác thực truy cập hợp lệ ở thanh bên.", statusText: "Yêu cầu mã xác thực staging."};
+  }
+  if (httpStatus === 502 && failure.error === "answer_validation_failed") {
+    return {
+      kind: "validation",
+      message: "Câu trả lời AI chưa vượt qua kiểm tra nguồn nên chưa được hiển thị.",
+      statusText: "Chưa có câu trả lời được kiểm chứng. Không tự động gửi lại yêu cầu.",
+      suggestedSources: failure.suggested_sources,
+    };
+  }
+  if (httpStatus === 429) {
+    if (failure.error === "provider_rate_limit") {
+      return {
+        kind: "provider_rate",
+        message: "Nhà cung cấp AI đang chạm giới hạn lượt gọi." + retryHint,
+        statusText: "Giới hạn từ nhà cung cấp AI. Hãy chờ hết thời gian đếm ngược.",
+      };
+    }
+    if (failure.error === "daily_limit") {
+      return {
+        kind: "app_limit",
+        message: "Ứng dụng đã chạm hạn mức câu hỏi miễn phí trong ngày." + retryHint,
+        statusText: "Hạn mức hằng ngày của ứng dụng đã hết.",
+      };
+    }
+    if (failure.error === "busy" || failure.error === "global_rate") {
+      return {
+        kind: "app_busy",
+        message: "Ứng dụng đang có nhiều lượt hỏi cùng lúc." + retryHint,
+        statusText: "Hệ thống đang bận xử lý lượt khác.",
+      };
+    }
+    return {
+      kind: "app_rate",
+      message: "Bạn gửi vượt giới hạn 5 câu/phút của bản miễn phí (câu hỏi và ngữ cảnh vẫn được giữ nguyên)." + retryHint,
+      statusText: "Tạm chạm giới hạn 5 câu/phút của ứng dụng.",
+    };
+  }
+  if (failure.error === "admission_unavailable") {
+    return {
+      kind: "app_quota_store",
+      message: "Hệ thống kiểm soát hạn mức của ứng dụng tạm thời gián đoạn." + retryHint,
+      statusText: "Không kiểm tra được trạng thái hạn mức ứng dụng.",
+    };
+  }
+  if (httpStatus === 503) {
+    const code = failure.error_code;
+    const message = code === "provider_overloaded" ? "Nhà cung cấp AI đang quá tải." + retryHint
+      : code === "provider_timeout" ? "Nhà cung cấp AI phản hồi quá thời gian chờ." + retryHint
+      : "Nhà cung cấp AI hiện chưa khả dụng." + retryHint;
+    return {kind: "provider_error", message, statusText: "Lỗi kết nối nhà cung cấp AI, không phải câu trả lời."};
+  }
+  return {kind: "other", message: "Không thể xử lý yêu cầu." + retryHint, statusText: "Yêu cầu không thành công."};
+}
+
+async function sendQuestion(text, options = {}) {
   if (!text || activeRequest) return;
   const controller = new AbortController();
+  const mySeq = ++requestSeq;
+  const myEpoch = sessionEpoch;
   activeRequest = controller;
+  const historySnapshot = Array.isArray(options.historySnapshot) ? [...options.historySnapshot] : [...userHistory];
+  const yearSnapshot = options.yearSnapshot !== undefined ? options.yearSnapshot : year.value;
+
   const timer = setTimeout(() => controller.abort("timeout"), 75000);
-  send.disabled = true; stop.hidden = false;
-  welcome.hidden = true; conversation.hidden = false;
-  question.value = ""; resizeQuestion();
-  status.textContent = "Đang tìm nguồn và xử lý câu hỏi…";
-  const turn = element("article", "answer", "");
-  turn.append(element("h2", "", "CampusAI"));
-  const message = element("p", "", "Đang tìm nguồn…");
-  turn.append(message);
-  conversation.append(element("p", "user", text), turn);
+  stop.hidden = false;
+  welcome.hidden = true;
+  conversation.hidden = false;
+  if (!options.existingTurn) {
+    question.value = "";
+    resizeQuestion();
+  }
+  updateComposerState();
+  status.textContent = options.existingTurn ? "Đang thử lại câu hỏi…" : "Đang tìm nguồn và xử lý câu hỏi…";
+
+  const turn = options.existingTurn || element("article", "answer", "");
+  turn.className = "answer";
+  turn.replaceChildren(element("h2", "", "CampusAI"), element("p", "", options.existingTurn ? "Đang thử lại…" : "Đang tìm nguồn…"));
+  const entry = options.turnEntry || {
+    question: text,
+    yearSnapshot,
+    historySnapshot,
+    kind: "pending",
+  };
+  if (!options.turnEntry) {
+    turnLog.push(entry);
+    conversation.append(element("p", "user", text), turn);
+  }
+  saveSessionState();
   chat.scrollTop = chat.scrollHeight;
+
   try {
     const response = await fetch(apiUrl("/api/query"), {
       credentials: "omit", cache: "no-store",
       method: "POST", headers: apiHeaders({"Content-Type": "application/json"}),
-      body: JSON.stringify({question: text, history: userHistory,
-        ...(year.value ? {admission_year: Number(year.value)} : {})}),
+      body: JSON.stringify({
+        question: text,
+        history: historySnapshot,
+        ...(yearSnapshot ? {admission_year: Number(yearSnapshot)} : {}),
+      }),
       signal: controller.signal,
     });
-    if (activeRequest !== controller) return;
+    if (mySeq !== requestSeq || myEpoch !== sessionEpoch) return;
     if (!response.ok) {
       const failure = await response.json().catch(() => ({}));
-      const wait = Number(response.headers.get("Retry-After"));
-      const retry = Number.isFinite(wait) && wait > 0 ? " Thử lại sau " + Math.ceil(wait) + " giây." : " Vui lòng thử lại sau.";
-      const stagingAuth = response.status === 401 && failure.error === "staging_auth_required";
-      const validationFailed = response.status === 502 && failure.error === "answer_validation_failed";
-      const overloaded = response.status === 503 && failure.error_code === "provider_overloaded";
-      const providerTimeout = response.status === 503 && failure.error_code === "provider_timeout";
-      message.textContent = stagingAuth ? "Phiên staging yêu cầu mã xác thực truy cập hợp lệ ở thanh bên." :
-        overloaded ? "Nhà cung cấp AI đang quá tải." + retry :
-        providerTimeout ? "Nhà cung cấp AI phản hồi quá thời gian chờ." + retry :
-        validationFailed ? "Câu trả lời AI chưa vượt qua kiểm tra nguồn nên chưa được hiển thị." :
-        response.status === 429 ? "Dịch vụ đang bận hoặc đã chạm hạn mức." + retry :
-        failure.error === "admission_unavailable" ? "Hệ thống kiểm soát hạn mức tạm thời không khả dụng." + retry :
-        response.status === 503 ? "Nhà cung cấp AI hiện chưa khả dụng." + retry : "Không thể xử lý yêu cầu." + retry;
-      if (stagingAuth) promptStagingUnlock(byId("coverage"), "Mã staging không khớp hoặc đã hết phiên. ");
-      turn.classList.add("error");
-      status.textContent = validationFailed ? "Chưa có câu trả lời được kiểm chứng. Không tự động gửi lại yêu cầu." :
-        "Yêu cầu không thành công. Đây là lỗi dịch vụ, không phải câu trả lời.";
+      const headerWait = Number(response.headers.get("Retry-After"));
+      const bodyWait = Number(failure.retry_after_seconds);
+      const waitSeconds = Number.isFinite(headerWait) && headerWait > 0 ? headerWait
+        : Number.isFinite(bodyWait) && bodyWait > 0 ? bodyWait : 0;
+      const detail = describeFailure(response.status, failure, waitSeconds);
+      if (detail.kind === "auth") promptStagingUnlock(byId("coverage"), "Mã staging không khớp hoặc đã hết phiên. ");
+      const errPayload = {
+        message: detail.message,
+        waitSeconds,
+        suggestedSources: detail.suggestedSources,
+      };
+      entry.kind = "error";
+      entry.error = errPayload;
+      renderErrorTurn(turn, entry, errPayload);
+      status.textContent = detail.statusText;
+      saveSessionState();
       return;
     }
     const result = await response.json();
-    if (activeRequest !== controller) return;
+    if (mySeq !== requestSeq || myEpoch !== sessionEpoch) return;
     if (typeof result.answer !== "string" || !Array.isArray(result.citations) ||
-        !["answered", "clarification", "insufficient_evidence"].includes(result.status)) throw new Error("invalid_response");
-    if (result.status === "answered") {
-      userHistory.push({role: "user", content: text});
-      while (userHistory.length > 4 || userHistory.reduce((n, turn) => n + turn.content.length, 0) > 2500) userHistory.shift();
+        !["answered", "clarification", "insufficient_evidence"].includes(result.status)) {
+      throw new Error("invalid_response");
     }
-    message.textContent = result.answer;
-    if (result.year) turn.append(element("p", "answer-year", "Năm áp dụng: " + result.year));
-    if (result.status !== "answered") turn.classList.add("notice");
-    const cards = result.citations.map((citation, index) => sourceCard(citation, index + 1)).filter(Boolean);
-    if (cards.length) turn.append(element("h2", "", "Nguồn tham khảo"), ...cards);
-    const copy = element("button", "copy", "Sao chép câu trả lời");
-    copy.type = "button";
-    copy.addEventListener("click", async () => {
-      try {
-        const sources = [...new Set(cards.flatMap((card) => [...card.querySelectorAll("a")].map((link) => link.href)))];
-        await navigator.clipboard.writeText([result.answer, ...sources].join("\n\n"));
-        status.textContent = "Đã sao chép câu trả lời và liên kết nguồn.";
-      } catch {
-        status.textContent = "Trình duyệt chưa cho phép sao chép. Bạn có thể chọn văn bản để sao chép.";
+    if ((result.status === "answered" || result.status === "clarification") && !result.direct_response) {
+      userHistory = [...historySnapshot, {role: "user", content: text}];
+      while (userHistory.length > 4 || userHistory.reduce((n, item) => n + item.content.length, 0) > 2500) {
+        userHistory.shift();
       }
-    });
-    turn.append(copy);
-    status.textContent = result.status === "answered" ? "Đã nhận câu trả lời." :
-      result.status === "clarification" ? "Cần làm rõ câu hỏi." : "Chưa đủ nguồn đã xác minh.";
+    }
+    entry.kind = "success";
+    entry.result = result;
+    delete entry.error;
+    renderSuccessTurn(turn, result);
+    status.textContent = result.status === "answered" ? "Đã nhận câu trả lời."
+      : result.status === "clarification" ? "Cần làm rõ câu hỏi." : "Chưa đủ nguồn đã xác minh.";
+    saveSessionState();
   } catch (error) {
-    if (activeRequest !== controller) return;
-    turn.classList.add("error");
-    message.textContent = controller.signal.reason === "stop" ? "Đã dừng chờ. Yêu cầu có thể vẫn đang xử lý ở máy chủ." :
-      controller.signal.reason === "timeout" ? "Quá thời gian chờ. Yêu cầu có thể vẫn đang xử lý ở máy chủ." :
-      error.message === "invalid_response" ? "Dịch vụ trả về dữ liệu không hợp lệ. Vui lòng thử lại sau." :
-      "Không kết nối được dịch vụ. Kiểm tra kết nối mạng và thử lại sau.";
-    status.textContent = message.textContent;
+    if (myEpoch !== sessionEpoch) return;
+    const isStop = controller.signal.reason === "stop";
+    if (!isStop && mySeq !== requestSeq) return;
+    const msg = isStop ? "Đã dừng chờ. Yêu cầu có thể vẫn đang xử lý ở máy chủ."
+      : controller.signal.reason === "timeout" ? "Quá thời gian chờ. Yêu cầu có thể vẫn đang xử lý ở máy chủ."
+      : error.message === "invalid_response" ? "Dịch vụ trả về dữ liệu không hợp lệ. Vui lòng thử lại sau."
+      : "Không kết nối được dịch vụ. Kiểm tra kết nối mạng và thử lại sau.";
+    const errPayload = {message: msg, waitSeconds: 0};
+    entry.kind = "error";
+    entry.error = errPayload;
+    renderErrorTurn(turn, entry, errPayload);
+    status.textContent = msg;
+    saveSessionState();
   } finally {
     clearTimeout(timer);
     if (activeRequest === controller) {
-      activeRequest = null; send.disabled = false; stop.hidden = true;
+      activeRequest = null;
+      stop.hidden = true;
+      updateComposerState();
+    }
+    if (myEpoch === sessionEpoch) {
       chat.scrollTop = chat.scrollHeight;
     }
   }
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = question.value.trim();
+  if (!text || activeRequest) return;
+  sendQuestion(text);
 });
