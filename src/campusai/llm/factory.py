@@ -15,6 +15,7 @@ from .cache import SQLiteLLMCache
 from .client import GeminiClient, LLMClient, OpenAICompatibleClient
 from .rate_limiter import RateLimiter
 from .quota import QuotaGovernor, QuotaPolicy
+from .quota_store import RemoteKVQuotaStore, build_quota_store_from_env
 
 
 def _scalar(value: str) -> Any:
@@ -258,6 +259,13 @@ def create_llm(
     if type(allow_pdf_scope) is not bool or (allow_pdf_scope and provider != 'gemini'):
         raise ValueError('llm.allow_pdf_scope requires a boolean and Gemini')
 
+    remote_quota_store = None
+    if provider == "gemini" and ((env.get("QUOTA_STORE_URL") or "").strip()
+                                 or (env.get("QUOTA_STORE_TOKEN") or "").strip()):
+        configured_store = build_quota_store_from_env(env)
+        if isinstance(configured_store, RemoteKVQuotaStore):
+            remote_quota_store = configured_store
+
     governor = None
     quota = config.get('quota')
     if quota is not None:
@@ -272,8 +280,13 @@ def create_llm(
         policy = QuotaPolicy(requests_per_minute,
             quota.get('input_tokens_per_minute'), quota.get('requests_per_day'),
             quota.get('total_tokens_per_day'), quota.get('max_in_flight', 1))
-        governor = QuotaGovernor(state_path(quota['state_path']), quota['scope'], policy,
-                                 max_wait_seconds=quota.get('max_wait_seconds', 2))
+        governor = QuotaGovernor(
+            None if remote_quota_store is not None else state_path(quota['state_path']),
+            quota['scope'],
+            policy,
+            max_wait_seconds=quota.get('max_wait_seconds', 2),
+            store=remote_quota_store,
+        )
 
     cache = SQLiteLLMCache(cache_path)
     limiter = RateLimiter(requests_per_minute)
@@ -299,7 +312,10 @@ def create_llm(
         if governor is not None:
             gemini_options['quota_governor'] = governor
         if overload_path:
-            gemini_options["overload_circuit_path"] = overload_path
+            if remote_quota_store is not None:
+                gemini_options["overload_circuit_store"] = remote_quota_store
+            else:
+                gemini_options["overload_circuit_path"] = overload_path
         if config.get("endpoint"):
             gemini_options["endpoint"] = _endpoint(str(config["endpoint"]), "endpoint")
         multi = str(env.get('CAMPUSAI_MULTI_PROVIDER', '')).lower()

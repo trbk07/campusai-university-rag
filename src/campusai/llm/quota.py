@@ -14,8 +14,9 @@ import math
 from pathlib import Path
 import sqlite3
 import time
-from uuid import uuid4
 from zoneinfo import ZoneInfo
+
+from .quota_store import QuotaStore, SQLiteQuotaStore
 
 
 class QuotaExceeded(Exception):
@@ -70,39 +71,36 @@ def estimate_gemini_tokens(body):
 
 
 class QuotaGovernor:
-    """Atomic check-and-reserve across threads/processes using one SQLite file.
+    """Atomic check-and-reserve across threads/processes using SQLite or RemoteKV.
 
     One scope must cover every app credential/worker sharing a provider quota.
     Other apps and other machines are outside these counters. Reconfiguring a
     policy preserves usage and causes stale workers to fail closed.
     """
-    def __init__(self, path, scope, policy, *, max_wait_seconds=2):
+    def __init__(self, path, scope, policy, *, max_wait_seconds=2, store: QuotaStore | None = None):
         if not isinstance(scope, str) or not scope.strip() or len(scope) > 200:
             raise ValueError('quota scope must be a nonempty logical project/model identity')
-        if not isinstance(path, (str, Path)) or not str(path).strip() or str(path) == ':memory:':
-            raise ValueError('quota state_path must be a durable file path')
+        if store is None:
+            if not isinstance(path, (str, Path)) or not str(path).strip() or str(path) == ':memory:':
+                raise ValueError('quota state_path must be a durable file path')
+            self.path = Path(path)
+            self.store: QuotaStore = SQLiteQuotaStore(provider_path=self.path)
+        else:
+            self.path = Path(path) if path is not None else None
+            self.store = store
         if (isinstance(max_wait_seconds, bool) or not isinstance(max_wait_seconds, (int, float))
                 or not math.isfinite(max_wait_seconds) or not 0 <= max_wait_seconds <= 20):
             raise ValueError('quota max_wait_seconds must be between 0 and 20')
-        self.path, self.scope, self.policy = Path(path), scope, policy
+        self.scope, self.policy = scope, policy
         self.max_wait_seconds = max_wait_seconds
         self.timezone = ZoneInfo('America/Los_Angeles')
         self.identity = json.dumps(asdict(policy), sort_keys=True)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.transaction() as db:
-            db.execute('CREATE TABLE IF NOT EXISTS quota_state '
-                       '(scope TEXT PRIMARY KEY, policy TEXT, last_seen REAL, next_start REAL)')
-            db.execute('CREATE TABLE IF NOT EXISTS quota_attempts '
-                       '(id TEXT PRIMARY KEY, scope TEXT, started REAL, day TEXT, input_tokens INTEGER, '
-                       'total_tokens INTEGER, lease_until REAL, actual_input_tokens INTEGER, actual_total_tokens INTEGER)')
-            db.execute('CREATE INDEX IF NOT EXISTS quota_scope_start ON quota_attempts (scope, started)')
-            db.execute('CREATE TABLE IF NOT EXISTS quota_observations '
-                       '(scope TEXT, kind TEXT, quota_value INTEGER, observed_at REAL, PRIMARY KEY(scope, kind))')
-            db.execute('INSERT INTO quota_state VALUES (?, ?, 0, 0) '
-                       'ON CONFLICT(scope) DO UPDATE SET policy=excluded.policy', (scope, self.identity))
+        self.store.init_provider_quota(scope, self.identity)
 
     @contextmanager
     def transaction(self):
+        if self.path is None:
+            raise ValueError('quota transaction() is only available for SQLiteQuotaStore')
         db = sqlite3.connect(self.path, timeout=1)
         try:
             db.execute('BEGIN IMMEDIATE')
@@ -122,48 +120,23 @@ class QuotaGovernor:
         if ((p.input_tokens_per_minute is not None and input_tokens > p.input_tokens_per_minute)
                 or (p.total_tokens_per_day is not None and total > p.total_tokens_per_day)):
             raise QuotaExceeded('request_too_large')
-        with self.transaction() as db:
-            policy, last_seen, next_start = db.execute(
-                'SELECT policy, last_seen, next_start FROM quota_state WHERE scope=?', (self.scope,)).fetchone()
-            if policy != self.identity:
-                raise QuotaStateError('quota policy changed; restart stale worker')
-            # A backwards wall-clock adjustment must not reopen a spent day.
-            now = max(time.time(), last_seen)
-            day, reset_after = self._day(now)
-            rows = db.execute('SELECT started, day, input_tokens, total_tokens, lease_until '
-                              'FROM quota_attempts WHERE scope=? ORDER BY started', (self.scope,)).fetchall()
-            minute = [row for row in rows if row[0] > now - 60]
-            daily = [row for row in rows if row[1] == day]
-            leases = sorted(row[4] for row in rows if row[4] > now)
-            delays = [(max(0, next_start - now), 'rpm_spacing')]
-            if p.requests_per_minute and len(minute) >= p.requests_per_minute:
-                delays.append((minute[len(minute) - p.requests_per_minute][0] + 60 - now, 'rpm'))
-            if p.input_tokens_per_minute is not None:
-                used = sum(row[2] for row in minute)
-                for row in minute:
-                    if used + input_tokens <= p.input_tokens_per_minute:
-                        break
-                    used -= row[2]
-                    delays.append((row[0] + 60 - now, 'input_tpm'))
-            if p.requests_per_day is not None and len(daily) >= p.requests_per_day:
-                delays.append((reset_after, 'rpd'))
-            if p.total_tokens_per_day is not None and sum(row[3] for row in daily) + total > p.total_tokens_per_day:
-                delays.append((reset_after, 'total_tpd'))
-            if len(leases) >= p.max_in_flight:
-                delays.append((leases[len(leases) - p.max_in_flight] - now, 'in_flight'))
-            delay, reason = max(delays)
-            if delay > 0:
-                return None, delay + max(0, now - time.time()), reason
-            reservation = uuid4().hex
-            db.execute('INSERT INTO quota_attempts VALUES (?, ?, ?, ?, ?, ?, ?, NULL, NULL)',
-                       (reservation, self.scope, now, day, input_tokens, total, now + lease_seconds))
-            interval = 60 / p.requests_per_minute if p.requests_per_minute else 0
-            db.execute('UPDATE quota_state SET last_seen=?, next_start=? WHERE scope=?',
-                       (now, now + interval, self.scope))
-            # Retain today's accounting, the rolling minute and live leases.
-            db.execute('DELETE FROM quota_attempts WHERE scope=? AND day<>? AND started<=? AND lease_until<=?',
-                       (self.scope, day, now - 60, now))
-            return reservation, 0, None
+        now = time.time()
+        day, reset_after = self._day(now)
+        policy_dict = {
+            **asdict(p),
+            '_day_fn': self._day,
+        }
+        return self.store.reserve_provider_quota(
+            self.scope,
+            self.identity,
+            policy_dict,
+            input_tokens,
+            total,
+            lease_seconds,
+            now,
+            day,
+            reset_after,
+        )
 
     def reserve(self, input_tokens, output_tokens, *, lease_seconds, check=None):
         for value in (input_tokens, output_tokens, lease_seconds):
@@ -193,42 +166,23 @@ class QuotaGovernor:
             value = usage.get(name)
             return value if type(value) is int and 0 <= value <= 1_000_000_000 else None
         actual_input, actual_total = count('promptTokenCount'), count('totalTokenCount')
-        with self.transaction() as db:
-            db.execute('UPDATE quota_attempts SET lease_until=0, input_tokens=MAX(input_tokens, ?), '
-                       'total_tokens=MAX(total_tokens, ?, ?), actual_input_tokens=?, actual_total_tokens=? '
-                       'WHERE id=? AND scope=?', (actual_input or 0, actual_total or 0, actual_input or 0,
-                                                actual_input, actual_total, reservation, self.scope))
+        day, _ = self._day(time.time())
+        self.store.finish_provider_quota(self.scope, reservation, actual_input, actual_total, day)
 
     def observe(self, observations):
         """Persist safe provider-reported limits; do not silently change policy."""
         allowed = {'requests_per_minute', 'requests_per_day', 'input_tokens_per_minute'}
-        with self.transaction() as db:
-            for item in observations:
-                kind, value = item['kind'], item['value']
-                if kind not in allowed or (value is not None and
-                        (type(value) is not int or not 0 <= value <= 1_000_000_000)):
-                    raise ValueError('invalid provider quota observation')
-                db.execute('INSERT INTO quota_observations VALUES (?, ?, ?, ?) '
-                           'ON CONFLICT(scope, kind) DO UPDATE SET quota_value=excluded.quota_value, '
-                           'observed_at=excluded.observed_at', (self.scope, kind, value, time.time()))
+        validated = []
+        for item in observations:
+            kind, value = item['kind'], item['value']
+            if kind not in allowed or (value is not None and
+                    (type(value) is not int or not 0 <= value <= 1_000_000_000)):
+                raise ValueError('invalid provider quota observation')
+            validated.append({'kind': kind, 'value': value})
+        self.store.observe_provider_quota(self.scope, validated, time.time())
 
     def snapshot(self):
         """Internal accounting, never a provider quota/entitlement lookup."""
-        with self.transaction() as db:
-            last_seen = db.execute('SELECT last_seen FROM quota_state WHERE scope=?', (self.scope,)).fetchone()[0]
-            now = max(time.time(), last_seen)
-            day, _ = self._day(now)
-            rows = db.execute('SELECT started, day, input_tokens, total_tokens, lease_until '
-                              'FROM quota_attempts WHERE scope=?', (self.scope,)).fetchall()
-            observed = db.execute('SELECT kind, quota_value, observed_at FROM quota_observations '
-                                  'WHERE scope=?', (self.scope,)).fetchall()
-        result = {'day': day, 'day_timezone': str(self.timezone),
-                'reserved_attempts_today': sum(row[1] == day for row in rows),
-                'accounted_tokens_today': sum(row[3] for row in rows if row[1] == day),
-                'reserved_attempts_last_minute': sum(row[0] > now - 60 for row in rows),
-                'accounted_input_tokens_last_minute': sum(row[2] for row in rows if row[0] > now - 60),
-                'in_flight': sum(row[4] > now for row in rows)}
-        if observed:
-            result['observed_provider_limits'] = {kind: {'value': value, 'observed_at': stamp}
-                                                  for kind, value, stamp in observed}
-        return result
+        data = self.store.snapshot_provider_quota(self.scope, time.time(), self._day)
+        data['day_timezone'] = str(self.timezone)
+        return data

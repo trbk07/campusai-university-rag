@@ -4,15 +4,24 @@ No listening socket, account creation or deployment is performed here. The TLS
 proxy must preserve Host, overwrite X-Forwarded-For with one client IP, and set
 X-Forwarded-Proto itself. Keep the backend reachable only by this trusted proxy.
 """
+import os
+
 from campusai.deployment.uet_admission import DurableQueryAdmission
 from campusai.deployment.uet_ingress import public_uet_ingress
+from campusai.llm.quota_store import RemoteKVQuotaStore, build_quota_store_from_env
 from .serve_uet import build_application
 
 
 def build_public_application(index, *, state_root, host, origin, trusted_proxy,
                              daily_limit, global_rpm=10, client_rpm=5):
-    admission = DurableQueryAdmission(state_root, daily_limit=daily_limit,
-                                      global_rpm=global_rpm, client_rpm=client_rpm)
+    store = build_quota_store_from_env(os.environ, admission_root=state_root)
+    admission = DurableQueryAdmission(
+        None if isinstance(store, RemoteKVQuotaStore) else state_root,
+        daily_limit=daily_limit,
+        global_rpm=global_rpm,
+        client_rpm=client_rpm,
+        store=store if isinstance(store, RemoteKVQuotaStore) else None,
+    )
     # Validate ingress before loading assets or constructing the provider client.
     public_uet_ingress(None, admission, host=host, origin=origin, trusted_proxy=trusted_proxy)
     app, close = build_application(index, state_root=state_root, preload_encoder=True)

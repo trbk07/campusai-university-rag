@@ -10,6 +10,7 @@ from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 
 from campusai.http_transport import _json_response
+from campusai.llm.quota_store import QuotaStoreUnavailable
 from .uet_admission import AdmissionDenied
 
 
@@ -67,7 +68,7 @@ def public_uet_ingress(app, admission, *, host, origin, trusted_proxy):
             except AdmissionDenied as error:
                 inference_slot.release()
                 return reject(error.reason, 429, error.retry_after)
-            except (OSError, sqlite3.Error, ValueError):
+            except (OSError, sqlite3.Error, QuotaStoreUnavailable, ValueError):
                 inference_slot.release()
                 return reject('admission_unavailable', 503, 60)
         downstream = dict(environ)

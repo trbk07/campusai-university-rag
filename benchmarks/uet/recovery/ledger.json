@@ -44,7 +44,7 @@
   "heldout_opened": false,
   "status": "T6_G2_DIAGNOSTIC_COMPLETE_NOT_MET_READINESS_STOPPED",
   "hosting_status": "BLOCKED: no eligible free allocation or external persistent quota store connected; staging and public HTTPS inference unverified",
-  "last_updated_utc": "2026-11-30T03:22:18.389422+00:00",
+  "last_updated_utc": "2026-11-30T03:34:38.130655+00:00",
   "technical_groups": {
     "G1": {
       "hypothesis": "Direct capability/scope policy replies can replace useless generic abstention on unanswerable requests without changing supported RAG answers.",
@@ -60,9 +60,9 @@
     }
   },
   "effort_accounting_detail": {
-    "phase_wall_elapsed_hours_upper_bound": 16.4144,
-    "remaining_to_20_hour_wall_cap": 3.5856,
-    "last_calculated_utc": "2026-11-30T03:22:18.389422+00:00",
+    "phase_wall_elapsed_hours_upper_bound": 16.6198,
+    "remaining_to_20_hour_wall_cap": 3.3802,
+    "last_calculated_utc": "2026-11-30T03:34:38.130655+00:00",
     "verified_g2_collector_execution_seconds": 310.465,
     "inactive_waits": "No explicit sleep/pause interval was recorded during the G2 collection. No inactive interval is subtracted without evidence; unclassified wall intervals remain inside the conservative phase upper bound. Exact human active effort is not measured."
   },
@@ -132,7 +132,9 @@
       "T5.2",
       "T5.3",
       "T6.1",
-      "T6.2"
+      "T6.2",
+      "H2.1",
+      "H2.2"
     ],
     "intended_deployment_profile": "uet-lite-bm25",
     "runtime_profile_changed": false,
@@ -181,10 +183,15 @@
   },
   "native_execution_blocker": "docs/evidence/uet-v33-ci-repair-20261129/native-execution-blocker-a75670a4.json",
   "hosting_local_restart_check": {
-    "tests": "tests/unit/test_quota_store_restart.py",
+    "tests": [
+      "tests/unit/test_quota_store_restart.py",
+      "tests/unit/test_quota_store.py"
+    ],
     "receipt": "docs/evidence/uet-v33-ci-repair-20261129/quota-process-restart.xml",
-    "result": "2 PASS; actual process exit/reopen preserves local query/provider counters, HMAC identity, cooldown and unfinished-call charging",
-    "remote_kv_verified": false,
+    "result": "SQLiteQuotaStore and RemoteKVQuotaStore (loopback persistent HTTP KV) pass atomic check-and-increment, 2-key/zero-PII, fail-closed, and multi-process restart durability checks; real remote KV host restart remains pending H1/H3.2.",
+    "remote_kv_implemented": true,
+    "remote_kv_local_restart_verified": true,
+    "remote_kv_live_host_connected": false,
     "real_host_restart_verified": false
   },
   "renewed_owner_execution_request": {

@@ -20,6 +20,7 @@ from .retry import retry503
 from .overload import OverloadCircuit, ProviderCoolingDown
 from .quota_hints import google_quota_hints, scoped_quota_hint
 from .quota import QuotaExceeded, QuotaStateError, estimate_gemini_tokens
+from .quota_store import QuotaStoreUnavailable
 from ..request_timings import stage, record_stage
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -549,6 +550,7 @@ class GeminiClient(OpenAICompatibleClient):
         project_overload_failover: bool = False,
         project_timeout_failover: bool = False,
         project_failover_window_seconds: float = 10.0,
+        overload_circuit_store=None,
         **kwargs: Any,
     ) -> None:
         if generation_config is not None and not isinstance(generation_config, dict):
@@ -566,7 +568,7 @@ class GeminiClient(OpenAICompatibleClient):
         endpoint = _credential_free_endpoint(endpoint)
         super().__init__(endpoint, api_key, model, **kwargs)
         self.provider = "gemini"
-        if overload_circuit_path and self.max_retries:
+        if (overload_circuit_path or overload_circuit_store is not None) and self.max_retries:
             raise ValueError("overload circuit requires max_retries=0; recovery uses the next real request")
         if quota_governor is not None and self.max_retries:
             raise ValueError('quota admission requires max_retries=0; each attempt needs a reservation')
@@ -599,8 +601,9 @@ class GeminiClient(OpenAICompatibleClient):
             raise ValueError('project timeout failover requires explicit independent project routing')
         self.project_timeout_failover = project_timeout_failover
         self.project_failover_window_seconds = project_failover_window_seconds
-        self.overload_circuit = (OverloadCircuit(overload_circuit_path, _safe_endpoint(endpoint))
-                                 if overload_circuit_path else None)
+        self.overload_circuit = (OverloadCircuit(overload_circuit_path, _safe_endpoint(endpoint),
+                                                 store=overload_circuit_store)
+                                 if (overload_circuit_path or overload_circuit_store is not None) else None)
 
     @property
     def count_tokens_quota_governor(self):
@@ -613,15 +616,20 @@ class GeminiClient(OpenAICompatibleClient):
         base = self.quota_governor
         if base is None:
             return None
-        identity = (str(base.path.resolve()), base.scope, base.identity)
+        store_key = str(base.path.resolve()) if base.path is not None else base.store.store_id
+        identity = (store_key, base.scope, base.identity)
         if identity != self._count_tokens_governor_identity:
             from .quota import QuotaGovernor, QuotaPolicy
             scope = base.scope + ':countTokens'
             if len(scope) > 200:
                 scope = 'countTokens:' + hashlib.sha256(base.scope.encode()).hexdigest()
-            self._count_tokens_governor = QuotaGovernor(base.path, scope,
+            self._count_tokens_governor = QuotaGovernor(
+                base.path,
+                scope,
                 QuotaPolicy(3000, max_in_flight=base.policy.max_in_flight),
-                max_wait_seconds=base.max_wait_seconds)
+                max_wait_seconds=base.max_wait_seconds,
+                store=base.store if base.path is None else None,
+            )
             self._count_tokens_governor_identity = identity
         return self._count_tokens_governor
 
@@ -746,7 +754,7 @@ class GeminiClient(OpenAICompatibleClient):
                 failure.provider_error_code = 'provider_busy'
             failure.retry_after_seconds = error.retry_after_seconds
             raise failure from None
-        except (sqlite3.Error, QuotaStateError):
+        except (sqlite3.Error, QuotaStateError, QuotaStoreUnavailable):
             raise LLMProviderError("provider admission state unavailable; request stopped") from None
         except LLMError as error:
             error.transport_attempted = attempted
@@ -793,12 +801,12 @@ class GeminiClient(OpenAICompatibleClient):
                         error.retry_after_seconds = (project.circuit.remaining_seconds()
                             if project and (rate_limited or isolated_overload and not pool_overload)
                             else circuit.remaining_seconds())
-                except sqlite3.Error:
+                except (sqlite3.Error, QuotaStoreUnavailable):
                     raise LLMProviderError("provider health state unavailable; request stopped") from None
             if observations and governor is not None and project is None:
                 try:
                     governor.observe(observations)
-                except sqlite3.Error:
+                except (sqlite3.Error, QuotaStoreUnavailable):
                     # The circuit already protects the exhausted window. A
                     # broken quota store will fail closed on next admission.
                     pass
@@ -807,12 +815,12 @@ class GeminiClient(OpenAICompatibleClient):
             if project:
                 try:
                     project.circuit.succeeded(project.generation)
-                except sqlite3.Error:
+                except (sqlite3.Error, QuotaStoreUnavailable):
                     pass
             if circuit:
                 try:
                     circuit.succeeded(generation)
-                except sqlite3.Error:
+                except (sqlite3.Error, QuotaStoreUnavailable):
                     # The successful provider output remains usable; an old
                     # probe lease expires rather than triggering another call.
                     pass
@@ -821,18 +829,18 @@ class GeminiClient(OpenAICompatibleClient):
             if project and (not attempted or stream is not None and stream.cancelled()):
                 try:
                     project.circuit.abandon(project.generation)
-                except sqlite3.Error:
+                except (sqlite3.Error, QuotaStoreUnavailable):
                     pass
             if reservation is not None:
                 try:
                     governor.finish(reservation, result.get('usageMetadata') if result else None)
-                except sqlite3.Error:
+                except (sqlite3.Error, QuotaStoreUnavailable):
                     # Counters remain charged; the crash-safe lease expires.
                     pass
             if circuit and generation is not None and (not attempted or stream is not None and stream.cancelled()):
                 try:
                     circuit.abandon(generation)
-                except sqlite3.Error:
+                except (sqlite3.Error, QuotaStoreUnavailable):
                     pass
 
     def prepare_request(self, prompt: str, **kwargs: Any) -> dict:
