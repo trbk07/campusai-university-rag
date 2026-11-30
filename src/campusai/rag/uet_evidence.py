@@ -182,7 +182,28 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
     query, year, topic, clarify = resolve_uet_question(question, history, selected_year=selected_year)
     if clarify:
         return {"status": "clarification", "year": year, "topic": topic, "evidence": []}
-    evidence = retrieve_uet(query, bm25, dense, year=year, topic=topic)
+    broad_programmes = (
+        topic == "programmes"
+        and not _programme_subject(query)
+        and not re.search(r"\bCN\d+\b", query, re.I)
+        and not _METHOD.search(query)
+    )
+    if broad_programmes:
+        evidence = retrieve_uet(query, bm25, dense, year=year, topic=topic, top_k=24)
+        # Keep official programme-list rows first so broad catalogue questions
+        # do not truncate to a partial scholarship subset.
+        target_year = evidence[0]["metadata"]["admission_year"] if evidence else year
+        programme_rows = [
+            item for item in bm25.items
+            if item["metadata"].get("status") == "official"
+            and item["metadata"].get("topic") == "programmes"
+            and (target_year is None or item["metadata"].get("admission_year") == target_year)
+        ]
+        seen = {item["chunk_id"] for item in programme_rows}
+        evidence = programme_rows + [item for item in evidence if item["chunk_id"] not in seen]
+        evidence = evidence[:24]
+    else:
+        evidence = retrieve_uet(query, bm25, dense, year=year, topic=topic)
     return {
         "status": "evidence_ready" if evidence else "insufficient_evidence",
         "year": evidence[0]["metadata"]["admission_year"] if evidence else year,

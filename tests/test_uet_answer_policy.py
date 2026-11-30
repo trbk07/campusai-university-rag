@@ -68,3 +68,40 @@ def test_supported_question_still_uses_grounded_generation(monkeypatch):
 def test_quality_assurance_entry_threshold_phrase_is_not_treated_as_prediction():
     from campusai.rag.uet_answer import _policy_response
     assert _policy_response("Ngưỡng bảo đảm chất lượng đầu vào CN1 UET 2026 là mấy điểm?", year=2026) is None
+
+
+def test_grounded_clarify_maps_to_frontend_clarification_status(monkeypatch):
+    monkeypatch.setattr("campusai.rag.uet_answer.collect_uet_evidence", lambda *args, **kwargs: {
+        "year": 2026, "topic": "tuition", "status": "evidence_ready", "evidence": [{
+            "chunk_id": "fee", "content": "CN1 | Học phí: 44.000.000 đồng",
+            "heading_path": ["Học phí"], "page": 2,
+            "metadata": {"admission_year": 2026, "topic": "tuition", "status": "official",
+                         "canonical_url": "https://uet.vnu.edu.vn/fee.pdf"},
+        }]})
+    class ClarifyGen:
+        def generate_json(self, prompt, *, schema):
+            return {"status": "clarify", "answer_vi": "Bạn muốn hỏi học phí ngành nào?",
+                    "cited_evidence_ids": [], "missing_scope_note": "ngành đào tạo"}
+    result = answer_uet("Học phí của UET là bao nhiêu?", None, None, ClarifyGen(),
+                        generation_mode="natural_grounded")
+    assert result["status"] == "clarification"
+    assert result["citations"] == []
+
+
+def test_broad_programmes_overview_collects_full_programme_catalogue(monkeypatch):
+    from campusai.rag.uet_evidence import collect_uet_evidence
+    items = [
+        {"chunk_id": f"prog-{i}", "content": f"Mã xét tuyển: CN{i} | Tên ngành xét tuyển: Ngành {i}",
+         "heading_path": ["4. Số lượng tuyển sinh"], "page": 5,
+         "metadata": {"admission_year": 2026, "topic": "programmes", "status": "official",
+                      "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/test.pdf"}}
+        for i in range(1, 21)
+    ]
+    class FakeBM25:
+        def __init__(self, rows):
+            self.items = rows
+        def search(self, query, top_k, eligible_ids=None):
+            return [(row["chunk_id"], 1.0) for row in self.items[:top_k]]
+    res = collect_uet_evidence("UET đào tạo những ngành nào?", FakeBM25(items), None)
+    assert res["status"] == "evidence_ready"
+    assert len(res["evidence"]) == 20

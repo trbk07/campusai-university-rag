@@ -12,8 +12,9 @@ _FIELDS = {"status", "answer_vi", "cited_evidence_ids", "missing_scope_note"}
 _CODE = re.compile(r"\bCN\d+[A-Z0-9]*\b", re.IGNORECASE)
 _NUMBER = re.compile(r"(?<![\w])\d+(?:[.,]\d+)*(?![\w])")
 _MARKER = re.compile(r"\[E(\d+)\]")
+_GROUPED_MARKERS = re.compile(r"\[E(\d+(?:\s*[,;]\s*E\d+)+)\]")
 _SENTENCE_SPLIT = re.compile(r"[!?]+|\.(?!\d)\s+|\n+")
-_CONJUNCTION_SPLIT = re.compile(r"(?:\s+(?:và|and|nhưng|but|hoặc)\s+|;\s*)", re.IGNORECASE)
+_CONJUNCTION_SPLIT = re.compile(r"(?:\s+(?:và|and|nhưng|but|hoặc)\s+|[,;]\s*)", re.IGNORECASE)
 _CLAUSE_SPLIT = re.compile(r"(\s+(?:và|and|nhưng|but|hoặc)\s+|[;!?]+|\.(?!\d)\s+|\n+)", re.IGNORECASE)
 
 _METRICS = {
@@ -41,6 +42,14 @@ _UNITS = {
 def _fold(text: str) -> str:
     value = unicodedata.normalize("NFKD", repair_mojibake(str(text)).casefold().replace("đ", "d"))
     return " ".join(value.encode("ascii", "ignore").decode("ascii").split())
+
+
+def normalize_evidence_markers(text: str) -> str:
+    """Expand grouped [E1, E2] citations into separate [E1][E2] markers."""
+    return _GROUPED_MARKERS.sub(
+        lambda match: "".join(f"[E{part.strip().lstrip('E')}]" for part in re.split(r"[,;]", match.group(1))),
+        text,
+    )
 
 
 def split_clauses(text: str) -> list[str]:
@@ -160,7 +169,7 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
     if not isinstance(response, dict) or set(response) != _FIELDS:
         raise LLMResponseError("Invalid UET grounded response structure")
     status = response["status"]
-    answer = response["answer_vi"]
+    answer = normalize_evidence_markers(response["answer_vi"]) if isinstance(response["answer_vi"], str) else response["answer_vi"]
     cited = response["cited_evidence_ids"]
     note = response["missing_scope_note"]
     if status not in {"answered", "insufficient_evidence", "clarify"}:
