@@ -23,10 +23,12 @@ services:
         value: "0.0.0.0"
       - key: CAMPUSAI_PUBLIC_DAILY_LIMIT
         value: "300"
+      - key: CAMPUSAI_REQUIRE_REMOTE_KV
+        value: "true"
       - key: CAMPUSAI_TRUSTED_PROXY
         value: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,127.0.0.1/32"
       - key: CAMPUSAI_CLIENT_IP_HEADER
-        value: True-Client-IP
+        value: CF-Connecting-IP
       - key: GEMINI_API_KEY
         sync: false
       - key: QUOTA_STORE_URL

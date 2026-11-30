@@ -15,7 +15,7 @@ from .cache import SQLiteLLMCache
 from .client import GeminiClient, LLMClient, OpenAICompatibleClient
 from .rate_limiter import RateLimiter
 from .quota import QuotaGovernor, QuotaPolicy
-from .quota_store import RemoteKVQuotaStore, build_quota_store_from_env
+from .quota_store import RemoteKVQuotaStore, build_quota_store_from_env, is_ephemeral_host_required
 
 
 def _scalar(value: str) -> Any:
@@ -260,8 +260,11 @@ def create_llm(
         raise ValueError('llm.allow_pdf_scope requires a boolean and Gemini')
 
     remote_quota_store = None
-    if provider == "gemini" and ((env.get("QUOTA_STORE_URL") or "").strip()
-                                 or (env.get("QUOTA_STORE_TOKEN") or "").strip()):
+    if provider == "gemini" and (
+        (env.get("QUOTA_STORE_URL") or "").strip()
+        or (env.get("QUOTA_STORE_TOKEN") or "").strip()
+        or is_ephemeral_host_required(env)
+    ):
         configured_store = build_quota_store_from_env(env)
         if isinstance(configured_store, RemoteKVQuotaStore):
             remote_quota_store = configured_store

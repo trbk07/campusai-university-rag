@@ -8,7 +8,12 @@ import os
 
 from campusai.deployment.uet_admission import DurableQueryAdmission
 from campusai.deployment.uet_ingress import public_uet_ingress
-from campusai.llm.quota_store import RemoteKVQuotaStore, build_quota_store_from_env
+from campusai.llm.quota_store import (
+    QuotaStoreUnavailable,
+    RemoteKVQuotaStore,
+    build_quota_store_from_env,
+    is_ephemeral_host_required,
+)
 from .serve_uet import build_application
 
 
@@ -17,6 +22,8 @@ def build_public_application(index, *, state_root, host, origin, trusted_proxy,
                              trusted_proxy_hops=1, client_ip_header=None,
                              staging_token=None):
     store = build_quota_store_from_env(os.environ, admission_root=state_root)
+    if is_ephemeral_host_required(os.environ) and not isinstance(store, RemoteKVQuotaStore):
+        raise QuotaStoreUnavailable("RemoteKVQuotaStore is mandatory on ephemeral hosts")
     admission = DurableQueryAdmission(
         None if isinstance(store, RemoteKVQuotaStore) else state_root,
         daily_limit=daily_limit,

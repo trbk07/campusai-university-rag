@@ -586,3 +586,66 @@ def test_remotekv_counters_and_circuit_survive_client_and_kv_server_restart(tmp_
     assert after["provider_denied"] == "rpd"
     assert after["circuit_denied"] > 0
     assert 0 < after["cooldown"] <= before["cooldown"]
+
+
+def test_ephemeral_host_requires_remotekv_and_refuses_sqlite_fallback(tmp_path, monkeypatch):
+    from campusai.llm.factory import create_llm
+    from scripts.operations import uet_public
+
+    with pytest.raises(qs.QuotaStoreUnavailable, match="mandatory on ephemeral hosts"):
+        qs.build_quota_store_from_env({"RENDER": "true"}, admission_root=tmp_path)
+    with pytest.raises(qs.QuotaStoreUnavailable, match="mandatory on ephemeral hosts"):
+        qs.build_quota_store_from_env({"CAMPUSAI_REQUIRE_REMOTE_KV": "true"}, admission_root=tmp_path)
+
+    cfg = tmp_path / "llm.yaml"
+    cfg.write_text(
+        "llm:\n"
+        "  provider: gemini\n"
+        "  model: gemini-2.5-flash-lite\n"
+        "  api_key_env: GEMINI_API_KEY\n"
+        "  max_retries: 0\n"
+        "  requests_per_minute: 15\n"
+        "  generation_config:\n"
+        "    maxOutputTokens: 256\n"
+        "  quota:\n"
+        "    state_path: q.sqlite3\n"
+        "    scope: s\n"
+        "  overload_circuit_path: c.sqlite3\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(qs.QuotaStoreUnavailable, match="mandatory on ephemeral hosts"):
+        create_llm(cfg, environ={"GEMINI_API_KEY": "fixture-placeholder", "RENDER": "true"}, state_root=tmp_path)
+
+    monkeypatch.setenv("CAMPUSAI_REQUIRE_REMOTE_KV", "true")
+    monkeypatch.delenv("QUOTA_STORE_URL", raising=False)
+    monkeypatch.delenv("QUOTA_STORE_TOKEN", raising=False)
+    with pytest.raises(qs.QuotaStoreUnavailable, match="mandatory on ephemeral hosts"):
+        uet_public.build_public_application(
+            tmp_path,
+            state_root=tmp_path,
+            host="api.example.test",
+            origin="https://ui.example.test",
+            trusted_proxy="127.0.0.1",
+            daily_limit=10,
+        )
+
+
+def test_measure_remote_kv_command_budget_within_upstash_free_limit(tmp_path):
+    from scripts.operations.measure_kv_command_budget import measure_remote_kv_command_budget
+
+    kv = _PersistentRESTKV(tmp_path / "budget-kv.sqlite3", "budget-kv-lock")
+    server, url = _start_kv_server(kv)
+    try:
+        report = measure_remote_kv_command_budget(url, "budget-kv-lock", allow_insecure_loopback=True)
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    phases = report["phases"]
+    assert phases["cold_boot_init"]["eval_commands"] == 3
+    assert phases["healthy_query_0_repair"]["eval_commands"] > 0
+    assert phases["query_with_1_repair"]["eval_commands"] > phases["healthy_query_0_repair"]["eval_commands"]
+    assert phases["rate_limit_denied_429"]["eval_commands"] == 1
+    proj = report["monthly_projection_300_rpd"]
+    assert proj["within_upstash_free_limit_billed"] is True
+    assert proj["projected_billed_eval_commands"] < 500_000

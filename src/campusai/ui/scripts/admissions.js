@@ -8,6 +8,34 @@ const main = document.querySelector("main");
 const mobile = window.matchMedia("(max-width: 899px)");
 let activeRequest = null;
 let userHistory = [];
+let stagingToken = "";
+
+function apiHeaders(extra = {}) {
+  return stagingToken ? {...extra, "X-Staging-Token": stagingToken} : {...extra};
+}
+
+function promptStagingUnlock(container, notice) {
+  stagingToken = "";
+  container.textContent = notice;
+  const formBox = element("form", "staging-unlock", "");
+  const input = document.createElement("input");
+  input.type = "password";
+  input.autocomplete = "off";
+  input.placeholder = "Mã xác thực staging";
+  input.setAttribute("aria-label", "Mã xác thực staging");
+  const submit = element("button", "", "Mở khóa staging");
+  submit.type = "submit";
+  formBox.append(input, submit);
+  formBox.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const entered = input.value.trim();
+    if (!entered) return;
+    stagingToken = entered;
+    input.value = "";
+    loadReadiness(0);
+  });
+  container.append(formBox);
+}
 
 function showMenu(open, restoreFocus = false) {
   open = open && mobile.matches;
@@ -125,10 +153,10 @@ const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: 
   entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến"};
 async function loadReadiness(attempt = 0) {
   try {
-    const response = await fetch(apiUrl("/ready"), {credentials: "omit", cache: "no-store"});
+    const response = await fetch(apiUrl("/ready"), {credentials: "omit", cache: "no-store", headers: apiHeaders()});
     if (response.status === 401 || response.status === 403) {
-      byId("coverage").textContent = "Phiên kiểm thử này đang được khóa quyền truy cập.";
-      status.textContent = "Yêu cầu xác thực truy cập để kiểm tra dữ liệu.";
+      status.textContent = "Yêu cầu mã xác thực truy cập staging để kiểm tra dữ liệu.";
+      promptStagingUnlock(byId("coverage"), "Phiên kiểm thử này đang khóa truy cập. ");
       return;
     }
     if (!response.ok) throw new Error(response.status >= 500 ? "warming" : "readiness");
@@ -183,7 +211,7 @@ form.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(apiUrl("/api/query"), {
       credentials: "omit", cache: "no-store",
-      method: "POST", headers: {"Content-Type": "application/json"},
+      method: "POST", headers: apiHeaders({"Content-Type": "application/json"}),
       body: JSON.stringify({question: text, history: userHistory,
         ...(year.value ? {admission_year: Number(year.value)} : {})}),
       signal: controller.signal,
@@ -193,15 +221,18 @@ form.addEventListener("submit", async (event) => {
       const failure = await response.json().catch(() => ({}));
       const wait = Number(response.headers.get("Retry-After"));
       const retry = Number.isFinite(wait) && wait > 0 ? " Thử lại sau " + Math.ceil(wait) + " giây." : " Vui lòng thử lại sau.";
+      const stagingAuth = response.status === 401 && failure.error === "staging_auth_required";
       const validationFailed = response.status === 502 && failure.error === "answer_validation_failed";
       const overloaded = response.status === 503 && failure.error_code === "provider_overloaded";
       const providerTimeout = response.status === 503 && failure.error_code === "provider_timeout";
-      message.textContent = overloaded ? "Nhà cung cấp AI đang quá tải." + retry :
+      message.textContent = stagingAuth ? "Phiên staging yêu cầu mã xác thực truy cập hợp lệ ở thanh bên." :
+        overloaded ? "Nhà cung cấp AI đang quá tải." + retry :
         providerTimeout ? "Nhà cung cấp AI phản hồi quá thời gian chờ." + retry :
         validationFailed ? "Câu trả lời AI chưa vượt qua kiểm tra nguồn nên chưa được hiển thị." :
         response.status === 429 ? "Dịch vụ đang bận hoặc đã chạm hạn mức." + retry :
         failure.error === "admission_unavailable" ? "Hệ thống kiểm soát hạn mức tạm thời không khả dụng." + retry :
         response.status === 503 ? "Nhà cung cấp AI hiện chưa khả dụng." + retry : "Không thể xử lý yêu cầu." + retry;
+      if (stagingAuth) promptStagingUnlock(byId("coverage"), "Mã staging không khớp hoặc đã hết phiên. ");
       turn.classList.add("error");
       status.textContent = validationFailed ? "Chưa có câu trả lời được kiểm chứng. Không tự động gửi lại yêu cầu." :
         "Yêu cầu không thành công. Đây là lỗi dịch vụ, không phải câu trả lời.";

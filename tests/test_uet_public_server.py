@@ -192,6 +192,8 @@ def test_dockerfile_lite_and_render_blueprint_pin_readiness_parity(tmp_path):
     envs = {entry['key']: entry for entry in svc['envVars']}
     assert envs['CAMPUSAI_UET_RETRIEVAL_PROFILE']['value'] == 'uet-lite-bm25'
     assert envs['CAMPUSAI_UET_GENERATION_MODE']['value'] == 'natural_grounded'
+    assert envs['CAMPUSAI_REQUIRE_REMOTE_KV']['value'] == 'true'
+    assert envs['CAMPUSAI_CLIENT_IP_HEADER']['value'] == 'CF-Connecting-IP'
     for secret_key in ('GEMINI_API_KEY', 'QUOTA_STORE_URL', 'QUOTA_STORE_TOKEN',
                        'CAMPUSAI_CLIENT_HMAC_KEY', 'CAMPUSAI_PUBLIC_ORIGIN', 'CAMPUSAI_STAGING_TOKEN'):
         assert envs[secret_key].get('sync') is False
@@ -211,7 +213,7 @@ def test_serve_uet_public_accepts_render_env_configuration(tmp_path, monkeypatch
     monkeypatch.setenv('RENDER_EXTERNAL_HOSTNAME', 'campusai-staging.onrender.com')
     monkeypatch.setenv('CAMPUSAI_PUBLIC_ORIGIN', 'https://campusai-ui.vercel.app')
     monkeypatch.setenv('CAMPUSAI_TRUSTED_PROXY', '10.0.0.0/8,127.0.0.1/32')
-    monkeypatch.setenv('CAMPUSAI_CLIENT_IP_HEADER', 'True-Client-IP')
+    monkeypatch.setenv('CAMPUSAI_CLIENT_IP_HEADER', 'CF-Connecting-IP')
     fixture_gate = 'fixture-gate-' + '000011112222'
     monkeypatch.setenv('CAMPUSAI_STAGING_TOKEN', fixture_gate)
     monkeypatch.setenv('CAMPUSAI_PUBLIC_DAILY_LIMIT', '300')
@@ -219,25 +221,28 @@ def test_serve_uet_public_accepts_render_env_configuration(tmp_path, monkeypatch
     monkeypatch.setenv('PORT', '10000')
     serve_uet_public.main([])
     assert captured['host'] == 'campusai-staging.onrender.com'
-    assert captured['client_ip_header'] == 'True-Client-IP'
+    assert captured['client_ip_header'] == 'CF-Connecting-IP'
     assert captured['staging_token'] == fixture_gate
     assert seen_server['host'] == '0.0.0.0' and seen_server['port'] == 10000
 
 
-def test_staging_security_audit_passes_with_zero_llm_calls(tmp_path, monkeypatch):
+def test_staging_security_audit_instrumented_and_never_accepts_429_as_payload_pass(tmp_path, monkeypatch):
     from campusai.retrieval.bm25_index import BM25Index
     from campusai.uet_web import make_uet_wsgi_app
     from scripts.release.audit_uet_staging_security import run_security_audit
     items = [dict(chunk_id='1', content='Ngành CNTT chỉ tiêu 200', metadata=dict(
         admission_year=2026, topic='programmes', status='official'))]
     manifest = dict(corpus_id='uet-lite-test', created_at='2026-11-30T00:00:00Z')
-    monkeypatch.setattr('campusai.uet_web.answer_uet',
-        lambda *a, **k: (_ for _ in ()).throw(AssertionError('llm_must_not_be_called')))
+    provider_calls = [0]
+    def forbid_answer(*a, **k):
+        provider_calls[0] += 1
+        raise AssertionError('llm_must_not_be_called')
+    monkeypatch.setattr('campusai.uet_web.answer_uet', forbid_answer)
     core = make_uet_wsgi_app(BM25Index(items), None, object(), manifest=manifest)
     audit_gate = 'audit-gate-' + 'aaaabbbbcccc'
-    app = public_uet_ingress(core, DurableQueryAdmission(tmp_path, daily_limit=20, client_rpm=3),
+    app = public_uet_ingress(core, DurableQueryAdmission(tmp_path, daily_limit=20, client_rpm=4),
         host='api.example.test', origin='https://ui.example.test',
-        trusted_proxy='127.0.0.1', client_ip_header='True-Client-IP', staging_token=audit_gate)
+        trusted_proxy='127.0.0.1', client_ip_header='CF-Connecting-IP', staging_token=audit_gate)
     with running(app) as port:
         report = run_security_audit(
             f'http://127.0.0.1:{port}',
@@ -246,10 +251,43 @@ def test_staging_security_audit_passes_with_zero_llm_calls(tmp_path, monkeypatch
             proxy_headers={
                 'Host': 'api.example.test',
                 'X-Forwarded-Proto': 'https',
-                'True-Client-IP': '203.0.113.55',
+                'CF-Connecting-IP': '203.0.113.55',
             },
             check_rate_limit=True,
-            rate_limit_burst=5,
+            rate_limit_burst=6,
+            provider_call_counter=lambda: provider_calls[0],
         )
-    assert report['provider_calls'] == 0
+        blackbox = run_security_audit(
+            f'http://127.0.0.1:{port}',
+            allowed_origin='https://ui.example.test',
+            staging_token=audit_gate,
+            proxy_headers={
+                'Host': 'api.example.test',
+                'X-Forwarded-Proto': 'https',
+                'CF-Connecting-IP': '203.0.113.88',
+            },
+            check_rate_limit=False,
+        )
+    assert report['provider_calls_verification'] == 'instrumented_exact'
+    assert report['provider_calls_observed'] == 0
+    assert report['probes_all_pre_inference'] is True
     assert report['pass'] is True, json.dumps(report, indent=2)
+    assert blackbox['provider_calls_verification'] == 'blackbox_pre_inference_only'
+    assert blackbox['provider_calls_observed'] is None
+    assert blackbox['pass'] is True
+
+    # Low client_rpm=1 triggers 429 during boundary probes; payload checks MUST FAIL instead of passing 429.
+    tight_app = public_uet_ingress(core, DurableQueryAdmission(tmp_path / 'tight', daily_limit=5, client_rpm=1),
+        host='api.example.test', origin='https://ui.example.test',
+        trusted_proxy='127.0.0.1', client_ip_header='CF-Connecting-IP')
+    with running(tight_app) as port:
+        failed = run_security_audit(
+            f'http://127.0.0.1:{port}',
+            allowed_origin='https://ui.example.test',
+            proxy_headers={'Host': 'api.example.test', 'X-Forwarded-Proto': 'https', 'CF-Connecting-IP': '203.0.113.99'},
+            check_rate_limit=False,
+        )
+    assert failed['pass'] is False
+    by_name = {c['name']: c for c in failed['checks']}
+    assert by_name['invalid_schema_rejected']['status'] == 429
+    assert by_name['invalid_schema_rejected']['pass'] is False

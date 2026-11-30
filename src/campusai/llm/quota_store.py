@@ -1155,6 +1155,16 @@ class RemoteKVQuotaStore(QuotaStore):
         return float(res[0]), float(res[1]), str(res[2])
 
 
+def is_ephemeral_host_required(environ: dict[str, str] | None = None) -> bool:
+    """Return True when deployment runs on an ephemeral host requiring RemoteKV."""
+    import os
+    env = os.environ if environ is None else environ
+    explicit = (env.get("CAMPUSAI_REQUIRE_REMOTE_KV") or "").strip().lower()
+    if explicit in {"1", "true", "yes"}:
+        return True
+    return (env.get("RENDER") or "").strip().lower() == "true"
+
+
 def build_quota_store_from_env(
     environ: dict[str, str] | None = None,
     *,
@@ -1168,9 +1178,12 @@ def build_quota_store_from_env(
     env = os.environ if environ is None else environ
     url = (env.get("QUOTA_STORE_URL") or "").strip()
     token = (env.get("QUOTA_STORE_TOKEN") or "").strip()
-    if url or token:
+    ephemeral_required = is_ephemeral_host_required(env)
+    if url or token or ephemeral_required:
         if not url or not token:
-            raise QuotaStoreUnavailable("Both QUOTA_STORE_URL and QUOTA_STORE_TOKEN are required")
+            msg = ("RemoteKVQuotaStore is mandatory on ephemeral hosts; set QUOTA_STORE_URL and QUOTA_STORE_TOKEN"
+                   if ephemeral_required else "Both QUOTA_STORE_URL and QUOTA_STORE_TOKEN are required")
+            raise QuotaStoreUnavailable(msg)
         hmac_hex = (env.get("CAMPUSAI_CLIENT_HMAC_KEY") or "").strip()
         hmac_bytes = None
         if hmac_hex:
@@ -1201,4 +1214,5 @@ __all__ = [
     "RemoteKVQuotaStore",
     "SQLiteQuotaStore",
     "build_quota_store_from_env",
+    "is_ephemeral_host_required",
 ]
