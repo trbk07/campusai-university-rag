@@ -6,7 +6,11 @@ from wsgiref.util import setup_testing_defaults
 
 import pytest
 
-from campusai.deployment.config.bot_identity import get_bot_author_statement, load_bot_identity
+from campusai.deployment.config.bot_identity import (
+    get_bot_affiliation_statement,
+    get_bot_author_statement,
+    load_bot_identity,
+)
 from campusai.llm.client import LLMProviderError, LLMRateLimitError
 from campusai.rag.uet_answer import answer_uet
 from campusai.rag.uet_evidence import resolve_uet_question
@@ -292,3 +296,168 @@ def test_provider_rate_or_overload_degrades_gracefully_with_verified_evidence(mo
     assert res["degraded_fallback"] is True
     assert len(res["citations"]) >= 1
     assert "179/2026/NĐ-CP" in res["answer"]
+
+
+def _extended_regression_items():
+    items = list(_reviewed_style_items())
+    items.extend([
+        {
+            "chunk_id": "cut-cn12-2026", "page": None, "heading_path": ["Điểm trúng tuyển 2026"],
+            "content": "Nhóm ngành: Máy tính | Mã ngành: 7480107 | Ngành đào tạo: Trí tuệ nhân tạo | Mã xét tuyển: CN12 | Điểm trúng tuyển: 26,26 | Tiêu chí phụ: NV<=3",
+            "metadata": {"admission_year": 2026, "topic": "cutoff", "status": "official", "source_title": "Điểm trúng tuyển 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/diem-2026"},
+        },
+        {
+            "chunk_id": "cut-cn12-2025", "page": None, "heading_path": ["Điểm trúng tuyển 2025"],
+            "content": "STT: 12 | Mã xét tuyển: CN12 | Ngành đào tạo: Trí tuệ nhân tạo | Điểm trúng tuyển: 27.75",
+            "metadata": {"admission_year": 2025, "topic": "cutoff", "status": "official", "source_title": "Điểm trúng tuyển 2025", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/diem-2025"},
+        },
+        {
+            "chunk_id": "cut-cn8-2025", "page": None, "heading_path": ["Điểm trúng tuyển 2025"],
+            "content": "STT: 8 | Mã xét tuyển: CN8 | Ngành đào tạo: Khoa học máy tính | Điểm trúng tuyển: 27.86",
+            "metadata": {"admission_year": 2025, "topic": "cutoff", "status": "official", "source_title": "Điểm trúng tuyển 2025", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/diem-2025"},
+        },
+        {
+            "chunk_id": "hsa-2027-prov", "page": None, "heading_path": ["HSA 2027"],
+            "content": "Đối với HSA năm 2027, các nội dung được đưa ra tại Hội nghị hiện mới ở giai đoạn nghiên cứu, thảo luận và lấy ý kiến chuyên gia, chưa phải phương án chính thức. Trên cơ sở các ý kiến đóng góp, Viện Đào tạo số và Khảo thí sẽ tiếp tục hoàn thiện Đề án tổ chức Kỳ thi HSA năm 2027.",
+            "metadata": {"admission_year": 2027, "topic": "hsa_exam", "status": "provisional", "source_title": "Hội nghị HSA 2027", "canonical_url": "https://uet.vnu.edu.vn/hsa2027"},
+        },
+        {
+            "chunk_id": "enrol-hub-2026", "page": 4, "heading_path": ["Minh chứng"],
+            "content": "Thí sinh nộp Online tại Website Studenthub => Thông tin đào tạo => Thông tin cá nhân => Minh chứng xét tuyển từ ngày 15/08/2026 đến ngày 03/09/2026",
+            "metadata": {"admission_year": 2026, "topic": "enrolment", "status": "official", "source_title": "Hướng dẫn nhập học 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/nhap-hoc-2026.pdf"},
+        },
+        {
+            "chunk_id": "enrol-doc-1", "page": 7, "heading_path": ["Minh chứng"],
+            "content": "TT: 2 | Phương thức trúng tuyển: Theo kết quả thi THPT năm 2026 | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan); – Chứng chỉ IELTS/TOEFL (bản Scan) (nếu có)",
+            "metadata": {"admission_year": 2026, "topic": "enrolment", "status": "official", "source_title": "Hướng dẫn nhập học 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/nhap-hoc-2026.pdf"},
+        },
+        {
+            "chunk_id": "enrol-doc-2", "page": 7, "heading_path": ["Minh chứng"],
+            "content": "TT: 4 | Phương thức trúng tuyển: – Xét tuyển theo SAT; – Xét tuyển theo HSA. | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: – Phiếu điểm SAT/HSA (bản Scan ). – Giấy chứng nhận kết quả thi THPT 2026 (bản Scan).",
+            "metadata": {"admission_year": 2026, "topic": "enrolment", "status": "official", "source_title": "Hướng dẫn nhập học 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/nhap-hoc-2026.pdf"},
+        },
+        {
+            "chunk_id": "app-portal-2026", "page": 1, "heading_path": ["Đăng ký"],
+            "content": "Địa chỉ đăng ký: https://dkytuyensinh.uet.edu.vn/auth/login",
+            "metadata": {"admission_year": 2026, "topic": "applications", "status": "official", "source_title": "Thông báo ĐKXT 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/dkxt-2026.pdf"},
+        },
+        {
+            "chunk_id": "methods-22", "page": 2, "heading_path": ["Phương thức"],
+            "content": "2.2. Phương thức tuyển sinh Năm 2026, Trường ĐHCN tuyển sinh theo các phương thức: xét tuyển thẳng/UTXT, thi THPT 2026, HSA và SAT.",
+            "metadata": {"admission_year": 2026, "topic": "methods", "status": "official", "source_title": "Thông tin tuyển sinh 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/2026.pdf"},
+        },
+        {
+            "chunk_id": "methods-hsa", "page": 3, "heading_path": ["Phương thức HSA"],
+            "content": "2.2.2. Xét tuyển theo HSA áp dụng cho thí sinh có điểm thi HSA còn thời hạn sử dụng 2 năm kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định.",
+            "metadata": {"admission_year": 2026, "topic": "methods", "status": "official", "source_title": "Thông tin tuyển sinh 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/2026.pdf"},
+        },
+        {
+            "chunk_id": "methods-ielts-bonus", "page": 3, "heading_path": ["IELTS"],
+            "content": "IELTS Academic: 5.5-6.5 | TOEFL iBT: 72-95 | Khung năng lực ngoại ngữ: Bậc 4 | Điểm cộng khuyến khích (thang 30): 1,0 | 2.2.4. cộng điểm khuyến khích vào bài thi HSA không có môn tiếng Anh.",
+            "metadata": {"admission_year": 2026, "topic": "methods", "status": "official", "source_title": "Thông tin tuyển sinh 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/2026.pdf"},
+        },
+        {
+            "chunk_id": "thresh-cn1-2026", "page": 14, "heading_path": ["Ngưỡng đầu vào"],
+            "content": "TT: 1. | Mã xét tuyển: CN1 | Tên ngành: Công nghệ thông tin | Ngưỡng đầu vào: 24",
+            "metadata": {"admission_year": 2026, "topic": "entry_threshold", "status": "official", "source_title": "Thông tin tuyển sinh 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/2026.pdf"},
+        },
+        {
+            "chunk_id": "tui-cn2-2026", "page": 10, "heading_path": ["Học phí"],
+            "content": "Mã tuyển sinh: CN2 | Ngành/chương trình: Kỹ thuật máy tính | Học phí năm học 2026-2027: 44.000.000 đồng",
+            "metadata": {"admission_year": 2026, "topic": "tuition", "status": "official", "source_title": "Thông tin tuyển sinh 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/2026.pdf"},
+        },
+        {
+            "chunk_id": "tui-cn8-2026", "page": 10, "heading_path": ["Học phí"],
+            "content": "Mã tuyển sinh: CN8 | Ngành/chương trình: Khoa học máy tính | Học phí năm học 2026-2027: 44.000.000 đồng",
+            "metadata": {"admission_year": 2026, "topic": "tuition", "status": "official", "source_title": "Thông tin tuyển sinh 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/2026.pdf"},
+        },
+        {
+            "chunk_id": "tui-cn12-2026", "page": 10, "heading_path": ["Học phí"],
+            "content": "Mã tuyển sinh: CN12 | Ngành/chương trình: Trí tuệ nhân tạo | Học phí năm học 2026-2027: 38.000.000 đồng",
+            "metadata": {"admission_year": 2026, "topic": "tuition", "status": "official", "source_title": "Thông tin tuyển sinh 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/2026.pdf"},
+        },
+        {
+            "chunk_id": "tui-cn20-2026", "page": 10, "heading_path": ["Học phí"],
+            "content": "Mã tuyển sinh: CN20 | Ngành/chương trình: Khoa học dữ liệu | Học phí năm học 2026-2027: 38.000.000 đồng",
+            "metadata": {"admission_year": 2026, "topic": "tuition", "status": "official", "source_title": "Thông tin tuyển sinh 2026", "canonical_url": "https://tuyensinh.uet.vnu.edu.vn/2026.pdf"},
+        },
+    ])
+    return items
+
+
+def test_affiliation_single_config_and_composite_author_contact():
+    bm25 = BM25Index(_extended_regression_items(), "vi")
+    never = _NeverCalledLLM()
+
+    aff = answer_uet("không phải trang chính thức của trường à", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert aff["status"] == "answered"
+    assert aff["year"] is None and aff["policy_reason"] == "affiliation"
+    assert get_bot_affiliation_statement(english=False) == aff["answer"]
+    assert "Trương Bảo Kiên" in aff["answer"]
+
+    joint = answer_uet("ai làm ra chatbot này và cho xin hotline phòng tuyển sinh UET?", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert joint["status"] == "answered"
+    assert "Trương Bảo Kiên" in joint["answer"] and "024.3754 7865" in joint["answer"]
+    assert len(joint["citations"]) == 1
+    assert never.calls == 0
+
+
+def test_multi_year_comparison_correction_and_missing_future_year():
+    bm25 = BM25Index(_extended_regression_items(), "vi")
+    never = _NeverCalledLLM()
+
+    q1 = "điểm chuẩn AI UET 2026 và 2025 chênh mấy điểm vậy?"
+    res1 = answer_uet(q1, bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert res1["status"] == "answered"
+    assert "26,26" in res1["answer"] and "27.75" in res1["answer"] and "1,49" in res1["answer"]
+    assert len(res1["citations"]) == 2
+
+    q2 = "lộn, ý em là Khoa học máy tính, vẫn hai năm đó"
+    res2 = answer_uet(q2, bm25, None, never, selected_year=2024, history=[{"role": "user", "content": q1}], generation_mode="natural_grounded")
+    assert res2["status"] == "answered"
+    assert "26,86" in res2["answer"] and "27.86" in res2["answer"] and "1 điểm" in res2["answer"]
+    assert all(c["admission_year"] in {2026, 2025} for c in res2["citations"])
+
+    multi_prog = answer_uet("so sánh điểm chuẩn CNTT và Khoa học máy tính UET năm 2026", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert multi_prog["status"] == "answered"
+    assert "25" in multi_prog["answer"] and "26,86" in multi_prog["answer"] and "1,86" in multi_prog["answer"]
+
+    partial_yr = answer_uet("điểm chuẩn ngành CNTT UET năm 2027 và năm 2026 thế nào?", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert partial_yr["status"] == "answered"
+    assert "25" in partial_yr["answer"] and "2027" in partial_yr["answer"] and "chưa có dữ liệu" in partial_yr["answer"]
+    assert never.calls == 0
+
+
+def test_cross_source_composite_and_partial_followup():
+    bm25 = BM25Index(_extended_regression_items(), "vi")
+    never = _NeverCalledLLM()
+
+    hsa_cut = answer_uet("lịch thi HSA năm 2027 dự kiến thế nào và điểm chuẩn ngành Trí tuệ nhân tạo 2026 bao nhiêu?", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert hsa_cut["status"] == "answered"
+    assert "nghiên cứu" in hsa_cut["answer"] and "26,26" in hsa_cut["answer"]
+    assert len(hsa_cut["citations"]) == 2
+
+    enrol_joint = answer_uet("hồ sơ nhập học UET 2026 cần giấy tờ gì, nộp ở đâu và có hotline liên hệ không?", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert enrol_joint["status"] == "answered"
+    assert "Studenthub" in enrol_joint["answer"] and "dkytuyensinh.uet.edu.vn" in enrol_joint["answer"] and "024.3754 7865" in enrol_joint["answer"]
+    assert len(enrol_joint["citations"]) >= 3
+
+    methods_scores = answer_uet("năm 2026 UET xét tuyển theo những cách nào, em có IELTS 6.5 và HSA 105 thì áp dụng ra sao?", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert methods_scores["status"] == "answered"
+    assert "1,0 điểm" in methods_scores["answer"] and "HSA 105" in methods_scores["answer"] and "chưa công bố" in methods_scores["answer"]
+
+    partial_res = answer_uet("cho hỏi điểm chuẩn và học phí năm 2026", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
+    assert partial_res["status"] == "clarification" or partial_res["status"] == "answered"
+    follow_cntt = answer_uet("CNTT", bm25, None, never, selected_year=2024, history=[{"role": "user", "content": "cho hỏi điểm chuẩn và học phí năm 2026"}], generation_mode="natural_grounded")
+    assert follow_cntt["status"] == "answered"
+    assert "25" in follow_cntt["answer"] and "44.000.000 đồng" in follow_cntt["answer"]
+    assert never.calls == 0
+
+    class MockEnrolLLM:
+        def generate_json(self, prompt, *, schema):
+            return {"status": "answered", "answer_vi": "Thời gian nộp minh chứng từ 15/08/2026 đến 03/09/2026 [E1].", "cited_evidence_ids": ["E1"], "missing_scope_note": ""}
+
+    mixed = answer_uet("thời tiết Hà Nội hôm nay thế nào và hạn cuối nộp minh chứng xét tuyển UET 2026 là bao giờ?", bm25, None, MockEnrolLLM(), selected_year=2024, generation_mode="natural_grounded")
+    assert mixed["status"] == "answered"
+    assert "ngoài phạm vi" in mixed["answer"].lower() and "15/08/2026" in mixed["answer"]
+    assert len(mixed["citations"]) == 1

@@ -18,7 +18,7 @@ from .serve_uet import build_application
 
 
 def build_public_application(index, *, state_root, host, origin, trusted_proxy,
-                             daily_limit, global_rpm=10, client_rpm=5,
+                             daily_limit, global_rpm=15, client_rpm=12,
                              trusted_proxy_hops=1, client_ip_header=None,
                              staging_token=None):
     store = build_quota_store_from_env(os.environ, admission_root=state_root)

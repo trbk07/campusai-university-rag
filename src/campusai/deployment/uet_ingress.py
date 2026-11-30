@@ -5,13 +5,17 @@ and managed PaaS reverse proxies (verified private/CGNAT proxy CIDRs, right-to-l
 trusted proxy hop counting or edge-overwritten client IP header, and optional
 staging access token enforcement).
 """
+from collections import OrderedDict, deque
 import hmac
+from io import BytesIO
 from ipaddress import ip_address, ip_network
+import math
 import sqlite3
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock
+import time
 from urllib.parse import urlsplit
 
-from campusai.http_transport import _json_response
+from campusai.http_transport import WebError, _json_response, _read
 from campusai.llm.quota_store import QuotaStoreUnavailable
 from .uet_admission import AdmissionDenied
 
@@ -71,6 +75,53 @@ def _extract_client_ip(environ, *, client_ip_wsgi_key, trusted_proxy_hops):
     return validated[-trusted_proxy_hops]
 
 
+class _FastPathRateLimiter:
+    """In-memory sliding-window anti-flood guard for zero-LLM verified/cached responses."""
+
+    def __init__(self, *, client_rpm: int = 60, global_rpm: int = 300, max_clients: int = 2048) -> None:
+        self.client_rpm = client_rpm
+        self.global_rpm = global_rpm
+        self.max_clients = max_clients
+        self._lock = Lock()
+        self._global_hits: deque[float] = deque()
+        self._by_client: OrderedDict[str, deque[float]] = OrderedDict()
+
+    def _prune(self, dq: deque[float], cutoff: float) -> None:
+        while dq and dq[0] <= cutoff:
+            dq.popleft()
+
+    def check_delay(self, client: str) -> int | None:
+        now = time.monotonic()
+        cutoff = now - 60.0
+        with self._lock:
+            self._prune(self._global_hits, cutoff)
+            if len(self._global_hits) >= self.global_rpm:
+                return max(1, math.ceil(self._global_hits[0] + 60.0 - now))
+            dq = self._by_client.get(client)
+            if dq is not None:
+                self._prune(dq, cutoff)
+                if len(dq) >= self.client_rpm:
+                    return max(1, math.ceil(dq[0] + 60.0 - now))
+        return None
+
+    def record(self, client: str) -> None:
+        now = time.monotonic()
+        cutoff = now - 60.0
+        with self._lock:
+            self._prune(self._global_hits, cutoff)
+            self._global_hits.append(now)
+            dq = self._by_client.get(client)
+            if dq is None:
+                dq = deque()
+                self._by_client[client] = dq
+                if len(self._by_client) > self.max_clients:
+                    self._by_client.popitem(last=False)
+            else:
+                self._prune(dq, cutoff)
+                self._by_client.move_to_end(client)
+            dq.append(now)
+
+
 def public_uet_ingress(
     app,
     admission,
@@ -81,6 +132,7 @@ def public_uet_ingress(
     trusted_proxy_hops=1,
     client_ip_header=None,
     staging_token=None,
+    fast_path_rpm=60,
 ):
     url = urlsplit(origin)
     if (url.scheme != 'https' or not url.hostname or url.username or url.password
@@ -105,6 +157,7 @@ def public_uet_ingress(
         expected_staging_token = token_text
 
     inference_slot = BoundedSemaphore(1)
+    fast_limiter = _FastPathRateLimiter(client_rpm=fast_path_rpm, global_rpm=max(fast_path_rpm * 5, 300))
     allowed_cors_headers = {'content-type', ''} | ({'x-staging-token'} if expected_staging_token else set())
     cors_allow_header_value = 'Content-Type, X-Staging-Token' if expected_staging_token else 'Content-Type'
 
@@ -171,14 +224,53 @@ def public_uet_ingress(
         if route == ('POST', '/api/query'):
             if not inference_slot.acquire(blocking=False):
                 return reject('busy', 429, 1)
+            downstream = dict(environ)
+            downstream.pop('HTTP_ORIGIN', None)
+            downstream.pop('HTTP_SEC_FETCH_SITE', None)
+            downstream.pop('HTTP_X_STAGING_TOKEN', None)
+            downstream['REMOTE_ADDR'] = client
+            downstream['wsgi.url_scheme'] = 'https'
+
+            def cors_start(status, headers, exc_info=None):
+                if supplied_origin:
+                    headers = [*headers, ('Access-Control-Allow-Origin', origin), ('Vary', 'Origin'),
+                               ('Access-Control-Expose-Headers', 'Retry-After')]
+                return start_response(status, headers, exc_info)
+
             try:
-                admission.reserve(client)
-            except AdmissionDenied as error:
+                zero_cost_fn = getattr(app, 'try_zero_cost_query', None)
+                ctype = environ.get('CONTENT_TYPE', '').split(';', 1)[0].lower()
+                clen_raw = environ.get('CONTENT_LENGTH')
+                try:
+                    clen = int(clen_raw) if clen_raw else 0
+                except ValueError:
+                    clen = -1
+                if callable(zero_cost_fn) and ctype == 'application/json' and 0 < clen <= 16 * 1024:
+                    fast_delay = fast_limiter.check_delay(client)
+                    if fast_delay is not None:
+                        return reject('client_rate', 429, fast_delay)
+                    try:
+                        raw_body = _read(downstream, 16 * 1024)
+                    except WebError:
+                        raw_body = None
+                    if raw_body is not None:
+                        downstream['wsgi.input'] = BytesIO(raw_body)
+                        downstream['CONTENT_LENGTH'] = str(len(raw_body))
+                        fast_result = zero_cost_fn(downstream, cors_start, body_bytes=raw_body)
+                        if fast_result is not None:
+                            fast_limiter.record(client)
+                            return fast_result
+                        downstream['wsgi.input'] = BytesIO(raw_body)
+                try:
+                    admission.reserve(client)
+                except AdmissionDenied as error:
+                    return reject(error.reason, 429, error.retry_after)
+                except (OSError, sqlite3.Error, QuotaStoreUnavailable, ValueError):
+                    return reject('admission_unavailable', 503, 60)
+                return app(downstream, cors_start)
+            finally:
                 inference_slot.release()
-                return reject(error.reason, 429, error.retry_after)
-            except (OSError, sqlite3.Error, QuotaStoreUnavailable, ValueError):
-                inference_slot.release()
-                return reject('admission_unavailable', 503, 60)
+
         downstream = dict(environ)
         # Origin has been compared to the configured frontend, not request Host.
         downstream.pop('HTTP_ORIGIN', None)
@@ -193,10 +285,6 @@ def public_uet_ingress(
                            ('Access-Control-Expose-Headers', 'Retry-After')]
             return start_response(status, headers, exc_info)
 
-        try:
-            return app(downstream, cors_start)
-        finally:
-            if route == ('POST', '/api/query'):
-                inference_slot.release()
+        return app(downstream, cors_start)
 
     return dispatch

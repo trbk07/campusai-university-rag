@@ -18,6 +18,15 @@ from .http_transport import STATIC, WebError, _bytes_response, _json_response, _
 _DEFAULT_ANSWER_UET = answer_uet
 
 
+class _NeedsLLMError(Exception):
+    """Sentinel raised when a request cannot be satisfied without invoking the LLM."""
+
+
+class _NoLLMProbe:
+    def generate_json(self, prompt, *, schema):
+        raise _NeedsLLMError()
+
+
 class _VersionedAnswerCache:
     """In-memory bounded SHA-256 cache bound to corpus version; stores no questions on disk."""
 
@@ -168,4 +177,57 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
         finally:
             slots.release()
 
+    def try_zero_cost_query(environ, start_response, *, body_bytes: bytes):
+        """Serve valid requests that need 0 LLM calls (cache/meta/direct) without consuming AI quota."""
+        if answer_uet is not _DEFAULT_ANSWER_UET:
+            return None
+        origin = environ.get("HTTP_ORIGIN")
+        if (environ.get("HTTP_SEC_FETCH_SITE") == "cross-site"
+                or (origin and urlsplit(origin).netloc != environ.get("HTTP_HOST"))):
+            return None
+        if environ.get("CONTENT_TYPE", "").split(";", 1)[0].lower() != "application/json":
+            return None
+        try:
+            payload = json.loads(body_bytes)
+        except (ValueError, UnicodeDecodeError, RecursionError):
+            return None
+        if not isinstance(payload, dict) or payload.keys() - {"question", "admission_year", "history"}:
+            return None
+        question = payload.get("question")
+        year = payload.get("admission_year")
+        history = payload.get("history")
+        try:
+            validate_history(history)
+        except ValueError:
+            return None
+        if (not isinstance(question, str) or not question.strip() or len(question) > 1500
+                or (year is not None and (type(year) is not int or not 2000 <= year <= 2099))):
+            return None
+        if not slots.acquire(blocking=False):
+            return None
+        request_id = uuid4().hex
+        try:
+            cache_key = answer_cache.make_key(question.strip(), year, history, generation_mode)
+            cached = answer_cache.get(cache_key)
+            if cached is not None:
+                return _json_response({**cached, "snapshot": snapshot, "cache_hit": True, "request_id": request_id}, start_response, 200)
+            with capture_request():
+                answer = answer_uet(
+                    question.strip(),
+                    bm25,
+                    dense,
+                    _NoLLMProbe(),
+                    selected_year=year,
+                    history=history,
+                    generation_mode=generation_mode,
+                    allow_provider_fallback=False,
+                )
+            answer_cache.put(cache_key, answer)
+            return _json_response({**answer, "snapshot": snapshot, "request_id": request_id}, start_response, 200)
+        except _NeedsLLMError:
+            return None
+        finally:
+            slots.release()
+
+    dispatch.try_zero_cost_query = try_zero_cost_query
     return dispatch

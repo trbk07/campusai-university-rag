@@ -24,10 +24,10 @@ class AdmissionDenied(Exception):
 
 
 class DurableQueryAdmission:
-    def __init__(self, state, *, daily_limit, global_rpm=10, client_rpm=5, store: QuotaStore | None = None):
+    def __init__(self, state, *, daily_limit, global_rpm=15, client_rpm=12, store: QuotaStore | None = None):
         if (type(daily_limit) is not int or not 1 <= daily_limit <= 10000
                 or type(global_rpm) is not int or not 1 <= global_rpm <= 15
-                or type(client_rpm) is not int or not 1 <= client_rpm <= min(5, global_rpm)):
+                or type(client_rpm) is not int or not 1 <= client_rpm <= min(15, global_rpm)):
             raise ValueError('invalid_public_query_limits')
         if store is None:
             state = Path(state)

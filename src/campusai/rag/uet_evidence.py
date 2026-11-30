@@ -85,6 +85,35 @@ _LEADING_GREETING = re.compile(
     r"^\s*(?:hello|hi|hey|alo|ch[aà]o|xin ch[aà]o|ad ơi|ad|bạn ơi|cho (?:mình|em|tôi) hỏi)(?:\s+(?:ad|bạn|admin|bot|ơi))?[\s,!.:;-]+",
     re.I,
 )
+_CORRECTION_CUE = re.compile(
+    r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|doi\s+sang|chuyen\s+sang)\b"
+)
+_MULTI_YEAR_ANAPHORA = re.compile(
+    r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren)|(?:ca\s+)?(?:hai|2)\s+nam\s+(?:do|nay|ay|tren)|nhung\s+nam\s+do)\b"
+)
+_LABEL_TO_CODE = {
+    "công nghệ thông tin": "CN1",
+    "cntt định hướng thị trường nhật bản": "CN1",
+    "kỹ thuật máy tính": "CN2",
+    "vật lý kỹ thuật": "CN3",
+    "cơ kỹ thuật": "CN4",
+    "kỹ thuật xây dựng": "CN5",
+    "kỹ thuật cơ điện tử": "CN6",
+    "kỹ thuật không gian": "CN7",
+    "khoa học máy tính": "CN8",
+    "kỹ thuật điện tử viễn thông": "CN9",
+    "công nghệ nông nghiệp": "CN10",
+    "kỹ thuật điều khiển và tự động hóa": "CN11",
+    "trí tuệ nhân tạo": "CN12",
+    "kỹ thuật năng lượng": "CN13",
+    "hệ thống thông tin": "CN14",
+    "mạng máy tính và truyền thông dữ liệu": "CN15",
+    "công nghệ sinh học": "CN21",
+    "kỹ thuật robot": "CN17",
+    "thiết kế công nghiệp và đồ họa": "CN18",
+    "kỹ thuật vật liệu": "CN19",
+    "khoa học dữ liệu": "CN20",
+}
 
 
 def _fold(text):
@@ -117,10 +146,67 @@ def normalize_academic_year_ranges(question):
     )
 
 
+def _extract_programmes(question, items=None):
+    """Extract all distinct programmes mentioned in question in order, resolved against corpus."""
+    corpus_pairs = extract_corpus_programmes(items)
+    name_to_code = {_fold(label): code.upper() for code, label in corpus_pairs}
+    code_to_name = {code.upper(): label for code, label in corpus_pairs}
+    for label_key, fallback_code in _LABEL_TO_CODE.items():
+        name_to_code.setdefault(_fold(label_key), fallback_code)
+
+    found = []
+    seen_codes = set()
+    seen_names = set()
+
+    for code in re.findall(r"\bCN\d+\b", question, re.I):
+        up = code.upper()
+        if up not in seen_codes:
+            seen_codes.add(up)
+            found.append((up, code_to_name.get(up, up)))
+
+    expanded = normalize_student_query(question)
+    folded = _fold(expanded)
+    candidates = []
+    for key, label in _KNOWN_PROGRAMMES:
+        fk = _fold(key)
+        for m in re.finditer(rf"\b{re.escape(fk)}\b", folded):
+            candidates.append((m.start(), m.end(), name_to_code.get(_fold(label), name_to_code.get(fk, "")), label))
+    # Prefer longest non-overlapping spans at each start position
+    candidates.sort(key=lambda c: (c[0], -(c[1] - c[0])))
+    used_spans = []
+    for start, end, code, label in candidates:
+        if any(not (end <= us or start >= ue) for us, ue in used_spans):
+            continue
+        used_spans.append((start, end))
+        fl = _fold(label)
+        if code and code not in seen_codes:
+            seen_codes.add(code)
+            seen_names.add(fl)
+            found.append((code, label))
+        elif not code and fl not in seen_names:
+            seen_names.add(fl)
+            found.append(("", label))
+
+    if not found and (items is not None or len(folded.split()) >= 2):
+        fuzzy = fuzzy_find_programme(expanded, corpus_pairs)
+        if fuzzy:
+            clean = re.sub(r"^ngành\s+", "", fuzzy, flags=re.I)
+            found.append((name_to_code.get(_fold(clean), ""), clean))
+    return found
+
+
 def _programme_subject(question, items=None):
     codes = re.findall(r"\bCN\d+\b", question, re.I)
     if codes:
         return " ".join(dict.fromkeys(code.upper() for code in codes))
+    progs = _extract_programmes(question, items=items)
+    if len(progs) == 1:
+        return "ngành " + progs[0][1]
+    if len(progs) > 1:
+        coded = [c for c, _ in progs if c]
+        if len(coded) == len(progs):
+            return " ".join(coded)
+        return "ngành " + ", ".join(lbl for _, lbl in progs)
     expanded = normalize_student_query(question)
     # Keep only the named programme, never earlier factual prose or amounts.
     match = re.search(
@@ -130,14 +216,6 @@ def _programme_subject(question, items=None):
         name = re.split(r"\b(?:năm|theo|bằng|có|là|được|thì|với|đạt|lấy|một)\b|[,/:]", match[1], maxsplit=1, flags=re.I)[0].strip()
         if name:
             return "ngành " + name
-    folded = _fold(expanded)
-    for key, label in _KNOWN_PROGRAMMES:
-        if re.search(rf"\b{re.escape(_fold(key))}\b", folded):
-            return "ngành " + label
-    if items is not None or len(folded.split()) >= 2:
-        fuzzy = fuzzy_find_programme(expanded, extract_corpus_programmes(items))
-        if fuzzy:
-            return fuzzy
     return ""
 
 
@@ -154,13 +232,17 @@ def _detected_topics(question):
     }
     if "enrolment" in topics:
         topics.discard("methods")
+        if re.search(r"\b(?:nop o dau|dia chi dang ky)\b", folded):
+            topics.add("applications")
     if "entry_threshold" in topics:
         topics.discard("methods")
         if re.search(r"\b(?:co phai|khac|phan biet)\b.{0,24}\b(?:diem chuan|diem trung tuyen)\b", folded):
             topics.discard("cutoff")
         if re.search(r"\bnguong\b", folded):
             topics.discard("cutoff")
-    if "tuition" in topics and re.search(r"\bhoc phi\b", folded):
+    if "tuition" in topics and re.search(r"\bhoc phi\b", folded) and not re.search(
+        r"\b(?:diem chuan|diem trung tuyen|diem dau vao)\b", folded
+    ):
         topics.discard("cutoff")
     if "cutoff" in topics and re.search(r"\bdiem\s+(?:ielts|toefl|hsa|sat|tsa)\b", folded) and not re.search(
         r"\b(?:diem chuan|diem trung tuyen|lay\s+(?:bao\s+nhieu|bn|may)\s+diem|co\s+chac\s+(?:do|dau))\b", folded
@@ -182,7 +264,10 @@ def _detected_topics(question):
             topics.add("methods")
     if re.search(r"\bhsa\b", folded) and re.search(
         r"\b(?:lich thi|ky thi|bai thi|dinh huong|du kien|to chuc|exam|schedule|outlook)\b", folded
-    ) and not re.search(r"\b(?:minh chung|xet tuyen|phuong thuc|dung chung|quy doi|cong diem)\b", folded):
+    ) and (
+        "cutoff" in topics
+        or not re.search(r"\b(?:minh chung|xet tuyen|phuong thuc|dung chung|quy doi|cong diem)\b", folded)
+    ):
         topics.add("hsa_exam")
     if not topics and len(folded.split()) >= 5 and not re.match(
         r"^\s*(?:the(?:\s+con)?|con|vay(?:\s+con)?|how\s+about|what\s+about)\b", folded
@@ -236,6 +321,44 @@ def requested_academic_period(question):
                  if int(match[1]) == year and _is_academic_period(question, match)), None)
 
 
+def _extract_year_order(question: str) -> list[int]:
+    """Extract requested years preserving first-seen order without excluded years."""
+    excluded_spans = []
+    for match in _ACADEMIC_YEAR.finditer(question):
+        folded_prefix = " ".join(normalized_tokens(token)[-1] for token in tokenize(question[:match.start()]))
+        if _YEAR_EXCLUSION.search(folded_prefix[-80:]):
+            excluded_spans.append(match.span())
+    cleaned = question
+    for start, end in reversed(excluded_spans):
+        cleaned = cleaned[:start] + " " + cleaned[end:]
+    normalized = normalize_academic_year_ranges(cleaned)
+    seen, ordered = set(), []
+    for val in re.findall(rf"\b{_YEAR}\b", normalized):
+        yr = int(val)
+        if yr not in seen:
+            seen.add(yr)
+            ordered.append(yr)
+    return ordered
+
+
+def _resolve_multi_years(question, users, *, items=None) -> list[int]:
+    """Return multiple target years when unambiguous (named programme, multi-topic, or anaphoric correction)."""
+    ordered = _extract_year_order(question)
+    if len(ordered) > 1:
+        if _programme_subject(question, items=items) or len(_detected_topics(question)) >= 2:
+            return ordered
+        return []
+    folded = _fold(question)
+    if not ordered and users and (_MULTI_YEAR_ANAPHORA.search(folded) or (
+        _CORRECTION_CUE.search(folded) and bool(_programme_subject(question, items=items))
+    )):
+        for prev in reversed(users[-2:]):
+            prev_multi = _resolve_multi_years(prev, [], items=items)
+            if len(prev_multi) > 1:
+                return prev_multi
+    return []
+
+
 def resolve_uet_question(question, history=None, *, selected_year=None, items=None):
     # Slice before recursion, so an arbitrarily long follow-up chain cannot
     # recover a third user's slots. Assistant output supplies no referents.
@@ -249,17 +372,25 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     folded = " ".join(normalized_tokens(token)[-1] for token in tokenize(question))
     year, topic = _scope(question, selected_year)
     explicit_year = bool(_requested_years(question))
+    multi_years = _resolve_multi_years(question, users, items=items)
     current_subject = _programme_subject(question, items=items)
     local_subject = bool(current_subject)
     subject_deixis = bool(re.search(r"\bnganh (?:do|nay|ay)\b", folded)) and not local_subject
     period_deixis = bool(re.search(r"\b(?:nam|mua) (?:do|nay|ay)\b", folded)) and not explicit_year
     discourse_deixis = bool(re.search(r"(?:(?<!\bthoi\s)\bdiem do\b|\b(?:quy dinh do|nhu (?:tren|vay)|thi sao)\b)", folded))
+    correction_followup = bool(_CORRECTION_CUE.search(folded) or _MULTI_YEAR_ANAPHORA.search(folded))
     leading_continuation = bool(re.match(r"^\s*(?:the(?:\s+con)?|con|vay(?:\s+con)?|how\s+about|what\s+about)\b", folded))
     current_is_scoped = explicit_year and (topic is not None or local_subject)
-    contextual = subject_deixis or period_deixis or discourse_deixis or (
+    contextual = subject_deixis or period_deixis or discourse_deixis or correction_followup or (
         leading_continuation and not current_is_scoped)
     if year is None and len(_requested_years(question)) > 1:
-        return question, year, topic, True
+        if multi_years:
+            topics_here = _detected_topics(question)
+            topic = topic or (next(iter(topics_here)) if len(topics_here) == 1 else None)
+            # Prefer latest non-future season as primary scalar year while keeping multi_years intact.
+            year = next((y for y in sorted(multi_years, reverse=True) if y <= 2026), multi_years[0])
+        else:
+            return question, year, topic, True
     short_clarification = False
     if not contextual and users and len(folded.split()) <= 5 and topic is None and (
         (local_subject and not explicit_year) or (explicit_year and not local_subject)
@@ -267,7 +398,7 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
         prev_anchor, _, prev_topic, prev_ambiguous = resolve_user_referents(
             users[-1], users[:-1], selected_year=selected_year, items=items)
         if prev_ambiguous or (
-            prev_topic in {"cutoff", "tuition", "entry_threshold"}
+            prev_topic in {"cutoff", "tuition", "entry_threshold", "programmes", "scholarships", None}
             and not _programme_subject(prev_anchor, items=items)
             and local_subject
         ):
@@ -281,25 +412,31 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
             return question, year, topic, False
         return question, year, topic, True
     anchor, anchor_year, anchor_topic, ambiguous = resolve_user_referents(users[-1], users[:-1], items=items)
-    if ambiguous and not local_subject:
+    if ambiguous and not local_subject and not multi_years:
         return question, year, topic, True
     anchor_subject = _programme_subject(anchor, items=items)
     codes = re.findall(r"\bCN\d+\b", anchor_subject, re.I)
-    if len(set(code.upper() for code in codes)) > 1 and not local_subject:
+    if len(set(code.upper() for code in codes)) > 1 and not local_subject and not correction_followup:
         return question, year, topic, True
     subject = current_subject or anchor_subject
     if subject_deixis and not subject:
         return question, year, topic, True
-    if not explicit_year and anchor_year is not None:
+    if multi_years and not explicit_year:
+        year = next((y for y in sorted(multi_years, reverse=True) if y <= 2026), multi_years[0])
+    elif not explicit_year and anchor_year is not None:
         year = anchor_year
     method = _METHOD.findall(question) or _METHOD.findall(anchor)
     topic = topic or anchor_topic
-    context = " / ".join(filter(None, [subject, " ".join(dict.fromkeys(method)), _TOPIC_QUERY.get(topic)]))
+    topic_label = _TOPIC_QUERY.get(topic) or " ".join(
+        _TOPIC_QUERY[t] for t in sorted(_detected_topics(anchor)) if t in _TOPIC_QUERY
+    )
+    context = " / ".join(filter(None, [subject, " ".join(dict.fromkeys(method)), topic_label]))
     return question + "\nNgữ cảnh từ người hỏi: " + context, year, topic, _needs_programme(question, topic, subject)
 
 
 def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=None, resolved=None):
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
+    prior_users = [text for role, text in validate_history(history) if role == "user"][-2:]
     query, year, topic, clarify = (
         resolved if resolved is not None
         else resolve_uet_question(question, history, selected_year=selected_year, items=items)
@@ -307,13 +444,17 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
     if clarify:
         return {"status": "clarification", "year": year, "topic": topic, "evidence": []}
     search_query = normalize_student_query(query)
+    progs = _extract_programmes(query, items=items)
     subject = _programme_subject(query, items=items)
+    multi_years = _resolve_multi_years(question, prior_users, items=items)
     broad_programmes = (
         topic == "programmes"
         and not subject
         and not re.search(r"\bCN\d+\b", query, re.I)
         and not _METHOD.search(query)
     )
+    broad_tuition = (topic == "tuition" and not subject and not re.search(r"\bCN\d+\b", query, re.I))
+    missing_years = []
     if broad_programmes:
         evidence = retrieve_uet(search_query, bm25, dense, year=year, topic=topic, top_k=24)
         # Keep official programme-list rows first so broad catalogue questions
@@ -328,6 +469,18 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
         seen = {item["chunk_id"] for item in programme_rows}
         evidence = programme_rows + [item for item in evidence if item["chunk_id"] not in seen]
         evidence = evidence[:24]
+    elif broad_tuition and bm25 is not None:
+        evidence = retrieve_uet(search_query, bm25, dense, year=year, topic="tuition", top_k=24)
+        target_year = evidence[0]["metadata"]["admission_year"] if evidence else year
+        tuition_rows = [
+            item for item in bm25.items
+            if item["metadata"].get("status") == "official"
+            and item["metadata"].get("topic") == "tuition"
+            and (target_year is None or item["metadata"].get("admission_year") == target_year)
+        ]
+        seen = {item["chunk_id"] for item in tuition_rows}
+        evidence = tuition_rows + [item for item in evidence if item["chunk_id"] not in seen]
+        evidence = evidence[:24]
     else:
         topics = _detected_topics(query)
         retrieval_query = (
@@ -335,42 +488,98 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
             if topic in _TOPIC_QUERY and _fold(_TOPIC_QUERY[topic]) not in _fold(search_query)
             else search_query
         )
-        evidence = retrieve_uet(retrieval_query, bm25, dense, year=year, topic=topic)
+        pools = []
+        if len(multi_years) > 1:
+            # Retrieve each requested year separately so one season cannot crowd out the other.
+            if "hsa_exam" in topics and len(topics) >= 2:
+                # Cross-status multi-topic: e.g., provisional 2027 HSA + official 2026 cutoff.
+                other_years = [y for y in multi_years if y != 2027] or [year]
+                pools.append(retrieve_uet("Kỳ thi HSA 2027 dự kiến", bm25, dense, year=2027, topic="hsa_exam", top_k=4))
+                for sub_topic in sorted(topics - {"hsa_exam"}):
+                    for yr in other_years:
+                        sub_q = " ".join(filter(None, [subject, _TOPIC_QUERY.get(sub_topic, ""), search_query]))
+                        hits = retrieve_uet(sub_q, bm25, dense, year=yr, topic=sub_topic, top_k=6)
+                        if hits:
+                            pools.append(hits)
+            else:
+                for yr in multi_years:
+                    hits = retrieve_uet(retrieval_query, bm25, dense, year=yr, topic=topic, top_k=6)
+                    if any(row.get("metadata", {}).get("admission_year") == yr for row in hits):
+                        pools.append(hits)
+                    else:
+                        missing_years.append(yr)
+        else:
+            evidence = retrieve_uet(retrieval_query, bm25, dense, year=year, topic=topic)
+            if (
+                not _requested_years(question)
+                and year is not None
+                and topic in {"contact", "enrolment", "applications", "methods", "scholarships"}
+                and not any(row.get("metadata", {}).get("topic") == topic for row in evidence)
+            ):
+                fallback_hits = retrieve_uet(retrieval_query, bm25, dense, year=None, topic=topic)
+                if any(row.get("metadata", {}).get("topic") == topic for row in fallback_hits):
+                    evidence = fallback_hits
+            pools.append(evidence)
+
+        # Ensure multi-programme comparisons (e.g. CNTT vs KHMT) retrieve all named programmes equally.
+        if len(progs) > 1 and topic in {"cutoff", "tuition", "entry_threshold", "programmes"}:
+            target_years = multi_years if len(multi_years) > 1 else ([year] if year is not None else [None])
+            for yr in target_years:
+                if yr in missing_years:
+                    continue
+                for code, label in progs:
+                    prog_q = " ".join(filter(None, [_TOPIC_QUERY.get(topic, ""), code, label]))
+                    hits = retrieve_uet(prog_q, bm25, dense, year=yr, topic=topic, top_k=4)
+                    if hits:
+                        pools.append(hits)
+
         extra_topics = list(sorted(topics)) if len(topics) >= 2 else []
         folded = _fold(search_query)
         if not extra_topics and re.search(r"\b(?:chac(?: chan)?|cam ket|co\s+(?:do|dau))\b", folded) and subject:
             extra_topics = ["cutoff", "entry_threshold", "methods"]
-        if extra_topics or (topic == "methods" and _METHOD.search(search_query) and re.search(r"\b(?:phuong thuc|cach nao)\b", folded)):
-            pools = [evidence]
-            target_year = evidence[0]["metadata"]["admission_year"] if evidence else year
-            for sub_topic in extra_topics[:3]:
-                sub_ids = {
-                    item["chunk_id"] for item in bm25.items
-                    if item["metadata"].get("status") == "official"
-                    and item["metadata"].get("topic") == sub_topic
-                    and (target_year is None or item["metadata"].get("admission_year") == target_year)
-                }
-                if sub_ids:
-                    sub_q = " ".join(filter(None, [subject, _TOPIC_QUERY.get(sub_topic, ""), search_query]))
-                    by_chunk = {item["chunk_id"]: item for item in bm25.items}
-                    hits = [by_chunk[cid] for cid, _ in bm25.search(sub_q, 4, eligible_ids=sub_ids) if cid in by_chunk]
-                    if hits:
-                        pools.append(hits)
+        if (extra_topics and len(multi_years) <= 1) or (
+            topic == "methods" and _METHOD.search(search_query)
+            and (re.search(r"\b(?:phuong thuc|cach nao)\b", folded) or "hsa" in folded)
+        ):
+            target_year = (pools[0][0]["metadata"]["admission_year"] if pools and pools[0] else year)
+            prog_codes_str = " ".join(code for code, _ in progs if code)
+            extra_pools = []
+            for sub_topic in extra_topics[:4]:
+                sub_q = " ".join(filter(None, [prog_codes_str or subject, _TOPIC_QUERY.get(sub_topic, ""), search_query]))
+                sub_yr = 2027 if sub_topic == "hsa_exam" else target_year
+                hits = retrieve_uet(sub_q, bm25, dense, year=sub_yr, topic=sub_topic, top_k=5)
+                if (
+                    not _requested_years(question)
+                    and sub_yr is not None
+                    and sub_topic in {"contact", "enrolment", "applications", "methods", "scholarships"}
+                    and not any(r.get("metadata", {}).get("topic") == sub_topic for r in hits)
+                ):
+                    hits = retrieve_uet(sub_q, bm25, dense, year=None, topic=sub_topic, top_k=5)
+                if hits:
+                    extra_pools.append(hits)
             if topic == "methods" and _METHOD.search(search_query):
-                pools.append(retrieve_uet("2.2. Phương thức tuyển sinh THPT HSA SAT IELTS cộng điểm", bm25, dense, year=year, topic="methods", top_k=4))
-            merged, seen = [], set()
-            max_len = max((len(pool) for pool in pools), default=0)
-            for idx in range(max_len):
-                for pool in pools:
-                    if idx < len(pool):
-                        item = pool[idx]
-                        if item["chunk_id"] not in seen:
-                            seen.add(item["chunk_id"])
-                            merged.append(item)
-            evidence = merged[:12]
+                extra_pools.append(retrieve_uet("2.2. Phương thức tuyển sinh THPT HSA SAT IELTS cộng điểm", bm25, dense, year=year, topic="methods", top_k=6))
+                if "hsa" in folded:
+                    extra_pools.append(retrieve_uet("Ngưỡng bảo đảm chất lượng đầu vào tất cả các ngành", bm25, dense, year=year, topic="entry_threshold", top_k=4))
+            if extra_pools:
+                pools = extra_pools + pools
+
+        merged, seen = [], set()
+        max_len = max((len(pool) for pool in pools), default=0)
+        for idx in range(max_len):
+            for pool in pools:
+                if idx < len(pool):
+                    item = pool[idx]
+                    if item["chunk_id"] not in seen:
+                        seen.add(item["chunk_id"])
+                        merged.append(item)
+        evidence = merged[:16]
     return {
         "status": "evidence_ready" if evidence else "insufficient_evidence",
         "year": evidence[0]["metadata"]["admission_year"] if evidence else year,
         "topic": topic,
+        "years": multi_years or ([year] if year is not None else []),
+        "missing_years": missing_years,
+        "programmes": progs,
         "evidence": evidence,
     }

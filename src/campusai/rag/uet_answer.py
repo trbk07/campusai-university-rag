@@ -3,7 +3,10 @@
 import json
 import re
 
-from campusai.deployment.config.bot_identity import get_bot_author_statement
+from campusai.deployment.config.bot_identity import (
+    get_bot_affiliation_statement,
+    get_bot_author_statement,
+)
 from campusai.llm.client import LLMError, LLMRateLimitError, LLMProviderError, LLMResponseError
 from campusai.rag.context import meaningless_fragment
 from campusai.rag.grounding import validate_quote
@@ -87,6 +90,8 @@ def _social_response(question: str, *, english: bool = False, semantic_meta: str
         return ("vague_clarify", _vague_clarify_prompt(english=english))
     if semantic_meta == "author":
         return ("author", get_bot_author_statement(english=english))
+    if semantic_meta == "affiliation":
+        return ("affiliation", get_bot_affiliation_statement(english=english))
     if re.search(r"\b(?:20\d{2}|cn\d+|diem|hoc phi|hoc bong|nhap hoc|ho so|chi tieu|phuong thuc|nguong|hsa|sat|ielts|toefl|cntt|khmt|ktmt|khdl|httt|dtvt|hotline)\b", folded):
         return None
     if semantic_meta == "acknowledgment" or re.fullmatch(
@@ -356,12 +361,93 @@ def _generate_grounded(llm, prompt, records, requested_codes, topic):
             }, ensure_ascii=False) + separator + payload
 
 
+def _split_mixed_clauses(question: str) -> list[str]:
+    """Split a compound prompt into candidate clauses while preserving programme/year conjunctions."""
+    # First split strong delimiters (? ; \n), then cautious conjunction splits
+    rough = [part.strip() for part in re.split(r"[?;\n]+|,\s*", question) if part.strip()]
+    clauses: list[str] = []
+    for chunk in rough:
+        parts = re.split(r"\s+\b(?:và|còn|đồng thời|ngoài ra|and)\b\s+", chunk, flags=re.I)
+        if len(parts) <= 1:
+            clauses.append(chunk)
+            continue
+        # Only split on 'và'/'and' when both sides carry independent semantics (not 'CN1 và CN2' or '2026 và 2025')
+        buf = parts[0]
+        for nxt in parts[1:]:
+            left_f = _fold_policy_text(buf)
+            right_f = _fold_policy_text(nxt)
+            left_has_meta_or_out = bool(
+                re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|thoi tiet|bong da|nau an|bach khoa|ngoai thuong|weather|hust|ftu)\b", left_f)
+            )
+            right_has_meta_or_out = bool(
+                re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|thoi tiet|bong da|nau an|bach khoa|ngoai thuong|weather|hust|ftu)\b", right_f)
+            )
+            left_has_adm = bool(_detected_topics(buf) or re.search(r"\b(?:uet|dhcn|tuyen sinh|minh chung|nhap hoc|diem chuan|hoc phi|hotline|lien he)\b", left_f))
+            right_has_adm = bool(_detected_topics(nxt) or re.search(r"\b(?:uet|dhcn|tuyen sinh|minh chung|nhap hoc|diem chuan|hoc phi|hotline|lien he)\b", right_f))
+            if (left_has_meta_or_out != right_has_meta_or_out) and (left_has_adm or right_has_adm):
+                clauses.append(buf.strip())
+                buf = nxt
+            else:
+                buf = f"{buf} và {nxt}"
+        if buf.strip():
+            clauses.append(buf.strip())
+    return clauses
+
+
 def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
-               generation_mode="legacy_claims", allow_provider_fallback=False):
+               generation_mode="legacy_claims", allow_provider_fallback=False,
+               _skip_decompose=False):
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
         raise ValueError("Invalid UET generation mode")
     english = _is_english_query(question)
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
+    if not _skip_decompose:
+        clauses = _split_mixed_clauses(question)
+        if len(clauses) >= 2:
+            meta_prefixes: list[str] = []
+            outside_clauses: list[str] = []
+            admissions_clauses: list[str] = []
+            for cl in clauses:
+                cl_en = _is_english_query(cl)
+                cl_prog = bool(_programme_subject(cl, items=items))
+                cl_yr = bool(_requested_years(cl))
+                cl_sem = classify_semantic_intent(cl, has_programme=cl_prog, has_year=cl_yr)
+                cl_topics = _detected_topics(cl)
+                cl_pol = _policy_response(cl, allow_scored_prediction=True, english=english)
+                if cl_sem["kind"] == "meta" and cl_sem["intent"] in {"author", "affiliation"} and not cl_topics:
+                    meta_prefixes.append(
+                        get_bot_author_statement(english=english)
+                        if cl_sem["intent"] == "author"
+                        else get_bot_affiliation_statement(english=english)
+                    )
+                elif (cl_pol and cl_pol[0] == "outside_scope") or (
+                    cl_sem["kind"] == "meta" and cl_sem["intent"] == "outside_scope" and not cl_topics
+                ):
+                    outside_clauses.append(cl)
+                elif cl_topics or cl_prog or cl_yr or re.search(r"\b(?:uet|dhcn|tuyen sinh)\b", _fold_policy_text(cl)):
+                    admissions_clauses.append(cl)
+                else:
+                    admissions_clauses.append(cl)
+            if admissions_clauses and (meta_prefixes or outside_clauses):
+                sub_q = " ".join(admissions_clauses)
+                sub_res = answer_uet(
+                    sub_q, bm25, dense, llm, selected_year=selected_year, history=history,
+                    generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
+                    _skip_decompose=True,
+                )
+                extra_blocks = list(meta_prefixes)
+                if outside_clauses:
+                    if english:
+                        extra_blocks.append(
+                            "Regarding out-of-scope topics (such as weather or non-UET questions), CampusAI only assists with VNU-UET undergraduate admissions."
+                        )
+                    else:
+                        extra_blocks.append(
+                            "Về nội dung ngoài phạm vi (như thời tiết hoặc lĩnh vực ngoài tuyển sinh đại học chính quy UET), CampusAI hiện chưa hỗ trợ."
+                        )
+                prefix = "\n\n".join(extra_blocks)
+                merged_ans = f"{prefix}\n\n{sub_res['answer']}" if sub_res.get("answer") else prefix
+                return {**sub_res, "answer": merged_ans}
     sem = classify_semantic_intent(
         question,
         has_programme=bool(_programme_subject(question, items=items)),
@@ -395,6 +481,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     evidence = scope.pop("evidence")
     topic = scope["topic"]
     codes = programme_codes(effective_question, topic)
+    direct_codes = codes | {code for code, _ in scope.get("programmes", []) if code}
     if not evidence or not codes.issubset(set().union(
         *(programme_codes(row["content"], topic) for row in evidence)
     )):
@@ -458,12 +545,14 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         question=question,
         effective_question=effective_question,
         topic=topic,
-        requested_codes=codes,
+        requested_codes=direct_codes,
         subject_hint=_programme_subject(effective_question, items=items),
         packed_rows=packed,
         english=effective_english,
         prediction_framed=prediction_framed,
         detected_topics=_detected_topics(effective_question),
+        target_years=scope.get("years"),
+        missing_years=scope.get("missing_years"),
     )
     if direct is not None:
         direct_text, selected_rows, used_e_markers = direct
@@ -474,6 +563,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             mapped_nums = {f"E{idx}": citation_numbers[f"E{row_ids[id(r)]}"]
                            for idx, r in enumerate(selected_rows, 1) if id(r) in row_ids}
             direct_text = re.sub(r"\[E(\d+)\]", lambda m: f"[{mapped_nums[f'E{m.group(1)}']}]", direct_text)
+        direct_text = re.sub(r"(\[\d+\])(?:\s*\1)+", r"\1", direct_text)
         return {**scope, "status": "answered", "answer": direct_text,
                 "citations": citations, "direct_lookup": True}
     language_instruction = (

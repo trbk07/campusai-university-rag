@@ -40,6 +40,12 @@ _META_PROTOTYPES: dict[str, tuple[str, ...]] = {
         "huong dan su dung campusai co the tra cuu thong tin gi",
         "what can you do how can you help me what features do you have",
     ),
+    "affiliation": (
+        "day la trang chinh thuc cua truong a khong phai trang chinh thuc cua truong ha",
+        "web nay co phai cong tuyen sinh chinh thuc cua uet khong du an sinh vien hay nha truong",
+        "trang nay la cua truong hay ben ngoai lam chatbot chinh thuc cua dai hoc cong nghe",
+        "is this the official uet admissions website portal unofficial student project",
+    ),
     "author": (
         "ai la tac gia tao ra chatbot nay vay ai lam ra con bot nay",
         "chatbot nay do ai phat trien thuc hien viet code thiet ke xay dung",
@@ -242,6 +248,13 @@ def classify_semantic_intent(question: str, *, has_programme: bool = False, has_
     if is_author:
         return {"kind": "meta", "intent": "author", "scores": scores}
 
+    if (
+        best_meta == "affiliation"
+        and best_meta_score >= 0.11
+        and best_meta_score >= best_topic_score - 0.02
+    ):
+        return {"kind": "meta", "intent": "affiliation", "scores": scores}
+
     # Private document submission & clear out-of-scope domains
     if best_meta == "private_submission" and best_meta_score >= 0.14 and best_meta_score > best_topic_score:
         return {"kind": "meta", "intent": "private_submission", "scores": scores}
@@ -249,6 +262,16 @@ def classify_semantic_intent(question: str, *, has_programme: bool = False, has_
         # Guard against "UET" queries accidentally hitting outside_scope
         if "uet" not in words and "cong nghe" not in folded and "dhcn" not in words:
             return {"kind": "meta", "intent": "outside_scope", "scores": scores}
+
+    # Prefer capability explanation when capability intent is genuinely active alongside vague chat
+    if (
+        best_meta == "vague_chat"
+        and meta_scores["capability"] >= 0.12
+        and meta_scores["capability"] >= best_meta_score - 0.06
+        and not has_programme
+        and not has_year
+    ):
+        return {"kind": "meta", "intent": "capability", "scores": scores}
 
     # Pure social / acknowledgment / vague conversational turns never carry substantive programme or year queries
     if best_meta in {"greeting", "thanks", "goodbye", "acknowledgment", "vague_chat", "capability"}:

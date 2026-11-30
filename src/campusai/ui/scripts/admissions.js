@@ -213,7 +213,7 @@ function buildCopyButton(textToCopy, cards) {
   return copy;
 }
 
-function attachRetryControl(turn, entry, messageNode, initialWaitSeconds = 0) {
+function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
   const actions = element("div", "error-actions", "");
   const retryBtn = element("button", "retry", "Thử lại");
   retryBtn.type = "button";
@@ -221,7 +221,15 @@ function attachRetryControl(turn, entry, messageNode, initialWaitSeconds = 0) {
   turn.append(actions);
 
   const epochAtBind = sessionEpoch;
-  let remaining = Number.isFinite(initialWaitSeconds) && initialWaitSeconds > 0 ? Math.ceil(initialWaitSeconds) : 0;
+  const initialWait = typeof errPayloadOrWait === "object" && errPayloadOrWait !== null
+    ? Number(errPayloadOrWait.waitSeconds || 0) : Number(errPayloadOrWait || 0);
+  const explicitReadyAt = typeof errPayloadOrWait === "object" && errPayloadOrWait !== null
+    ? Number(errPayloadOrWait.retryReadyAt || 0) : 0;
+  const readyAt = Number.isFinite(explicitReadyAt) && explicitReadyAt > 0
+    ? explicitReadyAt
+    : (Number.isFinite(initialWait) && initialWait > 0 ? Date.now() + Math.ceil(initialWait) * 1000 : 0);
+  const computeRemaining = () => (readyAt > Date.now() ? Math.ceil((readyAt - Date.now()) / 1000) : 0);
+  let remaining = computeRemaining();
 
   const updateButtonLabel = () => {
     if (remaining > 0) {
@@ -235,12 +243,13 @@ function attachRetryControl(turn, entry, messageNode, initialWaitSeconds = 0) {
 
   updateButtonLabel();
   if (remaining > 0) {
+    status.textContent = "Vui lòng chờ " + remaining + " giây trước khi thử lại.";
     const interval = setInterval(() => {
       if (sessionEpoch !== epochAtBind || !turn.isConnected) {
         clearInterval(interval);
         return;
       }
-      remaining -= 1;
+      remaining = computeRemaining();
       updateButtonLabel();
       if (remaining > 0) {
         status.textContent = "Vui lòng chờ " + remaining + " giây trước khi thử lại.";
@@ -295,7 +304,7 @@ function renderErrorTurn(turn, entry, errPayload) {
     }
     if (box.querySelector("a")) turn.append(box);
   }
-  attachRetryControl(turn, entry, msg, errPayload.waitSeconds || 0);
+  attachRetryControl(turn, entry, msg, errPayload);
 }
 
 function restorePersistedConversation() {
@@ -317,9 +326,12 @@ function restorePersistedConversation() {
     if (entry.kind === "success" && entry.result) {
       renderSuccessTurn(turn, entry.result);
     } else if (entry.kind === "error" && entry.error) {
-      renderErrorTurn(turn, entry, {...entry.error, waitSeconds: 0});
+      const remaining = Number.isFinite(Number(entry.error.retryReadyAt)) && Number(entry.error.retryReadyAt) > Date.now()
+        ? Math.ceil((Number(entry.error.retryReadyAt) - Date.now()) / 1000)
+        : 0;
+      renderErrorTurn(turn, entry, {...entry.error, waitSeconds: remaining});
     } else {
-      renderErrorTurn(turn, entry, {message: "Yêu cầu trước đó chưa hoàn tất.", waitSeconds: 0});
+      renderErrorTurn(turn, entry, {message: "Yêu cầu trước đó chưa hoàn tất.", waitSeconds: 0, retryReadyAt: 0});
     }
   }
   chat.scrollTop = chat.scrollHeight;
@@ -563,6 +575,7 @@ async function sendQuestion(text, options = {}) {
       const errPayload = {
         message: detail.message,
         waitSeconds,
+        retryReadyAt: waitSeconds > 0 ? Date.now() + waitSeconds * 1000 : 0,
         suggestedSources: detail.suggestedSources,
       };
       entry.kind = "error";

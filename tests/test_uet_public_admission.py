@@ -70,7 +70,8 @@ def test_changed_policy_keeps_usage_and_stale_worker_fails_closed(tmp_path):
 
 
 @pytest.mark.parametrize('limits', [dict(daily_limit=0), dict(daily_limit=True),
-    dict(daily_limit=10, client_rpm=6), dict(daily_limit=10, global_rpm=16)])
+    dict(daily_limit=10, client_rpm=16), dict(daily_limit=10, global_rpm=10, client_rpm=11),
+    dict(daily_limit=10, global_rpm=16)])
 def test_invalid_limits_are_rejected(tmp_path, limits):
     with pytest.raises(ValueError, match='invalid_public_query_limits'):
         DurableQueryAdmission(tmp_path, **limits)
@@ -259,3 +260,85 @@ def test_staging_token_locks_public_routes_and_allows_trusted_internal_health(tm
     assert ok['status'] == 200
     assert request((app, calls), REMOTE_ADDR='10.1.2.3', HTTP_TRUE_CLIENT_IP='203.0.113.5',
                    HTTP_X_STAGING_TOKEN=lock_header)['status'] == 429
+
+
+def test_zero_llm_fast_path_bypasses_ai_quota_and_supports_higher_ai_rpm(tmp_path, monkeypatch):
+    from io import BytesIO
+    from campusai.retrieval.bm25_index import BM25Index
+    from campusai.uet_web import make_uet_wsgi_app
+
+    monkeypatch.setenv('CAMPUSAI_UET_GENERATION_MODE', 'natural_grounded')
+    items = [
+        dict(
+            chunk_id='cut-1',
+            heading_path=['Điểm chuẩn'],
+            content='Nhóm ngành: Công nghệ thông tin | Mã xét tuyển: CN1 | Ngành đào tạo: Công nghệ thông tin | Điểm trúng tuyển: 25',
+            metadata=dict(admission_year=2026, topic='cutoff', status='official',
+                          source_title='Điểm chuẩn 2026', canonical_url='https://tuyensinh.uet.vnu.edu.vn/2026'),
+        ),
+        dict(
+            chunk_id='sch-1',
+            heading_path=['Học bổng'],
+            content='Chính sách học bổng Chính phủ theo Nghị định số 179/2026/NĐ-CP dành cho ngành kỹ thuật then chốt.',
+            metadata=dict(admission_year=2026, topic='scholarships', status='official',
+                          source_title='Thông tin tuyển sinh 2026', canonical_url='https://tuyensinh.uet.vnu.edu.vn/2026'),
+        ),
+    ]
+
+    class CountingLLM:
+        def __init__(self):
+            self.calls = 0
+
+        def generate_json(self, prompt, *, schema):
+            self.calls += 1
+            return {
+                'status': 'answered',
+                'answer_vi': 'Học bổng áp dụng theo Nghị định số 179/2026/NĐ-CP [E1].',
+                'cited_evidence_ids': ['E1'],
+                'missing_scope_note': '',
+            }
+
+    llm = CountingLLM()
+    core = make_uet_wsgi_app(
+        BM25Index(items, 'vi'), None, llm,
+        manifest={'corpus_id': 'fastpath-test', 'corpus_hash': 'hash1'},
+    )
+    # Default public limits now allow 12 client / 15 global AI queries per minute.
+    default_gate = DurableQueryAdmission(tmp_path / 'default', daily_limit=20)
+    assert default_gate.policy == (20, 15, 12)
+
+    # Tight AI budget (daily=1, client_rpm=1) must NOT block zero-LLM direct/social/cached queries.
+    tight_gate = DurableQueryAdmission(tmp_path / 'tight', daily_limit=1, global_rpm=15, client_rpm=1)
+    guarded = public_uet_ingress(
+        core, tight_gate,
+        host='api.example.test', origin='https://ui.example.test', trusted_proxy='127.0.0.1',
+        fast_path_rpm=25,
+    )
+
+    def send_q(question):
+        raw = json.dumps({'question': question}).encode('utf-8')
+        return request(
+            (guarded, []),
+            **{'wsgi.input': BytesIO(raw), 'CONTENT_LENGTH': str(len(raw)), 'CONTENT_TYPE': 'application/json'},
+        )
+
+    # 20 rapid zero-LLM queries succeed cleanly without exhausting daily=1 AI budget.
+    for i in range(10):
+        assert send_q('hello ad')['status'] == 200
+        res_cut = send_q('điểm chuẩn CNTT 2026')
+        assert res_cut['status'] == 200 and '25' in res_cut['body']['answer']
+    assert llm.calls == 0
+
+    # AI-requiring query still runs cleanly using the preserved daily=1 budget (first call -> LLM, second -> cache hit!).
+    ai_1 = send_q('Học bổng Nghị định 179 năm 2026 hỗ trợ ra sao?')
+    assert ai_1['status'] == 200 and llm.calls == 1
+    ai_cached = send_q('Học bổng Nghị định 179 năm 2026 hỗ trợ ra sao?')
+    assert ai_cached['status'] == 200 and ai_cached['body'].get('cache_hit') is True and llm.calls == 1
+
+    # Next brand-new AI query hits daily=1 admission guard cleanly (429 Retry-After).
+    ai_2 = send_q('Học bổng năm 2026 dành cho nhóm ngành nào?')
+    assert ai_2['status'] == 429 and int(ai_2['headers']['Retry-After']) > 0
+
+    # Fast-path anti-flood guard still triggers cleanly past fast_path_rpm=25.
+    statuses = [send_q('hello ad')['status'] for _ in range(10)]
+    assert 429 in statuses

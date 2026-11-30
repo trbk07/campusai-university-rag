@@ -59,8 +59,8 @@ def main(argv=None):
         default=(os.environ.get('CAMPUSAI_STAGING_TOKEN') or '').strip() or None)
     parser.add_argument('--daily-limit', type=int,
         default=_env_int('CAMPUSAI_PUBLIC_DAILY_LIMIT'))
-    parser.add_argument('--global-rpm', type=int, default=_env_int('CAMPUSAI_PUBLIC_GLOBAL_RPM', 10))
-    parser.add_argument('--client-rpm', type=int, default=_env_int('CAMPUSAI_PUBLIC_CLIENT_RPM', 5))
+    parser.add_argument('--global-rpm', type=int, default=_env_int('CAMPUSAI_PUBLIC_GLOBAL_RPM', 15))
+    parser.add_argument('--client-rpm', type=int, default=_env_int('CAMPUSAI_PUBLIC_CLIENT_RPM', 12))
     parser.add_argument('--bind', default=(os.environ.get('CAMPUSAI_PUBLIC_BIND') or '').strip() or '127.0.0.1')
     parser.add_argument('--port', type=int, default=_env_int('PORT', 8000))
     args = parser.parse_args(argv)
