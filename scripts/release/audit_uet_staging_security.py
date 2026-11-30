@@ -5,6 +5,7 @@ import argparse
 from datetime import datetime, timezone
 import http.client
 import json
+import os
 from pathlib import Path
 import select
 from typing import Callable
@@ -266,14 +267,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
     parser.add_argument("--origin", required=True)
-    parser.add_argument("--staging-token")
+    parser.add_argument("--staging-token", help="Reads CAMPUSAI_STAGING_TOKEN env var when omitted")
     parser.add_argument("--check-rate-limit", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
+    staging_token = (args.staging_token or os.environ.get("CAMPUSAI_STAGING_TOKEN") or "").strip() or None
     report = run_security_audit(
         args.url,
         allowed_origin=args.origin,
-        staging_token=args.staging_token,
+        staging_token=staging_token,
         check_rate_limit=args.check_rate_limit,
     )
     payload = json.dumps(report, indent=2) + "\n"
