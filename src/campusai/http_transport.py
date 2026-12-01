@@ -5,9 +5,15 @@ from pathlib import Path
 from .request_timings import timed_stage
 
 STATIC = Path(__file__).with_name("ui")
+_MEDIA_IMG_CSP = (
+    "'self' data: https://uet.vnu.edu.vn https://tuyensinh.uet.vnu.edu.vn "
+    "https://fit.uet.vnu.edu.vn https://fet.uet.vnu.edu.vn https://fema.uet.vnu.edu.vn "
+    "https://vnu.edu.vn https://www.vnu.edu.vn "
+    "https://2679558515.e.cdneverest.net https://2489013871.e.cdneverest.net"
+)
 SECURITY_HEADERS = [("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "same-origin"),
     ("Cache-Control", "no-store"), ("X-Frame-Options", "SAMEORIGIN"),
-    ("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'")]
+    ("Content-Security-Policy", f"default-src 'self'; script-src 'self'; style-src 'self'; img-src {_MEDIA_IMG_CSP}; frame-src 'self'; object-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'")]
 
 
 class WebError(ValueError):

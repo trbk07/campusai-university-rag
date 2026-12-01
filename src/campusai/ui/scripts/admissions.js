@@ -113,13 +113,36 @@ function resizeQuestion() {
   updateComposerState();
 }
 
+const ALLOWED_UET_HOSTS = new Set([
+  "uet.vnu.edu.vn",
+  "tuyensinh.uet.vnu.edu.vn",
+  "fit.uet.vnu.edu.vn",
+  "fet.uet.vnu.edu.vn",
+  "fema.uet.vnu.edu.vn",
+  "vnu.edu.vn",
+  "www.vnu.edu.vn",
+]);
+const ALLOWED_MEDIA_HOSTS = new Set([
+  ...ALLOWED_UET_HOSTS,
+  "2679558515.e.cdneverest.net",
+  "2489013871.e.cdneverest.net",
+]);
+
 function safeUetUrl(rawUrl, page, sectionId) {
   let url;
   try { url = new URL(rawUrl); } catch { return null; }
   if (url.protocol !== "https:" || url.username || url.password ||
-      !["uet.vnu.edu.vn", "tuyensinh.uet.vnu.edu.vn", "vnu.edu.vn"].includes(url.hostname)) return null;
+      !ALLOWED_UET_HOSTS.has(url.hostname)) return null;
   if (Number.isInteger(page) && page > 0) url.hash = "page=" + page;
   else if (sectionId) url.hash = sectionId;
+  return url;
+}
+
+function safeMediaUrl(rawUrl) {
+  let url;
+  try { url = new URL(rawUrl); } catch { return null; }
+  if (url.protocol !== "https:" || url.username || url.password ||
+      !ALLOWED_MEDIA_HOSTS.has(url.hostname)) return null;
   return url;
 }
 
@@ -282,7 +305,7 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
 }
 
 function appendInlineFormatted(targetNode, text, onCiteClick) {
-  const tokenRe = /(\*\*[^*\n]+?\*\*|`[^`\n]+?`|\[(\d+)\]|https:\/\/[^\s<>)\]]+)/g;
+  const tokenRe = /(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|\[(\d+)\]|https:\/\/[^\s<>)\]]+)/g;
   let lastIndex = 0;
   let match;
   while ((match = tokenRe.exec(text)) !== null) {
@@ -292,6 +315,8 @@ function appendInlineFormatted(targetNode, text, onCiteClick) {
     const token = match[0];
     if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
       targetNode.append(element("strong", "", token.slice(2, -2)));
+    } else if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
+      targetNode.append(element("em", "", token.slice(1, -1)));
     } else if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
       targetNode.append(element("code", "", token.slice(1, -1)));
     } else if (match[2]) {
@@ -394,11 +419,20 @@ function renderFormattedAnswer(container, rawText, onCiteClick) {
         table.append(tbody);
         wrap.append(table);
         container.append(wrap);
-      } else if (/^\s*[-•]\s+/.test(lines[i])) {
+      } else if (/^\s*>\s+/.test(lines[i])) {
+        const quote = element("blockquote", "answer-quote", "");
+        const quoteLines = [];
+        while (i < lines.length && /^\s*>\s+/.test(lines[i])) {
+          quoteLines.push(lines[i].replace(/^\s*>\s+/, ""));
+          i += 1;
+        }
+        appendInlineFormatted(quote, quoteLines.join("\n"), onCiteClick);
+        container.append(quote);
+      } else if (/^\s*(?:[-•]\s+|\*(?!\*)\s+)/.test(lines[i])) {
         const ul = element("ul", "answer-list", "");
-        while (i < lines.length && /^\s*[-•]\s+/.test(lines[i])) {
+        while (i < lines.length && /^\s*(?:[-•]\s+|\*(?!\*)\s+)/.test(lines[i])) {
           const li = element("li", "", "");
-          appendInlineFormatted(li, lines[i].replace(/^\s*[-•]\s+/, ""), onCiteClick);
+          appendInlineFormatted(li, lines[i].replace(/^\s*(?:[-•]\s+|\*(?!\*)\s+)/, ""), onCiteClick);
           ul.append(li);
           i += 1;
         }
@@ -420,7 +454,7 @@ function renderFormattedAnswer(container, rawText, onCiteClick) {
         const paraLines = [];
         while (
           i < lines.length &&
-          !/^\s*(?:#{1,4}\s+|[-•]\s+)/.test(lines[i]) &&
+          !/^\s*(?:#{1,4}\s+|[-•]\s+|\*(?!\*)\s+|>\s+)/.test(lines[i]) &&
           !isOrderedListLine(lines[i]) &&
           !(i + 1 < lines.length && isTableRowLine(lines[i]) && isTableSeparator(lines[i + 1]))
         ) {
@@ -436,6 +470,151 @@ function renderFormattedAnswer(container, rawText, onCiteClick) {
   if (!container.childElementCount) {
     container.append(element("p", "answer-para", String(rawText || "")));
   }
+}
+
+const [lightbox, lightboxBackdrop, lightboxDialogClose, lightboxImg, lightboxCaption, lightboxSource, lightboxCount, lightboxPrev, lightboxNext] =
+  ["media-lightbox", "lightbox-backdrop", "lightbox-close", "lightbox-img", "lightbox-caption", "lightbox-source", "lightbox-count", "lightbox-prev", "lightbox-next"].map(byId);
+
+let lightboxState = {items: [], index: 0, returnFocus: null};
+
+function updateLightboxView() {
+  if (!lightbox || !lightboxState.items.length) return;
+  const current = lightboxState.items[lightboxState.index];
+  lightboxImg.src = current.imageUrl;
+  lightboxImg.alt = current.caption || current.title || "Hình ảnh UET";
+  lightboxCaption.textContent = current.caption || current.title || "Hình ảnh chính thức VNU-UET";
+  if (current.sourceUrl) {
+    lightboxSource.href = current.sourceUrl;
+    lightboxSource.textContent = "Nguồn: " + (current.sourceTitle || "Cổng thông tin UET") + " ↗";
+    lightboxSource.hidden = false;
+  } else {
+    lightboxSource.hidden = true;
+  }
+  const total = lightboxState.items.length;
+  lightboxCount.textContent = total > 1 ? `Ảnh ${lightboxState.index + 1} / ${total}` : "Hình ảnh thực tế UET";
+  lightboxPrev.hidden = total <= 1;
+  lightboxNext.hidden = total <= 1;
+}
+
+function openLightbox(items, index, trigger) {
+  if (!lightbox || !items.length) return;
+  lightboxState = {items, index, returnFocus: trigger || document.activeElement};
+  updateLightboxView();
+  lightbox.hidden = false;
+  main.inert = true;
+  lightboxDialogClose.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.hidden = true;
+  lightboxImg.removeAttribute("src");
+  main.inert = false;
+  lightboxState.returnFocus?.focus?.();
+}
+
+lightboxBackdrop?.addEventListener("click", closeLightbox);
+lightboxDialogClose?.addEventListener("click", closeLightbox);
+lightboxPrev?.addEventListener("click", () => {
+  if (lightboxState.items.length <= 1) return;
+  lightboxState.index = (lightboxState.index - 1 + lightboxState.items.length) % lightboxState.items.length;
+  updateLightboxView();
+});
+lightboxNext?.addEventListener("click", () => {
+  if (lightboxState.items.length <= 1) return;
+  lightboxState.index = (lightboxState.index + 1) % lightboxState.items.length;
+  updateLightboxView();
+});
+document.addEventListener("keydown", (event) => {
+  if (!lightbox || lightbox.hidden) return;
+  if (event.key === "Escape") { event.preventDefault(); closeLightbox(); }
+  else if (event.key === "ArrowLeft" && lightboxState.items.length > 1) {
+    lightboxState.index = (lightboxState.index - 1 + lightboxState.items.length) % lightboxState.items.length;
+    updateLightboxView();
+  } else if (event.key === "ArrowRight" && lightboxState.items.length > 1) {
+    lightboxState.index = (lightboxState.index + 1) % lightboxState.items.length;
+    updateLightboxView();
+  }
+});
+
+function renderMediaGallery(rawMedia) {
+  if (!Array.isArray(rawMedia) || !rawMedia.length) return null;
+  const seen = new Set();
+  const validItems = [];
+  for (const item of rawMedia) {
+    if (!item || typeof item.image_url !== "string") continue;
+    const imgSafe = safeMediaUrl(item.image_url);
+    if (!imgSafe || seen.has(imgSafe.href)) continue;
+    seen.add(imgSafe.href);
+    const srcSafe = item.source_url ? safeUetUrl(item.source_url, null, null) : null;
+    validItems.push({
+      imageUrl: imgSafe.href,
+      caption: typeof item.caption === "string" && item.caption.trim() ? item.caption.trim() : (item.title || ""),
+      title: typeof item.title === "string" ? item.title.trim() : "",
+      sourceUrl: srcSafe ? srcSafe.href : null,
+      sourceTitle: typeof item.source_title === "string" ? item.source_title.trim() : "",
+    });
+  }
+  if (!validItems.length) return null;
+
+  const section = element("section", "media-gallery", "");
+  section.setAttribute("aria-label", "Hình ảnh thực tế VNU-UET");
+  const header = element("div", "media-gallery-head", "");
+  header.append(element("span", "", validItems.length === 1 ? "Hình ảnh thực tế liên quan" : `Hình ảnh thực tế UET (${validItems.length})`));
+
+  const isCarousel = validItems.length >= 4;
+  const wrap = element("div", isCarousel ? "media-carousel" : (validItems.length === 1 ? "" : "media-grid"), "");
+  const track = isCarousel ? element("div", "media-track", "") : wrap;
+  if (isCarousel) {
+    const nav = element("div", "media-carousel-nav", "");
+    const prevBtn = element("button", "media-nav-btn", "‹");
+    prevBtn.type = "button";
+    prevBtn.setAttribute("aria-label", "Cuộn ảnh sang trái");
+    const nextBtn = element("button", "media-nav-btn", "›");
+    nextBtn.type = "button";
+    nextBtn.setAttribute("aria-label", "Cuộn ảnh sang phải");
+    prevBtn.addEventListener("click", () => { track.scrollBy({left: -310, behavior: "smooth"}); });
+    nextBtn.addEventListener("click", () => { track.scrollBy({left: 310, behavior: "smooth"}); });
+    nav.append(prevBtn, nextBtn);
+    header.append(nav);
+    wrap.append(track);
+  }
+  section.append(header);
+
+  validItems.forEach((item, idx) => {
+    const figure = element("figure", validItems.length === 1 ? "media-card media-single" : "media-card", "");
+    const thumbBtn = element("button", "media-thumb-btn", "");
+    thumbBtn.type = "button";
+    thumbBtn.setAttribute("aria-label", "Phóng to ảnh: " + (item.caption || item.title || idx + 1));
+    const img = document.createElement("img");
+    img.src = item.imageUrl;
+    img.alt = item.caption || item.title || "Hình ảnh UET";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", () => {
+      figure.remove();
+      if (!section.querySelector(".media-card")) section.remove();
+    });
+    thumbBtn.addEventListener("click", () => openLightbox(validItems, idx, thumbBtn));
+    thumbBtn.append(img);
+
+    const capBox = element("figcaption", "media-caption-box", "");
+    const capP = element("p", "media-caption", item.caption || item.title);
+    capP.title = item.caption || item.title;
+    capBox.append(capP);
+    if (item.sourceUrl) {
+      const link = element("a", "media-source-link", "Nguồn UET ↗");
+      link.href = item.sourceUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      capBox.append(link);
+    }
+    figure.append(thumbBtn, capBox);
+    track.append(figure);
+  });
+
+  section.append(wrap);
+  return section;
 }
 
 function renderSuccessTurn(turn, result) {
@@ -470,10 +649,13 @@ function renderSuccessTurn(turn, result) {
   };
 
   renderFormattedAnswer(body, result.answer, openCitation);
+  const mediaGallery = renderMediaGallery(result.media);
   const actions = element("div", "answer-actions", "");
   actions.append(buildCopyButton(result.answer, cards));
 
-  turn.replaceChildren(head, body, actions);
+  turn.replaceChildren(head, body);
+  if (mediaGallery) turn.append(mediaGallery);
+  turn.append(actions);
   if (sourcesDrawer) turn.append(sourcesDrawer);
 }
 
@@ -505,7 +687,9 @@ function restorePersistedConversation() {
   if (!saved) return;
   if (typeof saved.year === "string") savedYear = saved.year;
   if (Array.isArray(saved.userHistory)) {
-    userHistory = saved.userHistory.filter((item) => item && item.role === "user" && typeof item.content === "string").slice(-4);
+    userHistory = saved.userHistory
+      .filter((item) => item && (item.role === "user" || item.role === "assistant") && typeof item.content === "string" && item.content.trim())
+      .slice(-8);
   }
   if (!Array.isArray(saved.turns) || !saved.turns.length) return;
   turnLog = saved.turns.filter((item) => item && typeof item.question === "string");
@@ -790,9 +974,12 @@ async function sendQuestion(text, options = {}) {
         !["answered", "clarification", "insufficient_evidence"].includes(result.status)) {
       throw new Error("invalid_response");
     }
-    if ((result.status === "answered" || result.status === "clarification") && !result.direct_response) {
-      userHistory = [...historySnapshot, {role: "user", content: text}];
-      while (userHistory.length > 4 || userHistory.reduce((n, item) => n + item.content.length, 0) > 2500) {
+    if ((result.status === "answered" || result.status === "clarification") && result.policy_reason !== "vague_clarify") {
+      const nextHist = [...historySnapshot, {role: "user", content: text}];
+      const ansClip = result.answer.trim().slice(0, 600);
+      if (ansClip) nextHist.push({role: "assistant", content: ansClip});
+      userHistory = nextHist;
+      while (userHistory.length > 8 || userHistory.reduce((n, item) => n + item.content.length, 0) > 8000) {
         userHistory.shift();
       }
     }

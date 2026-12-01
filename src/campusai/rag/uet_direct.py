@@ -1688,9 +1688,12 @@ def try_direct_verified_answer(
         return res
 
     if (
-        topic in {"methods", "entry_threshold", "programmes"}
-        or "methods" in detected_topics
-        or re.search(r"\b(?:ielts|toefl)\b", fold_text(effective_question))
+        not (len(requested_codes) >= 2 and ("cutoff" in detected_topics or "tuition" in detected_topics))
+        and (
+            topic in {"methods", "entry_threshold", "programmes"}
+            or "methods" in detected_topics
+            or re.search(r"\b(?:ielts|toefl)\b", fold_text(effective_question))
+        )
     ):
         res = _try_format_methods_with_scores(question, packed_rows, english=english)
         if res is not None:
@@ -1737,9 +1740,10 @@ def try_direct_verified_answer(
         if res is not None:
             return res
 
-    # Verified multi-year or multi-programme comparisons (e.g. 2026 vs 2025, CN1 vs CN8)
+    # Verified multi-year or multi-programme comparisons (e.g. 2026 vs 2025, CN1 vs CN8),
+    # deferring to LLM reasoning if additional non-comparison sub-topics (e.g. IELTS/methods) are asked too.
     effective_topic = topic or (next(iter(detected_topics)) if len(detected_topics) == 1 else None)
-    if effective_topic in {"cutoff", "tuition", "entry_threshold"} and (
+    if effective_topic in {"cutoff", "tuition", "entry_threshold"} and len(detected_topics - {"hsa_exam"}) <= 1 and (
         len(target_years or []) > 1 or bool(missing_years) or len(requested_codes) >= 2
     ):
         res = _try_format_comparison(

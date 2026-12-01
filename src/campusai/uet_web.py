@@ -343,7 +343,7 @@ def _dedup_citation_titles(result: dict) -> dict:
 
 def _reconcile_citation_year(result: dict) -> dict:
     """Ensure response year matches cited official evidence when all citations agree on one year."""
-    if result.get("status") != "answered":
+    if result.get("status") != "answered" or result.get("policy_reason") == "campus_explore":
         return result
     citations = result.get("citations")
     if not isinstance(citations, list) or not citations:
@@ -368,6 +368,9 @@ class _NoLLMProbe:
     def generate_json(self, prompt, *, schema):
         raise _NeedsLLMError()
 
+    def complete(self, prompt, **kwargs):
+        raise _NeedsLLMError()
+
 
 class _VersionedAnswerCache:
     """In-memory bounded SHA-256 cache bound to corpus version; stores no questions on disk."""
@@ -380,13 +383,17 @@ class _VersionedAnswerCache:
 
     def make_key(self, question: str, selected_year: int | None, history: list | None,
                  generation_mode: str, *, resolved_scope: tuple | None = None) -> str:
-        user_tail = [turn["content"] for turn in (history or []) if turn.get("role") == "user"][-2:]
+        hist_tail = [
+            f"{turn.get('role')}:{' '.join(str(turn.get('content', '')).split()).casefold()}"
+            for turn in (history or [])[-4:]
+            if isinstance(turn, dict) and turn.get("content")
+        ]
         payload = {
             "v": self.version_key,
             "mode": generation_mode,
             "year": selected_year,
             "q": " ".join(question.split()).casefold(),
-            "h": [" ".join(item.split()).casefold() for item in user_tail],
+            "h": hist_tail,
             "resolved": resolved_scope,
         }
         return sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()

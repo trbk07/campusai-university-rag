@@ -790,9 +790,7 @@ def test_universal_off_domain_boundary_school_code_and_source_pool(active_bm25):
     app = make_uet_wsgi_app(bm25, None, _FailLLM(), manifest=manifest)
 
     for vi_oos in (
-        "2 + 2 bằng mấy",
         "code cho mình bài sort bằng python đi",
-        "hôm nay ăn gì ngon?",
         "lỗi 404 là gì",
         "ai vô địch world cup 2022",
         "Tiền phòng ký túc xá UET một tháng bao nhiêu?",
@@ -802,6 +800,11 @@ def test_universal_off_domain_boundary_school_code_and_source_pool(active_bm25):
         assert res["status"] == "insufficient_evidence", vi_oos
         assert res["policy_reason"] == "outside_scope", vi_oos
         assert "tuyển sinh đại học chính quy" in res["answer"].lower(), vi_oos
+
+    for banter in ("2 + 2 bằng mấy", "hôm nay ăn gì ngon?", "bot thông minh ghê", "haha đùa tí thôi"):
+        res_b = _post_query(app, banter, year=2026)
+        assert res_b["status"] == "answered", banter
+        assert res_b["policy_reason"] == "banter", banter
 
     en_oos = _post_query(app, "how to cook pho bo?", year=2026)
     assert en_oos["status"] == "insufficient_evidence" and en_oos["policy_reason"] == "outside_scope"

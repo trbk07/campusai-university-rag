@@ -1,0 +1,275 @@
+"""Verified VNU-UET visual media & official campus overview retrieval."""
+from __future__ import annotations
+
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
+import unicodedata
+from urllib.parse import urlsplit
+
+_CONFIG_DIR = Path(__file__).resolve().parents[3] / "configs"
+_MEDIA_CATALOG_PATH = _CONFIG_DIR / "uet_media_catalog.json"
+_OVERVIEW_CATALOG_PATH = _CONFIG_DIR / "uet_campus_overview.json"
+
+ALLOWED_MEDIA_HOSTS: frozenset[str] = frozenset({
+    "uet.vnu.edu.vn",
+    "tuyensinh.uet.vnu.edu.vn",
+    "fit.uet.vnu.edu.vn",
+    "fet.uet.vnu.edu.vn",
+    "fema.uet.vnu.edu.vn",
+    "vnu.edu.vn",
+    "www.vnu.edu.vn",
+    "2679558515.e.cdneverest.net",
+    "2489013871.e.cdneverest.net",
+})
+
+_EXPLICIT_VISUAL_RE = re.compile(
+    r"\b(?:hinh\s+anh|xem\s+anh|co\s+anh\s+khong|anh\s+(?:cua|ve|truong|khuon\s+vien|khoa|clb|ktx|lab|phong)|"
+    r"trong\s+(?:nhu\s+)?the\s+nao|nhin\s+(?:ra\s+sao|the\s+nao)|kham\s+pha|review|"
+    r"photos?|pictures?|images?|show\s+me|look\s+like)\b"
+)
+_CAMPUS_LIFE_EXPLORE_RE = re.compile(
+    r"\b(?:khuon\s+vien|co\s+so\s+vat\s+chat|toa\s+nha\s+e3|nha\s+g2|giang\s+duong|"
+    r"hoa\s+lac|xuan\s+thuy|cau\s+lac\s+bo|clb|doi\s+song\s+sinh\s+vien|hoat\s+dong\s+sinh\s+vien|"
+    r"phong\s+thi\s+nghiem|nhom\s+nghien\s+cuu|lab\b|robotics|ngay\s+hoi\s+viec\s+lam|job\s+fair|"
+    r"chao\s+tan|ky\s+tuc\s+xa|ktx|doan\s+thanh\s+nien|hoi\s+sinh\s+vien|"
+    r"gioi\s+thieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien|nganh)|"
+    r"tim\s+hieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien|co\s+so|clb)|"
+    r"khoa\s+(?:cntt|cong\s+nghe\s+thong\s+tin|dien\s+tu\s+vien\s+thong|co\s+hoc|vat\s+ly)|"
+    r"vien\s+(?:tri\s+tue\s+nhan\s+tao|cong\s+nghe\s+hang\s+khong)|"
+    r"campus|dormitory|dorm|clubs?|student\s+life|facilities|research\s+labs?)\b"
+)
+_DRY_METRIC_ONLY_RE = re.compile(
+    r"\b(?:diem\s+chuan|diem\s+trung\s+tuyen|hoc\s+phi|chi\s+tieu|diem\s+san|nguong|ielts|sat|hsa|"
+    r"ho\s+so\s+nhap\s+hoc|hotline|so\s+dien\s+thoai|kiem\s+thu\s+giao\s+dien)\b"
+)
+_CATEGORY_CUES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("dormitory", re.compile(r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru|my\s+dinh|dormitory|dorm)\b")),
+    ("campus_hoalac", re.compile(r"\b(?:hoa\s+lac|uet\s+xanh|khuon\s+vien|co\s+so\s+vat\s+chat)\b")),
+    ("campus_xuanthuy", re.compile(r"\b(?:xuan\s+thuy|toa\s+nha\s+e3|nha\s+g2|giang\s+duong|khuon\s+vien|nhap\s+hoc)\b")),
+    ("clubs_events", re.compile(r"\b(?:clb|cau\s+lac\s+bo|robotics|chao\s+tan|doi\s+song\s+sinh\s+vien|hoat\s+dong|clubs?|student\s+life)\b")),
+    ("career_events", re.compile(r"\b(?:job\s+fair|ngay\s+hoi\s+viec\s+lam|thuc\s+tap|doanh\s+nghiep|career)\b")),
+    ("labs_research", re.compile(r"\b(?:lab|phong\s+thi\s+nghiem|nghien\s+cuu|cvpr|da\s+robot|nasa|ban\s+dan|research)\b")),
+    ("faculty_fit", re.compile(r"\b(?:khoa\s+cntt|cong\s+nghe\s+thong\s+tin|fit|khoa\s+hoc\s+may\s+tinh|khoa\s+hoc\s+du\s+lieu|cn1|cn8|cn20)\b")),
+    ("faculty_fet", re.compile(r"\b(?:khoa\s+dien\s+tu|dien\s+tu\s+vien\s+thong|fet|dtvt|vi\s+mach|ban\s+dan|cn2|cn9)\b")),
+    ("faculty_fema", re.compile(r"\b(?:co\s+hoc\s+ky\s+thuat|tu\s+dong\s+hoa|fema|co\s+dien\s+tu|robot|cn4|cn6|cn11|cn17)\b")),
+    ("faculty_fepn", re.compile(r"\b(?:vat\s+ly\s+ky\s+thuat|cong\s+nghe\s+nano|fepn|cn3)\b")),
+    ("faculty_sae", re.compile(r"\b(?:hang\s+khong\s+vu\s+tru|sae|cn7)\b")),
+    ("faculty_biotech", re.compile(r"\b(?:cong\s+nghe\s+sinh\s+hoc|cn21)\b")),
+)
+
+
+def _fold(text: str) -> str:
+    norm = unicodedata.normalize("NFD", str(text or "").casefold()).replace("đ", "d")
+    stripped = "".join(ch for ch in norm if not unicodedata.combining(ch))
+    return " ".join(re.findall(r"[^\W_]+", stripped))
+
+
+def is_verified_media_url(url: str) -> bool:
+    if not isinstance(url, str):
+        return False
+    cleaned = url.strip()
+    if not cleaned or any(ch.isspace() or ch in '<>"\'' for ch in cleaned):
+        return False
+    parsed = urlsplit(cleaned)
+    return parsed.scheme == "https" and parsed.netloc.lower() in ALLOWED_MEDIA_HOSTS and bool(parsed.path)
+
+
+@lru_cache(maxsize=4)
+def _load_json_items(path_str: str, mtime_ns: int) -> tuple[dict, ...]:
+    path = Path(path_str)
+    if not path.exists():
+        return ()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    items = data.get("items") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        return ()
+    return tuple(item for item in items if isinstance(item, dict))
+
+
+def load_media_catalog() -> tuple[dict, ...]:
+    if not _MEDIA_CATALOG_PATH.exists():
+        return ()
+    items = _load_json_items(str(_MEDIA_CATALOG_PATH), _MEDIA_CATALOG_PATH.stat().st_mtime_ns)
+    return tuple(item for item in items if is_verified_media_url(item.get("image_url", "")))
+
+
+def load_campus_overview() -> tuple[dict, ...]:
+    if not _OVERVIEW_CATALOG_PATH.exists():
+        return ()
+    return _load_json_items(str(_OVERVIEW_CATALOG_PATH), _OVERVIEW_CATALOG_PATH.stat().st_mtime_ns)
+
+
+def _combined_context_text(question: str, history: list | None = None) -> str:
+    recent_users = [
+        str(turn.get("content", "")).strip()
+        for turn in (history or [])
+        if isinstance(turn, dict) and turn.get("role") == "user" and str(turn.get("content", "")).strip()
+    ][-2:]
+    return " ".join([question, *recent_users]) if recent_users else question
+
+
+def needs_visual_media(
+    question: str,
+    *,
+    history: list | None = None,
+    topic: str | None = None,
+    policy_reason: str | None = None,
+    status: str = "answered",
+) -> bool:
+    """Return True only when real verified UET images materially enrich the reply."""
+    if status != "answered" or policy_reason in {
+        "author", "affiliation", "prediction", "private_submission",
+        "outside_scope", "greeting", "thanks", "goodbye", "acknowledgment",
+        "vague_clarify", "future_coverage", "source_conflict",
+    }:
+        return False
+    folded_q = _fold(question)
+    if not folded_q or "kiem thu giao dien" in folded_q:
+        return False
+    explicit_visual = bool(_EXPLICIT_VISUAL_RE.search(folded_q))
+    explore = bool(_CAMPUS_LIFE_EXPLORE_RE.search(folded_q))
+    if explicit_visual:
+        return True
+    if explore:
+        return True
+    if _DRY_METRIC_ONLY_RE.search(folded_q):
+        return False
+    # Handle short follow-ups like "cho xem ảnh đi" / "trông thế nào" referencing a prior UET topic
+    if len(folded_q.split()) <= 8 and history:
+        ctx_folded = _fold(_combined_context_text(question, history))
+        if _EXPLICIT_VISUAL_RE.search(folded_q) or _CAMPUS_LIFE_EXPLORE_RE.search(ctx_folded):
+            return bool(_EXPLICIT_VISUAL_RE.search(folded_q))
+    return False
+
+
+_GENERIC_TOKENS = frozenset({
+    "uet", "vnu", "dhcn", "dhqghn", "truong", "dai", "hoc", "cong", "nghe",
+    "sinh", "vien", "nhung", "cac", "the", "nao", "cho", "minh", "xem", "anh",
+    "hinh", "gioi", "thieu", "tim", "hieu", "cua", "tai", "voi", "hay", "di", "nhe", "a",
+})
+
+def _score_entry(entry: dict, folded_query: str, query_tokens: set[str], boosted_categories: set[str]) -> float:
+    title_f = _fold(entry.get("title", ""))
+    cap_f = _fold(entry.get("caption", ""))
+    kw_list = [_fold(k) for k in entry.get("keywords", []) if k]
+    summary_f = _fold(entry.get("summary", ""))
+
+    entry_tokens = set(title_f.split()) | set(cap_f.split()) | set(summary_f.split())
+    for kw in kw_list:
+        entry_tokens.update(kw.split())
+
+    meaningful_q = query_tokens - _GENERIC_TOKENS
+    overlap = len(meaningful_q & entry_tokens)
+    score = overlap * 1.8
+    for kw in kw_list:
+        if len(kw) >= 3 and kw in folded_query and kw not in _GENERIC_TOKENS:
+            score += 4.0
+    if entry.get("category") in boosted_categories:
+        score += 5.5
+    if any(tok in title_f.split() for tok in meaningful_q if len(tok) >= 3):
+        score += 2.2
+    return score
+
+
+def retrieve_uet_media(
+    question: str,
+    *,
+    history: list | None = None,
+    answer_text: str = "",
+    limit: int = 5,
+) -> list[dict]:
+    """Retrieve verified, deduplicated UET images matched semantically to query + history."""
+    catalog = load_media_catalog()
+    if not catalog or limit <= 0:
+        return []
+    folded_q = _fold(question)
+    # Use recent user context when current turn is an image follow-up ("cho xem ảnh đi")
+    use_context = len(folded_q.split()) <= 10 or bool(_EXPLICIT_VISUAL_RE.search(folded_q))
+    effective_text = _combined_context_text(question, history) if use_context else question
+    folded_eff = _fold(f"{effective_text} {answer_text[:280]}")
+    q_tokens = {tok for tok in folded_eff.split() if len(tok) >= 2}
+    boosted = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_eff)}
+
+    scored: list[tuple[float, dict]] = []
+    for item in catalog:
+        if boosted and item.get("category") not in boosted:
+            continue
+        score = _score_entry(item, folded_eff, q_tokens, boosted)
+        if score >= (4.0 if boosted else 2.2):
+            scored.append((score, item))
+
+    # Fallback showcase set ONLY when the user broadly asks to explore UET campus (not specific missing KTX/faculty)
+    if not scored and not boosted and any(k in folded_eff for k in ("uet", "cong nghe", "truong", "khuon vien", "co so vat chat")):
+        scored = [
+            (2.0, item)
+            for item in catalog
+            if item.get("category") in {"campus_hoalac", "campus_xuanthuy", "clubs_events", "labs_research", "faculty_fit"}
+        ]
+
+    scored.sort(key=lambda pair: (-pair[0], pair[1].get("id", "")))
+    selected: list[dict] = []
+    seen_stems: set[str] = set()
+    per_source: dict[str, int] = {}
+    for _, item in scored:
+        img_url = item["image_url"]
+        stem = re.sub(r"(?:-\d+x\d+|-scaled)(?=\.[a-z0-9]+$)", "", img_url, flags=re.I)
+        src_url = item.get("source_url", "")
+        if stem in seen_stems or per_source.get(src_url, 0) >= 2:
+            continue
+        seen_stems.add(stem)
+        per_source[src_url] = per_source.get(src_url, 0) + 1
+        selected.append({
+            "id": item.get("id"),
+            "category": item.get("category"),
+            "title": item.get("title"),
+            "caption": item.get("caption"),
+            "image_url": img_url,
+            "source_url": src_url,
+            "source_title": item.get("source_title") or item.get("title"),
+            "width": item.get("width"),
+            "height": item.get("height"),
+        })
+        if len(selected) >= limit:
+            break
+    return selected
+
+
+def search_campus_overview(question: str, *, history: list | None = None, limit: int = 4) -> list[dict]:
+    """Return verified official VNU-UET overview articles for campus/club/lab/faculty exploration."""
+    items = load_campus_overview()
+    if not items or limit <= 0:
+        return []
+    eff = _combined_context_text(question, history)
+    folded_eff = _fold(eff)
+    q_tokens = {tok for tok in folded_eff.split() if len(tok) >= 2}
+    boosted = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_eff)}
+    scored = []
+    for item in items:
+        score = _score_entry(item, folded_eff, q_tokens, boosted)
+        if score >= 2.2:
+            scored.append((score, item))
+    scored.sort(key=lambda pair: (-pair[0], pair[1].get("id", "")))
+    if boosted:
+        in_boost = [pair for pair in scored if pair[1].get("category") in boosted]
+        if in_boost:
+            scored = in_boost
+    if len(boosted) >= 2:
+        selected, seen_ids, seen_cats = [], set(), set()
+        for _, item in scored:
+            cat = item.get("category")
+            if cat in boosted and cat not in seen_cats:
+                selected.append(item)
+                seen_ids.add(item.get("id"))
+                seen_cats.add(cat)
+                if len(selected) >= limit:
+                    return selected
+        for _, item in scored:
+            if item.get("id") not in seen_ids:
+                selected.append(item)
+                seen_ids.add(item.get("id"))
+                if len(selected) >= limit:
+                    break
+        return selected
+    return [pair[1] for pair in scored[:limit]]

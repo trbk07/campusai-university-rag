@@ -56,13 +56,27 @@ _META_PROTOTYPES: dict[str, tuple[str, ...]] = {
         "gui can cuoc cong dan cccd hoc ba giay to ca nhan cho chatbot luu ho nop ho",
         "upload personal id transcript documents to this bot submit application on my behalf",
     ),
+    "banter": (
+        "haha dua ti thoi troll ban chut cho vui ke chuyen cuoi di noi chuyen man len",
+        "bot thong minh ghe tra loi dinh qua xin xo hay qua gioi that cute ngoan muot qua",
+        "hom nay met moi qua lo qua stress on thi so rot dai hoc buon qua hoi hop run cam cap an ui",
+        "he lo bro oi nay ranh hong ne choi vui an com chua hom nay an gi ngon ngu ngon nha",
+        "tell me a joke just kidding you are smart funny awesome stressed tired worried",
+    ),
+    "campus_explore": (
+        "khuon vien co so vat chat toa nha e3 nha g2 hoa lac xuan thuy giang duong xem anh truong",
+        "cau lac bo clb doi song sinh vien hoat dong sinh vien chao tan doan hoi ngay hoi viec lam job fair",
+        "phong thi nghiem lab nhom nghien cuu khoa cntt dien tu vien thong co hoc ky thuat hang khong vu tru",
+        "ky tuc xa my dinh doi song noi tru hinh anh truong dai hoc cong nghe uet review kham pha",
+        "campus facilities student life clubs research labs faculty overview photos pictures dormitory",
+    ),
     "outside_scope": (
         "truong dai hoc bach khoa ha noi kinh te quoc dan ngoai thuong buu chinh vien thong fpt hust neu FTU PTIT",
         "tuyen sinh sau dai hoc thac si tien si cao hoc master phd graduate",
-        "thoi tiet hom nay troi co mua khong troi nang nhiet do du bao thoi tiet ha noi bong da nau an viet code bai tap toan",
-        "gia vang hom nay bao nhieu ty gia ngoai te do la gia xang chung khoan xo so the thao am thuc du lich phim anh",
+        "thoi tiet hom nay troi co mua khong troi nang nhiet do du bao thoi tiet ha noi",
+        "gia vang hom nay bao nhieu ty gia ngoai te do la gia xang chung khoan xo so bong da world cup",
         "gold price stock market exchange rate lottery football match movie recipe",
-        "graduate master phd admissions at another university weather forecast",
+        "graduate master phd admissions at another university weather forecast error 404",
     ),
 }
 
@@ -332,16 +346,33 @@ _CONVERSATIONAL_OPENER_RE = re.compile(
 )
 _OOS_TOPIC_CUES_RE = re.compile(
     r"\b(?:gia\s+vang|chung\s+khoan|ty\s+gia|ngoai\s+te|xo\s+so|gia\s+xang|bitcoin|crypto|"
-    r"thoi\s+tiet|du\s+bao\s+thoi\s+tiet|troi\s+(?:co\s+)?mua|bong\s+da|world\s+cup|"
-    r"nau\s+an|viet\s+code|lap\s+trinh|python|javascript|chuyen\s+cuoi|"
-    r"phim\s+anh|am\s+thuc|du\s+lich|"
-    r"gold\s+price|stock\s+market|exchange\s+rate|weather\s+forecast|how\s+to\s+cook)\b"
+    r"thoi\s+tiet|du\s+bao\s+thoi\s+tiet|troi\s+co\s+mua\s+khong|bong\s+da|world\s+cup|"
+    r"viet\s+code|code\s+cho\s+minh|lap\s+trinh|python|javascript|"
+    r"loi\s+404|gold\s+price|stock\s+market|exchange\s+rate|weather\s+forecast|how\s+to\s+cook)\b"
 )
 _NON_UNDERGRAD_UET_RE = re.compile(
-    r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru|phong\s+tro|tien\s+phong|nha\s+an|can\s+tin|xe\s+buyt|gui\s+xe|"
+    r"\b(?:(?:tien\s+phong|gia\s+(?:phong|thue))\s*(?:ky\s+tuc\s+xa|ktx)|"
+    r"(?:ky\s+tuc\s+xa|ktx)\s+.*\b(?:bao\s+nhieu|may\s+trieu|tien\s+phong)\b|"
     r"vua\s+hoc\s+vua\s+lam|vua\s+lam\s+vua\s+hoc|lien\s+thong|dao\s+tao\s+tu\s+xa|tu\s+xa|"
     r"van\s+bang\s+(?:2|hai)|tai\s+chuc|cao\s+hoc|thac\s+si|tien\s+si|sau\s+dai\s+hoc|nghien\s+cuu\s+sinh|"
-    r"dorm|dormitory|hostel|part\s*time|distance\s+learning|second\s+degree|master|phd|graduate\s+admissions?)\b"
+    r"part\s*time|distance\s+learning|second\s+degree|master|phd|graduate\s+admissions?)\b"
+)
+_BANTER_CUE_RE = re.compile(
+    r"\b(?:thong\s+minh|dinh\s+qua|xinh|ngoan|cute|gioi\s+(?:qua|ghe|that)|hay\s+(?:qua|ghe)|"
+    r"muot\s+(?:du|qua|ghe|the)|ai\s+hay\s+nguoi|nguoi\s+that|go\s+phim|buon\s+ngu|"
+    r"troll|dua\s+(?:thoi|ti|chut)|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|"
+    r"ngao|bot\s+ga|stress|ap\s+luc|met\s+(?:moi|qua|ghe)|buon\s+(?:qua|ghe)|hoi\s+hop|"
+    r"so\s+(?:truot|rot)|lo\s+(?:qua|lang)|an\s+com\s+chua|hom\s+nay\s+an\s+gi|2\s+2\s+bang\s+may|"
+    r"ngu\s+ngon|chao\s+buoi\s+toi|bro\b|bestie\b|"
+    r"joke|kidding|funny|awesome|stressed|worried|tired|smart\s+bot)\b"
+)
+_CAMPUS_EXPLORE_RE = re.compile(
+    r"\b(?:khuon\s+vien|co\s+so\s+vat\s+chat|toa\s+nha\s+e3|nha\s+g2|giang\s+duong|"
+    r"cau\s+lac\s+bo|clb|doi\s+song\s+sinh\s+vien|hoat\s+dong\s+sinh\s+vien|"
+    r"phong\s+thi\s+nghiem|nhom\s+nghien\s+cuu|lab\b|robotics|ngay\s+hoi\s+viec\s+lam|job\s+fair|"
+    r"chao\s+tan|ky\s+tuc\s+xa|ktx|doan\s+thanh\s+nien|hoi\s+sinh\s+vien|"
+    r"hinh\s+anh|xem\s+anh|co\s+anh|review\s+(?:truong|uet|hoa\s+lac)|kham\s+pha|"
+    r"gioi\s+thieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien)|tim\s+hieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien))\b"
 )
 _AUTHOR_CUE_RE = re.compile(
     r"\b(?:tac\s+gia|chat\s*bot|bot|tro\s+ly|du\s+an|campusai|tao\s+ra|lam\s+ra|phat\s+trien|"
@@ -448,11 +479,12 @@ def classify_semantic_intent(
     # Private document submission & clear out-of-scope / non-undergraduate domains
     if best_meta == "private_submission" and best_meta_score >= 0.14 and best_meta_score > best_topic_score:
         return {"kind": "meta", "intent": "private_submission", "scores": scores}
+    # Prefer factual external/non-undergraduate scope checks before casual banter
     if _NON_UNDERGRAD_UET_RE.search(folded) and not re.search(r"\b(?:diem\s+chuan|chi\s+tieu|cn\d+|hoc\s+phi\s+nganh)\b", folded):
         return {"kind": "meta", "intent": "outside_scope", "scores": scores}
     if not has_programme and _OOS_TOPIC_CUES_RE.search(folded) and not _UET_ADMISSIONS_CUE_RE.search(folded):
         return {"kind": "meta", "intent": "outside_scope", "scores": scores}
-    if best_meta == "outside_scope" and best_meta_score >= 0.12 and best_meta_score > best_topic_score + 0.02:
+    if best_meta == "outside_scope" and best_meta_score >= 0.14 and best_meta_score > best_topic_score + 0.03 and best_meta_score > meta_scores.get("banter", 0.0) + 0.02:
         # Guard against "UET" queries accidentally hitting outside_scope
         if "uet" not in words and "cong nghe" not in folded and "dhcn" not in words:
             return {"kind": "meta", "intent": "outside_scope", "scores": scores}
@@ -465,11 +497,37 @@ def classify_semantic_intent(
             stripped != folded
             and len(stripped_words) >= 3
             and not _UET_ADMISSIONS_CUE_RE.search(stripped)
+            and not _BANTER_CUE_RE.search(stripped)
+            and not _CAMPUS_EXPLORE_RE.search(stripped)
         ):
             s_scores = router.score_all(stripped)
             s_top_topic = max(s_scores[k] for k in _TOPIC_PROTOTYPES)
-            if s_scores["outside_scope"] >= 0.14 and s_scores["outside_scope"] > s_top_topic + 0.02:
+            if s_scores["outside_scope"] >= 0.14 and s_scores["outside_scope"] > s_top_topic + 0.02 and s_scores["outside_scope"] > s_scores.get("banter", 0.0) + 0.02:
                 return {"kind": "meta", "intent": "outside_scope", "scores": scores}
+
+    # Campus life, facilities, clubs, research labs, faculty showcase & visual exploration
+    has_dry_metric = bool(
+        re.search(r"\b(?:diem\s+chuan|diem\s+trung\s+tuyen|hoc\s+phi|chi\s+tieu|bao\s+nhieu\s+nganh|nguong|diem\s+san|ho\s+so\s+nhap\s+hoc)\b", folded)
+        or has_year
+    )
+    if (
+        not has_dry_metric
+        and (_CAMPUS_EXPLORE_RE.search(folded) or (best_meta == "campus_explore" and best_meta_score >= 0.14 and best_meta_score > best_topic_score + 0.02))
+        and ("uet" in words or "cong nghe" in folded or "dhcn" in words or "hoa lac" in folded or "xuan thuy" in folded or "my dinh" in folded or _CAMPUS_EXPLORE_RE.search(folded))
+    ):
+        return {"kind": "campus", "intent": "campus_explore", "scores": scores}
+
+    # Natural banter: jokes, praise, teasing, emotional empathy, casual everyday chat
+    is_meta_bot_tease = bool(re.search(r"\b(?:ai\s+hay\s+nguoi|nguoi\s+that|con\s+bot|go\s+phim)\b", folded))
+    if (
+        (is_meta_bot_tease or (not has_programme and not has_year))
+        and not _ADMISSIONS_METRIC_RE.search(folded)
+        and (
+            _BANTER_CUE_RE.search(folded)
+            or (best_meta == "banter" and best_meta_score >= 0.12 and best_meta_score >= best_topic_score)
+        )
+    ):
+        return {"kind": "meta", "intent": "banter", "scores": scores}
 
     # Prefer capability explanation when capability intent is genuinely active alongside vague chat
     if (
@@ -483,7 +541,7 @@ def classify_semantic_intent(
         return {"kind": "meta", "intent": "capability", "scores": scores}
 
     # Pure social / acknowledgment / vague conversational turns never carry substantive programme or year queries
-    if best_meta in {"greeting", "thanks", "goodbye", "acknowledgment", "vague_chat", "capability"}:
+    if best_meta in {"greeting", "thanks", "goodbye", "acknowledgment", "vague_chat", "capability", "banter"}:
         if best_meta == "capability" and not _CAPABILITY_CUE_RE.search(folded) and best_meta_score < 0.24:
             pass
         elif not has_programme and not has_year:
@@ -496,18 +554,22 @@ def classify_semantic_intent(
     if has_programme and _CORRECTION_FOLLOWUP_RE.search(folded) and not _TOPIC_QUESTION_CUE_RE.search(folded):
         return {"kind": "admissions", "intent": None, "scores": scores}
 
-    # General off-domain & random-input guard: any turn with zero admissions/programme signals
-    # (and not a year-only / history continuation turn) always receives a clean domain/clarify reply.
+    # General off-domain & random-input guard: distinguish clear external factual queries from friendly/follow-up turns
     has_admissions_signal = bool(
         has_programme
         or _UET_ADMISSIONS_CUE_RE.search(folded)
+        or _CAMPUS_EXPLORE_RE.search(folded)
         or _CORRECTION_FOLLOWUP_RE.search(folded)
         or (has_year and re.fullmatch(r"(?:nam\s+)?20\d{2}", folded))
-        or (has_history and len(words) <= 6 and _FOLLOWUP_CONTINUATION_RE.search(folded))
+        or (has_history and len(words) <= 8 and (_FOLLOWUP_CONTINUATION_RE.search(folded) or re.search(r"\b(?:quay\s+lai|luc\s+nay|ban\s+nay|vua\s+roi|nganh\s+do|anh\s+(?:thi\s+sao|dau|di))\b", folded)))
     )
     if not has_admissions_signal:
         if not words or _GIBBERISH_RE.match(folded) or len(words) <= 1:
             return {"kind": "meta", "intent": "vague_chat", "scores": scores}
+        if meta_scores.get("banter", 0.0) >= meta_scores.get("outside_scope", 0.0) and not re.search(r"\b(?:la\s+gi|vo\s+dich|gia\s+\w+|bao\s+nhieu\s+diem|thac\s+si|master|phd)\b", folded):
+            return {"kind": "meta", "intent": "banter", "scores": scores}
+        if best_meta in {"greeting", "thanks", "goodbye", "acknowledgment", "banter"}:
+            return {"kind": "meta", "intent": best_meta, "scores": scores}
         if _EXTERNAL_QUESTION_OR_TASK_RE.search(normalize_smart_punctuation(question).lower()) or _EXTERNAL_QUESTION_OR_TASK_RE.search(folded) or len(words) >= 3:
             return {"kind": "meta", "intent": "outside_scope", "scores": scores}
         return {"kind": "meta", "intent": "vague_chat", "scores": scores}

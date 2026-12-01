@@ -20,6 +20,7 @@
       <button type="button" data-question="Điểm chuẩn ngành [tên hoặc mã ngành] năm 2026 là bao nhiêu?">Điểm chuẩn</button>
       <button type="button" data-question="Học phí của UET là bao nhiêu?">Học phí</button>
       <button type="button" data-question="Cần nộp minh chứng gì khi nhập học?">Hồ sơ nhập học</button>
+      <button type="button" data-question="Giới thiệu khuôn viên, CLB và đời sống sinh viên UET kèm ảnh thực tế">Khám phá UET &amp; CLB</button>
       <a href="https://tuyensinh.uet.vnu.edu.vn/">Cổng tuyển sinh UET ↗</a>
     </nav>
     <footer><strong>Dự án sinh viên độc lập</strong>Không phải cổng tuyển sinh chính thức của UET.<p id="coverage">Đang đọc thông tin nguồn…</p></footer>
@@ -46,7 +47,7 @@
     </section>
     <div class="bottom">
       <form class="composer" id="composer">
-        <textarea id="question" aria-label="Câu hỏi tuyển sinh" maxlength="1500" rows="1" placeholder="Hỏi về tuyển sinh UET..." required></textarea>
+        <textarea id="question" aria-label="Câu hỏi tuyển sinh" maxlength="1500" rows="1" placeholder="Hỏi hoặc trò chuyện cùng CampusAI..." required></textarea>
         <button class="stop" id="stop" type="button" hidden>Dừng chờ</button>
         <button class="send" id="send" type="submit" aria-label="Gửi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
       </form>
@@ -54,6 +55,24 @@
       <div class="fine">Câu hỏi được gửi đến nhà cung cấp AI. Không nhập CCCD, số điện thoại hoặc hồ sơ cá nhân. Hãy kiểm tra thông báo chính thức trước khi đăng ký.</div>
     </div>
   </main>
+</div>
+<div class="media-lightbox" id="media-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+  <button class="lightbox-backdrop" id="lightbox-backdrop" type="button" aria-label="Đóng xem ảnh"></button>
+  <div class="lightbox-dialog">
+    <div class="lightbox-bar">
+      <span class="lightbox-count" id="lightbox-count"></span>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <div class="lightbox-stage">
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Ảnh trước">‹</button>
+      <img id="lightbox-img" alt="">
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Ảnh sau">›</button>
+    </div>
+    <div class="lightbox-meta">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <a class="lightbox-source" id="lightbox-source" target="_blank" rel="noopener noreferrer">Xem bài viết nguồn UET ↗</a>
+    </div>
+  </div>
 </div>
 </body>
 </html>

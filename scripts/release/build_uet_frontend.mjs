@@ -52,7 +52,8 @@ for (const [destination, source] of Object.entries(sources)) {
   if (destination === 'index.html') {
     const html = original.toString('utf8');
     if (html.split('<html lang="vi">').length !== 2) throw new Error('unexpected_html_root');
-    const policy = `default-src 'self'; connect-src 'self' ${api}; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'`;
+    const imgAllow = "'self' data: https://uet.vnu.edu.vn https://tuyensinh.uet.vnu.edu.vn https://fit.uet.vnu.edu.vn https://fet.uet.vnu.edu.vn https://fema.uet.vnu.edu.vn https://vnu.edu.vn https://www.vnu.edu.vn https://2679558515.e.cdneverest.net https://2489013871.e.cdneverest.net";
+    const policy = `default-src 'self'; connect-src 'self' ${api}; script-src 'self'; style-src 'self'; img-src ${imgAllow}; object-src 'none'; base-uri 'none'; form-action 'none'`;
     payload = Buffer.from(html.replace('<html lang="vi">', `<html lang="vi" data-api-origin="${api}">`)
       .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`));
   }

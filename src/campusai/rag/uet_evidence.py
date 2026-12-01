@@ -210,7 +210,9 @@ def _programme_subject(question, items=None):
     expanded = normalize_student_query(question)
     # Keep only the named programme, never earlier factual prose or amounts.
     match = re.search(
-        r"\bngành\s+(?!(?:đó|này|ấy|nào|gì)\b)([^?.!;\n]+)", expanded, re.I
+        r"\bng[àa]nh\s+(?!(?:đó|do|này|nay|ấy|ay|nào|nao|gì|gi|vừa\s+nãy|vua\s+nay|ban\s+nãy|ban\s+nay|lúc\s+nãy|luc\s+nay|vừa\s+rồi|vua\s+roi|trên|tren|kia)\b)([^?.!;\n]+)",
+        expanded,
+        re.I,
     )
     if match:
         name = re.split(r"\b(?:năm|theo|bằng|có|là|được|thì|với|đạt|lấy|một)\b|[,/:]", match[1], maxsplit=1, flags=re.I)[0].strip()
@@ -252,7 +254,7 @@ def _detected_topics(question):
         topics.discard("programmes")
     if "programmes" in topics and _METHOD.search(expanded) and re.search(r"\b(?:xet tuyen|phuong thuc)\b", folded):
         topics.discard("programmes")
-    if not topics and re.search(r"\b(?:ielts|toefl)\b", folded) and re.search(
+    if re.search(r"\b(?:ielts|toefl)\b", folded) and re.search(
         r"\b(?:quy doi|cong diem|diem cong|conversion|bonus|dung chung)\b", folded
     ):
         topics.add("methods")
@@ -360,9 +362,19 @@ def _resolve_multi_years(question, users, *, items=None) -> list[int]:
 
 
 def resolve_uet_question(question, history=None, *, selected_year=None, items=None):
-    # Slice before recursion, so an arbitrarily long follow-up chain cannot
-    # recover a third user's slots. Assistant output supplies no referents.
-    users = [text for role, text in validate_history(history) if role == "user"][-2:]
+    # Preserve up to four recent user turns and skip pure off-topic/banter turns
+    # while keeping substantive & deictic admissions turns bounded to the last two.
+    all_users = [text for role, text in validate_history(history) if role == "user"][-4:]
+    admissions_users = [
+        text for text in all_users
+        if (
+            _programme_subject(text, items=items)
+            or _requested_years(text)
+            or _detected_topics(text)
+            or re.search(r"\b(?:nganh|nam|mua|diem|hoc\s+phi|chi\s+tieu|xet\s+tuyen|nhap\s+hoc|con\s+(?:nganh|nam|ve)|thi\s+sao)\b", _fold(text))
+        )
+    ]
+    users = (admissions_users[-2:] if admissions_users else all_users[-2:])
     return resolve_user_referents(question, users, selected_year=selected_year, items=items)
 
 
@@ -375,9 +387,9 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     multi_years = _resolve_multi_years(question, users, items=items)
     current_subject = _programme_subject(question, items=items)
     local_subject = bool(current_subject)
-    subject_deixis = bool(re.search(r"\bnganh (?:do|nay|ay)\b", folded)) and not local_subject
-    period_deixis = bool(re.search(r"\b(?:nam|mua) (?:do|ay)\b", folded) or (users and re.search(r"\b(?:nam|mua) nay\b", folded))) and not explicit_year
-    discourse_deixis = bool(re.search(r"(?:(?<!\bthoi\s)\bdiem do\b|\b(?:quy dinh do|nhu (?:tren|vay)|thi sao)\b)", folded))
+    subject_deixis = bool(re.search(r"\b(?:nganh|cai|ban)\s+(?:do|nay|ay|luc\s+nay|ban\s+nay|vua\s+nay)\b", folded)) and not local_subject
+    period_deixis = bool(re.search(r"\b(?:nam|mua)\s+(?:do|ay)\b", folded) or (users and re.search(r"\b(?:nam|mua)\s+nay\b", folded))) and not explicit_year
+    discourse_deixis = bool(re.search(r"(?:(?<!\bthoi\s)\bdiem\s+do\b|\b(?:quy\s+dinh\s+do|nhu\s+(?:tren|vay)|thi\s+sao|quay\s+lai|luc\s+nay|ban\s+nay|vua\s+noi)\b)", folded))
     correction_followup = bool(_CORRECTION_CUE.search(folded) or _MULTI_YEAR_ANAPHORA.search(folded))
     leading_continuation = bool(re.match(r"^\s*(?:the(?:\s+con)?|con|vay(?:\s+con)?|how\s+about|what\s+about)\b", folded))
     current_is_scoped = explicit_year and (topic is not None or local_subject)

@@ -569,4 +569,50 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
   .fine {font-size:12px}
   .stop {font-size:13px;padding:8px}
   .composer {gap:8px}
+  .answer {padding:14px 14px}
+}
+/* Conversational polish, quote blocks & visual media gallery/lightbox */
+.answer {box-shadow:0 1px 4px #172b4d08;transition:box-shadow .2s ease}
+.conversation .user {box-shadow:0 1px 3px #164b9112;font-size:15.5px;line-height:1.65}
+.answer-body {font-size:15.5px;line-height:1.72;color:var(--ink)}
+.answer-body em {font-style:italic;color:#2D4059}
+.answer-quote {margin:6px 0 12px;padding:10px 14px;border-left:3px solid var(--primary);background:#EEF4FC;border-radius:0 10px 10px 0;color:#243B55;font-size:14.5px;line-height:1.6}
+.media-gallery {margin-top:14px;border-top:1px solid #E6ECF5;padding-top:14px}
+.media-gallery-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:13px;font-weight:650;color:var(--primary)}
+.media-single {margin:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;max-width:560px}
+.media-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.media-carousel {position:relative}
+.media-track {display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:thin}
+.media-carousel .media-card {flex:0 0 min(290px,78vw);scroll-snap-align:start}
+.media-carousel-nav {display:flex;align-items:center;gap:6px}
+.media-nav-btn {min-width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--primary);font-size:18px;line-height:1;display:grid;place-items:center}
+.media-nav-btn:hover {background:var(--pale)}
+.media-card {margin:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.media-thumb-btn {display:block;width:100%;padding:0;background:#EDF2F9;position:relative;overflow:hidden;aspect-ratio:16/10;cursor:zoom-in}
+.media-single .media-thumb-btn {aspect-ratio:16/10}
+.media-thumb-btn img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.media-thumb-btn:hover img {transform:scale(1.03)}
+.media-caption-box {padding:9px 11px 11px;display:flex;flex-direction:column;gap:4px;flex:1;justify-content:space-between}
+.media-caption {margin:0;font-size:13px;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.media-source-link {font-size:12px;color:var(--primary);text-decoration:underline;text-underline-offset:2px;width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.media-lightbox {position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px}
+.lightbox-backdrop {position:fixed;inset:0;background:#0f172acc;border:0;width:100%;height:100%;cursor:pointer}
+.lightbox-dialog {position:relative;z-index:1;background:#fff;border-radius:16px;max-width:min(920px,94vw);max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px #0f172a55}
+.lightbox-bar {display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);background:#F8FAFD}
+.lightbox-count {font-size:13px;font-weight:600;color:var(--muted)}
+.lightbox-close {min-width:36px;min-height:36px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--ink);font-size:16px;display:grid;place-items:center}
+.lightbox-close:hover {background:var(--pale)}
+.lightbox-stage {position:relative;background:#0B1324;display:flex;align-items:center;justify-content:center;min-height:220px;max-height:66dvh;overflow:hidden}
+.lightbox-stage img {max-width:100%;max-height:66dvh;object-fit:contain;display:block}
+.lightbox-nav {position:absolute;top:50%;transform:translateY(-50%);width:40px;height:44px;border-radius:10px;background:#ffffffd9;color:var(--ink);font-size:24px;display:grid;place-items:center;box-shadow:0 2px 10px #00000033}
+.lightbox-nav:hover {background:#fff}
+.lightbox-prev {left:10px}
+.lightbox-next {right:10px}
+.lightbox-meta {padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff}
+.lightbox-caption {margin:0;font-size:14px;line-height:1.5;color:var(--ink);flex:1 1 280px}
+.lightbox-source {font-size:13px;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px) {
+  .media-grid {grid-template-columns:1fr}
+  .lightbox-dialog {max-width:96vw;border-radius:12px}
+  .lightbox-nav {width:34px;height:38px;font-size:20px}
 }
