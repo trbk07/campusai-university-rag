@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://uet-admissions.vercel.app">
+    <img src="docs/assets/campusai-sparkle-logo.gif" alt="CampusAI — VNU-UET Admissions Logo" width="360" />
+  </a>
+</p>
+
 # CampusAI — VNU-UET Undergraduate Admissions Assistant
 
 [![CI](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml)
