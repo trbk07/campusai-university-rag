@@ -83,7 +83,7 @@ T1: Bảo toàn hợp đồng v3.0 + Khóa Ledger + Owner chốt 1 Deployment Pr
 | **Frontend Static UI** | **Vercel Hobby** (portfolio phi thương mại, build từ `src/campusai/ui` ra `dist/`) | **Cloudflare Pages** (free static hosting, HTTPS tự động) | Không dùng serverless function; không lộ API key ở trình duyệt; tắt CDN cache cho `/api/*` |
 | **Backend API + Index** | **Track B (`uet-lite-bm25`)** trên Free Container PaaS `512 MB` RAM (kiểm chứng điều kiện miễn phí hiện hành tại `H1`: **Render Free Web Service** hoặc **Koyeb Free** hoặc host miễn phí hợp lệ tương đương) | **Track A (`hybrid-bge-m3`)** CHỈ kích hoạt nếu owner có sẵn VM Linux miễn phí $\ge 4\text{ GB}$ RAM đã cấp (ví dụ **OCI Always Free A1** ARM 2 OCPU/12 GB RAM) | **Không suy đoán cold start hay vCPU:** Render Free có thể mất $\approx 60\text{ s}$ khi wake up từ sleep (sau 15 phút nhàn rỗi); Koyeb Free chỉ có `0.1 vCPU` (thấp hơn `1 vCPU` local). Bắt buộc đo độ trễ thực tế tại `H3`; UI gọi `GET /health` hiển thị trạng thái làm ấm trung thực theo số đo thật, **không** auto-retry `POST /api/query` |
 | **Durable Quota & Circuit Store (`P0.1`)** | **External Free HTTP/REST KV Store** (ví dụ **Upstash Redis Free** hoặc kho KV serverless miễn phí không cần thẻ tín dụng đã xác minh tại `H1-H2`) | **SQLite trên local disk** CHỈ hợp lệ nếu chạy trên VM có persistent disk thật (Track A) hoặc chạy local/tests | Render Free xóa filesystem khi restart/redeploy/spin-down; Koyeb Free không có persistent volume miễn phí -> **không được bỏ durable quota để vừa host**. External KV store **chỉ lưu đúng 2 khóa kỹ thuật** (`daily_quota_counter`, `circuit_breaker_state`) — **0 tài khoản user, 0 lịch sử chat, 0 PII** |
-| **LLM Inference** | **Free Tier Model hiện có** (`15 RPM`, `250k TPM`, `500 RPD`) | Không có paid fallback | Public daily cap cấu hình thấp hơn quota thật (mặc định `300` calls/ngày), rate limit $\le 5\text{ req/phút/client}$, trả `429/503` kèm `Retry-After` chuẩn |
+| **LLM Inference** | **Free Tier Model hiện có** (`15 RPM`, `250k TPM`, `500 RPD`) | Không có paid fallback | Public daily cap cấu hình thấp hơn quota thật (mặc định `300` calls/ngày); luồng gọi AI mặc định `12` (tối đa `15`) `req/phút/client` và `15/phút` toàn cục; luồng `0`-LLM fast path tách riêng `60 req/phút/client`, trả `429/503` kèm `Retry-After` chuẩn |
 
 ### 1.2. Hợp đồng kỹ thuật & Khóa phạm vi cho Track B (`uet-lite-bm25`)
 
@@ -358,3 +358,37 @@ Public Security / CI / Container Checks: Live unauthenticated audit 9/9 PASS (20
 Free-Tier Quotas & Limitations: Strictly $0 (0 credit cards/billing): Gemini conservative 300 RPD/15 RPM cap, Render Free 512MB/0.15CPU spin-down after 15m idle, Upstash Free 500K cmd/mo (projected ~14.78%), Vercel Hobby 100GB BW; known Turn 3 SAT 2026 threshold 502 edge block; local MP4s (6 Readiness R + 5 held-out40 + 5 post_t7_independent + 3 post_t7_final + 2 public_smoke) retained pending explicit owner review
 Rollback Reference: Tag uet-post-t7-final (17f1361d / code 9b18296b) · Tag uet-pre-heldout (db720fb0) · Readiness R 06981e2a
 ```
+
+---
+
+## 5. Nâng cấp Sau Phát hành (`P1–P4`) — Tối ưu Hội thoại, Hiệu năng, Thông lượng & UI (01/12/2026)
+
+> **Lưu ý kiểm định:** Toàn bộ các hạng mục `P1–P4` bên dưới được triển khai và kiểm chứng sau mốc đóng băng `v1.0.0` (`T8`). Các kết quả lịch sử ở `held-out40` (`T7`), `post_t7_final` (`17f1361d`) và `Final Public Release Receipt` phía trên vẫn được giữ nguyên bất biến để đối chiếu.
+
+#### `P1` — Hiểu Ngôn ngữ Tự nhiên, Định danh Cấu hình Đơn & Tra cứu Trực tiếp (`8ec06079`, `cff6b6f9`, `11b77184`)
+* **File thao tác:** `configs/uet_bot_identity.json`, `src/campusai/deployment/config/bot_identity.py`, `src/campusai/rag/uet_intent.py`, `src/campusai/rag/uet_direct.py`, `src/campusai/rag/uet_answer.py`
+* **Checklist thực thi:**
+  - [x] **P1.1:** Router ngữ nghĩa TF-IDF + char 3/4-gram (`SemanticIntentRouter`) hỗ trợ tiếng Việt có/không dấu, viết tắt, lỗi gõ nhẹ, câu tiếng Anh, lời chào/cảm ơn/tạm biệt/`acknowledgment`/`vague_chat`, hỏi khả năng hỗ trợ và ngoài phạm vi.
+  - [x] **P1.2:** Đọc thông tin tác giả (`Trương Bảo Kiên`, MSV `25020207`, lớp `K70I-IT4`, khoa FIT, VNU-UET) và thông báo dự án sinh viên độc lập (`affiliation`) từ đúng một nguồn cấu hình `configs/uet_bot_identity.json`, tách biệt hoàn toàn với đầu mối Phòng Đào tạo UET.
+  - [x] **P1.3:** Tra cứu trực tiếp từ bản ghi xác minh (`try_direct_verified_answer`, `0` lượt gọi model AI) cho điểm chuẩn, học phí, ngưỡng đầu vào, danh mục ngành/chỉ tiêu, thông tin liên hệ, lịch thi HSA 2027 dự kiến và khung tham khảo không cam kết đỗ/trượt.
+
+#### `P2` — Hội thoại Nhiều lượt, So sánh, Đính chính & Tách Câu Nhiều ý (`11b77184`)
+* **File thao tác:** `src/campusai/retrieval/uet.py`, `src/campusai/rag/uet_evidence.py`, `src/campusai/rag/uet_direct.py`, `src/campusai/rag/uet_answer.py`, `tests/test_uet_optimization.py`
+* **Checklist thực thi:**
+  - [x] **P2.1:** Hỗ trợ so sánh nhiều năm (`2026 và 2025`, `2027 và 2026`) và nhiều ngành (`CNTT và Khoa học máy tính`) bằng số học `Decimal` chính xác từ bản ghi gốc, ưu tiên năm nêu trong câu hỏi hơn bộ chọn `#year`, xử lý khuyết năm `2027` trung thực và vẫn giữ hợp đồng `clarification` khi thiếu ngành.
+  - [x] **P2.2:** Đính chính giữa phiên (`lộn, ý em là Khoa học máy tính, vẫn hai năm đó`) và tiếp nối làm rõ 1–2 từ (`CNTT`) ngay cả sau lượt thiếu một phần (ví dụ cặp điểm chuẩn + học phí).
+  - [x] **P2.3:** Tách câu nhiều ý & đa nguồn (`_split_mixed_clauses`, truy xuất từng chủ đề/năm độc lập và tổng hợp trực tiếp): xử lý trọn vẹn `tác giả + hotline`, `ngoài phạm vi (thời tiết) + hạn nộp minh chứng`, `HSA 2027 dự kiến + điểm chuẩn 2026 chính thức`, `minh chứng trực tuyến Studenthub + cổng ĐKXT + hotline`, và `4 phương thức + IELTS 6.5 + giới hạn công bố HSA 105`.
+
+#### `P3` — Tối ưu Thông lượng, Cache Phiên bản Nguồn & Bền vững Trạng thái Lỗi (`8ec06079`, `11b77184`)
+* **File thao tác:** `src/campusai/uet_web.py`, `src/campusai/deployment/uet_admission.py`, `src/campusai/deployment/uet_ingress.py`, `scripts/operations/uet_public.py`, `scripts/operations/serve_uet_public.py`, `src/campusai/ui/scripts/admissions.js`, `tests/test_uet_public_admission.py`
+* **Checklist thực thi:**
+  - [x] **P3.1:** Cache trả lời SHA-256 theo hash phiên bản chỉ mục (`_VersionedAnswerCache`) và fallback an toàn bằng trích đoạn đã kiểm chứng khi model quá tải/chạm hạn mức (`build_provider_fallback`).
+  - [x] **P3.2:** Tách luồng zero-LLM fast path (`try_zero_cost_query` + `_FastPathRateLimiter` `60 req/phút/client`) không trừ ngân sách AI `300/ngày` và Upstash KV; nâng trần AI `DurableQueryAdmission` lên `12` mặc định (`15` tối đa) `req/phút/client` và `15 req/phút` toàn cục khớp Gemini Free Tier (`15 RPM`). Xác minh thực tế Chrome `22` lượt liên tiếp trong ~10s qua `public_uet_ingress` đạt `0` lỗi `429`/`502`, chỉ tiêu thụ `2` lượt Gemini.
+  - [x] **P3.3:** Giữ câu hỏi & ngữ cảnh khi lỗi, nút `Thử lại` tại chỗ không nhân đôi tin nhắn, chặn gửi trùng/`Dừng chờ`/`Cuộc trò chuyện mới` loại bỏ phản hồi muộn, và bền vững đếm ngược `retryReadyAt` trong `sessionStorage` khi reload trang giữa chừng.
+
+#### `P4` — Giao diện Thu gọn Nguồn tham khảo & Trình bày Dễ đọc (`c6db6f94`)
+* **File thao tác:** `src/campusai/ui/scripts/admissions.js`, `src/campusai/ui/styles/admissions.css`, `src/campusai/ui/pages/admissions.html`, `src/campusai/rag/uet_direct.py`, `src/campusai/rag/uet_intent.py`
+* **Checklist thực thi:**
+  - [x] **P4.1:** Bọc danh sách trích dẫn trong `<details class="sources-drawer">` đóng mặc định (`› Nguồn tham khảo (N)`), bấm để xổ/thu hoặc bấm chip `[1]`/`[2]` trong câu trả lời để tự mở và cuộn tới thẻ nguồn; giữ nguyên `Xem đoạn trích` và sao chép đủ link trang PDF.
+  - [x] **P4.2:** Trình bày câu trả lời trong thẻ sáng với DOM thuần an toàn XSS (`renderFormattedAnswer`: chữ đậm, danh sách `<ul>/<li>`, liên kết UET an toàn, chip trích dẫn) và định dạng rõ danh mục minh chứng `TT: 1..4` / liên hệ Phòng Đào tạo.
+  - [x] **P4.3 — Kiểm chứng Production Live (`c6db6f94`):** `80` UET focused tests & `check_uet_ui.py` **`47/47 PASS`** tại `c6db6f94` (full offline test suite **`3,747 passed, 1 skipped`** & `replay_uet_g3` **`PASS`** tại `11b77184`), `secret_scan` & `git diff --check` sạch; kiểm tra trực tiếp desktop & mobile (`390x844`) trên `https://uet-admissions.vercel.app/` đạt `HTTP 200`, `0` lỗi console JS, video & ảnh chụp lưu local ngoài Git.
