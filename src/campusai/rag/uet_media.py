@@ -61,13 +61,21 @@ _CATEGORY_CUES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("clubs_events", re.compile(r"\b(?:clb|cau\s+lac\s+bo|robotics|chao\s+tan|doi\s+song\s+sinh\s+vien|hoat\s+dong|clubs?|student\s+life)\b")),
     ("career_events", re.compile(r"\b(?:job\s+fair|ngay\s+hoi\s+viec\s+lam|thuc\s+tap|doanh\s+nghiep|career)\b")),
     ("labs_research", re.compile(r"\b(?:lab|phong\s+thi\s+nghiem|nghien\s+cuu|cvpr|da\s+robot|nasa|ban\s+dan|research)\b")),
-    ("faculty_fit", re.compile(r"\b(?:khoa\s+cntt|cong\s+nghe\s+thong\s+tin|fit|khoa\s+hoc\s+may\s+tinh|khoa\s+hoc\s+du\s+lieu|cn1|cn8|cn20)\b")),
-    ("faculty_fet", re.compile(r"\b(?:khoa\s+dien\s+tu|dien\s+tu\s+vien\s+thong|fet|dtvt|vi\s+mach|ban\s+dan|cn2|cn9)\b")),
-    ("faculty_fema", re.compile(r"\b(?:co\s+hoc\s+ky\s+thuat|tu\s+dong\s+hoa|fema|co\s+dien\s+tu|robot|cn4|cn6|cn11|cn17)\b")),
-    ("faculty_fepn", re.compile(r"\b(?:vat\s+ly\s+ky\s+thuat|cong\s+nghe\s+nano|fepn|cn3)\b")),
-    ("faculty_sae", re.compile(r"\b(?:hang\s+khong\s+vu\s+tru|sae|cn7)\b")),
+    ("faculty_fit", re.compile(r"\b(?:khoa\s+cntt|cong\s+nghe\s+thong\s+tin|fit|khoa\s+hoc\s+may\s+tinh|khoa\s+hoc\s+du\s+lieu|tri\s+tue\s+nhan\s+tao|he\s+thong\s+thong\s+tin|mang\s+may\s+tinh|cn1|cn8|cn12|cn14|cn15|cn20)\b")),
+    ("faculty_fet", re.compile(r"\b(?:khoa\s+dien\s+tu|dien\s+tu\s+vien\s+thong|fet|dtvt|vi\s+mach|ban\s+dan|ky\s+thuat\s+may\s+tinh|cn2|cn9)\b")),
+    ("faculty_fema", re.compile(r"\b(?:co\s+hoc\s+ky\s+thuat|tu\s+dong\s+hoa|fema|co\s+dien\s+tu|co\s+ky\s+thuat|robot|cn4|cn6|cn11|cn17)\b")),
+    ("faculty_fepn", re.compile(r"\b(?:vat\s+ly\s+ky\s+thuat|cong\s+nghe\s+nano|fepn|ky\s+thuat\s+vat\s+lieu|cn3|cn19)\b")),
+    ("faculty_sae", re.compile(r"\b(?:hang\s+khong\s+vu\s+tru|ky\s+thuat\s+khong\s+gian|sae|cn7)\b")),
     ("faculty_biotech", re.compile(r"\b(?:cong\s+nghe\s+sinh\s+hoc|cn21)\b")),
 )
+_MAJOR_EXPLORE_CUES_RE = re.compile(
+    r"\b(?:hoc\s+(?:ve\s+(?:cai\s+)?)?gi|hoc\s+the\s+nao|moi\s+truong|co\s+hoi\s+viec\s+lam|ra\s+truong|co\s+vui\s+khong|"
+    r"dac\s+biet|co\s+gi\s+hay|trong\s+the\s+nao|nhu\s+the\s+nao|xin\s+viec)\b"
+)
+_PROGRAMME_VISUAL_FALLBACK: dict[str, tuple[str, ...]] = {
+    "faculty_fema": ("labs_research", "clubs_events"),
+    "faculty_fepn": ("faculty_fet", "labs_research"),
+}
 
 
 def _fold(text: str) -> str:
@@ -140,9 +148,9 @@ def needs_visual_media(
         return False
     explicit_visual = bool(_EXPLICIT_VISUAL_RE.search(folded_q))
     explore = bool(_CAMPUS_LIFE_EXPLORE_RE.search(folded_q))
-    if explicit_visual:
+    if explicit_visual or explore:
         return True
-    if explore:
+    if _MAJOR_EXPLORE_CUES_RE.search(folded_q) and any(pat.search(folded_q) for _, pat in _CATEGORY_CUES):
         return True
     if _DRY_METRIC_ONLY_RE.search(folded_q):
         return False
@@ -189,11 +197,20 @@ def _is_broad_school_request(folded_eff: str, boosted: set[str]) -> bool:
     )
 
 
+def _expand_visual_categories(cats: set[str]) -> set[str]:
+    expanded = set(cats)
+    for cat in list(cats):
+        if cat in _PROGRAMME_VISUAL_FALLBACK:
+            expanded.update(_PROGRAMME_VISUAL_FALLBACK[cat])
+    return expanded
+
+
 def retrieve_uet_media(
     question: str,
     *,
     history: list | None = None,
     answer_text: str = "",
+    requested_categories: list[str] | tuple[str, ...] | None = None,
     limit: int = 5,
 ) -> list[dict]:
     """Retrieve verified, deduplicated UET images matched semantically to query + history."""
@@ -206,14 +223,19 @@ def retrieve_uet_media(
     effective_text = _combined_context_text(question, history) if use_context else question
     folded_eff = _fold(f"{effective_text} {answer_text[:280]}")
     q_tokens = {tok for tok in folded_eff.split() if len(tok) >= 2}
-    boosted = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_eff)}
+    detected_cats = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_eff)}
+    explicit_cats = {str(c) for c in (requested_categories or ()) if c}
+    boosted = _expand_visual_categories(explicit_cats or detected_cats)
 
     scored: list[tuple[float, dict]] = []
     for item in catalog:
         if boosted and item.get("category") not in boosted:
             continue
         score = _score_entry(item, folded_eff, q_tokens, boosted)
-        if score >= (4.0 if boosted else 2.2):
+        if explicit_cats and item.get("category") in boosted:
+            score += 3.0
+        min_score = 3.0 if explicit_cats else (4.0 if boosted else 2.2)
+        if score >= min_score:
             scored.append((score, item))
 
     broad_showcase = _is_broad_school_request(folded_eff, boosted) and len(scored) < limit
@@ -231,7 +253,7 @@ def retrieve_uet_media(
     selected: list[dict] = []
     seen_stems: set[str] = set()
     per_source: dict[str, int] = {}
-    max_per_src = 1 if broad_showcase else 2
+    max_per_src = 1 if (broad_showcase or len(boosted) >= 2) else 2
     for _, item in scored:
         img_url = item["image_url"]
         stem = re.sub(r"(?:-\d+x\d+|-scaled)(?=\.[a-z0-9]+$)", "", img_url, flags=re.I)
@@ -256,7 +278,13 @@ def retrieve_uet_media(
     return selected
 
 
-def search_campus_overview(question: str, *, history: list | None = None, limit: int = 4) -> list[dict]:
+def search_campus_overview(
+    question: str,
+    *,
+    history: list | None = None,
+    requested_categories: list[str] | tuple[str, ...] | None = None,
+    limit: int = 4,
+) -> list[dict]:
     """Return verified official VNU-UET overview articles for campus/club/lab/faculty exploration."""
     items = load_campus_overview()
     if not items or limit <= 0:
@@ -264,7 +292,8 @@ def search_campus_overview(question: str, *, history: list | None = None, limit:
     eff = _combined_context_text(question, history)
     folded_eff = _fold(eff)
     q_tokens = {tok for tok in folded_eff.split() if len(tok) >= 2}
-    boosted = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_eff)}
+    detected_cats = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_eff)}
+    boosted = _expand_visual_categories({str(c) for c in (requested_categories or ()) if c} or detected_cats)
     scored = []
     for item in items:
         score = _score_entry(item, folded_eff, q_tokens, boosted)

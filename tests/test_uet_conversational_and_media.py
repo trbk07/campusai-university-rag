@@ -70,10 +70,11 @@ def _post_query(app, question: str, *, year: int | None = None, history: list | 
 
 
 class _StubConversationLLM:
-    def __init__(self) -> None:
+    def __init__(self, *, malformed_nlu: bool = False) -> None:
         self.complete_calls = 0
         self.json_calls = 0
         self.prompts: list[str] = []
+        self.malformed_nlu = malformed_nlu
 
     def complete(self, prompt: str, **kwargs):
         self.complete_calls += 1
@@ -85,14 +86,81 @@ class _StubConversationLLM:
             assert "has_attached_photos" in data
             assert "NEVER apologize or claim you cannot send/show images" in sys_p
             return LLMResponse(
-                "UET sở hữu khuôn viên hiện đại tại Xuân Thủy và Hòa Lạc với nhiều hoạt động CLB sôi nổi [1].",
+                "UET sở hữu khuôn viên hiện đại tại Xuân Thủy và Hòa Lạc với nhiều hoạt động CLB và phòng thí nghiệm sôi nổi [1].",
                 {},
                 12.0,
             )
         return LLMResponse("Haha nghe hợp lý ghê! Có chuyện gì thú vị cứ kể tiếp nha.", {}, 10.0)
 
-    def generate_json(self, prompt: str, *, schema=None):
+    def generate_json(self, prompt: str, *, schema=None, **kwargs):
         self.json_calls += 1
+        self.prompts.append(prompt)
+        props = (schema or {}).get("properties", {}) if isinstance(schema, dict) else {}
+        if "intent_mode" in props:
+            if self.malformed_nlu:
+                return {"unexpected": "shape"}
+            msg_payload = json.loads(prompt.split("\n", 1)[-1].rsplit("\n", 1)[-1]) if "current_message" in prompt else {}
+            cur = str(msg_payload.get("current_message") or prompt).casefold()
+            if "đùa" in cur or "thông minh" in cur:
+                return {
+                    "intent_mode": "banter",
+                    "tone": "playful",
+                    "language": "vi",
+                    "conversational_reply": "Haha cảm ơn nha, đùa mà cũng dễ thương ghê!",
+                    "admissions_query": "",
+                    "explore_query": "",
+                    "visual_categories": [],
+                    "resolved_programmes": [],
+                    "resolved_years": [],
+                }
+            if "hòa lạc" in cur or "ảnh của trường" in cur:
+                return {
+                    "intent_mode": "explore",
+                    "tone": "casual",
+                    "language": "vi",
+                    "conversational_reply": "",
+                    "admissions_query": "",
+                    "explore_query": msg_payload.get("current_message", cur),
+                    "visual_categories": ["campus_hoalac", "campus_xuanthuy", "clubs_events"],
+                    "resolved_programmes": [],
+                    "resolved_years": [],
+                }
+            if "cn17" in cur or "robot" in cur:
+                return {
+                    "intent_mode": "explore",
+                    "tone": "casual",
+                    "language": "vi",
+                    "conversational_reply": "Nghe tới lắp ráp robot là thấy vibe kỹ thuật xịn rồi đó.",
+                    "admissions_query": "",
+                    "explore_query": "Giới thiệu ngành Công nghệ kỹ thuật robot CN17, khoa FEMA, phòng thí nghiệm và CLB liên quan tại UET",
+                    "visual_categories": ["faculty_fema", "labs_research", "clubs_events"],
+                    "resolved_programmes": ["CN17"],
+                    "resolved_years": [],
+                }
+            if ("dốt toán" in cur or "sợ toán" in cur) and "cn8" in cur:
+                return {
+                    "intent_mode": "mixed",
+                    "tone": "playful",
+                    "language": "vi",
+                    "conversational_reply": "Haha cứ bình tĩnh nha, sợ toán vẫn tìm hiểu trước cho chắc cũng hợp lý mà! [E1] https://fake.invalid",
+                    "admissions_query": "Điểm chuẩn ngành Khoa học máy tính (CN8) năm 2026 là bao nhiêu?",
+                    "explore_query": "Ngành Khoa học máy tính CN8 thuộc khoa nào và học môi trường ra sao tại UET?",
+                    "visual_categories": ["faculty_fit", "labs_research"],
+                    "resolved_programmes": ["CN8"],
+                    "resolved_years": [2026],
+                }
+            if "ktx" in cur or "ký túc" in cur:
+                return {
+                    "intent_mode": "outside_factual",
+                    "tone": "neutral",
+                    "language": "vi",
+                    "conversational_reply": "Dữ liệu hiện tại chỉ bao gồm tuyển sinh đại học chính quy VNU-UET và tổng quan khuôn viên, chưa có bảng giá phòng KTX chi tiết từng tháng.",
+                    "admissions_query": "",
+                    "explore_query": "",
+                    "visual_categories": ["dormitory"],
+                    "resolved_programmes": [],
+                    "resolved_years": [],
+                }
         return {"status": "clarify", "answer_vi": "Bạn muốn hỏi thêm chi tiết nào?", "cited_evidence_ids": [], "missing_scope_note": ""}
 
 
@@ -202,15 +270,16 @@ def test_conversational_and_campus_explore_end_to_end(active_bm25):
     stub = _StubConversationLLM()
     app = make_uet_wsgi_app(bm25, None, stub, manifest=manifest)
 
-    # Banter uses conversational LLM and returns rich natural reply + passes history
+    # Banter uses single semantic NLU call + returns rich natural reply + caches hits
     r_joke = _post_query(app, "haha bot thông minh ghê, đùa tí thôi", year=2026)
     assert r_joke["status"] == "answered"
     assert r_joke["policy_reason"] == "banter"
-    assert stub.complete_calls == 1
+    assert stub.json_calls == 1
+    assert stub.complete_calls == 0
     # Cached hit skips redundant LLM call
     r_joke2 = _post_query(app, "haha bot thông minh ghê, đùa tí thôi", year=2026)
     assert r_joke2.get("cache_hit") is True
-    assert stub.complete_calls == 1
+    assert stub.json_calls == 1
 
     # Campus exploration synthesizes official overview + cites official URL + attaches verified media
     r_campus = _post_query(app, "Khuôn viên UET Hòa Lạc và các CLB sinh viên có gì vui? Cho xem ảnh nhé", year=2026)
@@ -221,8 +290,25 @@ def test_conversational_and_campus_explore_end_to_end(active_bm25):
     assert all(c["url"].startswith("https://") for c in r_campus["citations"])
     assert len(r_campus.get("media", [])) >= 1
     assert all(is_verified_media_url(m["image_url"]) for m in r_campus["media"])
-    assert stub.complete_calls == 2
+    assert stub.complete_calls == 1
 
+    # Proactive major exploration attaches verified FEMA/lab/club images WITHOUT user asking for photos
+    r_cn17 = _post_query(app, "Ngành robot CN17 học gì và có lab hay CLB gì thú vị không nhỉ?", year=2026)
+    assert r_cn17["status"] == "answered"
+    assert r_cn17["policy_reason"] == "campus_explore"
+    assert len(r_cn17.get("media", [])) >= 2
+    assert all(is_verified_media_url(m["image_url"]) for m in r_cn17["media"])
+    assert "vibe kỹ thuật" in r_cn17["answer"]
+
+    # Mixed joke + factual admissions + faculty exploration merges cleanly with globally numbered [1] [2] citations
+    r_mixed = _post_query(app, "Haha tui hơi sợ toán, cơ mà CN8 năm 2026 lấy mấy điểm với học ở khoa nào?", year=2026)
+    assert r_mixed["status"] == "answered"
+    assert "[E1]" not in r_mixed["answer"]
+    assert "https://fake.invalid" not in r_mixed["answer"]
+    assert "28" in r_mixed["answer"] or "Điểm" in r_mixed["answer"] or "CN8" in r_mixed["answer"]
+    assert "[1]" in r_mixed["answer"]
+    assert len(r_mixed["citations"]) >= 1
+    assert len(r_mixed.get("media", [])) >= 2
 
     # Broad informal image/campus asks always return diverse real photos + official overview
     for broad_q in ("thế h cho t xem ảnh của trường t được k", "khuôn viên hòa lạc"):
@@ -232,10 +318,25 @@ def test_conversational_and_campus_explore_end_to_end(active_bm25):
         assert len(rb["citations"]) >= 1, broad_q
         assert len(rb.get("media", [])) >= 3, broad_q
 
+    # Malformed NLU JSON falls back cleanly without crashing
+    bad_stub = _StubConversationLLM(malformed_nlu=True)
+    r_fb = answer_uet("haha bot thông minh ghê, đùa tí thôi", bm25, None, bad_stub, selected_year=2026)
+    assert r_fb["status"] == "answered"
+    assert bad_stub.complete_calls == 1
+
+    # Verify casual banter mentioning "bot" is NOT misclassified as author inquiry,
+    # while "học về cái gì" on UET majors enables proactive visual media.
+    casual_sem = classify_semantic_intent("tối nay cày xong đề Hóa mệt rã rời luôn á, kể câu gì thư giãn tí đi bot")
+    assert casual_sem.get("intent") != "author"
+    author_sem = classify_semantic_intent("sao bạn rành UET dữ vậy, do ai tạo ra thế?")
+    assert author_sem.get("intent") == "author"
+    assert needs_visual_media("ở UET còn ngành Công nghệ hàng không vũ trụ CN7 nữa hả, ngành đó học về cái gì vậy?")
+
     # Verify packaged fallback inside campusai.rag.data works cleanly when repo configs dir is unavailable
     from campusai.rag import uet_media
     assert (Path(uet_media.__file__).resolve().with_name("data") / "uet_media_catalog.json").exists()
     assert (Path(uet_media.__file__).resolve().with_name("data") / "uet_campus_overview.json").exists()
+    assert uet_media.retrieve_uet_media("Ảnh KTX UET?", requested_categories=["dormitory"]) == []
 
 
 def test_frontend_and_csp_support_verified_media_and_lightbox():

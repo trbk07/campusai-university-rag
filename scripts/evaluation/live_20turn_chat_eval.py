@@ -47,6 +47,31 @@ CONVERSATION_TURNS = [
     {"id": "T22", "kind": "warm_goodbye", "q": "oke quá chi tiết luôn, cảm ơn bro nhiều nha, tối ngủ ngon! 👋", "expect_media": False},
 ]
 
+UNSEEN_SEMANTIC_TURNS = [
+    {"id": "U01", "kind": "teasing_sarcasm", "q": "ủa nghe đồn bot tuyển sinh này hay bị đứng hình lắm hả, test thử coi khôn tới đâu nha 😜", "expect_media": False},
+    {"id": "U02", "kind": "self_deprecating_explore", "q": "nói thiệt chứ mình hơi gà mờ công nghệ, vô UET học CN14 Hệ thống thông tin có bị ngộp ngay kỳ 1 k?", "expect_media": True},
+    {"id": "U03", "kind": "mixed_joke_adm", "q": "Haha hôm qua mới mơ thi rớt xong tỉnh dậy hoảng luôn 😭 mà tiện cho hỏi CN12 Trí tuệ nhân tạo năm 2026 lấy mấy điểm với học phí sao z?", "expect_media": False, "expect_substrings": ["2026"]},
+    {"id": "U04", "kind": "complaint_correction", "q": "ủa khoan, ý mình là ngành Mạng máy tính và truyền thông dữ liệu CN15 cơ, nãy gõ nhầm á, cho xin điểm chuẩn 2026 của CN15 đi!", "expect_media": False, "expect_substrings": ["CN15"]},
+    {"id": "U05", "kind": "followup_quota", "q": "còn chỉ tiêu năm đó của ngành này là bao nhiêu?", "expect_media": False},
+    {"id": "U06", "kind": "unaccented_proactive_media", "q": "nghe bao nganh CN17 robot lap rap hay lam ma ra truong xin viec co kho k bro, thay may phong lab UET xin xo lam", "expect_media": True, "test_lightbox": True},
+    {"id": "U07", "kind": "english_clubs_proactive", "q": "Wait seriously, what student tech clubs or robotics competitions can freshmen join at VNU-UET?", "expect_media": True},
+    {"id": "U08", "kind": "pure_casual_fatigue", "q": "tối nay cày xong đề Hóa mệt rã rời luôn á, kể câu gì thư giãn tí đi bot", "expect_media": False},
+    {"id": "U09", "kind": "anxiety_25_points", "q": "lỡ điểm thi thử mới được tầm 25 điểm thì còn cửa nào ngắm mấy ngành kỹ thuật của UET năm 2026 hông bạn?", "expect_media": False},
+    {"id": "U10", "kind": "hoalac_explore", "q": "cơ sở Hòa Lạc đi học có xa lắm k, trên đó sinh viên học hành sinh hoạt sao?", "expect_media": True},
+    {"id": "U11", "kind": "praise_playful", "q": "xịn thật sự, nói chuyện với bạn còn cuốn hơn mấy app chat kia nữa đó 😂", "expect_media": False},
+    {"id": "U12", "kind": "ktx_price_boundary", "q": "à thế thuê phòng KTX Mỹ Đình hết chính xác bao nhiêu nghìn một tháng?", "expect_media": False},
+    {"id": "U13", "kind": "ielts_hsa_rules", "q": "có chứng chỉ IELTS 6.0 với điểm HSA thì UET tính xét tuyển năm 2026 như nào vậy?", "expect_media": False},
+    {"id": "U14", "kind": "enrolment_portal", "q": "lúc trúng tuyển nhập học cần chuẩn bị giấy tờ gì và xem thông báo ở trang nào cho chuẩn?", "expect_media": False},
+    {"id": "U15", "kind": "aerospace_proactive", "q": "ở UET còn ngành Công nghệ hàng không vũ trụ CN7 nữa hả, ngành đó học về cái gì vậy?", "expect_media": True},
+    {"id": "U16", "kind": "semiconductor_proactive", "q": "mình khá thích mảng chip bán dẫn thì UET đào tạo hướng nào và có lab nghiên cứu gì nổi bật?", "expect_media": True},
+    {"id": "U17", "kind": "jobfair_proactive", "q": "sinh viên năm 3 năm 4 ở trường có hay đi thực tập doanh nghiệp hay ngày hội việc làm gì k?", "expect_media": True},
+    {"id": "U18", "kind": "outside_hust_boundary", "q": "tiện so luôn giúp mình điểm chuẩn Khoa học máy tính của Bách khoa Hà Nội 2026 với nha", "expect_media": False},
+    {"id": "U19", "kind": "author_check", "q": "sao bạn rành UET dữ vậy, do ai tạo ra thế?", "expect_media": False, "expect_substrings": ["Trương Bảo Kiên"]},
+    {"id": "U20", "kind": "memory_recall_cn15", "q": "à quay lại chỗ CN15 mình hỏi đầu buổi ấy, học phí 2026-2027 của ngành đó là bao nhiêu nhỉ?", "expect_media": False},
+    {"id": "U21", "kind": "scholarship_info", "q": "vào trường rồi nếu đạt thành tích tốt có cơ hội săn học bổng gì không bạn?", "expect_media": False},
+    {"id": "U22", "kind": "warm_wrapup", "q": "okela cảm ơn bồ nhiều lắm nha, tự tin hẳn lên rồi đó, hẹn gặp ở Xuân Thủy nha! 🚀", "expect_media": False},
+]
+
 
 def _make_live_gemini(output_dir: Path, api_key: str) -> GeminiClient:
     cfg = yaml.safe_load(FREE_LLM_CFG.read_text(encoding="utf-8"))["llm"]
@@ -66,18 +91,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--scenario", choices=("default", "unseen_v2"), default="unseen_v2")
     args = parser.parse_args()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("Run with scripts.operations.with_gemini_key so GEMINI_API_KEY is set")
 
+    turns = UNSEEN_SEMANTIC_TURNS if args.scenario == "unseen_v2" else CONVERSATION_TURNS
     # Enforce question_lock_registry non-overlap preflight
-    questions = [t["q"] for t in CONVERSATION_TURNS]
+    questions = [t["q"] for t in turns]
     lock_check = check_new_questions(ROOT, questions)
     assert lock_check["all_genuinely_unasked"] is True
 
     out_dir = args.output.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+    circuit_db = out_dir / "circuit.sqlite3"
+    if circuit_db.exists():
+        circuit_db.unlink()
 
     os.environ["CAMPUSAI_UET_GENERATION_MODE"] = "natural_grounded"
     bm25, manifest = load_lite_index(INDEX_DIR)
@@ -85,22 +115,20 @@ def main() -> None:
 
     call_log = []
     orig_complete = llm.complete
-    orig_gen_json = llm.generate_json
 
     def tracked_complete(prompt, **kwargs):
         t0 = time.perf_counter()
-        resp = orig_complete(prompt, **kwargs)
-        call_log.append({"kind": "complete", "ms": round((time.perf_counter() - t0) * 1000, 1)})
-        return resp
+        ok = False
+        try:
+            resp = orig_complete(prompt, **kwargs)
+            ok = True
+            return resp
+        finally:
+            call_log.append({"kind": "gemini_http", "ok": ok, "ms": round((time.perf_counter() - t0) * 1000, 1)})
 
-    def tracked_gen_json(prompt, *, schema=None, **kwargs):
-        t0 = time.perf_counter()
-        resp = orig_gen_json(prompt, schema=schema, **kwargs)
-        call_log.append({"kind": "generate_json", "ms": round((time.perf_counter() - t0) * 1000, 1)})
-        return resp
-
+    # Note: generate_json internally dispatches through self.complete, so wrapping
+    # only complete records the exact real Gemini HTTP call count without double-counting.
     llm.complete = tracked_complete
-    llm.generate_json = tracked_gen_json
 
     app = make_uet_wsgi_app(bm25, None, llm, manifest=manifest)
     http_trace = []
@@ -137,7 +165,7 @@ def main() -> None:
         browser.call("Page.navigate", {"url": base})
         browser.wait_for("document.querySelector('#year')?.options.length > 1", 10, "readiness")
 
-        for idx, turn in enumerate(CONVERSATION_TURNS, 1):
+        for idx, turn in enumerate(turns, 1):
             before_calls = len(call_log)
             before_turns = browser.evaluate("document.querySelectorAll('#conversation .answer').length")
             t0 = time.perf_counter()
@@ -184,13 +212,13 @@ def main() -> None:
                 lb_closed = browser.evaluate("document.querySelector('#media-lightbox').hidden && !document.querySelector('main').inert")
                 lightbox_ok = bool(lb_open and lb_closed)
 
-            if idx in (7, 9, 10, 20):
+            if idx in (2, 3, 6, 10, 15, 17):
                 browser.screenshot(f"live-turn-{turn['id']}-desktop.png")
 
             # Respect Gemini 15 RPM pace cleanly when real provider calls happened
             llm_calls_used = len(call_log) - before_calls
             if llm_calls_used > 0:
-                time.sleep(4.2)
+                time.sleep(5.2 * min(2, llm_calls_used))
 
             substrings_ok = all(s in dom_info["text"] for s in turn.get("expect_substrings", []))
             media_ok = (dom_info["mediaCount"] > 0 and dom_info["loadedMediaCount"] > 0) if turn["expect_media"] else True

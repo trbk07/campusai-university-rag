@@ -26,6 +26,11 @@ from campusai.rag.uet_media import (
     retrieve_uet_media,
     search_campus_overview,
 )
+from campusai.rag.uet_nlu import (
+    can_use_semantic_nlu,
+    should_skip_nlu_fast_path,
+    understand_turn_with_llm,
+)
 from campusai.request_timings import stage
 from campusai.retrieval.tokenizer_vi import normalized_tokens, tokenize
 from campusai.retrieval.uet import programme_codes
@@ -512,10 +517,31 @@ def _conversational_reply(question: str, *, history=None, llm=None, english: boo
     }
 
 
-def _campus_explore_reply(question: str, *, history=None, llm=None, english: bool = False) -> dict:
+def _campus_explore_reply(
+    question: str,
+    *,
+    history=None,
+    llm=None,
+    english: bool = False,
+    requested_categories=None,
+    force_visual: bool = False,
+    has_bridge: bool = False,
+) -> dict:
     """Answer questions about VNU-UET campus, clubs, labs, faculties, and dormitories from verified sources."""
-    overviews = search_campus_overview(question, history=history, limit=4)
-    media = retrieve_uet_media(question, history=history, limit=5) if needs_visual_media(question, history=history) else []
+    overviews = search_campus_overview(
+        question, history=history, requested_categories=requested_categories, limit=4
+    )
+    want_media = force_visual or bool(requested_categories) or needs_visual_media(question, history=history)
+    media = (
+        retrieve_uet_media(
+            question,
+            history=history,
+            requested_categories=requested_categories,
+            limit=5,
+        )
+        if want_media
+        else []
+    )
 
     # Build clickable official citation cards strictly from verified overview pages (never invented URLs)
     sources = list(overviews)
@@ -573,15 +599,16 @@ def _campus_explore_reply(question: str, *, history=None, llm=None, english: boo
             f"Answer naturally in {lang_hint} using ONLY the verified official UET source excerpts provided.\n"
             "Rules:\n"
             "- Write engaging, well-structured Markdown (short lead sentence, clean bullets or bold key highlights when listing multiple clubs/labs/faculties). Never overuse emoji or trailing boilerplate questions.\n"
-            "- Attach inline citation markers [1], [2], [3] matching the provided source numbers at the end of claims from those sources.\n"
-            "- Strictly forbid inventing facts, facilities, fees, room prices, or URLs not present in the excerpts. "
-            "If an aspect (like exact dorm price or an unlisted club) isn't in the sources, note honestly what is confirmed instead.\n"
+            + ("- Start DIRECTLY with the VNU-UET overview content (NO greetings, no banter, and do NOT reply to jokes from previous turns — the conversational opening is already handled).\n" if has_bridge else "")
+            + "- Attach inline citation markers [1], [2], [3] matching the provided source numbers at the end of claims from those sources.\n"
+            "- Lead warmly with useful facts present in the excerpts (faculties, labs, clubs, practical environment, support activities); ONLY mention missing granularity briefly if a specific metric/syllabus detail isn't covered — never open with an apology or 'chưa cung cấp'.\n"
+            "- Strictly forbid inventing facts, facilities, fees, room prices, or URLs not present in the excerpts.\n"
             "- If has_attached_photos is true, the UI AUTOMATICALLY renders a verified VNU-UET photo gallery/carousel directly below your answer — NEVER apologize or claim you cannot send/show images; naturally mention the attached photos below.\n"
             "- Keep replies concise (around 100-220 words)."
         )
         payload = {
             "question": question,
-            "recent_dialogue": _format_dialogue_context(history, max_turns=4),
+            "recent_dialogue": [] if has_bridge else _format_dialogue_context(history, max_turns=4),
             "official_sources": [
                 {"id": i, "title": c["title"], "url": c["url"], "excerpt": c["excerpt"]}
                 for i, c in enumerate(citations, 1)
@@ -625,13 +652,198 @@ def _campus_explore_reply(question: str, *, history=None, llm=None, english: boo
     return result
 
 
+def _merge_planned_response(
+    *,
+    bridge: str,
+    admissions_res: dict | None,
+    explore_res: dict | None,
+    visual_categories: list[str],
+    question: str,
+    history,
+) -> dict:
+    """Combine optional conversational bridge, verified admissions answer, and campus exploration cleanly."""
+    merged_citations: list[dict] = []
+    cit_key_to_num: dict[tuple, int] = {}
+
+    def _register_and_remap(res: dict | None) -> str:
+        if not res:
+            return ""
+        text = str(res.get("answer") or "").strip()
+        src_cits = list(res.get("citations") or [])
+        local_map: dict[int, int] = {}
+        for idx, cit in enumerate(src_cits, 1):
+            key = (cit.get("attachment_url") or cit.get("url") or "", cit.get("page"), cit.get("section_id"))
+            if key not in cit_key_to_num:
+                cit_key_to_num[key] = len(merged_citations) + 1
+                merged_citations.append(cit)
+            local_map[idx] = cit_key_to_num[key]
+        if local_map:
+            text = re.sub(
+                r"\[(\d+)\]",
+                lambda m: f"[{local_map[int(m.group(1))]}]" if int(m.group(1)) in local_map else m.group(0),
+                text,
+            )
+        return text
+
+    parts: list[str] = []
+    if bridge:
+        parts.append(bridge)
+    adm_text = _register_and_remap(admissions_res)
+    exp_text = _register_and_remap(explore_res)
+    # Avoid prepending/appending a generic missing note when the other verified channel answered cleanly.
+    if adm_text and explore_res and explore_res.get("status") != "answered" and admissions_res and admissions_res.get("status") == "answered":
+        exp_text = ""
+    if exp_text and admissions_res and admissions_res.get("status") != "answered" and explore_res and explore_res.get("status") == "answered":
+        adm_text = ""
+    if adm_text:
+        parts.append(adm_text)
+    if exp_text:
+        parts.append(exp_text)
+
+    if admissions_res and admissions_res.get("status") == "answered":
+        status = "answered"
+    elif explore_res and explore_res.get("status") == "answered":
+        status = "answered"
+    elif admissions_res:
+        status = admissions_res.get("status", "answered")
+    elif explore_res:
+        status = explore_res.get("status", "answered")
+    else:
+        status = "answered"
+
+    media = list((explore_res or {}).get("media") or (admissions_res or {}).get("media") or [])
+    if status == "answered" and not media and visual_categories:
+        media = retrieve_uet_media(
+            question,
+            history=history,
+            answer_text="\n\n".join(parts),
+            requested_categories=visual_categories,
+            limit=5,
+        )
+
+    policy_reason = (admissions_res or {}).get("policy_reason") or (explore_res or {}).get("policy_reason")
+    out = {
+        "status": status,
+        "year": (admissions_res or {}).get("year"),
+        "topic": (admissions_res or {}).get("topic") or (explore_res or {}).get("topic"),
+        "answer": "\n\n".join(parts).strip(),
+        "citations": merged_citations,
+    }
+    if policy_reason:
+        out["policy_reason"] = policy_reason
+    if (admissions_res or {}).get("direct_lookup") and explore_res is None:
+        out["direct_lookup"] = True
+    if media:
+        out["media"] = media
+    return out
+
+
 def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                generation_mode="legacy_claims", allow_provider_fallback=False,
-               _skip_decompose=False):
+               _skip_decompose=False, _skip_nlu=False):
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
         raise ValueError("Invalid UET generation mode")
     english = _is_english_query(question)
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
+    if not _skip_nlu and can_use_semantic_nlu(llm) and not should_skip_nlu_fast_path(question, history=history):
+        quick_sem = classify_semantic_intent(
+            question,
+            has_programme=bool(_programme_subject(question, items=items)),
+            has_year=bool(_requested_years(question)),
+            has_history=bool(history),
+        )
+        quick_meta = quick_sem["intent"] if quick_sem["kind"] == "meta" else None
+        if quick_meta in {"author", "affiliation", "private_submission"}:
+            social = _social_response(question, english=english, semantic_meta=quick_meta)
+            if social:
+                code, answer = social
+                return {"status": "answered", "year": None, "topic": None, "answer": answer,
+                        "citations": [], "policy_reason": code, "direct_response": True}
+            pol = _policy_response(question, year=selected_year, english=english)
+            if pol:
+                code, answer = pol
+                return {"status": "insufficient_evidence", "year": selected_year, "topic": None,
+                        "answer": answer, "citations": [], "policy_reason": code}
+
+        # Allow plain dry admissions queries and direct lookups to skip extra LLM NLU without double retrieval
+        if should_skip_nlu_fast_path(question, history=history, is_direct_candidate=True) and quick_sem["kind"] == "admissions":
+            return answer_uet(
+                question, bm25, dense, llm, selected_year=selected_year, history=history,
+                generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
+                _skip_decompose=True, _skip_nlu=True,
+            )
+
+        plan = understand_turn_with_llm(
+            question, history=history, selected_year=selected_year, items=items, llm=llm
+        )
+        if plan is not None:
+            mode = plan["intent_mode"]
+            lang_en = plan["language"] == "en"
+            if mode == "banter" and plan["conversational_reply"]:
+                return {
+                    "status": "answered",
+                    "year": None,
+                    "topic": None,
+                    "answer": plan["conversational_reply"],
+                    "citations": [],
+                    "policy_reason": "banter",
+                    "conversational_llm": True,
+                }
+            if mode == "outside_factual" and plan["conversational_reply"]:
+                return {
+                    "status": "insufficient_evidence",
+                    "year": None,
+                    "topic": None,
+                    "answer": plan["conversational_reply"],
+                    "citations": [],
+                    "policy_reason": "outside_scope",
+                }
+            if mode == "clarify" and plan["conversational_reply"]:
+                return {
+                    "status": "clarification",
+                    "year": None,
+                    "topic": None,
+                    "answer": plan["conversational_reply"],
+                    "citations": [],
+                }
+            adm_q = plan["admissions_query"]
+            exp_q = plan["explore_query"]
+            adm_res = None
+            exp_res = None
+            eff_year = (
+                plan["resolved_years"][0]
+                if len(plan["resolved_years"]) == 1 and selected_year is None
+                else selected_year
+            )
+            if adm_q:
+                adm_res = answer_uet(
+                    adm_q, bm25, dense, llm,
+                    selected_year=eff_year,
+                    history=history,
+                    generation_mode=generation_mode,
+                    allow_provider_fallback=allow_provider_fallback,
+                    _skip_decompose=True,
+                    _skip_nlu=True,
+                )
+            if exp_q:
+                exp_res = _campus_explore_reply(
+                    exp_q,
+                    history=history,
+                    llm=llm,
+                    english=lang_en,
+                    requested_categories=plan["visual_categories"],
+                    force_visual=bool(plan["visual_categories"]),
+                    has_bridge=bool(plan["conversational_reply"]),
+                )
+            if adm_res is not None or exp_res is not None:
+                return _merge_planned_response(
+                    bridge=plan["conversational_reply"],
+                    admissions_res=adm_res,
+                    explore_res=exp_res,
+                    visual_categories=plan["visual_categories"],
+                    question=exp_q or question,
+                    history=history,
+                )
     if not _skip_decompose:
         clauses = _split_mixed_clauses(question)
         if len(clauses) >= 2:
