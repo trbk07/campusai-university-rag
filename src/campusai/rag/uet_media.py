@@ -60,7 +60,8 @@ _CATEGORY_CUES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("campus_xuanthuy", re.compile(r"\b(?:xuan\s+thuy|toa\s+nha\s+e3|nha\s+g2|giang\s+duong|khuon\s+vien|nhap\s+hoc)\b")),
     ("clubs_events", re.compile(r"\b(?:clb|cau\s+lac\s+bo|robotics|chao\s+tan|doi\s+song\s+sinh\s+vien|hoat\s+dong|clubs?|student\s+life)\b")),
     ("career_events", re.compile(r"\b(?:job\s+fair|ngay\s+hoi\s+viec\s+lam|thuc\s+tap|doanh\s+nghiep|career)\b")),
-    ("labs_research", re.compile(r"\b(?:lab|phong\s+thi\s+nghiem|nghien\s+cuu|cvpr|da\s+robot|nasa|ban\s+dan|research)\b")),
+    ("labs_research", re.compile(r"\b(?:lab|phong\s+thi\s+nghiem|phong\s+nghien\s+cuu|trung\s+tam\s+nghien\s+cuu|vien\s+tri\s+tue\s+nhan\s+tao|nghien\s+cuu|micro|nano|tin\s+hieu|he\s+thong\s+nhung|cong\s+nghe\s+tri\s+thuc|an\s+toan\s+thong\s+tin|cvpr|da\s+robot|nasa|ban\s+dan|research)\b")),
+    ("leadership_faculty", re.compile(r"\b(?:hieu\s+truong|pho\s+hieu\s+truong|ban\s+giam\s+hieu|hoi\s+dong\s+truong|co\s+cau\s+to\s+chuc|lanh\s+dao|can\s+bo(?!\s+tu\s+van)|thay\s+co|giang\s+vien|nha\s+giao|giao\s+su|pho\s+giao\s+su|ban\s+chu\s+nhiem|rector|vice\s+rector|leadership|lecturers?|professors?)\b")),
     ("faculty_fit", re.compile(r"\b(?:khoa\s+cntt|cong\s+nghe\s+thong\s+tin|fit|khoa\s+hoc\s+may\s+tinh|khoa\s+hoc\s+du\s+lieu|tri\s+tue\s+nhan\s+tao|he\s+thong\s+thong\s+tin|mang\s+may\s+tinh|cn1|cn8|cn12|cn14|cn15|cn20)\b")),
     ("faculty_fet", re.compile(r"\b(?:khoa\s+dien\s+tu|dien\s+tu\s+vien\s+thong|fet|dtvt|vi\s+mach|ban\s+dan|ky\s+thuat\s+may\s+tinh|cn2|cn9)\b")),
     ("faculty_fema", re.compile(r"\b(?:co\s+hoc\s+ky\s+thuat|tu\s+dong\s+hoa|fema|co\s+dien\s+tu|co\s+ky\s+thuat|robot|cn4|cn6|cn11|cn17)\b")),
@@ -188,6 +189,11 @@ def _score_entry(entry: dict, folded_query: str, query_tokens: set[str], boosted
         score += 5.5
     if any(tok in title_f.split() for tok in meaningful_q if len(tok) >= 3):
         score += 2.2
+    # Prefer concrete named lab directories & central centers when asking specifically about labs
+    if "labs_research" in boosted_categories and any(
+        hint in title_f for hint in ("bo mon", "trong diem", "trung tam", "vien tri tue", "tin hieu")
+    ):
+        score += 3.5
     return score
 
 
@@ -226,6 +232,8 @@ def retrieve_uet_media(
     detected_cats = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_eff)}
     explicit_cats = {str(c) for c in (requested_categories or ()) if c}
     boosted = _expand_visual_categories(explicit_cats or detected_cats)
+    if boosted == {"leadership_faculty"} and not _EXPLICIT_VISUAL_RE.search(folded_q):
+        return []
 
     scored: list[tuple[float, dict]] = []
     for item in catalog:

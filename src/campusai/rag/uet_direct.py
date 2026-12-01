@@ -1698,6 +1698,223 @@ def _try_format_score_band_cutoffs(
     return intro + "\n\n" + "\n".join(table_lines), selected_rows, True
 
 
+_EXTREMA_MIN_RE = re.compile(r"\b(?:(?:it|thap|nho|be)(?:\s+[a-z0-9]+){0,3}\s+nhat|lowest|fewest|minimum)\b")
+_EXTREMA_MAX_RE = re.compile(r"\b(?:(?:nhieu|cao|lon)(?:\s+[a-z0-9]+){0,3}\s+nhat|highest|most|maximum)\b")
+_FILTERED_PROG_RE = re.compile(
+    r"\b(?:co\s+(?:nganh|chuong\s+trinh)(?:\s+dao\s+tao)?\s+nao(?:\s+(?:ve|lien\s+quan|hoc|thuoc))?|"
+    r"nganh\s+nao\s+(?:ve|lien\s+quan|thuoc|day|dao\s+tao)|"
+    r"does\s+uet\s+(?:have|offer)\s+(?:any\s+)?(?:majors?|programmes?)\s+(?:in|about|related\s+to))\b"
+)
+_DOMAIN_SYNONYMS: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
+    (re.compile(r"\b(?:sinh\s+hoc|y\s+sinh|biotech\w*|biology)\b"), ("sinh hoc", "cn21")),
+    (re.compile(r"\b(?:ai|tri\s+tue\s+nhan\s+tao|artificial\s+intelligence|machine\s+learning)\b"), ("tri tue nhan tao", "khoa hoc may tinh", "khoa hoc du lieu")),
+    (re.compile(r"\b(?:ban\s+dan|vi\s+mach|chip|semiconductor)\b"), ("ky thuat may tinh", "dien tu", "vat ly ky thuat", "vat lieu")),
+    (re.compile(r"\b(?:an\s+ninh\s+mang|bao\s+mat|cybersecurity)\b"), ("an toan thong tin", "mang may tinh")),
+    (re.compile(r"\b(?:phan\s+mem|lap\s+trinh|cntt|software)\b"), ("cong nghe thong tin", "khoa hoc may tinh", "he thong thong tin")),
+    (re.compile(r"\b(?:hang\s+khong|vu\s+tru|aerospace)\b"), ("ky thuat khong gian", "hang khong")),
+    (re.compile(r"\b(?:robot|tu\s+dong|co\s+dien\s+tu|robotics)\b"), ("robot", "tu dong hoa", "co dien tu")),
+    (re.compile(r"\b(?:du\s+lieu|data)\b"), ("du lieu", "he thong thong tin")),
+    (re.compile(r"\b(?:xay\s+dung|giao\s+thong|civil)\b"), ("xay dung", "giao thong")),
+    (re.compile(r"\b(?:nong\s+nghiep|agricult\w*)\b"), ("nong nghiep",)),
+)
+
+
+def _try_format_metric_extrema(
+    effective_question: str,
+    candidate_rows: list[dict],
+    *,
+    target_years: list[int] | None = None,
+    english: bool = False,
+) -> tuple[str, list[dict], bool] | None:
+    """Answer min/max extrema across UET quotas, cutoffs, or tuition tiers using exact Decimal math."""
+    folded = fold_text(effective_question)
+    has_min = bool(_EXTREMA_MIN_RE.search(folded))
+    has_max = bool(_EXTREMA_MAX_RE.search(folded))
+    if not (has_min or has_max):
+        return None
+    if re.search(r"\bchi\s+tieu\b|\bquota\b", folded):
+        ext_topic = "programmes"
+    elif re.search(r"\bhoc\s+phi\b|\btuition\b|\bfee\b", folded):
+        ext_topic = "tuition"
+    elif re.search(r"\bdiem\b|\bcutoff\b", folded):
+        ext_topic = "cutoff"
+    else:
+        return None
+
+    rows = [r for r in candidate_rows if r.get("metadata", {}).get("topic") == ext_topic]
+    years = sorted(
+        {r.get("metadata", {}).get("admission_year") for r in rows if isinstance(r.get("metadata", {}).get("admission_year"), int)},
+        reverse=True,
+    )
+    if not years:
+        return None
+    chosen_year = next((y for y in (target_years or []) if y in years), years[0])
+
+    entries: dict[str, tuple[dict, str, str, Decimal, str]] = {}
+    for row in rows:
+        if row.get("metadata", {}).get("admission_year") != chosen_year:
+            continue
+        fields = _parse_pipe_fields(row.get("content", ""))
+        if not _has_canonical_subject(fields):
+            continue
+        code, name = _extract_code_and_name(fields)
+        key = (code or name).upper()
+        if not name or key in entries:
+            continue
+        val_dec: Decimal | None = None
+        val_disp = ""
+        if ext_topic == "programmes":
+            quota_s, _ = _clean_quota(fields.get("số lượng tuyển sinh"))
+            val_dec = _to_decimal(quota_s) if quota_s else None
+            val_disp = f"{quota_s} chỉ tiêu" if quota_s else ""
+        elif ext_topic == "cutoff":
+            _, _, val_dec, val_disp = _cutoff_scalar(row)
+        else:
+            amt_raw = fields.get("học phí năm học 2026-2027") or fields.get("học phí") or ""
+            m_amt = re.search(r"([\d.]+)", amt_raw)
+            if m_amt:
+                val_dec = _to_decimal(m_amt.group(1).replace(".", ""))
+                val_disp = amt_raw.strip()
+        if val_dec is not None:
+            entries[key] = (row, code, name, val_dec, val_disp)
+    if len(entries) < 3:
+        return None
+
+    vals = list(entries.values())
+    used: list[dict] = []
+
+    def _ref(row: dict) -> str:
+        if row not in used:
+            used.append(row)
+        return f"[E{used.index(row) + 1}]"
+
+    parts: list[str] = []
+    metric_vi = {"programmes": "chỉ tiêu", "cutoff": "điểm chuẩn", "tuition": "học phí"}[ext_topic]
+    metric_en = {"programmes": "quota", "cutoff": "cutoff score", "tuition": "tuition fee"}[ext_topic]
+    if has_min:
+        min_val = min(e[3] for e in vals)
+        min_items = [e for e in vals if e[3] == min_val]
+        desc = "; ".join(f"**{e[1] + ' — ' if e[1] else ''}{e[2]}** ({e[4]}) {_ref(e[0])}" for e in min_items)
+        parts.append(
+            f"- **Lowest {metric_en} ({chosen_year}):** {desc}" if english
+            else f"- **Ngành {metric_vi} thấp/ít nhất (năm {chosen_year}):** {desc}"
+        )
+    if has_max:
+        max_val = max(e[3] for e in vals)
+        max_items = [e for e in vals if e[3] == max_val]
+        desc = "; ".join(f"**{e[1] + ' — ' if e[1] else ''}{e[2]}** ({e[4]}) {_ref(e[0])}" for e in max_items)
+        parts.append(
+            f"- **Highest {metric_en} ({chosen_year}):** {desc}" if english
+            else f"- **Ngành {metric_vi} cao/nhiều nhất (năm {chosen_year}):** {desc}"
+        )
+    return "\n".join(parts), used, True
+
+
+def _try_format_filtered_programmes(
+    effective_question: str,
+    candidate_rows: list[dict],
+    *,
+    target_years: list[int] | None = None,
+    english: bool = False,
+) -> tuple[str, list[dict], bool] | None:
+    """Filter official programmes by thematic domain rather than dumping all 20 rows."""
+    folded = fold_text(effective_question)
+    if _EXTREMA_MIN_RE.search(folded) or _EXTREMA_MAX_RE.search(folded):
+        return None
+    if not _FILTERED_PROG_RE.search(folded):
+        return None
+    if re.search(r"\b(?:bao\s+nhieu\s+nganh|tat\s+ca\s+(?:cac\s+)?nganh|liet\s+ke\s+toan\s+bo)\b", folded):
+        return None
+
+    m_topic = re.search(
+        r"(?:\bve\b|\blien\s+quan(?:\s+den|\s+toi)?\b|\bmang\b|\blinh\s+vuc\b|\btheo\s+huong\b|\b(?:in|about|related\s+to)\b)\s+(.+)$",
+        folded,
+    )
+    raw_domain = m_topic.group(1) if m_topic else _FILTERED_PROG_RE.sub(" ", folded)
+    stop_toks = {
+        "ve", "linh", "vuc", "mang", "nganh", "dao", "tao", "uet", "vnu", "dhcn",
+        "o", "tai", "cua", "khong", "k", "ko", "nhi", "vay", "ha", "a", "nha", "nhe",
+        "hay", "va", "co", "nao", "gi", "giup", "minh", "tui", "em", "toi",
+        "nam", "2020", "2021", "2022", "2023", "2024", "2025", "2026",
+        "any", "majors", "major", "programmes", "programme", "uet", "vnu",
+    }
+    search_phrases: list[str] = []
+    for pat, syns in _DOMAIN_SYNONYMS:
+        if pat.search(raw_domain) or pat.search(folded):
+            search_phrases.extend(syns)
+    domain_words = [w for w in raw_domain.split() if w not in stop_toks and len(w) >= 2]
+    if not search_phrases and not domain_words:
+        return None
+
+    prog_rows = [
+        r for r in candidate_rows
+        if r.get("metadata", {}).get("topic") == "programmes"
+        and _has_canonical_subject(_parse_pipe_fields(r.get("content", "")))
+    ]
+    years = sorted(
+        {r.get("metadata", {}).get("admission_year") for r in prog_rows if isinstance(r.get("metadata", {}).get("admission_year"), int)},
+        reverse=True,
+    )
+    if not years:
+        return None
+    chosen_year = next((y for y in (target_years or []) if y in years), years[0])
+
+    year_rows: list[dict] = []
+    seen_codes: set[str] = set()
+    for row in prog_rows:
+        if row.get("metadata", {}).get("admission_year") != chosen_year:
+            continue
+        code, name = _extract_code_and_name(_parse_pipe_fields(row.get("content", "")))
+        key = (code or name).upper()
+        if name and key not in seen_codes:
+            seen_codes.add(key)
+            year_rows.append(row)
+    if not year_rows:
+        return None
+
+    matched: list[dict] = []
+    for row in year_rows:
+        fields = _parse_pipe_fields(row.get("content", ""))
+        searchable = fold_text(f"{fields.get('nhóm ngành', '')} {fields.get('ngành đào tạo', '')} {fields.get('mã xét tuyển', '')}")
+        if any(phrase in searchable for phrase in search_phrases):
+            matched.append(row)
+        elif domain_words and all(w in searchable for w in domain_words):
+            matched.append(row)
+
+    if 1 <= len(matched) <= 10:
+        lines = []
+        for idx, row in enumerate(matched, 1):
+            fields = _parse_pipe_fields(row.get("content", ""))
+            code, name = _extract_code_and_name(fields)
+            quota, _ = _clean_quota(fields.get("số lượng tuyển sinh"))
+            major_code = fields.get("mã ngành")
+            extra = []
+            if major_code and major_code != code:
+                extra.append(f"mã ngành {major_code}" if not english else f"major code {major_code}")
+            if quota:
+                extra.append(f"chỉ tiêu {quota}" if not english else f"quota {quota}")
+            detail = f" ({', '.join(extra)})" if extra else ""
+            lines.append(f"- **{code + ' — ' if code else ''}{name}**{detail} [E{idx}]")
+        head = (
+            f"Yes — for **{chosen_year}**, VNU-UET offers the following matching programme(s):"
+            if english else
+            f"Có bạn nhé — năm **{chosen_year}**, VNU-UET tuyển sinh ngành phù hợp sau:"
+        )
+        return head + "\n" + "\n".join(lines), matched, True
+
+    if not matched:
+        topic_label = " ".join(domain_words) or raw_domain.strip()
+        sample = year_rows[:1]
+        if english:
+            return (
+                f"No — VNU-UET's **{chosen_year}** regular undergraduate catalog does not list a programme focused on **{topic_label}** [E1]. Let me know if you want the full 20-programme list!"
+            ), sample, True
+        return (
+            f"Không — trong danh mục tuyển sinh đại học chính quy năm **{chosen_year}** của VNU-UET hiện không có ngành đào tạo chuyên về **{topic_label}** [E1]. Nếu bạn muốn xem danh sách các ngành công nghệ – kỹ thuật hiện có thì nhắn mình nhé!"
+        ), sample, True
+    return None
+
+
 def try_direct_verified_answer(
     *,
     question: str,
@@ -1999,6 +2216,30 @@ def try_direct_verified_answer(
         if res:
             return res[0], res[1], False
         return None
+
+    if topic in {"programmes", "cutoff", "tuition"} and not requested_codes:
+        res_ext = _try_format_metric_extrema(
+            effective_question,
+            cutoff_pool,
+            target_years=target_years,
+            english=english,
+        )
+        if res_ext is not None:
+            return res_ext
+
+    if (
+        topic == "programmes"
+        and not requested_codes
+        and not re.search(r"\bnguon\s+(?:tuyen|xet\s+tuyen)\b", fold_text(effective_question))
+    ):
+        res_filt = _try_format_filtered_programmes(
+            effective_question,
+            cutoff_pool,
+            target_years=target_years,
+            english=english,
+        )
+        if res_filt is not None:
+            return res_filt
 
     if (
         topic == "programmes"

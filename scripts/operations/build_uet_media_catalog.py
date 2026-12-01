@@ -59,6 +59,17 @@ DIRECT_OFFICIAL_PAGES = [
     ("faculty_fema", "https://tuyensinh.uet.vnu.edu.vn/nganh-theo-khoa/khoa-co-hoc-tu-dong-hoa/gioi-thieu-ve-khoa-co-hoc-ky-thuat-va-tu-dong-hoa/", ["fema", "co hoc ky thuat", "tu dong hoa", "co dien tu", "robot"]),
     ("faculty_fepn", "https://tuyensinh.uet.vnu.edu.vn/uncategorized/gioi-thieu-ve-khoa-vat-ly-ky-thuat-va-cong-nghe-nano/", ["fepn", "vat ly ky thuat", "cong nghe nano", "cn3"]),
     ("faculty_sae", "https://tuyensinh.uet.vnu.edu.vn/nganh-theo-khoa/vien-cong-nghe-hang-khong-vu-tru/gioi-thieu-ve-vien-cong-nghe-hang-khong-vu-tru/", ["sae", "hang khong vu tru", "cn7"]),
+    ("leadership_faculty", "https://uet.vnu.edu.vn/ban-giam-hieu/", ["ban giam hieu", "hieu truong", "pho hieu truong", "lanh dao", "can bo", "thay co", "chu duc trinh", "nguyen thu huong", "nguyen hoai son"]),
+    ("leadership_faculty", "https://uet.vnu.edu.vn/hoi-dong-truong/", ["hoi dong truong", "lanh dao", "can bo", "chu duc trinh", "nguyen dinh duc", "nguyen huu duc", "dinh trieu duong", "tran quoc long"]),
+    ("leadership_faculty", "https://uet.vnu.edu.vn/co-cau-to-chuc/", ["co cau to chuc", "ban giam hieu", "khoa", "vien", "phong chuc nang", "can bo"]),
+    ("leadership_faculty", "https://uet.vnu.edu.vn/nha-giao-nhan-dan-nha-giao-uu-tu/", ["nha giao nhan dan", "nha giao uu tu", "thay co", "giang vien", "can bo", "giao su", "pgs", "ho si dam", "nguyen huu duc", "ha quang thuy", "nguyen thanh thuy"]),
+    ("leadership_faculty", "https://www.fit.uet.vnu.edu.vn/giang-vien/", ["giang vien", "thay co", "can bo", "khoa cntt", "fit", "giao su", "pho giao su", "tien si"]),
+    ("leadership_faculty", "https://fet.uet.vnu.edu.vn/2021/03/20/ban-chu-nhiem-khoa/", ["ban chu nhiem khoa", "fet", "dtvt", "can bo", "lanh dao khoa", "thay co", "dinh trieu duong", "nguyen thi thanh van", "bui thanh tung"]),
+    ("labs_research", "https://www.fit.uet.vnu.edu.vn/gioi-thieu/cac-bo-mon-va-phong-thi-nghiem/", ["phong thi nghiem", "lab", "phong nghien cuu", "bo mon", "khoa cntt", "fit", "cong nghe tri thuc", "he thong nhung", "an toan thong tin", "iot", "blockchain"]),
+    ("labs_research", "https://uet.vnu.edu.vn/phong-thi-nghie%cc%a3m-cn-nano/", ["phong thi nghiem", "lab", "phong nghien cuu", "trong diem", "micro", "nano", "nguyen huu duc", "pham duc thang"]),
+    ("labs_research", "https://uet.vnu.edu.vn/trung-tam-nghien-cuu-die%cc%a3n-tu%cc%89-vie%cc%83n-thong/", ["trung tam nghien cuu", "phong nghien cuu", "dien tu vien thong", "lab", "cres"]),
+    ("labs_research", "https://uet.vnu.edu.vn/vien-tri-tue-nhan-tao/", ["vien tri tue nhan tao", "iai", "lab", "phong nghien cuu", "ai", "tran quoc long"]),
+    ("labs_research", "https://fet.uet.vnu.edu.vn/2021/03/20/phong-thi-nghiem-tin-hieu-va-he-thong/", ["phong thi nghiem", "lab", "phong nghien cuu", "tin hieu va he thong", "fet", "sislab", "le vu ha", "nguyen linh trung"]),
 ]
 
 BAD_IMG_PATTERNS = (
@@ -162,18 +173,37 @@ def _extract_article_data(url: str, crawl_cache: dict[str, Path]) -> tuple[str, 
     title = (h1.get_text(" ", strip=True) if h1 else "") or (
         soup.title.string.strip() if soup.title and soup.title.string else ""
     )
+    if title.lower() == "giới thiệu" and soup.title and soup.title.string:
+        title = soup.title.string.split(" - ", 1)[0].strip() or title
     container = (
-        soup.find("article")
-        or soup.find(class_=re.compile(r"entry-content|post-content|td-post-content|elementor-widget-theme-post-content"))
+        soup.find(class_=re.compile(r"entry-content|post-content|td-post-content|elementor-widget-theme-post-content"))
+        or soup.find("article")
         or soup.find("main")
         or soup
     )
+    for unwanted in container.select("nav,header,footer,.sharedaddy,.jp-relatedposts,.post-navigation,.related,.comments-area,.menu,aside,.widget"):
+        unwanted.decompose()
     paras = []
-    for p in container.find_all(["p", "li"]):
-        txt = " ".join(p.get_text(" ", strip=True).split())
-        if len(txt) >= 40 and not txt.lower().startswith(("xem thêm", "chia sẻ", "bình luận")):
+    seen_txt = set()
+    tags = ["h2", "h3", "p", "li", "tr"]
+    if container is soup or not container.find_all(["p", "tr"]):
+        tags.append("a")
+    for node in container.find_all(tags):
+        if node.name == "tr":
+            cells = [" ".join(c.get_text(" ", strip=True).split()) for c in node.find_all(["th", "td"])]
+            txt = " | ".join(c for c in cells if c)
+        else:
+            txt = " ".join(node.get_text(" ", strip=True).split())
+        low = txt.lower()
+        if (
+            len(txt) >= 14
+            and txt not in seen_txt
+            and not low.startswith(("xem thêm", "chia sẻ", "bình luận", "bài trước", "bài tiếp", "bài viết liên quan", "lượt xem", "facebook x", "bỏ qua đến", "liên hệ chúng tôi"))
+            and "all rights reserved" not in low
+        ):
+            seen_txt.add(txt)
             paras.append(txt)
-        if len(paras) >= 5:
+        if len(paras) >= 20:
             break
     imgs = []
     seen = set()
@@ -235,16 +265,19 @@ def main() -> None:
             if any(skip in low_t for skip in ("nhà giáo việt nam", "thương binh", "thời khóa biểu", "trả khen thưởng", "asean trong thế giới", "tết yêu thương")):
                 continue
             if paras:
+                limit_chars = 1600 if category in {"leadership_faculty", "labs_research"} else 1100
+                joined = " ".join(paras[:14 if category in {"leadership_faculty", "labs_research"} else 4])
                 overview_items.append({
                     "id": f"uet-overview-{idx:03d}",
                     "category": category,
                     "title": title,
                     "source_url": page_url,
                     "keywords": sorted({*extra_kw, category}),
-                    "summary": " ".join(paras[:3])[:1100],
+                    "summary": joined[:limit_chars],
                 })
-            for img_pair in cand_imgs:
-                image_tasks.append((idx, category, extra_kw, page_url, title, img_pair))
+            if category != "leadership_faculty":
+                for img_pair in cand_imgs:
+                    image_tasks.append((idx, category, extra_kw, page_url, title, img_pair))
 
     verified_raw = []
     with ThreadPoolExecutor(max_workers=10) as pool:

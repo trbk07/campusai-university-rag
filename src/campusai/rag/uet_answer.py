@@ -533,7 +533,7 @@ def _campus_explore_reply(
 ) -> dict:
     """Answer questions about VNU-UET campus, clubs, labs, faculties, and dormitories from verified sources."""
     overviews = search_campus_overview(
-        question, history=history, requested_categories=requested_categories, limit=4
+        question, history=history, requested_categories=requested_categories, limit=5
     )
     want_media = force_visual or bool(requested_categories) or needs_visual_media(question, history=history)
     media = (
@@ -602,12 +602,13 @@ def _campus_explore_reply(
             "You are CampusAI, a friendly, sharp VNU-UET student advisor. "
             f"Answer naturally in {lang_hint} using ONLY the verified official UET source excerpts provided.\n"
             "Rules:\n"
-            "- Write engaging, well-structured Markdown (short lead sentence, clean bullets or bold key highlights when listing multiple clubs/labs/faculties). Never overuse emoji or trailing boilerplate questions.\n"
+            "- Answer the EXACT question directly first (e.g., list exact named leaders, rectors, professors, research labs, or institutes present in the excerpts rather than generic praise).\n"
+            "- Write engaging, well-structured Markdown (short lead sentence, clean bullets or bold key highlights when listing multiple leaders/labs/clubs/faculties). Never overuse emoji or trailing boilerplate questions.\n"
             + ("- Start DIRECTLY with the VNU-UET overview content (NO greetings, no banter, and do NOT reply to jokes from previous turns — the conversational opening is already handled).\n" if has_bridge else "")
             + "- Attach inline citation markers [1], [2], [3] matching the provided source numbers at the end of claims from those sources.\n"
             "- Lead warmly with useful facts present in the excerpts (faculties, labs, clubs, practical environment, support activities); ONLY mention missing granularity briefly if a specific metric/syllabus detail isn't covered — never open with an apology or 'chưa cung cấp'.\n"
             "- Strictly forbid inventing facts, facilities, fees, room prices, or URLs not present in the excerpts.\n"
-            "- If has_attached_photos is true, the UI AUTOMATICALLY renders a verified VNU-UET photo gallery/carousel directly below your answer — NEVER apologize or claim you cannot send/show images; naturally mention the attached photos below.\n"
+            "- If has_attached_photos is true, the UI AUTOMATICALLY renders a verified VNU-UET photo gallery/carousel directly below your answer — NEVER apologize or claim you cannot send/show images, and NEVER write the literal token 'has_attached_photos' in your reply.\n"
             "- Keep replies concise (around 100-220 words)."
         )
         payload = {
@@ -625,7 +626,7 @@ def _campus_explore_reply(
                 system_prompt=sys_prompt,
                 generationConfig={"temperature": 0.4, "maxOutputTokens": 520},
             )
-            candidate = (resp.text or "").strip()
+            candidate = re.sub(r"\s*\[?has_attached_photos\]?", "", (resp.text or "")).strip()
             cited_nums = {int(n) for n in re.findall(r"\[(\d+)\]", candidate)}
             if candidate and cited_nums.issubset(set(range(1, len(citations) + 1))):
                 answer_text = candidate

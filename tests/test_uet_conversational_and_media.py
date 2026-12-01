@@ -408,3 +408,46 @@ def test_score_band_cutoff_benchmark_and_hypothetical_score_validator(active_bm2
     }
     with pytest.raises(LLMResponseError):
         validate_grounded_response(bad_draft, packed, question=q)
+
+
+def test_focused_filtered_programmes_extrema_leadership_and_labs(active_bm25):
+    bm25, _manifest = active_bm25
+
+    # Domain-filtered question returns ONLY matching bio programme (not all 20)
+    r_bio = answer_uet("có ngành nào về sinh học không", bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert r_bio["status"] == "answered"
+    assert "CN21" in r_bio["answer"] and "Công nghệ sinh học" in r_bio["answer"]
+    assert "CN4 —" not in r_bio["answer"]
+
+    # Unrelated domain returns explicit honest negative without dumping 20 majors
+    r_law = answer_uet("có ngành nào về luật kinh tế không", bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert r_law["status"] == "answered"
+    assert r_law["answer"].startswith("Không") and "CN1 —" not in r_law["answer"]
+
+    # Extrema question answers exact min/max quota with all ties & citations (not 20-programme dump)
+    r_ext = answer_uet("ngành nào ít chỉ tiêu nhất và nhiều chỉ tiêu nhất ở uet", bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert r_ext["status"] == "answered"
+    for code in ("CN4", "CN10", "CN13", "CN21"):
+        assert code in r_ext["answer"]
+    assert "60" in r_ext["answer"]
+    assert "CN9" in r_ext["answer"] and "480" in r_ext["answer"]
+    assert "CN19 —" not in r_ext["answer"]
+
+    # Leadership / Rector / staff queries route cleanly to official Ban Giam Hieu / Faculty overview without random photos
+    for lq in (
+        "hiệu trưởng UET là ai?",
+        "hiệu trưởng hiện tại của trường đại học công nghệ UET là ai vậy bạn?",
+        "cán bộ giảng viên, thầy cô của UET gồm những ai?",
+    ):
+        sem = classify_semantic_intent(lq)
+        assert sem.get("intent") == "campus_explore", (lq, sem)
+        r_lead = answer_uet(lq, bm25, None, None, selected_year=2026, _skip_nlu=True)
+        assert r_lead["status"] == "answered" and r_lead["policy_reason"] == "campus_explore"
+        assert "Chử Đức Trình" in r_lead["answer"] or "Giáo sư" in r_lead["answer"] or "Nhà giáo" in r_lead["answer"]
+        assert len(r_lead["citations"]) >= 1
+        assert not r_lead.get("media")
+
+    # Research labs overview ranks actual named UET/FIT labs & institutes
+    lab_overviews = search_campus_overview("ý t là uet có các phòng nghiên cứu/ lab nào", limit=5)
+    lab_titles = " | ".join(o["title"] for o in lab_overviews)
+    assert "phòng thí nghiệm" in lab_titles.lower() or "viện trí tuệ" in lab_titles.lower() or "micro & nano" in lab_titles.lower()

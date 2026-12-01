@@ -324,7 +324,7 @@ def get_intent_router() -> SemanticIntentRouter:
 
 
 _AFFILIATION_SUBJECT_RE = re.compile(
-    r"\b(?:trang(?:\s+web)?|web(?:site)?|cong(?:\s+thong\s+tin)?|portal|chat\s*bot|bot|"
+    r"\b(?:trang(?:\s+web)?|web(?:site)?|cong\s+thong\s+tin|portal|chat\s*bot|bot|"
     r"tro\s+ly|du\s+an|he\s+thong|site|app|assistant|project|ben\s+ngoai|sinh\s+vien|"
     r"affiliated|unofficial|day\s+(?:la|co\s+phai)|is\s+this|are\s+you)\b"
 )
@@ -369,8 +369,11 @@ _BANTER_CUE_RE = re.compile(
 _CAMPUS_EXPLORE_RE = re.compile(
     r"\b(?:khuon\s+vien|co\s+so\s+vat\s+chat|toa\s+nha\s+e3|nha\s+g2|giang\s+duong|"
     r"cau\s+lac\s+bo|clb|doi\s+song\s+sinh\s+vien|hoat\s+dong\s+sinh\s+vien|"
-    r"phong\s+thi\s+nghiem|nhom\s+nghien\s+cuu|lab\b|robotics|ngay\s+hoi\s+viec\s+lam|job\s+fair|"
+    r"phong\s+thi\s+nghiem|phong\s+nghien\s+cuu|nhom\s+nghien\s+cuu|trung\s+tam\s+nghien\s+cuu|lab\b|robotics|ngay\s+hoi\s+viec\s+lam|job\s+fair|"
     r"chao\s+tan|ky\s+tuc\s+xa|ktx|doan\s+thanh\s+nien|hoi\s+sinh\s+vien|"
+    r"hieu\s+truong|pho\s+hieu\s+truong|ban\s+giam\s+hieu|hoi\s+dong\s+truong|co\s+cau\s+to\s+chuc|lanh\s+dao|"
+    r"thay\s+co|giang\s+vien|nha\s+giao|giao\s+su|pho\s+giao\s+su|ban\s+chu\s+nhiem|vien\s+tri\s+tue\s+nhan\s+tao|"
+    r"can\s+bo(?!\s+tu\s+van)|"
     r"hinh\s+anh|xem\s+anh|co\s+anh|review\s+(?:truong|uet|hoa\s+lac)|kham\s+pha|"
     r"gioi\s+thieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien)|tim\s+hieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien))\b"
 )
@@ -469,6 +472,7 @@ def classify_semantic_intent(
         and best_meta_score > best_topic_score + 0.02
         and (not has_year or (has_portal_referent and not has_programme and not _ADMISSIONS_METRIC_RE.search(folded)))
         and _AFFILIATION_SUBJECT_RE.search(folded)
+        and (not _CAMPUS_EXPLORE_RE.search(folded) or has_portal_referent)
         and re.search(r"\b(?:chinh thuc|cua truong|cua uet|cong thong tin|nha truong|official|affiliated|unofficial)\b", folded)
         and (
             not _ADMISSIONS_ARTIFACT_RE.search(folded)

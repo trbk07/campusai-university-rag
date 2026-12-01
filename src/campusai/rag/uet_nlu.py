@@ -20,6 +20,7 @@ AVAILABLE_VISUAL_CATEGORIES: tuple[tuple[str, str], ...] = (
     ("faculty_fepn", "Faculty of Engineering Physics & Nanotechnology - FEPN (CN3 Engineering Physics, materials, semiconductors)"),
     ("faculty_sae", "Space & Aerospace Engineering Institute - SAE (CN7 Aerospace Engineering)"),
     ("faculty_biotech", "Biotechnology & AI-integrated Bioengineering (CN21)"),
+    ("leadership_faculty", "University leadership (Rector, Vice-Rectors, University Council, Deans), professors, lecturers & staff (overview text)"),
     ("dormitory", "Dormitory life & overview (My Dinh / student housing overview; note no live room price)"),
 )
 
@@ -76,7 +77,9 @@ _CONVERSATIONAL_NUANCE_HINT_RE = re.compile(
     r"[!?]{2,}|[\U0001F300-\U0001FAFF]|"
     r"\b(?:haha|hehe|hihi|kaka|lol|lmao|bro|bestie|oi doi|troi oi|xiu|troll|dua|gian|khoc|buon|lo qua|"
     r"stress|ap luc|met|khen|thiet ha|that khong|ua|khoan|nham|sua|giup|ke|hoc gi|ra sao|the nao|vui khong|"
-    r"khuon vien|clb|cau lac bo|phong thi nghiem|lab|ky tuc xa|ktx|anh|hinh|tien|san|nhan tien)\b",
+    r"khuon vien|clb|cau lac bo|phong thi nghiem|phong nghien cuu|trung tam|lab|ky tuc xa|ktx|anh|hinh|tien|san|nhan tien|"
+    r"(?:it|thap|nho|be|nhieu|cao|lon)(?:\s+[a-z0-9]+){0,3}\s+nhat|co nganh nao|nganh nao|"
+    r"hieu truong|ban giam hieu|hoi dong truong|thay co|giang vien|can bo|lanh dao|co cau)\b",
     re.I,
 )
 
@@ -155,7 +158,7 @@ def understand_turn_with_llm(
         "- 'banter': pure casual chat, jokes, praise, teasing, emotional venting/stress, everyday conversation -> write a warm, witty, emotionally attuned ChatGPT-like 'conversational_reply' matching the user's pronouns/language. Do NOT force admissions back into casual chat or add boilerplate prompts.\n"
         "- 'outside_factual': user seriously asks factual data outside VNU-UET undergraduate admissions/campus (other universities like HUST/FTU/NEU, master/PhD, part-time, exact KTX monthly room price, external world trivia/weather/code tasks). Write a warm, honest 'conversational_reply' noting clearly that CampusAI's verified data only covers VNU-UET undergraduate admissions & public campus overview (use the phrase 'tuyen sinh dai hoc chinh quy VNU-UET' in Vietnamese or 'VNU-UET undergraduate admissions' in English). Never invent figures.\n"
         "- 'admissions': user asks factual VNU-UET undergraduate admissions info (cutoffs 2020-2026, tuition 2026-2027, quotas, entry thresholds, THPT/HSA/SAT/IELTS rules, scholarships, enrolment docs, contact, 2027 HSA plan). Rewrite a crisp self-contained 'admissions_query' resolving pronouns/typos/corrections/history! Leave 'explore_query' empty unless they ALSO ask about learning experience/campus/clubs. Leave 'conversational_reply' empty for dry queries, or write a brief 1-2 sentence warm bridge for emotional/joking phrasing (NEVER put numbers/URLs/[1] markers in conversational_reply!).\n"
-        "- 'explore': user wants to learn about, discover, or see photos of VNU-UET, faculties, majors (what a major studies, curriculum vibe, difficulty/workload, career prospects), clubs, research labs, campuses (Xuan Thuy/Hoa Lac), events, Job Fair, dorm overview, or student life. Set 'explore_query' clearly, leave 'admissions_query' empty (unless they also asked cutoff/tuition/quota!), and populate 'visual_categories' proactively EVEN IF user did not mention photos!\n"
+        "- 'explore': user wants to learn about, discover, or see photos of VNU-UET: university leadership (Rector/Hieu truong, Vice-Rectors/Ban Giam hieu, University Council), lecturers/professors/staff (thay co, can bo, giang vien), organizational structure, faculties, majors (what a major studies, curriculum vibe, career prospects), clubs, research labs/centers (phong thi nghiem, lab, vien nghien cuu), campuses (Xuan Thuy/Hoa Lac), events, Job Fair, dorm overview, or student life. Set 'explore_query' clearly, leave 'admissions_query' empty (unless also asking cutoff/tuition/quota!), and set 'visual_categories' to ['leadership_faculty'] for leadership/staff/lecturers or matching visual categories for campus/labs/clubs/faculties!\n"
         "- 'mixed': user combines multiple distinct needs in one message — e.g. joking/complaining/chatting + a concrete admissions metric (cutoff/tuition/quota/rules) AND/OR exploring campus/clubs/major. Populate 'conversational_reply' (warm 1-2 sentence reaction to joke/emotion/compliment, zero numbers) + 'admissions_query' (ONLY if a factual cutoff/tuition/quota/rule is requested) + 'explore_query' & 'visual_categories' (ONLY if faculty/major overview/labs/clubs/campus fits).\n"
         "- 'clarify': ONLY when intent or crucial slot cannot be inferred even from recent_dialogue + selected_year. Write a brief friendly question in 'conversational_reply' WITHOUT re-asking slots user already provided.\n\n"
         "Strict rules:\n"
