@@ -27,13 +27,20 @@ from scripts.operations.uet_lite import load_lite_index
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_DIR = ROOT / "data" / "uet" / "index-release-reviewed-final-20261129"
+RELEASE_ARCHIVE = ROOT / "releases" / "uet" / "reviewed-index-20261129.zip"
 UI_DIR = ROOT / "src" / "campusai" / "ui"
 
 
 @pytest.fixture(scope="module")
-def active_bm25():
-    bm25, manifest = load_lite_index(INDEX_DIR)
-    return bm25, manifest
+def active_bm25(tmp_path_factory):
+    if (INDEX_DIR / "bm25.json").exists() and (INDEX_DIR / "sources.json").exists():
+        return load_lite_index(INDEX_DIR)
+    import zipfile
+    tmp_dir = tmp_path_factory.mktemp("uet_lite_index")
+    with zipfile.ZipFile(RELEASE_ARCHIVE) as zf:
+        for name in ("bm25.json", "sources.json"):
+            (tmp_dir / name).write_bytes(zf.read(name))
+    return load_lite_index(tmp_dir)
 
 
 def _post_query(app, question: str, *, year: int | None = None, history: list | None = None) -> dict:
@@ -215,6 +222,20 @@ def test_conversational_and_campus_explore_end_to_end(active_bm25):
     assert len(r_campus.get("media", [])) >= 1
     assert all(is_verified_media_url(m["image_url"]) for m in r_campus["media"])
     assert stub.complete_calls == 2
+
+
+    # Broad informal image/campus asks always return diverse real photos + official overview
+    for broad_q in ("thế h cho t xem ảnh của trường t được k", "khuôn viên hòa lạc"):
+        rb = _post_query(app, broad_q, year=2026)
+        assert rb["status"] == "answered", broad_q
+        assert rb["policy_reason"] == "campus_explore", broad_q
+        assert len(rb["citations"]) >= 1, broad_q
+        assert len(rb.get("media", [])) >= 3, broad_q
+
+    # Verify packaged fallback inside campusai.rag.data works cleanly when repo configs dir is unavailable
+    from campusai.rag import uet_media
+    assert (Path(uet_media.__file__).resolve().with_name("data") / "uet_media_catalog.json").exists()
+    assert (Path(uet_media.__file__).resolve().with_name("data") / "uet_campus_overview.json").exists()
 
 
 def test_frontend_and_csp_support_verified_media_and_lightbox():

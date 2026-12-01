@@ -17,6 +17,9 @@
 !configs/
 !configs/free_llm.yaml
 !configs/uet_lite_bm25.yaml
+!configs/uet_bot_identity.json
+!configs/uet_media_catalog.json
+!configs/uet_campus_overview.json
 !configs/free_multi_project.yaml
 !configs/local/
 !configs/local/dense-manifest.json

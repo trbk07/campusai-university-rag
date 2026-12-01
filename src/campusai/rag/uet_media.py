@@ -9,8 +9,18 @@ import unicodedata
 from urllib.parse import urlsplit
 
 _CONFIG_DIR = Path(__file__).resolve().parents[3] / "configs"
-_MEDIA_CATALOG_PATH = _CONFIG_DIR / "uet_media_catalog.json"
-_OVERVIEW_CATALOG_PATH = _CONFIG_DIR / "uet_campus_overview.json"
+_PACKAGE_DATA_DIR = Path(__file__).resolve().with_name("data")
+
+
+def _resolve_catalog_path(filename: str) -> Path:
+    repo_candidate = _CONFIG_DIR / filename
+    if repo_candidate.exists():
+        return repo_candidate
+    return _PACKAGE_DATA_DIR / filename
+
+
+_MEDIA_CATALOG_PATH = _resolve_catalog_path("uet_media_catalog.json")
+_OVERVIEW_CATALOG_PATH = _resolve_catalog_path("uet_campus_overview.json")
 
 ALLOWED_MEDIA_HOSTS: frozenset[str] = frozenset({
     "uet.vnu.edu.vn",
@@ -173,6 +183,12 @@ def _score_entry(entry: dict, folded_query: str, query_tokens: set[str], boosted
     return score
 
 
+def _is_broad_school_request(folded_eff: str, boosted: set[str]) -> bool:
+    return not boosted and any(
+        k in folded_eff for k in ("uet", "cong nghe", "truong", "khuon vien", "co so", "xem anh", "hinh anh")
+    )
+
+
 def retrieve_uet_media(
     question: str,
     *,
@@ -200,23 +216,27 @@ def retrieve_uet_media(
         if score >= (4.0 if boosted else 2.2):
             scored.append((score, item))
 
-    # Fallback showcase set ONLY when the user broadly asks to explore UET campus (not specific missing KTX/faculty)
-    if not scored and not boosted and any(k in folded_eff for k in ("uet", "cong nghe", "truong", "khuon vien", "co so vat chat")):
-        scored = [
-            (2.0, item)
-            for item in catalog
-            if item.get("category") in {"campus_hoalac", "campus_xuanthuy", "clubs_events", "labs_research", "faculty_fit"}
-        ]
+    broad_showcase = _is_broad_school_request(folded_eff, boosted) and len(scored) < limit
+    if broad_showcase:
+        preferred_cats = ("campus_xuanthuy", "campus_hoalac", "clubs_events", "career_events", "labs_research")
+        existing_ids = {pair[1].get("id") for pair in scored}
+        for cat in preferred_cats:
+            for item in catalog:
+                if item.get("category") == cat and item.get("id") not in existing_ids:
+                    scored.append((2.0, item))
+                    existing_ids.add(item.get("id"))
+                    break
 
     scored.sort(key=lambda pair: (-pair[0], pair[1].get("id", "")))
     selected: list[dict] = []
     seen_stems: set[str] = set()
     per_source: dict[str, int] = {}
+    max_per_src = 1 if broad_showcase else 2
     for _, item in scored:
         img_url = item["image_url"]
         stem = re.sub(r"(?:-\d+x\d+|-scaled)(?=\.[a-z0-9]+$)", "", img_url, flags=re.I)
         src_url = item.get("source_url", "")
-        if stem in seen_stems or per_source.get(src_url, 0) >= 2:
+        if stem in seen_stems or per_source.get(src_url, 0) >= max_per_src:
             continue
         seen_stems.add(stem)
         per_source[src_url] = per_source.get(src_url, 0) + 1
@@ -250,6 +270,14 @@ def search_campus_overview(question: str, *, history: list | None = None, limit:
         score = _score_entry(item, folded_eff, q_tokens, boosted)
         if score >= 2.2:
             scored.append((score, item))
+    if _is_broad_school_request(folded_eff, boosted) and len(scored) < limit:
+        existing_ids = {pair[1].get("id") for pair in scored}
+        for cat in ("campus_xuanthuy", "campus_hoalac", "clubs_events", "labs_research"):
+            for item in items:
+                if item.get("category") == cat and item.get("id") not in existing_ids:
+                    scored.append((2.0, item))
+                    existing_ids.add(item.get("id"))
+                    break
     scored.sort(key=lambda pair: (-pair[0], pair[1].get("id", "")))
     if boosted:
         in_boost = [pair for pair in scored if pair[1].get("category") in boosted]

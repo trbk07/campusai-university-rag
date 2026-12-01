@@ -31,4 +31,4 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-campusai = ["ui/pages/*.html", "ui/styles/*.css", "ui/scripts/*.js", "ui/features/*.js", "ingestion/vietocr.LICENSE"]
+campusai = ["ui/pages/*.html", "ui/styles/*.css", "ui/scripts/*.js", "ui/features/*.js", "ingestion/vietocr.LICENSE", "rag/data/*.json"]

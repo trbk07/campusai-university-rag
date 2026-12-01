@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libgli
 COPY pyproject.toml uv.lock README.md ./
 COPY src/campusai ./src/campusai
 COPY scripts ./scripts
-COPY configs/free_llm.yaml configs/free_multi_project.yaml ./configs/
+COPY configs/free_llm.yaml configs/free_multi_project.yaml configs/uet_bot_identity.json configs/uet_media_catalog.json configs/uet_campus_overview.json ./configs/
 COPY configs/local/dense-manifest.json configs/local/runtime-assets.json ./configs/local/
 RUN python scripts/release/install_cpu_runtime.py \
     && useradd --uid 10001 --create-home campusai \

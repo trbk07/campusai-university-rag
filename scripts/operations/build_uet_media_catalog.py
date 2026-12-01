@@ -279,16 +279,16 @@ def main() -> None:
 
     overview_items.sort(key=lambda x: x["id"])
     CONFIGS.mkdir(parents=True, exist_ok=True)
+    pkg_data = ROOT / "src" / "campusai" / "rag" / "data"
+    pkg_data.mkdir(parents=True, exist_ok=True)
+    media_text = json.dumps({"version": "1.0", "items": media_items}, ensure_ascii=False, indent=2) + "\n"
+    overview_text = json.dumps({"version": "1.0", "items": overview_items}, ensure_ascii=False, indent=2) + "\n"
     media_out = CONFIGS / "uet_media_catalog.json"
     overview_out = CONFIGS / "uet_campus_overview.json"
-    media_out.write_text(
-        json.dumps({"version": "1.0", "items": media_items}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    overview_out.write_text(
-        json.dumps({"version": "1.0", "items": overview_items}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    media_out.write_text(media_text, encoding="utf-8")
+    overview_out.write_text(overview_text, encoding="utf-8")
+    (pkg_data / "uet_media_catalog.json").write_text(media_text, encoding="utf-8")
+    (pkg_data / "uet_campus_overview.json").write_text(overview_text, encoding="utf-8")
     print(f"Verified media items: {len(media_items)} -> {media_out}")
     print(f"Verified overview items: {len(overview_items)} -> {overview_out}")
 

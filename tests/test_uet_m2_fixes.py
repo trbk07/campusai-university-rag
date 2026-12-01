@@ -34,8 +34,10 @@ from campusai.uet_web import (
 from scripts.operations.uet_lite import load_lite_index
 
 
-INDEX_DIR = Path(__file__).resolve().parents[1] / "data" / "uet" / "index-release-reviewed-final-20261129"
-UI_DIR = Path(__file__).resolve().parents[1] / "src" / "campusai" / "ui"
+ROOT = Path(__file__).resolve().parents[1]
+INDEX_DIR = ROOT / "data" / "uet" / "index-release-reviewed-final-20261129"
+RELEASE_ARCHIVE = ROOT / "releases" / "uet" / "reviewed-index-20261129.zip"
+UI_DIR = ROOT / "src" / "campusai" / "ui"
 
 
 class _FailLLM:
@@ -47,9 +49,15 @@ class _FailLLM:
 
 
 @pytest.fixture(scope="module")
-def active_bm25():
-    bm25, manifest = load_lite_index(INDEX_DIR)
-    return bm25, manifest
+def active_bm25(tmp_path_factory):
+    if (INDEX_DIR / "bm25.json").exists() and (INDEX_DIR / "sources.json").exists():
+        return load_lite_index(INDEX_DIR)
+    import zipfile
+    tmp_dir = tmp_path_factory.mktemp("uet_lite_index")
+    with zipfile.ZipFile(RELEASE_ARCHIVE) as zf:
+        for name in ("bm25.json", "sources.json"):
+            (tmp_dir / name).write_bytes(zf.read(name))
+    return load_lite_index(tmp_dir)
 
 
 def test_extract_corpus_programmes_uses_latest_official_year_and_no_stale_cn16(active_bm25):
