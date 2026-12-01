@@ -354,7 +354,54 @@ def test_frontend_and_csp_support_verified_media_and_lightbox():
     assert 'id="media-lightbox"' in html
     assert ".media-gallery" in css and ".media-lightbox" in css
     assert "safeMediaUrl" in js and "renderMediaGallery" in js and "openLightbox" in js
+    assert 'img.loading = "eager"' in js
     assert "2679558515.e.cdneverest.net" in build_mjs
     # Ensure ALLOWED_MEDIA_HOSTS in JS and Python match
     for host in ALLOWED_MEDIA_HOSTS:
         assert host in js
+
+
+def test_score_band_cutoff_benchmark_and_hypothetical_score_validator(active_bm25):
+    from campusai.llm.client import LLMResponseError
+    from campusai.rag.uet_grounded import validate_grounded_response
+
+    bm25, _manifest = active_bm25
+    q = "lỡ điểm thi thử mới được tầm 25 điểm thì còn cửa nào ngắm mấy ngành kỹ thuật của UET năm 2026 hông bạn?"
+    res = answer_uet(q, bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert res["status"] == "answered"
+    assert res.get("direct_lookup") is True
+    assert "24,49" in res["answer"] and "CN7" in res["answer"]
+    assert "25,67" in res["answer"] or "26" in res["answer"]
+    assert "không thể cam kết đỗ hay trượt" in res["answer"]
+    # Decimal target score (25,5) + singular category phrase ("ngành kỹ thuật") must preserve 25,5
+    q_dec = "Cơ hội trúng tuyển ngành kỹ thuật của UET năm 2026 với mức điểm 25.5"
+    res_dec = answer_uet(q_dec, bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert res_dec["status"] == "answered"
+    assert res_dec.get("direct_lookup") is True
+    assert "25,5 điểm" in res_dec["answer"]
+    assert "25,41" in res_dec["answer"] and "25,67" in res_dec["answer"]
+
+    # Hypothetical candidate score mentioned in question is allowed ONLY in comparative context,
+    # while fabricated cutoff numbers still fail closed.
+    packed = {
+        "E1": {
+            "content": "Ngành đào tạo: Kỹ thuật không gian | Mã xét tuyển: CN7 | Điểm trúng tuyển: 24,49 | Tiêu chí phụ: NV<=1",
+            "metadata": {"admission_year": 2026, "topic": "cutoff"},
+        }
+    }
+    ok_draft = {
+        "status": "answered",
+        "answer_vi": "Với mức điểm 25 năm 2026, ngành Kỹ thuật không gian (CN7) có điểm trúng tuyển là 24,49 [E1].",
+        "cited_evidence_ids": ["E1"],
+        "missing_scope_note": "",
+    }
+    assert validate_grounded_response(ok_draft, packed, question=q) is True
+
+    bad_draft = {
+        "status": "answered",
+        "answer_vi": "Năm 2026, ngành Kỹ thuật không gian (CN7) có điểm chuẩn 25 [E1].",
+        "cited_evidence_ids": ["E1"],
+        "missing_scope_note": "",
+    }
+    with pytest.raises(LLMResponseError):
+        validate_grounded_response(bad_draft, packed, question=q)

@@ -209,8 +209,31 @@ def _year_check(clause: str, record: dict):
             raise LLMResponseError("UET answer year differs from cited source year")
 
 
-def validate_grounded_response(response: object, packed_evidence: dict[str, dict]) -> bool:
+def _extract_hypothetical_candidate_scores(question: str) -> set[str]:
+    """Extract candidate test scores stated in the user question (never official UET facts)."""
+    if not question:
+        return set()
+    folded_q = _fold(question)
+    scores: set[str] = set()
+    for m in re.finditer(r"(?<![\w.])(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:diem|points?)\b|\bmuc\s+diem\s+(\d{1,2}(?:[.,]\d{1,2})?)\b", folded_q):
+        raw = (m.group(1) or m.group(2) or "").replace(",", ".")
+        try:
+            val = float(raw)
+        except ValueError:
+            continue
+        if 10.0 <= val <= 30.0:
+            scores.add(raw)
+    return scores
+
+
+def validate_grounded_response(
+    response: object,
+    packed_evidence: dict[str, dict],
+    *,
+    question: str = "",
+) -> bool:
     """Validate schema, marker parity, critical-clause citations and narrow bindings."""
+    candidate_scores = _extract_hypothetical_candidate_scores(question)
     if not isinstance(response, dict) or set(response) != _FIELDS:
         raise LLMResponseError("Invalid UET grounded response structure")
     status = response["status"]
@@ -308,6 +331,17 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
                     for num in source_numbers
                 ):
                     source_numbers.add(desc_m.group(1))
+            if candidate_scores:
+                for cand in candidate_scores:
+                    cand_variants = {cand, cand.replace(".", ",")}
+                    for cand_lit in cand_variants:
+                        esc = re.escape(_fold(cand_lit))
+                        if (
+                            re.search(rf"\b(?:voi|dat|duoc|neu|tam|khoang|co|muc\s+diem|diem\s+thi\s+thu|with|at|scoring|score(?:\s+of)?)\s+(?:muc\s+diem\s+|khoang\s+)?{esc}(?:\s+(?:diem|points?))?\b", folded_clause)
+                            and not re.search(rf"\b(?:diem\s+chuan|diem\s+trung\s+tuyen|diem\s+san|nguong\s+dau\s+vao|hoc\s+phi|chi\s+tieu|tuition|cutoff|threshold|quota)\b[^.;]{{0,24}}\b{esc}\b", folded_clause)
+                        ):
+                            source_numbers.add(cand)
+                            break
             if not answer_numbers.issubset(source_numbers):
                 raise LLMResponseError("UET numeric value is not in cited evidence")
             _year_check(clause, record)

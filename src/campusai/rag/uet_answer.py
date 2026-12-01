@@ -345,7 +345,7 @@ def _suggested_sources(rows):
     return hints
 
 
-def _generate_grounded(llm, prompt, records, requested_codes, topic):
+def _generate_grounded(llm, prompt, records, requested_codes, topic, *, question: str = ""):
     """At most one validation repair through the same quota-guarded client."""
     from campusai.rag.uet_grounded import validate_grounded_response
 
@@ -354,7 +354,11 @@ def _generate_grounded(llm, prompt, records, requested_codes, topic):
         try:
             draft = llm.generate_json(prompt, schema=_GROUNDED_ANSWER_SCHEMA)
             with stage("uet_validation"):
-                validate_grounded_response(draft, {f"E{key}": row for key, row in records.items()})
+                validate_grounded_response(
+                    draft,
+                    {f"E{key}": row for key, row in records.items()},
+                    question=question,
+                )
                 selected = [int(key[1:]) for key in draft["cited_evidence_ids"]]
                 if draft["status"] == "answered" and not requested_codes.issubset(set().union(
                     *(programme_codes(records[key]["content"], topic) for key in selected)
@@ -1014,9 +1018,16 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         detected_topics=_detected_topics(effective_question),
         target_years=scope.get("years"),
         missing_years=scope.get("missing_years"),
+        all_items=items,
     )
     if direct is not None:
         direct_text, selected_rows, used_e_markers = direct
+        existing_ids = {id(r) for r in packed}
+        for r in selected_rows:
+            if id(r) not in existing_ids:
+                packed.append(r)
+                existing_ids.add(id(r))
+        by_id = dict(enumerate(packed, 1))
         row_ids = {id(r): idx for idx, r in enumerate(packed, 1)}
         selected_indices = [row_ids[id(r)] for r in selected_rows if id(r) in row_ids]
         citations, citation_numbers = _merge_citations(selected_indices, by_id)
@@ -1106,7 +1117,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             }, ensure_ascii=False)
         )
         try:
-            draft = _generate_grounded(llm, prompt, by_id, codes, topic)
+            draft = _generate_grounded(llm, prompt, by_id, codes, topic, question=effective_question)
         except (LLMRateLimitError, LLMProviderError):
             if allow_provider_fallback:
                 fb = build_provider_fallback(

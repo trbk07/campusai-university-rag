@@ -577,6 +577,7 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 .answer-body {font-size:15.5px;line-height:1.72;color:var(--ink)}
 .answer-body em {font-style:italic;color:#2D4059}
 .answer-quote {margin:6px 0 12px;padding:10px 14px;border-left:3px solid var(--primary);background:#EEF4FC;border-radius:0 10px 10px 0;color:#243B55;font-size:14.5px;line-height:1.6}
+.answer-table th:first-child, .answer-table td:first-child {white-space:nowrap}
 .answer-table tbody tr:nth-child(even) td {background:#FAFCFF}
 .answer-table tbody tr:hover td {background:#EFF5FD}
 .media-gallery {margin-top:14px;border-top:1px solid #E6ECF5;padding-top:14px}

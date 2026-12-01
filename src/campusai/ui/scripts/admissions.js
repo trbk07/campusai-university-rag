@@ -589,7 +589,7 @@ function renderMediaGallery(rawMedia) {
     const img = document.createElement("img");
     img.src = item.imageUrl;
     img.alt = item.caption || item.title || "Hình ảnh UET";
-    img.loading = "lazy";
+    img.loading = "eager";
     img.decoding = "async";
     img.addEventListener("error", () => {
       figure.remove();

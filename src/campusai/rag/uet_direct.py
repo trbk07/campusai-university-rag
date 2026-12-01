@@ -1588,6 +1588,116 @@ def _format_provisional_hsa_2027(rows: list[dict], *, english: bool) -> tuple[st
     return body, [primary]
 
 
+_SCORE_BAND_QUERY_RE = re.compile(
+    r"\b(?:ngam|chon|phu\s+hop|vao\s+(?:duoc|dc)|do\b|dau\b|trung\s+tuyen|co\s+hoi|cua\s+nao|"
+    r"nganh\s+nao|khoi\s+nao|which\s+majors?|what\s+majors?|chances?|options?|eligible)\b"
+)
+_ENGINEERING_MAJOR_RE = re.compile(
+    r"\b(?:ky\s+thuat|co\s+ky\s+thuat|co\s+dien\s+tu|dien\s+tu|vien\s+thong|robot|tu\s+dong|"
+    r"khong\s+gian|hang\s+khong|vat\s+lieu|ban\s+dan|vi\s+mach|may\s+tinh|cong\s+nghe\s+thong\s+tin|"
+    r"tri\s+tue\s+nhan\s+tao|du\s+lieu|mang|an\s+toan|vat\s+ly|nang\s+luong|xay\s+dung)\b"
+)
+
+
+def _try_format_score_band_cutoffs(
+    effective_question: str,
+    candidate_rows: list[dict],
+    *,
+    target_years: list[int] | None = None,
+    english: bool = False,
+) -> tuple[str, list[dict], bool] | None:
+    """List verified UET cutoffs near a user-provided candidate score using exact Decimal comparisons."""
+    folded = fold_text(effective_question)
+    if re.search(r"\b(?:ielts|toefl|hsa|sat|act|nguong|diem\s+san|hoc\s+phi|chi\s+tieu|hoc\s+bong)\b", folded):
+        return None
+    if not _SCORE_BAND_QUERY_RE.search(folded):
+        return None
+
+    score_match = re.search(
+        r"(?<![\w.])(\d{2}(?:[.,]\d{1,2})?)\s*(?:điểm|diem|points?)\b|\b(?:mức\s+điểm|muc\s+diem|điểm(?:\s+thi\s+thử)?)\s+(\d{2}(?:[.,]\d{1,2})?)(?![\w.,])",
+        effective_question.casefold(),
+    )
+    if not score_match:
+        return None
+    target_score = _to_decimal((score_match.group(1) or score_match.group(2) or "").replace(",", "."))
+    if target_score is None or not (Decimal("15") <= target_score <= Decimal("30")):
+        return None
+
+    cutoff_rows = [r for r in candidate_rows if r.get("metadata", {}).get("topic") == "cutoff"]
+    if not cutoff_rows:
+        return None
+    available_years = sorted(
+        {r.get("metadata", {}).get("admission_year") for r in cutoff_rows if isinstance(r.get("metadata", {}).get("admission_year"), int)},
+        reverse=True,
+    )
+    if not available_years:
+        return None
+    chosen_year = next((y for y in (target_years or []) if y in available_years), available_years[0])
+
+    dedup: dict[str, tuple[dict, str, str, Decimal, str]] = {}
+    for row in cutoff_rows:
+        if row.get("metadata", {}).get("admission_year") != chosen_year:
+            continue
+        code, name, dec, raw_label = _cutoff_scalar(row)
+        if not name or dec is None:
+            continue
+        key = (code or name).upper()
+        if key not in dedup:
+            dedup[key] = (row, code, name, dec, raw_label)
+    if not dedup:
+        return None
+
+    prefers_eng = bool(re.search(r"\b(?:ky\s+thuat|engineering|cong\s+nghe|tech)\b", folded))
+    entries = list(dedup.values())
+
+    def _eng_rank(entry: tuple[dict, str, str, Decimal, str]) -> int:
+        if not prefers_eng:
+            return 0
+        txt = fold_text(entry[0].get("content", ""))
+        return 0 if _ENGINEERING_MAJOR_RE.search(txt) else 1
+
+    at_or_below = sorted(
+        [e for e in entries if e[3] <= target_score],
+        key=lambda e: (_eng_rank(e), -(e[3])),
+    )[:5]
+    slightly_above = sorted(
+        [e for e in entries if target_score < e[3] <= target_score + Decimal("1.5")],
+        key=lambda e: (_eng_rank(e), e[3]),
+    )[:5]
+    # Include both safety/match and near-reach rows so candidate sees full picture around their score
+    selected_entries = at_or_below + [e for e in slightly_above if e not in at_or_below]
+    if not selected_entries:
+        selected_entries = sorted(entries, key=lambda e: (_eng_rank(e), abs(e[3] - target_score)))[:6]
+
+    score_disp = str(target_score).replace(".", ",") if not english else str(target_score)
+    selected_rows = [e[0] for e in selected_entries]
+    table_lines = [
+        f"| {'Code' if english else 'Mã'} | {'Programme' if english else 'Ngành đào tạo'} | {'Cutoff' if english else 'Điểm chuẩn'} {chosen_year} | {'Reference note' if english else 'So sánh với mốc tham khảo'} |",
+        "|---|---|---|---|",
+    ]
+    for idx, (_row, code, name, dec, raw_label) in enumerate(selected_entries, 1):
+        code_txt = f"**{code}**" if code else "—"
+        if dec <= target_score:
+            status_txt = f"Below/equal (`<= {score_disp}`)" if english else f"Điểm chuẩn <= {score_disp}"
+        else:
+            diff = (dec - target_score).normalize()
+            diff_str = str(diff).replace(".", ",") if not english else str(diff)
+            status_txt = f"+{diff_str} above" if english else f"Cao hơn +{diff_str} điểm (cần cố gắng thêm)"
+        table_lines.append(f"| {code_txt} | {name} | **{raw_label}** [E{idx}] | {status_txt} |")
+
+    if english:
+        intro = (
+            f"CampusAI cannot guarantee admission, as cutoffs change annually by method, subject combination, and quota. "
+            f"For reference around **{score_disp} points** using published VNU-UET **{chosen_year}** cutoff scores:"
+        )
+    else:
+        intro = (
+            f"CampusAI không thể cam kết đỗ hay trượt vì điểm chuẩn thay đổi từng năm theo chỉ tiêu, phương thức và tổ hợp xét tuyển. "
+            f"Dưới đây là các ngành VNU-UET có điểm chuẩn công bố năm **{chosen_year}** gần mốc **{score_disp} điểm** để bạn tham khảo định hướng:"
+        )
+    return intro + "\n\n" + "\n".join(table_lines), selected_rows, True
+
+
 def try_direct_verified_answer(
     *,
     question: str,
@@ -1601,6 +1711,7 @@ def try_direct_verified_answer(
     detected_topics: set[str],
     target_years: list[int] | None = None,
     missing_years: list[int] | None = None,
+    all_items: list[dict] | None = None,
 ) -> tuple[str, list[dict], bool] | None:
     """Return (formatted_answer, selected_rows, used_e_markers) when verified structured rows suffice directly.
 
@@ -1696,6 +1807,28 @@ def try_direct_verified_answer(
         )
     ):
         res = _try_format_methods_with_scores(question, packed_rows, english=english)
+        if res is not None:
+            return res
+
+    cutoff_pool = list(all_items or packed_rows)
+    matched_specific_prog = bool(
+        subject_hint
+        and any(
+            _match_row_to_programme(r, requested_codes, subject_hint)
+            for r in cutoff_pool
+            if r.get("metadata", {}).get("topic") == "cutoff"
+        )
+    )
+    if not requested_codes and topic in {"cutoff", "methods", None} and (
+        not matched_specific_prog
+        or re.search(r"\b(?:may\s+nganh|cac\s+nganh|nhung\s+nganh|nganh\s+nao|cua\s+nao|which\s+majors?|what\s+majors?)\b", fold_text(effective_question))
+    ):
+        res = _try_format_score_band_cutoffs(
+            effective_question,
+            cutoff_pool,
+            target_years=target_years,
+            english=english,
+        )
         if res is not None:
             return res
 
