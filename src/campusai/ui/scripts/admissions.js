@@ -123,11 +123,20 @@ function safeUetUrl(rawUrl, page, sectionId) {
   return url;
 }
 
+function dedupTitleSegments(rawTitle) {
+  const parts = String(rawTitle || "Thông báo tuyển sinh UET").split(" / ").map((part) => part.trim()).filter(Boolean);
+  const unique = [];
+  for (const part of parts) {
+    if (!unique.includes(part)) unique.push(part);
+  }
+  return unique.join(" / ") || "Thông báo tuyển sinh UET";
+}
+
 function sourceCard(citation, index) {
   const url = safeUetUrl(citation.attachment_url || citation.url, citation.page, citation.section_id);
   if (!url) return null;
   const card = element("div", "source", "");
-  const link = element("a", "source-title", "[" + index + "] " + (citation.title || "Thông báo tuyển sinh UET"));
+  const link = element("a", "source-title", "[" + index + "] " + dedupTitleSegments(citation.title));
   link.href = url.href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -287,7 +296,9 @@ function appendInlineFormatted(targetNode, text, onCiteClick) {
       targetNode.append(element("code", "", token.slice(1, -1)));
     } else if (match[2]) {
       const idx = Number(match[2]);
-      const chip = element("button", "cite-chip", "[" + idx + "]");
+      const nextChar = text.slice(tokenRe.lastIndex, tokenRe.lastIndex + 1);
+      const hasTightPunct = /^[.,;:!?)\]]$/.test(nextChar);
+      const chip = element("button", hasTightPunct ? "cite-chip cite-chip-punct" : "cite-chip", "[" + idx + "]");
       chip.type = "button";
       chip.setAttribute("aria-label", "Mở nguồn tham khảo " + idx);
       chip.addEventListener("click", () => onCiteClick && onCiteClick(idx));
@@ -316,14 +327,74 @@ function appendInlineFormatted(targetNode, text, onCiteClick) {
   }
 }
 
+function parseTableRow(line) {
+  const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  return trimmed.split("|").map((cell) => cell.trim());
+}
+
+function isTableSeparator(line) {
+  const cells = parseTableRow(line);
+  return cells.length >= 2 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
+function isTableRowLine(line) {
+  const trimmed = line.trim();
+  return trimmed.includes("|") && parseTableRow(trimmed).length >= 2;
+}
+
+function isOrderedListLine(line) {
+  const m = line.match(/^\s*(\d{1,2})\.\s+(.+)$/);
+  return Boolean(m && Number(m[1]) >= 1 && Number(m[1]) <= 99);
+}
+
 function renderFormattedAnswer(container, rawText, onCiteClick) {
-  const blocks = String(rawText || "").replace(/\r\n/g, "\n").split(/\n{2,}/);
+  const cleanedText = String(rawText || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/(\[\d+\])[ \t]+([.,;:!?])/g, "$1$2");
+  const blocks = cleanedText.split(/\n{2,}/);
   for (const rawBlock of blocks) {
     const lines = rawBlock.split("\n").map((l) => l.trimEnd()).filter((l) => l.trim() !== "");
     if (!lines.length) continue;
     let i = 0;
     while (i < lines.length) {
-      if (/^\s*[-•]\s+/.test(lines[i])) {
+      const headingMatch = lines[i].match(/^\s*(#{1,4})\s+(.+)$/);
+      if (headingMatch) {
+        const level = headingMatch[1].length <= 2 ? "h3" : "h4";
+        const cls = level === "h3" ? "answer-heading" : "answer-subheading";
+        const heading = element(level, cls, "");
+        appendInlineFormatted(heading, headingMatch[2].trim(), onCiteClick);
+        container.append(heading);
+        i += 1;
+      } else if (i + 1 < lines.length && isTableRowLine(lines[i]) && isTableSeparator(lines[i + 1])) {
+        const headers = parseTableRow(lines[i]);
+        const wrap = element("div", "answer-table-wrap", "");
+        const table = element("table", "answer-table", "");
+        const thead = element("thead", "", "");
+        const headRow = element("tr", "", "");
+        for (const hCell of headers) {
+          const th = element("th", "", "");
+          appendInlineFormatted(th, hCell, onCiteClick);
+          headRow.append(th);
+        }
+        thead.append(headRow);
+        table.append(thead);
+        const tbody = element("tbody", "", "");
+        i += 2;
+        while (i < lines.length && isTableRowLine(lines[i])) {
+          const cells = parseTableRow(lines[i]);
+          const tr = element("tr", "", "");
+          for (let c = 0; c < headers.length; c += 1) {
+            const td = element("td", "", "");
+            appendInlineFormatted(td, cells[c] ?? "", onCiteClick);
+            tr.append(td);
+          }
+          tbody.append(tr);
+          i += 1;
+        }
+        table.append(tbody);
+        wrap.append(table);
+        container.append(wrap);
+      } else if (/^\s*[-•]\s+/.test(lines[i])) {
         const ul = element("ul", "answer-list", "");
         while (i < lines.length && /^\s*[-•]\s+/.test(lines[i])) {
           const li = element("li", "", "");
@@ -332,9 +403,27 @@ function renderFormattedAnswer(container, rawText, onCiteClick) {
           i += 1;
         }
         container.append(ul);
+      } else if (isOrderedListLine(lines[i])) {
+        const ol = element("ol", "answer-list answer-olist", "");
+        const firstMatch = lines[i].match(/^\s*(\d{1,2})\.\s+/);
+        if (firstMatch && Number(firstMatch[1]) > 1) {
+          ol.start = Number(firstMatch[1]);
+        }
+        while (i < lines.length && isOrderedListLine(lines[i])) {
+          const li = element("li", "", "");
+          appendInlineFormatted(li, lines[i].replace(/^\s*\d{1,2}\.\s+/, ""), onCiteClick);
+          ol.append(li);
+          i += 1;
+        }
+        container.append(ol);
       } else {
         const paraLines = [];
-        while (i < lines.length && !/^\s*[-•]\s+/.test(lines[i])) {
+        while (
+          i < lines.length &&
+          !/^\s*(?:#{1,4}\s+|[-•]\s+)/.test(lines[i]) &&
+          !isOrderedListLine(lines[i]) &&
+          !(i + 1 < lines.length && isTableRowLine(lines[i]) && isTableSeparator(lines[i + 1]))
+        ) {
           paraLines.push(lines[i]);
           i += 1;
         }
@@ -475,8 +564,14 @@ year.addEventListener("change", () => {
 
 document.querySelectorAll("[data-question]").forEach((button) => {
   button.addEventListener("click", () => {
-    question.value = button.dataset.question;
+    const preset = button.dataset.question || "";
+    question.value = preset;
     resizeQuestion(); showMenu(false); question.focus();
+    const placeholder = "[tên hoặc mã ngành]";
+    const pos = preset.indexOf(placeholder);
+    if (pos !== -1 && typeof question.setSelectionRange === "function") {
+      question.setSelectionRange(pos, pos + placeholder.length);
+    }
   });
 });
 

@@ -21,13 +21,13 @@ _YEAR_EXCLUSION = re.compile(
 _TOPICS = {
     "tuition": r"\b(?:hoc phi|tuition|tuition fees?|cost)\b",
     "scholarships": r"\b(?:hoc bong|scholarships?)\b",
-    "contact": r"\b(?:lien he|so dien thoai|sdt|hotline|email|e mail|tu van|dia chi|contacts?|phone)\b",
+    "contact": r"\b(?:lien he|so dien thoai|sdt|hotline|email|e mail|tu van|dia chi(?!(?:\s+web|\s+website|\s+dang\s+ky|\s+nop\s+truc\s+tuyen|\s+truy\s+cap)\b)|contacts?|phone)\b",
     "cutoff": r"\b(?:diem chuan|diem trung tuyen|lay\s+(?:bao\s+nhieu|bn|bnh|may)\s+diem|(?:bao\s+nhieu|bn|bnh|may)\s+diem|diem\s+(?:dau\s+vao|thi|xet)|cutoffs?|admission scores?)\b",
     "entry_threshold": r"\b(?:nguong(?: dau vao| bao dam)?|diem san|entry threshold|minimum score)\b",
     "enrolment": r"\b(?:ho\s+so\s+nhap\s+hoc|thu\s+tuc\s+nhap\s+hoc|minh\s+chung|studenthub|enrol[l]?ment|(?<!sinh vien moi )(?<!sinh vien )nhap hoc)\b",
-    "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen truoc|han dang ky|ma truong|ma co so|le phi xet tuyen)\b",
+    "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen|han dang ky|ma truong|ma co so|le phi xet tuyen|(?:toi da|may|bao nhieu)\s+nguyen vong|dia chi\s+(?:web|dang ky|nop truc tuyen))\b",
     "programmes": r"\b(?:nganh nao|cac nganh|danh sach nganh|chi tieu|so luong tuyen sinh|dao tao nhung nganh|programmes?|majors?|quotas?)\b",
-    "methods": r"\b(?:phuong thuc|to hop|dieu kien xet tuyen|xet tuyen bang cach nao|dung chung|admissions methods)\b",
+    "methods": r"\b(?:phuong thuc|to hop|dieu kien xet tuyen|xet tuyen bang cach nao|dung chung|nguon\s+(?:tuyen|xet\s+tuyen)|admissions methods)\b",
 }
 _TOPIC_QUERY = {
     "tuition": "Học phí", "scholarships": "Học bổng", "contact": "Liên hệ",
@@ -232,7 +232,7 @@ def _detected_topics(question):
     }
     if "enrolment" in topics:
         topics.discard("methods")
-        if re.search(r"\b(?:nop o dau|dia chi dang ky)\b", folded):
+        if re.search(r"\b(?:nop(?:\s+truc\s+tuyen)?\s+(?:o|qua|tai)\s+dau|dia chi dang ky)\b", folded):
             topics.add("applications")
     if "entry_threshold" in topics:
         topics.discard("methods")
@@ -376,7 +376,7 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     current_subject = _programme_subject(question, items=items)
     local_subject = bool(current_subject)
     subject_deixis = bool(re.search(r"\bnganh (?:do|nay|ay)\b", folded)) and not local_subject
-    period_deixis = bool(re.search(r"\b(?:nam|mua) (?:do|nay|ay)\b", folded)) and not explicit_year
+    period_deixis = bool(re.search(r"\b(?:nam|mua) (?:do|ay)\b", folded) or (users and re.search(r"\b(?:nam|mua) nay\b", folded))) and not explicit_year
     discourse_deixis = bool(re.search(r"(?:(?<!\bthoi\s)\bdiem do\b|\b(?:quy dinh do|nhu (?:tren|vay)|thi sao)\b)", folded))
     correction_followup = bool(_CORRECTION_CUE.search(folded) or _MULTI_YEAR_ANAPHORA.search(folded))
     leading_continuation = bool(re.match(r"^\s*(?:the(?:\s+con)?|con|vay(?:\s+con)?|how\s+about|what\s+about)\b", folded))

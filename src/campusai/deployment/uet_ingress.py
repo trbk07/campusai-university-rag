@@ -158,6 +158,10 @@ def public_uet_ingress(
 
     inference_slot = BoundedSemaphore(1)
     fast_limiter = _FastPathRateLimiter(client_rpm=fast_path_rpm, global_rpm=max(fast_path_rpm * 5, 300))
+    policy = getattr(admission, 'policy', None)
+    invalid_client_rpm = policy[2] if isinstance(policy, tuple) and len(policy) >= 3 and isinstance(policy[2], int) else fast_path_rpm
+    invalid_global_rpm = policy[1] if isinstance(policy, tuple) and len(policy) >= 2 and isinstance(policy[1], int) else max(invalid_client_rpm * 5, 15)
+    invalid_limiter = _FastPathRateLimiter(client_rpm=invalid_client_rpm, global_rpm=invalid_global_rpm)
     allowed_cors_headers = {'content-type', ''} | ({'x-staging-token'} if expected_staging_token else set())
     cors_allow_header_value = 'Content-Type, X-Staging-Token' if expected_staging_token else 'Content-Type'
 
@@ -238,22 +242,47 @@ def public_uet_ingress(
                 return start_response(status, headers, exc_info)
 
             try:
+                validate_fn = getattr(app, 'validate_query_request', None)
                 zero_cost_fn = getattr(app, 'try_zero_cost_query', None)
-                ctype = environ.get('CONTENT_TYPE', '').split(';', 1)[0].lower()
-                clen_raw = environ.get('CONTENT_LENGTH')
-                try:
-                    clen = int(clen_raw) if clen_raw else 0
-                except ValueError:
-                    clen = -1
-                if callable(zero_cost_fn) and ctype == 'application/json' and 0 < clen <= 16 * 1024:
-                    fast_delay = fast_limiter.check_delay(client)
-                    if fast_delay is not None:
-                        return reject('client_rate', 429, fast_delay)
-                    try:
-                        raw_body = _read(downstream, 16 * 1024)
-                    except WebError:
-                        raw_body = None
+                raw_body = None
+                if callable(validate_fn):
+                    orig_stream = downstream.get('wsgi.input')
+                    orig_pos = orig_stream.tell() if (orig_stream is not None and getattr(orig_stream, 'seekable', lambda: False)()) else None
+                    captured_start = []
+                    raw_body, _payload, err_resp = validate_fn(
+                        downstream,
+                        lambda status, headers, exc_info=None: captured_start.append((status, headers, exc_info)),
+                    )
+                    if orig_pos is not None:
+                        orig_stream.seek(orig_pos)
+                    if err_resp is not None:
+                        inv_delay = invalid_limiter.check_delay(client)
+                        if inv_delay is not None:
+                            return reject('client_rate', 429, inv_delay)
+                        invalid_limiter.record(client)
+                        if captured_start:
+                            s_status, s_headers, s_exc = captured_start[0]
+                            cors_start(s_status, s_headers, s_exc)
+                        return err_resp
+                    downstream['wsgi.input'] = BytesIO(raw_body)
+                    downstream['CONTENT_LENGTH'] = str(len(raw_body))
+                if callable(zero_cost_fn):
+                    if raw_body is None:
+                        ctype = environ.get('CONTENT_TYPE', '').split(';', 1)[0].lower()
+                        clen_raw = environ.get('CONTENT_LENGTH')
+                        try:
+                            clen = int(clen_raw) if clen_raw else 0
+                        except ValueError:
+                            clen = -1
+                        if ctype == 'application/json' and 0 < clen <= 16 * 1024:
+                            try:
+                                raw_body = _read(downstream, 16 * 1024)
+                            except WebError:
+                                raw_body = None
                     if raw_body is not None:
+                        fast_delay = fast_limiter.check_delay(client)
+                        if fast_delay is not None:
+                            return reject('client_rate', 429, fast_delay)
                         downstream['wsgi.input'] = BytesIO(raw_body)
                         downstream['CONTENT_LENGTH'] = str(len(raw_body))
                         fast_result = zero_cost_fn(downstream, cors_start, body_bytes=raw_body)
@@ -261,6 +290,7 @@ def public_uet_ingress(
                             fast_limiter.record(client)
                             return fast_result
                         downstream['wsgi.input'] = BytesIO(raw_body)
+                        downstream['CONTENT_LENGTH'] = str(len(raw_body))
                 try:
                     admission.reserve(client)
                 except AdmissionDenied as error:

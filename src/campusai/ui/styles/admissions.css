@@ -512,10 +512,20 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 .answer-body strong {color:#0F172A;font-weight:650}
 .answer-body code {background:#E8F0FC;color:var(--primary);padding:1px 6px;border-radius:6px;font-size:0.9em}
 .answer-list {margin:4px 0 12px;padding-left:20px;line-height:1.7}
+.answer-olist {list-style:decimal}
 .answer-list li {margin-bottom:6px;overflow-wrap:anywhere}
 .answer-list li:last-child {margin-bottom:0}
+.answer-heading {font-size:16px;font-weight:700;color:var(--primary);margin:10px 0 6px;line-height:1.4}
+.answer-subheading {font-size:15px;font-weight:650;color:var(--ink);margin:8px 0 4px;line-height:1.45}
+.answer-heading:first-child,.answer-subheading:first-child {margin-top:0}
+.answer-table-wrap {overflow-x:auto;max-width:100%;margin:6px 0 12px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.answer-table {width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;text-align:left}
+.answer-table th,.answer-table td {padding:8px 10px;border-bottom:1px solid #E6ECF5;vertical-align:top;overflow-wrap:anywhere}
+.answer-table th {background:#E8F0FC;color:var(--primary);font-weight:650;white-space:nowrap}
+.answer-table tr:last-child td {border-bottom:0}
 .inline-link {color:var(--primary);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.cite-chip {display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--primary);background:#E8F0FC;border-radius:6px;padding:0 6px;margin:0 2px;line-height:1.5;vertical-align:baseline;transition:background-color .15s}
+.cite-chip {display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--primary);background:#E8F0FC;border-radius:6px;padding:0 6px;margin:0 1px 0 2px;line-height:1.5;vertical-align:baseline;transition:background-color .15s}
+.cite-chip.cite-chip-punct {margin-right:0}
 .cite-chip:hover {background:#D2E2FA}
 .answer-actions {display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .answer-actions .copy {margin-top:0}

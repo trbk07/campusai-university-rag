@@ -137,8 +137,9 @@ def _social_response(question: str, *, english: bool = False, semantic_meta: str
 def _is_prediction_query(folded: str) -> bool:
     return bool(
         re.search(
-            r"\b(?:chac(?:\s+chan)?|cam\s+ket|bao\s+dam|du\s+doan|xac\s+suat|co\s+do\s+khong|co\s+dau\s+khong|kha\s+nang\s+do)\b.{0,40}\b(?:do|dau(?!\s+vao)|truot)\b"
-            r"|\bco\s+chac\s+(?:do|dau(?!\s+vao))\b",
+            r"\b(?:chac(?:\s+chan)?|cam\s+ket|bao\s+dam|du\s+doan|xac\s+suat|lieu(?:\s+co)?|kha\s+nang(?:\s+do)?|co\s+chac)\b.{0,40}\b(?:do|dau(?!\s+vao)|truot)\b"
+            r"|\bco\s+(?:do|dau(?!\s+vao))\s+khong\b"
+            r"|\bco\s+(?:do|dau(?!\s+vao))\b.{0,30}\bkhong\b",
             folded,
         )
         and not re.search(r"\bbao\s+dam\s+chat\s+luong\b", folded)
@@ -171,10 +172,12 @@ def _policy_response(question, *, year=None, allow_future=False, allow_scored_pr
                 "Bạn hãy dùng cổng tuyển sinh chính thức của UET để tự nộp hồ sơ; mình có thể giải thích các giấy tờ được nguồn công bố.")
     if re.search(r"\b(?:bach khoa ha noi|dai hoc bach khoa|kinh te quoc dan|ngoai thuong|buu chinh vien thong|dai hoc fpt|hust|ftu|ptit|truong khac|ngoai uet|cao hoc|thac si|tien si|sau dai hoc|thoi tiet|bong da|viet code|nau an|master|phd|weather)\b", folded):
         if english:
-            return ("outside_scope", "CampusAI only assists with VNU-UET undergraduate admissions (programmes, cutoffs, methods, tuition, scholarships, and enrolment). "
-                    "Your question is outside that scope—try asking about a UET undergraduate programme or admissions requirement.")
-        return ("outside_scope", "CampusAI hiện chỉ tư vấn tuyển sinh đại học chính quy của UET (ngành học, chỉ tiêu, điểm chuẩn, phương thức, học phí, học bổng và thủ tục nhập học). "
-                "Câu hỏi này nằm ngoài phạm vi nguồn UET đại học chính quy nên mình chưa hỗ trợ được.")
+            return ("outside_scope", "CampusAI's data and domain strictly cover **VNU-UET undergraduate admissions** "
+                    "(programmes, quotas, cutoff scores, entry thresholds, admissions methods, tuition fees, scholarships, and enrolment procedures). "
+                    "Your message is outside this admissions domain—try asking anything about VNU-UET undergraduate admissions!")
+        return ("outside_scope", "Dữ liệu của CampusAI chỉ phục vụ domain **tuyển sinh đại học chính quy Trường Đại học Công nghệ — ĐHQGHN (VNU-UET)** "
+                "(ngành học, chỉ tiêu, điểm chuẩn, ngưỡng đầu vào, phương thức xét tuyển, học phí, học bổng và thủ tục nhập học). "
+                "Câu hỏi này nằm ngoài phạm vi dữ liệu tuyển sinh của hệ thống nên mình chưa hỗ trợ được — bạn có thể hỏi bất kỳ thông tin nào về tuyển sinh VNU-UET nhé!")
     if re.search(r"\b(?:mau thuan|xung dot|khac nhau|cho ghi).{0,50}\b(?:ngay|date|mo cong|han)\b", folded):
         return ("source_conflict", "Các nguồn đang được kiểm chứng chưa thống nhất về mốc thời gian này, nên CampusAI chưa thể chốt một ngày chắc chắn. "
                 "Mình không tự chọn một nguồn để biến thành lịch chính thức; hãy kiểm tra thông báo cập nhật trên cổng tuyển sinh UET.")
@@ -357,14 +360,14 @@ def _generate_grounded(llm, prompt, records, requested_codes, topic):
             header, separator, payload = original_prompt.partition("\n")
             prompt = header + " VALIDATION_REPAIR: " + json.dumps({
                 "validation_error": str(error),
-                "instruction": "Return the same four-field JSON using only the supplied evidence. Correct the validation error; separate cited clauses by source. If evidence is insufficient, abstain. Do not add facts.",
+                "instruction": "Return the same four-field JSON using only the supplied evidence. Preserve the required output language stated in the prompt header (English if English was requested). Correct the validation error; separate cited clauses by source. If evidence is insufficient, abstain. Do not add facts.",
             }, ensure_ascii=False) + separator + payload
 
 
 def _split_mixed_clauses(question: str) -> list[str]:
     """Split a compound prompt into candidate clauses while preserving programme/year conjunctions."""
-    # First split strong delimiters (? ; \n), then cautious conjunction splits
-    rough = [part.strip() for part in re.split(r"[?;\n]+|,\s*", question) if part.strip()]
+    # First split strong delimiters (? ; \n) and non-decimal commas, then cautious conjunction splits
+    rough = [part.strip() for part in re.split(r"[?;\n]+|,\s+|(?<!\d),(?!\d)", question) if part.strip()]
     clauses: list[str] = []
     for chunk in rough:
         parts = re.split(r"\s+\b(?:và|còn|đồng thời|ngoài ra|and)\b\s+", chunk, flags=re.I)
@@ -411,8 +414,14 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 cl_en = _is_english_query(cl)
                 cl_prog = bool(_programme_subject(cl, items=items))
                 cl_yr = bool(_requested_years(cl))
-                cl_sem = classify_semantic_intent(cl, has_programme=cl_prog, has_year=cl_yr)
+                cl_sem = classify_semantic_intent(
+                    cl, has_programme=cl_prog, has_year=cl_yr, has_history=bool(history)
+                )
                 cl_topics = _detected_topics(cl)
+                cl_folded = _fold_policy_text(cl)
+                is_followup_fragment = bool(
+                    history and re.search(r"\b(?:van\s+hai\s+nam|hai\s+nam\s+do|nam\s+(?:do|nay|ay|truoc|ngoai)|nham\s+mat)\b", cl_folded)
+                )
                 cl_pol = _policy_response(cl, allow_scored_prediction=True, english=english)
                 if cl_sem["kind"] == "meta" and cl_sem["intent"] in {"author", "affiliation"} and not cl_topics:
                     meta_prefixes.append(
@@ -420,8 +429,9 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                         if cl_sem["intent"] == "author"
                         else get_bot_affiliation_statement(english=english)
                     )
-                elif (cl_pol and cl_pol[0] == "outside_scope") or (
-                    cl_sem["kind"] == "meta" and cl_sem["intent"] == "outside_scope" and not cl_topics
+                elif not is_followup_fragment and (
+                    (cl_pol and cl_pol[0] == "outside_scope")
+                    or (cl_sem["kind"] == "meta" and cl_sem["intent"] == "outside_scope" and not cl_topics)
                 ):
                     outside_clauses.append(cl)
                 elif cl_topics or cl_prog or cl_yr or re.search(r"\b(?:uet|dhcn|tuyen sinh)\b", _fold_policy_text(cl)):
@@ -452,6 +462,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         question,
         has_programme=bool(_programme_subject(question, items=items)),
         has_year=bool(_requested_years(question)),
+        has_history=bool(history),
     )
     semantic_meta = sem["intent"] if sem["kind"] == "meta" else None
     social = _social_response(question, english=english, semantic_meta=semantic_meta)

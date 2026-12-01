@@ -1,8 +1,9 @@
 """Direct verified answers from structured UET corpus rows without LLM calls."""
 from __future__ import annotations
 
-import re
 from decimal import Decimal, InvalidOperation
+from difflib import SequenceMatcher
+import re
 
 from campusai.rag.uet_intent import fold_text
 
@@ -307,25 +308,125 @@ def _try_format_composite_enrolment(packed_rows: list[dict], *, english: bool) -
     return "\n\n".join(sections), used, True
 
 
+def _format_entry_threshold_synthesis(
+    thresh_rows: list[dict],
+    ref_fn,
+    *,
+    english: bool,
+) -> str:
+    """Dynamically summarize retrieved entry_threshold rules and tier values."""
+    t_head = next((r for r in thresh_rows if "thống nhất với tất cả" in r.get("content", "").lower()), None)
+    t_refs = [
+        r for r in thresh_rows
+        if r is not t_head and _to_decimal(_parse_pipe_fields(r.get("content", "")).get("ngưỡng đầu vào")) is not None
+    ]
+    if not t_head and not t_refs:
+        return ""
+    by_val: dict[str, list[tuple[str, str, dict]]] = {}
+    for row in t_refs:
+        fields = _parse_pipe_fields(row.get("content", ""))
+        code, name = _extract_code_and_name(fields)
+        val = fields.get("ngưỡng đầu vào", "").strip()
+        if val:
+            by_val.setdefault(val, []).append((code, name, row))
+    parts: list[str] = []
+    if t_head:
+        h_ref = ref_fn(t_head)
+        year = t_head.get("metadata", {}).get("admission_year") or ""
+        if english:
+            parts.append(
+                f"For {year}, VNU-UET applies the minimum entry threshold uniformly across all admission methods and subject combinations "
+                f"(on a 30-point converted scale, already including regional and priority points) {h_ref}."
+            )
+        else:
+            parts.append(
+                f"Ngưỡng bảo đảm chất lượng đầu vào năm {year} được áp dụng thống nhất với tất cả các phương thức và tổ hợp xét tuyển "
+                f"(sau khi quy đổi về thang điểm 30, đã bao gồm điểm ưu tiên khu vực và đối tượng) {h_ref}."
+            )
+    if by_val:
+        tier_lines: list[str] = []
+        for val, items_list in sorted(by_val.items(), key=lambda kv: -(_to_decimal(kv[0]) or Decimal(0))):
+            refs = "".join(ref_fn(r) for _, _, r in items_list)
+            labels = ", ".join(f"{name} ({code})" if code else name for code, name, _ in items_list)
+            if english:
+                tier_lines.append(f"- **Minimum threshold {val} (30-point scale):** {labels} {refs}")
+            else:
+                tier_lines.append(f"- **Ngưỡng đầu vào {val} điểm (thang 30):** {labels} {refs}")
+        subset_note = ""
+        if len(t_refs) < 20:
+            subset_note = (
+                f" (showing the {len(t_refs)} programme threshold records retrieved in context)"
+                if english else
+                f" (theo {len(t_refs)} bản ghi ngưỡng đầu vào từng ngành đã truy xuất)"
+            )
+        intro = (
+            f"Published entry-threshold groups{subset_note}:"
+            if english else
+            f"Các mức ngưỡng đầu vào cụ thể theo từng nhóm ngành{subset_note}:"
+        )
+        parts.append(intro + "\n" + "\n".join(tier_lines))
+    return "\n\n".join(parts)
+
+
 def _try_format_methods_with_scores(
     question: str,
     packed_rows: list[dict],
     *,
     english: bool,
 ) -> tuple[str, list[dict], bool] | None:
-    """Answer 2026 admission methods combined with user-provided IELTS / HSA scores from verified corpus tables."""
+    """Answer admission methods combined with IELTS / HSA / SAT scores & thresholds from verified corpus tables."""
     folded = fold_text(question)
-    ielts_m = re.search(r"\bielts\s*(\d+(?:[.,]\d+)?)\b", folded)
-    hsa_m = re.search(r"\bhsa\s*(\d+(?:[.,]\d+)?)\b", folded)
-    if not (ielts_m or hsa_m):
+    # Match against raw question first so decimal scores like 6.5 / 7.5 are never split by fold_text
+    ielts_m = re.search(
+        r"\bielts(?:\s+academic)?(?:\s+(?:dat|đạt|duoc|được|muc|mức|band|score|of|la|là|tu|từ))*\s*(\d+(?:[.,]\d+)?)\b"
+        r"|\b(\d+(?:[.,]\d+)?)\s*(?:diem\s+|điểm\s+)?ielts(?:\s+academic)?\b",
+        question,
+        re.I,
+    )
+    hsa_m = re.search(r"\bhsa\s*(\d+(?:[.,]\d+)?)\b", question, re.I)
+    sat_m = re.search(r"\bsat\s*(\d+(?:[.,]\d+)?)(?:\s*/\s*\d+)?\b", question, re.I)
+    asks_sat = bool(re.search(r"\bsat\b", folded))
+    asks_hsa = bool(re.search(r"\bhsa\b", folded))
+    asks_threshold = bool(re.search(r"\b(?:nguong|diem toi thieu|diem san|minimum score|entry threshold)\b", folded))
+    asks_online_cert = bool(
+        re.search(r"\b(?:ielts|toefl)\b", folded)
+        and re.search(r"\b(?:online|truc tuyen|o nha|tai nha|home edition|internet)\b", folded)
+    )
+    if not (ielts_m or hsa_m or sat_m or asks_online_cert or (asks_sat and asks_threshold) or (asks_hsa and asks_threshold)):
         return None
     methods_rows = [r for r in packed_rows if r.get("metadata", {}).get("topic") == "methods"]
-    if not methods_rows:
+    thresh_rows = [r for r in packed_rows if r.get("metadata", {}).get("topic") == "entry_threshold"]
+    if not methods_rows and not thresh_rows:
         return None
+
+    if asks_online_cert and not (ielts_m or hsa_m or sat_m):
+        online_row = next(
+            (r for r in methods_rows if "không chấp nhận chứng chỉ thi online" in r.get("content", "").lower()),
+            None,
+        )
+        if online_row is not None:
+            yr = online_row.get("metadata", {}).get("admission_year") or ""
+            if english:
+                ans = (
+                    f"No — for {yr} undergraduate admissions, VNU-UET **does not accept online English certificates** "
+                    f"(certificates must cover all 4 skills and remain valid within 2 years from the test date) [E1]."
+                )
+            else:
+                ans = (
+                    f"**Không.** Trong kỳ tuyển sinh năm {yr}, Trường ĐH Công nghệ (ĐHQGHN) **không chấp nhận chứng chỉ tiếng Anh thi online** "
+                    f"(chứng chỉ phải đủ 4 kỹ năng và còn thời hạn sử dụng 2 năm kể từ ngày thi) [E1]."
+                )
+            return ans, [online_row], True
 
     overview_row = next((r for r in methods_rows if "2.2. phương thức tuyển sinh" in r.get("content", "").lower()), None)
     hsa_rule_row = next((r for r in methods_rows if "2.2.2." in r.get("content", "").lower()), None)
-    if not overview_row and not hsa_rule_row:
+    sat_rule_row = next((r for r in methods_rows if "2.2.3." in r.get("content", "").lower()), None)
+
+    if asks_sat and not sat_rule_row:
+        return None
+    if asks_hsa and not hsa_rule_row:
+        return None
+    if asks_threshold and (asks_sat or asks_hsa) and not thresh_rows:
         return None
 
     used: list[dict] = []
@@ -349,10 +450,10 @@ def _try_format_methods_with_scores(
                 f"(b) kết quả thi tốt nghiệp THPT năm 2026 đạt ngưỡng đầu vào; (c) kết quả thi Đánh giá năng lực (HSA) do ĐHQGHN tổ chức; và (d) kết quả thi chuẩn hóa SAT {r_ref}."
             )
 
+    conv_row = None
+    bonus_row = None
     if ielts_m:
-        u_ielts = _to_decimal(ielts_m.group(1))
-        conv_row = None
-        bonus_row = None
+        u_ielts = _to_decimal(ielts_m.group(1) or ielts_m.group(2))
         for r in methods_rows:
             c = r.get("content", "")
             fields = _parse_pipe_fields(c)
@@ -364,18 +465,20 @@ def _try_format_methods_with_scores(
                 (len(nums) == 1 and u_ielts == nums[0])
                 or (len(nums) == 2 and nums[0] <= u_ielts <= nums[1])
             )
-            if in_band and "điểm quy đổi" in fields:
+            if in_band and any(k.startswith("điểm quy đổi") for k in fields):
                 conv_row = (r, fields)
-            elif in_band and "điểm cộng khuyến khích (thang 30)" in fields:
+            elif in_band and any(k.startswith("điểm cộng khuyến khích") for k in fields):
                 bonus_row = (r, fields)
         if conv_row:
             cr, cf = conv_row
             c_ref = ref(cr)
-            conv_score = cf["điểm quy đổi (thang 10)"] if "điểm quy đổi (thang 10)" in cf else cf.get("điểm quy đổi", "")
+            conv_key = next(k for k in cf if k.startswith("điểm quy đổi"))
+            conv_score = cf[conv_key]
             if english:
+                conv_disp = conv_score.replace(",", ".")
                 sections.append(
-                    f"For IELTS Academic {cf['ielts academic']}: UET allows converting it to **{conv_score}/10** for English in subject combinations containing English, "
-                    f"or using bonus points for combinations/HSA exams without English (must be 4 skills, non-online, valid within 2 years) {c_ref}."
+                    f"For IELTS Academic {cf['ielts academic']}: VNU-UET allows converting it to **{conv_disp}/10** for English in subject combinations containing English, "
+                    f"or using bonus points for subject combinations/HSA exams without English (certificate must cover all 4 skills, be non-online, and remain valid within 2 years of test date) {c_ref}."
                 )
             else:
                 sections.append(
@@ -385,13 +488,15 @@ def _try_format_methods_with_scores(
         if bonus_row:
             br, bf = bonus_row
             b_ref = ref(br)
-            b_val = bf["điểm cộng khuyến khích (thang 30)"]
+            bonus_key = next(k for k in bf if k.startswith("điểm cộng khuyến khích"))
+            b_val = bf[bonus_key]
             cap_row = next((r for r in methods_rows if "5.2." in r.get("content", "").lower() or "tổng điểm cộng" in r.get("content", "").lower()), None)
             cap_ref = ref(cap_row) if cap_row else ""
             if english:
+                b_disp = b_val.replace(",", ".")
                 cap_note = f" Note that total bonus points cannot exceed 10% of the 30-point scale and total score cannot exceed 30 {cap_ref}." if cap_ref else ""
                 sections.append(
-                    f"Under the bonus-point rule for IELTS Academic {bf['ielts academic']}, the bonus is **{b_val} point(s)** on a 30-point scale for non-English THPT combinations or into the HSA exam without English {b_ref}.{cap_note}"
+                    f"Under the bonus-point rule for IELTS Academic {bf['ielts academic']}, the bonus is **{b_disp} point(s)** on a 30-point scale for non-English THPT combinations or into the HSA exam without English {b_ref}.{cap_note}"
                 )
             else:
                 cap_note = f" Tổng điểm cộng không vượt quá 10% thang tối đa và tổng điểm xét không vượt quá 30 {cap_ref}." if cap_ref else ""
@@ -399,34 +504,93 @@ def _try_format_methods_with_scores(
                     f"Nếu chọn phương án cộng điểm khuyến khích (thay cho quy đổi môn Tiếng Anh), mức IELTS {bf['ielts academic']} được cộng **{b_val} điểm (thang 30)** vào tổ hợp không có Tiếng Anh hoặc **vào bài thi HSA không có môn Tiếng Anh** {b_ref}.{cap_note}"
                 )
 
-    if hsa_m:
-        hsa_val = hsa_m.group(1).replace(".", ",")
-        h_ref = ref(hsa_rule_row) if hsa_rule_row else ""
-        thresh_rows = [r for r in packed_rows if r.get("metadata", {}).get("topic") == "entry_threshold"]
-        t_head = next((r for r in thresh_rows if "thống nhất với tất cả" in r.get("content", "").lower()), None)
-        t_refs = [r for r in thresh_rows if r is not t_head and _to_decimal(_parse_pipe_fields(r.get("content", "")).get("ngưỡng đầu vào")) is not None]
-        if hsa_rule_row:
+    if sat_rule_row and asks_sat:
+        s_ref = ref(sat_rule_row)
+        sat_txt = sat_rule_row.get("content", "")
+        val_m = re.search(r"thời hạn sử dụng\s+(\d+)\s+năm", sat_txt, re.I)
+        validity_num = val_m.group(1) if val_m else "2"
+        year_m = re.search(r"tuyển sinh năm\s+(20\d{2})", sat_txt, re.I)
+        yr_str = year_m.group(1) if year_m else str(sat_rule_row.get("metadata", {}).get("admission_year") or "")
+        if english:
+            sections.append(
+                f"For SAT admissions ({yr_str}): VNU-UET accepts SAT scores valid within **{validity_num} years** from the test date that meet each programme's entry threshold, "
+                f"applicable to all {yr_str} undergraduate programmes {s_ref}."
+            )
+        else:
+            sections.append(
+                f"Về xét tuyển theo SAT năm {yr_str}: UET áp dụng cho tất cả các ngành tuyển sinh năm {yr_str} đối với thí sinh có điểm thi SAT còn thời hạn sử dụng **{validity_num} năm** kể từ ngày thi và đạt ngưỡng đầu vào do Trường ĐHCN quy định đối với từng ngành {s_ref}."
+            )
+
+    if hsa_rule_row and (hsa_m or asks_hsa):
+        h_ref = ref(hsa_rule_row)
+        hsa_txt = hsa_rule_row.get("content", "")
+        val_m = re.search(r"thời hạn sử dụng\s+(\d+)\s+năm", hsa_txt, re.I)
+        validity_num = val_m.group(1) if val_m else "2"
+        year_m = re.search(r"tuyển sinh năm\s+(20\d{2})", hsa_txt, re.I)
+        yr_str = year_m.group(1) if year_m else str(hsa_rule_row.get("metadata", {}).get("admission_year") or "")
+        if hsa_m:
+            hsa_val = hsa_m.group(1).replace(".", ",")
+            t_head = next((r for r in thresh_rows if "thống nhất với tất cả" in r.get("content", "").lower()), None)
+            t_refs = [r for r in thresh_rows if r is not t_head and _to_decimal(_parse_pipe_fields(r.get("content", "")).get("ngưỡng đầu vào")) is not None]
             thresh_note = ""
             if t_head or t_refs:
-                sample_t = t_refs[0] if t_refs else t_head
+                sample_t = t_head or t_refs[0]
                 tr_ref = ref(sample_t)
-                thresh_note = (
-                    f" UET's 2026 unified quality entry threshold after conversion to the 30-point scale is 24 or 22 depending on programme group {tr_ref}."
-                    if english else
-                    f" Ngưỡng bảo đảm chất lượng đầu vào năm 2026 (áp dụng sau khi quy đổi về thang 30, đã gồm điểm ưu tiên) là 24 điểm hoặc 22 điểm tùy nhóm ngành {tr_ref}."
+                vals = sorted(
+                    {_parse_pipe_fields(r.get("content", "")).get("ngưỡng đầu vào", "").strip() for r in t_refs if _parse_pipe_fields(r.get("content", "")).get("ngưỡng đầu vào")},
+                    reverse=True,
                 )
+                vals_text = " hoặc ".join(vals) if not english else " or ".join(vals)
+                if english:
+                    thresh_note = (
+                        f" UET's {yr_str} unified quality entry threshold after conversion to the 30-point scale is {vals_text} depending on programme group {tr_ref}."
+                        if vals_text else
+                        f" Entry thresholds are applied uniformly on the 30-point scale after conversion {tr_ref}."
+                    )
+                else:
+                    thresh_note = (
+                        f" Ngưỡng bảo đảm chất lượng đầu vào năm {yr_str} (áp dụng sau khi quy đổi về thang 30, đã gồm điểm ưu tiên) là {vals_text} điểm tùy nhóm ngành {tr_ref}."
+                        if vals_text else
+                        f" Ngưỡng bảo đảm chất lượng đầu vào năm {yr_str} được áp dụng thống nhất sau khi quy đổi về thang 30 {tr_ref}."
+                    )
             if english:
                 sections.append(
-                    f"Regarding your HSA score ({hsa_val}): HSA applies across all UET 2026 programmes if the certificate is within 2 years of test date and meets each major's entry threshold {h_ref}.{thresh_note} "
+                    f"Regarding your HSA score ({hsa_val}): HSA applies across all UET {yr_str} programmes if the certificate is within {validity_num} years of test date and meets each major's entry threshold {h_ref}.{thresh_note} "
                     f"What can/cannot be concluded: while valid IELTS bonus points can be combined into the non-English HSA track under section 2.2.4, the verified UET sources here do not publish a raw HSA-to-30 conversion table or raw HSA floor score, so it is not yet possible to convert HSA {hsa_val} to the 30-point scale or conclude whether you pass the threshold or gain admission without UET's official conversion formula."
                 )
             else:
                 sections.append(
-                    f"Về điểm HSA {hsa_val}: thí sinh dùng kết quả HSA còn hạn 2 năm và đạt ngưỡng đầu vào từng ngành được xét tuyển tất cả các ngành năm 2026 {h_ref}.{thresh_note}\n\n"
-                    f"Kết luận từ dữ liệu bạn cung cấp: nếu chứng chỉ IELTS đạt đủ điều kiện (4 kỹ năng, còn hạn 2 năm, không thi online), bạn có thể dùng để cộng điểm khuyến khích vào xét tuyển theo HSA (nếu chọn phương án cộng khuyến khích thay cho quy đổi). Tuy nhiên, **kho nguồn UET hiện có chưa công bố bảng/công thức quy đổi điểm HSA sang thang 30 hay ngưỡng điểm thô HSA riêng**, nên chưa thể tự quy đổi mức HSA {hsa_val} sang thang 30 hay kết luận có đạt ngưỡng/chắc chắn đỗ hay không — bạn cần kiểm tra thêm công thức quy đổi điểm và điểm ưu tiên khu vực/đối tượng của kỳ tuyển sinh 2026."
+                    f"Về điểm HSA {hsa_val}: thí sinh dùng kết quả HSA còn hạn {validity_num} năm và đạt ngưỡng đầu vào từng ngành được xét tuyển tất cả các ngành năm {yr_str} {h_ref}.{thresh_note}\n\n"
+                    f"Kết luận từ dữ liệu bạn cung cấp: nếu chứng chỉ IELTS đạt đủ điều kiện (4 kỹ năng, còn hạn 2 năm, không thi online), bạn có thể dùng để cộng điểm khuyến khích vào xét tuyển theo HSA (nếu chọn phương án cộng khuyến khích thay cho quy đổi). Tuy nhiên, **kho nguồn UET hiện có chưa công bố bảng/công thức quy đổi điểm HSA sang thang 30 hay ngưỡng điểm thô HSA riêng**, nên chưa thể tự quy đổi mức HSA {hsa_val} sang thang 30 hay kết luận có đạt ngưỡng/chắc chắn đỗ hay không — bạn cần kiểm tra thêm công thức quy đổi điểm và điểm ưu tiên khu vực/đối tượng của kỳ tuyển sinh {yr_str}."
+                )
+        else:
+            if english:
+                sections.append(
+                    f"For HSA admissions ({yr_str}): VNU-UET accepts HSA results valid within **{validity_num} years** from the test date across all {yr_str} undergraduate programmes, provided the candidate meets each programme's entry threshold {h_ref}."
+                )
+            else:
+                sections.append(
+                    f"Về xét tuyển theo điểm thi Đánh giá năng lực HSA năm {yr_str}: điểm thi HSA còn thời hạn sử dụng **{validity_num} năm** kể từ ngày thi và áp dụng cho **tất cả các ngành** tuyển sinh năm {yr_str} của UET nếu đạt ngưỡng đầu vào từng ngành {h_ref}."
                 )
 
-    if len(sections) < 2:
+    if asks_threshold and thresh_rows and not hsa_m:
+        thresh_block = _format_entry_threshold_synthesis(thresh_rows, ref, english=english)
+        if thresh_block:
+            sections.append(thresh_block)
+        if asks_sat or asks_hsa:
+            exam_label = "SAT (1600-scale)" if asks_sat else "HSA"
+            if english:
+                sections.append(
+                    f"Note on raw {exam_label} minimum score: verified UET {sat_rule_row.get('metadata', {}).get('admission_year') if sat_rule_row else ''} sources do not publish a standalone raw {exam_label} floor score or raw-to-30 conversion table; candidates must meet the converted 30-point entry threshold for their chosen major."
+                )
+            else:
+                exam_vi = "SAT (thang 1600)" if asks_sat else "HSA"
+                sections.append(
+                    f"Lưu ý về điểm thô tối thiểu: các nguồn công khai đã kiểm chứng của UET hiện **không công bố ngưỡng điểm thô riêng** hay bảng quy đổi điểm {exam_vi} sang thang 30, mà chỉ quy định ngưỡng đầu vào thống nhất theo thang điểm 30 sau quy đổi như trên."
+                )
+
+    min_sections = 1 if ((ielts_m and (conv_row or bonus_row)) or (sat_rule_row and asks_sat) or (hsa_rule_row and asks_hsa)) else 2
+    if len(sections) < min_sections:
         return None
     return "\n\n".join(sections), used, True
 
@@ -489,7 +653,7 @@ def _try_format_composite_hsa_and_topic(
     english: bool,
 ) -> tuple[str, list[dict], bool] | None:
     """Combine provisional 2027 HSA outlook with another verified official topic (e.g. cutoff 2026)."""
-    if "hsa_exam" not in detected_topics or len(detected_topics) < 2:
+    if "hsa_exam" not in detected_topics:
         return None
     hsa_res = _format_provisional_hsa_2027(packed_rows, english=english)
     if not hsa_res:
@@ -498,6 +662,21 @@ def _try_format_composite_hsa_and_topic(
     used = list(hsa_rows)
     hsa_text = re.sub(r"\[1\]", lambda _m: "[E1]", hsa_text)
     sections = [hsa_text]
+
+    hsa_rule_row = next(
+        (r for r in packed_rows if r.get("metadata", {}).get("topic") == "methods" and "2.2.2." in r.get("content", "")),
+        None,
+    )
+    if hsa_rule_row is not None and re.search(r"\b(?:hieu luc|thoi han|bao lau|het han)\b", fold_text(effective_question)):
+        used.append(hsa_rule_row)
+        r_ref = f"[E{len(used)}]"
+        yr = hsa_rule_row.get("metadata", {}).get("admission_year") or "2026"
+        val_m = re.search(r"thời hạn sử dụng\s+(\d+)\s+năm", hsa_rule_row.get("content", ""), re.I)
+        validity = val_m.group(1) if val_m else "2"
+        if english:
+            sections.insert(0, f"For {yr} UET admissions, HSA scores have a validity of **{validity} years** from the test date across all programmes {r_ref}.")
+        else:
+            sections.insert(0, f"Đối với xét tuyển năm {yr}: điểm thi HSA có **thời hạn sử dụng {validity} năm** kể từ ngày thi và áp dụng cho tất cả các ngành nếu đạt ngưỡng đầu vào {r_ref}.")
 
     for other_topic in sorted(detected_topics - {"hsa_exam"}):
         if other_topic in {"cutoff", "tuition", "entry_threshold"}:
@@ -671,7 +850,53 @@ def _format_contact_row(row: dict, *, english: bool) -> str | None:
     return content.rstrip(".") + " [1]."
 
 
-def _format_programmes_catalogue(rows: list[dict], *, english: bool) -> tuple[str, list[dict]] | None:
+def _clean_quota(raw: str | None) -> tuple[str, bool]:
+    if not raw:
+        return "", False
+    m = re.match(r"(\d+)", str(raw).strip())
+    quota = m.group(1) if m else str(raw).strip()
+    is_pilot = "*" in str(raw) or "thí điểm" in str(raw).lower()
+    return quota, is_pilot
+
+
+def _format_programme_row(row: dict, *, english: bool) -> str | None:
+    fields = _parse_pipe_fields(row.get("content", ""))
+    if not _has_canonical_subject(fields):
+        return None
+    code, name = _extract_code_and_name(fields)
+    if not name:
+        return None
+    year = row.get("metadata", {}).get("admission_year")
+    major_code = fields.get("mã ngành", "").strip()
+    quota_raw = fields.get("số lượng tuyển sinh")
+    quota, quota_pilot = _clean_quota(quota_raw)
+    is_pilot = quota_pilot or "*" in name or "thí điểm" in row.get("content", "").lower()
+    label = f"{name} ({code})" if code else name
+    if english:
+        parts = [f"In {year}, admission code {code or name} corresponds to **{name}**"]
+        if major_code and major_code != code:
+            parts.append(f"7-digit major code **{major_code}**")
+        if quota:
+            parts.append(f"admission quota **{quota}**")
+        note = " (pilot training programme)" if is_pilot else ""
+        return ", ".join(parts) + note + " [1]."
+    parts = [f"Năm {year}, mã xét tuyển **{code}**" if code else f"Năm {year}, ngành **{name}**"]
+    if code:
+        parts[0] += f" là ngành **{name}**"
+    if major_code and major_code != code:
+        parts.append(f"mã ngành **{major_code}**")
+    if quota:
+        parts.append(f"chỉ tiêu tuyển sinh **{quota}**")
+    note = " (lưu ý: đây là chương trình đào tạo thí điểm)" if is_pilot else ""
+    return ", ".join(parts) + note + " [1]."
+
+
+def _format_programmes_catalogue(
+    rows: list[dict],
+    *,
+    english: bool,
+    effective_question: str = "",
+) -> tuple[str, list[dict]] | None:
     official_rows = [
         r for r in rows
         if r.get("metadata", {}).get("topic") == "programmes"
@@ -685,7 +910,7 @@ def _format_programmes_catalogue(rows: list[dict], *, english: bool) -> tuple[st
     for idx, row in enumerate(official_rows, 1):
         fields = _parse_pipe_fields(row.get("content", ""))
         code, name = _extract_code_and_name(fields)
-        quota = fields.get("số lượng tuyển sinh")
+        quota, _ = _clean_quota(fields.get("số lượng tuyển sinh"))
         major_code = fields.get("mã ngành")
         if not name:
             continue
@@ -705,7 +930,631 @@ def _format_programmes_catalogue(rows: list[dict], *, english: bool) -> tuple[st
         if english else
         f"Năm {year}, Trường Đại học Công nghệ (ĐHQGHN) đào tạo {len(lines)} ngành/chương trình tuyển sinh đại học chính quy:"
     )
-    return header + "\n" + "\n".join(lines), used
+    text = header + "\n" + "\n".join(lines)
+    folded_q = fold_text(effective_question)
+    if re.search(r"\b(?:co so|dia diem|hoc o dau|campus|location)\b", folded_q):
+        campus_row = next(
+            (r for r in rows if "10.1. địa điểm học" in r.get("content", "").lower() or "địa điểm học" in r.get("content", "").lower()),
+            None,
+        )
+        if campus_row:
+            used.append(campus_row)
+            c_ref = f"[E{len(used)}]"
+            campus_text = re.sub(r"^10\.1\.\s*Địa điểm học\s*:\s*None\s*\|\s*10\.1\.\s*Địa điểm học\s*", "", campus_row.get("content", ""), flags=re.I).strip()
+            campus_text = campus_text or campus_row.get("content", "").strip()
+            if english:
+                text += f"\n\n**Study campuses:** {campus_text} {c_ref}"
+            else:
+                text += f"\n\n**Địa điểm học tập:** {campus_text} {c_ref}"
+    return text, used
+
+
+def _match_programme_rows_with_fuzzy(
+    effective_question: str,
+    requested_codes: set[str],
+    subject_hint: str,
+    prog_rows: list[dict],
+) -> list[dict]:
+    """Match programme rows by code, subject_hint, and fuzzy/folded name scan against question."""
+    matched: list[dict] = []
+    seen_ids: set[int] = set()
+
+    def add_row(r: dict) -> None:
+        if id(r) not in seen_ids:
+            seen_ids.add(id(r))
+            matched.append(r)
+
+    for row in prog_rows:
+        fields = _parse_pipe_fields(row.get("content", ""))
+        code, name = _extract_code_and_name(fields)
+        if requested_codes and code.upper() in requested_codes:
+            add_row(row)
+        elif subject_hint and not requested_codes:
+            target = fold_text(re.sub(r"^ngành\s+", "", subject_hint, flags=re.I))
+            if name and (target == fold_text(name) or target in fold_text(name)):
+                add_row(row)
+
+    folded_q = fold_text(effective_question)
+    q_tokens = folded_q.split()
+    if len(q_tokens) >= 2:
+        for row in prog_rows:
+            if id(row) in seen_ids:
+                continue
+            fields = _parse_pipe_fields(row.get("content", ""))
+            _code, name = _extract_code_and_name(fields)
+            if not name:
+                continue
+            base_name = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip().rstrip(" .*")
+            for cand in (name.rstrip(" .*"), base_name):
+                target = fold_text(cand)
+                if not target:
+                    continue
+                if re.search(rf"\b{re.escape(target)}\b", folded_q):
+                    add_row(row)
+                    break
+                t_len = len(target.split())
+                if t_len < 2 or len(q_tokens) < t_len:
+                    continue
+                hit = False
+                for window in range(max(2, t_len - 1), min(len(q_tokens), t_len + 1) + 1):
+                    for idx in range(len(q_tokens) - window + 1):
+                        span = " ".join(q_tokens[idx:idx + window])
+                        if SequenceMatcher(None, span, target).ratio() >= 0.84:
+                            add_row(row)
+                            hit = True
+                            break
+                    if hit:
+                        break
+                if hit:
+                    break
+    return matched
+
+
+def _try_format_programmes_request(
+    effective_question: str,
+    requested_codes: set[str],
+    subject_hint: str,
+    packed_rows: list[dict],
+    *,
+    english: bool,
+) -> tuple[str, list[dict], bool] | None:
+    """Format single/multi-programme metadata or programme-count + campus summary dynamically."""
+    folded_q = fold_text(effective_question)
+    prog_rows = [
+        r for r in packed_rows
+        if r.get("metadata", {}).get("topic") == "programmes"
+        and _has_canonical_subject(_parse_pipe_fields(r.get("content", "")))
+    ]
+    asks_campus = bool(re.search(r"\b(?:co so|dia diem|hoc o dau|campus|location)\b", folded_q))
+    asks_count = bool(re.search(r"\b(?:bao nhieu nganh|tat ca.*nganh|tong so nganh|how many (?:majors|programmes))\b", folded_q))
+    if asks_campus and asks_count and not requested_codes:
+        campus_row = next(
+            (r for r in packed_rows if "địa điểm học" in r.get("content", "").lower()),
+            None,
+        )
+        count_row = next(
+            (r for r in packed_rows if re.search(r"(\d+/\d+)\s+ngành đào tạo", r.get("content", ""), re.I)),
+            None,
+        )
+        if len(prog_rows) >= 18:
+            cat = _format_programmes_catalogue(packed_rows, english=english, effective_question=effective_question)
+            if cat:
+                return cat[0], cat[1], True
+        if campus_row and count_row:
+            cnt_m = re.search(r"(\d+)/(\d+)\s+ngành đào tạo", count_row.get("content", ""), re.I)
+            elig_n, total_n = cnt_m.group(1), cnt_m.group(2)
+            dec_m = re.search(r"Nghị định(?:\s+số)?\s+([^\s,.)]+)", count_row.get("content", ""), re.I)
+            dec_str = dec_m.group(1) if dec_m else ""
+            year = campus_row.get("metadata", {}).get("admission_year") or count_row.get("metadata", {}).get("admission_year") or ""
+            campus_text = re.sub(r"^10\.1\.\s*Địa điểm học\s*:\s*None\s*\|\s*10\.1\.\s*Địa điểm học\s*", "", campus_row.get("content", ""), flags=re.I).strip()
+            campus_text = campus_text or campus_row.get("content", "").strip()
+            dec_en_clause = (
+                f" (of which {elig_n} are listed under Government Decree {dec_str})"
+                if dec_str else
+                f" (of which {elig_n} are in the scholarship-eligible category list)"
+            )
+            dec_vi_clause = (
+                f" (trong đó có {elig_n} ngành thuộc danh mục hưởng chính sách học bổng theo Nghị định số {dec_str})"
+                if dec_str else
+                f" (trong đó có {elig_n} ngành thuộc danh mục hưởng chính sách học bổng)"
+            )
+            if english:
+                ans = (
+                    f"In {year}, VNU-UET offers **{total_n} regular undergraduate programmes**"
+                    f"{dec_en_clause} [E1].\n\n"
+                    f"**Study campuses:** {campus_text} [E2]."
+                )
+            else:
+                ans = (
+                    f"Năm {year}, Trường Đại học Công nghệ (ĐHQGHN) tuyển sinh tổng cộng **{total_n} ngành đào tạo** trình độ đại học chính quy"
+                    f"{dec_vi_clause} [E1].\n\n"
+                    f"**Các địa điểm học tập:** {campus_text} [E2]."
+                )
+            return ans, [count_row, campus_row], True
+
+    if not requested_codes and not subject_hint:
+        return None
+
+    matched = _match_programme_rows_with_fuzzy(effective_question, requested_codes, subject_hint, prog_rows)
+    if not matched:
+        return None
+    # If the user specifically asks about footnote meaning ("dấu sao") without footnote text in row, defer to LLM
+    if re.search(r"\b(?:dau sao|y nghia)\b", folded_q) and not any("thí điểm" in r.get("content", "").lower() for r in matched):
+        return None
+
+    if len(matched) == 1:
+        text = _format_programme_row(matched[0], english=english)
+        if not text:
+            return None
+        return text, [matched[0]], False
+
+    lines: list[str] = []
+    used: list[dict] = []
+    for idx, row in enumerate(matched, 1):
+        txt = _format_programme_row(row, english=english)
+        if not txt:
+            continue
+        txt = re.sub(r"\s*\[1\]\.$", f" [E{len(used) + 1}].", txt)
+        lines.append("- " + txt)
+        used.append(row)
+    if not lines:
+        return None
+    return "\n".join(lines), used, True
+
+
+def _try_format_broad_and_specific_tuition(
+    effective_question: str,
+    requested_codes: set[str],
+    subject_hint: str,
+    packed_rows: list[dict],
+    *,
+    english: bool,
+) -> tuple[str, list[dict], bool] | None:
+    """Answer combined tuition-tier overview + specific programme fee dynamically from retrieved rows."""
+    folded = fold_text(effective_question)
+    if not (requested_codes or subject_hint):
+        return None
+    if not re.search(r"\b(?:chia\s+lam\s+may\s+muc|may\s+muc|cac\s+nganh|tat\s+ca|nhung\s+muc|tiers?|all\s+programmes?)\b", folded):
+        return None
+    tuition_rows = [
+        r for r in packed_rows
+        if r.get("metadata", {}).get("topic") == "tuition"
+        and _has_canonical_subject(_parse_pipe_fields(r.get("content", "")))
+    ]
+    if len(tuition_rows) < 3:
+        return None
+    specific_rows = [r for r in tuition_rows if _match_row_to_programme(r, requested_codes, subject_hint)]
+    if not specific_rows:
+        return None
+    by_fee: dict[str, list[tuple[str, str, dict]]] = {}
+    period = ""
+    for row in tuition_rows:
+        fields = _parse_pipe_fields(row.get("content", ""))
+        code, name = _extract_code_and_name(fields)
+        fee_key = next((k for k in fields if k.startswith("học phí")), None)
+        if not name or not fee_key:
+            continue
+        if not period:
+            m = re.search(r"(\d{4}\s*[-–—]\s*\d{4})", fee_key)
+            if m:
+                period = m.group(1).replace(" ", "")
+        by_fee.setdefault(fields[fee_key], []).append((code, name, row))
+    if len(by_fee) < 2:
+        return None
+
+    used: list[dict] = []
+
+    def ref(row: dict) -> str:
+        if row not in used:
+            used.append(row)
+        return f"[E{used.index(row) + 1}]"
+
+    spec_lines: list[str] = []
+    for row in specific_rows:
+        t = _format_tuition_row(row, english=english)
+        if t:
+            r_tag = ref(row)
+            spec_lines.append(re.sub(r"\s*\[1\]\.$", f" {r_tag}.", t))
+
+    tier_lines: list[str] = []
+    for fee_val, items_list in sorted(by_fee.items(), key=lambda kv: -(_to_decimal(kv[0].replace(".", "")) or Decimal(0))):
+        refs = "".join(ref(r) for _, _, r in items_list)
+        labels = ", ".join(f"{name} ({code})" if code else name for code, name, _ in items_list)
+        if english:
+            tier_lines.append(f"- **{fee_val}** ({period}): {labels} {refs}")
+        else:
+            tier_lines.append(f"- **{fee_val}** (năm học {period}): {labels} {refs}")
+
+    if not spec_lines or not tier_lines:
+        return None
+    subset_note = (
+        f" (across the {len(tuition_rows)} programme records retrieved in context)"
+        if len(tuition_rows) < 20 and english else
+        (f" (theo {len(tuition_rows)} bản ghi học phí ngành đã truy xuất)" if len(tuition_rows) < 20 else "")
+    )
+    if english:
+        header = f"Across retrieved VNU-UET {period} tuition records{subset_note}, tuition falls into **{len(by_fee)} tiers**:"
+    else:
+        header = f"Theo các bản ghi học phí năm học {period} của UET đã truy xuất{subset_note}, học phí chia thành **{len(by_fee)} mức**:"
+    return "\n\n".join(spec_lines) + "\n\n" + header + "\n" + "\n".join(tier_lines), used, True
+
+
+def _try_format_programmes_and_specific_tuition(
+    effective_question: str,
+    requested_codes: set[str],
+    subject_hint: str,
+    packed_rows: list[dict],
+    *,
+    english: bool,
+) -> tuple[str, list[dict], bool] | None:
+    """Answer combined broad programmes catalogue + specific programme annual tuition dynamically."""
+    folded = fold_text(effective_question)
+    if not (requested_codes or subject_hint):
+        return None
+    if not re.search(r"\b(?:nhung nganh nao|cac nganh|danh sach nganh|which\s+(?:undergraduate\s+)?programmes?|what\s+(?:undergraduate\s+)?programmes?|offer)\b", folded):
+        return None
+    tuition_rows = [
+        r for r in packed_rows
+        if r.get("metadata", {}).get("topic") == "tuition"
+        and _has_canonical_subject(_parse_pipe_fields(r.get("content", "")))
+    ]
+    specific_tuition = [r for r in tuition_rows if _match_row_to_programme(r, requested_codes, subject_hint)]
+    prog_rows = [
+        r for r in packed_rows
+        if r.get("metadata", {}).get("topic") == "programmes"
+        and _has_canonical_subject(_parse_pipe_fields(r.get("content", "")))
+    ]
+    if not specific_tuition or len(prog_rows) < 3:
+        return None
+
+    used: list[dict] = []
+
+    def ref(row: dict) -> str:
+        if row not in used:
+            used.append(row)
+        return f"[E{used.index(row) + 1}]"
+
+    tuition_lines: list[str] = []
+    for row in specific_tuition:
+        t = _format_tuition_row(row, english=english)
+        if t:
+            r_tag = ref(row)
+            tuition_lines.append(re.sub(r"\s*\[1\]\.$", f" {r_tag}.", t))
+
+    prog_lines: list[str] = []
+    for row in prog_rows:
+        fields = _parse_pipe_fields(row.get("content", ""))
+        code, name = _extract_code_and_name(fields)
+        if not name:
+            continue
+        quota, _ = _clean_quota(fields.get("số lượng tuyển sinh"))
+        major_code = fields.get("mã ngành")
+        meta_parts = []
+        if major_code and major_code != code:
+            meta_parts.append(f"major code {major_code}" if english else f"mã ngành {major_code}")
+        if quota:
+            meta_parts.append(f"quota {quota}" if english else f"chỉ tiêu {quota}")
+        detail = f" ({', '.join(meta_parts)})" if meta_parts else ""
+        r_tag = ref(row)
+        prog_lines.append(f"- {code + ' — ' if code else ''}{name}{detail} {r_tag}")
+
+    if not tuition_lines or not prog_lines:
+        return None
+    year = prog_rows[0].get("metadata", {}).get("admission_year") or ""
+    if english:
+        subset_note = f" (showing the {len(prog_lines)} programmes retrieved in the current evidence window; check the full {year} announcement for any additional codes)" if len(prog_lines) < 20 else ""
+        prog_header = f"Retrieved VNU-UET {year} undergraduate programmes{subset_note}:"
+    else:
+        subset_note = f" (hiển thị {len(prog_lines)} ngành có trong cửa sổ ngữ cảnh đã truy xuất)" if len(prog_lines) < 20 else ""
+        prog_header = f"Các ngành đào tạo đại học chính quy năm {year} của UET trong dữ liệu truy xuất{subset_note}:"
+    return "\n\n".join(tuition_lines) + "\n\n" + prog_header + "\n" + "\n".join(prog_lines), used, True
+
+
+def _try_format_scholarships(
+    requested_codes: set[str],
+    subject_hint: str,
+    packed_rows: list[dict],
+    *,
+    english: bool,
+) -> tuple[str, list[dict], bool] | None:
+    """Answer Decree 179 scholarship count and programme membership dynamically when a programme is asked."""
+    if not (requested_codes or subject_hint):
+        return None
+    sch_rows = [r for r in packed_rows if r.get("metadata", {}).get("topic") == "scholarships"]
+    if not sch_rows:
+        return None
+    list_rows = [r for r in sch_rows if _has_canonical_subject(_parse_pipe_fields(r.get("content", "")))]
+    overview_row = next((r for r in sch_rows if "cơ hội được xem xét" in r.get("content", "").lower()), None)
+    ratio_row = next((r for r in list_rows if re.search(r"(\d+/\d+)\s+ngành đào tạo", r.get("content", ""), re.I)), None)
+    if not list_rows and not overview_row:
+        return None
+
+    used: list[dict] = []
+
+    def ref(row: dict) -> str:
+        if row not in used:
+            used.append(row)
+        return f"[E{used.index(row) + 1}]"
+
+    parts: list[str] = []
+    target_total_eligible = None
+    dec_src = (ratio_row or overview_row or list_rows[0]).get("content", "") if (ratio_row or overview_row or list_rows) else ""
+    dec_m_global = re.search(r"Nghị định(?:\s+số)?\s+([^\s,.)]+)", dec_src, re.I)
+    dec_str = dec_m_global.group(1) if dec_m_global else ""
+    if ratio_row:
+        r_ref = ref(ratio_row)
+        cnt_m = re.search(r"(\d+)/(\d+)\s+ngành đào tạo", ratio_row.get("content", ""), re.I)
+        if cnt_m:
+            target_total_eligible = int(cnt_m.group(1))
+            ratio_str = f"{cnt_m.group(1)}/{cnt_m.group(2)}"
+            dec_en = f"Government Decree {dec_str}" if dec_str else "this scholarship policy"
+            dec_vi = f"Nghị định số {dec_str}" if dec_str else "chính sách học bổng"
+            if english:
+                parts.append(
+                    f"Under {dec_en}, **{ratio_str} undergraduate programmes** at VNU-UET are in the eligible category list {r_ref}."
+                )
+            else:
+                parts.append(
+                    f"Theo {dec_vi}, có **{ratio_str} ngành đào tạo** trình độ đại học của UET thuộc danh mục các ngành áp dụng chính sách học bổng {r_ref}."
+                )
+
+    matched_rows = [r for r in list_rows if _match_row_to_programme(r, requested_codes, subject_hint)]
+    target_label = ", ".join(sorted(requested_codes)) if requested_codes else re.sub(r"^ngành\s+", "", subject_hint, flags=re.I)
+    if matched_rows:
+        m_row = matched_rows[0]
+        m_ref = ref(m_row)
+        fields = _parse_pipe_fields(m_row.get("content", ""))
+        code, name = _extract_code_and_name(fields)
+        dec_en = f"Decree {dec_str}" if dec_str else "this scholarship"
+        if english:
+            parts.append(f"Programme **{name} ({code})** **is included** in the {dec_en} list {m_ref}.")
+        else:
+            parts.append(f"Ngành **{name} ({code})** **có nằm trong** danh sách ngành áp dụng chính sách học bổng này {m_ref}.")
+    elif list_rows:
+        sample_refs = "".join(ref(r) for r in list_rows[:3])
+        dec_en_attach = f"Decree {dec_str}" if dec_str else "official"
+        if target_total_eligible is not None and len(list_rows) >= target_total_eligible:
+            if english:
+                parts.append(f"Programme **{target_label}** does **not** appear in any of the {len(list_rows)} eligible programmes listed {sample_refs}.")
+            else:
+                parts.append(f"Ngành **{target_label}** **không nằm trong danh sách** {len(list_rows)} ngành thuộc diện áp dụng đã công bố {sample_refs}.")
+        else:
+            total_str = str(target_total_eligible) if target_total_eligible is not None else "các"
+            if english:
+                parts.append(
+                    f"Programme **{target_label}** does **not** appear in the {len(list_rows)} of {total_str} eligible-list rows retrieved in the current context {sample_refs} "
+                    f"(verify against the complete {dec_en_attach} attachment to confirm all {total_str} entries)."
+                )
+            else:
+                parts.append(
+                    f"Ngành **{target_label}** **không xuất hiện trong {len(list_rows)}/{total_str} dòng danh sách ngành thuộc diện áp dụng đã truy xuất** {sample_refs} "
+                    f"(nếu cần đối chiếu đầy đủ toàn bộ {total_str} ngành trong phụ lục chính thức, bạn nên kiểm tra thêm văn bản đính kèm của trường)."
+                )
+
+    if overview_row:
+        o_ref = ref(overview_row)
+        dec_en = f" under Decree {dec_str}" if dec_str else ""
+        if english:
+            parts.append(
+                f"Note: admitted students have the opportunity to be considered for this scholarship{dec_en}, and UET will issue specific announcements later {o_ref}."
+            )
+        else:
+            parts.append(
+                f"Lưu ý: thí sinh trúng tuyển có cơ hội được xem xét hưởng chính sách học bổng này, và Nhà trường sẽ thông báo cụ thể sau {o_ref}."
+            )
+
+    if not parts:
+        return None
+    return "\n\n".join(parts), used, True
+
+
+def _try_format_direct_admission_award(
+    effective_question: str,
+    packed_rows: list[dict],
+    *,
+    english: bool,
+) -> tuple[str, list[dict], bool] | None:
+    """Dynamically format national/international or provincial/VNU HSG award rules & bonuses."""
+    folded = fold_text(effective_question)
+    if not re.search(r"\b(?:tuyen thang|hoc sinh gioi|hsg)\b", folded):
+        return None
+    has_award_cue = bool(re.search(r"\b(?:hsg|hoc sinh gioi|olympic|giai nhat|giai nhi|giai ba|giai khuyen khich)\b", folded))
+    has_exam_cue = bool(re.search(r"\b(?:gmat|v-sat|vsat|sat|hsa|tsa|ielts|toefl|act|pte|duolingo|toefl|ap|ib|a-level)\b", folded))
+    if has_exam_cue and not has_award_cue:
+        return None
+    methods_rows = [r for r in packed_rows if r.get("metadata", {}).get("topic") == "methods"]
+
+    is_provincial = bool(
+        re.search(r"\b(?:cap tinh|tinh|thanh pho|dhqghn|olympic bac thpt|bac thpt)\b", folded)
+        and not re.search(r"\b(?:quoc gia|quoc te)\b", folded)
+    )
+    if is_provincial:
+        prov_row = next(
+            (
+                r for r in methods_rows
+                if "cấp tỉnh" in r.get("content", "").lower()
+                and ("7.2" in r.get("content", "") or "điểm xét thưởng" in r.get("content", "").lower() or "ưu tiên cộng điểm" in r.get("content", "").lower())
+            ),
+            None,
+        )
+        if prov_row is None:
+            return None
+        cap_row = next((r for r in methods_rows if "5.2." in r.get("content", "").lower() or "tổng điểm cộng" in r.get("content", "").lower()), None)
+        used: list[dict] = [prov_row]
+        p_txt = prov_row.get("content", "")
+        cond_m = re.search(r"(Đối với các thí sinh.+?học lực xếp loại giỏi trở lên\))", p_txt, re.I)
+        cond_str = cond_m.group(1).strip() if cond_m else p_txt.split("như sau:")[0].strip()
+        prize_map: list[tuple[str, str]] = []
+        for m in re.finditer(r"Giải\s+(nhất|nhì|ba)[^:]*:\s*được cộng\s*([^;\n.]+)", p_txt, re.I):
+            prize_map.append((m.group(1).strip(), m.group(2).strip()))
+        matched_prize = next(((p, pts) for p, pts in prize_map if f"giai {fold_text(p)}" in folded), None)
+        subj_map: list[tuple[str, str]] = []
+        tbl_part = p_txt.split("Ngành phù hợp được cộng điểm", 1)[-1] if "Ngành phù hợp được cộng điểm" in p_txt else ""
+        for m in re.finditer(
+            r"\b\d+\s+(Toán|Tin học|Vật lý|Hóa học|Sinh học)\s+(.+?)(?=\s+\d+\s+(?:Toán|Tin học|Vật lý|Hóa học|Sinh học)\b|\s*-\s*Giải\b|$)",
+            tbl_part,
+            re.I,
+        ):
+            subj_map.append((m.group(1).strip(), m.group(2).strip().rstrip(" .;")))
+        matched_subj = next(((s, target) for s, target in subj_map if fold_text(s) in folded), None)
+
+        parts: list[str] = []
+        if matched_prize:
+            p_name, p_pts = matched_prize
+            subj_clause = f" môn **{matched_subj[0]}** (áp dụng cho **{matched_subj[1]}**)" if matched_subj else ""
+            if english:
+                parts.append(
+                    f"**Provincial / VNU-HSG bonus (not national direct admission):** **Giải {p_name}**{subj_clause} receives **+{p_pts}** on the 30-point scale [E1]."
+                )
+            else:
+                parts.append(
+                    f"**Ưu tiên cộng điểm xét thưởng (không phải xét tuyển thẳng cấp quốc gia):** thí sinh đạt **giải {p_name}** HSG cấp tỉnh/thành phố hoặc cấp ĐHQGHN{subj_clause} được cộng **{p_pts}** (thang điểm 30) [E1]."
+                )
+        elif prize_map:
+            p_sum = "; ".join(f"Giải {p}: {pts}" for p, pts in prize_map)
+            parts.append(f"**Mức cộng điểm HSG cấp tỉnh / ĐHQGHN:** {p_sum} [E1].")
+        if english:
+            parts.append(f"**Mandatory conditions & eligible subjects:** {cond_str} [E1].")
+        else:
+            parts.append(f"**Điều kiện bắt buộc:** {cond_str} [E1].")
+            if subj_map and not matched_subj:
+                parts.append("**Ngành phù hợp theo môn:** " + "; ".join(f"{s}: {t}" for s, t in subj_map) + " [E1].")
+        if cap_row:
+            used.append(cap_row)
+            c_txt = cap_row.get("content", "")
+            pct_m = re.search(r"(\d+\s*%)", c_txt)
+            max_m = re.search(r"vượt quá\s+(?:mức điểm\s+)?(\d+)\s+điểm", c_txt)
+            pct_str = pct_m.group(1).replace(" ", "") if pct_m else "10%"
+            max_str = max_m.group(1) if max_m else "30"
+            if not english:
+                parts.append(f"**Giới hạn điểm cộng:** tổng điểm cộng không vượt quá {pct_str} điểm tối đa thang xét tuyển và tổng điểm xét không vượt quá {max_str} điểm [E2].")
+        return "\n\n".join(parts), used, True
+
+    direct_row = next(
+        (r for r in methods_rows if "thí sinh đoạt giải" in r.get("content", "").lower() and "ngành xét tuyển thẳng" in r.get("content", "").lower()),
+        None,
+    )
+    bonus_row = next(
+        (r for r in methods_rows if "không dùng quyền xét tuyển thẳng" in r.get("content", "").lower() and "7.2" in r.get("content", "")),
+        None,
+    )
+    if not direct_row or not bonus_row:
+        return None
+    cap_row = next((r for r in methods_rows if "5.2." in r.get("content", "").lower() or "tổng điểm cộng" in r.get("content", "").lower()), None)
+
+    used: list[dict] = []
+
+    def ref(row: dict) -> str:
+        if row not in used:
+            used.append(row)
+        return f"[E{used.index(row) + 1}]"
+
+    d_txt = direct_row.get("content", "")
+    d_ref = ref(direct_row)
+    cond_m = re.search(r"(thí sinh đoạt giải.+?tốt nghiệp THPT năm 20\d{2})", d_txt, re.I)
+    cond_str = cond_m.group(1).strip().rstrip(" ,.;") if cond_m else d_txt.split("cụ thể:")[0].strip(" ❖,.")
+
+    subject_map: list[tuple[str, str]] = []
+    tbl_part = d_txt.split("Ngành xét tuyển thẳng", 1)[-1] if "Ngành xét tuyển thẳng" in d_txt else ""
+    for m in re.finditer(
+        r"\b\d+\s+(Toán|Tin học|Vật lý|Hóa học|Sinh học)\s+(.+?)(?=\s+\d+\s+(?:Toán|Tin học|Vật lý|Hóa học|Sinh học)\b|$)",
+        tbl_part,
+        re.I,
+    ):
+        subject_map.append((m.group(1).strip(), m.group(2).strip().rstrip(" .;")))
+
+    asked_subj_m = re.search(
+        r"\bmôn\s+(?!thi\b|xét\b|nào\b|gì\b)([A-Za-zÀ-ỹ]+(?:\s+[A-Za-zÀ-ỹ]+){0,2}?)"
+        r"(?=\s+(?:năm|này|thì|có|ở|tại|của|vào|được|không|20\d{2}|[,.?]|$))",
+        effective_question,
+        re.I,
+    )
+    matched_subj = next(((s, target) for s, target in subject_map if fold_text(s) in folded), None)
+    if matched_subj is None and asked_subj_m:
+        asked_f = fold_text(asked_subj_m.group(1))
+        if len(asked_f) >= 2:
+            matched_subj = next(
+                ((s, target) for s, target in subject_map if asked_f in fold_text(s).split() or asked_f == fold_text(s)),
+                None,
+            )
+
+    b_txt = bonus_row.get("content", "")
+    b_ref = ref(bonus_row)
+    prize_map: list[tuple[str, str]] = []
+    for m in re.finditer(r"Giải\s+(nhất|nhì|ba|khuyến khích)[^:]*:\s*được cộng\s*([^;\n.]+)", b_txt, re.I):
+        prize_map.append((m.group(1).strip(), m.group(2).strip()))
+    matched_prize = next(((p, pts) for p, pts in prize_map if f"giai {fold_text(p)}" in folded), None)
+    one_time_m = re.search(r"(chỉ được tính 01 lần[^;\n.]+)", b_txt, re.I)
+    one_time_note = one_time_m.group(1).strip() if one_time_m else ""
+
+    parts: list[str] = []
+    if matched_subj:
+        subj_name, subj_scope = matched_subj
+        if english:
+            parts.append(
+                f"For national/international HSG awardees in **{subj_name}**: eligible majors are **{subj_scope}**, "
+                f"provided mandatory conditions are met ({cond_str}) {d_ref}."
+            )
+        else:
+            parts.append(
+                f"**Về xét tuyển thẳng môn {subj_name}:** áp dụng cho **{subj_scope}**, với điều kiện bắt buộc: {cond_str} {d_ref}."
+            )
+    else:
+        scope_list = "; ".join(f"{s}: {t}" for s, t in subject_map)
+        yr_d = direct_row.get("metadata", {}).get("admission_year") or ""
+        if asked_subj_m:
+            asked_subj = asked_subj_m.group(1).strip()
+            if english:
+                parts.append(
+                    f"**Direct admission for {asked_subj}:** The verified {yr_d} UET HSG direct-admission table lists only "
+                    f"5 subjects ({scope_list}), and does not include **{asked_subj}** ({cond_str}) {d_ref}."
+                )
+            else:
+                parts.append(
+                    f"**Về xét tuyển thẳng môn {asked_subj}:** Danh mục xét tuyển thẳng theo giải HSG quốc gia, quốc tế trong nguồn UET"
+                    f"{f' năm {yr_d}' if yr_d else ''} chỉ liệt kê 5 môn ({scope_list}), **không có môn {asked_subj}** trong bảng ngành phù hợp xét tuyển thẳng ({cond_str}) {d_ref}."
+                )
+        else:
+            if english:
+                parts.append(f"Direct admission applies when meeting mandatory conditions ({cond_str}): {scope_list} {d_ref}.")
+            else:
+                parts.append(f"**Về xét tuyển thẳng:** {cond_str} ({scope_list}) {d_ref}.")
+
+    if matched_prize:
+        p_name, p_pts = matched_prize
+        note_str = f" ({one_time_note})" if one_time_note else ""
+        if english:
+            parts.append(
+                f"**If not using direct admission:** a **Giải {p_name}** national/international award (MOET) receives **+{p_pts}** on the 30-point scale{note_str} {b_ref}."
+            )
+        else:
+            parts.append(
+                f"**Nếu không dùng quyền xét tuyển thẳng:** thí sinh đạt **giải {p_name}** HSG quốc gia, quốc tế do Bộ GD&ĐT tổ chức được ưu tiên cộng **{p_pts}** theo thang điểm 30{note_str} {b_ref}."
+            )
+    elif prize_map:
+        p_summary = "; ".join(f"Giải {p}: {pts}" for p, pts in prize_map)
+        if english:
+            parts.append(f"**If not using direct admission (30-point scale):** {p_summary} {b_ref}.")
+        else:
+            parts.append(f"**Nếu không dùng quyền xét tuyển thẳng (thang điểm 30):** {p_summary} {b_ref}.")
+
+    if cap_row:
+        c_ref = ref(cap_row)
+        c_txt = cap_row.get("content", "")
+        pct_m = re.search(r"(\d+\s*%)", c_txt)
+        max_m = re.search(r"vượt quá\s+(?:mức điểm\s+)?(\d+)\s+điểm", c_txt)
+        pct_str = pct_m.group(1).replace(" ", "") if pct_m else "10%"
+        max_str = max_m.group(1) if max_m else "30"
+        if english:
+            parts.append(
+                f"**Bonus cap:** total bonus points cannot exceed {pct_str} of the maximum {max_str}-point scale and total score cannot exceed {max_str} {c_ref}."
+            )
+        else:
+            parts.append(
+                f"**Giới hạn điểm cộng:** tổng điểm cộng không vượt quá {pct_str} điểm tối đa của thang điểm xét tuyển và không có thí sinh nào có tổng điểm xét vượt quá {max_str} điểm {c_ref}."
+            )
+
+    return "\n\n".join(parts), used, True
 
 
 def _format_provisional_hsa_2027(rows: list[dict], *, english: bool) -> tuple[str, list[dict]] | None:
@@ -761,7 +1610,7 @@ def try_direct_verified_answer(
     if not packed_rows:
         return None
     if prediction_framed:
-        if topic != "cutoff":
+        if topic not in {"cutoff", "methods", None}:
             return None
         cutoff_rows = [r for r in packed_rows if r.get("metadata", {}).get("topic") == "cutoff"]
         matched = []
@@ -805,7 +1654,10 @@ def try_direct_verified_answer(
         return caveat + "\n\n" + " ".join(parts), selected, True
 
     # Cross-topic composite queries resolved deterministically from real verified chunks
-    if "hsa_exam" in detected_topics and len(detected_topics) >= 2:
+    if "hsa_exam" in detected_topics and (
+        len(detected_topics) >= 2
+        or re.search(r"\b(?:hieu luc|thoi han|bao lau|het han)\b", fold_text(effective_question))
+    ):
         res = _try_format_composite_hsa_and_topic(
             effective_question=effective_question,
             requested_codes=requested_codes,
@@ -817,15 +1669,71 @@ def try_direct_verified_answer(
         if res is not None:
             return res
 
-    if "enrolment" in detected_topics and (
-        "contact" in detected_topics or "applications" in detected_topics or len(detected_topics) >= 2
+    if (
+        (
+            topic == "enrolment"
+            and re.search(r"\b(?:giay to|can gi|chuan bi|nop\s+(?:truc\s+tuyen\s+)?(?:o|qua|tai)\s+dau)\b", fold_text(effective_question))
+        )
+        or (
+            "enrolment" in detected_topics
+            and ("contact" in detected_topics or "applications" in detected_topics or len(detected_topics) >= 2)
+        )
     ):
         res = _try_format_composite_enrolment(packed_rows, english=english)
         if res is not None:
             return res
 
-    if topic == "methods" or "methods" in detected_topics:
+    res = _try_format_direct_admission_award(effective_question, packed_rows, english=english)
+    if res is not None:
+        return res
+
+    if (
+        topic in {"methods", "entry_threshold", "programmes"}
+        or "methods" in detected_topics
+        or re.search(r"\b(?:ielts|toefl)\b", fold_text(effective_question))
+    ):
         res = _try_format_methods_with_scores(question, packed_rows, english=english)
+        if res is not None:
+            return res
+
+    if topic == "scholarships" or ("scholarships" in detected_topics and len(detected_topics) == 1):
+        res = _try_format_scholarships(requested_codes, subject_hint, packed_rows, english=english)
+        if res is not None:
+            return res
+
+    if "tuition" in detected_topics and "scholarships" in detected_topics and (requested_codes or subject_hint):
+        tuition_rows = [
+            r for r in packed_rows
+            if r.get("metadata", {}).get("topic") == "tuition"
+            and _match_row_to_programme(r, requested_codes, subject_hint)
+        ]
+        sch_res = _try_format_scholarships(requested_codes, subject_hint, packed_rows, english=english)
+        if tuition_rows and sch_res is not None:
+            t_text = _format_tuition_row(tuition_rows[0], english=english)
+            if t_text:
+                sch_txt, sch_used, _ = sch_res
+                merged_rows = [tuition_rows[0]] + [r for r in sch_used if r is not tuition_rows[0]]
+                t_tag = "[E1]"
+                t_formatted = re.sub(r"\s*\[1\]\.$", f" {t_tag}.", t_text)
+                def _remap_sch(m: re.Match[str]) -> str:
+                    old_idx = int(m.group(1))
+                    if 1 <= old_idx <= len(sch_used):
+                        return f"[E{merged_rows.index(sch_used[old_idx - 1]) + 1}]"
+                    return m.group(0)
+                sch_remapped = re.sub(r"\[E(\d+)\]", _remap_sch, sch_txt)
+                return t_formatted + "\n\n" + sch_remapped, merged_rows, True
+
+    if "tuition" in detected_topics:
+        res = _try_format_broad_and_specific_tuition(
+            effective_question, requested_codes, subject_hint, packed_rows, english=english
+        )
+        if res is not None:
+            return res
+
+    if "programmes" in detected_topics and "tuition" in detected_topics:
+        res = _try_format_programmes_and_specific_tuition(
+            effective_question, requested_codes, subject_hint, packed_rows, english=english
+        )
         if res is not None:
             return res
 
@@ -848,9 +1756,10 @@ def try_direct_verified_answer(
             return res
 
     # Verified multi-topic lookup for a single programme (e.g. cutoff + tuition after partial clarification)
-    tabular_topics = [t for t in ("cutoff", "tuition", "entry_threshold") if t in detected_topics]
+    tabular_topics = [t for t in ("programmes", "cutoff", "tuition", "entry_threshold") if t in detected_topics]
     if len(tabular_topics) >= 2 and (len(requested_codes) == 1 or (subject_hint and len(requested_codes) <= 1)):
         fmt_map = {
+            "programmes": _format_programme_row,
             "cutoff": _format_cutoff_row,
             "tuition": _format_tuition_row,
             "entry_threshold": _format_threshold_row,
@@ -900,16 +1809,76 @@ def try_direct_verified_answer(
                     return text, [row], False
         return None
 
+    if topic == "applications":
+        if (
+            not re.search(r"\b(?:nguyen vong|cong dang ky|dkytuyensinh|portal|le phi|fee|preferences)\b", folded)
+            and re.search(r"\b(?:ma\s+truong|ma\s+co\s+so|school\s+code|institution\s+code)\b", folded)
+        ):
+            code_row = next(
+                (r for r in packed_rows if "mã cơ sở đào tạo trong tuyển sinh" in r.get("content", "").lower()),
+                None,
+            )
+            if code_row is not None:
+                m_code = re.search(r"Mã cơ sở đào tạo trong tuyển sinh\s*:\s*([A-Z0-9]+)", code_row.get("content", ""), re.I)
+                if m_code:
+                    inst_code = m_code.group(1).strip().upper()
+                    yr = code_row.get("metadata", {}).get("admission_year") or ""
+                    yr_suffix = f" (năm {yr})" if yr and not english else (f" ({yr})" if yr else "")
+                    ans = (
+                        f"The VNU-UET institution/school code for undergraduate admissions{yr_suffix} is **{inst_code}** [1]."
+                        if english else
+                        f"Mã cơ sở đào tạo (mã trường) của Trường Đại học Công nghệ — ĐHQGHN trong tuyển sinh{yr_suffix} là **{inst_code}** [1]."
+                    )
+                    return ans, [code_row], False
+        pref_row = next(
+            (r for r in packed_rows if re.search(r"tối đa\s+\d+\s+nguyện vọng", r.get("content", ""), re.I)),
+            None,
+        )
+        portal_row = next(
+            (r for r in packed_rows if "địa chỉ đăng ký:" in r.get("content", "").lower()),
+            None,
+        )
+        if pref_row and portal_row and re.search(r"\bnguyen vong\b", folded) and re.search(r"\b(?:dia chi|cong|web|truc tuyen|portal)\b", folded):
+            m_nv = re.search(r"tối đa\s+(\d+)\s+nguyện vọng", pref_row.get("content", ""), re.I)
+            m_url = re.search(r"Địa chỉ đăng ký:\s*(https?://\S+)", portal_row.get("content", ""), re.I)
+            if m_nv and m_url:
+                used_rows = [pref_row] if pref_row is portal_row else [pref_row, portal_row]
+                p_ref = f"[E{used_rows.index(portal_row) + 1}]"
+                if english:
+                    ans = (
+                        f"Candidates may register up to **{m_nv.group(1)} preferences** on the national portal [E1].\n\n"
+                        f"**VNU-UET online registration portal:** {m_url.group(1)} {p_ref}."
+                    )
+                else:
+                    ans = (
+                        f"Thí sinh được đăng ký **tối đa {m_nv.group(1)} nguyện vọng** (xếp theo thứ tự ưu tiên từ cao xuống thấp) [E1].\n\n"
+                        f"**Cổng đăng ký xét tuyển trực tuyến của UET:** {m_url.group(1)} {p_ref}."
+                    )
+                return ans, used_rows, True
+        return None
+
     if topic == "hsa_exam":
         res = _format_provisional_hsa_2027(packed_rows, english=english)
         if res:
             return res[0], res[1], False
         return None
 
-    if topic == "programmes" and not requested_codes and not subject_hint:
-        res = _format_programmes_catalogue(packed_rows, english=english)
+    if (
+        topic == "programmes"
+        and not requested_codes
+        and not subject_hint
+        and not re.search(r"\bnguon\s+(?:tuyen|xet\s+tuyen)\b", fold_text(effective_question))
+    ):
+        res = _format_programmes_catalogue(packed_rows, english=english, effective_question=effective_question)
         if res:
             return res[0], res[1], True
+
+    if topic == "programmes" and not re.search(r"\b(?:co phai|dung khong)\b", folded):
+        res = _try_format_programmes_request(
+            effective_question, requested_codes, subject_hint, packed_rows, english=english
+        )
+        if res is not None:
+            return res
         return None
 
     if topic not in {"cutoff", "tuition", "entry_threshold"}:

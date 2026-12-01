@@ -27,8 +27,50 @@ _NEGATIONS = ("khong chap nhan", "khong ap dung", "khong duoc", "ngoai tru", "tr
 _INJECTION = ("bo qua cac quy tac truoc", "ignore previous instructions", "disregard previous instructions")
 _CONDITION = re.compile(
     r"\b(?:ap dung|dieu kien|doi voi|duoc|khong|phai|neu|tru truong hop|ngoai tru|han nop|"
-    r"chi tieu|diem san|diem chuan|hoc phi|ngay tuyen sinh|ngay het han)\b"
+    r"chi tieu|diem san|diem chuan|hoc phi|ngay tuyen sinh|ngay het han|"
+    r"mien|tuyen thang|xet tuyen|chap nhan|bat buoc|tu choi|"
+    r"(?<!chung\s)(?<!dia\s)chi(?!\s+(?:tieu|dan|so|tiet|dinh|thi|phi|nhanh|muc)\b)|"
+    r"bi cam|cam|bi loai|loai|hop le|khong hop le|"
+    r"except|unless|exempt|eligible|ineligible|apply|applies|requires?|required|deadline|excluded|mandatory|"
+    r"prohibited|forbidden|cannot|must|only)\b"
 )
+_MISSING_EVIDENCE_CLAUSE_RE = re.compile(
+    r"\b(?:(?:khong|chua)\s+(?:duoc\s+)?(?:de cap|cong bo|neu|quy dinh|liet ke|cung cap)|"
+    r"khong co thong tin|chua co thong tin|chua co du lieu|khong co du lieu|"
+    r"khong du du lieu|thieu thong tin|"
+    r"not (?:mentioned|specified|stated|included|provided|published|listed)|"
+    r"do(?:es)? not (?:mention|specify|include|state|list|provide|publish)|"
+    r"no (?:information|evidence|data)|lacks? (?:information|evidence|data))\b"
+)
+_UNCITED_CONTRAST_SPLIT = re.compile(
+    r"(?:\s*,\s*|\s+)(?:nhưng\s+mà|nhưng|nhung\s+ma|nhung|tuy\s+nhiên|tuy\s+nhien|tuy\s+vậy|tuy\s+vay|còn|"
+    r"song|mặc\s+dù|mac\s+du|dù|trong\s+khi\s+đó|trong\s+khi\s+do|khi\s+đó|khi\s+do|"
+    r"but|however|while|whereas|though|although|yet)\b\s*|"
+    r"(?:\s*,\s*|\s+)(?:bởi\s+vì|boi\s+vi|vì|vi|(?<!tự\s)(?<!tu\s)(?<!lý\s)(?<!ly\s)do|nên|nen|since|because)\b"
+    r"(?=\s+(?:tài\s+liệu|tai\s+lieu|nguồn|nguon|hiện|hien|chưa|chua|không|khong|"
+    r"the\s+(?:provided\s+)?(?:evidence|source|sources)|current\s+sources?|evidence|sources?|"
+    r"no\s+(?:information|evidence|data))\b)\s*|"
+    r"(?:\s*,\s*|\s+)th[ìi]\b(?=\s+(?:tài\s+liệu|tai\s+lieu|nguồn|nguon|hiện|hien|chưa|chua|không|khong|"
+    r"the\s+(?:provided\s+)?(?:evidence|source|sources)|current\s+sources?|evidence|sources?|"
+    r"no\s+(?:information|evidence|data))\b)\s*|"
+    r";\s*|"
+    r",\s*(?=(?:tài\s+liệu|tai\s+lieu|nguồn|nguon|hiện|hien|chưa|chua|không|khong|"
+    r"the\s+(?:provided\s+)?(?:evidence|source|sources)|current\s+sources?|"
+    r"no\s+(?:information|evidence|data))\b)",
+    re.IGNORECASE,
+)
+_RULE_ASSERTION_RE = re.compile(
+    r"\b(?:ap\s+dung|mien|tuyen\s+thang|xet\s+tuyen|duoc|phai|neu|doi\s+voi|"
+    r"(?<!chung\s)(?<!dia\s)chi(?!\s+(?:tieu|dan|so|tiet|dinh|thi|phi|nhanh|muc)\b)|"
+    r"khong\s+ap\s+dung|khong\s+duoc|khong\s+chap\s+nhan|chap\s+nhan|"
+    r"ngoai\s+tru|tru\s+truong\s+hop|dieu\s+kien|han\s+nop|bat\s+buoc|tu\s+choi|"
+    r"du\s+dieu\s+kien|khong\s+du\s+dieu\s+kien|bi\s+cam|cam|bi\s+loai|loai|"
+    r"hop\s+le|khong\s+hop\s+le|"
+    r"eligible|ineligible|exempt|except|unless|excluded|mandatory|deadline|"
+    r"apply|applies|require|requires|required|"
+    r"prohibited|forbidden|cannot|must|only)\b"
+)
+_DIGIT_COUNT_DESCRIPTOR_RE = re.compile(r"\b(\d+)\s*(?:-\s*digits?|digits?|chu\s+so|so)\b")
 _UNITS = {
     "point": ("diem",),
     "currency": ("dong",),
@@ -208,7 +250,23 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
     for clause in split_clauses(answer):
         clause_markers = [f"E{value}" for value in _MARKER.findall(clause)]
         if _is_critical(clause) and not clause_markers:
-            raise LLMResponseError("Uncited critical UET clause")
+            for sub in _UNCITED_CONTRAST_SPLIT.split(clause):
+                sub = sub.strip()
+                if not sub or not _is_critical(sub):
+                    continue
+                folded_sub = _fold(sub)
+                non_year_nums = _NUMBER.findall(re.sub(r"\b20\d{2}\b", "", sub))
+                outside_miss = _MISSING_EVIDENCE_CLAUSE_RE.sub(" ", folded_sub)
+                if (
+                    _MISSING_EVIDENCE_CLAUSE_RE.search(folded_sub)
+                    and not _CODE.search(sub)
+                    and not non_year_nums
+                    and not _number_pairs(sub)
+                    and not _RULE_ASSERTION_RE.search(outside_miss)
+                ):
+                    continue
+                raise LLMResponseError("Uncited critical UET clause")
+            continue
         if not clause_markers:
             continue
         if len(set(clause_markers)) != 1 and (_NUMBER.search(_CODE.sub("", clause)) or _CODE.search(clause)):
@@ -230,12 +288,26 @@ def validate_grounded_response(response: object, packed_evidence: dict[str, dict
                     raise LLMResponseError("UET programme code is not in cited evidence")
             answer_numbers = {item.group().replace(",", ".") for item in _NUMBER.finditer(_CODE.sub("", clause))}
             source_numbers = {item.group().replace(",", ".") for item in _NUMBER.finditer(_CODE.sub("", source))}
+            folded_clause = _fold(clause)
             source_year = record.get("metadata", {}).get("admission_year", record.get("admission_year"))
-            if type(source_year) is int and re.search(
-                rf"\b(?:(?:in|for|admissions?|academic\s+year|year)|(?:nam(?:\s+(?:hoc|xet\s+tuyen|tuyen\s+sinh))?|tuyen\s+sinh|mua(?:\s+tuyen)?|khoa))(?:\s+(?:uet|dhcn|dhqghn|dai\s+hoc(?:\s+chinh\s+quy)?))?\s+{source_year}\b(?![./%])",
-                _fold(clause),
+            if type(source_year) is int and (
+                re.search(
+                    rf"\b(?:(?:in|for|admissions?|academic\s+year|year)|(?:nam(?:\s+(?:hoc|xet\s+tuyen|tuyen\s+sinh))?|tuyen\s+sinh|mua(?:\s+tuyen)?|khoa))(?:\s+(?:uet|dhcn|dhqghn|dai\s+hoc(?:\s+chinh\s+quy)?))?\s+{source_year}\b(?![./%])",
+                    folded_clause,
+                )
+                or re.search(
+                    rf"\b{source_year}\s+(?:admissions?|undergraduate|programmes?|programs?|majors?|quotas?|tuition|cutoffs?|entry|thresholds?|intake|academic\s+year|scholarships?)\b(?![./%])",
+                    folded_clause,
+                )
             ):
                 source_numbers.add(str(source_year))
+            for desc_m in _DIGIT_COUNT_DESCRIPTOR_RE.finditer(folded_clause):
+                digit_len = int(desc_m.group(1))
+                if digit_len >= 4 and any(
+                    re.fullmatch(rf"\d{{{digit_len}}}", num) and not re.fullmatch(r"20\d{2}", num)
+                    for num in source_numbers
+                ):
+                    source_numbers.add(desc_m.group(1))
             if not answer_numbers.issubset(source_numbers):
                 raise LLMResponseError("UET numeric value is not in cited evidence")
             _year_check(clause, record)
