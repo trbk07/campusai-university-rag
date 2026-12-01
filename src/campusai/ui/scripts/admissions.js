@@ -1,6 +1,6 @@
 const byId = (id) => document.getElementById(id);
-const [form, question, year, send, stop, welcome, conversation, chat, sidebar, menu, backdrop, status] =
-  ["composer", "question", "year", "send", "stop", "welcome", "conversation", "chat", "sidebar", "menu", "backdrop", "service-status"].map(byId);
+const [form, question, year, send, stop, welcome, conversation, chat, sidebar, menu, backdrop, status, startupSplash, startupStatus, startupRetry] =
+  ["composer", "question", "year", "send", "stop", "welcome", "conversation", "chat", "sidebar", "menu", "backdrop", "service-status", "startup-splash", "startup-status", "startup-retry"].map(byId);
 // Static builds set an exact HTTPS API origin; local serving keeps same-origin.
 const apiOrigin = document.documentElement.dataset.apiOrigin || "";
 const apiUrl = (path) => apiOrigin + path;
@@ -792,12 +792,54 @@ const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: 
   programmes: "ngành/chỉ tiêu", methods: "phương thức",
   entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến"};
 
+let splashStartedAt = Date.now();
+let splashHideTimer = null;
+
+function dismissStartupSplash({focusComposer = false, immediate = false} = {}) {
+  if (!startupSplash || startupSplash.hidden) return;
+  if (splashHideTimer) {
+    clearTimeout(splashHideTimer);
+    splashHideTimer = null;
+  }
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  startupSplash.setAttribute("aria-hidden", "true");
+  startupSplash.classList.add("is-leaving");
+  const finish = () => {
+    startupSplash.hidden = true;
+    if (focusComposer && question && !mobile.matches && !document.activeElement?.closest("input,textarea,select,button")) {
+      question.focus();
+    }
+  };
+  if (immediate || reduced) {
+    finish();
+  } else {
+    splashHideTimer = setTimeout(finish, 240);
+  }
+}
+
+if (startupRetry) {
+  startupRetry.addEventListener("click", () => {
+    startupRetry.hidden = true;
+    splashStartedAt = Date.now();
+    if (startupStatus) startupStatus.textContent = "Đang thử kết nối lại dữ liệu tuyển sinh VNU-UET…";
+    loadReadiness(0);
+  });
+}
+
 async function loadReadiness(attempt = 0) {
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timeout = controller ? setTimeout(() => controller.abort(), 10000) : null;
   try {
-    const response = await fetch(apiUrl("/ready"), {credentials: "omit", cache: "no-store", headers: apiHeaders()});
+    const response = await fetch(apiUrl("/ready"), {
+      credentials: "omit",
+      cache: "no-store",
+      headers: apiHeaders(),
+      ...(controller ? {signal: controller.signal} : {}),
+    });
     if (response.status === 401 || response.status === 403) {
       status.textContent = "Yêu cầu mã xác thực truy cập staging để kiểm tra dữ liệu.";
       promptStagingUnlock(byId("coverage"), "Phiên kiểm thử này đang khóa truy cập. ");
+      dismissStartupSplash({immediate: true});
       return;
     }
     if (!response.ok) throw new Error(response.status >= 500 ? "warming" : "readiness");
@@ -823,15 +865,24 @@ async function loadReadiness(attempt = 0) {
       coverage.append(element("span", "coverage-row", "Chỉ mục tạo ngày " + built.toLocaleDateString("vi-VN") + ". Không đồng bộ nguồn trực tiếp."));
     }
     if (attempt > 0) status.textContent = "Máy chủ dữ liệu đã sẵn sàng.";
+    dismissStartupSplash({focusComposer: true});
   } catch (error) {
-    if (attempt < 15 && (!error || error.message !== "readiness")) {
+    if (attempt < 24 && (!error || error.message !== "readiness")) {
+      const elapsedSec = Math.max(1, Math.round((Date.now() - splashStartedAt) / 1000));
       byId("coverage").textContent = "Đang khởi động lại máy chủ miễn phí từ trạng thái nghỉ…";
-      status.textContent = "Đang đánh thức máy chủ (có thể mất 30–60 giây cho lượt đầu)…";
-      setTimeout(() => { loadReadiness(attempt + 1); }, 4000);
+      status.textContent = "Đang đánh thức máy chủ (có thể mất 20–45 giây cho lượt đầu)…";
+      if (startupStatus) {
+        startupStatus.textContent = `Đang đánh thức máy chủ & nạp dữ liệu VNU-UET… (${elapsedSec}s)`;
+      }
+      setTimeout(() => { loadReadiness(attempt + 1); }, 2500);
       return;
     }
     byId("coverage").textContent = "Chưa đọc được thông tin nguồn. Dịch vụ có thể chưa sẵn sàng.";
     status.textContent = "Không kết nối được thông tin dữ liệu. Vui lòng thử lại sau.";
+    if (startupStatus) startupStatus.textContent = "Máy chủ tạm thời chưa phản hồi. Bạn có thể thử kết nối lại.";
+    if (startupRetry) startupRetry.hidden = false;
+  } finally {
+    if (timeout) clearTimeout(timeout);
   }
 }
 

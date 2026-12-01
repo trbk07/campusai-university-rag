@@ -615,6 +615,78 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 .lightbox-meta {padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff}
 .lightbox-caption {margin:0;font-size:14px;line-height:1.5;color:var(--ink);flex:1 1 280px}
 .lightbox-source {font-size:13px;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.startup-splash {
+  position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(circle at 50% 42%,#EFF6FF 0%,#F8FAFC 48%,#FFFFFF 100%);
+  transition:opacity .24s ease,transform .24s ease
+}
+.startup-splash[hidden] {display:none}
+.startup-splash.is-leaving {opacity:0;transform:scale(1.015);pointer-events:none}
+.startup-card {display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;max-width:360px}
+.startup-logo-wrap {position:relative;width:118px;height:118px;display:grid;place-items:center}
+.startup-orbit {
+  position:absolute;inset:6px;border-radius:30px;border:1.5px dashed #93C5FD;
+  opacity:.75;animation:orbitSpin 12s linear infinite
+}
+.startup-emblem {
+  position:relative;width:82px;height:82px;border-radius:24px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#164B91 0%,#2563EB 55%,#38BDF8 100%);
+  color:#fff;overflow:hidden;
+  box-shadow:0 10px 30px #164b912e,0 0 28px #38bdf84d;
+  animation:emblemAura 2.4s ease-in-out infinite
+}
+.startup-emblem svg {width:40px;height:40px;stroke:#fff;stroke-width:1.85;position:relative;z-index:1}
+.startup-emblem::after {
+  content:"";position:absolute;inset:-20%;width:48%;
+  background:linear-gradient(105deg,transparent 0%,#ffffff80 50%,transparent 100%);
+  transform:translateX(-170%) rotate(18deg);
+  animation:brandShimmer 2.1s ease-in-out infinite
+}
+.startup-spark {
+  position:absolute;font-size:15px;line-height:1;color:#F59E0B;
+  text-shadow:0 0 10px #fbbf2499;pointer-events:none;
+  animation:twinkleSpark 1.8s ease-in-out infinite
+}
+.startup-spark.sp1 {top:4px;right:12px;color:#38BDF8;text-shadow:0 0 10px #38bdf8aa;animation-delay:0s}
+.startup-spark.sp2 {bottom:10px;left:8px;font-size:16px;animation-delay:.45s}
+.startup-spark.sp3 {top:18px;left:6px;font-size:13px;color:#2563EB;text-shadow:0 0 8px #60a5faaa;animation-delay:.9s}
+.startup-spark.sp4 {bottom:16px;right:6px;font-size:14px;color:#38BDF8;animation-delay:1.35s}
+.startup-brand {display:flex;flex-direction:column;align-items:center;gap:4px}
+.startup-title {
+  font-size:28px;font-weight:750;letter-spacing:-.02em;
+  background:linear-gradient(110deg,#164B91 20%,#2563EB 44%,#60A5FA 50%,#2563EB 56%,#164B91 80%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:textGlint 2.6s ease-in-out infinite
+}
+.startup-sub {font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.startup-status {margin:2px 0 0;font-size:14px;line-height:1.5;color:#475569;min-height:21px}
+.startup-retry {
+  margin-top:4px;padding:9px 18px;border-radius:10px;border:1px solid #BFD3EE;
+  background:#fff;color:var(--primary);font-size:13.5px;font-weight:650;cursor:pointer;
+  box-shadow:0 2px 8px #164b9114
+}
+.startup-retry:hover {background:var(--pale);border-color:#93B8E8}
+@keyframes emblemAura {
+  0%,100% {transform:translateY(0) scale(1);box-shadow:0 10px 30px #164b912e,0 0 24px #38bdf844}
+  50% {transform:translateY(-2px) scale(1.03);box-shadow:0 14px 36px #164b9142,0 0 38px #38bdf878}
+}
+@keyframes brandShimmer {
+  0% {transform:translateX(-170%) rotate(18deg)}
+  60%,100% {transform:translateX(310%) rotate(18deg)}
+}
+@keyframes twinkleSpark {
+  0%,100% {opacity:.25;transform:scale(.6) rotate(0deg)}
+  50% {opacity:1;transform:scale(1.2) rotate(18deg)}
+}
+@keyframes orbitSpin {to {transform:rotate(360deg)}}
+@keyframes textGlint {
+  0% {background-position:180% 0}
+  100% {background-position:-40% 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .startup-orbit,.startup-emblem,.startup-emblem::after,.startup-spark,.startup-title {animation:none}
+  .startup-splash {transition:none}
+}
 @media(max-width:700px) {
   .media-grid {grid-template-columns:1fr}
   .lightbox-dialog {max-width:96vw;border-radius:12px}

@@ -352,8 +352,11 @@ def test_frontend_and_csp_support_verified_media_and_lightbox():
     build_mjs = (ROOT / "scripts" / "release" / "build_uet_frontend.mjs").read_text(encoding="utf-8")
 
     assert 'id="media-lightbox"' in html
+    assert 'id="startup-splash"' in html and 'id="startup-status"' in html and 'id="startup-retry"' in html
     assert ".media-gallery" in css and ".media-lightbox" in css
+    assert ".startup-splash" in css and "@keyframes brandShimmer" in css and "@keyframes twinkleSpark" in css
     assert "safeMediaUrl" in js and "renderMediaGallery" in js and "openLightbox" in js
+    assert "dismissStartupSplash" in js and "startupRetry" in js
     assert 'img.loading = "eager"' in js
     assert "2679558515.e.cdneverest.net" in build_mjs
     # Ensure ALLOWED_MEDIA_HOSTS in JS and Python match
