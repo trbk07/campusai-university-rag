@@ -503,3 +503,18 @@ Rollback Reference: Tag uet-post-t7-final (17f1361d / code 9b18296b) · Tag uet-
   - `pytest -q tests --ignore=tests/test_identity_vocabulary_cache.py`: **`3792 passed, 1 skipped`** (retaining all existing tests plus new regressions in `tests/test_uet_conversational_and_media.py`).
   - `scripts.dev.secret_scan`: **PASS**; `node --check src\campusai\ui\scripts\admissions.js` **PASS**; `build_uet_frontend.mjs` **PASS** (`secrets_included: false`); `scripts.evaluation.check_uet_ui`: **`47/47 PASS`** (`0` provider calls).
   - Multi-round live Chrome + `gemini-3.5-flash-lite` simulations (`evaluation/results/goal_sim_20261202/`, `goal_gen_v2_20261202/`, `goal_gen_v3_20261202/`, `goal_gen_v4_20261202/`, `goal_gen_v5_20261202/`, all verified genuinely unasked via `check_new_questions`, with local Git-ignored `attempts.sqlite3` and `videos/web-session.mp4` retained pending owner review).
+
+---
+
+## 13. Post-`e25ce4e6` Hardening: Style-Adjust Grounding, Cache Key Purity, Worker Cancellation & Tuition Units (2026-12-02)
+
+* **Starting Reference:** Commit `e25ce4e6f3b40ec929162d9cdaf53585d7b002be` (`origin/main`).
+* **Confirmed Active-Code Gaps Fixed (Zero Hardcoding):**
+  1. **Grounded `style_adjust` Verification (`src/campusai/rag/uet_answer.py`, `src/campusai/rag/uet_nlu.py`):** Replaced blind attachment of `src_cits[:5]` onto uncited/altered `style_adjust` outputs with `_resolve_citation_evidence` + existing `validate_grounded_response` verification (`uet_grounded.py`); falls back cleanly to `_generate_grounded` over resolved prior evidence chunks or fails closed (`style_adjust_unverified`) without bogus citations, and expanded `recent_dialogue` assistant context limit (`360 -> 1200` chars on the last assistant message) so NLU preserves trailing citations and boundary caveats during summarization.
+  2. **Cache Key Scope Completeness (`src/campusai/uet_web.py`):** Expanded `_meta_cache_scope` to include `topic`, per-citation `page`, `section_id`, and `sha256(title|excerpt)[:16]` so identical PDF URLs across different pages/topics/excerpts cannot share cache entries.
+  3. **Timeout & Worker Cancellation (`src/campusai/rag/uet_answer.py`):** Added `cancel_event` + explicit `fut.cancel()` + `pool.shutdown(wait=not cancel_event.is_set(), cancel_futures=True)` in `_execute_sub_queries_parallel` so queued sub-queries stop cleanly after deadline expiry without consuming Gemini quota.
+  4. **Tuition Unit Normalization in Extrema (`src/campusai/rag/uet_direct.py`):** Matched any `"học phí"` key dynamically, scaled `"triệu"`/`"nghìn"` multipliers cleanly, and excluded non-annual `/tháng` / `/tín chỉ` rows from annual extrema comparisons.
+* **Verification:**
+  - `pytest -q tests --ignore=tests/test_identity_vocabulary_cache.py`: **`3793 passed, 1 skipped`** (`63.07s`, adding `test_style_adjust_validation_cache_scope_timeout_cancellation_and_tuition_units`).
+  - `scripts.dev.secret_scan` PASS; `node --check src\campusai\ui\scripts\admissions.js` PASS; `build_uet_frontend.mjs` PASS; `scripts.evaluation.check_uet_ui`: **`47/47 PASS`** (`0` provider calls).
+  - Live Chrome + `gemini-3.5-flash-lite` cohort `goal_gen_v6_20261202` (`4` genuinely unasked turns `S1..S4`: grounded `CN20` cutoff+tuition, `style_adjust` summary preserving exact `[1][2]` citations, mixed qualitative/quantitative `27.15 + CN14` without false abstention, and `CN17 vs CN4` comparison; local MP4 retained pending owner review).

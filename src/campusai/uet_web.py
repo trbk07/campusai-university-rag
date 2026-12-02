@@ -391,11 +391,21 @@ def _meta_cache_scope(last_turn_meta: dict | None) -> tuple | None:
     safe_meta = sanitize_last_turn_meta(last_turn_meta)
     if not safe_meta:
         return None
+    cit_sigs = tuple(
+        (
+            c.get("attachment_url") or c.get("url"),
+            c.get("page"),
+            c.get("section_id"),
+            sha256(f"{c.get('title') or ''}|{c.get('excerpt') or ''}".encode("utf-8")).hexdigest()[:16],
+        )
+        for c in (safe_meta.get("citations") or [])
+    )
     return (
         safe_meta.get("year"),
         tuple(safe_meta.get("effective_years") or ()),
         safe_meta.get("year_status"),
-        tuple(c.get("attachment_url") or c.get("url") for c in (safe_meta.get("citations") or [])),
+        safe_meta.get("topic"),
+        cit_sigs,
     )
 
 

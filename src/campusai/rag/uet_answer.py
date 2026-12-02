@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 import json
 import re
+import threading
 import time
 
 from campusai.deployment.config.bot_identity import (
@@ -904,15 +905,35 @@ def _execute_sub_queries_parallel(
 
     # Quota-governed free-tier clients serialize via max_in_flight=1 + rpm_spacing; avoid parallel worker starvation.
     workers = 1 if getattr(llm, "quota", None) is not None else min(3, len(clean_qs))
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        future_map = {pool.submit(_run_one, sq): idx for idx, sq in enumerate(clean_qs)}
-        deadline = time.monotonic() + 28.0
-        for fut, idx in future_map.items():
-            rem = max(0.05, deadline - time.monotonic())
+    cancel_event = threading.Event()
+    deadline = time.monotonic() + 28.0
+
+    def _run_guarded(sq: str) -> dict:
+        if cancel_event.is_set() or time.monotonic() >= deadline:
+            raise FuturesTimeoutError("sub_query_deadline_exceeded")
+        return _run_one(sq)
+
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
+        future_map = {pool.submit(_run_guarded, sq): idx for idx, sq in enumerate(clean_qs)}
+        futures_list = list(future_map.items())
+        for pos, (fut, idx) in enumerate(futures_list):
+            if cancel_event.is_set() or time.monotonic() >= deadline:
+                cancel_event.set()
+                fut.cancel()
+                errors[idx] = FuturesTimeoutError("sub_query_deadline_exceeded")
+                continue
+            rem = deadline - time.monotonic()
             try:
                 results[idx] = fut.result(timeout=rem)
             except (LLMRateLimitError, LLMProviderError, LLMResponseError, LLMError, FuturesTimeoutError, ValueError) as exc:
                 errors[idx] = exc
+                if isinstance(exc, FuturesTimeoutError):
+                    cancel_event.set()
+                    for rem_fut, _ in futures_list[pos + 1:]:
+                        rem_fut.cancel()
+    finally:
+        pool.shutdown(wait=not cancel_event.is_set(), cancel_futures=True)
 
     def _is_substantive_sub_answer(res_item: dict | None) -> bool:
         return bool(
@@ -1118,8 +1139,106 @@ def sanitize_last_turn_meta(last_turn_meta: object) -> dict | None:
     return out or None
 
 
-def _inherit_style_adjust_grounding(reply_txt: str, last_turn_meta: dict | None, history) -> dict:
-    """Preserve validated year/status/source citations from the prior turn when condensing/adjusting length."""
+def _resolve_citation_evidence(
+    cit: dict,
+    cit_idx: int,
+    *,
+    items: list[dict] | None,
+    prev_assistant: str,
+    query_hint: str,
+    meta_year: int | None,
+    meta_status: str | None,
+    meta_topic: str | None,
+) -> dict:
+    """Resolve a sanitized citation back to verified corpus rows (or bounded excerpt/history anchor)."""
+    target_urls = {
+        u.strip().split("#", 1)[0]
+        for u in (cit.get("attachment_url"), cit.get("url"))
+        if isinstance(u, str) and u.strip()
+    }
+    cit_page = cit.get("page")
+    cit_section = cit.get("section_id")
+    cit_year = cit.get("admission_year") if type(cit.get("admission_year")) is int else meta_year
+    cit_status = cit.get("status") or meta_status or "official"
+
+    matched_rows: list[dict] = []
+    if items and target_urls:
+        sec_hits: list[dict] = []
+        page_hits: list[dict] = []
+        url_hits: list[dict] = []
+        for row in items:
+            rmeta = row.get("metadata") or {}
+            rurl = str(rmeta.get("attachment_url") or rmeta.get("canonical_url") or rmeta.get("source_url") or "").strip().split("#", 1)[0]
+            if not rurl or rurl not in target_urls:
+                continue
+            if cit_year is not None and isinstance(rmeta.get("admission_year"), int) and rmeta.get("admission_year") != cit_year:
+                continue
+            if cit_section and rmeta.get("section_id") == cit_section:
+                sec_hits.append(row)
+            elif cit_page is not None and row.get("page") == cit_page:
+                page_hits.append(row)
+            else:
+                url_hits.append(row)
+        matched_rows = sec_hits or page_hits or url_hits
+
+    if matched_rows:
+        hint_tokens = set(re.findall(r"[a-z0-9]{2,}", _fold_policy_text(f"{prev_assistant} {query_hint} {cit.get('excerpt', '')}")))
+        def _rank(r: dict) -> tuple[int, int]:
+            rm = r.get("metadata") or {}
+            topic_bonus = 1 if (meta_topic and rm.get("topic") == meta_topic) else 0
+            toks = set(re.findall(r"[a-z0-9]{2,}", _fold_policy_text(r.get("content", ""))))
+            return (topic_bonus, len(toks & hint_tokens))
+
+        ranked = sorted(matched_rows, key=_rank, reverse=True)
+        joined: list[str] = []
+        total_chars = 0
+        for row in ranked[:6]:
+            txt = str(row.get("content") or "").strip()
+            if not txt:
+                continue
+            if total_chars + len(txt) > 4200 and joined:
+                break
+            joined.append(txt)
+            total_chars += len(txt)
+        first_meta = dict(ranked[0].get("metadata") or {})
+        if cit_year is not None:
+            first_meta.setdefault("admission_year", cit_year)
+        return {"content": "\n".join(joined), "metadata": first_meta, "heading_path": ranked[0].get("heading_path") or []}
+
+    parts: list[str] = []
+    if cit.get("title"):
+        parts.append(str(cit["title"]).strip())
+    if cit.get("excerpt"):
+        parts.append(str(cit["excerpt"]).strip())
+    elif prev_assistant:
+        # Recover clauses bound specifically to [cit_idx] from the immediately preceding turn when excerpt is absent.
+        bound_clauses = [
+            re.sub(r"\[\d+\]", "", cl).strip()
+            for cl in re.split(r"(?<=[.!?])\s+|\n+", prev_assistant)
+            if f"[{cit_idx}]" in cl
+        ]
+        if bound_clauses:
+            parts.append(" ".join(bound_clauses))
+    return {
+        "content": ". ".join(p for p in parts if p).strip(),
+        "metadata": {"admission_year": cit_year, "status": cit_status},
+        "heading_path": [str(cit.get("title") or "VNU-UET")],
+    }
+
+
+def _inherit_style_adjust_grounding(
+    reply_txt: str,
+    last_turn_meta: dict | None,
+    history,
+    *,
+    items: list[dict] | None = None,
+    llm=None,
+    question: str = "",
+    english: bool = False,
+) -> dict:
+    """Validate rewritten style_adjust output against resolved source evidence before preserving citations."""
+    from campusai.rag.uet_grounded import normalize_evidence_markers, split_clauses, validate_grounded_response
+
     out = {
         "status": "answered",
         "year": None,
@@ -1133,36 +1252,126 @@ def _inherit_style_adjust_grounding(reply_txt: str, last_turn_meta: dict | None,
     if not safe_meta:
         return out
     src_cits = list(safe_meta.get("citations") or [])
-    if src_cits:
-        cited_nums = [int(n) for n in re.findall(r"\[(\d+)\]", out["answer"]) if 1 <= int(n) <= len(src_cits)]
-        if cited_nums:
-            seen_i: list[int] = []
-            remap: dict[int, int] = {}
-            for old_n in cited_nums:
-                if old_n not in remap:
-                    seen_i.append(old_n)
-                    remap[old_n] = len(seen_i)
-            out["citations"] = [src_cits[i - 1] for i in seen_i]
+
+    def _attach_meta(payload: dict) -> dict:
+        if safe_meta.get("year") is not None:
+            payload["year"] = safe_meta["year"]
+        if safe_meta.get("effective_years"):
+            payload["effective_years"] = list(safe_meta["effective_years"])
+        if safe_meta.get("year_status"):
+            payload["year_status"] = safe_meta["year_status"]
+        if safe_meta.get("topic"):
+            payload["topic"] = safe_meta["topic"]
+        payload["answer"] = _dedupe_response_blocks(payload["answer"])
+        return payload
+
+    if not src_cits:
+        return _attach_meta(out)
+
+    prev_assistant = next(
+        (
+            str(t.get("content") or "").strip()
+            for t in reversed(history or [])
+            if isinstance(t, dict) and t.get("role") == "assistant" and str(t.get("content") or "").strip()
+        ),
+        "",
+    )
+    by_id: dict[int, dict] = {}
+    packed_evidence: dict[str, dict] = {}
+    for idx, cit in enumerate(src_cits, 1):
+        rec = _resolve_citation_evidence(
+            cit,
+            idx,
+            items=items,
+            prev_assistant=prev_assistant,
+            query_hint=out["answer"],
+            meta_year=safe_meta.get("year"),
+            meta_status=safe_meta.get("year_status"),
+            meta_topic=safe_meta.get("topic"),
+        )
+        by_id[idx] = rec
+        packed_evidence[f"E{idx}"] = rec
+
+    cited_nums = [int(n) for n in re.findall(r"\[(\d+)\]", out["answer"]) if 1 <= int(n) <= len(src_cits)]
+    if cited_nums and all(packed_evidence[f"E{n}"]["content"] for n in set(cited_nums)):
+        e_answer = re.sub(
+            r"\[(\d+)\]",
+            lambda m: f"[E{int(m.group(1))}]" if 1 <= int(m.group(1)) <= len(src_cits) else "",
+            out["answer"],
+        )
+        e_ids = list(dict.fromkeys(f"E{n}" for n in cited_nums))
+        try:
+            validate_grounded_response(
+                {
+                    "status": "answered",
+                    "answer_vi": e_answer,
+                    "cited_evidence_ids": e_ids,
+                    "missing_scope_note": "",
+                },
+                packed_evidence,
+                question=question,
+            )
+            remap = {int(eid[1:]): pos for pos, eid in enumerate(e_ids, 1)}
+            out["citations"] = [src_cits[int(eid[1:]) - 1] for eid in e_ids]
             out["answer"] = re.sub(
                 r"\[(\d+)\]",
                 lambda m: f"[{remap[int(m.group(1))]}]" if int(m.group(1)) in remap else "",
                 out["answer"],
             )
-        else:
-            out["citations"] = src_cits[:5]
-            if out["answer"]:
-                markers = "".join(f"[{idx}]" for idx in range(1, min(len(out["citations"]), 2) + 1))
-                out["answer"] = re.sub(r"([.!?]?)\s*$", f" {markers}\\1", out["answer"].rstrip(), count=1)
-    if safe_meta.get("year") is not None:
-        out["year"] = safe_meta["year"]
-    if safe_meta.get("effective_years"):
-        out["effective_years"] = list(safe_meta["effective_years"])
-    if safe_meta.get("year_status"):
-        out["year_status"] = safe_meta["year_status"]
-    if safe_meta.get("topic"):
-        out["topic"] = safe_meta["topic"]
-    out["answer"] = _dedupe_response_blocks(out["answer"])
-    return out
+            return _attach_meta(out)
+        except LLMResponseError:
+            pass
+
+    # If the NLU draft stripped markers or failed grounding validation, never attach unverified citations blindly.
+    if llm is not None and callable(getattr(llm, "generate_json", None)) and any(r["content"] for r in by_id.values()):
+        style_prompt = (
+            "Rewrite or condense ONLY verified facts from the provided evidence records according to the user's formatting/length request. "
+            "Write in English if the user asks in English, otherwise Vietnamese. "
+            "Every factual clause MUST keep exact numbers, programme codes, years, units, negations, and conditions from the records and end with exact [E#] markers. "
+            "NEVER invent claims, numbers, financial-aid policies, or conditions absent from the evidence; if part of the request is unsupported, omit or mark it unsupported with no [E#].\n"
+            + json.dumps({
+                "style_request": question or "tóm tắt ngắn gọn, rõ ràng",
+                "previous_answer_reference": prev_assistant[:1200],
+                "evidence": [
+                    {
+                        "id": f"E{i}",
+                        "content": rec["content"],
+                        "admission_year": rec["metadata"].get("admission_year"),
+                    }
+                    for i, rec in by_id.items() if rec["content"]
+                ],
+            }, ensure_ascii=False)
+        )
+        try:
+            draft = _generate_grounded(llm, style_prompt, by_id, set(), safe_meta.get("topic"), question=question)
+            if draft.get("status") == "answered" and draft.get("cited_evidence_ids"):
+                selected = [int(eid[1:]) for eid in draft["cited_evidence_ids"] if 1 <= int(eid[1:]) <= len(src_cits)]
+                if selected:
+                    remap = {idx: pos for pos, idx in enumerate(selected, 1)}
+                    norm_ans = normalize_evidence_markers(draft["answer_vi"])
+                    out["answer"] = re.sub(
+                        r"\[E(\d+)\]",
+                        lambda m: f"[{remap[int(m.group(1))]}]" if int(m.group(1)) in remap else "",
+                        norm_ans,
+                    )
+                    out["citations"] = [src_cits[idx - 1] for idx in selected]
+                    return _attach_meta(out)
+        except (LLMError, LLMRateLimitError, LLMProviderError, LLMResponseError, ValueError):
+            pass
+
+    # Fail closed if no citation-validated rewrite could be produced.
+    return {
+        "status": "insufficient_evidence",
+        "year": safe_meta.get("year"),
+        "topic": safe_meta.get("topic"),
+        "answer": (
+            "Unable to verify every detail of the condensed summary against the prior cited sources; please re-ask the specific question to retrieve directly."
+            if english else
+            "Hệ thống chưa thể kiểm chứng đầy đủ bản rút gọn theo đúng nguồn trích dẫn trước đó; bạn vui lòng hỏi lại nội dung cụ thể để tra cứu trực tiếp nhé."
+        ),
+        "citations": [],
+        "policy_reason": "style_adjust_unverified",
+    }
 
 
 def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
@@ -1207,7 +1416,15 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             mode = plan["intent_mode"]
             lang_en = plan["language"] == "en"
             if mode == "style_adjust" and plan["conversational_reply"]:
-                return _inherit_style_adjust_grounding(plan["conversational_reply"], last_turn_meta, history)
+                return _inherit_style_adjust_grounding(
+                    plan["conversational_reply"],
+                    last_turn_meta,
+                    history,
+                    items=items,
+                    llm=llm,
+                    question=question,
+                    english=lang_en,
+                )
             if mode in {"banter", "general_knowledge", "task_refusal", "style_adjust"}:
                 reply_txt = plan["conversational_reply"]
                 if not reply_txt:

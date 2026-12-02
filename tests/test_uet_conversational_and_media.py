@@ -1158,3 +1158,93 @@ def test_extrema_guards_absent_multiyear_and_partial(active_bm25):
     )
     assert sch_fb["status"] == "answered" and sch_fb.get("degraded_fallback") is True
     assert "179/2026" in sch_fb["answer"] and "44.000.000" not in sch_fb["answer"]
+
+
+def test_style_adjust_validation_cache_scope_timeout_cancellation_and_tuition_units(active_bm25, monkeypatch):
+    from campusai.rag.uet_answer import _execute_sub_queries_parallel, _inherit_style_adjust_grounding
+    from campusai.rag.uet_direct import _try_format_metric_extrema
+    from campusai.uet_web import _VersionedAnswerCache, _meta_cache_scope
+
+    bm25, _ = active_bm25
+    real_nd179 = {
+        "title": "Học bổng Nghị định 179",
+        "url": "https://tuyensinh.uet.vnu.edu.vn/ban-nen-biet/thong-tin-ve-cac-nganh-dao-tao-duoc-ap-dung-chinh-sach-hoc-bong-theo-nghi-dinh-so-179-2026-nd-cp/",
+        "admission_year": 2026,
+        "status": "official",
+    }
+    real_tuition_cn1 = {
+        "title": "Thông tin tuyển sinh 2026",
+        "attachment_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+        "page": 10,
+        "admission_year": 2026,
+        "status": "official",
+    }
+    prior_meta = {
+        "year": 2026,
+        "effective_years": [2026],
+        "year_status": "official",
+        "citations": [real_nd179, real_tuition_cn1],
+    }
+    hist_prior = [
+        {"role": "user", "content": "Học bổng và học phí CN1 năm 2026?"},
+        {"role": "assistant", "content": "18/20 ngành thuộc Nghị định 179/2026/NĐ-CP [1]. Học phí CN1 là 44.000.000 đồng [2]."},
+    ]
+
+    # 1. Style-adjust dropping markers & fabricating ungrounded claims must NEVER blindly attach [1][2]
+    bad_unmarked = _inherit_style_adjust_grounding(
+        "Chính sách học bổng, miễn giảm học phí và vay vốn sinh viên năm 2026 tại UET.",
+        prior_meta, hist_prior, items=bm25.items, llm=None, question="tóm tắt 2 ý",
+    )
+    assert bad_unmarked["citations"] == [] and "[1]" not in bad_unmarked["answer"] and bad_unmarked["status"] == "insufficient_evidence"
+
+    # 2. Style-adjust altering a cited number (44.000.000 -> 55.000.000 [2]) must fail validation cleanly
+    bad_number = _inherit_style_adjust_grounding(
+        "Học phí CN1 năm 2026 là 55.000.000 đồng [2].",
+        prior_meta, hist_prior, items=bm25.items, llm=None, question="rút gọn",
+    )
+    assert bad_number["citations"] == [] and "55.000.000" not in bad_number["answer"]
+
+    # 3. Cache key distinguishes page, section_id, topic and excerpt even on the same PDF URL
+    meta_p5 = {"year": 2026, "topic": "programmes", "citations": [{"attachment_url": real_tuition_cn1["attachment_url"], "page": 5, "section_id": "s1", "excerpt": "CN1 quota 460"}]}
+    meta_p10 = {"year": 2026, "topic": "tuition", "citations": [{"attachment_url": real_tuition_cn1["attachment_url"], "page": 10, "section_id": "s2", "excerpt": "CN1 tuition 44000000"}]}
+    cache = _VersionedAnswerCache("v1")
+    k1 = cache.make_key("tóm tắt", None, hist_prior, "natural_grounded", resolved_scope=_meta_cache_scope(meta_p5))
+    k2 = cache.make_key("tóm tắt", None, hist_prior, "natural_grounded", resolved_scope=_meta_cache_scope(meta_p10))
+    assert k1 != k2
+
+    # 4. Timeout & cancellation stops queued sub-queries from burning quota after deadline
+    import time as _t
+    calls = []
+    class _SlowQuotaLLM:
+        quota = object()
+        def generate_json(self, prompt, *, schema, **kw):
+            calls.append(1)
+            _t.sleep(0.35)
+            return {"status": "insufficient_evidence", "answer_vi": "Chưa có dữ liệu.", "cited_evidence_ids": [], "missing_scope_note": ""}
+        def complete(self, prompt, **kw):
+            return None
+
+    orig_mono = _t.monotonic
+    t0 = orig_mono()
+    # Trigger deadline right after sub-query 0 completes so queued sub-queries 1 & 2 cancel without calling LLM
+    monkeypatch.setattr("campusai.rag.uet_answer.time.monotonic", lambda: (orig_mono() - t0) * 300.0)
+    try:
+        res_timeout = _execute_sub_queries_parallel(
+            ["Hỗ trợ học bổng KKHT 2026?", "Chính sách vay vốn sinh viên 2026?", "Miễn giảm học phí sinh viên 2026?"],
+            bm25=bm25, dense=None, llm=_SlowQuotaLLM(), selected_year=2026, history=None,
+            generation_mode="natural_grounded", allow_provider_fallback=False,
+        )
+    finally:
+        monkeypatch.undo()
+    assert res_timeout is not None and len(calls) == 1
+    assert any(item["status"] == "provider_error" for item in res_timeout["sub_query_coverage"])
+
+    # 5. Extrema tuition supports 'triệu' scaling and skips incompatible /tháng units
+    tuition_rows = [
+        {"content": "Mã xét tuyển: CN1 | Tên ngành: CNTT | Học phí năm học 2025-2026: 44.000.000 đồng", "metadata": {"topic": "tuition", "admission_year": 2025}},
+        {"content": "Mã xét tuyển: CN12 | Tên ngành: Trí tuệ nhân tạo | Học phí năm học 2025-2026: 38 triệu đồng", "metadata": {"topic": "tuition", "admission_year": 2025}},
+        {"content": "Mã xét tuyển: CN20 | Tên ngành: Khoa học dữ liệu | Học phí: 40 triệu đồng", "metadata": {"topic": "tuition", "admission_year": 2025}},
+        {"content": "Mã xét tuyển: CN99 | Tên ngành: Học thử | Học phí: 3.500.000 đồng/tháng", "metadata": {"topic": "tuition", "admission_year": 2025}},
+    ]
+    res_t = _try_format_metric_extrema("ngành nào học phí thấp nhất năm 2025", tuition_rows, target_years=[2025])
+    assert res_t is not None and "CN12" in res_t[0] and "CN99" not in res_t[0]

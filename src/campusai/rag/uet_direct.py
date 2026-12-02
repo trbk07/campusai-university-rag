@@ -1821,11 +1821,26 @@ def _try_format_metric_extrema(
             elif ext_topic == "cutoff":
                 _, _, val_dec, val_disp = _cutoff_scalar(row)
             else:
-                amt_raw = fields.get("học phí năm học 2026-2027") or fields.get("học phí") or ""
-                m_amt = re.search(r"([\d.]+)", amt_raw)
-                if m_amt:
-                    val_dec = _to_decimal(m_amt.group(1).replace(".", ""))
-                    val_disp = amt_raw.strip()
+                amt_raw = (
+                    fields.get("học phí năm học 2026-2027")
+                    or next((v for k, v in fields.items() if "học phí" in k), "")
+                )
+                amt_f = fold_text(amt_raw)
+                if amt_raw and not re.search(r"(?:/|\bmỗi|\bmoi|\btheo)\s*(?:tháng|thang|tín\s+chỉ|tin\s+chi|học\s+kỳ|hoc\s+ky)\b", amt_raw, re.I):
+                    m_amt = re.search(r"([\d.,]+)", amt_raw)
+                    if m_amt:
+                        raw_num = m_amt.group(1)
+                        if "trieu" in amt_f:
+                            val_dec = _to_decimal(raw_num.replace(",", "."))
+                            if val_dec is not None:
+                                val_dec = val_dec * Decimal(1_000_000)
+                        elif re.search(r"\b(?:nghin|ngan)\b", amt_f):
+                            val_dec = _to_decimal(raw_num.replace(".", "").replace(",", "."))
+                            if val_dec is not None:
+                                val_dec = val_dec * Decimal(1_000)
+                        else:
+                            val_dec = _to_decimal(raw_num.replace(".", ""))
+                        val_disp = amt_raw.strip()
             if val_dec is not None:
                 entries[key] = (row, code, name, val_dec, val_disp)
         if len(entries) < 3:

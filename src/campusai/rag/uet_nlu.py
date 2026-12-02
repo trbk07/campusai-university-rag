@@ -179,11 +179,16 @@ def understand_turn_with_llm(
     vis_str = "; ".join(f"{cid}: {desc}" for cid, desc in AVAILABLE_VISUAL_CATEGORIES)
 
     dialogue = []
-    for turn in (history or [])[-6:]:
-        if isinstance(turn, dict) and turn.get("role") in {"user", "assistant"}:
-            content = str(turn.get("content") or "").strip()
-            if content:
-                dialogue.append({"role": turn["role"], "content": content[:360]})
+    recent_turns = [t for t in (history or [])[-6:] if isinstance(t, dict) and t.get("role") in {"user", "assistant"}]
+    last_assistant_pos = max(
+        (i for i, t in enumerate(recent_turns) if t.get("role") == "assistant" and str(t.get("content") or "").strip()),
+        default=-1,
+    )
+    for i, turn in enumerate(recent_turns):
+        content = str(turn.get("content") or "").strip()
+        if content:
+            limit = 1200 if i == last_assistant_pos else 360
+            dialogue.append({"role": turn["role"], "content": content[:limit]})
 
     system_prompt = (
         "You are the Intent-First semantic NLU and conversational planner for CampusAI — VNU-UET (Truong Dai hoc Cong nghe - DHQGHN).\n"
