@@ -516,9 +516,14 @@ def _safe_eval_arithmetic(question: str) -> str | None:
     import operator
 
     plain = normalize_smart_punctuation(str(question or "")).strip()
+    if re.search(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b", plain) or re.search(r"\b(?:19|20)\d{2}\s*[-–]\s*(?:19|20)\d{2}\b", plain):
+        return None
+    if re.search(r"\b(?:điểm|chỉ\s*tiêu|học\s*phí|học\s*bổng|mã\s*ngành|tổ\s*hợp|ngưỡng|năm\s+20\d{2})\b", plain, re.I):
+        return None
     m = re.match(
-        r"^\s*([-+]?\d+(?:[.,]\d+)?(?:\s*[+\-*/×÷^]\s*[-+]?\d+(?:[.,]\d+)?)+)"
-        r"(?:\s*=.*|\s*(?:bằng|bang|là|la)\s*(?:mấy|may|bao\s+nhiêu|bao\s+nhieu|gì|gi))?\s*\??\s*$",
+        r"^\s*(?:(?:tính|tinh|cho\s+(?:mình|minh|em|tôi|toi)\s+(?:hỏi|hoi)|đố\s+(?:bạn|ban))\s+(?:giúp|giup|hộ|ho|mình|minh|xem)?\s*)?"
+        r"([-+]?\d+(?:[.,]\d+)?(?:\s*[+\-*/×÷^]\s*[-+]?\d+(?:[.,]\d+)?)+)"
+        r"(?:\s*=.*|\s*(?:(?:ra|ra\s+được|ra\s+duoc|được|duoc|kết\s+quả|ket\s+qua|bằng|bang|là|la)\s+)?(?:mấy|may|bao\s+nhiêu|bao\s+nhieu|gì|gi)?(?:\s*(?:thế|the|vậy|vay|nhỉ|nhi|nhé|nhe|nha|ạ|a|ơi|oi|bạn|ban|với|voi|giúp|giup|mình|minh|ad|bro))*\s*\??\s*)$",
         plain,
         re.IGNORECASE,
     )

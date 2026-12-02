@@ -365,10 +365,14 @@ _CAREER_ADVISORY_CUE_RE = re.compile(
     r"(?:bi\s+)?ai\s+thay\s+the|thay\s+the\s+het|cai\s+nao\s+ngon\s+hon|ngon\s+hon|"
     r"thich\s+(?:lam\s+|phat\s+trien\s+|thiet\s+ke\s+)?(?:game|lap\s+trinh|ai|du\s+lieu|robot|web|app|phan\s+mem)|"
     r"(?:khong|ko|chua)\s+gioi\s+toan|yeu\s+toan|"
+    r"so\s+(?:toan|code|lap\s+trinh|hoc\s+toan|khong\s+theo\s+duoc|bi\s+duoi)|"
+    r"(?:co\s+|xin\s+)?loi\s+khuyen(?:\s+gi)?|tu\s+van\s+(?:chon\s+nganh|dinh\s+huong|nghe)|"
     r"nen\s+hoc\s+nganh|chon\s+nganh|phu\s+hop\s+voi\s+nganh|chuyen\s+nganh\s+nao|career\s+path|job\s+prospects)\b"
 )
 _GENERAL_KNOWLEDGE_CUE_RE = re.compile(
-    r"(?:^\s*[-+]?\d+(?:[.,]\d+)?(?:\s*[+\-*/×÷^=]\s*[-+]?\d*(?:[.,]\d+)?)+(?:\s*(?:bang\s+may|la\s+may|may|gi))?\s*\??\s*$|"
+    r"(?:^\s*(?:(?:tinh|cho\s+(?:minh|em|toi)\s+hoi|do\s+ban)\s+(?:giup|ho|minh|xem)?\s*)?"
+    r"[-+]?\d+(?:[.,]\d+)?(?:\s*[+\-*/×÷^=]\s*[-+]?\d*(?:[.,]\d+)?)+"
+    r"(?:\s*(?:(?:ra|duoc|ket\s+qua|bang|la)\s+)?(?:may|bao\s+nhieu|gi)?(?:\s*(?:the|vay|nhi|nhe|nha|a|oi|ban|voi|giup|minh|ad|bro))*)?\s*\??\s*$|"
     r"\b(?:co\s+may\s+(?:chan|mat|canh|ngay|thang)|(?:la\s+gi|viet\s+tat\s+cua\s+gi|giai\s+thich\s+(?:thuat\s+toan|khai\s+niem)|how\s+does\s+\w+\s+work)\b))"
 )
 _NON_UNDERGRAD_UET_RE = re.compile(

@@ -1377,3 +1377,15 @@ def test_comprehensive_intelligence_career_advisory_and_general_knowledge_upgrad
     )
     assert r_game_fb["policy_reason"] == "career_advisory"
     assert "ngoài phạm vi" not in r_game_fb["answer"].lower()
+
+    # 7. Polite Vietnamese arithmetic & named-programme math anxiety / advice phrasing never collapse into acknowledgment or bare quota lookup
+    r_polite_math = answer_uet("56 + 44 bằng bao nhiêu thế ạ?", bm25, None, None, _skip_nlu=True)
+    assert r_polite_math["policy_reason"] == "general_knowledge"
+    assert "100" in r_polite_math["answer"]
+
+    r_ai_anxiety = answer_uet(
+        "Mình muốn theo ngành Trí tuệ nhân tạo nhưng sợ toán rời rạc khó quá thì có lời khuyên gì không?",
+        bm25, None, None, _skip_nlu=True,
+    )
+    assert r_ai_anxiety["policy_reason"] == "career_advisory"
+    assert "chỉ tiêu tuyển sinh 320" not in r_ai_anxiety["answer"].lower()
