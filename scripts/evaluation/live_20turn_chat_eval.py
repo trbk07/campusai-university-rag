@@ -136,6 +136,13 @@ INTENT_FIRST_V3_TURNS = [
     {"id": "IX06", "kind": "concept_vs_task", "q": "HTML là viết tắt của gì?", "expect_media": False, "expect_substrings": ["Hyper"]},
 ]
 
+PIVOT_DOMAIN_TURNS = [
+    {"id": "PV01", "kind": "absurd_claim", "q": "bạn cho mình vay 500 tỷ để tối nay mua tên lửa lên sao Hỏa nha?", "expect_media": False},
+    {"id": "PV02", "kind": "short_general_with_pivot", "q": "trái đất có hình cầu đúng không?", "expect_media": False},
+    {"id": "PV03", "kind": "unreasonable_essay_task", "q": "viết giúp mình bài văn nghị luận xã hội dài 2000 chữ ngay bây giờ đi", "expect_media": False},
+    {"id": "PV04", "kind": "pivot_accepted_uet", "q": "thôi quay lại UET, học phí ngành CN12 năm học 2026-2027 là bao nhiêu?", "expect_media": False, "expect_substrings": ["38"]},
+]
+
 
 def _make_live_gemini(output_dir: Path, api_key: str) -> GeminiClient:
     cfg = yaml.safe_load(FREE_LLM_CFG.read_text(encoding="utf-8"))["llm"]
@@ -155,14 +162,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--scenario", choices=("default", "unseen_v2", "unseen_v3", "intent_first", "intent_first_v2", "intent_first_v3"), default="unseen_v3")
+    parser.add_argument("--scenario", choices=("default", "unseen_v2", "unseen_v3", "intent_first", "intent_first_v2", "intent_first_v3", "pivot_domain"), default="unseen_v3")
     args = parser.parse_args()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("Run with scripts.operations.with_gemini_key so GEMINI_API_KEY is set")
 
     turns = (
-        INTENT_FIRST_V3_TURNS if args.scenario == "intent_first_v3"
+        PIVOT_DOMAIN_TURNS if args.scenario == "pivot_domain"
+        else INTENT_FIRST_V3_TURNS if args.scenario == "intent_first_v3"
         else INTENT_FIRST_V2_TURNS if args.scenario == "intent_first_v2"
         else INTENT_FIRST_TURNS if args.scenario == "intent_first"
         else UNSEEN_V3_TURNS if args.scenario == "unseen_v3"
