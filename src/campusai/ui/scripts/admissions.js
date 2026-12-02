@@ -435,7 +435,8 @@ function dedupTitleSegments(rawTitle) {
 }
 
 function sourceCard(citation, index) {
-  const url = safeUetUrl(citation.attachment_url || citation.url, citation.page, citation.section_id);
+  const url = (citation.attachment_url && safeUetUrl(citation.attachment_url, citation.page, citation.section_id))
+    || safeUetUrl(citation.url, citation.page, citation.section_id);
   if (!url) return null;
   const card = element("div", "source", "");
   const link = element("a", "source-title", "[" + index + "] " + dedupTitleSegments(citation.title));
@@ -478,11 +479,14 @@ function sourceCard(citation, index) {
 function deduplicateCitations(citations) {
   const merged = [];
   const byKey = new Map();
+  let origIndex = 0;
   for (const item of citations || []) {
+    origIndex += 1;
     const key = [item.attachment_url || item.url || "", item.page || "", item.section_id || ""].join("|");
     if (!byKey.has(key)) {
       const clone = {
         ...item,
+        _sourceIndices: [origIndex],
         excerpts: Array.isArray(item.excerpts) ? [...item.excerpts] : (item.excerpt ? [item.excerpt] : []),
         fragments: Array.isArray(item.fragments) ? [...item.fragments] : undefined,
       };
@@ -490,6 +494,7 @@ function deduplicateCitations(citations) {
       merged.push(clone);
     } else {
       const target = byKey.get(key);
+      target._sourceIndices.push(origIndex);
       const candidates = Array.isArray(item.excerpts) ? item.excerpts : (item.excerpt ? [item.excerpt] : []);
       for (const snippet of candidates) {
         if (snippet && !target.excerpts.includes(snippet)) {
@@ -1178,7 +1183,16 @@ function renderSuccessTurn(turn, result) {
   if (result.status !== "answered") turn.classList.add("notice");
   if (result.degraded_fallback) turn.classList.add("system-warning");
   const deduped = deduplicateCitations(result.citations);
-  const cards = deduped.map((citation, index) => sourceCard(citation, index + 1)).filter(Boolean);
+  const cards = [];
+  const cardBySourceIndex = new Map();
+  deduped.forEach((citation, index) => {
+    const card = sourceCard(citation, index + 1);
+    if (!card) return;
+    cards.push(card);
+    for (const srcIdx of (citation._sourceIndices || [index + 1])) {
+      cardBySourceIndex.set(srcIdx, card);
+    }
+  });
 
   let sourcesDrawer = null;
   if (cards.length) {
@@ -1192,7 +1206,7 @@ function renderSuccessTurn(turn, result) {
   const openCitation = (index) => {
     if (!sourcesDrawer) return;
     sourcesDrawer.open = true;
-    const card = cards[index - 1];
+    const card = cardBySourceIndex.get(index) || cards[index - 1];
     if (!card) return;
     card.scrollIntoView({behavior: "smooth", block: "nearest"});
     card.classList.remove("source-highlight");
@@ -1555,6 +1569,7 @@ async function sendQuestion(text, options = {}) {
     if (mySeq !== requestSeq || myEpoch !== sessionEpoch) return;
     if (!response.ok) {
       const failure = await response.json().catch(() => ({}));
+      if (mySeq !== requestSeq || myEpoch !== sessionEpoch) return;
       const headerWait = Number(response.headers.get("Retry-After"));
       const bodyWait = Number(failure.retry_after_seconds);
       const waitSeconds = Number.isFinite(headerWait) && headerWait > 0 ? headerWait

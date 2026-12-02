@@ -2387,22 +2387,55 @@ def try_direct_verified_answer(
     return text, [chosen], False
 
 
+def _provider_fallback_snippets(content: str) -> list[str]:
+    """Clean evidence formatting and fit complete source units into short excerpts."""
+    content = re.sub(r"(?m)^[ \t]*(?:#{1,6}(?:[ \t]+|$)|[-*+•][ \t]+)", "", content)
+    content = re.sub(r"(?<!\w)(\*{1,3}|_{1,3}|`+)(\S(?:[^\n]*?\S)?)\1(?!\w)", r"\2", content)
+
+    parts = [" ".join(field.split()) for field in content.split("|")]
+    parts = [part for part in parts if part and not re.fullmatch(r"[-:*_`#]+|[^.!?;:]+:", part)]
+    if not parts:
+        return []
+
+    separator = "; " if "|" in content else " "
+    if separator == " ":
+        parts = re.split(r"(?<=[.!?;]) (?=[^\W\d_])", parts[0])
+
+    # Keep every unit in source order. A long sentence or field can exceed the
+    # display target when splitting it would separate a claim from its conditions.
+    snippets = []
+    snippet = parts[0]
+    for part in parts[1:]:
+        joiner = " " if snippet.endswith((".", ";", "!", "?")) else separator
+        next_snippet = snippet + joiner + part
+        if len(next_snippet) > 360:
+            snippets.append(snippet)
+            snippet = part
+        else:
+            snippet = next_snippet
+    snippets.append(snippet)
+    return snippets
+
+
 def build_provider_fallback(
     *,
     packed_rows: list[dict],
     english: bool,
     prediction_framed: bool,
 ) -> tuple[str, list[dict]] | None:
-    """Build a safe verbatim fallback from verified retrieved records when AI provider fails."""
-    if not packed_rows:
-        return None
-    selected = packed_rows[:3]
+    """Build a fallback from verified retrieved records when the AI provider fails."""
+    selected = []
     lines = []
-    for idx, row in enumerate(selected, 1):
-        snippet = " ".join(str(row.get("content", "")).split())
-        if len(snippet) > 360:
-            snippet = snippet[:357].rstrip() + "..."
-        lines.append(f"- {snippet} [E{idx}]")
+    for row in packed_rows:
+        snippets = _provider_fallback_snippets(str(row.get("content") or ""))
+        if not snippets:
+            continue
+        selected.append(row)
+        lines.extend(f"- {snippet} [E{len(selected)}]" for snippet in snippets)
+        if len(selected) == 3:
+            break
+    if not lines:
+        return None
     header = (
         "AI generation is temporarily rate-limited or overloaded; below are verified excerpts directly from VNU-UET official sources (you may retry shortly for a synthesized reply):"
         if english else

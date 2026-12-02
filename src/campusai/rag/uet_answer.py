@@ -34,6 +34,7 @@ from campusai.rag.uet_media import (
 from campusai.rag.uet_nlu import (
     can_use_semantic_nlu,
     should_skip_nlu_fast_path,
+    try_simple_arithmetic,
     understand_turn_with_llm,
 )
 from campusai.request_timings import stage
@@ -720,6 +721,55 @@ def _career_advisory_reply(
                 elif not cited_nums.issubset(set(range(1, len(citations) + 1))):
                     clean_txt = re.sub(r"\s*\[\d+\]", "", txt).strip()
                     txt = f"{clean_txt}\n\n{uet_text}" if uet_text else clean_txt
+                elif uet_text:
+                    from campusai.rag.uet_grounded import (
+                        _negation_check,
+                        _same_row_metric_check,
+                        _year_check,
+                        split_clauses,
+                    )
+
+                    verified_corpus = "\n".join(
+                        part for part in (uet_text, *(str(c.get("excerpt") or "") for c in citations)) if part
+                    )
+                    verified_nums = set(re.findall(r"\d+(?:[.,]\d+)?", verified_corpus))
+                    draft_ok = True
+                    for clause in split_clauses(txt):
+                        clause_cits = [int(n) for n in re.findall(r"\[(\d+)\]", clause)]
+                        clause_no_markers = re.sub(r"\[\d+\]", "", clause)
+                        clause_nums = set(re.findall(r"\d+(?:[.,]\d+)?", clause_no_markers))
+                        if clause_cits:
+                            for idx in clause_cits:
+                                cit = citations[idx - 1]
+                                rec = {
+                                    "content": "\n".join(
+                                        p for p in (uet_text, str(cit.get("excerpt") or "")) if p
+                                    ),
+                                    "metadata": {"admission_year": cit.get("admission_year")},
+                                }
+                                try:
+                                    _same_row_metric_check(clause, rec)
+                                    _year_check(clause, rec)
+                                    _negation_check(clause, rec)
+                                except LLMResponseError:
+                                    draft_ok = False
+                                    break
+                                if not clause_nums.issubset(set(re.findall(r"\d+(?:[.,]\d+)?", rec["content"]))):
+                                    draft_ok = False
+                                    break
+                            if not draft_ok:
+                                break
+                        elif clause_nums and not clause_nums.issubset(verified_nums):
+                            if re.search(
+                                r"\b(?:cn\d+|uet|quota|cutoff|tuition|chi\s+tieu|diem\s+chuan|hoc\s+phi|diem\s+san)\b",
+                                _fold_policy_text(clause_no_markers),
+                            ):
+                                draft_ok = False
+                                break
+                    if not draft_ok:
+                        return {**(uet_res or {}), "policy_reason": "career_advisory"}
+                    if uet_text not in txt:
+                        txt = f"{uet_text}\n\n{txt}"
                 out = {
                     "status": "answered",
                     "year": (uet_res or {}).get("year") if citations else None,
@@ -756,6 +806,13 @@ def _career_advisory_reply(
 
 def _deterministic_banter(question: str, *, english: bool = False) -> str:
     """Warm, witty, varied non-LLM fallback for jokes, praise, teasing, emotions, and everyday chat."""
+    math_ans = try_simple_arithmetic(question)
+    if math_ans is not None:
+        return (
+            f"That equals **{math_ans}**!"
+            if english else
+            f"Bằng **{math_ans}** nha! Nhẩm nhanh thế này thì làm Toán xét tuyển chắc mượt rồi 😄"
+        )
     folded = _fold_policy_text(question)
     if re.search(r"\b2\s*\+\s*2\b", question):
         return "Bằng 4 nha! Nhẩm nhanh thế này thì làm Toán xét tuyển chắc mượt rồi 😄 Bạn đang ngắm ngành nào ở UET hay chỉ test thử mình thôi?"
@@ -793,7 +850,7 @@ def _conversational_reply(question: str, *, history=None, llm=None, english: boo
             "You are CampusAI, an intelligent, warm assistant built by a VNU-UET student (FIT), "
             "specialized in VNU-UET undergraduate admissions and campus life.\n"
             "Guidelines:\n"
-            "- NEVER get drawn into absurd, unreasonable, or endless off-topic requests. For simple factual/math/concept questions or out-of-scope tasks, give at most ONE brief answer or polite refusal, then smoothly pivot back ('bẻ lái khéo') to VNU-UET undergraduate admissions consultation (majors, cutoffs, scholarships, tuition, admissions methods).\n"
+            "- Never get drawn into absurd or endless off-topic loops, and never fabricate UET facts or scores. For simple everyday chat, jokes, or emotional sharing, respond naturally, wittily, or empathetically without forcing an awkward admissions pivot unless it fits organically.\n"
             "- Understand nuance, jokes, teasing, compliments, slang, unaccented Vietnamese, typos, emoji, and subtext.\n"
             "- Mirror the user's register naturally (e.g., em/mình, bạn/mình, bro) and respond in "
             + lang_hint
@@ -1806,7 +1863,18 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     english=lang_en,
                 )
             elif adm_q:
-                adm_hist = history if (is_narrow_followup and len(adm_q.split()) <= 6) else None
+                adm_hist = (
+                    history
+                    if (
+                        is_narrow_followup
+                        and (
+                            len(adm_q.split()) <= 14
+                            or not _programme_subject(adm_q, items=items)
+                            or not _requested_years(adm_q)
+                        )
+                    )
+                    else None
+                )
                 effective_adm_q = (
                     question
                     if is_qualitative_detail_query(question) and not is_qualitative_detail_query(adm_q)

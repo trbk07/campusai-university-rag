@@ -1,6 +1,7 @@
 """Semantic LLM-first turn understanding, emotional nuance, and multi-intent planning."""
 from __future__ import annotations
 
+import ast
 import json
 import re
 import unicodedata
@@ -148,7 +149,7 @@ def should_skip_nlu_fast_path(question: str, *, history: list | None = None, is_
         if (
             len(words) <= 12
             and _EXPLICIT_UET_FAST_SIGNAL_RE.search(folded)
-            and not (history and re.search(r"\b(?:(?:hai|2|ba|3|ca\s+hai|ca\s+2|cac|nhung|may)\s+nganh|nam\s+(?:do|ay|truoc|ngoai))\b", folded))
+            and not (history and re.search(r"\b(?:(?:hai|2|ba|3|ca\s+hai|ca\s+2|cac|nhung|may)\s+nganh|nganh\s+(?:do|nay|ay|tren)|nam\s+(?:do|ay|truoc|ngoai))\b", folded))
             and not _CONVERSATIONAL_NUANCE_HINT_RE.search(folded)
             and not re.search(r"[\U0001F300-\U0001FAFF]", question)
             and question.count(",") == 0
@@ -157,6 +158,75 @@ def should_skip_nlu_fast_path(question: str, *, history: list | None = None, is_
         ):
             return True
     return False
+
+
+_MATH_PREFIX_SUFFIX_RE = re.compile(
+    r"^\s*(?:tinh\s+(?:giup\s+|ho\s+)?(?:minh\s+|em\s+|toi\s+)?|cho\s+(?:minh\s+)?hoi\s+|"
+    r"ket\s+qua\s+(?:cua\s+)?|what\s+is\s+|calculate\s+)?"
+    r"([0-9+\-*/().\s,]+?)"
+    r"(?:\s*=\s*(?:bao\s+nhieu|may|\?)?|\s*(?:bang|la)\s+(?:bao\s+nhieu|may)|\s*(?:equals?|is\s+what))?[?!.\s]*$",
+    re.I,
+)
+
+
+def _eval_safe_ast(node: ast.AST, depth: int = 0) -> float:
+    if depth > 6:
+        raise ValueError("too_deep")
+    if isinstance(node, ast.Expression):
+        return _eval_safe_ast(node.body, depth + 1)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+        if abs(node.value) > 1e9:
+            raise ValueError("out_of_range")
+        return float(node.value)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        val = _eval_safe_ast(node.operand, depth + 1)
+        return val if isinstance(node.op, ast.UAdd) else -val
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+        left = _eval_safe_ast(node.left, depth + 1)
+        right = _eval_safe_ast(node.right, depth + 1)
+        if isinstance(node.op, ast.Add):
+            res = left + right
+        elif isinstance(node.op, ast.Sub):
+            res = left - right
+        elif isinstance(node.op, ast.Mult):
+            res = left * right
+        else:
+            if right == 0:
+                raise ValueError("div_zero")
+            res = left / right
+        if abs(res) > 1e12:
+            raise ValueError("out_of_range")
+        return res
+    raise ValueError("unsupported")
+
+
+def try_simple_arithmetic(question: str) -> str | None:
+    """Safely evaluate pure basic arithmetic queries at 0 LLM cost; return None for anything else."""
+    raw = str(question or "").strip()
+    if not raw or len(raw) > 80:
+        return None
+    if _EXPLICIT_UET_FAST_SIGNAL_RE.search(_fold_simple(raw)):
+        return None
+    folded = unicodedata.normalize("NFD", raw.casefold()).replace("đ", "d")
+    folded = "".join(ch for ch in folded if not unicodedata.combining(ch))
+    match = _MATH_PREFIX_SUFFIX_RE.match(folded)
+    if not match:
+        return None
+    expr = match.group(1).strip()
+    if not re.search(r"[+\-*/]", expr) or not re.search(r"\d", expr):
+        return None
+    # Avoid date/phone/range patterns like 2024-2025 or 19/08
+    if re.search(r"\b20\d{2}\s*[-/]\s*20\d{2}\b", expr):
+        return None
+    expr_py = expr.replace(",", ".") if "," in expr and "." not in expr else expr.replace(",", "")
+    try:
+        tree = ast.parse(expr_py, mode="eval")
+        val = _eval_safe_ast(tree)
+    except (SyntaxError, ValueError, ZeroDivisionError, OverflowError):
+        return None
+    if abs(val - round(val)) < 1e-9:
+        return str(int(round(val)))
+    return f"{val:.6f}".rstrip("0").rstrip(".")
 
 
 def _sanitize_bridge_text(text: str) -> str:

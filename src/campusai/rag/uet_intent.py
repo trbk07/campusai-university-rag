@@ -404,10 +404,9 @@ _CAMPUS_EXPLORE_RE = re.compile(
     r"gioi\s+thieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien)|tim\s+hieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien))\b"
 )
 _AUTHOR_CUE_RE = re.compile(
-    r"\b(?:tac\s+gia|ai\s+(?:la\s+(?:nguoi|tac\s+gia)\s+)?(?:tao|lam|viet|code|phat\s+trien|xay\s+dung|thiet\s+ke|lap\s+trinh|sang\s+lap)|"
-    r"do\s+ai|cua\s+ai|nguoi\s+(?:tao|lam|viet|code|sang\s+lap)|tao\s+ra|lam\s+ra|phat\s+trien|"
-    r"viet\s+code|thiet\s+ke|xay\s+dung|sang\s+lap|sinh\s+vien\s+nao|"
-    r"author|creator|developer|built|developed|created|made|programmed|designed)\b"
+    r"\b(?:tac\s+gia|(?:do|cua)\s+ai|sinh\s+vien\s+nao|"
+    r"(?:ai|nguoi\s+nao)\s+(?:la\s+nguoi\s+)?(?:tao|lam|viet|code|phat\s+trien|xay\s+dung|thiet\s+ke|lap\s+trinh|sang\s+lap)|"
+    r"who\s+(?:(?:is|was)\s+(?:the\s+)?)?(?:author|creator|developer|built|developed|created|made|programmed|designed))\b"
 )
 _CAPABILITY_CUE_RE = re.compile(
     r"\b(?:giup\s+(?:minh|em|toi|ban|duoc)?\s*(?:duoc\s+)?gi|lam\s+duoc\s+gi|ho\s+tro\s+(?:duoc\s+)?(?:gi|nhung\s+gi)|"

@@ -24,6 +24,11 @@ def academic_acronyms(content):
     return frozenset(found)
 
 
+@lru_cache(maxsize=4)
+def _academic_vocabulary(contents):
+    return frozenset().union(*(academic_acronyms(content) for content in contents))
+
+
 def mask_reference_tokens(raw,documents,source_names):
     visible=list(raw)
     roman=r'[IVXLCDM]+(?!\w)'
@@ -40,7 +45,9 @@ def mask_reference_tokens(raw,documents,source_names):
                 visible[start:end]=' '*(end-start)
     candidates=list(re.finditer(r'(?<!\w)[A-ZĐ]{3,12}(?:-[A-ZĐ]{1,8})?(?!\w)',raw))
     if not candidates:return ''.join(visible)
-    academic=set().union(*(academic_acronyms(str(item.get('content',''))) for doc in documents for item in doc.get('items',[])))
+    contents=tuple(str(item.get('content','')) for doc in documents for item in doc.get('items',[]))
+    academic=(_academic_vocabulary(contents) if len(contents)<=4096 and sum(map(len,contents))<=1000000
+              else _academic_vocabulary.__wrapped__(contents))
     known=set()
     for name in source_names:
         words=folded(name).split()

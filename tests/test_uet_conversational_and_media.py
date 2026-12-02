@@ -1441,3 +1441,39 @@ def test_career_plan_executes_only_the_evidence_lookup_it_uses(
 
     assert result["policy_reason"] == "career_advisory"
     assert calls == [expected, "career"]
+
+
+@pytest.mark.parametrize(
+    ("draft", "supported"),
+    [
+        ("For 2026, the quota for CN14 is 60 [1]. Try a small prototype first.", True),
+        ("Try a small prototype first.", True),
+        ("For 2026, the quota for CN14 is 997 [1].", False),
+        ("For 2026, the quota for CN14 is 997.", False),
+    ],
+)
+def test_career_draft_cannot_reassign_an_existing_citation(draft, supported):
+    from campusai.llm.client import LLMResponse
+    from campusai.rag.uet_answer import _career_advisory_reply
+
+    answer = "For 2026, the quota for CN14 is 60 [1]."
+    source = "https://tuyensinh.uet.vnu.edu.vn/example"
+    cited_result = {
+        "status": "answered", "answer": answer, "year": 2026, "topic": "programmes",
+        "citations": [{"url": source, "admission_year": 2026, "excerpt": "CN14 | Quota: 60"}],
+    }
+    items = [{"content": "CN14 | Quota: 60", "metadata": {
+        "canonical_url": source, "admission_year": 2026, "topic": "programmes",
+    }}]
+
+    class Advisor:
+        def complete(self, prompt, **kwargs):
+            return LLMResponse(draft, {}, 1.0)
+
+    result = _career_advisory_reply("How should I prepare for CN14?", llm=Advisor(),
+                                   items=items, uet_res=cited_result, english=True)
+
+    assert answer in result["answer"]
+    assert "997" not in result["answer"]
+    assert result["citations"] == cited_result["citations"]
+    assert bool(result.get("conversational_llm")) is supported

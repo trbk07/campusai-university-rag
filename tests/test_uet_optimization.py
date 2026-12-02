@@ -11,7 +11,7 @@ from campusai.deployment.config.bot_identity import (
     get_bot_author_statement,
     load_bot_identity,
 )
-from campusai.llm.client import LLMProviderError, LLMRateLimitError
+from campusai.llm.client import LLMProviderError, LLMRateLimitError, LLMResponse
 from campusai.rag.uet_answer import answer_uet
 from campusai.rag.uet_evidence import resolve_uet_question
 from campusai.retrieval.bm25_index import BM25Index
@@ -114,6 +114,8 @@ def test_author_identity_loaded_from_single_config_and_separated_from_staff_cont
         ("Ai là tác giả tạo ra chatbot này vậy?", "Trương Bảo Kiên"),
         ("Chatbot này do sinh viên nào làm thế?", "Trương Bảo Kiên"),
         ("Who developed and built this chatbot?", "25020207"),
+        ("Who built you?", "25020207"),
+        ("Bạn do ai làm?", "Trương Bảo Kiên"),
     ):
         res = answer_uet(query, bm25, None, never, generation_mode="natural_grounded")
         assert res["status"] == "answered"
@@ -131,6 +133,24 @@ def test_author_identity_loaded_from_single_config_and_separated_from_staff_cont
     assert "024.3754 7865" in staff["answer"]
     assert len(staff["citations"]) == 1
     assert never.calls == 0
+
+
+@pytest.mark.parametrize("question", [
+    "Em muốn phát triển thiết bị hỗ trợ người khiếm thị, nên học gì trước?",
+    "em muon phat trien thiet bi ho tro nguoi khiem thi, nen hoc gi truoc?",
+])
+def test_development_goal_does_not_ask_for_the_chatbot_author(question):
+    class AdvicePlanner:
+        def generate_json(self, prompt, **kwargs):
+            return {"intent_mode": "career_advisory", "language": "vi"}
+
+        def complete(self, prompt, **kwargs):
+            return LLMResponse("Bạn có thể học lập trình nhúng qua một nguyên mẫu nhỏ.", {}, 1.0)
+
+    bm25 = BM25Index(_reviewed_style_items(), "vi")
+    result = answer_uet(question, bm25, None, AdvicePlanner())
+    assert result["policy_reason"] == "career_advisory"
+    assert "lập trình nhúng" in result["answer"]
 
 
 def test_clarification_1_word_and_typo_cutoff_direct_lookup():
