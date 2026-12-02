@@ -1159,8 +1159,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 )
             elif adm_q:
                 adm_hist = history if (is_narrow_followup and len(adm_q.split()) <= 6) else None
+                effective_adm_q = (
+                    question
+                    if is_qualitative_detail_query(question) and not is_qualitative_detail_query(adm_q)
+                    else adm_q
+                )
                 adm_res = answer_uet(
-                    adm_q, bm25, dense, llm,
+                    effective_adm_q, bm25, dense, llm,
                     selected_year=eff_year,
                     history=adm_hist,
                     generation_mode=generation_mode,
@@ -1364,19 +1369,23 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     if not by_id:
         return {**scope, "status": "insufficient_evidence", "answer": _ABSENT, "citations": []}
     prediction_framed = _is_prediction_query(_fold_policy_text(effective_question))
-    direct = try_direct_verified_answer(
-        question=question,
-        effective_question=effective_question,
-        topic=topic,
-        requested_codes=direct_codes,
-        subject_hint=_programme_subject(effective_question, items=items),
-        packed_rows=packed,
-        english=effective_english,
-        prediction_framed=prediction_framed,
-        detected_topics=_detected_topics(effective_question),
-        target_years=scope.get("years"),
-        missing_years=scope.get("missing_years"),
-        all_items=items,
+    direct = (
+        None
+        if is_qualitative_detail_query(question)
+        else try_direct_verified_answer(
+            question=question,
+            effective_question=effective_question,
+            topic=topic,
+            requested_codes=direct_codes,
+            subject_hint=_programme_subject(effective_question, items=items),
+            packed_rows=packed,
+            english=effective_english,
+            prediction_framed=prediction_framed,
+            detected_topics=_detected_topics(effective_question),
+            target_years=scope.get("years"),
+            missing_years=scope.get("missing_years"),
+            all_items=items,
+        )
     )
     if direct is not None:
         direct_text, selected_rows, used_e_markers = direct
@@ -1466,12 +1475,14 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             "Keep clauses from different evidence records separate and preserve negation, units, phone numbers verbatim, conditions, and subject or programme applicability rows. "
             "Do not infer missing values or generate URLs. Put only an unresolved scope name in missing_scope_note; "
             "never put facts there. When status is insufficient_evidence or clarify, always return cited_evidence_ids=[] and include no [E#] markers in answer_vi. "
-            "If the question asks about a specific programme workload, subject-credit balance, detailed syllabus, employment rate, or aid policy that retrieved sources do not publish, NEVER leave answer_vi empty: either answer the supported related admissions dimension from evidence with [E#] (for instance published admission subject combinations) while explicitly stating which syllabus/detail is absent, or set status='insufficient_evidence' with a clear, helpful answer_vi (without unverified 2-digit numbers or URLs) explaining what is not covered in the admissions dataset. "
+            "If the question asks about a curriculum-workload, syllabus, subject-credit share, graduate employment rate, or aid policy absent from retrieved evidence, do NOT fabricate an answer or cite entrance combinations as curriculum proof: return status='insufficient_evidence' with cited_evidence_ids=[] and write a clear, direct explanation in answer_vi (NO [E#], NO URLs, NO unverified 2-digit numbers) stating specifically what the UET admissions dataset lacks, or if using status='answered' put [E#] on every factual clause. "
             "If the evidence cannot answer, use insufficient_evidence; if a required query detail is ambiguous, use clarify.\n"
             + json.dumps({
                 "question": normalize_student_query(effective_question),
                 "admission_year": scope["year"],
                 "topic": topic,
+                **({"dataset_scope_note": "The verified VNU-UET admissions dataset covers programmes, quotas, cutoffs, tuition, and entrance subject combinations; it does NOT publish course syllabi, per-subject Toán/Lý/coding credit breakdowns, graduate employment percentages, or student loan/KKHT rules. Use status='insufficient_evidence', cited_evidence_ids=[], and write a direct, helpful answer_vi (no URLs or unverified numbers) explaining this boundary."}
+                   if is_qualitative_detail_query(effective_question) else {}),
                 **({"conversation_context": recent_ctx} if recent_ctx else {}),
                 "evidence": [{"id": f"E{identifier}", "content": row["content"],
                               "admission_year": row["metadata"]["admission_year"],
@@ -1530,9 +1541,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 "CampusAI không thể cam kết đỗ hay trượt; dưới đây là mốc tham khảo và điều kiện đã công bố để bạn đối chiếu:\n\n"
             )
             answer = caveat + answer
-        if draft["missing_scope_note"]:
+        note_text = str(draft["missing_scope_note"] or "").strip()
+        if note_text and not (
+            draft["status"] == "insufficient_evidence"
+            and len(answer.split()) >= 12
+        ):
             prefix = "Scope to clarify: " if effective_english else "Phạm vi cần làm rõ: "
-            answer = (answer + "\n\n" if answer else "") + prefix + draft["missing_scope_note"]
+            answer = (answer + "\n\n" if answer else "") + prefix + note_text
         status = "clarification" if draft["status"] == "clarify" else draft["status"]
         if (
             status == "insufficient_evidence"

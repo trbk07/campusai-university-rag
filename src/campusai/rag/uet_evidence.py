@@ -585,9 +585,9 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
 
 
 _QUALITATIVE_DETAIL_RE = re.compile(
-    r"\b(?:it\s+(?:toan|ly|vat\s+ly|hoa|code|lap\s+trinh)|nang\s+ve|kho\s+khong|"
-    r"mon\s+hoc|khung\s+chuong\s+trinh|chuong\s+trinh\s+chi\s+tiet|de\s+cuong|"
-    r"tin\s+chi|hoc\s+phan|ti\s+le\s+viec\s+lam|kkht|vay\s+von|mien\s+giam)\b"
+    r"\b(?:it|nhe|nhieu|nang\s+ve|trong\s+so|yeu\s+cau\s+it)\b.{0,28}\b(?:toan|ly|vat\s+ly|hoa|code|lap\s+trinh|thuc\s+hanh|ly\s+thuyet|mon)\b|"
+    r"\b(?:kho\s+khong|mon\s+hoc|khung\s+chuong\s+trinh|chuong\s+trinh\s+(?:dao\s+tao|chi\s+tiet)|de\s+cuong|"
+    r"tin\s+chi|hoc\s+phan|khoi\s+luong\s+hoc|(?:ti|ty)\s+le\s+(?:sinh\s+vien\s+.{0,18})?(?:co\s+)?viec\s+lam|kkht|vay\s+von|mien\s+giam)\b"
 )
 
 
