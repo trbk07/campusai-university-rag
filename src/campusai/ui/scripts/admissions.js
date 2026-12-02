@@ -42,19 +42,81 @@ function deriveSessionTitle(turns) {
   return clean.length > 44 ? clean.slice(0, 44).trimEnd() + "…" : clean;
 }
 
+const MAX_QUERY_JSON_BYTES = 14000;
+
+function buildCompactLastTurnMeta(result) {
+  if (!result || result.status !== "answered") return null;
+  const rawCits = Array.isArray(result.citations) ? result.citations.slice(0, 6) : [];
+  const citations = rawCits.map((c) => {
+    const out = {};
+    if (c?.title) out.title = String(c.title).slice(0, 180);
+    if (c?.url) out.url = String(c.url).slice(0, 320);
+    if (c?.attachment_url) out.attachment_url = String(c.attachment_url).slice(0, 320);
+    if (Number.isInteger(c?.page)) out.page = c.page;
+    if (c?.section_id) out.section_id = String(c.section_id).slice(0, 80);
+    if (Number.isInteger(c?.admission_year)) out.admission_year = c.admission_year;
+    if (c?.status) out.status = String(c.status).slice(0, 40);
+    if (c?.excerpt) out.excerpt = String(c.excerpt).slice(0, 180);
+    return out;
+  });
+  return {
+    year: result.year ?? null,
+    effective_years: Array.isArray(result.effective_years) ? result.effective_years : null,
+    year_status: result.year_status || null,
+    topic: result.topic || null,
+    citations,
+  };
+}
+
+function buildBoundedQueryBody({question: qText, history, admissionYear, lastTurnMeta: meta}) {
+  const hist = Array.isArray(history) ? [...history] : [];
+  let compactMeta = meta && typeof meta === "object"
+    ? {
+        ...meta,
+        citations: Array.isArray(meta.citations)
+          ? meta.citations.slice(0, 6).map((c) => {
+              const out = {...c};
+              if (out.fragments) delete out.fragments;
+              if (out.excerpts) delete out.excerpts;
+              if (out.excerpt) out.excerpt = String(out.excerpt).slice(0, 180);
+              return out;
+            })
+          : [],
+      }
+    : null;
+  const enc = typeof TextEncoder === "function" ? new TextEncoder() : null;
+  const byteLen = (s) => (enc ? enc.encode(s).length : s.length * 2);
+  const serialize = () => JSON.stringify({
+    question: qText,
+    history: hist,
+    ...(admissionYear ? {admission_year: Number(admissionYear)} : {}),
+    ...(compactMeta ? {last_turn_meta: compactMeta} : {}),
+  });
+  let serialized = serialize();
+  while (hist.length > 0 && byteLen(serialized) > MAX_QUERY_JSON_BYTES) {
+    hist.shift();
+    serialized = serialize();
+  }
+  if (compactMeta && byteLen(serialized) > MAX_QUERY_JSON_BYTES) {
+    compactMeta = {
+      ...compactMeta,
+      citations: (compactMeta.citations || []).map(({excerpt: _drop, ...rest}) => rest),
+    };
+    serialized = serialize();
+  }
+  if (compactMeta && byteLen(serialized) > MAX_QUERY_JSON_BYTES) {
+    compactMeta = null;
+    serialized = serialize();
+  }
+  return serialized;
+}
+
 function extractLastTurnMeta(turns) {
   if (!Array.isArray(turns)) return null;
   for (let i = turns.length - 1; i >= 0; i -= 1) {
     const entry = turns[i];
     if (entry?.kind === "success" && entry.result && entry.result.status === "answered") {
-      const r = entry.result;
-      return {
-        year: r.year ?? null,
-        effective_years: Array.isArray(r.effective_years) ? r.effective_years : null,
-        year_status: r.year_status || null,
-        topic: r.topic || null,
-        citations: Array.isArray(r.citations) ? r.citations : [],
-      };
+      return buildCompactLastTurnMeta(entry.result);
     }
   }
   return null;
@@ -1482,11 +1544,11 @@ async function sendQuestion(text, options = {}) {
     const response = await fetch(apiUrl("/api/query"), {
       credentials: "omit", cache: "no-store",
       method: "POST", headers: apiHeaders({"Content-Type": "application/json"}),
-      body: JSON.stringify({
+      body: buildBoundedQueryBody({
         question: text,
         history: historySnapshot,
-        ...(yearSnapshot ? {admission_year: Number(yearSnapshot)} : {}),
-        ...(lastMetaSnapshot ? {last_turn_meta: lastMetaSnapshot} : {}),
+        admissionYear: yearSnapshot,
+        lastTurnMeta: lastMetaSnapshot,
       }),
       signal: controller.signal,
     });
@@ -1529,13 +1591,7 @@ async function sendQuestion(text, options = {}) {
       }
     }
     if (result.status === "answered") {
-      lastTurnMeta = {
-        year: result.year ?? null,
-        effective_years: Array.isArray(result.effective_years) ? result.effective_years : null,
-        year_status: result.year_status || null,
-        topic: result.topic || null,
-        citations: Array.isArray(result.citations) ? result.citations : [],
-      };
+      lastTurnMeta = buildCompactLastTurnMeta(result);
     }
     entry.kind = "success";
     entry.result = result;

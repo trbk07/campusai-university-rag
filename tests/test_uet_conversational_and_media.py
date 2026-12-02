@@ -958,3 +958,20 @@ def test_issue6_postprocessing_and_ui_persistence():
     assert out[0] == "Ngành CN1 lấy 27,86 và CN2 lấy 26,8 điểm [1]. Công nghệ."
     assert out[1] == "Liên hệ 024.3754.7461 trước ngày 15.08 hoặc 15.08.2026."
     assert out[2] == "The cutoff score is 27.5 for Computer Science."
+
+    # Also verify buildCompactLastTurnMeta + buildBoundedQueryBody stay safely below 16KB backend cap
+    m_compact = re.search(r"const MAX_QUERY_JSON_BYTES[\s\S]*?function extractLastTurnMeta", js)
+    assert m_compact, "buildCompactLastTurnMeta / buildBoundedQueryBody not found in admissions.js"
+    fn_block = m_compact.group(0).rsplit("function extractLastTurnMeta", 1)[0]
+    node_budget_script = (
+        fn_block
+        + "\nconst bigCits = Array.from({length: 8}, (_, i) => ({title: 'Nguồn ' + i, url: 'https://uet.vnu.edu.vn/p' + i, excerpt: 'x'.repeat(2500), fragments: [{page: 1, content: 'y'.repeat(2500)}]}));"
+        + "\nconst meta = buildCompactLastTurnMeta({status: 'answered', year: 2026, year_status: 'official', citations: bigCits});"
+        + "\nconst bigHist = Array.from({length: 8}, (_, i) => ({role: i % 2 ? 'assistant' : 'user', content: 'Thông tin tuyển sinh '.repeat(80)}));"
+        + "\nconst raw = buildBoundedQueryBody({question: 'tóm tắt 2 dòng', history: bigHist, admissionYear: 2026, lastTurnMeta: meta});"
+        + "\nconsole.log(JSON.stringify({bytes: Buffer.byteLength(raw, 'utf8'), cits: meta.citations.length, hasFrags: Boolean(meta.citations[0].fragments)}));"
+    )
+    proc_b = subprocess.run(["node", "-e", node_budget_script], capture_output=True, text=True, check=True, encoding="utf-8")
+    out_b = json.loads(proc_b.stdout.strip())
+    assert out_b["bytes"] <= 14500
+    assert out_b["cits"] == 6 and out_b["hasFrags"] is False
