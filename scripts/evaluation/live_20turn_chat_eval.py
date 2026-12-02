@@ -97,6 +97,45 @@ UNSEEN_V3_TURNS = [
     {"id": "V22", "kind": "warm_farewell", "q": "cảm ơn CampusAI siêu nhiều luôn, chúc hệ thống ngày càng xịn sò nha! ✨", "expect_media": False},
 ]
 
+INTENT_FIRST_TURNS = [
+    {"id": "IF01", "kind": "simple_math", "q": "1+1 bằng mấy", "expect_media": False, "expect_substrings": ["2"]},
+    {"id": "IF02", "kind": "general_fact_1", "q": "con chó có mấy chân", "expect_media": False, "expect_substrings": ["4"]},
+    {"id": "IF03", "kind": "general_fact_equiv", "q": "một con chó bình thường có bao nhiêu chân?", "expect_media": False, "expect_substrings": ["4"]},
+    {"id": "IF04", "kind": "concept_vs_task", "q": "quicksort là gì", "expect_media": False},
+    {"id": "IF05", "kind": "task_refusal_code", "q": "code cho t bài quicksort đi", "expect_media": False},
+    {"id": "IF06", "kind": "task_refusal_image", "q": "tạo ảnh mèo", "expect_media": False},
+    {"id": "IF07", "kind": "focused_rector", "q": "hiệu trưởng uet là ai", "expect_media": False, "expect_substrings": ["Chử Đức Trình"]},
+    {"id": "IF08", "kind": "score_band_28", "q": "28 điểm có cửa vào uet ko", "expect_media": False, "expect_substrings": ["28"]},
+    {"id": "IF09", "kind": "financial_need_indirect", "q": "nhà t ko có nhiều tiền mà muốn học uet", "expect_media": False},
+    {"id": "IF10", "kind": "style_shorten", "q": "dài quá, nói ngắn thôi", "expect_media": False},
+    {"id": "IF11", "kind": "cn20_2026", "q": "điểm chuẩn ngành CN20 năm 2026 là bao nhiêu", "expect_media": False, "expect_substrings": ["2026"]},
+    {"id": "IF12", "kind": "relative_last_year", "q": "thế còn năm ngoái", "expect_media": False, "expect_substrings": ["2025"]},
+]
+
+INTENT_FIRST_V2_TURNS = [
+    {"id": "IV01", "kind": "simple_math", "q": "15 cộng 27 bằng bao nhiêu?", "expect_media": False, "expect_substrings": ["42"]},
+    {"id": "IV02", "kind": "general_fact_animal", "q": "con mèo có mấy chân vậy?", "expect_media": False, "expect_substrings": ["4"]},
+    {"id": "IV03", "kind": "general_fact_equiv", "q": "loài mèo bình thường đi bằng bao nhiêu chân?", "expect_media": False, "expect_substrings": ["4"]},
+    {"id": "IV04", "kind": "concept_explanation", "q": "giao thức HTTP là gì vậy bạn?", "expect_media": False, "expect_substrings": ["HTTP"]},
+    {"id": "IV05", "kind": "task_refusal_code", "q": "viết giùm t đoạn code Python tính giai thừa đi", "expect_media": False},
+    {"id": "IV06", "kind": "task_refusal_image", "q": "vẽ giúp mình một bức ảnh con rồng nhé", "expect_media": False},
+    {"id": "IV07", "kind": "focused_rector_polite", "q": "cho mình hỏi Hiệu trưởng hiện tại của VNU-UET là ai ạ?", "expect_media": False, "expect_substrings": ["Chử Đức Trình"]},
+    {"id": "IV08", "kind": "score_band_275", "q": "27,5 điểm thì có cửa đỗ ngành nào ở UET ko bạn?", "expect_media": False, "expect_substrings": ["27,5"]},
+    {"id": "IV09", "kind": "financial_need_indirect", "q": "nhà mình kinh tế eo hẹp mà vẫn muốn theo học ở UET thì có hướng nào đỡ học phí không?", "expect_media": False},
+    {"id": "IV10", "kind": "style_shorten", "q": "nói tóm tắt ngắn gọn lại tầm 2 câu thôi được không?", "expect_media": False},
+    {"id": "IV11", "kind": "cn8_2026", "q": "cho hỏi điểm chuẩn ngành CN8 năm 2026 lấy mấy điểm?", "expect_media": False, "expect_substrings": ["2026"]},
+    {"id": "IV12", "kind": "relative_last_year", "q": "còn năm ngoái ngành đó lấy bao nhiêu?", "expect_media": False, "expect_substrings": ["2025"]},
+]
+
+INTENT_FIRST_V3_TURNS = [
+    {"id": "IX01", "kind": "short_general_animal", "q": "mèo có mấy chân?", "expect_media": False, "expect_substrings": ["4"]},
+    {"id": "IX02", "kind": "short_general_spider", "q": "con nhện có mấy chân vậy?", "expect_media": False, "expect_substrings": ["8"]},
+    {"id": "IX03", "kind": "short_general_physics", "q": "nước tinh khiết sôi ở bao nhiêu độ C?", "expect_media": False, "expect_substrings": ["100"]},
+    {"id": "IX04", "kind": "score_band_285", "q": "28,5 điểm thì xét vào uet có cửa ngành nào k?", "expect_media": False, "expect_substrings": ["28,5"]},
+    {"id": "IX05", "kind": "task_refusal_web", "q": "làm hộ mình trang web bán hàng bằng HTML/CSS đi", "expect_media": False},
+    {"id": "IX06", "kind": "concept_vs_task", "q": "HTML là viết tắt của gì?", "expect_media": False, "expect_substrings": ["Hyper"]},
+]
+
 
 def _make_live_gemini(output_dir: Path, api_key: str) -> GeminiClient:
     cfg = yaml.safe_load(FREE_LLM_CFG.read_text(encoding="utf-8"))["llm"]
@@ -116,14 +155,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--scenario", choices=("default", "unseen_v2", "unseen_v3"), default="unseen_v3")
+    parser.add_argument("--scenario", choices=("default", "unseen_v2", "unseen_v3", "intent_first", "intent_first_v2", "intent_first_v3"), default="unseen_v3")
     args = parser.parse_args()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("Run with scripts.operations.with_gemini_key so GEMINI_API_KEY is set")
 
     turns = (
-        UNSEEN_V3_TURNS if args.scenario == "unseen_v3"
+        INTENT_FIRST_V3_TURNS if args.scenario == "intent_first_v3"
+        else INTENT_FIRST_V2_TURNS if args.scenario == "intent_first_v2"
+        else INTENT_FIRST_TURNS if args.scenario == "intent_first"
+        else UNSEEN_V3_TURNS if args.scenario == "unseen_v3"
         else UNSEEN_SEMANTIC_TURNS if args.scenario == "unseen_v2"
         else CONVERSATION_TURNS
     )
@@ -217,12 +259,15 @@ def main() -> None:
             dom_info = browser.evaluate("""(() => {
                 const ans = document.querySelector('#conversation .answer:last-child');
                 const body = ans.querySelector('.answer-body');
+                const firstP = body ? body.querySelector('p') : ans.querySelector('p');
+                const pBg = firstP ? getComputedStyle(firstP).backgroundColor : '';
                 const imgs = [...ans.querySelectorAll('.media-gallery img')];
                 const drawer = ans.querySelector('.sources-drawer');
                 return {
                     cls: ans.className,
                     text: ans.innerText,
                     bodyText: body ? body.innerText : ans.innerText,
+                    firstPBg: pBg,
                     hasTable: !!ans.querySelector('.answer-table'),
                     hasList: !!ans.querySelector('.answer-list'),
                     hasConflictPill: !!ans.querySelector('.answer-year-conflict'),
@@ -267,6 +312,7 @@ def main() -> None:
                 "loaded_media_count": dom_info["loadedMediaCount"],
                 "source_count": dom_info["sourceCount"],
                 "year_badge": dom_info["yearBadge"],
+                "first_p_bg": dom_info["firstPBg"],
                 "has_conflict_pill": dom_info["hasConflictPill"],
                 "has_table": dom_info["hasTable"],
                 "drawer_collapsed": dom_info["drawerClosedByDefault"],

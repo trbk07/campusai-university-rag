@@ -569,3 +569,107 @@ def test_frontend_postprocess_math_and_state_machine_contract():
     )
     proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=False)
     assert proc.returncode == 0, proc.stderr + proc.stdout
+
+
+def test_intent_first_routing_neutral_ui_last_year_score_band_and_focused_rector(active_bm25):
+    bm25, manifest = active_bm25
+
+    class FailIfCalledLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            raise RuntimeError("ROUTED_TO_LLM")
+        def complete(self, prompt, **kw):
+            raise RuntimeError("ROUTED_TO_LLM")
+
+    app = make_uet_wsgi_app(bm25, None, FailIfCalledLLM(), manifest=manifest)
+
+    def probe_zero(q, history=None):
+        env = {}
+        setup_testing_defaults(env)
+        body = json.dumps({"question": q, **({"history": history} if history else {})}).encode("utf-8")
+        env["REQUEST_METHOD"] = "POST"
+        env["PATH_INFO"] = "/api/query"
+        env["CONTENT_TYPE"] = "application/json"
+        env["CONTENT_LENGTH"] = str(len(body))
+        env["wsgi.input"] = BytesIO(body)
+        return app.try_zero_cost_query(env, lambda *a: None, body_bytes=body)
+
+    # Dry greetings & direct UET lookup stay zero-LLM
+    assert probe_zero("hello ad") is not None
+    assert probe_zero("điểm chuẩn CNTT 2026") is not None
+    # Non-UET animal/general queries with "con"/"mấy" must NEVER falsely trip fast-path or admissions cutoff
+    from campusai.rag.uet_nlu import should_skip_nlu_fast_path
+    for gen_q in ("con chó có mấy chân", "con mèo có mấy chân vậy?", "mèo bình thường có mấy chân"):
+        assert should_skip_nlu_fast_path(gen_q, is_direct_candidate=True) is False
+        assert classify_semantic_intent(gen_q, has_history=True)["kind"] != "admissions"
+    # Semantic / general / action / style / ambiguous queries MUST reach real LLM NLU instead of regex hijacking
+    for q, hist in (
+        ("1+1= mấy", None),
+        ("con chó có mấy chân", None),
+        ("quicksort là gì", None),
+        ("code cho t bài quicksort đi", None),
+        ("tạo ảnh mèo", None),
+        ("hiệu trưởng uet là ai", None),
+        ("nhà t ko có nhiều tiền mà muốn học uet", None),
+        ("28 điểm có cửa vào uet ko", None),
+        ("dài quá, nói ngắn thôi", [{"role": "user", "content": "phương thức xét tuyển"}, {"role": "assistant", "content": "Rất dài..."}]),
+    ):
+        assert probe_zero(q, hist) is None, f"{q!r} must bypass _NoLLMProbe for semantic NLU"
+
+    # Focused Rector answer contains only Rector cleanly without lecturer/vice-rector dump
+    r_rec = answer_uet("hiệu trưởng uet là ai", bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert r_rec["status"] == "answered"
+    assert "GS. TS. Chử Đức Trình" in r_rec["answer"]
+    assert "Phó Hiệu trưởng" not in r_rec["answer"] and "Giảng viên" not in r_rec["answer"]
+
+    # Score-band advisory and relative last-year continuation resolve accurately
+    r_28 = answer_uet("28 điểm có cửa vào uet ko", bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert r_28["status"] == "answered" and "28" in r_28["answer"] and len(r_28["citations"]) >= 1
+
+    r_prev = answer_uet(
+        "thế còn năm ngoái",
+        bm25,
+        None,
+        None,
+        selected_year=2026,
+        history=[{"role": "user", "content": "điểm chuẩn CN1 năm 2026 là bao nhiêu"}, {"role": "assistant", "content": "Năm 2026, CN1 lấy 25 điểm."}],
+        _skip_nlu=True,
+    )
+    assert r_prev["status"] == "answered" and r_prev["year"] == 2025 and "28.19" in r_prev["answer"]
+
+    # CSS keeps .answer.notice neutral (no yellow warning background); amber reserved for .answer.system-warning
+    css_text = Path("src/campusai/ui/styles/admissions.css").read_text(encoding="utf-8")
+    assert ".answer.notice>p:first-of-type" not in css_text
+    assert ".answer.system-warning>p:first-of-type" in css_text
+
+    # Test new semantic NLU plan modes cleanly via stubs
+    class IntentStub:
+        def __init__(self, mode, reply):
+            self.mode = mode
+            self.reply = reply
+        def generate_json(self, prompt, *, schema, **kw):
+            return {
+                "intent_mode": self.mode,
+                "tone": "neutral",
+                "language": "vi",
+                "conversational_reply": self.reply,
+                "admissions_query": "",
+                "admissions_sub_queries": [],
+                "explore_query": "",
+                "visual_categories": [],
+                "resolved_programmes": [],
+                "resolved_years": [],
+                "temporal_mode": "unspecified",
+            }
+        def complete(self, prompt, **kw):
+            return ""
+
+    for mode_name, q_sample, reply_txt in (
+        ("general_knowledge", "1+1= mấy", "1 + 1 = 2."),
+        ("task_refusal", "tạo ảnh mèo", "Mình là trợ lý văn bản về VNU-UET nên không tạo được hình ảnh nha."),
+        ("style_adjust", "dài quá, nói ngắn thôi", "Tóm tắt: VNU-UET tuyển sinh theo THPT, HSA, SAT và xét tuyển thẳng."),
+    ):
+        res_mode = answer_uet(q_sample, bm25, None, IntentStub(mode_name, reply_txt), selected_year=2026)
+        assert res_mode["status"] == "answered"
+        assert res_mode["answer"] == reply_txt
+        assert res_mode["policy_reason"] == mode_name
+        assert res_mode["citations"] == []

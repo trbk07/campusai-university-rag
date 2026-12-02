@@ -892,6 +892,7 @@ function renderSuccessTurn(turn, result) {
 
   const body = element("div", "answer-body", "");
   if (result.status !== "answered") turn.classList.add("notice");
+  if (result.degraded_fallback) turn.classList.add("system-warning");
   const deduped = deduplicateCitations(result.citations);
   const cards = deduped.map((citation, index) => sourceCard(citation, index + 1)).filter(Boolean);
 

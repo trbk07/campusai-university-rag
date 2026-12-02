@@ -405,9 +405,10 @@ _UET_ADMISSIONS_CUE_RE = re.compile(
     r"undergraduate|deadlines?|campuses?|contact|hotline|credits?|bonus|conversion|reschedule)\b"
 )
 _FOLLOWUP_CONTINUATION_RE = re.compile(
-    r"\b(?:con\b|the\s+con|van\s+hai\s+nam|hai\s+nam\s+do|nam\s+(?:truoc|ngoai|kia)|"
+    r"\b(?:the\s+con|vay\s+con|van\s+hai\s+nam|hai\s+nam\s+do|nam\s+(?:truoc|ngoai|kia)|last\s+year|"
     r"ca\s+hai|dieu\s+kien|thoi\s+han|nop\s+o\s+dau|o\s+dau|bao\s+nhieu\s+diem|"
-    r"a\s+nham|nham|lon|y\s+(?:em|minh|toi)\s+la|what\s+about|how\s+about)\b"
+    r"a\s+nham|nham|lon|y\s+(?:em|minh|toi)\s+la|what\s+about|how\s+about)\b|"
+    r"^\s*con\s+(?:cn\d+|nganh|nam|hoc\s+phi|diem|chi\s+tieu|ve|sao|the|\?)"
 )
 _EXTERNAL_QUESTION_OR_TASK_RE = re.compile(
     r"(?:\?|\b(?:la\s+gi|bao\s+nhieu|may\b|nhu\s+nao|the\s+nao|tai\s+sao|vi\s+sao|o\s+dau|khi\s+nao|"
@@ -566,7 +567,15 @@ def classify_semantic_intent(
         or _CAMPUS_EXPLORE_RE.search(folded)
         or _CORRECTION_FOLLOWUP_RE.search(folded)
         or (has_year and re.fullmatch(r"(?:nam\s+)?20\d{2}", folded))
-        or (has_history and len(words) <= 8 and (_FOLLOWUP_CONTINUATION_RE.search(folded) or re.search(r"\b(?:quay\s+lai|luc\s+nay|ban\s+nay|vua\s+roi|nganh\s+do|anh\s+(?:thi\s+sao|dau|di))\b", folded)))
+        or (
+            has_history
+            and len(words) <= 8
+            and (
+                bool(re.search(r"\bc[oò]n\b", question, re.I)) and bool(re.search(r"\bcòn\b", question, re.I))
+                or _FOLLOWUP_CONTINUATION_RE.search(folded)
+                or re.search(r"\b(?:quay\s+lai|luc\s+nay|ban\s+nay|vua\s+roi|nganh\s+do|anh\s+(?:thi\s+sao|dau|di))\b", folded)
+            )
+        )
     )
     if not has_admissions_signal:
         if not words or _GIBBERISH_RE.match(folded) or len(words) <= 1:

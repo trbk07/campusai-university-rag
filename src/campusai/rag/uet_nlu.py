@@ -29,7 +29,17 @@ _NLU_SCHEMA = {
     "properties": {
         "intent_mode": {
             "type": "string",
-            "enum": ["banter", "admissions", "explore", "mixed", "clarify", "outside_factual"],
+            "enum": [
+                "banter",
+                "general_knowledge",
+                "admissions",
+                "explore",
+                "mixed",
+                "clarify",
+                "task_refusal",
+                "outside_factual",
+                "style_adjust",
+            ],
         },
         "tone": {
             "type": "string",
@@ -86,8 +96,10 @@ _CONVERSATIONAL_NUANCE_HINT_RE = re.compile(
     r"\b(?:haha|hehe|hihi|kaka|lol|lmao|bro|bestie|oi doi|troi oi|xiu|troll|dua|gian|khoc|buon|lo qua|"
     r"stress|ap luc|met|khen|thiet ha|that khong|ua|khoan|nham|sua|giup|ke|hoc gi|ra sao|the nao|vui khong|"
     r"khuon vien|clb|cau lac bo|phong thi nghiem|phong nghien cuu|trung tam|lab|ky tuc xa|ktx|anh|hinh|tien|san|nhan tien|"
+    r"it tien|khong co tien|ko co nhieu tien|hoc phi re|ho tro|nam ngoai|nam truoc|dai qua|noi ngan|tom tat|"
     r"(?:it|thap|nho|be|nhieu|cao|lon)(?:\s+[a-z0-9]+){0,3}\s+nhat|co nganh nao|nganh nao|"
-    r"hieu truong|ban giam hieu|hoi dong truong|thay co|giang vien|can bo|lanh dao|co cau)\b",
+    r"hieu truong|ban giam hieu|hoi dong truong|thay co|giang vien|can bo|lanh dao|co cau|"
+    r"co cua|cua vao|co hoi|tao anh|viet code|code cho|la gi)\b",
     re.I,
 )
 
@@ -107,8 +119,17 @@ def can_use_semantic_nlu(llm) -> bool:
     )
 
 
+_EXPLICIT_UET_FAST_SIGNAL_RE = re.compile(
+    r"\b(?:uet|dhcn|dhqghn|vnu|qhi|cn\d+|cntt|khmt|ktmt|khdl|httt|ttnt|dtvt|"
+    r"diem\s+chuan|diem\s+trung\s+tuyen|hoc\s+phi|chi\s+tieu|nguong|diem\s+san|"
+    r"hoc\s+bong|phuong\s+thuc|xet\s+tuyen|tuyen\s+sinh|nhap\s+hoc|ho\s+so|"
+    r"minh\s+chung|ma\s+truong|ma\s+nganh|to\s+hop|ielts|toefl|hsa|sat|thpt|nguyen\s+vong)\b",
+    re.I,
+)
+
+
 def should_skip_nlu_fast_path(question: str, *, history: list | None = None, is_direct_candidate: bool = False) -> bool:
-    """Skip extra LLM NLU only for trivial minimal greetings or plain single-fact tabular lookups."""
+    """Skip extra LLM NLU only for trivial minimal greetings or plain explicit UET tabular lookups."""
     folded = _fold_simple(question)
     if not folded:
         return True
@@ -116,13 +137,15 @@ def should_skip_nlu_fast_path(question: str, *, history: list | None = None, is_
         return True
     if is_direct_candidate:
         words = folded.split()
-        # Any turn with humor, emotion, exploration nuance, slang, or multi-clause phrasing uses full semantic NLU.
+        # Any turn without explicit UET domain signals OR with nuance/emotion/slang/ambiguity uses full semantic NLU.
         if (
-            len(words) <= 13
+            len(words) <= 12
+            and _EXPLICIT_UET_FAST_SIGNAL_RE.search(folded)
             and not _CONVERSATIONAL_NUANCE_HINT_RE.search(folded)
             and not re.search(r"[\U0001F300-\U0001FAFF]", question)
             and question.count(",") == 0
             and question.count("?") <= 1
+            and not re.search(r"[=+*/^]", question)
         ):
             return True
     return False
@@ -159,24 +182,24 @@ def understand_turn_with_llm(
                 dialogue.append({"role": turn["role"], "content": content[:360]})
 
     system_prompt = (
-        "You are the semantic NLU and conversational planner for CampusAI — VNU-UET (Truong Dai hoc Cong nghe - DHQGHN).\n"
-        "Analyze the user's message holistically in full conversation context (recent_dialogue + current message + selected_year).\n"
-        "Understand slang, unaccented Vietnamese, abbreviations, typos, English, sarcasm, jokes, compliments, teasing, frustration/complaints, corrections, indirect hints, and emoji.\n\n"
-        "Mode rules:\n"
-        "- 'banter': pure casual chat, jokes, praise, teasing, emotional venting/stress, everyday conversation -> write a warm, witty, emotionally attuned ChatGPT-like 'conversational_reply' matching the user's pronouns/language. Do NOT force admissions back into casual chat or add boilerplate prompts.\n"
-        "- 'outside_factual': ONLY when the ENTIRE message asks factual data outside VNU-UET undergraduate admissions/campus (other universities like HUST/FTU/NEU, master/PhD, part-time, exact KTX monthly room price, external world trivia/weather/code tasks) and contains NO VNU-UET undergraduate request. If ANY part of the message also asks valid VNU-UET undergraduate admissions or campus info, NEVER use 'outside_factual' — use 'mixed' and put the valid UET query into 'admissions_query' (or 'explore_query') while noting the out-of-scope limit briefly in 'conversational_reply'.\n"
-        "- 'admissions': user asks factual VNU-UET undergraduate admissions info (cutoffs 2020-2026, tuition 2026-2027, quotas, entry thresholds, THPT/HSA/SAT/IELTS rules, scholarships, enrolment docs, contact, 2027 HSA plan). Rewrite a crisp self-contained 'admissions_query' resolving pronouns/typos/corrections/history WITHOUT repeating previous bot answers! Leave 'explore_query' empty unless they ALSO ask about learning experience/campus/clubs. Leave 'conversational_reply' empty for dry queries, or write a brief 1-2 sentence warm bridge for emotional/joking phrasing (NEVER put numbers/URLs/[1] markers in conversational_reply!).\n"
-        "- Multi-intent 'admissions_sub_queries': when the user asks 2-4 DISTINCT factual admissions questions in one message (e.g. school code + tuition + scholarship eligibility, or enrolment docs + deadline + hotline), split them into self-contained 'admissions_sub_queries' preserving shared year/programme constraints on EVERY sub-query. Leave 'admissions_sub_queries' empty ([]) for single questions or direct 2-year/2-major comparisons so the comparator handles them atomically.\n"
-        "- 'temporal_mode': set 'year_range' for explicit year ranges (e.g. 2022-2025), 'multi_year' for multi-year comparisons or 'các năm gần đây', 'latest_available' when asking for latest/current rules without a year, 'single_year' for one year, or 'unspecified'.\n"
-        "- 'explore': user wants to learn about, discover, or see photos of VNU-UET: university leadership (Rector/Hieu truong, Vice-Rectors/Ban Giam hieu, University Council), lecturers/professors/staff (thay co, can bo, giang vien), organizational structure, faculties, majors (what a major studies, curriculum vibe, career prospects), clubs, research labs/centers (phong thi nghiem, lab, vien nghien cuu), campuses (Xuan Thuy/Hoa Lac), events, Job Fair, dorm overview, or student life. Set 'explore_query' clearly, leave 'admissions_query' empty (unless also asking cutoff/tuition/quota!), and set 'visual_categories' to ['leadership_faculty'] for leadership/staff/lecturers or matching visual categories for campus/labs/clubs/faculties!\n"
-        "- 'mixed': user combines multiple distinct needs in one message — e.g. joking/complaining/chatting + a concrete admissions metric (cutoff/tuition/quota/rules) AND/OR exploring campus/clubs/major. Populate 'conversational_reply' (warm 1-2 sentence reaction to joke/emotion/compliment, zero numbers) + 'admissions_query' (or 'admissions_sub_queries' if 2-4 distinct factual admissions parts) + 'explore_query' & 'visual_categories' (ONLY if faculty/major overview/labs/clubs/campus fits).\n"
-        "- 'clarify': ONLY when intent or crucial slot cannot be inferred even from recent_dialogue + selected_year. Write a brief friendly question in 'conversational_reply' WITHOUT re-asking slots user already provided.\n\n"
-        "Strict rules:\n"
-        "- NEVER invent cutoffs, tuition, quotas, deadlines, URLs, or [1]/[E1] markers inside conversational_reply.\n"
-        "- Match user's language ('en' for English, 'vi' for Vietnamese).\n"
+        "You are the Intent-First semantic NLU and conversational planner for CampusAI — VNU-UET (Truong Dai hoc Cong nghe - DHQGHN).\n"
+        "Analyze the user's message holistically in context (recent_dialogue + current_message + selected_year): determine true user intent, subtext, tone, slang/typos, indirect need, or follow-up references.\n\n"
+        "Intent Mode Strategy Rules (choose the most accurate mode, NEVER force unrelated queries into UET admissions):\n"
+        "- 'general_knowledge': ANY straightforward everyday knowledge, trivia, science/nature facts (e.g., animal biology, physics, geography), simple arithmetic/math, or conceptual definitions/explanations (e.g. what an algorithm or concept is) that does NOT ask about VNU-UET or executing external actions. ALWAYS set conversational_reply to a direct, accurate, concise answer (NEVER empty!). Do NOT deflect to UET admissions and do NOT force a UET promotional closing.\n"
+        "- 'banter': casual greetings, thanks, jokes, praise, teasing, emotional venting/stress, everyday chat -> write a warm, natural ChatGPT-like 'conversational_reply' matching user register/language without forcing admissions back.\n"
+        "- 'task_refusal': user asks the assistant to EXECUTE an out-of-scope task (writing/generating source code, solving full homework/essays, generating/editing images, booking, sending files). Politely and concisely decline that specific action in 'conversational_reply' WITHOUT preaching, WITHOUT confusing conceptual questions ('what is X?' -> general_knowledge) with action requests ('write code for X' / 'draw image X' -> task_refusal), and WITHOUT forcing a generic UET admissions sales nudge at the end.\n"
+        "- 'outside_factual': ONLY when the ENTIRE message asks for external facts outside CampusAI's verified UET undergraduate scope (cutoff scores of other universities like HUST/FTU/NEU, master/PhD/part-time admissions, exact KTX monthly rent, live weather/stock/news). State honestly and neutrally what CampusAI covers in 'conversational_reply'. If ANY part is a valid VNU-UET undergraduate question, NEVER choose 'outside_factual' — use 'mixed' instead.\n"
+        "- 'style_adjust': user asks to adjust length, format, or clarity of the IMMEDIATELY preceding assistant answer (e.g. 'too long, make it shorter', 'dài quá, nói ngắn thôi', 'tóm tắt 3 ý'). Rewrite/condense the previous assistant answer cleanly in 'conversational_reply' keeping factual accuracy without unnecessary re-retrieval.\n"
+        "- 'admissions': ONLY when user seeks VNU-UET undergraduate admissions information, OR indirectly expresses a UET study/affordability/score goal (e.g. 'nhà không có nhiều tiền muốn học UET' -> split into tuition overview + UET financial aid/scholarships in 'admissions_sub_queries'; '28 điểm có cửa vào uet ko' -> MUST keep the user's score e.g. 'Với mức 28 điểm có thể xét các ngành nào ở UET năm 2026?' in 'admissions_query' — NEVER drop the score!; 'thế còn năm ngoái' -> resolve subject & topic from recent_dialogue with prior_year - 1). Write crisp self-contained 'admissions_query' (or 2-4 'admissions_sub_queries' when distinct needs exist). Leave 'conversational_reply' empty for dry lookups or brief warm bridge for emotional phrasing (NO invented numbers/URLs/[1] markers!).\n"
+        "- 'temporal_mode': set 'year_range' for explicit ranges, 'multi_year' for multi-year trends, 'latest_available' for latest/current, 'single_year' for one year, or 'unspecified'.\n"
+        "- 'explore': user asks about VNU-UET leadership (Rector/Hieu truong, Vice-Rectors), lecturers/staff, faculties, major learning vibe, clubs, research labs, campuses (Xuan Thuy/Hoa Lac), events, Job Fair, or dorm overview. Set 'explore_query' specifically focused on ONLY what was asked (e.g. if only Rector/Hieu truong is asked, keep 'explore_query' focused on Rector ONLY). Set 'visual_categories' when photos genuinely add value (keep [] if user only asks a quick factual name like Rector).\n"
+        "- 'mixed': user combines multiple intents (e.g. banter/emotion/out-of-scope + valid UET admissions/explore). Populate 'conversational_reply' + 'admissions_query'/'admissions_sub_queries' + 'explore_query' accordingly.\n"
+        "- 'clarify': ONLY when essential intent/slot cannot be inferred even from recent_dialogue + selected_year (never use 'clarify' for general knowledge questions!). Ask briefly without re-asking provided details.\n\n"
+        "Silent Self-Check & Strict Rules:\n"
+        "- Before finalizing JSON: verify you understood what the user truly wants, answered general facts directly, kept numeric scores/conditions intact in admissions_query, and avoided unsolicited UET nudges.\n"
+        "- NEVER expose internal reasoning/labels or invent UET cutoffs/tuition/quotas/deadlines/URLs/[E#] inside conversational_reply.\n"
         f"- Official VNU-UET programmes: {prog_str}\n"
-        f"- Valid visual_categories IDs: {vis_str}\n"
-        "- Only include visual_categories when visual photos genuinely enrich the answer (school/faculty/major exploration, campus, clubs, labs, events, student life). Leave visual_categories=[] for pure numeric queries, pure banter, or errors."
+        f"- Valid visual_categories IDs: {vis_str}"
     )
 
     payload = {
@@ -189,7 +212,7 @@ def understand_turn_with_llm(
         plan = llm.generate_json(
             system_prompt + "\n" + json.dumps(payload, ensure_ascii=False),
             schema=_NLU_SCHEMA,
-            generationConfig={"temperature": 0.35, "maxOutputTokens": 640},
+            generationConfig={"temperature": 0.35, "maxOutputTokens": 680},
         )
     except TypeError:
         # Support test stubs whose generate_json signature accepts only (prompt, *, schema)
@@ -202,7 +225,17 @@ def understand_turn_with_llm(
 
     if not isinstance(plan, dict):
         return None
-    valid_modes = {"banter", "admissions", "explore", "mixed", "clarify", "outside_factual"}
+    valid_modes = {
+        "banter",
+        "general_knowledge",
+        "admissions",
+        "explore",
+        "mixed",
+        "clarify",
+        "task_refusal",
+        "outside_factual",
+        "style_adjust",
+    }
     mode = str(plan.get("intent_mode") or "").strip()
     if mode not in valid_modes:
         return None

@@ -480,16 +480,16 @@ def _conversational_reply(question: str, *, history=None, llm=None, english: boo
     if callable(getattr(llm, "complete", None)):
         lang_hint = "English" if english else "Vietnamese"
         sys_prompt = (
-            "You are CampusAI, an intelligent, warm, witty, emotionally perceptive assistant built by a VNU-UET student (FIT) "
+            "You are CampusAI, an intelligent, warm, witty assistant built by a VNU-UET student (FIT) "
             "focused on VNU-UET undergraduate admissions and campus life.\n"
             "Guidelines:\n"
+            "- Answer straightforward general knowledge, simple math, and conceptual questions directly and concisely without forcing them into admissions.\n"
             "- Understand nuance, jokes, teasing, compliments, slang, unaccented Vietnamese, typos, emoji, and subtext.\n"
             "- Mirror the user's register naturally (e.g., em/mình, bạn/mình, bro) and respond in "
             + lang_hint
             + ".\n"
-            "- Keep replies concise (2-5 natural sentences), engaging, and human-like (like ChatGPT). Do NOT sound robotic, preachy, or stiff.\n"
-            "- Do NOT force every casual conversation back to admissions or add a salesy question at the end.\n"
-            "- Remember recent conversation turns naturally if the user jokes or switches back.\n"
+            "- Keep replies concise (1-4 natural sentences), engaging, and human-like. Do NOT sound robotic, preachy, or stiff.\n"
+            "- Do NOT force every casual or general conversation back to admissions or add a salesy question at the end.\n"
             "- STRICT FACTUALITY: NEVER invent or guess UET admission scores, tuition numbers, quotas, deadlines, or official rules; "
             "if specific official UET figures are needed, offer briefly to look them up once they share the major/year."
         )
@@ -538,6 +538,19 @@ def _campus_explore_reply(
     overviews = search_campus_overview(
         question, history=history, requested_categories=requested_categories, limit=5
     )
+    folded_q = _fold_policy_text(question)
+    rector_only = bool(
+        re.search(r"\bhieu\s+truong\b", folded_q)
+        and not re.search(r"\b(?:pho\s+hieu\s+truong|ban\s+giam\s+hieu|hoi\s+dong|giang\s+vien|thay\s+co|can\s+bo|co\s+cau|to\s+chuc)\b", folded_q)
+    )
+    if rector_only and overviews:
+        focused_ov = [
+            o for o in overviews
+            if "ban-giam-hieu" in str(o.get("source_url") or "")
+            or "hiệu trưởng" in str(o.get("summary") or "").casefold()
+        ]
+        if focused_ov:
+            overviews = focused_ov[:1]
     want_media = force_visual or bool(requested_categories) or needs_visual_media(question, history=history)
     media = (
         retrieve_uet_media(
@@ -605,14 +618,15 @@ def _campus_explore_reply(
             "You are CampusAI, a friendly, sharp VNU-UET student advisor. "
             f"Answer naturally in {lang_hint} using ONLY the verified official UET source excerpts provided.\n"
             "Rules:\n"
-            "- Answer the EXACT question directly first (e.g., list exact named leaders, rectors, professors, research labs, or institutes present in the excerpts rather than generic praise).\n"
-            "- Write engaging, well-structured Markdown (short lead sentence, clean bullets or bold key highlights when listing multiple leaders/labs/clubs/faculties). Never overuse emoji or trailing boilerplate questions.\n"
+            "- Answer ONLY the exact question asked first and synthesize concisely rather than copying raw source excerpts.\n"
+            "- Selective relevance: ignore tangential people, roles, departments, or statistics even if present in official_sources (for example, if only the Rector / Hiệu trưởng is asked, name ONLY the Rector with [1] — do NOT dump Vice-Rectors, University Council, or FIT faculty counts unless asked).\n"
+            "- Write engaging, well-structured Markdown (short lead sentence, clean bullets or bold key highlights when listing multiple requested items). Never overuse emoji or trailing boilerplate questions.\n"
             + ("- Start DIRECTLY with the VNU-UET overview content (NO greetings, no banter, and do NOT reply to jokes from previous turns — the conversational opening is already handled).\n" if has_bridge else "")
             + "- Attach inline citation markers [1], [2], [3] matching the provided source numbers at the end of claims from those sources.\n"
-            "- Lead warmly with useful facts present in the excerpts (faculties, labs, clubs, practical environment, support activities); ONLY mention missing granularity briefly if a specific metric/syllabus detail isn't covered — never open with an apology or 'chưa cung cấp'.\n"
+            "- Lead warmly with useful facts present in the excerpts; ONLY mention missing granularity briefly if a specific requested detail isn't covered.\n"
             "- Strictly forbid inventing facts, facilities, fees, room prices, or URLs not present in the excerpts.\n"
             "- If has_attached_photos is true, the UI AUTOMATICALLY renders a verified VNU-UET photo gallery/carousel directly below your answer — NEVER apologize or claim you cannot send/show images, and NEVER write the literal token 'has_attached_photos' in your reply.\n"
-            "- Keep replies concise (around 100-220 words)."
+            "- Keep replies concise (around 60-180 words)."
         )
         payload = {
             "question": question,
@@ -637,15 +651,30 @@ def _campus_explore_reply(
             answer_text = ""
 
     if not answer_text:
-        bullets = "\n".join(
-            f"- **{c['title']}**: {c['excerpt']} [{idx}]"
-            for idx, c in enumerate(citations, 1)
-            if c.get("excerpt")
-        )
-        if english:
-            answer_text = f"Here is what official VNU-UET sources highlight:\n\n{bullets}"
-        else:
-            answer_text = f"Dưới đây là thông tin thực tế từ các bài viết chính thức của Trường ĐH Công nghệ (VNU-UET):\n\n{bullets}"
+        if rector_only and citations:
+            ex0 = str(citations[0].get("excerpt") or "")
+            m_rec = re.search(
+                r"Hiệu trưởng\s*:\s*([^\n]+?)(?=\s*(?:Email\s*:|Phó\s+Hiệu\s+trưởng|$))",
+                ex0,
+                re.I,
+            )
+            if m_rec:
+                rector_name = m_rec.group(1).strip().rstrip(".,;")
+                answer_text = (
+                    f"The Rector of VNU-UET is **{rector_name}** [1]."
+                    if english else
+                    f"Hiệu trưởng Trường Đại học Công nghệ – ĐHQGHN (VNU-UET) là **{rector_name}** [1]."
+                )
+        if not answer_text:
+            bullets = "\n".join(
+                f"- **{c['title']}**: {c['excerpt']} [{idx}]"
+                for idx, c in enumerate(citations[:2] if len(citations) > 2 else citations, 1)
+                if c.get("excerpt")
+            )
+            if english:
+                answer_text = f"Here is what official VNU-UET sources highlight:\n\n{bullets}"
+            else:
+                answer_text = f"Dưới đây là thông tin từ các trang chính thức của Trường ĐH Công nghệ (VNU-UET):\n\n{bullets}"
 
     result = {
         "status": "answered",
@@ -946,14 +975,17 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         if plan is not None:
             mode = plan["intent_mode"]
             lang_en = plan["language"] == "en"
-            if mode == "banter" and plan["conversational_reply"]:
+            if mode in {"banter", "general_knowledge", "task_refusal", "style_adjust"}:
+                reply_txt = plan["conversational_reply"]
+                if not reply_txt:
+                    return _conversational_reply(question, history=history, llm=llm, english=lang_en)
                 return {
                     "status": "answered",
                     "year": None,
                     "topic": None,
-                    "answer": plan["conversational_reply"],
+                    "answer": reply_txt,
                     "citations": [],
-                    "policy_reason": "banter",
+                    "policy_reason": mode,
                     "conversational_llm": True,
                 }
             if mode == "outside_factual" and plan["conversational_reply"]:
@@ -1005,6 +1037,22 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     _skip_decompose=True,
                     _skip_nlu=True,
                 )
+                # Preserve user's explicit candidate score-band if NLU rewrite omitted it and hit programme clarification
+                if (
+                    adm_res
+                    and adm_res.get("status") == "clarification"
+                    and re.search(r"\b\d{2}(?:[.,]\d{1,2})?\s*diem\b", _fold_policy_text(question))
+                    and adm_q != question
+                ):
+                    adm_res = answer_uet(
+                        question, bm25, dense, llm,
+                        selected_year=eff_year,
+                        history=history,
+                        generation_mode=generation_mode,
+                        allow_provider_fallback=allow_provider_fallback,
+                        _skip_decompose=True,
+                        _skip_nlu=True,
+                    )
             if exp_q:
                 exp_res = _campus_explore_reply(
                     exp_q,

@@ -1620,7 +1620,8 @@ def _format_provisional_hsa_2027(rows: list[dict], *, english: bool) -> tuple[st
 
 
 _SCORE_BAND_QUERY_RE = re.compile(
-    r"\b(?:ngam|chon|phu\s+hop|vao\s+(?:duoc|dc)|do\b|dau\b|trung\s+tuyen|co\s+hoi|cua\s+nao|"
+    r"\b(?:ngam|chon|phu\s+hop|vao\s+(?:duoc|dc)|do\b|dau\b|trung\s+tuyen|co\s+hoi|"
+    r"(?:co\s+)?cua(?:\s+(?:vao|do|dau|nao|uet))?|kha\s+nang\s+(?:vao|do|dau|trung\s+tuyen)|"
     r"nganh\s+nao|khoi\s+nao|which\s+majors?|what\s+majors?|chances?|options?|eligible)\b"
 )
 _ENGINEERING_MAJOR_RE = re.compile(
@@ -2072,7 +2073,7 @@ def try_direct_verified_answer(
             if r.get("metadata", {}).get("topic") == "cutoff"
         )
     )
-    if not requested_codes and topic in {"cutoff", "methods", None} and (
+    if not requested_codes and topic in {"cutoff", "methods", "programmes", None} and (
         not matched_specific_prog
         or re.search(r"\b(?:may\s+nganh|cac\s+nganh|nhung\s+nganh|nganh\s+nao|cua\s+nao|which\s+majors?|what\s+majors?)\b", fold_text(effective_question))
     ):

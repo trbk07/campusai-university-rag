@@ -91,6 +91,9 @@ _CORRECTION_CUE = re.compile(
 _MULTI_YEAR_ANAPHORA = re.compile(
     r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren)|(?:ca\s+)?(?:hai|2|ba|3)\s+nam\s+(?:do|nay|ay|tren)|nhung\s+nam\s+do)\b"
 )
+_PREV_YEAR_DEIXIS = re.compile(
+    r"\b(?:nam\s+(?:ngoai|truoc)|last\s+year|previous\s+year)\b"
+)
 _UNBOUNDED_MULTI_YEAR_CUE = re.compile(
     r"\b(?:cac\s+nam\s+(?:gan\s+day|vua\s+qua|truoc(?:\s+day)?)|"
     r"nhung\s+nam\s+(?:gan\s+day|vua\s+qua|truoc)|"
@@ -240,8 +243,15 @@ def _programme_subject(question, items=None):
 
 
 def _needs_programme(question, topic, subject):
-    return (topic == "cutoff" and not subject
-            and not re.search(r"\b(?:cac nganh|tat ca|danh sach|toan bo)\b", _fold(question)))
+    if topic == "cutoff" and not subject:
+        folded = _fold(question)
+        if re.search(r"\b\d{2}(?:[.,]\d{1,2})?\s*diem\b", folded) and re.search(
+            r"\b(?:cua|co\s+hoi|vao\s+(?:duoc|dc|uet)|do\b|dau\b|ngam|chon|phu\s+hop)\b",
+            folded,
+        ):
+            return False
+        return not re.search(r"\b(?:cac nganh|tat ca|danh sach|toan bo)\b", folded)
+    return False
 
 
 def _detected_topics(question):
@@ -271,6 +281,11 @@ def _detected_topics(question):
     if topics == {"methods", "programmes"} and re.search(r"\bto hop [a-z]\d{2}\b", folded):
         topics.discard("programmes")
     if "programmes" in topics and _METHOD.search(expanded) and re.search(r"\b(?:xet tuyen|phuong thuc)\b", folded):
+        topics.discard("programmes")
+    if re.search(r"\b\d{2}(?:[.,]\d{1,2})?\s*diem\b", folded) and re.search(
+        r"\b(?:cua|co\s+hoi|vao\s+(?:duoc|dc|uet)|trung\s+tuyen|phu\s+hop|ngam|chon)\b", folded
+    ) and not re.search(r"\bchi\s+tieu\b", folded):
+        topics.add("cutoff")
         topics.discard("programmes")
     if re.search(r"\b(?:ielts|toefl)\b", folded) and re.search(
         r"\b(?:quy doi|cong diem|diem cong|conversion|bonus|dung chung)\b", folded
@@ -502,7 +517,8 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     current_subject = _programme_subject(question, items=items)
     local_subject = bool(current_subject)
     subject_deixis = bool(re.search(r"\b(?:nganh|cai|ban)\s+(?:do|nay|ay|luc\s+nay|ban\s+nay|vua\s+nay)\b", folded)) and not local_subject
-    period_deixis = bool(re.search(r"\b(?:nam|mua)\s+(?:do|ay)\b", folded) or (users and re.search(r"\b(?:nam|mua)\s+nay\b", folded))) and not explicit_year
+    prev_year_deixis = bool(_PREV_YEAR_DEIXIS.search(folded)) and not explicit_year
+    period_deixis = prev_year_deixis or (bool(re.search(r"\b(?:nam|mua)\s+(?:do|ay)\b", folded) or (users and re.search(r"\b(?:nam|mua)\s+nay\b", folded))) and not explicit_year)
     discourse_deixis = bool(re.search(r"(?:(?<!\bthoi\s)\bdiem\s+do\b|\b(?:quy\s+dinh\s+do|nhu\s+(?:tren|vay)|thi\s+sao|quay\s+lai|luc\s+nay|ban\s+nay|vua\s+noi)\b)", folded))
     correction_followup = bool(_CORRECTION_CUE.search(folded) or _MULTI_YEAR_ANAPHORA.search(folded))
     leading_continuation = bool(re.match(r"^\s*(?:the(?:\s+con)?|con|vay(?:\s+con)?|how\s+about|what\s+about)\b", folded))
@@ -551,8 +567,11 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     subject = current_subject or anchor_subject
     if subject_deixis and not subject:
         return question, year, topic, True
-    if multi_years and not explicit_year:
+    if len(multi_years) > 1:
         year = next((y for y in sorted(multi_years, reverse=True) if y <= latest), multi_years[-1])
+    elif prev_year_deixis:
+        base_yr = anchor_year if anchor_year is not None else (selected_year if selected_year is not None else latest)
+        year = base_yr - 1
     elif not explicit_year and anchor_year is not None and not _LATEST_YEAR_CUE.search(folded):
         year = anchor_year
     method = _METHOD.findall(question) or _METHOD.findall(anchor)
@@ -560,7 +579,8 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     topic_label = _TOPIC_QUERY.get(topic) or " ".join(
         _TOPIC_QUERY[t] for t in sorted(_detected_topics(anchor)) if t in _TOPIC_QUERY
     )
-    context = " / ".join(filter(None, [subject, " ".join(dict.fromkeys(method)), topic_label]))
+    year_ctx = f"năm {year}" if prev_year_deixis and year is not None else ""
+    context = " / ".join(filter(None, [subject, year_ctx, " ".join(dict.fromkeys(method)), topic_label]))
     return question + "\nNgữ cảnh từ người hỏi: " + context, year, topic, _needs_programme(question, topic, subject)
 
 

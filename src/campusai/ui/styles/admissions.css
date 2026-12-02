@@ -544,7 +544,8 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 .source {background:#fff;transition:border-color .25s,box-shadow .25s}
 .source.source-highlight {border-color:var(--accent);box-shadow:0 0 0 3px #2563eb26}
 .answer.error>p:first-of-type {color:#B91C1C;background:#FEE2E2;border-radius:10px;padding:12px}
-.answer.notice>p:first-of-type,.answer.notice .answer-body>p:first-of-type {color:#92400E;background:#FEF3C7;border-radius:10px;padding:12px}
+/* Keep non-answered conversational replies (out-of-scope refusals, clarifications, insufficient data) as neutral unified chat cards; reserve warning highlight strictly for genuine system warnings */
+.answer.system-warning>p:first-of-type,.answer.system-warning .answer-body>p:first-of-type {color:#92400E;background:#FEF3C7;border-radius:10px;padding:12px}
 .source-title {font-size:15px;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .source p {font-size:14px;line-height:1.6;margin:8px 0 0}
 .source .source-meta {font-size:13px;color:var(--muted)}
