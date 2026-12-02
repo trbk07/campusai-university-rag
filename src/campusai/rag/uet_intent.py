@@ -329,8 +329,13 @@ _AFFILIATION_SUBJECT_RE = re.compile(
     r"affiliated|unofficial|day\s+(?:la|co\s+phai)|is\s+this|are\s+you)\b"
 )
 _PORTAL_BOT_REFERENT_RE = re.compile(
-    r"\b(?:trang\s+web\s+nay|trang\s+nay|web(?:site)?\s+nay|cong\s+thong\s+tin|"
-    r"chat\s*bot|bot\s+nay|tro\s+ly\s+nay|portal|this\s+(?:website|site|portal|chatbot|bot|assistant))\b"
+    r"\b(?:trang(?:\s+(?:web|nay|chinh\s+thuc|chu|cua\s+truong))?|web(?:site)?(?:\s+(?:nay|chinh\s+thuc))?|cong\s+thong\s+tin(?:\s+nay)?|"
+    r"chat\s*bot|bot\b|tro\s+ly(?:\s+(?:ao|nay))?|du\s+an\s+sinh\s+vien|unofficial|"
+    r"this\s+(?:website|site|portal|chatbot|bot|assistant)|cua\s+truong\s+hay\s+ben\s+ngoai)\b"
+)
+_DATA_ANNOUNCEMENT_REFERENT_RE = re.compile(
+    r"\b(?:so\s+lieu|diem\s+(?:chuan|san|trung\s+tuyen)|hoc\s+phi|chi\s+tieu|thong\s+bao|"
+    r"lich\s+thi|de\s+an|ke\s+hoach|ket\s+qua|quy\s+che|chinh\s+sach|chuong\s+trinh)\b"
 )
 _ADMISSIONS_METRIC_RE = re.compile(
     r"\b(?:diem\s+chuan|diem\s+trung\s+tuyen|hoc\s+phi|chi\s+tieu|nguong|diem\s+san|"
@@ -467,11 +472,14 @@ def classify_semantic_intent(
         return {"kind": "meta", "intent": "author", "scores": scores}
 
     has_portal_referent = bool(_PORTAL_BOT_REFERENT_RE.search(folded))
+    has_data_subject = bool(_DATA_ANNOUNCEMENT_REFERENT_RE.search(folded))
     if (
         best_meta == "affiliation"
         and best_meta_score >= 0.14
         and best_meta_score > best_topic_score + 0.02
-        and (not has_year or (has_portal_referent and not has_programme and not _ADMISSIONS_METRIC_RE.search(folded)))
+        and has_portal_referent
+        and not (has_data_subject and not re.search(r"\b(?:chat\s*bot|bot|tro\s+ly|trang\s+web\s+nay|web\s+nay)\b", folded))
+        and (not has_year or (not has_programme and not _ADMISSIONS_METRIC_RE.search(folded)))
         and _AFFILIATION_SUBJECT_RE.search(folded)
         and (not _CAMPUS_EXPLORE_RE.search(folded) or has_portal_referent)
         and re.search(r"\b(?:chinh thuc|cua truong|cua uet|cong thong tin|nha truong|official|affiliated|unofficial)\b", folded)

@@ -150,6 +150,12 @@ def _normalize_web_question(question: str) -> str:
     return text
 
 
+def _has_vi_diacritics(text: str) -> bool:
+    """Return True if text contains Vietnamese diacritics or đ/Đ."""
+    norm = unicodedata.normalize("NFD", str(text or ""))
+    return "đ" in str(text or "").casefold() or any(unicodedata.combining(ch) for ch in norm)
+
+
 def _unsupported_exam_response(question: str, items: list[dict], selected_year: int | None) -> dict | None:
     """Dynamically verify whether syntactically named external exams exist in the active corpus."""
     plain = normalize_smart_punctuation(question)
@@ -163,9 +169,9 @@ def _unsupported_exam_response(question: str, items: list[dict], selected_year: 
     candidates: list[tuple[str, str]] = []
     seen_terms: set[str] = set()
     raw_upper_terms: set[str] = set()
-    plain_tokens_map = {
-        _fold_keep_hyphens(raw): raw for raw in re.findall(r"\b[A-Za-z][A-Za-z0-9-]{1,7}\b", plain)
-    }
+    plain_tokens_list: dict[str, list[str]] = {}
+    for raw in re.findall(r"\b[^\W\d_][^\W_]{0,14}(?:-[^\W_]{1,10})*\b", plain, re.UNICODE):
+        plain_tokens_list.setdefault(_fold_keep_hyphens(raw), []).append(raw)
 
     def _collect_phrase_tokens(raw_grp: str) -> None:
         phrase = re.split(
@@ -185,12 +191,21 @@ def _unsupported_exam_response(question: str, items: list[dict], selected_year: 
                 or re.fullmatch(r"cn\d+|[a-dx]\d{2}|20\d{2}", tok)
             ):
                 continue
+            originals = plain_tokens_list.get(tok, [])
+            # Never match tone-stripped Vietnamese diacritic words ("cãi" -> "cai", "cái" -> "cai") as exam acronyms.
+            non_vi_originals = [w for w in originals if not _has_vi_diacritics(w)]
+            if originals and not non_vi_originals:
+                continue
+            raw_label = non_vi_originals[0] if non_vi_originals else ""
+            if len(tok) <= 4 and "-" not in tok and not (raw_label and any(c.isupper() for c in raw_label)):
+                # Require uppercase or hyphenation for short 2-4 char acronyms extracted outside explicit uppercase scan.
+                if tok not in {"ielts", "toefl", "sat", "hsa", "act", "tsa", "gre", "gmat", "pte", "ap", "ib"}:
+                    continue
             if tok not in seen_terms:
                 seen_terms.add(tok)
-                raw_label = plain_tokens_map.get(tok, tok.upper())
-                if re.fullmatch(r"[A-Z][A-Z0-9-]{1,7}", raw_label) and re.search(r"[A-Z]{2}", raw_label):
+                if raw_label and re.fullmatch(r"[A-Z][A-Z0-9-]{1,7}", raw_label) and re.search(r"[A-Z]{2}", raw_label):
                     raw_upper_terms.add(tok)
-                label = tok.upper() if raw_label.islower() else raw_label
+                label = raw_label if (len(tok) > 5 and raw_label and raw_label[0].isupper()) else tok.upper()
                 candidates.append((tok, label))
 
     if _EXAM_NOUN_CUE_RE.search(folded):
@@ -460,11 +475,14 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
             return None, None, reject({"error": "body_too_large" if error.status == 413 else "invalid_body"}, error.status)
         except (ValueError, UnicodeDecodeError, RecursionError):
             return None, None, reject({"error": "invalid_request"}, 400)
-        if not isinstance(payload, dict) or payload.keys() - {"question", "admission_year", "history"}:
+        if not isinstance(payload, dict) or payload.keys() - {"question", "admission_year", "history", "last_turn_meta"}:
             return None, None, reject({"error": "invalid_request"}, 400)
         question = payload.get("question")
         year = payload.get("admission_year")
         history = payload.get("history")
+        last_turn_meta = payload.get("last_turn_meta")
+        if last_turn_meta is not None and not isinstance(last_turn_meta, dict):
+            return None, None, reject({"error": "invalid_request"}, 400)
         try:
             validate_history(history)
         except ValueError:
@@ -503,6 +521,7 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
         question = payload["question"]
         year = payload.get("admission_year")
         history = payload.get("history")
+        last_turn_meta = payload.get("last_turn_meta")
         if not slots.acquire(blocking=False):
             return respond({"error": "busy"}, 429, retry_after=1)
         try:
@@ -528,6 +547,7 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
                     history=history,
                     generation_mode=generation_mode,
                     **({"allow_provider_fallback": True} if unpatched else {}),
+                    **({"last_turn_meta": last_turn_meta} if (unpatched and last_turn_meta is not None) else {}),
                 )
             answer = _reconcile_citation_year(_dedup_citation_titles(answer))
             if unpatched and cache_key is not None:
@@ -562,11 +582,14 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
             payload = json.loads(body_bytes)
         except (ValueError, UnicodeDecodeError, RecursionError):
             return None
-        if not isinstance(payload, dict) or payload.keys() - {"question", "admission_year", "history"}:
+        if not isinstance(payload, dict) or payload.keys() - {"question", "admission_year", "history", "last_turn_meta"}:
             return None
         question = payload.get("question")
         year = payload.get("admission_year")
         history = payload.get("history")
+        last_turn_meta = payload.get("last_turn_meta")
+        if last_turn_meta is not None and not isinstance(last_turn_meta, dict):
+            return None
         try:
             validate_history(history)
         except ValueError:

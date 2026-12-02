@@ -7,6 +7,8 @@ const apiUrl = (path) => apiOrigin + path;
 const main = document.querySelector("main");
 const mobile = window.matchMedia("(max-width: 899px)");
 const STORAGE_KEY = "campusai_uet_session_v1";
+const SESSIONS_STORAGE_KEY = "campusai_uet_sessions_v2";
+const MAX_SAVED_SESSIONS = 20;
 
 const REQUEST_STATES = Object.freeze({
   IDLE: "idle",
@@ -25,8 +27,55 @@ let sessionEpoch = 0;
 let userHistory = [];
 let turnLog = [];
 let savedYear = "";
+let activeSessionId = "";
+let savedSessions = [];
+let lastTurnMeta = null;
 let composing = false;
 let stagingToken = "";
+
+const makeSessionId = () => "chat_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+
+function deriveSessionTitle(turns) {
+  const first = Array.isArray(turns) ? turns.find((item) => item && typeof item.question === "string" && item.question.trim()) : null;
+  if (!first) return "Cuộc trò chuyện mới";
+  const clean = first.question.replace(/\s+/g, " ").trim();
+  return clean.length > 44 ? clean.slice(0, 44).trimEnd() + "…" : clean;
+}
+
+function extractLastTurnMeta(turns) {
+  if (!Array.isArray(turns)) return null;
+  for (let i = turns.length - 1; i >= 0; i -= 1) {
+    const entry = turns[i];
+    if (entry?.kind === "success" && entry.result && entry.result.status === "answered") {
+      const r = entry.result;
+      return {
+        year: r.year ?? null,
+        effective_years: Array.isArray(r.effective_years) ? r.effective_years : null,
+        year_status: r.year_status || null,
+        topic: r.topic || null,
+        citations: Array.isArray(r.citations) ? r.citations : [],
+      };
+    }
+  }
+  return null;
+}
+
+function writeSessionsPayload() {
+  const payload = JSON.stringify({
+    activeSessionId,
+    sessions: savedSessions.slice(0, MAX_SAVED_SESSIONS),
+  });
+  try {
+    localStorage.setItem(SESSIONS_STORAGE_KEY, payload);
+  } catch {
+    try {
+      savedSessions = savedSessions.slice(0, 5);
+      localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify({activeSessionId, sessions: savedSessions}));
+    } catch {
+      // Ignore private-browsing or quota limits gracefully.
+    }
+  }
+}
 
 function apiHeaders(extra = {}) {
   return stagingToken ? {...extra, "X-Staging-Token": stagingToken} : {...extra};
@@ -52,18 +101,63 @@ function updateComposerState() {
 }
 
 function saveSessionState() {
+  const yearSnapshot = year.value || savedYear || "";
+  if (!activeSessionId) activeSessionId = makeSessionId();
+  if (turnLog.length > 0) {
+    const record = {
+      id: activeSessionId,
+      title: deriveSessionTitle(turnLog),
+      updatedAt: Date.now(),
+      year: yearSnapshot,
+      userHistory: userHistory.slice(-8),
+      turns: turnLog,
+      lastTurnMeta,
+    };
+    const idx = savedSessions.findIndex((item) => item && item.id === activeSessionId);
+    if (idx >= 0) savedSessions[idx] = record;
+    else savedSessions.unshift(record);
+    savedSessions = savedSessions
+      .filter((item) => item && typeof item.id === "string" && Array.isArray(item.turns) && item.turns.length > 0)
+      .sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0))
+      .slice(0, MAX_SAVED_SESSIONS);
+  }
+  writeSessionsPayload();
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
-      year: year.value || savedYear || "",
+      year: yearSnapshot,
       userHistory,
       turns: turnLog,
     }));
   } catch {
     // Ignore private-browsing or quota storage limits cleanly.
   }
+  renderSessionList();
 }
 
 function loadSessionState() {
+  try {
+    const raw = localStorage.getItem(SESSIONS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.sessions)) {
+        savedSessions = parsed.sessions
+          .filter((item) => item && typeof item.id === "string" && Array.isArray(item.turns) && item.turns.length > 0)
+          .slice(0, MAX_SAVED_SESSIONS);
+        const requestedId = typeof parsed.activeSessionId === "string" ? parsed.activeSessionId : "";
+        const active = savedSessions.find((item) => item.id === requestedId) || null;
+        if (active) {
+          activeSessionId = active.id;
+          return active;
+        }
+        if (requestedId) {
+          activeSessionId = requestedId;
+          return {id: requestedId, year: "", userHistory: [], turns: [], lastTurnMeta: null};
+        }
+      }
+    }
+  } catch {
+    // Ignore storage parse/access errors cleanly.
+  }
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
@@ -81,6 +175,106 @@ function clearSessionState() {
   } catch {
     // Ignore storage access errors.
   }
+}
+
+function renderSessionList() {
+  const box = byId("session-history");
+  const list = byId("session-list");
+  if (!box || !list) return;
+  const visible = savedSessions.filter((item) => item && Array.isArray(item.turns) && item.turns.length > 0);
+  box.hidden = visible.length === 0;
+  list.replaceChildren();
+  for (const session of visible) {
+    const row = element("div", session.id === activeSessionId ? "session-item active" : "session-item", "");
+    const openBtn = element("button", "session-open", session.title || deriveSessionTitle(session.turns));
+    openBtn.type = "button";
+    openBtn.title = session.title || "Cuộc trò chuyện đã lưu";
+    openBtn.addEventListener("click", () => switchToSession(session.id));
+    const delBtn = element("button", "session-del", "×");
+    delBtn.type = "button";
+    delBtn.setAttribute("aria-label", "Xóa cuộc trò chuyện: " + (session.title || "đã lưu"));
+    delBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      savedSessions = savedSessions.filter((item) => item && item.id !== session.id);
+      if (session.id === activeSessionId) {
+        sessionEpoch += 1;
+        requestSeq += 1;
+        const controller = activeRequest;
+        setRequestState(REQUEST_STATES.IDLE, null);
+        controller?.abort("reset");
+        activeSessionId = makeSessionId();
+        userHistory = [];
+        turnLog = [];
+        lastTurnMeta = null;
+        clearSessionState();
+        conversation.replaceChildren();
+        conversation.hidden = true;
+        welcome.hidden = false;
+      }
+      writeSessionsPayload();
+      renderSessionList();
+      status.textContent = "Đã xóa một cuộc trò chuyện khỏi lịch sử.";
+    });
+    row.append(openBtn, delBtn);
+    list.append(row);
+  }
+}
+
+function renderTurnLog() {
+  conversation.replaceChildren();
+  if (!turnLog.length) {
+    conversation.hidden = true;
+    welcome.hidden = false;
+    return;
+  }
+  welcome.hidden = true;
+  conversation.hidden = false;
+  for (const entry of turnLog) {
+    const userNode = element("p", "user", entry.question);
+    const turn = element("article", "answer", "");
+    conversation.append(userNode, turn);
+    if (entry.kind === "success" && entry.result) {
+      renderSuccessTurn(turn, entry.result);
+    } else if (entry.kind === "error" && entry.error) {
+      const remaining = Number.isFinite(Number(entry.error.retryReadyAt)) && Number(entry.error.retryReadyAt) > Date.now()
+        ? Math.ceil((Number(entry.error.retryReadyAt) - Date.now()) / 1000)
+        : 0;
+      renderErrorTurn(turn, entry, {...entry.error, waitSeconds: remaining});
+    } else {
+      renderErrorTurn(turn, entry, {message: "Yêu cầu trước đó chưa hoàn tất.", waitSeconds: 0, retryReadyAt: 0});
+    }
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function switchToSession(sessionId) {
+  const target = savedSessions.find((item) => item && item.id === sessionId);
+  if (!target) return;
+  if (turnLog.length > 0 && activeSessionId && activeSessionId !== sessionId) {
+    saveSessionState();
+  }
+  sessionEpoch += 1;
+  requestSeq += 1;
+  const controller = activeRequest;
+  setRequestState(REQUEST_STATES.IDLE, null);
+  controller?.abort("switch");
+  activeSessionId = target.id;
+  savedYear = typeof target.year === "string" ? target.year : savedYear;
+  if (savedYear && [...year.options].some((opt) => opt.value === savedYear)) {
+    year.value = savedYear;
+  } else if (!savedYear) {
+    year.value = "";
+  }
+  userHistory = Array.isArray(target.userHistory)
+    ? target.userHistory.filter((item) => item && (item.role === "user" || item.role === "assistant") && typeof item.content === "string" && item.content.trim()).slice(-8)
+    : [];
+  turnLog = Array.isArray(target.turns) ? target.turns.filter((item) => item && typeof item.question === "string") : [];
+  lastTurnMeta = target.lastTurnMeta || extractLastTurnMeta(turnLog);
+  writeSessionsPayload();
+  renderTurnLog();
+  renderSessionList();
+  showMenu(false);
+  status.textContent = "Đã mở lại cuộc trò chuyện đã lưu.";
 }
 
 function promptStagingUnlock(container, notice) {
@@ -257,11 +451,20 @@ function deduplicateCitations(citations) {
 function buildCopyButton(textToCopy, cards) {
   const copy = element("button", "copy", "Sao chép câu trả lời");
   copy.type = "button";
+  let resetTimer = null;
   copy.addEventListener("click", async () => {
     try {
       const sources = [...new Set(cards.flatMap((card) => [...card.querySelectorAll("a")].map((link) => link.href)))];
       await navigator.clipboard.writeText([textToCopy, ...sources].join("\n\n"));
       status.textContent = "Đã sao chép câu trả lời và liên kết nguồn.";
+      copy.textContent = "Đã sao chép ✓";
+      copy.classList.add("copied");
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copy.textContent = "Sao chép câu trả lời";
+        copy.classList.remove("copied");
+        resetTimer = null;
+      }, 2000);
     } catch {
       status.textContent = "Trình duyệt chưa cho phép sao chép. Bạn có thể chọn văn bản để sao chép.";
     }
@@ -334,6 +537,7 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
       turnEntry: entry,
       historySnapshot: entry.historySnapshot,
       yearSnapshot: entry.yearSnapshot,
+      lastTurnMeta: entry.lastTurnMeta,
     });
   });
 }
@@ -359,6 +563,8 @@ function postProcessResponse(rawText) {
     ));
 
   work = work
+    .replace(/([\p{Script=Latin}])[\u0370-\u04FF\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]+(?=[\p{Script=Latin}\s.,;:!?)\]\u0000]|$)/gu, "$1")
+    .replace(/(^|[\s([{\u0000])[\u0370-\u04FF\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]+(?=[\p{Script=Latin}])/gu, "$1")
     .replace(/[ \t]+([.,;:!?])/g, (m, p, offset, full) => (
       offset > 0 && full[offset - 1] === "\n" ? m : p
     ))
@@ -367,7 +573,23 @@ function postProcessResponse(rawText) {
     .replace(/(\bm)\^?2\b/g, "$1²")
     .replace(/(\bm)\^?3\b/g, "$1³")
     .replace(/(\bkm)\^?2\b/gi, "km²")
-    .replace(/([+-]?\d+(?:[.,]\d+)?)\s*(?:°|do|độ)\s*C\b/g, "$1°C")
+    .replace(/([+-]?\d+(?:[.,]\d+)?)\s*(?:°|do|độ)\s*C\b/g, "$1°C");
+
+  const hasVietnamese = /[\u00C0-\u024F\u1E00-\u1EFF]/u.test(work);
+  const isEnglish = !hasVietnamese && /\b(?:the|is|are|what|which|for|with|and|program|tuition|admission|admissions|score|scores|university)\b/i.test(work);
+  if (!isEnglish) {
+    work = work.replace(/(?<![\p{L}\d.])(\d{1,3})\.(\d{1,2})(?![\p{L}\d.])/gu, (m, whole, frac, offset, full) => {
+      const prefix = full.slice(Math.max(0, offset - 16), offset);
+      if (/(?:ngày|hạn|trước|đến|từ|sáng|chiều|đợt|tháng)\s+$/i.test(prefix)
+        && Number(whole) >= 1 && Number(whole) <= 31
+        && frac.length === 2 && Number(frac) >= 1 && Number(frac) <= 12) {
+        return m;
+      }
+      return whole + "," + frac;
+    });
+  }
+
+  work = work
     .replace(/[ \t]{2,}/g, (m, offset, full) => {
       const before = full.slice(Math.max(0, offset - 1), offset);
       return before === "\n" ? m : " ";
@@ -952,34 +1174,28 @@ function renderErrorTurn(turn, entry, errPayload) {
 
 function restorePersistedConversation() {
   const saved = loadSessionState();
+  if (!activeSessionId) activeSessionId = makeSessionId();
+  renderSessionList();
   if (!saved) return;
+  if (typeof saved.id === "string" && saved.id) activeSessionId = saved.id;
   if (typeof saved.year === "string") savedYear = saved.year;
   if (Array.isArray(saved.userHistory)) {
     userHistory = saved.userHistory
       .filter((item) => item && (item.role === "user" || item.role === "assistant") && typeof item.content === "string" && item.content.trim())
       .slice(-8);
   }
-  if (!Array.isArray(saved.turns) || !saved.turns.length) return;
-  turnLog = saved.turns.filter((item) => item && typeof item.question === "string");
-  if (!turnLog.length) return;
-  welcome.hidden = true;
-  conversation.hidden = false;
-  for (const entry of turnLog) {
-    const userNode = element("p", "user", entry.question);
-    const turn = element("article", "answer", "");
-    conversation.append(userNode, turn);
-    if (entry.kind === "success" && entry.result) {
-      renderSuccessTurn(turn, entry.result);
-    } else if (entry.kind === "error" && entry.error) {
-      const remaining = Number.isFinite(Number(entry.error.retryReadyAt)) && Number(entry.error.retryReadyAt) > Date.now()
-        ? Math.ceil((Number(entry.error.retryReadyAt) - Date.now()) / 1000)
-        : 0;
-      renderErrorTurn(turn, entry, {...entry.error, waitSeconds: remaining});
-    } else {
-      renderErrorTurn(turn, entry, {message: "Yêu cầu trước đó chưa hoàn tất.", waitSeconds: 0, retryReadyAt: 0});
-    }
+  if (!Array.isArray(saved.turns) || !saved.turns.length) {
+    renderSessionList();
+    return;
   }
-  chat.scrollTop = chat.scrollHeight;
+  turnLog = saved.turns.filter((item) => item && typeof item.question === "string");
+  if (!turnLog.length) {
+    renderSessionList();
+    return;
+  }
+  lastTurnMeta = saved.lastTurnMeta || extractLastTurnMeta(turnLog);
+  renderTurnLog();
+  renderSessionList();
 }
 
 menu.addEventListener("click", () => showMenu(!sidebar.classList.contains("open")));
@@ -1028,20 +1244,25 @@ document.querySelectorAll("[data-question]").forEach((button) => {
 });
 
 byId("new-chat").addEventListener("click", () => {
+  if (turnLog.length > 0) saveSessionState();
   sessionEpoch += 1;
   requestSeq += 1;
   const controller = activeRequest;
   setRequestState(REQUEST_STATES.IDLE, null);
   controller?.abort("reset");
+  activeSessionId = makeSessionId();
   userHistory = [];
   turnLog = [];
+  lastTurnMeta = null;
   clearSessionState();
+  writeSessionsPayload();
+  renderSessionList();
   conversation.replaceChildren();
   conversation.hidden = true;
   welcome.hidden = false;
   question.value = "";
   resizeQuestion();
-  status.textContent = "Đã xóa cuộc trò chuyện trong tab này.";
+  status.textContent = "Đã mở cuộc trò chuyện mới (lịch sử được lưu ở thanh bên).";
   showMenu(false); question.focus();
 });
 
@@ -1053,7 +1274,7 @@ stop.addEventListener("click", () => {
   controller.abort("stop");
 });
 
-const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: "học bổng", contact: "liên hệ",
+const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: "học bổng (NĐ 179)", contact: "liên hệ",
   programmes: "ngành/chỉ tiêu", methods: "phương thức",
   entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến"};
 
@@ -1129,6 +1350,7 @@ async function loadReadiness(attempt = 0) {
     if (data.index_built_at && !Number.isNaN(built.valueOf())) {
       coverage.append(element("span", "coverage-row", "Chỉ mục tạo ngày " + built.toLocaleDateString("vi-VN") + ". Không đồng bộ nguồn trực tiếp."));
     }
+    coverage.append(element("span", "coverage-row", "Lưu ý: Chưa gồm đề cương chi tiết môn học, KTX Hòa Lạc hoặc học bổng KKHT."));
     if (attempt > 0) status.textContent = "Máy chủ dữ liệu đã sẵn sàng.";
     dismissStartupSplash({focusComposer: true});
   } catch (error) {
@@ -1224,6 +1446,7 @@ async function sendQuestion(text, options = {}) {
   setRequestState(isRetry ? REQUEST_STATES.RETRYING : REQUEST_STATES.LOADING, controller);
   const historySnapshot = Array.isArray(options.historySnapshot) ? [...options.historySnapshot] : [...userHistory];
   const yearSnapshot = options.yearSnapshot !== undefined ? options.yearSnapshot : year.value;
+  const lastMetaSnapshot = options.lastTurnMeta !== undefined ? options.lastTurnMeta : lastTurnMeta;
 
   const timer = setTimeout(() => controller.abort("timeout"), 75000);
   welcome.hidden = true;
@@ -1241,6 +1464,7 @@ async function sendQuestion(text, options = {}) {
     question: text,
     yearSnapshot,
     historySnapshot,
+    lastTurnMeta: lastMetaSnapshot,
     retryCount: 0,
     kind: "pending",
   };
@@ -1262,6 +1486,7 @@ async function sendQuestion(text, options = {}) {
         question: text,
         history: historySnapshot,
         ...(yearSnapshot ? {admission_year: Number(yearSnapshot)} : {}),
+        ...(lastMetaSnapshot ? {last_turn_meta: lastMetaSnapshot} : {}),
       }),
       signal: controller.signal,
     });
@@ -1302,6 +1527,15 @@ async function sendQuestion(text, options = {}) {
       while (userHistory.length > 8 || userHistory.reduce((n, item) => n + item.content.length, 0) > 8000) {
         userHistory.shift();
       }
+    }
+    if (result.status === "answered") {
+      lastTurnMeta = {
+        year: result.year ?? null,
+        effective_years: Array.isArray(result.effective_years) ? result.effective_years : null,
+        year_status: result.year_status || null,
+        topic: result.topic || null,
+        citations: Array.isArray(result.citations) ? result.citations : [],
+      };
     }
     entry.kind = "success";
     entry.result = result;

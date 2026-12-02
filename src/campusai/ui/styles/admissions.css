@@ -724,3 +724,28 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 .math-script {font-size:.76em;line-height:1}
 .math-text {font-family:var(--sans);font-size:.92em;padding:0 2px}
 .retry-limit-note {margin:8px 0 0;font-size:13px;color:#92400E;font-weight:500}
+.copy.copied {background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.session-history {
+  display:flex;flex-direction:column;gap:6px;min-height:0;border-top:1px solid var(--border);padding-top:12px
+}
+.session-history-title {
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:0 6px
+}
+.session-list {
+  display:flex;flex-direction:column;gap:4px;max-height:190px;overflow-y:auto;padding-right:2px
+}
+.session-item {
+  display:flex;align-items:center;gap:4px;border-radius:9px;background:transparent;transition:background-color .15s
+}
+.session-item.active {background:#E2EBF8}
+.session-open {
+  flex:1;min-width:0;text-align:left;padding:8px 9px;font-size:13px;line-height:1.35;color:#334155;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:9px
+}
+.session-item.active .session-open {color:var(--primary);font-weight:600}
+.session-item:hover .session-open {color:var(--primary)}
+.session-del {
+  flex-shrink:0;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;
+  color:var(--muted);font-size:15px;line-height:1;opacity:.7
+}
+.session-del:hover {background:#DCE6F4;color:#B91C1C;opacity:1}

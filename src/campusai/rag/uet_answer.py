@@ -426,6 +426,50 @@ def _format_dialogue_context(history, *, max_turns: int = 6) -> list[dict[str, s
     return out
 
 
+def _sanitize_output_text(text: str) -> str:
+    """Strip anomalous cross-script token glitches (e.g. 'côngχ nghệ') and normalize spaces without altering valid math/emoji."""
+    raw = str(text or "")
+    # Remove isolated Greek/Cyrillic/CJK script glitches adjacent to Latin/Vietnamese word characters.
+    cleaned = re.sub(
+        r"(?<=[A-Za-zÀ-ỹ])[\u0370-\u03FF\u0400-\u04FF\u4E00-\u9FFF]+|[\u0370-\u03FF\u0400-\u04FF\u4E00-\u9FFF]+(?=[A-Za-zÀ-ỹ])",
+        "",
+        raw,
+    )
+    cleaned = re.sub(r"(\[\d+\])[ \t]+([.,;:!?])", r"\1\2", cleaned)
+    return cleaned.strip()
+
+
+def _dedupe_response_blocks(text: str) -> str:
+    """Eliminate exact or near-duplicate fallback/prose blocks within a single response."""
+    cleaned = _sanitize_output_text(text)
+    if not cleaned:
+        return ""
+    blocks = [b.strip() for b in re.split(r"\n{2,}", cleaned) if b.strip()]
+    seen_norm: set[str] = set()
+    kept: list[str] = []
+    for blk in blocks:
+        norm = re.sub(r"\s+", " ", _fold_policy_text(blk)).strip()
+        if norm and norm in seen_norm:
+            continue
+        # Guard against repeating fallback clarification or absent-evidence wording inside any other block.
+        if norm and any(norm == existing or (len(norm) >= 40 and norm in existing) for existing in seen_norm):
+            continue
+        if norm:
+            seen_norm.add(norm)
+        kept.append(blk)
+    return "\n\n".join(kept).strip()
+
+
+def _finalize_uet_result(res: dict) -> dict:
+    """Apply final output sanitization and duplicate-block elimination across all response paths."""
+    if not isinstance(res, dict):
+        return res
+    ans = res.get("answer")
+    if isinstance(ans, str):
+        return {**res, "answer": _dedupe_response_blocks(ans)}
+    return res
+
+
 def _attach_verified_media(result: dict, question: str, history) -> dict:
     """Attach verified VNU-UET photos only when visual/exploratory intent materially helps."""
     if not isinstance(result, dict):
@@ -497,7 +541,7 @@ def _conversational_reply(question: str, *, history=None, llm=None, english: boo
             resp = llm.complete(
                 user_payload,
                 system_prompt=sys_prompt,
-                generationConfig={"temperature": 0.65, "maxOutputTokens": 420},
+                generationConfig={"temperature": 0.35, "maxOutputTokens": 420},
             )
             text = (resp.text or "").strip()
             if text:
@@ -591,7 +635,14 @@ def _campus_explore_reply(
         })
 
     if not citations:
-        if english:
+        folded_loc = _fold_policy_text(" ".join([question] + [t.get("content", "") for t in (history or []) if isinstance(t, dict)]))
+        if re.search(r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru|dormitory|dorm)\b", _fold_policy_text(question)) and "hoa lac" in folded_loc and "my dinh" not in _fold_policy_text(question):
+            msg = (
+                "Verified VNU-UET overview sources currently cover **Mỹ Đình Dormitory**, and do not yet include official details for a dedicated dormitory at **Hòa Lạc** campus."
+                if english else
+                "Kho nguồn UET đã kiểm chứng hiện chỉ có thông tin về **Ký túc xá Mỹ Đình**, chưa có dữ liệu chính thức chi tiết về khu ký túc xá riêng tại cơ sở **Hòa Lạc**."
+            )
+        elif english:
             msg = (
                 "I couldn't find detailed verified UET overview notes for that exact campus detail yet, "
                 "and I don't want to guess. You can browse UET's official portals (`uet.vnu.edu.vn` or `tuyensinh.uet.vnu.edu.vn`) or ask me about UET programmes, admissions methods, cutoffs, or student clubs!"
@@ -640,7 +691,7 @@ def _campus_explore_reply(
             resp = llm.complete(
                 json.dumps(payload, ensure_ascii=False),
                 system_prompt=sys_prompt,
-                generationConfig={"temperature": 0.4, "maxOutputTokens": 520},
+                generationConfig={"temperature": 0.2, "maxOutputTokens": 520},
             )
             candidate = re.sub(r"\s*\[?has_attached_photos\]?", "", (resp.text or "")).strip()
             cited_nums = {int(n) for n in re.findall(r"\[(\d+)\]", candidate)}
@@ -762,7 +813,7 @@ def _merge_planned_response(
         "status": status,
         "year": (admissions_res or {}).get("year"),
         "topic": (admissions_res or {}).get("topic") or (explore_res or {}).get("topic"),
-        "answer": "\n\n".join(parts).strip(),
+        "answer": _dedupe_response_blocks("\n\n".join(parts)),
         "citations": merged_citations,
     }
     if policy_reason:
@@ -797,7 +848,7 @@ def _with_temporal_meta(result: dict, scope: dict) -> dict:
             )
             if str(conf["selected_year"]) not in out["answer"]:
                 out["answer"] = out["answer"].rstrip() + "\n\n" + note
-    return out
+    return _finalize_uet_result(out)
 
 
 def _execute_sub_queries_parallel(
@@ -812,22 +863,22 @@ def _execute_sub_queries_parallel(
     allow_provider_fallback: bool,
     english: bool = False,
 ) -> dict | None:
-    """Run independent admissions sub-queries in bounded parallel and merge coverage cleanly."""
+    """Run independent admissions sub-queries in bounded parallel with isolated state and single consolidated fallback."""
     clean_qs = [q.strip() for q in sub_queries if isinstance(q, str) and q.strip()][:4]
     if len(clean_qs) < 2:
         return None
-    hist_copy = list(history) if isinstance(history, list) else history
     results: list[dict | None] = [None] * len(clean_qs)
     errors: list[Exception | None] = [None] * len(clean_qs)
 
     def _run_one(sq: str) -> dict:
+        # Run each rewritten sub-query with isolated turn state (history=None) so prior turns never bleed in.
         return answer_uet(
             sq,
             bm25,
             dense,
             llm,
             selected_year=selected_year,
-            history=hist_copy,
+            history=None,
             generation_mode=generation_mode,
             allow_provider_fallback=allow_provider_fallback,
             _skip_decompose=True,
@@ -844,7 +895,15 @@ def _execute_sub_queries_parallel(
             except (LLMRateLimitError, LLMProviderError, LLMResponseError, LLMError, FuturesTimeoutError, ValueError) as exc:
                 errors[idx] = exc
 
-    answered_count = sum(1 for r in results if r and r.get("status") == "answered")
+    def _is_substantive_sub_answer(res_item: dict | None) -> bool:
+        return bool(
+            res_item
+            and res_item.get("status") == "answered"
+            and res_item.get("policy_reason") != "vague_clarify"
+            and res_item.get("answer")
+        )
+
+    answered_count = sum(1 for r in results if _is_substantive_sub_answer(r))
     if answered_count == 0 and any(isinstance(e, (LLMRateLimitError, LLMProviderError)) for e in errors):
         first_err = next(e for e in errors if isinstance(e, (LLMRateLimitError, LLMProviderError)))
         raise first_err
@@ -862,7 +921,7 @@ def _execute_sub_queries_parallel(
     yconflict = None
 
     for sq, res, err in zip(clean_qs, results, errors):
-        if res and res.get("status") == "answered" and res.get("answer"):
+        if _is_substantive_sub_answer(res):
             src_cits = list(res.get("citations") or [])
             local_map: dict[int, int] = {}
             for idx, cit in enumerate(src_cits, 1):
@@ -894,7 +953,12 @@ def _execute_sub_queries_parallel(
                     seen_media.add(mu)
                     media.append(m_item)
         else:
-            st = (res or {}).get("status") or ("provider_error" if err else "insufficient_evidence")
+            raw_st = (res or {}).get("status")
+            st = (
+                "insufficient_evidence"
+                if raw_st == "answered" and (res or {}).get("policy_reason") == "vague_clarify"
+                else (raw_st or ("provider_error" if err else "insufficient_evidence"))
+            )
             coverage.append({"query": sq, "status": st, "covered": False})
             if answered_count > 0:
                 if english:
@@ -909,14 +973,30 @@ def _execute_sub_queries_parallel(
     if answered_count == 0:
         first_res = next((r for r in results if r is not None), None)
         if first_res is not None:
-            return {**first_res, "sub_query_coverage": coverage}
+            # Emit one consolidated insufficient-evidence statement rather than duplicating fallback messages per sub-query.
+            if len(clean_qs) >= 2 and all(not _is_substantive_sub_answer(r) for r in results):
+                topics_str = "; ".join(clean_qs)
+                consolidated = (
+                    f"Verified VNU-UET sources currently lack specific details for: {topics_str}. Please check official UET announcements for exact policies."
+                    if english else
+                    f"Kho nguồn UET đã kiểm chứng hiện chưa có dữ liệu chi tiết cho các nội dung: {topics_str}. Bạn có thể kiểm tra trực tiếp tại cổng tuyển sinh chính thức của VNU-UET."
+                )
+                return {
+                    "status": "insufficient_evidence",
+                    "year": first_res.get("year"),
+                    "topic": first_res.get("topic"),
+                    "answer": consolidated,
+                    "citations": [],
+                    "sub_query_coverage": coverage,
+                }
+            return _finalize_uet_result({**first_res, "sub_query_coverage": coverage})
         return None
 
     out = {
         "status": "answered",
         "year": first_year,
         "topic": None,
-        "answer": "\n\n".join(answer_blocks).strip(),
+        "answer": _dedupe_response_blocks("\n\n".join(answer_blocks)),
         "citations": merged_citations,
         "sub_query_coverage": coverage,
     }
@@ -933,9 +1013,55 @@ def _execute_sub_queries_parallel(
     return out
 
 
+def _inherit_style_adjust_grounding(reply_txt: str, last_turn_meta: dict | None, history) -> dict:
+    """Preserve year/status/source citations from the prior turn when condensing/adjusting length."""
+    out = {
+        "status": "answered",
+        "year": None,
+        "topic": None,
+        "answer": _dedupe_response_blocks(reply_txt),
+        "citations": [],
+        "policy_reason": "style_adjust",
+        "conversational_llm": True,
+    }
+    if not isinstance(last_turn_meta, dict):
+        return out
+    src_cits = [c for c in (last_turn_meta.get("citations") or []) if isinstance(c, dict)]
+    if src_cits:
+        cited_nums = [int(n) for n in re.findall(r"\[(\d+)\]", out["answer"]) if 1 <= int(n) <= len(src_cits)]
+        if cited_nums:
+            seen_i: list[int] = []
+            remap: dict[int, int] = {}
+            for old_n in cited_nums:
+                if old_n not in remap:
+                    seen_i.append(old_n)
+                    remap[old_n] = len(seen_i)
+            out["citations"] = [src_cits[i - 1] for i in seen_i]
+            out["answer"] = re.sub(
+                r"\[(\d+)\]",
+                lambda m: f"[{remap[int(m.group(1))]}]" if int(m.group(1)) in remap else "",
+                out["answer"],
+            )
+        else:
+            out["citations"] = src_cits[:5]
+            if out["answer"]:
+                markers = "".join(f"[{idx}]" for idx in range(1, min(len(out["citations"]), 2) + 1))
+                out["answer"] = re.sub(r"([.!?]?)\s*$", f" {markers}\\1", out["answer"].rstrip(), count=1)
+    if last_turn_meta.get("year") is not None:
+        out["year"] = last_turn_meta["year"]
+    if isinstance(last_turn_meta.get("effective_years"), list) and last_turn_meta["effective_years"]:
+        out["effective_years"] = list(last_turn_meta["effective_years"])
+    if last_turn_meta.get("year_status"):
+        out["year_status"] = last_turn_meta["year_status"]
+    if last_turn_meta.get("topic"):
+        out["topic"] = last_turn_meta["topic"]
+    out["answer"] = _dedupe_response_blocks(out["answer"])
+    return out
+
+
 def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                generation_mode="legacy_claims", allow_provider_fallback=False,
-               _skip_decompose=False, _skip_nlu=False):
+               _skip_decompose=False, _skip_nlu=False, last_turn_meta=None):
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
         raise ValueError("Invalid UET generation mode")
     english = _is_english_query(question)
@@ -974,11 +1100,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         if plan is not None:
             mode = plan["intent_mode"]
             lang_en = plan["language"] == "en"
+            if mode == "style_adjust" and plan["conversational_reply"]:
+                return _inherit_style_adjust_grounding(plan["conversational_reply"], last_turn_meta, history)
             if mode in {"banter", "general_knowledge", "task_refusal", "style_adjust"}:
                 reply_txt = plan["conversational_reply"]
                 if not reply_txt:
-                    return _conversational_reply(question, history=history, llm=llm, english=lang_en)
-                return {
+                    return _finalize_uet_result(_conversational_reply(question, history=history, llm=llm, english=lang_en))
+                return _finalize_uet_result({
                     "status": "answered",
                     "year": None,
                     "topic": None,
@@ -986,24 +1114,24 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     "citations": [],
                     "policy_reason": mode,
                     "conversational_llm": True,
-                }
+                })
             if mode == "outside_factual" and plan["conversational_reply"]:
-                return {
+                return _finalize_uet_result({
                     "status": "insufficient_evidence",
                     "year": None,
                     "topic": None,
                     "answer": plan["conversational_reply"],
                     "citations": [],
                     "policy_reason": "outside_scope",
-                }
+                })
             if mode == "clarify" and plan["conversational_reply"]:
-                return {
+                return _finalize_uet_result({
                     "status": "clarification",
                     "year": None,
                     "topic": None,
                     "answer": plan["conversational_reply"],
                     "citations": [],
-                }
+                })
             sub_qs = plan.get("admissions_sub_queries") or []
             adm_q = plan["admissions_query"]
             exp_q = plan["explore_query"]
@@ -1014,6 +1142,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 if len(plan["resolved_years"]) == 1 and selected_year is None
                 else selected_year
             )
+            # Isolate standalone/rewritten turns from old history so prior topics never bleed into new retrieval or answers.
+            is_narrow_followup = bool(plan.get("is_followup"))
             if len(sub_qs) >= 2:
                 adm_res = _execute_sub_queries_parallel(
                     sub_qs,
@@ -1021,16 +1151,17 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     dense=dense,
                     llm=llm,
                     selected_year=selected_year,
-                    history=history,
+                    history=None,
                     generation_mode=generation_mode,
                     allow_provider_fallback=allow_provider_fallback,
                     english=lang_en,
                 )
             elif adm_q:
+                adm_hist = history if (is_narrow_followup and len(adm_q.split()) <= 6) else None
                 adm_res = answer_uet(
                     adm_q, bm25, dense, llm,
                     selected_year=eff_year,
-                    history=history,
+                    history=adm_hist,
                     generation_mode=generation_mode,
                     allow_provider_fallback=allow_provider_fallback,
                     _skip_decompose=True,
@@ -1046,16 +1177,17 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     adm_res = answer_uet(
                         question, bm25, dense, llm,
                         selected_year=eff_year,
-                        history=history,
+                        history=adm_hist,
                         generation_mode=generation_mode,
                         allow_provider_fallback=allow_provider_fallback,
                         _skip_decompose=True,
                         _skip_nlu=True,
                     )
             if exp_q:
+                exp_hist = history if (is_narrow_followup and len(exp_q.split()) <= 6) else None
                 exp_res = _campus_explore_reply(
                     exp_q,
-                    history=history,
+                    history=exp_hist,
                     llm=llm,
                     english=lang_en,
                     requested_categories=plan["visual_categories"],
@@ -1063,14 +1195,14 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     has_bridge=bool(plan["conversational_reply"]),
                 )
             if adm_res is not None or exp_res is not None:
-                return _merge_planned_response(
+                return _finalize_uet_result(_merge_planned_response(
                     bridge=plan["conversational_reply"],
                     admissions_res=adm_res,
                     explore_res=exp_res,
                     visual_categories=plan["visual_categories"],
-                    question=exp_q or question,
-                    history=history,
-                )
+                    question=exp_q or adm_q or question,
+                    history=(history if is_narrow_followup else None),
+                ))
     if not _skip_decompose:
         clauses = _split_mixed_clauses(question)
         if len(clauses) >= 2:
@@ -1318,6 +1450,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         prompt = (
             f"You are CampusAI, a smart, approachable VNU-UET undergraduate admissions assistant. {language_instruction} "
             "Focus strictly on the user's current question: do NOT repeat answers, scores, or definitions from conversation_context unless the user explicitly asks to recap or compare against them. "
+            "Strictly forbid inventing ungrounded subjective praise, hype, or opinions (such as 'rất hot', 'đáng cân nhắc', 'tuyệt vời', 'xuất sắc') not literally present in evidence. "
             "Write clear, human-sounding prose like a thoughtful advisor (never robotic 'Theo tài liệu...' boilerplate). "
             "Lead with the direct answer, use concise **bold** highlights for critical scores/fees/dates/conditions, "
             "use clean bullet points or a compact Markdown table when comparing multiple programmes or rules, and do NOT force a trailing follow-up question or overuse headings/emoji. "

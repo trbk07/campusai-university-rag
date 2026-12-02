@@ -673,3 +673,288 @@ def test_intent_first_routing_neutral_ui_last_year_score_band_and_focused_rector
         assert res_mode["answer"] == reply_txt
         assert res_mode["policy_reason"] == mode_name
         assert res_mode["citations"] == []
+
+
+def test_issue3_entity_and_intent_precision(active_bm25):
+    bm25, manifest = active_bm25
+    from campusai.uet_web import _unsupported_exam_response
+
+    # Vietnamese diacritic words ("cãi", "cái", "bài") must NEVER collide with CAI exam code
+    for vi_phrase in (
+        "đừng cãi nhau nữa, trường có nhận học bạ không?",
+        "cái này có tính điểm cộng không, có nhận chứng chỉ không?",
+        "bài thi đánh giá năng lực HSA tính thế nào, trường có nhận không?",
+    ):
+        assert _unsupported_exam_response(vi_phrase, bm25.items, 2026) is None, vi_phrase
+
+    # Genuine uppercase / explicit exam codes still behave accurately
+    assert _unsupported_exam_response("trường có nhận chứng chỉ CAI không?", bm25.items, 2026) is not None
+    assert _unsupported_exam_response("trường có nhận chứng chỉ SAT không?", bm25.items, 2026) is None
+
+    # Words like "chính thức" modifying data announcements must NOT trigger bot affiliation
+    for data_q in (
+        "số liệu chính thức của UET năm 2026",
+        "điểm chuẩn chính thức năm 2025 là bao nhiêu",
+        "công bố chính thức về học phí trường",
+    ):
+        sem = classify_semantic_intent(data_q)
+        assert sem.get("intent") != "affiliation", f"{data_q!r} misrouted to affiliation"
+
+    bot_sem = classify_semantic_intent("chatbot này có phải kênh chính thức của trường không")
+    assert bot_sem.get("intent") == "affiliation"
+
+    # End-to-end WSGI sanity check: "số liệu chính thức..." never returns canned affiliation refusal
+    class GuardLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            return {
+                "intent_mode": "admissions_lookup",
+                "tone": "neutral",
+                "language": "vi",
+                "is_followup": False,
+                "conversational_reply": "",
+                "admissions_query": "điểm chuẩn chính thức UET",
+                "admissions_sub_queries": [],
+                "explore_query": "",
+                "visual_categories": [],
+                "resolved_programmes": ["CN1"],
+                "resolved_years": [2025],
+                "temporal_mode": "explicit_year",
+            }
+        def complete(self, prompt, **kw):
+            from campusai.llm.client import LLMResponse
+            return LLMResponse("Điểm chuẩn chính thức ngành CN1 năm 2025 là 28,19 [1].", {}, 10.0)
+
+    app = make_uet_wsgi_app(bm25, None, GuardLLM(), manifest=manifest)
+    res = _post_query(app, "số liệu chính thức điểm chuẩn CN1 2025", year=2025)
+    assert res["status"] == "answered"
+    assert res.get("policy_reason") != "affiliation"
+    assert "dự án sinh viên độc lập" not in res["answer"].lower()
+
+
+def test_issue2_dedupe_and_single_fallback(active_bm25):
+    bm25, _ = active_bm25
+    from campusai.rag.uet_answer import _dedupe_response_blocks
+
+    repeated = (
+        "Mình sẵn sàng hỗ trợ nhưng chưa rõ bạn đang cần thông tin gì.\n\n"
+        "Mình sẵn sàng hỗ trợ nhưng chưa rõ bạn đang cần thông tin gì."
+    )
+    deduped = _dedupe_response_blocks(repeated)
+    assert deduped.count("Mình sẵn sàng hỗ trợ nhưng chưa rõ") == 1
+
+    class DualFailSubQueryLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            props = (schema or {}).get("properties", {}) if isinstance(schema, dict) else {}
+            if "answer_vi" in props:
+                return {
+                    "status": "insufficient_evidence",
+                    "answer_vi": "",
+                    "cited_evidence_ids": [],
+                    "missing_scope_note": "Kho nguồn UET hiện chưa có dữ liệu xác minh về nội dung này.",
+                }
+            return {
+                "intent_mode": "admissions_lookup",
+                "tone": "neutral",
+                "language": "vi",
+                "is_followup": False,
+                "conversational_reply": "",
+                "admissions_query": "",
+                "admissions_sub_queries": [
+                    "học bổng khuyến khích học tập KKHT năm 2026 thế nào?",
+                    "miễn giảm học phí và vay vốn sinh viên năm 2026 thế nào?",
+                ],
+                "explore_query": "",
+                "visual_categories": [],
+                "resolved_programmes": [],
+                "resolved_years": [2026],
+                "temporal_mode": "explicit_year",
+            }
+        def complete(self, prompt, **kw):
+            from campusai.llm.client import LLMResponse
+            return LLMResponse("Kho nguồn UET hiện chưa có dữ liệu xác minh về nội dung này.", {}, 8.0)
+
+    # Question long/complex enough to route cleanly through NLU sub_qs execution
+    res = answer_uet(
+        "cho mình hỏi chi tiết hai vấn đề là học bổng khuyến khích học tập KKHT với thủ tục vay vốn sinh viên ở UET năm 2026 nhé",
+        bm25,
+        None,
+        DualFailSubQueryLLM(),
+        selected_year=2026,
+        generation_mode="natural_grounded",
+    )
+    paragraphs = [p.strip() for p in res["answer"].split("\n\n") if p.strip()]
+    assert len(paragraphs) == len(set(paragraphs))
+    assert res["answer"].count("chưa đủ nguồn") <= 1
+    assert res["answer"].count("chưa có dữ liệu") <= 1
+
+    # Also test _execute_sub_queries_parallel directly when all sub-queries fail with identical fallback
+    from campusai.rag.uet_answer import _execute_sub_queries_parallel
+    res_sub = _execute_sub_queries_parallel(
+        ["học bổng KKHT chi tiết từng kỳ thế nào", "chính sách vay vốn sinh viên tại UET năm 2026"],
+        bm25=bm25,
+        dense=None,
+        llm=DualFailSubQueryLLM(),
+        selected_year=2026,
+        history=None,
+        generation_mode="natural_grounded",
+        allow_provider_fallback=True,
+    )
+    assert res_sub["status"] == "insufficient_evidence"
+    sub_paras = [p.strip() for p in res_sub["answer"].split("\n\n") if p.strip()]
+    assert len(sub_paras) == len(set(sub_paras))
+    assert "Mình sẵn sàng hỗ trợ nhưng chưa rõ" not in res_sub["answer"]
+    assert res_sub["answer"].count("chưa có dữ liệu chi tiết") <= 1
+
+
+def test_issue1_context_isolation_multi_turn(active_bm25):
+    bm25, _ = active_bm25
+    history_t1 = [
+        {"role": "user", "content": "học phí với học bổng NĐ 179 UET thế nào"},
+        {"role": "assistant", "content": "Học phí 40.000.000 VNĐ/năm và chính sách học bổng NĐ 179..."},
+    ]
+
+    class StandaloneShiftLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            return {
+                "intent_mode": "campus_explore",
+                "tone": "neutral",
+                "language": "vi",
+                "is_followup": False,
+                "conversational_reply": "",
+                "admissions_query": "",
+                "admissions_sub_queries": [],
+                "explore_query": "đời sống sinh viên và câu lạc bộ UET",
+                "visual_categories": ["clubs"],
+                "resolved_programmes": [],
+                "resolved_years": [],
+                "temporal_mode": "unspecified",
+            }
+        def complete(self, prompt, **kw):
+            from campusai.llm.client import LLMResponse
+            return LLMResponse("UET có nhiều câu lạc bộ học thuật và hoạt động sinh viên sôi nổi [1].", {}, 10.0)
+
+    res = answer_uet(
+        "UET có những câu lạc bộ sinh viên nào nổi bật?",
+        bm25,
+        None,
+        StandaloneShiftLLM(),
+        selected_year=2026,
+        history=history_t1,
+    )
+    assert res["status"] == "answered"
+    assert "40.000.000" not in res["answer"]
+    assert "179" not in res["answer"]
+    for c in res.get("citations", []):
+        assert "học phí" not in (c.get("title") or "").lower()
+
+
+def test_issue4_style_adjust_grounding_and_citations(active_bm25):
+    bm25, manifest = active_bm25
+
+    class CondenseLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            return {
+                "intent_mode": "style_adjust",
+                "tone": "neutral",
+                "language": "vi",
+                "is_followup": True,
+                "conversational_reply": "Tóm tắt: Ngành CN1 năm 2025 lấy 28,19 điểm [1]. Ngành CN8 lấy 27,86 điểm [1].",
+                "admissions_query": "",
+                "admissions_sub_queries": [],
+                "explore_query": "",
+                "visual_categories": [],
+                "resolved_programmes": ["CN1", "CN8"],
+                "resolved_years": [2025],
+                "temporal_mode": "explicit_year",
+            }
+        def complete(self, prompt, **kw):
+            raise AssertionError("style_adjust should stay single-call without extra complete()")
+
+    app = make_uet_wsgi_app(bm25, None, CondenseLLM(), manifest=manifest)
+    prior_meta = {
+        "year": 2025,
+        "effective_years": [2025],
+        "year_status": "official",
+        "topic": "cutoff",
+        "citations": [{"title": "Điểm chuẩn trúng tuyển ĐH năm 2025", "url": "https://tuyensinh.uet.vnu.edu.vn/diem-chuan-2025"}],
+    }
+    payload = json.dumps({
+        "question": "tóm tắt 2 dòng giúp mình",
+        "admission_year": 2026,
+        "history": [
+            {"role": "user", "content": "điểm chuẩn CN1 và CN8 năm 2025"},
+            {"role": "assistant", "content": "Năm 2025, CN1 lấy 28.19 và CN8 lấy 27.86 [1]."},
+        ],
+        "last_turn_meta": prior_meta,
+    }, ensure_ascii=False).encode("utf-8")
+    env: dict = {}
+    setup_testing_defaults(env)
+    env.update({
+        "REQUEST_METHOD": "POST",
+        "PATH_INFO": "/api/query",
+        "CONTENT_TYPE": "application/json",
+        "CONTENT_LENGTH": str(len(payload)),
+        "HTTP_HOST": "127.0.0.1:8000",
+        "wsgi.input": BytesIO(payload),
+    })
+    res = json.loads(b"".join(app(env, lambda *a: None)).decode("utf-8"))
+    assert res["status"] == "answered"
+    assert res["policy_reason"] == "style_adjust"
+    assert "[1]" in res["answer"]
+    assert res["year"] == 2025
+    assert res["year_status"] == "official"
+    assert len(res["citations"]) == 1
+    assert "diem-chuan-2025" in res["citations"][0]["url"]
+
+
+def test_issue5_media_location_and_qualitative_precision(active_bm25):
+    bm25, _ = active_bm25
+    # 1. KTX Hòa Lạc must never silently substitute Ký túc xá Mỹ Đình photos or articles
+    assert search_campus_overview("KTX Hòa Lạc có không", history=None) == []
+    assert retrieve_uet_media("Ký túc xá Hòa Lạc có chưa?", requested_categories=["dormitory"]) == []
+    mydinh_docs = search_campus_overview("Ký túc xá Mỹ Đình thế nào", history=None)
+    assert len(mydinh_docs) >= 1 and any("Mỹ Đình" in (d.get("title") or "") for d in mydinh_docs)
+
+    # 2. Mismatched faculty photo (e.g., CN20) must not leak when discussing an unrelated topic/major
+    cn1_media = retrieve_uet_media("Ảnh Khoa CNTT CN1", requested_categories=["faculty_fit", "campus"])
+    for m in cn1_media:
+        assert "CN20" not in (m.get("caption") or "") and "Dữ liệu" not in (m.get("caption") or "")
+
+    # 3. Qualitative curriculum query skips giant 20-row broad_programmes dump
+    ev = collect_uet_evidence("ngành nào ở UET ít Toán và Lý nhất", bm25, None, selected_year=2026)
+    assert len(ev.get("evidence", [])) < 12
+
+
+def test_issue6_postprocessing_and_ui_persistence():
+    import subprocess
+    from campusai.rag.uet_answer import _sanitize_output_text
+
+    # Backend text sanitizer drops isolated cross-script artifacts while preserving units/operators
+    assert _sanitize_output_text("Trường Đại học Côngχ nghệ") == "Trường Đại học Công nghệ"
+    assert _sanitize_output_text("Diện tích 20 m², ≥ 25 điểm, 37°C.") == "Diện tích 20 m², ≥ 25 điểm, 37°C."
+
+    html = (UI_DIR / "pages" / "admissions.html").read_text(encoding="utf-8")
+    css = (UI_DIR / "styles" / "admissions.css").read_text(encoding="utf-8")
+    js = (UI_DIR / "scripts" / "admissions.js").read_text(encoding="utf-8")
+
+    assert 'id="session-history"' in html and 'id="session-list"' in html
+    assert ".copy.copied" in css and ".session-history" in css
+    assert "SESSIONS_STORAGE_KEY" in js and "Đã sao chép ✓" in js
+    assert "học bổng (NĐ 179)" in js and "last_turn_meta" in js
+
+    # Execute actual JS postProcessResponse function in Node.js vm cleanly
+    m = re.search(r"function postProcessResponse\(rawText\)\s*\{[\s\S]*?\n\}", js)
+    assert m, "postProcessResponse definition not found in admissions.js"
+    node_script = (
+        m.group(0)
+        + "\nconst cases = ["
+        + "postProcessResponse('Ngành CN1 lấy 27.86 và CN2 lấy 26,8 điểm [1] . Côngχ nghệ.'),"
+        + "postProcessResponse('Liên hệ 024.3754.7461 trước ngày 15.08 hoặc 15.08.2026.'),"
+        + "postProcessResponse('The cutoff score is 27.5 for Computer Science.'),"
+        + "]; console.log(JSON.stringify(cases));"
+    )
+    proc = subprocess.run(["node", "-e", node_script], capture_output=True, text=True, check=True, encoding="utf-8")
+    out = json.loads(proc.stdout.strip())
+    assert out[0] == "Ngành CN1 lấy 27,86 và CN2 lấy 26,8 điểm [1]. Công nghệ."
+    assert out[1] == "Liên hệ 024.3754.7461 trước ngày 15.08 hoặc 15.08.2026."
+    assert out[2] == "The cutoff score is 27.5 for Computer Science."

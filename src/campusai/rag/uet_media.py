@@ -211,6 +211,23 @@ def _expand_visual_categories(cats: set[str]) -> set[str]:
     return expanded
 
 
+def _entity_supported_by_turn(entry: dict, folded_q: str, folded_ans: str) -> bool:
+    """Prevent attaching major/campus photos unrelated to the entities actually discussed this turn."""
+    cat = str(entry.get("category") or "")
+    combined = f"{folded_q} {folded_ans}".strip()
+    if cat == "dormitory" and "hoa lac" in combined and "my dinh" not in combined:
+        return False
+    if cat.startswith("faculty_"):
+        title_f = _fold(entry.get("title", ""))
+        kws = [_fold(k) for k in entry.get("keywords", []) if len(_fold(k)) >= 3 and _fold(k) not in _GENERIC_TOKENS]
+        # Require explicit match in question or current answer text for specific major/faculty images.
+        has_kw_match = any(kw in combined for kw in kws)
+        codes = re.findall(r"\bcn\d+\b", title_f)
+        has_code_match = any(c in combined for c in codes)
+        return has_kw_match or has_code_match
+    return True
+
+
 def retrieve_uet_media(
     question: str,
     *,
@@ -219,13 +236,15 @@ def retrieve_uet_media(
     requested_categories: list[str] | tuple[str, ...] | None = None,
     limit: int = 5,
 ) -> list[dict]:
-    """Retrieve verified, deduplicated UET images matched semantically to query + history."""
+    """Retrieve verified, deduplicated UET images matched semantically to query without cross-turn bleed."""
     catalog = load_media_catalog()
     if not catalog or limit <= 0:
         return []
     folded_q = _fold(question)
-    # Use recent user context when current turn is an image follow-up ("cho xem ảnh đi")
-    use_context = len(folded_q.split()) <= 10 or bool(_EXPLICIT_VISUAL_RE.search(folded_q))
+    folded_ans = _fold(answer_text[:500])
+    own_cats = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_q)}
+    # Only carry prior user context for pure short visual follow-ups ("cho xem ảnh đi") with zero new entities.
+    use_context = bool(history) and bool(_EXPLICIT_VISUAL_RE.search(folded_q)) and len(folded_q.split()) <= 8 and not own_cats
     effective_text = _combined_context_text(question, history) if use_context else question
     folded_eff = _fold(f"{effective_text} {answer_text[:280]}")
     q_tokens = {tok for tok in folded_eff.split() if len(tok) >= 2}
@@ -238,6 +257,8 @@ def retrieve_uet_media(
     scored: list[tuple[float, dict]] = []
     for item in catalog:
         if boosted and item.get("category") not in boosted:
+            continue
+        if not _entity_supported_by_turn(item, folded_q, folded_ans):
             continue
         score = _score_entry(item, folded_eff, q_tokens, boosted)
         if explicit_cats and item.get("category") in boosted:
@@ -297,7 +318,20 @@ def search_campus_overview(
     items = load_campus_overview()
     if not items or limit <= 0:
         return []
-    eff = _combined_context_text(question, history)
+    folded_q = _fold(question)
+    own_cats = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_q)}
+    ctx_eff = _combined_context_text(question, history)
+    folded_ctx = _fold(ctx_eff)
+    # Detect Hòa Lạc vs Mỹ Đình location constraint so asking KTX during a Hòa Lạc discussion never silently returns KTX Mỹ Đình.
+    ktx_in_hoalac = (
+        re.search(r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru|dormitory|dorm)\b", folded_q)
+        and "hoa lac" in folded_ctx
+        and "my dinh" not in folded_q
+    )
+    if ktx_in_hoalac:
+        return []
+    use_ctx = bool(history) and (not own_cats or len(folded_q.split()) <= 5)
+    eff = ctx_eff if use_ctx else question
     folded_eff = _fold(eff)
     q_tokens = {tok for tok in folded_eff.split() if len(tok) >= 2}
     detected_cats = {cat for cat, pat in _CATEGORY_CUES if pat.search(folded_eff)}

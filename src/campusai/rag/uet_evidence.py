@@ -631,6 +631,11 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
         and not subject
         and not re.search(r"\bCN\d+\b", query, re.I)
         and not _METHOD.search(query)
+        and not re.search(
+            r"\b(?:it\s+(?:toan|ly|vat\s+ly|code|lap\s+trinh)|nang\s+ve|kho\s+khong|"
+            r"mon\s+hoc|khung\s+chuong\s+trinh|chuong\s+trinh\s+chi\s+tiet|ti\s+le\s+viec\s+lam)\b",
+            _fold(query),
+        )
     )
     broad_tuition = (topic == "tuition" and not subject and not re.search(r"\bCN\d+\b", query, re.I))
     missing_years = []

@@ -69,6 +69,9 @@ _NLU_SCHEMA = {
             "type": "string",
             "enum": ["single_year", "multi_year", "year_range", "latest_available", "unspecified"],
         },
+        "is_followup": {
+            "type": "boolean",
+        },
     },
     "required": [
         "intent_mode",
@@ -189,8 +192,8 @@ def understand_turn_with_llm(
         "- 'banter': casual greetings, thanks, jokes, teasing, emotional stress -> respond warmly and naturally in 1-2 sentences; if the user makes absurd/non-admissions remarks or keeps drifting off-topic, react playfully once in 1 line and steer right back toward helping with VNU-UET admissions.\n"
         "- 'task_refusal': unreasonable, impossible, or out-of-scope action tasks (writing/generating code, solving full homework, generating/editing images, personal/unrelated chores, nonsensical commands). Politely decline in 1 crisp sentence without getting drawn into debate, and immediately pivot back to what CampusAI actually excels at: VNU-UET undergraduate admissions (cutoffs, majors, scholarships, tuition, admissions methods).\n"
         "- 'outside_factual': external factual requests outside CampusAI's verified UET scope (HUST/FTU/NEU cutoffs, master/PhD/part-time admissions, exact KTX monthly rent, live weather/stock/news). State the VNU-UET undergraduate boundary clearly in 1-2 sentences and invite relevant UET admissions questions. If ANY part is a valid VNU-UET undergraduate question, NEVER choose 'outside_factual' — use 'mixed' instead.\n"
-        "- 'style_adjust': user asks to adjust length, format, or clarity of the IMMEDIATELY preceding assistant answer (e.g. 'too long, make it shorter', 'dài quá, nói ngắn thôi', 'tóm tắt 3 ý'). Rewrite/condense the previous assistant answer cleanly in 'conversational_reply' keeping factual accuracy without unnecessary re-retrieval.\n"
-        "- 'admissions': user seeks VNU-UET undergraduate admissions information, OR indirectly expresses a UET study/affordability/score goal (e.g. 'nhà không có nhiều tiền muốn học UET' -> split into tuition overview + UET financial aid/scholarships in 'admissions_sub_queries'; '28 điểm có cửa vào uet ko' -> MUST keep the user's score e.g. 'Với mức 28 điểm có thể xét các ngành nào ở UET năm 2026?' in 'admissions_query' — NEVER drop the score!; 'thế còn năm ngoái' -> resolve subject & topic from recent_dialogue with prior_year - 1). Write crisp self-contained 'admissions_query' (or 2-4 'admissions_sub_queries' when distinct needs exist). Leave 'conversational_reply' empty for dry lookups or brief warm bridge for emotional phrasing (NO invented numbers/URLs/[1] markers!).\n"
+        "- 'style_adjust': user asks to adjust length, format, or clarity of the IMMEDIATELY preceding assistant answer (e.g. 'too long, make it shorter', 'dài quá, nói ngắn thôi', 'tóm tắt 3 ý'). Rewrite/condense ONLY facts already verified in that immediately preceding assistant reply inside 'conversational_reply', keeping exact numbers, programme codes, year, and any [1]/[2] citation markers verbatim. STRICTLY FORBID adding subjective praise adjectives (like 'rất hot', 'đáng cân nhắc', 'tuyệt vời') or facts not in that reply.\n"
+        "- 'admissions': user seeks VNU-UET undergraduate admissions information, OR indirectly expresses a UET study/affordability/score goal (e.g. 'nhà không có nhiều tiền muốn học UET' -> split into tuition overview + UET financial aid/scholarships in 'admissions_sub_queries'; '28 điểm có cửa vào uet ko' -> MUST keep the user's score e.g. 'Với mức 28 điểm có thể xét các ngành nào ở UET năm 2026?' in 'admissions_query' — NEVER drop the score!; 'thế còn năm ngoái' -> resolve subject & topic from recent_dialogue with prior_year - 1). Write crisp self-contained 'admissions_query' (or 2-4 'admissions_sub_queries' when distinct needs exist). CRITICAL ISOLATION: if current_message shifts to a NEW topic or is already standalone, set is_followup=false and NEVER copy old-turn topics (like old tuition/scholarships) into admissions_query! Leave 'conversational_reply' empty for dry lookups or brief warm bridge for emotional phrasing (NO invented numbers/URLs/[1] markers!).\n"
         "- 'temporal_mode': set 'year_range' for explicit ranges, 'multi_year' for multi-year trends, 'latest_available' for latest/current, 'single_year' for one year, or 'unspecified'.\n"
         "- 'explore': user asks about VNU-UET leadership (Rector/Hieu truong, Vice-Rectors), lecturers/staff, faculties, major learning vibe, clubs, research labs, campuses (Xuan Thuy/Hoa Lac), events, Job Fair, or dorm overview. Set 'explore_query' specifically focused on ONLY what was asked (e.g. if only Rector/Hieu truong is asked, keep 'explore_query' focused on Rector ONLY). Set 'visual_categories' when photos genuinely add value (keep [] if user only asks a quick factual name like Rector).\n"
         "- 'mixed': user combines multiple intents (e.g. banter/emotion/out-of-scope + valid UET admissions/explore). Populate 'conversational_reply' + 'admissions_query'/'admissions_sub_queries' + 'explore_query' accordingly.\n"
@@ -212,7 +215,7 @@ def understand_turn_with_llm(
         plan = llm.generate_json(
             system_prompt + "\n" + json.dumps(payload, ensure_ascii=False),
             schema=_NLU_SCHEMA,
-            generationConfig={"temperature": 0.35, "maxOutputTokens": 680},
+            generationConfig={"temperature": 0.15, "maxOutputTokens": 680},
         )
     except TypeError:
         # Support test stubs whose generate_json signature accepts only (prompt, *, schema)
@@ -279,7 +282,9 @@ def understand_turn_with_llm(
         int(y) for y in (raw_years if isinstance(raw_years, list) else []) if isinstance(y, int) and 2000 <= y <= 2099
     ]
     plan["admissions_sub_queries"] = sub_queries
-    plan["conversational_reply"] = _sanitize_bridge_text(plan.get("conversational_reply", ""))
+    plan["is_followup"] = bool(plan.get("is_followup"))
+    raw_conv = str(plan.get("conversational_reply") or "").strip()
+    plan["conversational_reply"] = raw_conv if mode == "style_adjust" else _sanitize_bridge_text(raw_conv)
     plan["admissions_query"] = str(plan.get("admissions_query") or "").strip()
     plan["explore_query"] = str(plan.get("explore_query") or "").strip()
     return plan
