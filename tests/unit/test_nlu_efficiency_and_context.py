@@ -147,3 +147,30 @@ def test_long_followup_preserves_history_for_context_resolution():
     )
     assert res["status"] == "answered"
     assert "40" in res["answer"]
+
+
+def test_mixed_teencode_admissions_and_arithmetic_works_in_degraded_mode():
+    from pathlib import Path
+    import zipfile
+    from scripts.operations.uet_lite import load_lite_index
+
+    root = Path(__file__).resolve().parents[2]
+    index_dir = root / "data" / "uet" / "index-release-reviewed-final-20261129"
+    if (index_dir / "bm25.json").exists() and (index_dir / "sources.json").exists():
+        bm25, _ = load_lite_index(index_dir)
+    else:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            with zipfile.ZipFile(root / "releases" / "uet" / "reviewed-index-20261129.zip") as zf:
+                zf.extractall(tmp)
+            bm25, _ = load_lite_index(Path(tmp))
+    res = answer_uet(
+        "cho e hoi ma truong uet la gi voi lai 15*4 bang may?",
+        bm25,
+        None,
+        None,
+        allow_provider_fallback=True,
+    )
+    assert res["status"] == "answered"
+    assert "60" in res["answer"]
+    assert "QHI" in res["answer"]

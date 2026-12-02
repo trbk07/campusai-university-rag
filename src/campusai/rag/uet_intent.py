@@ -339,7 +339,14 @@ _DATA_ANNOUNCEMENT_REFERENT_RE = re.compile(
 )
 _ADMISSIONS_METRIC_RE = re.compile(
     r"\b(?:diem\s+chuan|diem\s+trung\s+tuyen|hoc\s+phi|chi\s+tieu|nguong|diem\s+san|"
-    r"hoc\s+bong|ielts|toefl|sat|hsa|ho\s+so\s+nhap\s+hoc|ma\s+nganh|ma\s+truong|cn\d+)\b"
+    r"hoc\s+bong|ielts|toefl|sat|hsa|ho\s+so\s+nhap\s+hoc|ma\s+nganh|ma\s+truong)\b"
+)
+_PROGRAMME_CODE_RE = re.compile(r"\bcn\d+\b")
+_ADMISSIONS_PROCESS_CUE_RE = re.compile(
+    r"\b(?:tuyen sinh|xet tuyen|du tuyen|nhap hoc|ho so tuyen sinh|phuong thuc tuyen|nguyen vong|"
+    r"tuyen thang|trung tuyen|dkytuyensinh|studenthub|"
+    r"admissions?|cutoffs?|tuition|scholarships?|quotas?|enrol?lments?|"
+    r"(?:school|university|programme|program) code|application (?:portal|deadline|fee))\b"
 )
 _ADMISSIONS_ARTIFACT_RE = re.compile(
     r"\b(?:lich\s+thi|de\s+an|phuong\s+an|ke\s+hoach|thong\s+bao|diem\s+chuan|"
@@ -369,6 +376,12 @@ _CAREER_ADVISORY_CUE_RE = re.compile(
     r"(?:co\s+|xin\s+)?loi\s+khuyen(?:\s+gi)?|tu\s+van\s+(?:chon\s+nganh|dinh\s+huong|nghe)|"
     r"nen\s+hoc\s+nganh|chon\s+nganh|phu\s+hop\s+voi\s+nganh|chuyen\s+nganh\s+nao|career\s+path|job\s+prospects)\b"
 )
+_STUDY_TOOL_CUE_RE = re.compile(
+    r"\b(?:laptops?|macbooks?|macos|windows|linux|he dieu hanh|may tinh xach tay|cau hinh (?:may|toi thieu)|"
+    r"(?:cai|dung|tai|chon|can) phan mem|phan mem (?:gi|nao|de|hoc|lap trinh|tot nhat)|"
+    r"software(?! engineering\b))\b"
+)
+_PROGRAMME_CURRICULUM_CUE_RE = re.compile(r"\bhoc (?:nhung )?(?:mon )?(?:gi|nao)\b")
 _GENERAL_KNOWLEDGE_CUE_RE = re.compile(
     r"(?:^\s*(?:(?:tinh|cho\s+(?:minh|em|toi)\s+hoi|do\s+ban)\s+(?:giup|ho|minh|xem)?\s*)?"
     r"[-+]?\d+(?:[.,]\d+)?(?:\s*[+\-*/×÷^=]\s*[-+]?\d*(?:[.,]\d+)?)+"
@@ -477,6 +490,9 @@ def classify_semantic_intent(
 
     folded = fold_text(question)
     words = folded.split()
+    has_programme_code = bool(_PROGRAMME_CODE_RE.search(folded))
+    has_admissions_metric = bool(_ADMISSIONS_METRIC_RE.search(folded))
+    has_admissions_reference = has_admissions_metric or has_programme_code
 
     # Author vs admissions staff disambiguation using semantic margins + creator signals:
     is_author = (
@@ -499,7 +515,7 @@ def classify_semantic_intent(
         and best_meta_score > best_topic_score + 0.02
         and has_portal_referent
         and not (has_data_subject and not re.search(r"\b(?:chat\s*bot|bot|tro\s+ly|trang\s+web\s+nay|web\s+nay)\b", folded))
-        and (not has_year or (not has_programme and not _ADMISSIONS_METRIC_RE.search(folded)))
+        and (not has_year or (not has_programme and not has_admissions_reference))
         and _AFFILIATION_SUBJECT_RE.search(folded)
         and (not _CAMPUS_EXPLORE_RE.search(folded) or has_portal_referent)
         and re.search(r"\b(?:chinh thuc|cua truong|cua uet|cong thong tin|nha truong|official|affiliated|unofficial)\b", folded)
@@ -522,10 +538,23 @@ def classify_semantic_intent(
     if _TASK_REFUSAL_CUE_RE.search(folded) and not re.search(r"\b(?:ai|nguoi\s+nao|sinh\s+vien\s+nao|tac\s+gia|author|who)\b", folded):
         return {"kind": "meta", "intent": "outside_scope", "scores": scores}
 
+    has_admissions_lookup = has_admissions_metric or bool(_ADMISSIONS_PROCESS_CUE_RE.search(folded))
+    # A year or inferred programme can be context for a study-tool question.
+    if _STUDY_TOOL_CUE_RE.search(folded) and not (has_programme_code or has_admissions_lookup):
+        return {"kind": "meta", "intent": "general_knowledge", "scores": scores}
+
+    # Leave the topic open so that curriculum questions can search the corpus.
+    if (
+        (has_programme or has_programme_code)
+        and _PROGRAMME_CURRICULUM_CUE_RE.search(folded)
+        and not has_admissions_lookup
+    ):
+        return {"kind": "admissions", "intent": None, "scores": scores}
+
     # Career & major advisory (distinct from dry UET admissions metric lookups)
     if (
         _CAREER_ADVISORY_CUE_RE.search(folded)
-        and not _ADMISSIONS_METRIC_RE.search(folded)
+        and not has_admissions_reference
         and not has_year
     ) or (
         _CAREER_ADVISORY_CUE_RE.search(folded)
@@ -541,7 +570,7 @@ def classify_semantic_intent(
     if (
         (_GENERAL_KNOWLEDGE_CUE_RE.search(folded) or _GENERAL_KNOWLEDGE_CUE_RE.search(folded_ops))
         and not _BANTER_CUE_RE.search(folded)
-        and not _ADMISSIONS_METRIC_RE.search(folded)
+        and not has_admissions_reference
         and not _UET_ADMISSIONS_CUE_RE.search(folded)
         and not _CAMPUS_EXPLORE_RE.search(folded)
         and not _OOS_TOPIC_CUES_RE.search(folded)
@@ -600,7 +629,7 @@ def classify_semantic_intent(
     is_meta_bot_tease = bool(re.search(r"\b(?:ai\s+hay\s+nguoi|nguoi\s+that|con\s+bot|go\s+phim)\b", folded))
     if (
         (is_meta_bot_tease or (not has_programme and not has_year))
-        and not _ADMISSIONS_METRIC_RE.search(folded)
+        and not has_admissions_reference
         and (
             _BANTER_CUE_RE.search(folded)
             or (best_meta == "banter" and best_meta_score >= 0.12 and best_meta_score >= best_topic_score)

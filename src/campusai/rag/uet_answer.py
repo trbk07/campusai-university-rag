@@ -389,20 +389,26 @@ def _split_mixed_clauses(question: str) -> list[str]:
     rough = [part.strip() for part in re.split(r"[?;\n]+|,\s+|(?<!\d),(?!\d)", question) if part.strip()]
     clauses: list[str] = []
     for chunk in rough:
-        parts = re.split(r"\s+\b(?:và|còn|đồng thời|ngoài ra|and)\b\s+", chunk, flags=re.I)
+        parts = re.split(
+            r"\s+(?:với\s+lại|voi\s+lai|tiện\s+thể|tien\s+the|\b(?:và|va|còn|con|đồng\s+thời|ngoài\s+ra|and)\b)\s+",
+            chunk,
+            flags=re.I,
+        )
         if len(parts) <= 1:
             clauses.append(chunk)
             continue
-        # Only split on 'và'/'and' when both sides carry independent semantics (not 'CN1 và CN2' or '2026 và 2025')
+        # Only split on conjunctions when both sides carry independent semantics (not 'CN1 và CN2' or '2026 và 2025')
         buf = parts[0]
         for nxt in parts[1:]:
             left_f = _fold_policy_text(buf)
             right_f = _fold_policy_text(nxt)
             left_has_meta_or_out = bool(
-                re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|thoi tiet|bong da|nau an|bach khoa|ngoai thuong|weather|hust|ftu)\b", left_f)
+                try_simple_arithmetic(buf) is not None
+                or re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|thoi tiet|bong da|nau an|bun cha|pho bo|laptop|macbook|windows|bach khoa|ngoai thuong|weather|hust|ftu)\b", left_f)
             )
             right_has_meta_or_out = bool(
-                re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|thoi tiet|bong da|nau an|bach khoa|ngoai thuong|weather|hust|ftu)\b", right_f)
+                try_simple_arithmetic(nxt) is not None
+                or re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|thoi tiet|bong da|nau an|bun cha|pho bo|laptop|macbook|windows|bach khoa|ngoai thuong|weather|hust|ftu)\b", right_f)
             )
             left_has_adm = bool(_detected_topics(buf) or re.search(r"\b(?:uet|dhcn|tuyen sinh|minh chung|nhap hoc|diem chuan|hoc phi|hotline|lien he)\b", left_f))
             right_has_adm = bool(_detected_topics(nxt) or re.search(r"\b(?:uet|dhcn|tuyen sinh|minh chung|nhap hoc|diem chuan|hoc phi|hotline|lien he)\b", right_f))
@@ -1954,7 +1960,14 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     history and re.search(r"\b(?:van\s+hai\s+nam|hai\s+nam\s+do|nam\s+(?:do|nay|ay|truoc|ngoai)|nham\s+mat)\b", cl_folded)
                 )
                 cl_pol = _policy_response(cl, allow_scored_prediction=True, english=english)
-                if cl_sem["kind"] == "meta" and cl_sem["intent"] in {"author", "affiliation"} and not cl_topics:
+                math_val = try_simple_arithmetic(cl)
+                if math_val is not None:
+                    meta_prefixes.append(
+                        f"That calculation equals **{math_val}**."
+                        if cl_en else
+                        f"Phép tính đó bằng **{math_val}** nha."
+                    )
+                elif cl_sem["kind"] == "meta" and cl_sem["intent"] in {"author", "affiliation"} and not cl_topics:
                     meta_prefixes.append(
                         get_bot_author_statement(english=english)
                         if cl_sem["intent"] == "author"
@@ -1964,6 +1977,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     (cl_pol and cl_pol[0] == "outside_scope")
                     or (cl_sem["kind"] == "meta" and cl_sem["intent"] == "outside_scope" and not cl_topics)
                 ):
+                    outside_clauses.append(cl)
+                elif cl_sem["kind"] == "meta" and cl_sem["intent"] in {"general_knowledge", "banter"} and not cl_topics and not cl_prog:
                     outside_clauses.append(cl)
                 elif cl_topics or cl_prog or cl_yr or re.search(r"\b(?:uet|dhcn|tuyen sinh)\b", _fold_policy_text(cl)):
                     has_real_adm = True
@@ -1981,11 +1996,11 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 if outside_clauses:
                     if english:
                         extra_blocks.append(
-                            "Regarding out-of-scope topics (such as weather or non-UET questions), CampusAI only assists with VNU-UET undergraduate admissions."
+                            "For topics outside VNU-UET undergraduate admissions, CampusAI keeps its focus on verified UET guidance — here is the UET part for you:"
                         )
                     else:
                         extra_blocks.append(
-                            "Về nội dung ngoài phạm vi (như thời tiết hoặc lĩnh vực ngoài tuyển sinh đại học chính quy UET), CampusAI hiện chưa hỗ trợ."
+                            "Phần ngoài phạm vi tuyển sinh đại học chính quy UET mình xin phép không tra cứu sâu nha, còn thông tin UET bạn cần đây ạ:"
                         )
                 prefix = "\n\n".join(extra_blocks)
                 merged_ans = f"{prefix}\n\n{sub_res['answer']}" if sub_res.get("answer") else prefix
