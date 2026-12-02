@@ -1004,3 +1004,157 @@ def test_issue6_postprocessing_and_ui_persistence():
     out_b = json.loads(proc_b.stdout.strip())
     assert out_b["bytes"] <= 14500
     assert out_b["cits"] == 6 and out_b["hasFrags"] is False
+
+
+def test_last_turn_meta_trust_boundary_and_cache_isolation(active_bm25):
+    from campusai.rag.uet_answer import sanitize_last_turn_meta
+
+    bm25, manifest = active_bm25
+    sanitized = sanitize_last_turn_meta({
+        "year": 9999,
+        "effective_years": [2025, 1800],
+        "year_status": "injected_status",
+        "topic": "unknown_topic",
+        "citations": [
+            {"title": "Phish", "url": "https://evil.example/steal"},
+            {"title": "XSS", "url": "javascript:alert(1)"},
+            {"title": "Valid UET", "url": "https://tuyensinh.uet.vnu.edu.vn/diem-chuan-2025"},
+        ],
+    })
+    assert sanitized is not None
+    assert "year" not in sanitized
+    assert sanitized["effective_years"] == [2025]
+    assert "year_status" not in sanitized
+    assert "topic" not in sanitized
+    assert [c["url"] for c in sanitized["citations"]] == ["https://tuyensinh.uet.vnu.edu.vn/diem-chuan-2025"]
+
+    class StyleLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            return {
+                "intent_mode": "style_adjust", "tone": "neutral", "language": "vi", "is_followup": True,
+                "conversational_reply": "Tóm tắt ngắn gọn [1].",
+                "admissions_query": "", "admissions_sub_queries": [], "explore_query": "",
+                "visual_categories": [], "resolved_programmes": [], "resolved_years": [], "temporal_mode": "unspecified",
+            }
+        def complete(self, prompt, **kw):
+            return None
+
+    app = make_uet_wsgi_app(bm25, None, StyleLLM(), manifest=manifest)
+
+    def _call(meta):
+        payload = json.dumps({
+            "question": "tóm tắt 2 dòng giúp mình",
+            "history": [{"role": "user", "content": "điểm chuẩn"}, {"role": "assistant", "content": "Chi tiết dài."}],
+            "last_turn_meta": meta,
+        }, ensure_ascii=False).encode("utf-8")
+        env: dict = {}
+        setup_testing_defaults(env)
+        env.update({
+            "REQUEST_METHOD": "POST", "PATH_INFO": "/api/query",
+            "CONTENT_TYPE": "application/json", "CONTENT_LENGTH": str(len(payload)),
+            "HTTP_HOST": "127.0.0.1:8000", "wsgi.input": BytesIO(payload),
+        })
+        return json.loads(b"".join(app(env, lambda *a: None)).decode("utf-8"))
+
+    r25 = _call({"year": 2025, "year_status": "historical", "citations": [{"title": "2025", "url": "https://tuyensinh.uet.vnu.edu.vn/2025"}]})
+    r26 = _call({"year": 2026, "year_status": "official", "citations": [{"title": "2026", "url": "https://tuyensinh.uet.vnu.edu.vn/2026"}]})
+    assert r25["year"] == 2025 and r25["citations"][0]["url"].endswith("/2025")
+    assert r26["year"] == 2026 and r26["citations"][0]["url"].endswith("/2026")
+    assert r26.get("cache_hit") is not True
+
+
+def test_extrema_guards_absent_multiyear_and_partial(active_bm25):
+    from campusai.rag.uet_direct import _try_format_metric_extrema, _try_format_filtered_programmes
+    from campusai.rag.uet_evidence import _programme_subject
+
+    bm25, _ = active_bm25
+    # Absent year (single or partial absent in multi-year) returns None
+    assert _try_format_metric_extrema("ngành điểm chuẩn thấp nhất năm 2027", bm25.items, target_years=[2027]) is None
+    assert _try_format_metric_extrema("cao nhất 2026 so với 2027", bm25.items, target_years=[2026, 2027]) is None
+    # Valid multi-year extrema comparison returns exact extrema for BOTH years
+    multi = _try_format_metric_extrema("ngành điểm chuẩn cao nhất năm 2026 so với năm 2025", bm25.items, target_years=[2026, 2025])
+    assert multi is not None and "CN11" in multi[0] and "27,78" in multi[0] and "CN1" in multi[0] and "28.19" in multi[0]
+    r26 = _try_format_metric_extrema("ngành chỉ tiêu thấp nhất năm 2026", bm25.items, target_years=[2026])
+    assert r26 is not None and "60" in r26[0]
+    r24 = _try_format_metric_extrema("ngành điểm chuẩn cao nhất năm 2024", bm25.items, target_years=[2024])
+    assert r24 is not None and "27,8" in r24[0]
+
+    partial_rows = [
+        {"content": "Mã xét tuyển: CN1 | Tên ngành: CNTT | Điểm trúng tuyển: 28,0", "metadata": {"topic": "cutoff", "admission_year": 2022}},
+        {"content": "Mã xét tuyển: CN2 | Tên ngành: KTMT | Điểm trúng tuyển: 26,5", "metadata": {"topic": "cutoff", "admission_year": 2022}},
+        {"content": "Mã xét tuyển: CN3 | Tên ngành: VLKT | Điểm trúng tuyển: 25,0", "metadata": {"topic": "cutoff", "admission_year": 2022}},
+        {"content": "Mã xét tuyển: CN8 | Tên ngành: KHMT | THPT: 27,5 | SAT: 1450", "metadata": {"topic": "cutoff", "admission_year": 2022}},
+    ]
+    r_part = _try_format_metric_extrema("ngành điểm chuẩn cao nhất năm 2022", partial_rows, target_years=[2022])
+    assert r_part is not None and "3/4" in r_part[0]
+
+    # Generic catalog phrase must not become bogus programme_subject, uppercase IT maps cleanly, and "Y khoa" preserves "y"
+    assert _programme_subject("Học phí các ngành đào tạo hệ đại học chính quy tại UET?", items=bm25.items) == ""
+    assert "CN1" in _programme_subject("Compare IT and Data Science at UET", items=bm25.items)
+    assert "CN20" in _programme_subject("Compare IT and Data Science at UET", items=bm25.items)
+    fk = _try_format_filtered_programmes("trường có ngành Y khoa không", bm25.items, target_years=[2026])
+    assert fk is not None and "y khoa" in fk[0].lower()
+
+    # Multi-topic extrema ("ngành nào điểm chuẩn thấp nhất...") and plural follow-up ("hai ngành vừa rồi") both resolve directly
+    from campusai.rag.uet_evidence import resolve_uet_question
+    ext_low = answer_uet("ngành nào ở UET có điểm chuẩn thấp nhất năm 2026 so với năm 2025?", bm25, None, None, _skip_nlu=True)
+    assert ext_low["status"] == "answered" and "2026" in ext_low["answer"] and "2025" in ext_low["answer"]
+    hist_two = [{"role": "user", "content": "If I get 27.0 in 2026, should I look at IT or Artificial Intelligence at VNU-UET?"}]
+    res_plural = answer_uet("thế học phí hai ngành vừa rồi hết bao nhiêu một năm?", bm25, None, None, history=hist_two, _skip_nlu=True)
+    assert res_plural["status"] == "answered" and "44.000.000" in res_plural["answer"] and "38.000.000" in res_plural["answer"]
+    hist_en2 = [{"role": "user", "content": "Between Computer Engineering and Aerospace Engineering at VNU-UET, what were their 2026 cutoffs?"}]
+    res_plural2 = answer_uet("thế học phí hai ngành đó năm 2026 là bao nhiêu?", bm25, None, None, history=hist_en2, _skip_nlu=True)
+    assert res_plural2["status"] == "answered" and "44.000.000" in res_plural2["answer"] and ("CN2" in res_plural2["answer"] or "Kỹ thuật máy tính" in res_plural2["answer"])
+    from campusai.rag.uet_nlu import should_skip_nlu_fast_path
+    assert should_skip_nlu_fast_path("thế học phí hai ngành đó năm 2026 là bao nhiêu?", history=hist_en2, is_direct_candidate=True) is False
+    fk_media = _try_format_filtered_programmes("UET có tuyển ngành Truyền thông đa phương tiện không", bm25.items, target_years=[2026])
+    assert fk_media is not None and "truyen thong" in fk_media[0].lower()
+
+    # H1 regression: named major without explicit CN code must still resolve its quota in programmes (not crowd out via scholarships)
+    q_bio = answer_uet("Chỉ tiêu tuyển sinh năm 2026 của ngành Công nghệ sinh học là bao nhiêu?", bm25, None, None, _skip_nlu=True)
+    assert q_bio["status"] == "answered" and "CN21" in q_bio["answer"] and "60" in q_bio["answer"]
+
+    # H4 regression: honest missing-evidence disclosure mentioning tuition waivers/loans alongside NĐ 179 passes validator cleanly
+    from campusai.rag.uet_grounded import validate_grounded_response
+    ev_nd179 = {"E1": {"content": "Chính sách học bổng Chính phủ theo Nghị định số 179/2026/NĐ-CP.", "metadata": {"admission_year": 2026}}}
+    assert validate_grounded_response(
+        {
+            "status": "answered",
+            "answer_vi": (
+                "Trường áp dụng chính sách học bổng Chính phủ theo Nghị định số 179/2026/NĐ-CP [E1]. "
+                "Đối với các chính sách miễn giảm học phí, vay vốn sinh viên hay học bổng khuyến khích học tập chưa được đề cập trong tài liệu tuyển sinh."
+            ),
+            "cited_evidence_ids": ["E1"],
+            "missing_scope_note": "",
+        },
+        ev_nd179,
+    ) is True
+
+    # V4_2 regressions: (1) repeated degraded banners dedupe to once; (2) qualitative missing-policy queries do not dump tuition fallback on rate limit
+    from campusai.rag.uet_answer import _dedupe_response_blocks
+    from campusai.llm.client import LLMRateLimitError
+    banner = "Hệ thống AI tạm thời chạm hạn mức hoặc quá tải; dưới đây là nội dung xác minh trực tiếp từ nguồn UET để bạn đối chiếu (bạn có thể thử lại sau nếu muốn tổng hợp chi tiết hơn):"
+    deduped_fb = _dedupe_response_blocks(f"{banner}\n- Dòng A [1]\n\n{banner}\n- Dòng B [2]")
+    assert deduped_fb.count("Hệ thống AI tạm thời chạm hạn mức") == 1 and "Dòng A [1]" in deduped_fb and "Dòng B [2]" in deduped_fb
+
+    class _RateLimitLLM:
+        def generate_json(self, prompt, *, schema):
+            raise LLMRateLimitError("rpm_spacing")
+
+    with pytest.raises(LLMRateLimitError):
+        answer_uet(
+            "Chính sách miễn giảm học phí năm 2026 tại UET",
+            bm25, None, _RateLimitLLM(),
+            generation_mode="natural_grounded",
+            allow_provider_fallback=True,
+            _skip_nlu=True,
+        )
+    sch_fb = answer_uet(
+        "UET năm 2026 có học bổng và miễn giảm học phí nào không?",
+        bm25, None, _RateLimitLLM(),
+        generation_mode="natural_grounded",
+        allow_provider_fallback=True,
+        _skip_nlu=True,
+    )
+    assert sch_fb["status"] == "answered" and sch_fb.get("degraded_fallback") is True
+    assert "179/2026" in sch_fb["answer"] and "44.000.000" not in sch_fb["answer"]

@@ -35,12 +35,16 @@ _CONDITION = re.compile(
     r"prohibited|forbidden|cannot|must|only)\b"
 )
 _MISSING_EVIDENCE_CLAUSE_RE = re.compile(
-    r"\b(?:(?:khong|chua)\s+(?:duoc\s+)?(?:de cap|cong bo|neu|quy dinh|liet ke|cung cap)|"
+    r"\b(?:(?:khong|chua)\s+(?:duoc\s+)?(?:de cap|cong bo|neu|quy dinh|liet ke|cung cap|cap nhat|ghi nhan|bao gom|tim thay|ho tro)|"
+    r"(?:khong|chua)\s+(?:co|nam)\s+trong|nam\s+ngoai(?:\s+pham\s+vi)?|"
     r"khong co thong tin|chua co thong tin|chua co du lieu|khong co du lieu|"
     r"khong du du lieu|thieu thong tin|"
     r"not (?:mentioned|specified|stated|included|provided|published|listed)|"
     r"do(?:es)? not (?:mention|specify|include|state|list|provide|publish)|"
     r"no (?:information|evidence|data)|lacks? (?:information|evidence|data))\b"
+)
+_MISSING_TOPIC_PHRASE_RE = re.compile(
+    r"\b(?:mien\s+giam(?:\s+(?:hoc|le)\s+phi)?|doi\s+voi)\b"
 )
 _UNCITED_CONTRAST_SPLIT = re.compile(
     r"(?:\s*,\s*|\s+)(?:nhưng\s+mà|nhưng|nhung\s+ma|nhung|tuy\s+nhiên|tuy\s+nhien|tuy\s+vậy|tuy\s+vay|còn|"
@@ -279,7 +283,9 @@ def validate_grounded_response(
                     continue
                 folded_sub = _fold(sub)
                 non_year_nums = _NUMBER.findall(re.sub(r"\b20\d{2}\b", "", sub))
-                outside_miss = _MISSING_EVIDENCE_CLAUSE_RE.sub(" ", folded_sub)
+                outside_miss = _MISSING_TOPIC_PHRASE_RE.sub(
+                    " ", _MISSING_EVIDENCE_CLAUSE_RE.sub(" ", folded_sub)
+                )
                 if (
                     _MISSING_EVIDENCE_CLAUSE_RE.search(folded_sub)
                     and not _CODE.search(sub)

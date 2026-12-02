@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from .llm.client import LLMError, LLMRateLimitError, LLMResponseError
 from .llm.failures import public_provider_failure
-from .rag.uet_answer import answer_uet
+from .rag.uet_answer import answer_uet, sanitize_last_turn_meta
 from .rag.context import validate_history
 from .rag.uet_intent import fold_text, is_english_query, normalize_smart_punctuation
 from .request_timings import capture_request
@@ -387,6 +387,18 @@ class _NoLLMProbe:
         raise _NeedsLLMError()
 
 
+def _meta_cache_scope(last_turn_meta: dict | None) -> tuple | None:
+    safe_meta = sanitize_last_turn_meta(last_turn_meta)
+    if not safe_meta:
+        return None
+    return (
+        safe_meta.get("year"),
+        tuple(safe_meta.get("effective_years") or ()),
+        safe_meta.get("year_status"),
+        tuple(c.get("attachment_url") or c.get("url") for c in (safe_meta.get("citations") or [])),
+    )
+
+
 class _VersionedAnswerCache:
     """In-memory bounded SHA-256 cache bound to corpus version; stores no questions on disk."""
 
@@ -400,7 +412,7 @@ class _VersionedAnswerCache:
                  generation_mode: str, *, resolved_scope: tuple | None = None) -> str:
         hist_tail = [
             f"{turn.get('role')}:{' '.join(str(turn.get('content', '')).split()).casefold()}"
-            for turn in (history or [])[-4:]
+            for turn in (history or [])[-8:]
             if isinstance(turn, dict) and turn.get("content")
         ]
         payload = {
@@ -521,7 +533,7 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
         question = payload["question"]
         year = payload.get("admission_year")
         history = payload.get("history")
-        last_turn_meta = payload.get("last_turn_meta")
+        last_turn_meta = sanitize_last_turn_meta(payload.get("last_turn_meta"))
         if not slots.acquire(blocking=False):
             return respond({"error": "busy"}, 429, retry_after=1)
         try:
@@ -529,7 +541,9 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
             cache_key = None
             raw_q = question.strip()
             if unpatched:
-                cache_key = answer_cache.make_key(raw_q, year, history, generation_mode)
+                cache_key = answer_cache.make_key(
+                    raw_q, year, history, generation_mode, resolved_scope=_meta_cache_scope(last_turn_meta)
+                )
                 cached = answer_cache.get(cache_key)
                 if cached is not None:
                     return respond({**cached, "snapshot": snapshot, "cache_hit": True})
@@ -602,7 +616,9 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
         request_id = uuid4().hex
         try:
             raw_q = question.strip()
-            cache_key = answer_cache.make_key(raw_q, year, history, generation_mode)
+            cache_key = answer_cache.make_key(
+                raw_q, year, history, generation_mode, resolved_scope=_meta_cache_scope(last_turn_meta)
+            )
             cached = answer_cache.get(cache_key)
             if cached is not None:
                 return _json_response({**cached, "snapshot": snapshot, "cache_hit": True, "request_id": request_id}, start_response, 200)

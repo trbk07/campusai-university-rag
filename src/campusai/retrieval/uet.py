@@ -186,6 +186,8 @@ def retrieve_uet(query, bm25, dense, *, year=None, years=None, topic=None, top_k
         ][:top_k]
         if topic_hits:
             lists.append(topic_hits)
+            if topic == "programmes":
+                lists.append(topic_hits)
         if topic == "scholarships" and _PROGRAMME_CODE.search(query):
             sch_rows = [
                 (cid, score) for cid, score in expanded_bm25

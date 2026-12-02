@@ -1733,7 +1733,7 @@ def _try_format_score_band_cutoffs(
 _EXTREMA_MIN_RE = re.compile(r"\b(?:(?:it|thap|nho|be)(?:\s+[a-z0-9]+){0,3}\s+nhat|lowest|fewest|minimum)\b")
 _EXTREMA_MAX_RE = re.compile(r"\b(?:(?:nhieu|cao|lon)(?:\s+[a-z0-9]+){0,3}\s+nhat|highest|most|maximum)\b")
 _FILTERED_PROG_RE = re.compile(
-    r"\b(?:co\s+(?:mo\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)(?:\s+dao\s+tao)?(?:\s+nao)?(?:\s+(?:ve|lien\s+quan|hoc|thuoc))?|"
+    r"\b(?:co\s+(?:mo\s+|tuyen(?:\s+sinh)?\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)(?:\s+dao\s+tao)?(?:\s+nao)?(?:\s+(?:ve|lien\s+quan|hoc|thuoc))?|"
     r"nganh\s+nao\s+(?:ve|lien\s+quan|thuoc|day|dao\s+tao)|"
     r"does\s+uet\s+(?:have|offer)\s+(?:any\s+)?(?:majors?|programmes?)(?:\s+(?:in|about|related\s+to))?)\b"
 )
@@ -1780,39 +1780,13 @@ def _try_format_metric_extrema(
     )
     if not years:
         return None
-    chosen_year = next((y for y in (target_years or []) if y in years), years[0])
+    if target_years:
+        if any(y not in years for y in target_years):
+            return None
+        chosen_years = list(dict.fromkeys(target_years))[:4]
+    else:
+        chosen_years = [years[0]]
 
-    entries: dict[str, tuple[dict, str, str, Decimal, str]] = {}
-    for row in rows:
-        if row.get("metadata", {}).get("admission_year") != chosen_year:
-            continue
-        fields = _parse_pipe_fields(row.get("content", ""))
-        if not _has_canonical_subject(fields):
-            continue
-        code, name = _extract_code_and_name(fields)
-        key = (code or name).upper()
-        if not name or key in entries:
-            continue
-        val_dec: Decimal | None = None
-        val_disp = ""
-        if ext_topic == "programmes":
-            quota_s, _ = _clean_quota(fields.get("số lượng tuyển sinh"))
-            val_dec = _to_decimal(quota_s) if quota_s else None
-            val_disp = f"{quota_s} chỉ tiêu" if quota_s else ""
-        elif ext_topic == "cutoff":
-            _, _, val_dec, val_disp = _cutoff_scalar(row)
-        else:
-            amt_raw = fields.get("học phí năm học 2026-2027") or fields.get("học phí") or ""
-            m_amt = re.search(r"([\d.]+)", amt_raw)
-            if m_amt:
-                val_dec = _to_decimal(m_amt.group(1).replace(".", ""))
-                val_disp = amt_raw.strip()
-        if val_dec is not None:
-            entries[key] = (row, code, name, val_dec, val_disp)
-    if len(entries) < 3:
-        return None
-
-    vals = list(entries.values())
     used: list[dict] = []
 
     def _ref(row: dict) -> str:
@@ -1823,22 +1797,67 @@ def _try_format_metric_extrema(
     parts: list[str] = []
     metric_vi = {"programmes": "chỉ tiêu", "cutoff": "điểm chuẩn", "tuition": "học phí"}[ext_topic]
     metric_en = {"programmes": "quota", "cutoff": "cutoff score", "tuition": "tuition fee"}[ext_topic]
-    if has_min:
-        min_val = min(e[3] for e in vals)
-        min_items = [e for e in vals if e[3] == min_val]
-        desc = "; ".join(f"**{e[1] + ' — ' if e[1] else ''}{e[2]}** ({e[4]}) {_ref(e[0])}" for e in min_items)
-        parts.append(
-            f"- **Lowest {metric_en} ({chosen_year}):** {desc}" if english
-            else f"- **Ngành {metric_vi} thấp/ít nhất (năm {chosen_year}):** {desc}"
+
+    for chosen_year in chosen_years:
+        canonical_total = 0
+        entries: dict[str, tuple[dict, str, str, Decimal, str]] = {}
+        for row in rows:
+            if row.get("metadata", {}).get("admission_year") != chosen_year:
+                continue
+            fields = _parse_pipe_fields(row.get("content", ""))
+            if not _has_canonical_subject(fields):
+                continue
+            canonical_total += 1
+            code, name = _extract_code_and_name(fields)
+            key = (code or name).upper()
+            if not name or key in entries:
+                continue
+            val_dec: Decimal | None = None
+            val_disp = ""
+            if ext_topic == "programmes":
+                quota_s, _ = _clean_quota(fields.get("số lượng tuyển sinh"))
+                val_dec = _to_decimal(quota_s) if quota_s else None
+                val_disp = f"{quota_s} chỉ tiêu" if quota_s else ""
+            elif ext_topic == "cutoff":
+                _, _, val_dec, val_disp = _cutoff_scalar(row)
+            else:
+                amt_raw = fields.get("học phí năm học 2026-2027") or fields.get("học phí") or ""
+                m_amt = re.search(r"([\d.]+)", amt_raw)
+                if m_amt:
+                    val_dec = _to_decimal(m_amt.group(1).replace(".", ""))
+                    val_disp = amt_raw.strip()
+            if val_dec is not None:
+                entries[key] = (row, code, name, val_dec, val_disp)
+        if len(entries) < 3:
+            return None
+
+        vals = list(entries.values())
+        scope_note_vi = (
+            f" *(trong {len(entries)}/{canonical_total} ngành có số liệu đơn lẻ)*"
+            if len(entries) < canonical_total else ""
         )
-    if has_max:
-        max_val = max(e[3] for e in vals)
-        max_items = [e for e in vals if e[3] == max_val]
-        desc = "; ".join(f"**{e[1] + ' — ' if e[1] else ''}{e[2]}** ({e[4]}) {_ref(e[0])}" for e in max_items)
-        parts.append(
-            f"- **Highest {metric_en} ({chosen_year}):** {desc}" if english
-            else f"- **Ngành {metric_vi} cao/nhiều nhất (năm {chosen_year}):** {desc}"
+        scope_note_en = (
+            f" *(across {len(entries)}/{canonical_total} programmes with single-score records)*"
+            if len(entries) < canonical_total else ""
         )
+        if has_min:
+            min_val = min(e[3] for e in vals)
+            min_items = [e for e in vals if e[3] == min_val]
+            desc = "; ".join(f"**{e[1] + ' — ' if e[1] else ''}{e[2]}** ({e[4]}) {_ref(e[0])}" for e in min_items)
+            parts.append(
+                f"- **Lowest {metric_en} ({chosen_year}){scope_note_en}:** {desc}" if english
+                else f"- **Ngành {metric_vi} thấp/ít nhất (năm {chosen_year}){scope_note_vi}:** {desc}"
+            )
+        if has_max:
+            max_val = max(e[3] for e in vals)
+            max_items = [e for e in vals if e[3] == max_val]
+            desc = "; ".join(f"**{e[1] + ' — ' if e[1] else ''}{e[2]}** ({e[4]}) {_ref(e[0])}" for e in max_items)
+            parts.append(
+                f"- **Highest {metric_en} ({chosen_year}){scope_note_en}:** {desc}" if english
+                else f"- **Ngành {metric_vi} cao/nhiều nhất (năm {chosen_year}){scope_note_vi}:** {desc}"
+            )
+    if not parts:
+        return None
     return "\n".join(parts), used, True
 
 
@@ -1875,11 +1894,11 @@ def _try_format_filtered_programmes(
         if pat.search(raw_domain) or pat.search(folded):
             search_phrases.extend(syns)
     alt_word_groups = [
-        [w for w in part.split() if w not in stop_toks and len(w) >= 2]
+        [w for w in part.split() if w not in stop_toks and (len(w) >= 2 or w == "y")]
         for part in re.split(r"\b(?:hay|hoac|or)\b", raw_domain)
     ]
     alt_word_groups = [grp for grp in alt_word_groups if grp]
-    domain_words = [w for w in raw_domain.split() if w not in stop_toks and len(w) >= 2]
+    domain_words = [w for w in raw_domain.split() if w not in stop_toks and (len(w) >= 2 or w == "y")]
     if not search_phrases and not domain_words:
         return None
 
@@ -2127,6 +2146,23 @@ def try_direct_verified_answer(
         if res is not None:
             return res
 
+    if not requested_codes and (
+        topic in {"programmes", "cutoff", "tuition"}
+        or (
+            topic is None
+            and bool(detected_topics & {"programmes", "cutoff", "tuition"})
+            and not (detected_topics & {"scholarships", "enrolment", "applications", "contact", "methods", "hsa_exam", "entry_threshold"})
+        )
+    ):
+        res_ext = _try_format_metric_extrema(
+            effective_question,
+            cutoff_pool,
+            target_years=target_years,
+            english=english,
+        )
+        if res_ext is not None:
+            return res_ext
+
     # Verified multi-year or multi-programme comparisons (e.g. 2026 vs 2025, CN1 vs CN8),
     # deferring to LLM reasoning if additional non-comparison sub-topics (e.g. IELTS/methods) are asked too.
     effective_topic = topic or (next(iter(detected_topics)) if len(detected_topics) == 1 else None)
@@ -2253,16 +2289,6 @@ def try_direct_verified_answer(
         if res:
             return res[0], res[1], False
         return None
-
-    if topic in {"programmes", "cutoff", "tuition"} and not requested_codes:
-        res_ext = _try_format_metric_extrema(
-            effective_question,
-            cutoff_pool,
-            target_years=target_years,
-            english=english,
-        )
-        if res_ext is not None:
-            return res_ext
 
     if (
         topic == "programmes"

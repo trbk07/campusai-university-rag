@@ -26,7 +26,7 @@ _TOPICS = {
     "entry_threshold": r"\b(?:nguong(?: dau vao| bao dam)?|diem san|entry threshold|minimum score)\b",
     "enrolment": r"\b(?:ho\s+so\s+nhap\s+hoc|thu\s+tuc\s+nhap\s+hoc|minh\s+chung|studenthub|enrol[l]?ment|(?<!sinh vien moi )(?<!sinh vien )nhap hoc)\b",
     "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen|han dang ky|ma truong|ma co so|le phi xet tuyen|(?:toi da|may|bao nhieu)\s+nguyen vong|dia chi\s+(?:web|dang ky|nop truc tuyen))\b",
-    "programmes": r"\b(?:nganh nao|cac nganh|danh sach nganh|chi tieu|so luong tuyen sinh|dao tao nhung nganh|co\s+(?:mo\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)|programmes?|majors?|quotas?)\b",
+    "programmes": r"\b(?:nganh nao|cac nganh|danh sach nganh|chi tieu|so luong tuyen sinh|dao tao nhung nganh|co\s+(?:mo\s+|tuyen(?:\s+sinh)?\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)|programmes?|majors?|quotas?)\b",
     "methods": r"\b(?:phuong thuc|to hop|dieu kien xet tuyen|xet tuyen bang cach nao|dung chung|nguon\s+(?:tuyen|xet\s+tuyen)|admissions methods)\b",
 }
 _TOPIC_QUERY = {
@@ -52,9 +52,25 @@ _SHORTHAND_REPLACEMENTS = (
     (re.compile(r"\bdtvt\b|\bđtvt\b", re.I), "Kỹ thuật điện tử viễn thông"),
     (re.compile(r"\b(?:bnhiu|bnh|bn)\b", re.I), "bao nhiêu"),
     (re.compile(r"\b(?:computer science)\b", re.I), "Khoa học máy tính"),
+    (re.compile(r"\b(?:computer engineering)\b", re.I), "Kỹ thuật máy tính"),
     (re.compile(r"\b(?:information technology)\b", re.I), "Công nghệ thông tin"),
     (re.compile(r"\b(?:artificial intelligence)\b", re.I), "Trí tuệ nhân tạo"),
     (re.compile(r"\b(?:data science)\b", re.I), "Khoa học dữ liệu"),
+    (re.compile(r"\b(?:aerospace engineering|space engineering)\b", re.I), "Kỹ thuật không gian"),
+    (re.compile(r"\b(?:information systems)\b", re.I), "Hệ thống thông tin"),
+    (re.compile(r"\b(?:robotics engineering|robotics)\b", re.I), "Kỹ thuật Robot"),
+    (re.compile(r"\b(?:mechatronics engineering|mechatronics)\b", re.I), "Kỹ thuật cơ điện tử"),
+    (re.compile(r"\b(?:control and automation)\b", re.I), "Kỹ thuật điều khiển và tự động hóa"),
+    (re.compile(r"\b(?:electronics and telecommunications)\b", re.I), "Kỹ thuật điện tử viễn thông"),
+    (re.compile(r"\b(?:biotechnology)\b", re.I), "Công nghệ sinh học"),
+    (re.compile(r"\b(?:agricultural technology)\b", re.I), "Công nghệ nông nghiệp"),
+    (re.compile(r"\b(?:engineering physics)\b", re.I), "Vật lý kỹ thuật"),
+    (re.compile(r"\b(?:engineering mechanics)\b", re.I), "Cơ kỹ thuật"),
+    (re.compile(r"\b(?:civil engineering)\b", re.I), "Kỹ thuật xây dựng"),
+    (re.compile(r"\b(?:energy engineering)\b", re.I), "Kỹ thuật năng lượng"),
+    (re.compile(r"\b(?:materials engineering)\b", re.I), "Kỹ thuật vật liệu"),
+    (re.compile(r"\b(?:computer networks)\b", re.I), "Mạng máy tính và truyền thông dữ liệu"),
+    (re.compile(r"\b(?:industrial design)\b", re.I), "Thiết kế công nghiệp và đồ họa"),
 )
 _KNOWN_PROGRAMMES = (
     ("công nghệ thông tin định hướng thị trường nhật bản", "CNTT định hướng thị trường Nhật Bản"),
@@ -184,6 +200,9 @@ def _extract_programmes(question, items=None):
         if up not in seen_codes:
             seen_codes.add(up)
             found.append((up, code_to_name.get(up, up)))
+    if re.search(r"\bIT\b", question) and "CN1" not in seen_codes:
+        seen_codes.add("CN1")
+        found.append(("CN1", code_to_name.get("CN1", "Công nghệ thông tin")))
 
     expanded = normalize_student_query(question)
     folded = _fold(expanded)
@@ -231,13 +250,15 @@ def _programme_subject(question, items=None):
     expanded = normalize_student_query(question)
     # Keep only the named programme, never earlier factual prose or amounts.
     match = re.search(
-        r"\bng[àa]nh\s+(?!(?:đó|do|này|nay|ấy|ay|nào|nao|gì|gi|vừa\s+nãy|vua\s+nay|ban\s+nãy|ban\s+nay|lúc\s+nãy|luc\s+nay|vừa\s+rồi|vua\s+roi|trên|tren|kia)\b)([^?.!;\n]+)",
+        r"\bng[àa]nh\s+(?!(?:đó|do|này|nay|ấy|ay|nào|nao|gì|gi|vừa\s+nãy|vua\s+nay|ban\s+nãy|ban\s+nay|lúc\s+nãy|luc\s+nay|vừa\s+rồi|vua\s+roi|trên|tren|kia|"
+        r"đào\s+tạo|dao\s+tao|học|hoc|tuyển\s+sinh|tuyen\s+sinh|mới|moi|khác|khac|đại\s+học|dai\s+hoc|chính\s+quy|chinh\s+quy|phù\s+hợp|phu\s+hop)\b)([^?.!;\n]+)",
         expanded,
         re.I,
     )
     if match:
-        name = re.split(r"\b(?:năm|theo|bằng|có|là|được|thì|với|đạt|lấy|một)\b|[,/:]", match[1], maxsplit=1, flags=re.I)[0].strip()
-        if name:
+        name = re.split(r"\b(?:năm|theo|bằng|có|là|được|thì|với|đạt|lấy|một|tại|ở)\b|[,/:]", match[1], maxsplit=1, flags=re.I)[0].strip()
+        folded_name = _fold(name)
+        if name and len(name.split()) <= 5 and not re.search(r"\b(?:truong|dai\s+hoc|he\s+dai\s+hoc|uet|vnu|dhcn|dhqghn|cong\s+nghe\b(?!\s+(?:thong\s+tin|nong\s+nghiep|sinh\s+hoc|vat\s+lieu|hang\s+khong)))\b", folded_name):
             return "ngành " + name
     return ""
 
@@ -245,8 +266,11 @@ def _programme_subject(question, items=None):
 def _needs_programme(question, topic, subject):
     if topic == "cutoff" and not subject:
         folded = _fold(question)
-        if re.search(r"\b\d{2}(?:[.,]\d{1,2})?\s*diem\b", folded) and re.search(
-            r"\b(?:cua|co\s+hoi|vao\s+(?:duoc|dc|uet)|do\b|dau\b|ngam|chon|phu\s+hop)\b",
+        if re.search(
+            r"\b(?:\d{2}(?:[.,]\d{1,2})?\s*diem|(?:muc\s+diem|diem(?:\s+(?:tam|khoang|dat))?)\s+\d{2}(?:[.,]\d{1,2})?)\b",
+            folded,
+        ) and re.search(
+            r"\b(?:cua|co\s+hoi|trung\s+tuyen|vao\s+(?:duoc|dc|uet)|do\b|dau\b|ngam|chon|phu\s+hop)\b",
             folded,
         ):
             return False
@@ -562,9 +586,19 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
         return question, year, topic, True
     anchor_subject = _programme_subject(anchor, items=items)
     codes = re.findall(r"\bCN\d+\b", anchor_subject, re.I)
+    plural_referent = bool(
+        re.search(
+            r"\b(?:hai|2|ba|3|ca\s+hai|ca\s+2|cac|nhung|may)\s+nganh(?:\s+(?:do|nay|ay|vua\s+roi|vua\s+nay|tren))?\b",
+            folded,
+        )
+    )
     if len(set(code.upper() for code in codes)) > 1 and not local_subject and not correction_followup:
-        return question, year, topic, True
-    subject = current_subject or anchor_subject
+        if plural_referent:
+            subject = anchor_subject
+        else:
+            return question, year, topic, True
+    if not (len(set(code.upper() for code in codes)) > 1 and plural_referent and not local_subject):
+        subject = current_subject or anchor_subject
     if subject_deixis and not subject:
         return question, year, topic, True
     if len(multi_years) > 1:
@@ -675,10 +709,17 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
         evidence = evidence[:24]
     else:
         topics = _detected_topics(query)
+        prog_codes = [c for c, _ in progs if c]
+        code_suffix = (
+            f" {' '.join(prog_codes)}"
+            if prog_codes and len(prog_codes) <= 3 and not re.search(r"\bCN\d+\b", search_query, re.I)
+            else ""
+        )
+        scoped_query = f"{search_query}{code_suffix}"
         retrieval_query = (
-            f"{_TOPIC_QUERY[topic]} {search_query}"
-            if topic in _TOPIC_QUERY and _fold(_TOPIC_QUERY[topic]) not in _fold(search_query)
-            else search_query
+            f"{_TOPIC_QUERY[topic]} {scoped_query}"
+            if topic in _TOPIC_QUERY and _fold(_TOPIC_QUERY[topic]) not in _fold(scoped_query)
+            else scoped_query
         )
         pools = []
         if len(multi_years) > 1:
