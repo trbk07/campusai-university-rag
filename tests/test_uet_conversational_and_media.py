@@ -924,6 +924,35 @@ def test_issue5_media_location_and_qualitative_precision(active_bm25):
     ev = collect_uet_evidence("ngành nào ở UET ít Toán và Lý nhất", bm25, None, selected_year=2026)
     assert len(ev.get("evidence", [])) < 12
 
+    # 4. Specific qualitative curriculum query abstaining must NEVER fall back to generic vague_clarify
+    class MissingCurriculumLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            props = (schema or {}).get("properties", {}) if isinstance(schema, dict) else {}
+            if "answer_vi" in props:
+                return {
+                    "status": "insufficient_evidence",
+                    "answer_vi": "Kho nguồn tuyển sinh UET hiện công bố danh mục ngành và tổ hợp xét tuyển, nhưng chưa có dữ liệu đề cương chi tiết môn học hay tỷ trọng Toán - Lý của từng ngành.",
+                    "cited_evidence_ids": [],
+                    "missing_scope_note": "chưa có dữ liệu đề cương chi tiết từng môn học theo ngành",
+                }
+            return {
+                "intent_mode": "admissions_lookup", "tone": "neutral", "language": "vi", "is_followup": False,
+                "conversational_reply": "", "admissions_query": "UET có ngành nào học ít Toán và Lý nhất không?",
+                "admissions_sub_queries": [], "explore_query": "", "visual_categories": [],
+                "resolved_programmes": [], "resolved_years": [2026], "temporal_mode": "explicit_year",
+            }
+        def complete(self, prompt, **kw):
+            return None
+
+    res_qual = answer_uet(
+        "UET có ngành nào học ít Toán và Lý nhất không?",
+        bm25, None, MissingCurriculumLLM(), selected_year=2026, generation_mode="natural_grounded",
+    )
+    assert res_qual["status"] == "insufficient_evidence"
+    assert res_qual.get("policy_reason") != "vague_clarify"
+    assert "Mình sẵn sàng hỗ trợ nhưng chưa rõ" not in res_qual["answer"]
+    assert "đề cương" in res_qual["answer"].lower() or "môn học" in res_qual["answer"].lower()
+
 
 def test_issue6_postprocessing_and_ui_persistence():
     import subprocess

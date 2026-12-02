@@ -18,6 +18,7 @@ from campusai.rag.uet_evidence import (
     _programme_subject,
     _requested_years,
     collect_uet_evidence,
+    is_qualitative_detail_query,
     latest_official_year,
     normalize_student_query,
     requested_academic_period,
@@ -1328,6 +1329,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             and topic is None
             and not _requested_years(effective_question)
             and not _programme_subject(effective_question, items=items)
+            and not is_qualitative_detail_query(effective_question)
         )
         if unclear_unscoped:
             return {
@@ -1464,6 +1466,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             "Keep clauses from different evidence records separate and preserve negation, units, phone numbers verbatim, conditions, and subject or programme applicability rows. "
             "Do not infer missing values or generate URLs. Put only an unresolved scope name in missing_scope_note; "
             "never put facts there. When status is insufficient_evidence or clarify, always return cited_evidence_ids=[] and include no [E#] markers in answer_vi. "
+            "If the question asks about a specific programme workload, subject-credit balance, detailed syllabus, employment rate, or aid policy that retrieved sources do not publish, NEVER leave answer_vi empty: either answer the supported related admissions dimension from evidence with [E#] (for instance published admission subject combinations) while explicitly stating which syllabus/detail is absent, or set status='insufficient_evidence' with a clear, helpful answer_vi (without unverified 2-digit numbers or URLs) explaining what is not covered in the admissions dataset. "
             "If the evidence cannot answer, use insufficient_evidence; if a required query detail is ambiguous, use clarify.\n"
             + json.dumps({
                 "question": normalize_student_query(effective_question),
@@ -1536,6 +1539,9 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             and not codes
             and not _requested_years(effective_question)
             and not _programme_subject(effective_question, items=items)
+            and not is_qualitative_detail_query(effective_question)
+            and not draft["missing_scope_note"].strip()
+            and len((draft.get("answer_vi") or "").split()) < 8
         ):
             return {
                 "status": "answered",

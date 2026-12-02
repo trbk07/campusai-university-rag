@@ -584,6 +584,18 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     return question + "\nNgữ cảnh từ người hỏi: " + context, year, topic, _needs_programme(question, topic, subject)
 
 
+_QUALITATIVE_DETAIL_RE = re.compile(
+    r"\b(?:it\s+(?:toan|ly|vat\s+ly|hoa|code|lap\s+trinh)|nang\s+ve|kho\s+khong|"
+    r"mon\s+hoc|khung\s+chuong\s+trinh|chuong\s+trinh\s+chi\s+tiet|de\s+cuong|"
+    r"tin\s+chi|hoc\s+phan|ti\s+le\s+viec\s+lam|kkht|vay\s+von|mien\s+giam)\b"
+)
+
+
+def is_qualitative_detail_query(query: str) -> bool:
+    """Return True when the query asks about fine-grained curriculum/policy details outside aggregate tables."""
+    return bool(_QUALITATIVE_DETAIL_RE.search(_fold(query)))
+
+
 def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=None, resolved=None):
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
     prior_users = [text for role, text in validate_history(history) if role == "user"][-2:]
@@ -631,11 +643,7 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
         and not subject
         and not re.search(r"\bCN\d+\b", query, re.I)
         and not _METHOD.search(query)
-        and not re.search(
-            r"\b(?:it\s+(?:toan|ly|vat\s+ly|code|lap\s+trinh)|nang\s+ve|kho\s+khong|"
-            r"mon\s+hoc|khung\s+chuong\s+trinh|chuong\s+trinh\s+chi\s+tiet|ti\s+le\s+viec\s+lam)\b",
-            _fold(query),
-        )
+        and not is_qualitative_detail_query(query)
     )
     broad_tuition = (topic == "tuition" and not subject and not re.search(r"\bCN\d+\b", query, re.I))
     missing_years = []
