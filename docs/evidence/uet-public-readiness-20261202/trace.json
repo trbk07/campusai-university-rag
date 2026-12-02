@@ -1,0 +1,47 @@
+{
+  "url": "https://uet-admissions.vercel.app/",
+  "title": "CampusAI — UET Admissions",
+  "secure_context": true,
+  "navigation_http": 200,
+  "year_options": [
+    "Năm có dữ liệu mới nhất",
+    "2027 · Dự kiến",
+    "2026 · Mới nhất",
+    "2025 · Lịch sử",
+    "2024 · Lịch sử",
+    "2023 · Lịch sử",
+    "2022 · Lịch sử",
+    "2021 · Lịch sử",
+    "2020 · Lịch sử"
+  ],
+  "composer_present": true,
+  "horizontal_overflow_px": 0,
+  "application_requests": [
+    {
+      "url": "https://campusai-uet-admissions-api.onrender.com/ready",
+      "elapsed_ms": 259.69999999925494,
+      "status": 200
+    }
+  ],
+  "browser_exceptions": 0,
+  "native_turns": 0,
+  "provider_calls": 0,
+  "scope": "Public Chrome startup and frontend readiness. Candidate backend commit was not established.",
+  "observed_at_utc": "2026-12-02T09:49:19.098969+00:00",
+  "viewport_px": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshot": {
+    "path": "public-ready.png",
+    "sha256": "730b2c179e0e2bd99fb0fcbfe5a278958467f9fd4d591faecb6ac695a191f219"
+  },
+  "recording": {
+    "local_path": ".local_artifacts/goal-career-public-ui-20261202-retry/videos/web-session.mp4",
+    "bytes": 341404,
+    "sha256": "5bc3bcb9590d60e778f1c560973e4396427c354a04dc1024df021376ed2bffba",
+    "encoded_frames": 18,
+    "decoded_frames": 18,
+    "owner_review": "pending"
+  }
+}
