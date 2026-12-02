@@ -352,8 +352,24 @@ _CONVERSATIONAL_OPENER_RE = re.compile(
 _OOS_TOPIC_CUES_RE = re.compile(
     r"\b(?:gia\s+vang|chung\s+khoan|ty\s+gia|ngoai\s+te|xo\s+so|gia\s+xang|bitcoin|crypto|"
     r"thoi\s+tiet|du\s+bao\s+thoi\s+tiet|troi\s+co\s+mua\s+khong|bong\s+da|world\s+cup|"
-    r"viet\s+code|code\s+cho\s+minh|lap\s+trinh|python|javascript|"
     r"loi\s+404|gold\s+price|stock\s+market|exchange\s+rate|weather\s+forecast|how\s+to\s+cook)\b"
+)
+_TASK_REFUSAL_CUE_RE = re.compile(
+    r"\b(?:viet\s+(?:code|chuong\s+trinh|bai\s+tap|van|essay)|code\s+(?:cho|ho|giup)|"
+    r"lam\s+ho\s+bai(?:\s+tap)?|giai\s+ho\s+bai|tao\s+(?:anh|hinh)|ve\s+anh|"
+    r"write\s+(?:code|a\s+program|an\s+essay)|generate\s+(?:image|picture|code)|do\s+my\s+homework)\b"
+)
+_CAREER_ADVISORY_CUE_RE = re.compile(
+    r"\b(?:ra\s+(?:truong\s+)?lam\s+gi|lam\s+(?:nghe|viec|vi\s+tri)\s+(?:gi|nao)|dinh\s+huong\s+nghe\s+nghiep|"
+    r"nghe\s+nghiep|lo\s+trinh\s+hoc|co\s+hoi\s+nghe\s+nghiep|tuong\s+lai\s+nganh|"
+    r"(?:bi\s+)?ai\s+thay\s+the|thay\s+the\s+het|cai\s+nao\s+ngon\s+hon|ngon\s+hon|"
+    r"thich\s+(?:lam\s+|phat\s+trien\s+|thiet\s+ke\s+)?(?:game|lap\s+trinh|ai|du\s+lieu|robot|web|app|phan\s+mem)|"
+    r"(?:khong|ko|chua)\s+gioi\s+toan|yeu\s+toan|"
+    r"nen\s+hoc\s+nganh|chon\s+nganh|phu\s+hop\s+voi\s+nganh|chuyen\s+nganh\s+nao|career\s+path|job\s+prospects)\b"
+)
+_GENERAL_KNOWLEDGE_CUE_RE = re.compile(
+    r"(?:^\s*[-+]?\d+(?:[.,]\d+)?(?:\s*[+\-*/×÷^=]\s*[-+]?\d*(?:[.,]\d+)?)+(?:\s*(?:bang\s+may|la\s+may|may|gi))?\s*\??\s*$|"
+    r"\b(?:co\s+may\s+(?:chan|mat|canh|ngay|thang)|(?:la\s+gi|viet\s+tat\s+cua\s+gi|giai\s+thich\s+(?:thuat\s+toan|khai\s+niem)|how\s+does\s+\w+\s+work)\b))"
 )
 _NON_UNDERGRAD_UET_RE = re.compile(
     r"\b(?:(?:tien\s+phong|gia\s+(?:phong|thue))\s*(?:ky\s+tuc\s+xa|ktx)|"
@@ -368,6 +384,7 @@ _BANTER_CUE_RE = re.compile(
     r"troll|dua\s+(?:thoi|ti|chut)|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|"
     r"ngao|bot\s+ga|stress|ap\s+luc|met\s+(?:moi|qua|ghe)|buon\s+(?:qua|ghe)|hoi\s+hop|"
     r"so\s+(?:truot|rot)|lo\s+(?:qua|lang)|an\s+com\s+chua|hom\s+nay\s+an\s+gi|2\s+2\s+bang\s+may|"
+    r"nguoi\s+ngoai\s+hanh\s+tinh|dep\s+trai|xinh\s+gai|"
     r"ngu\s+ngon|chao\s+buoi\s+toi|bro\b|bestie\b|"
     r"joke|kidding|funny|awesome|stressed|worried|tired|smart\s+bot)\b"
 )
@@ -498,6 +515,38 @@ def classify_semantic_intent(
         return {"kind": "meta", "intent": "outside_scope", "scores": scores}
     if not has_programme and _OOS_TOPIC_CUES_RE.search(folded) and not _UET_ADMISSIONS_CUE_RE.search(folded):
         return {"kind": "meta", "intent": "outside_scope", "scores": scores}
+    # Out-of-scope action execution tasks in non-LLM heuristic fallback keep outside_scope boundary contract
+    if _TASK_REFUSAL_CUE_RE.search(folded) and not re.search(r"\b(?:ai|nguoi\s+nao|sinh\s+vien\s+nao|tac\s+gia|author|who)\b", folded):
+        return {"kind": "meta", "intent": "outside_scope", "scores": scores}
+
+    # Career & major advisory (distinct from dry UET admissions metric lookups)
+    if (
+        _CAREER_ADVISORY_CUE_RE.search(folded)
+        and not _ADMISSIONS_METRIC_RE.search(folded)
+        and not has_year
+    ) or (
+        _CAREER_ADVISORY_CUE_RE.search(folded)
+        and not re.search(r"\b(?:diem\s+chuan|hoc\s+phi|chi\s+tieu|diem\s+san|nguong|ho\s+so)\b", folded)
+    ):
+        return {"kind": "meta", "intent": "career_advisory", "scores": scores}
+
+    # General everyday knowledge / simple arithmetic (never route to UET outside_scope or clarify)
+    folded_ops = "".join(
+        ch for ch in unicodedata.normalize("NFD", str(question or "").casefold().replace("đ", "d"))
+        if not unicodedata.combining(ch)
+    )
+    if (
+        (_GENERAL_KNOWLEDGE_CUE_RE.search(folded) or _GENERAL_KNOWLEDGE_CUE_RE.search(folded_ops))
+        and not _BANTER_CUE_RE.search(folded)
+        and not _ADMISSIONS_METRIC_RE.search(folded)
+        and not _UET_ADMISSIONS_CUE_RE.search(folded)
+        and not _CAMPUS_EXPLORE_RE.search(folded)
+        and not _OOS_TOPIC_CUES_RE.search(folded)
+        and not _NON_UNDERGRAD_UET_RE.search(folded)
+        and "uet" not in words
+    ):
+        return {"kind": "meta", "intent": "general_knowledge", "scores": scores}
+
     if best_meta == "outside_scope" and best_meta_score >= 0.14 and best_meta_score > best_topic_score + 0.03 and best_meta_score > meta_scores.get("banter", 0.0) + 0.02:
         # Guard against "UET" queries accidentally hitting outside_scope
         if "uet" not in words and "cong nghe" not in folded and "dhcn" not in words:

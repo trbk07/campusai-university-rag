@@ -1279,3 +1279,101 @@ def test_style_adjust_validation_cache_scope_timeout_cancellation_and_tuition_un
     assert res_condense["status"] == "answered" and res_condense["policy_reason"] == "style_adjust"
     assert "44.000.000" in res_condense["answer"] and "[1]" in res_condense["answer"]
     assert "vẫn đang nghe bạn nói nè" not in res_condense["answer"]
+
+
+def test_comprehensive_intelligence_career_advisory_and_general_knowledge_upgrade(active_bm25):
+    from campusai.llm.client import LLMResponse
+    from campusai.rag.uet_nlu import should_skip_nlu_fast_path
+
+    bm25, _ = active_bm25
+
+    # 1. Fast-path must never short-circuit career advisory, general knowledge, humor, or execution-vs-concept questions
+    for non_fast in (
+        "1+1= mấy",
+        "con chó có mấy chân",
+        "quicksort là gì",
+        "code cho t bài quicksort đi",
+        "học cntt ra làm gì",
+        "t thích game nhưng ko giỏi toán thì học ngành gì",
+        "AI với khoa học máy tính cái nào ngon hơn",
+        "học IT có bị AI thay thế hết ko",
+        "uet có tuyển người ngoài hành tinh ko",
+    ):
+        assert should_skip_nlu_fast_path(non_fast, is_direct_candidate=True) is False, non_fast
+
+    # 2. Heuristic intent & general arithmetic fallback never collapse to outside_scope or vague_clarify
+    assert classify_semantic_intent("1+1= mấy")["intent"] == "general_knowledge"
+    assert classify_semantic_intent("con chó có mấy chân")["intent"] == "general_knowledge"
+    assert classify_semantic_intent("học cntt ra làm gì")["intent"] == "career_advisory"
+    assert classify_semantic_intent("AI với khoa học máy tính cái nào ngon hơn")["intent"] == "career_advisory"
+
+    r_math = answer_uet("1+1= mấy", bm25, None, None, _skip_nlu=True)
+    assert r_math["status"] == "answered" and r_math["policy_reason"] == "general_knowledge" and "2" in r_math["answer"]
+
+    # 3. Career advisory NLU mode blends deep career guidance with verified UET data cleanly without fake [1] markers
+    captured_payloads = []
+    class _CareerAdvisorLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            return {
+                "intent_mode": "career_advisory",
+                "tone": "casual",
+                "language": "vi",
+                "is_followup": False,
+                "conversational_reply": "",
+                "career_query": "Thích làm game nhưng lo yếu Toán; cần tư vấn vị trí thực tế, lộ trình học tập và ngành UET phù hợp.",
+                "admissions_query": "",
+                "admissions_sub_queries": [],
+                "explore_query": "",
+                "visual_categories": [],
+                "resolved_programmes": [],
+                "resolved_years": [],
+                "temporal_mode": "unspecified",
+            }
+        def complete(self, prompt, **kw):
+            captured_payloads.append(prompt)
+            return LLMResponse(
+                "Làm game không chỉ có mỗi code engine hay toán 3D nặng đâu nha! Bạn có thể đi theo hướng Gameplay/UI, Game Design, Technical Art hoặc QA. "
+                "Lộ trình hợp lý là bắt đầu làm game nhỏ với Unity/Godot để luyện tư duy logic thực tế, đồng thời củng cố dần đại số tuyến tính và vector qua dự án.",
+                {},
+                12.0,
+            )
+
+    r_career = answer_uet(
+        "t thích game nhưng ko giỏi toán thì học ngành gì",
+        bm25, None, _CareerAdvisorLLM(), selected_year=2026,
+    )
+    assert r_career["status"] == "answered" and r_career["policy_reason"] == "career_advisory"
+    assert r_career["citations"] == []
+    assert "Unity" in r_career["answer"] and "CN1" in captured_payloads[0]
+
+    # 4. Rector-only explore strips Vice-Rectors and FIT faculty counts even from payload sent to llm.complete
+    seen_explore_sources = []
+    class _ExploreCheckLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            return {
+                "intent_mode": "explore", "tone": "neutral", "language": "vi", "is_followup": False,
+                "conversational_reply": "", "admissions_query": "", "admissions_sub_queries": [],
+                "explore_query": "Hiệu trưởng Trường Đại học Công nghệ ĐHQGHN là ai?",
+                "visual_categories": [], "resolved_programmes": [], "resolved_years": [],
+                "temporal_mode": "unspecified",
+            }
+        def complete(self, prompt, **kw):
+            seen_explore_sources.append(prompt)
+            return LLMResponse("Hiệu trưởng Trường Đại học Công nghệ – ĐHQGHN (VNU-UET) là **GS. TS. Chử Đức Trình** [1].", {}, 8.0)
+
+    r_rector = answer_uet("hiệu trưởng uet là ai", bm25, None, _ExploreCheckLLM(), selected_year=2026)
+    assert r_rector["status"] == "answered" and "Chử Đức Trình" in r_rector["answer"]
+    assert seen_explore_sources and "Phó Hiệu trưởng" not in seen_explore_sources[0] and "100 cán bộ" not in seen_explore_sources[0]
+
+    # 5. Emotional sharing fallback stays empathetic without forced admissions redirect
+    r_stress = answer_uet("dạo này t buồn với stress quá bro ơi", bm25, None, None, _skip_nlu=True)
+    assert r_stress["status"] == "answered" and r_stress["policy_reason"] == "banter"
+    assert "tuyển sinh" not in r_stress["answer"].lower()
+
+    # 6. Multi-clause career advisory ("thích làm game nhưng ko giỏi toán, ra trường làm vị trí gì") never emits outside_scope banner
+    r_game_fb = answer_uet(
+        "t thích làm game nhưng ko giỏi toán lắm thì nên theo ngành nào, ra trường làm những vị trí gì thực tế?",
+        bm25, None, None, _skip_nlu=True,
+    )
+    assert r_game_fb["policy_reason"] == "career_advisory"
+    assert "ngoài phạm vi" not in r_game_fb["answer"].lower()

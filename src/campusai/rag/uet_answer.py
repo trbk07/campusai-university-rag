@@ -25,7 +25,7 @@ from campusai.rag.uet_evidence import (
     requested_academic_period,
     resolve_uet_question,
 )
-from campusai.rag.uet_intent import classify_semantic_intent, is_english_query
+from campusai.rag.uet_intent import classify_semantic_intent, is_english_query, normalize_smart_punctuation
 from campusai.rag.uet_media import (
     needs_visual_media,
     retrieve_uet_media,
@@ -510,30 +510,272 @@ def _attach_verified_media(result: dict, question: str, history) -> dict:
     return result
 
 
+def _safe_eval_arithmetic(question: str) -> str | None:
+    """Safely evaluate simple standalone arithmetic queries without executing arbitrary code."""
+    import ast
+    import operator
+
+    plain = normalize_smart_punctuation(str(question or "")).strip()
+    m = re.match(
+        r"^\s*([-+]?\d+(?:[.,]\d+)?(?:\s*[+\-*/×÷^]\s*[-+]?\d+(?:[.,]\d+)?)+)"
+        r"(?:\s*=.*|\s*(?:bằng|bang|là|la)\s*(?:mấy|may|bao\s+nhiêu|bao\s+nhieu|gì|gi))?\s*\??\s*$",
+        plain,
+        re.IGNORECASE,
+    )
+    if not m:
+        return None
+    expr_raw = m.group(1).replace(",", ".").replace("×", "*").replace("÷", "/").replace("^", "**")
+    ops = {
+        ast.Add: operator.add,
+        ast.Sub: operator.sub,
+        ast.Mult: operator.mul,
+        ast.Div: operator.truediv,
+        ast.Pow: operator.pow,
+    }
+    uops = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+
+    def _eval(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return float(node.value)
+        if isinstance(node, ast.UnaryOp) and type(node.op) in uops:
+            return uops[type(node.op)](_eval(node.operand))
+        if isinstance(node, ast.BinOp) and type(node.op) in ops:
+            right = _eval(node.right)
+            if isinstance(node.op, ast.Pow) and abs(right) > 20:
+                raise ValueError("exponent_too_large")
+            if isinstance(node.op, ast.Div) and right == 0:
+                raise ValueError("division_by_zero")
+            return ops[type(node.op)](_eval(node.left), right)
+        raise ValueError("unsupported_ast")
+
+    try:
+        val = _eval(ast.parse(expr_raw, mode="eval").body)
+    except (SyntaxError, ValueError, OverflowError, ZeroDivisionError):
+        return None
+    if not (isinstance(val, float) and abs(val) < 1e12):
+        return None
+    val_str = str(int(val)) if val.is_integer() else f"{val:.6g}".rstrip("0").rstrip(".")
+    disp_expr = re.sub(r"\s*([+\-*/×÷^])\s*", r" \1 ", m.group(1).strip())
+    return f"{disp_expr} = {val_str}"
+
+
+def _general_knowledge_reply(question: str, *, history=None, llm=None, english: bool = False) -> dict:
+    """Answer everyday factual, math, and conceptual queries cleanly without forcing admissions RAG."""
+    arith = _safe_eval_arithmetic(question)
+    if arith:
+        return {
+            "status": "answered",
+            "year": None,
+            "topic": None,
+            "answer": f"{arith}." if english else f"{arith} nha!",
+            "citations": [],
+            "policy_reason": "general_knowledge",
+            "direct_response": True,
+        }
+    if callable(getattr(llm, "complete", None)):
+        dialogue = _format_dialogue_context(history, max_turns=4)
+        lang_hint = "English" if english else "Vietnamese"
+        sys_prompt = (
+            "You are CampusAI, a smart, approachable AI assistant created by FIT students at VNU-UET.\n"
+            f"Answer the user's general knowledge or conceptual question directly, accurately, and naturally in {lang_hint}.\n"
+            "Rules:\n"
+            "- Be clear, helpful, and well-structured (1-3 crisp sentences for simple facts; brief intuitive breakdown + example for algorithms/tech concepts).\n"
+            "- Do NOT refuse general knowledge or force a redirect back to UET admissions.\n"
+            "- Never fabricate official VNU-UET numbers or citations."
+        )
+        try:
+            resp = llm.complete(
+                json.dumps({"recent_dialogue": dialogue, "question": question}, ensure_ascii=False),
+                system_prompt=sys_prompt,
+                generationConfig={"temperature": 0.25, "maxOutputTokens": 480},
+            )
+            txt = (resp.text or "").strip()
+            if txt:
+                return {
+                    "status": "answered",
+                    "year": None,
+                    "topic": None,
+                    "answer": txt,
+                    "citations": [],
+                    "policy_reason": "general_knowledge",
+                    "conversational_llm": True,
+                }
+        except (LLMError, LLMRateLimitError, ValueError, TypeError):
+            pass
+    fallback_msg = (
+        "I can answer general knowledge and concept questions when the AI model is available, though my AI quota is briefly busy right now—please try again in a moment."
+        if english else
+        "Hiện hệ thống AI đang bận hoặc tạm quá tải nên chưa tổng hợp trọn vẹn phần giải thích kiến thức chung này ngay lúc này; bạn thử gửi lại sau vài giây nhé."
+    )
+    return {
+        "status": "answered",
+        "year": None,
+        "topic": None,
+        "answer": fallback_msg,
+        "citations": [],
+        "policy_reason": "general_knowledge",
+        "degraded_fallback": True,
+    }
+
+
+def _task_refusal_reply(question: str, *, history=None, llm=None, english: bool = False) -> dict:
+    """Decline out-of-scope execution tasks warmly in FIT student voice while separating explanation from execution."""
+    if callable(getattr(llm, "complete", None)):
+        dialogue = _format_dialogue_context(history, max_turns=4)
+        lang_hint = "English" if english else "Vietnamese"
+        sys_prompt = (
+            "You are CampusAI, built by FIT students at VNU-UET.\n"
+            f"Politely decline this out-of-scope execution task (writing full code/assignments, generating images, external chores) in {lang_hint} in 1-2 natural, creative FIT-student sentences.\n"
+            "Clearly mention that while you cannot execute/generate it directly, you CAN explain the underlying concept, career path, or VNU-UET study roadmap if helpful."
+        )
+        try:
+            resp = llm.complete(
+                json.dumps({"recent_dialogue": dialogue, "message": question}, ensure_ascii=False),
+                system_prompt=sys_prompt,
+                generationConfig={"temperature": 0.3, "maxOutputTokens": 260},
+            )
+            txt = (resp.text or "").strip()
+            if txt:
+                return {
+                    "status": "answered",
+                    "year": None,
+                    "topic": None,
+                    "answer": txt,
+                    "citations": [],
+                    "policy_reason": "task_refusal",
+                    "conversational_llm": True,
+                }
+        except (LLMError, LLMRateLimitError, ValueError, TypeError):
+            pass
+    default_msg = (
+        "I was built by FIT-UET students, so I don't directly execute tasks like writing full programs, completing homework, or generating images — though I'm happy to explain concepts, discuss tech careers, or guide you on VNU-UET pathways!"
+        if english else
+        "Mình là AI do sinh viên nhà FIT – UET tạo ra, nên hiện chưa được trang bị chức năng viết code hoàn chỉnh, làm hộ bài tập hay tạo ảnh trực tiếp. Bù lại, mình có thể giải thích thuật toán, khái niệm công nghệ hoặc tư vấn lộ trình ngành học và xét tuyển tại UET cho bạn nhé!"
+    )
+    return {
+        "status": "answered",
+        "year": None,
+        "topic": None,
+        "answer": default_msg,
+        "citations": [],
+        "policy_reason": "task_refusal",
+        "direct_response": True,
+    }
+
+
+def _career_advisory_reply(
+    question: str,
+    *,
+    career_query: str = "",
+    history=None,
+    llm=None,
+    items=None,
+    uet_res: dict | None = None,
+    english: bool = False,
+) -> dict:
+    """Provide personalized, realistic major and career guidance, keeping verified UET facts distinct."""
+    from campusai.rag.uet_intent import extract_corpus_programmes
+
+    citations = list((uet_res or {}).get("citations") or [])
+    uet_text = str((uet_res or {}).get("answer") or "").strip() if (uet_res and uet_res.get("status") == "answered") else ""
+    progs = extract_corpus_programmes(items) if items else ()
+    prog_summary = ", ".join(f"{c}: {n}" for c, n in progs[:22])
+
+    if callable(getattr(llm, "complete", None)):
+        dialogue = _format_dialogue_context(history, max_turns=6)
+        lang_hint = "English" if english else "Vietnamese"
+        sys_prompt = (
+            "You are CampusAI, a knowledgeable, thoughtful FIT–VNU-UET student advisor helping users with majors, career paths, and skill development.\n"
+            f"Respond naturally and thoroughly in {lang_hint} tailored directly to the user's interests, strengths, worries, finances, and goals.\n"
+            "Rules:\n"
+            "- Explain concrete job roles, day-to-day work, core skills/tools, portfolio/internship steps, and cross-major transition paths — never just dump a bare list of job titles.\n"
+            "- When comparing majors or addressing fears (e.g., 'thích game nhưng không giỏi toán', 'AI vs KHMT', 'AI thay thế IT?'), give an objective, realistic tradeoff analysis and actionable learning path; NEVER assume high-cutoff/'hot' majors fit everyone or make rigid verdicts about the user's potential.\n"
+            "- Clearly separate general industry/career guidance from verified VNU-UET official facts.\n"
+            "- STRICT DATA INTEGRITY: NEVER fabricate salaries, graduate employment percentages, corporate partner lists, or unverified UET course syllabi. If verified_uet_facts is provided, weave ONLY those verified facts accurately keeping their [1], [2] markers verbatim; if no verified_uet_facts applies, omit [1] markers completely.\n"
+            "- Avoid robotic boilerplate or forced admissions sales pitches."
+        )
+        payload = {
+            "user_question": question,
+            "career_focus": career_query or question,
+            "recent_dialogue": dialogue,
+            "uet_official_programmes_catalog": prog_summary,
+            **({"verified_uet_facts": uet_text, "citations_count": len(citations)} if uet_text else {}),
+        }
+        try:
+            resp = llm.complete(
+                json.dumps(payload, ensure_ascii=False),
+                system_prompt=sys_prompt,
+                generationConfig={"temperature": 0.35, "maxOutputTokens": 920},
+            )
+            txt = (resp.text or "").strip()
+            if txt:
+                cited_nums = {int(n) for n in re.findall(r"\[(\d+)\]", txt)}
+                if not citations:
+                    txt = re.sub(r"\s*\[\d+\]", "", txt).strip()
+                elif not cited_nums.issubset(set(range(1, len(citations) + 1))):
+                    txt = f"{re.sub(r'\s*\[\d+\]', '', txt).strip()}\n\n{uet_text}" if uet_text else re.sub(r"\s*\[\d+\]", "", txt).strip()
+                out = {
+                    "status": "answered",
+                    "year": (uet_res or {}).get("year") if citations else None,
+                    "topic": (uet_res or {}).get("topic") if citations else None,
+                    "answer": _dedupe_response_blocks(txt),
+                    "citations": citations,
+                    "policy_reason": "career_advisory",
+                    "conversational_llm": True,
+                }
+                for key in ("effective_years", "year_status", "media"):
+                    if uet_res and uet_res.get(key):
+                        out[key] = uet_res[key]
+                return out
+        except (LLMError, LLMRateLimitError, ValueError, TypeError):
+            pass
+
+    if uet_text:
+        return {**(uet_res or {}), "policy_reason": "career_advisory"}
+    offline_msg = (
+        "I can help analyze tech majors, daily job roles, skills, and learning paths personalized to your strengths and interests, though the AI advisor is temporarily rate-limited right now—please retry in a moment."
+        if english else
+        "Mình có thể tư vấn sâu về định hướng ngành công nghệ, công việc thực tế, bộ kỹ năng cần chuẩn bị và lộ trình học tập phù hợp với thế mạnh của bạn; hiện hệ thống AI đang chạm hạn mức tạm thời nên chưa sinh phân tích chi tiết lúc này — bạn thử gửi lại sau vài giây nhé."
+    )
+    return {
+        "status": "answered",
+        "year": None,
+        "topic": None,
+        "answer": offline_msg,
+        "citations": [],
+        "policy_reason": "career_advisory",
+        "degraded_fallback": True,
+    }
+
+
 def _deterministic_banter(question: str, *, english: bool = False) -> str:
     """Warm, witty, varied non-LLM fallback for jokes, praise, teasing, emotions, and everyday chat."""
     folded = _fold_policy_text(question)
     if re.search(r"\b2\s*\+\s*2\b", question):
         return "Bằng 4 nha! Nhẩm nhanh thế này thì làm Toán xét tuyển chắc mượt rồi 😄 Bạn đang ngắm ngành nào ở UET hay chỉ test thử mình thôi?"
+    if re.search(r"\b(?:ngoai\s+hanh\s+tinh)\b", folded):
+        return "Hiện UET mới nhận hồ sơ của các bạn Trái Đất thôi nha 👽 Nếu có phi thuyền đáp xuống 144 Xuân Thủy chắc nhà trường phải cập nhật lại quy chế tuyển sinh mất!"
+    if re.search(r"\b(?:dep\s+trai|xinh\s+gai)\b", folded):
+        return "Chưa nhìn thấy bạn nên mình chưa kiểm chứng được, nhưng sự tự tin thì có vẻ đủ điểm rồi đấy 😎"
     if re.search(r"\b(?:thong\s+minh|dinh\s+qua|gioi\s+(?:qua|ghe|that)|hay\s+(?:qua|ghe)|xinh|cute|ngoan|smart|clever|awesome|good\s+job)\b", folded):
         if english:
-            return "Haha, thank you! You're making my circuits blush a bit. Whenever you want to explore VNU-UET or just chat, I'm ready!"
-        return "Nghe câu này mát lòng mát dạ ghê! Cứ giữ phong độ giao tiếp thoải mái thế này nhé, có câu hỏi gì khó hoặc chuyện vui cứ tung sang đây."
+            return "Haha, thank you! You're making my circuits blush a bit. Whenever you want to talk tech, majors, or VNU-UET, I'm here!"
+        return "Nghe câu này mát lòng mát dạ ghê! Cứ giữ phong độ giao tiếp thoải mái thế này nhé, cần tâm sự hay hỏi chuyện gì cứ tung sang đây."
     if re.search(r"\b(?:troll|dua\s+(?:thoi|ti|chut)|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|ngao|bot\s+ga|joke|kidding|funny)\b", folded):
         if english:
-            return "Haha fair enough! Even an AI needs a little humor between cutoff tables—what kind of vibe are we going for next?"
-        return "Haha bắt bài được nhé! Mình giữ bộ nhớ mượt lắm chứ không dễ bị troll đâu—nếu cần chém gió cho đỡ căng hoặc quay lại kèo tuyển sinh UET thì cứ ới mình một tiếng."
+            return "Haha fair enough! Even an AI appreciates good humor—what's on your mind?"
+        return "Haha bắt bài được nhé! Mình giữ bộ nhớ mượt lắm chứ không dễ bị troll đâu—đang muốn chém gió gì tiếp nào?"
     if re.search(r"\b(?:stress|ap\s+luc|met\s+(?:moi|qua|ghe)|buon\s+(?:qua|ghe)|hoi\s+hop|so\s+(?:truot|rot)|lo\s+(?:qua|lang)|stressed|worried|tired)\b", folded):
         if english:
-            return "Take a deep breath—exam season pressure is super real, and feeling nervous just means you care. Take it step by step; I'm right here if you want to bounce ideas or check concrete options calmly."
-        return "Hít thở sâu một nhịp đã nha—ôn thi mà áp lực với hồi hộp là chuyện ai cũng trải qua hết, chứng tỏ bạn rất nghiêm túc với mục tiêu của mình. Cứ nghỉ tay uống ngụm nước rồi mình cùng gỡ từng bước cho nhẹ đầu nhé."
+            return "Take a deep breath—feeling stressed or worn out is completely valid. Take things one small step at a time; I'm here to listen whenever you want to talk."
+        return "Hít thở sâu một nhịp đã nha—cảm thấy áp lực, mệt mỏi hay lo lắng là điều rất bình thường. Cứ nghỉ tay uống ngụm nước, nếu muốn tâm sự hay gỡ rối từng chút một thì mình luôn ở đây lắng nghe bạn."
     if re.search(r"\b(?:hom\s+nay\s+an\s+gi|an\s+com\s+chua)\b", folded):
         return "Mình chạy bằng điện với dữ liệu nên lúc nào cũng no pin rồi! Còn bạn thì nhớ ăn uống đủ chất (phở, bún chả hay cơm rang đều ổn áp) để còn giữ sức học và chill nha."
     if re.search(r"\b(?:viet\s+code|code\s+cho\s+minh)\b", folded):
-        return "Nghe mùi dân hệ công nghệ rồi đây! Mình chuyên sâu nhất về tư vấn & khám phá VNU-UET (đặc biệt mảng CNTT/CS tại trường), nên không nhận code thay bài tập đâu nha — nhưng tán gẫu về ngành IT thì lúc nào cũng sẵn sàng."
+        return "Nghe mùi dân hệ công nghệ rồi đây! Mình là AI do sinh viên nhà FIT tạo ra nên hiện chưa nhận viết code hộ, nhưng bàn về thuật toán, ngành IT hay lộ trình học tập thì lúc nào cũng sẵn sàng."
     if english:
-        return "I'm here and listening! Feel free to keep chatting casually or ask about anything at VNU-UET whenever you'd like."
-    return "Mình vẫn đang nghe bạn nói nè! Muốn tán gẫu tiếp cho vui hay quay sang khám phá chuyện trường lớp, tuyển sinh UET đều thoải mái nha."
+        return "I'm here and listening! Feel free to chat casually or share whatever is on your mind."
+    return "Mình đang nghe bạn nè! Có chuyện gì thú vị, muốn tán gẫu, hỏi kiến thức hay bàn về định hướng học tập – UET cứ chia sẻ thoải mái nhé."
 
 
 def _conversational_reply(question: str, *, history=None, llm=None, english: bool = False) -> dict:
@@ -611,8 +853,18 @@ def _campus_explore_reply(
             or "hiệu trưởng" in str(o.get("summary") or "").casefold()
         ]
         if focused_ov:
-            overviews = focused_ov[:1]
-    want_media = force_visual or bool(requested_categories) or needs_visual_media(question, history=history)
+            ov0 = dict(focused_ov[0])
+            m_rec_clean = re.search(
+                r"(Hiệu trưởng\s*:\s*[^\n]+?)(?=\s*(?:Phó\s+Hiệu\s+trưởng|$))",
+                str(ov0.get("summary") or ""),
+                re.I,
+            )
+            if m_rec_clean:
+                ov0["summary"] = m_rec_clean.group(1).strip()
+            overviews = [ov0]
+    want_media = (force_visual or bool(requested_categories) or needs_visual_media(question, history=history)) and not (
+        rector_only and not re.search(r"\b(?:hinh\s+anh|xem\s+anh|co\s+anh|photos?|pictures?)\b", folded_q)
+    )
     media = (
         retrieve_uet_media(
             question,
@@ -1435,7 +1687,33 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     question=question,
                     english=lang_en,
                 )
-            if mode in {"banter", "general_knowledge", "task_refusal"}:
+            if mode == "general_knowledge":
+                reply_txt = plan["conversational_reply"]
+                if reply_txt:
+                    return _finalize_uet_result({
+                        "status": "answered",
+                        "year": None,
+                        "topic": None,
+                        "answer": reply_txt,
+                        "citations": [],
+                        "policy_reason": mode,
+                        "conversational_llm": True,
+                    })
+                return _finalize_uet_result(_general_knowledge_reply(question, history=history, llm=llm, english=lang_en))
+            if mode == "task_refusal":
+                reply_txt = plan["conversational_reply"]
+                if reply_txt:
+                    return _finalize_uet_result({
+                        "status": "answered",
+                        "year": None,
+                        "topic": None,
+                        "answer": reply_txt,
+                        "citations": [],
+                        "policy_reason": mode,
+                        "conversational_llm": True,
+                    })
+                return _finalize_uet_result(_task_refusal_reply(question, history=history, llm=llm, english=lang_en))
+            if mode == "banter":
                 reply_txt = plan["conversational_reply"]
                 if not reply_txt:
                     return _finalize_uet_result(_conversational_reply(question, history=history, llm=llm, english=lang_en))
@@ -1535,6 +1813,34 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     force_visual=bool(plan["visual_categories"]),
                     has_bridge=bool(plan["conversational_reply"]),
                 )
+            if mode == "career_advisory":
+                uet_res = None
+                if len(sub_qs) >= 2:
+                    uet_res = _execute_sub_queries_parallel(
+                        sub_qs, bm25=bm25, dense=dense, llm=llm, selected_year=eff_year,
+                        history=None, generation_mode=generation_mode,
+                        allow_provider_fallback=allow_provider_fallback, english=lang_en,
+                    )
+                elif adm_q:
+                    uet_res = answer_uet(
+                        adm_q, bm25, dense, llm, selected_year=eff_year, history=None,
+                        generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
+                        _skip_decompose=True, _skip_nlu=True,
+                    )
+                elif exp_q:
+                    uet_res = _campus_explore_reply(
+                        exp_q, history=None, llm=llm, english=lang_en,
+                        requested_categories=plan["visual_categories"], force_visual=bool(plan["visual_categories"]),
+                    )
+                return _finalize_uet_result(_career_advisory_reply(
+                    question,
+                    career_query=plan.get("career_query") or question,
+                    history=history,
+                    llm=llm,
+                    items=items,
+                    uet_res=uet_res,
+                    english=lang_en,
+                ))
             if adm_res is not None or exp_res is not None:
                 return _finalize_uet_result(_merge_planned_response(
                     bridge=plan["conversational_reply"],
@@ -1544,7 +1850,16 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     question=exp_q or adm_q or question,
                     history=(history if is_narrow_followup else None),
                 ))
-    if not _skip_decompose:
+    whole_sem_pre = classify_semantic_intent(
+        question,
+        has_programme=bool(_programme_subject(question, items=items)),
+        has_year=bool(_requested_years(question)),
+        has_history=bool(history),
+    )
+    if not _skip_decompose and not (
+        whole_sem_pre["kind"] == "meta"
+        and whole_sem_pre["intent"] in {"career_advisory", "general_knowledge", "banter", "style_adjust"}
+    ):
         clauses = _split_mixed_clauses(question)
         if len(clauses) >= 2:
             meta_prefixes: list[str] = []
@@ -1613,6 +1928,14 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             question,
             history,
         )
+    if semantic_meta == "career_advisory":
+        return _finalize_uet_result(_career_advisory_reply(
+            question, history=history, llm=llm, items=items, english=english,
+        ))
+    if semantic_meta == "general_knowledge":
+        return _finalize_uet_result(_general_knowledge_reply(question, history=history, llm=llm, english=english))
+    if semantic_meta == "task_refusal":
+        return _finalize_uet_result(_task_refusal_reply(question, history=history, llm=llm, english=english))
     if semantic_meta == "style_adjust":
         return _inherit_style_adjust_grounding(
             "",
