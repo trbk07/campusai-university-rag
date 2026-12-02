@@ -713,7 +713,8 @@ def _career_advisory_reply(
                 if not citations:
                     txt = re.sub(r"\s*\[\d+\]", "", txt).strip()
                 elif not cited_nums.issubset(set(range(1, len(citations) + 1))):
-                    txt = f"{re.sub(r'\s*\[\d+\]', '', txt).strip()}\n\n{uet_text}" if uet_text else re.sub(r"\s*\[\d+\]", "", txt).strip()
+                    clean_txt = re.sub(r"\s*\[\d+\]", "", txt).strip()
+                    txt = f"{clean_txt}\n\n{uet_text}" if uet_text else clean_txt
                 out = {
                     "status": "answered",
                     "year": (uet_res or {}).get("year") if citations else None,
