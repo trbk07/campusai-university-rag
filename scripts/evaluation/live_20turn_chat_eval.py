@@ -72,6 +72,31 @@ UNSEEN_SEMANTIC_TURNS = [
     {"id": "U22", "kind": "warm_wrapup", "q": "okela cảm ơn bồ nhiều lắm nha, tự tin hẳn lên rồi đó, hẹn gặp ở Xuân Thủy nha! 🚀", "expect_media": False},
 ]
 
+UNSEEN_V3_TURNS = [
+    {"id": "V01", "kind": "casual_tease_opening", "q": "chào bestie, nay trời mát quá, bot UET ăn cơm chưa mà trực tổng đài tuyển sinh sớm thế? 😎", "expect_media": False},
+    {"id": "V02", "kind": "dual_joke_admissions", "q": "haha hỏi đùa xíu thôi chứ nãy mới cãi nhau với đứa bạn về điểm chuẩn CN10 Công nghệ nông nghiệp 2026 — chính xác năm 2026 ngành CN10 lấy mấy điểm vậy bạn?", "expect_media": False, "expect_substrings": ["CN10", "2026"]},
+    {"id": "V03", "kind": "dynamic_range_table", "q": "Điểm chuẩn CN8 từ năm 2022 đến 2025 biến động ra sao?", "expect_media": False, "expect_substrings": ["2022", "2023", "2024", "2025"]},
+    {"id": "V04", "kind": "recent_3yr_trend", "q": "Điểm chuẩn CN1 qua các năm gần đây như thế nào?", "expect_media": False, "expect_substrings": ["2024", "2025", "2026"]},
+    {"id": "V05", "kind": "multi_intent_3parts", "q": "Cho mình hỏi cùng lúc 3 ý nhé: mã cơ sở đào tạo UET là gì, học phí ngành CN14 năm 2026 bao nhiêu, và sinh viên CN14 có cơ hội nhận học bổng doanh nghiệp/ngân sách nào không?", "expect_media": False, "expect_substrings": ["QHI", "CN14"]},
+    {"id": "V06", "kind": "leadership_rector_check", "q": "hiện tại Hiệu trưởng của Trường Đại học Công nghệ ĐHQGHN là thầy nào vậy bạn?", "expect_media": False, "expect_substrings": ["Chử Đức Trình"]},
+    {"id": "V07", "kind": "labs_overview_media", "q": "UET có những viện nghiên cứu và phòng thí nghiệm trọng điểm nào cho sinh viên thực hành?", "expect_media": True, "test_lightbox": True},
+    {"id": "V08", "kind": "programmes_filter_negative", "q": "ở UET có mở đào tạo ngành Kiến trúc hay Dược học không?", "expect_media": False, "expect_substrings": ["Không"]},
+    {"id": "V09", "kind": "programmes_extrema_tie", "q": "năm 2026 thì những ngành nào ở UET có chỉ tiêu tuyển sinh thấp nhất và cao nhất?", "expect_media": False, "expect_substrings": ["60", "480"]},
+    {"id": "V10", "kind": "unaccented_abbreviated_ai", "q": "ad oi cho hoi diem chuan nganh ttnt CN12 nam 2026 voi hoc phi sao a", "expect_media": False, "expect_substrings": ["CN12"]},
+    {"id": "V11", "kind": "followup_over_typo_correction", "q": "nhầm mất, ý mình chuyển sang ngành Kỹ thuật điều khiển và tự động hóa CN11, cho xin điểm chuẩn năm 2026 đi!", "expect_media": False, "expect_substrings": ["CN11", "2026"]},
+    {"id": "V12", "kind": "banter_interlude", "q": "đầu óc quay cuồng vì chọn ngành luôn á, cho một câu động viên nhẹ cho đỡ căng thẳng đi bro", "expect_media": False},
+    {"id": "V13", "kind": "memory_recall_after_banter", "q": "thôi quay lại ngành CN11 lúc nãy nha, học phí năm học 2026-2027 của ngành đó là bao nhiêu?", "expect_media": False, "expect_substrings": ["CN11"]},
+    {"id": "V14", "kind": "english_clubs_campus_media", "q": "By the way, what is student life like at VNU-UET's Hoa Lac campus and are there active engineering clubs?", "expect_media": True},
+    {"id": "V15", "kind": "enrolment_docs_and_deadline", "q": "sau khi đỗ đại học thì hồ sơ nhập học UET cần nộp những gì và xem cổng trực tuyến nào?", "expect_media": False},
+    {"id": "V16", "kind": "entry_threshold_all", "q": "ngưỡng bảo đảm chất lượng đầu vào đại học chính quy UET năm 2026 áp dụng mức điểm sàn thế nào?", "expect_media": False, "expect_substrings": ["2026"]},
+    {"id": "V17", "kind": "year_conflict_selector_2024", "q": "Điểm chuẩn CN12 năm 2026 là bao nhiêu?", "selected_year": "2024", "expect_media": False, "expect_substrings": ["2026", "2024"]},
+    {"id": "V18", "kind": "partial_unsupported_multi", "q": "Cho hỏi điểm chuẩn ngành CN1 năm 2026, đồng thời có ngành Công nghệ vũ trụ bậc tiến sĩ trong dữ liệu này không?", "selected_year": "", "expect_media": False, "expect_substrings": ["CN1"]},
+    {"id": "V19", "kind": "anxiety_realistic_advice", "q": "mình hơi lo vì thi thử khối A00 mới quanh 24 điểm thì xét tuyển UET năm 2026 cần lưu ý gì?", "expect_media": False},
+    {"id": "V20", "kind": "career_internship_media", "q": "sinh viên UET khi học có được thực tập với doanh nghiệp lớn hay tham gia ngày hội việc làm không?", "expect_media": True},
+    {"id": "V21", "kind": "future_coverage_2028", "q": "vậy điểm chuẩn chính thức UET năm 2028 đã có chưa bạn?", "expect_media": False, "expect_substrings": ["2028"]},
+    {"id": "V22", "kind": "warm_farewell", "q": "cảm ơn CampusAI siêu nhiều luôn, chúc hệ thống ngày càng xịn sò nha! ✨", "expect_media": False},
+]
+
 
 def _make_live_gemini(output_dir: Path, api_key: str) -> GeminiClient:
     cfg = yaml.safe_load(FREE_LLM_CFG.read_text(encoding="utf-8"))["llm"]
@@ -91,13 +116,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--scenario", choices=("default", "unseen_v2"), default="unseen_v2")
+    parser.add_argument("--scenario", choices=("default", "unseen_v2", "unseen_v3"), default="unseen_v3")
     args = parser.parse_args()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("Run with scripts.operations.with_gemini_key so GEMINI_API_KEY is set")
 
-    turns = UNSEEN_SEMANTIC_TURNS if args.scenario == "unseen_v2" else CONVERSATION_TURNS
+    turns = (
+        UNSEEN_V3_TURNS if args.scenario == "unseen_v3"
+        else UNSEEN_SEMANTIC_TURNS if args.scenario == "unseen_v2"
+        else CONVERSATION_TURNS
+    )
     # Enforce question_lock_registry non-overlap preflight
     questions = [t["q"] for t in turns]
     lock_check = check_new_questions(ROOT, questions)
@@ -169,6 +198,8 @@ def main() -> None:
             before_calls = len(call_log)
             before_turns = browser.evaluate("document.querySelectorAll('#conversation .answer').length")
             t0 = time.perf_counter()
+            if "selected_year" in turn:
+                browser.evaluate("document.querySelector('#year').value=" + json.dumps(str(turn["selected_year"])))
             browser.evaluate("document.querySelector('#question').value=" + json.dumps(turn["q"]))
             browser.evaluate("document.querySelector('#send').click()")
             browser.wait_for(
@@ -190,9 +221,12 @@ def main() -> None:
                 const drawer = ans.querySelector('.sources-drawer');
                 return {
                     cls: ans.className,
-                    text: body ? body.innerText : ans.innerText,
+                    text: ans.innerText,
+                    bodyText: body ? body.innerText : ans.innerText,
                     hasTable: !!ans.querySelector('.answer-table'),
                     hasList: !!ans.querySelector('.answer-list'),
+                    hasConflictPill: !!ans.querySelector('.answer-year-conflict'),
+                    yearBadge: ans.querySelector('.answer-year')?.textContent || '',
                     sourceCount: ans.querySelectorAll('.source').length,
                     drawerClosedByDefault: drawer ? !drawer.open : null,
                     mediaCount: imgs.length,
@@ -232,14 +266,17 @@ def main() -> None:
                 "media_count": dom_info["mediaCount"],
                 "loaded_media_count": dom_info["loadedMediaCount"],
                 "source_count": dom_info["sourceCount"],
+                "year_badge": dom_info["yearBadge"],
+                "has_conflict_pill": dom_info["hasConflictPill"],
+                "has_table": dom_info["hasTable"],
                 "drawer_collapsed": dom_info["drawerClosedByDefault"],
                 "overflow_desktop": dom_info["overflow"],
                 "lightbox_ok": lightbox_ok,
                 "substrings_ok": substrings_ok,
                 "media_ok": media_ok,
-                "answer_preview": dom_info["text"][:320],
+                "answer_preview": dom_info["bodyText"][:420],
             })
-            print(f"[{turn['id']}] {wall_ms}ms | llm={llm_calls_used} | media={dom_info['loadedMediaCount']}/{dom_info['mediaCount']} | src={dom_info['sourceCount']} | {dom_info['text'][:85]!r}")
+            print(f"[{turn['id']}] {wall_ms}ms | llm={llm_calls_used} | media={dom_info['loadedMediaCount']}/{dom_info['mediaCount']} | src={dom_info['sourceCount']} | {dom_info['bodyText'][:85]!r}")
 
         # Mobile 390x844 responsive check at end of continuous 22-turn conversation
         browser.call("Emulation.setDeviceMetricsOverride", {
@@ -253,9 +290,12 @@ def main() -> None:
         summary = {
             "started_utc": datetime.now(timezone.utc).isoformat(),
             "model": llm.model,
+            "scenario": args.scenario,
             "total_turns": len(turn_results),
             "total_llm_calls": len(call_log),
             "zero_llm_turns": sum(1 for r in turn_results if r["llm_calls"] == 0),
+            "p50_ms": round(sorted(r["wall_ms"] for r in turn_results)[len(turn_results) // 2], 1) if turn_results else 0.0,
+            "p95_ms": round(sorted(r["wall_ms"] for r in turn_results)[min(len(turn_results) - 1, int(len(turn_results) * 0.95))], 1) if turn_results else 0.0,
             "visual_turns_verified": sum(1 for r in turn_results if r["media_count"] > 0 and r["loaded_media_count"] > 0),
             "all_overflow_free_desktop": all(not r["overflow_desktop"] for r in turn_results),
             "mobile_overflow": mobile_overflow,

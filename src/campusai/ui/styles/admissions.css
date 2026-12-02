@@ -692,3 +692,34 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
   .lightbox-dialog {max-width:96vw;border-radius:12px}
   .lightbox-nav {width:34px;height:38px;font-size:20px}
 }
+/* Dynamic temporal pills, responsive code blocks, safe LaTeX math & retry bounds */
+.answer-year-conflict {
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-size:12px;font-weight:600;
+}
+.answer-table-wrap {max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px}
+.answer-code {
+  margin:8px 0 12px;padding:12px 14px;border-radius:10px;background:#0F172A;color:#E2E8F0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13.5px;line-height:1.55;
+  overflow-x:auto;max-width:100%;
+}
+.answer-code code {background:transparent;padding:0;color:inherit;font-size:inherit}
+.answer-math-inline {
+  display:inline-flex;align-items:baseline;gap:1px;padding:1px 4px;border-radius:5px;
+  background:#F4F7FB;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1em;color:#172B4D;
+}
+.answer-math-block {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;
+  margin:10px 0 12px;padding:10px 14px;border-radius:10px;background:#F6F9FE;border:1px solid #DCE7F7;
+  font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.08em;color:#0F274A;
+  overflow-x:auto;max-width:100%;
+}
+.math-frac {display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:.92em}
+.math-num {padding:0 3px 1px;border-bottom:1px solid currentColor}
+.math-den {padding:1px 3px 0}
+.math-sqrt {display:inline-flex;align-items:center;margin:0 2px}
+.math-sqrt-sign {font-size:1.08em;margin-right:1px}
+.math-rad {border-top:1px solid currentColor;padding:0 2px}
+.math-script {font-size:.76em;line-height:1}
+.math-text {font-family:var(--sans);font-size:.92em;padding:0 2px}
+.retry-limit-note {margin:8px 0 0;font-size:13px;color:#92400E;font-weight:500}

@@ -26,7 +26,7 @@ _TOPICS = {
     "entry_threshold": r"\b(?:nguong(?: dau vao| bao dam)?|diem san|entry threshold|minimum score)\b",
     "enrolment": r"\b(?:ho\s+so\s+nhap\s+hoc|thu\s+tuc\s+nhap\s+hoc|minh\s+chung|studenthub|enrol[l]?ment|(?<!sinh vien moi )(?<!sinh vien )nhap hoc)\b",
     "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen|han dang ky|ma truong|ma co so|le phi xet tuyen|(?:toi da|may|bao nhieu)\s+nguyen vong|dia chi\s+(?:web|dang ky|nop truc tuyen))\b",
-    "programmes": r"\b(?:nganh nao|cac nganh|danh sach nganh|chi tieu|so luong tuyen sinh|dao tao nhung nganh|programmes?|majors?|quotas?)\b",
+    "programmes": r"\b(?:nganh nao|cac nganh|danh sach nganh|chi tieu|so luong tuyen sinh|dao tao nhung nganh|co\s+(?:mo\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)|programmes?|majors?|quotas?)\b",
     "methods": r"\b(?:phuong thuc|to hop|dieu kien xet tuyen|xet tuyen bang cach nao|dung chung|nguon\s+(?:tuyen|xet\s+tuyen)|admissions methods)\b",
 }
 _TOPIC_QUERY = {
@@ -89,7 +89,25 @@ _CORRECTION_CUE = re.compile(
     r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|doi\s+sang|chuyen\s+sang)\b"
 )
 _MULTI_YEAR_ANAPHORA = re.compile(
-    r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren)|(?:ca\s+)?(?:hai|2)\s+nam\s+(?:do|nay|ay|tren)|nhung\s+nam\s+do)\b"
+    r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren)|(?:ca\s+)?(?:hai|2|ba|3)\s+nam\s+(?:do|nay|ay|tren)|nhung\s+nam\s+do)\b"
+)
+_UNBOUNDED_MULTI_YEAR_CUE = re.compile(
+    r"\b(?:cac\s+nam\s+(?:gan\s+day|vua\s+qua|truoc(?:\s+day)?)|"
+    r"nhung\s+nam\s+(?:gan\s+day|vua\s+qua|truoc)|"
+    r"may\s+nam\s+(?:gan\s+day|nay)|"
+    r"qua\s+cac\s+nam|nhieu\s+nam(?:\s+gan\s+day)?|"
+    r"(?:theo\s+)?tung\s+nam|bien\s+dong\s+(?:qua\s+)?(?:cac\s+)?nam|"
+    r"xu\s+huong(?:\s+(?:diem\s+chuan|tuyen\s+sinh))?|"
+    r"recent\s+years|over\s+the\s+(?:last\s+|past\s+)?(?:few\s+)?years|multi\s*year)\b"
+)
+_LATEST_YEAR_CUE = re.compile(
+    r"\b(?:moi\s+nhat|hien\s+hanh|gan\s+nhat|latest|most\s+recent)\b"
+)
+_BOUNDED_YEAR_RANGE = re.compile(
+    rf"\b(?:tu(?:\s+nam)?|from|giai\s+doan)\s+({_YEAR})\s*(?:den(?:\s+het)?|toi|cho\s+(?:den|toi)|[-–—/]|to|until|through)\s*(?:nam\s+)?({_YEAR})\b"
+)
+_OPEN_END_YEAR_RANGE = re.compile(
+    rf"\b(?:tu(?:\s+nam)?|from)\s+({_YEAR})\s*(?:den\s+nay|toi\s+nay|tro\s+lai\s+day|to\s+(?:now|present|date))\b"
 )
 _LABEL_TO_CODE = {
     "công nghệ thông tin": "CN1",
@@ -301,17 +319,92 @@ def _scope(question, selected_year):
     return next(iter(years), selected_year), next(iter(topics)) if len(topics) == 1 else None
 
 
-def _requested_years(question):
+def _available_official_years(items=None) -> list[int]:
+    """Return sorted descending official admission years present in corpus items."""
+    if not items:
+        return [2026]
+    official = sorted(
+        {
+            int(item["metadata"]["admission_year"])
+            for item in items
+            if item.get("metadata", {}).get("admission_year")
+            and item.get("metadata", {}).get("status", "official") == "official"
+        },
+        reverse=True,
+    )
+    if official:
+        return official
+    any_years = sorted(
+        {
+            int(item["metadata"]["admission_year"])
+            for item in items
+            if item.get("metadata", {}).get("admission_year")
+        },
+        reverse=True,
+    )
+    return any_years or [2026]
+
+
+def latest_official_year(items=None) -> int:
+    """Return the latest official admission year present in corpus items (no hardcoding)."""
+    return _available_official_years(items)[0]
+
+
+def _strip_excluded_years(question: str) -> str:
     excluded_spans = []
     for match in _ACADEMIC_YEAR.finditer(question):
-        # Match the exclusion cue against the original prefix after accent
-        # folding. Periods and punctuation do not change the target year.
         folded_prefix = " ".join(normalized_tokens(token)[-1] for token in tokenize(question[:match.start()]))
         if _YEAR_EXCLUSION.search(folded_prefix[-80:]):
             excluded_spans.append(match.span())
-    for start, end in reversed(excluded_spans):
-        question = question[:start] + " " + question[end:]
-    return {int(value) for value in re.findall(rf"\b{_YEAR}\b", normalize_academic_year_ranges(question))}
+    for match in re.finditer(rf"\b{_YEAR}\b", question):
+        if any(s <= match.start() and match.end() <= e for s, e in excluded_spans):
+            continue
+        folded_prefix = " ".join(normalized_tokens(token)[-1] for token in tokenize(question[:match.start()]))
+        if _YEAR_EXCLUSION.search(folded_prefix[-80:]):
+            excluded_spans.append(match.span())
+    cleaned = question
+    for start, end in sorted(set(excluded_spans), reverse=True):
+        cleaned = cleaned[:start] + " " + cleaned[end:]
+    return normalize_academic_year_ranges(cleaned)
+
+
+def _detect_explicit_year_range(question: str, *, items=None) -> tuple[list[int], bool]:
+    """Return (expanded_years, is_range_expression) for explicit bounded/open year ranges."""
+    normalized = _strip_excluded_years(question)
+    folded = _fold(normalized)
+    expanded: list[int] = []
+    is_range = False
+    for m in _BOUNDED_YEAR_RANGE.finditer(folded):
+        y0, y1 = int(m[1]), int(m[2])
+        if y0 <= y1 and (y1 - y0) <= 10:
+            is_range = True
+            for yr in range(y0, y1 + 1):
+                if yr not in expanded:
+                    expanded.append(yr)
+    for m in _OPEN_END_YEAR_RANGE.finditer(folded):
+        y0 = int(m[1])
+        y1 = latest_official_year(items)
+        if y0 <= y1 and (y1 - y0) <= 10:
+            is_range = True
+            for yr in range(y0, y1 + 1):
+                if yr not in expanded:
+                    expanded.append(yr)
+    for m in _ACADEMIC_YEAR.finditer(normalized):
+        prefix = _fold(normalized[:m.start()])
+        if re.search(r"\b(?:nam hoc|nien khoa|academic year)\s*$", prefix):
+            continue
+        y0, y1 = int(m[1]), int(m[2])
+        if 2 <= (y1 - y0) <= 10:
+            is_range = True
+            for yr in range(y0, y1 + 1):
+                if yr not in expanded:
+                    expanded.append(yr)
+    return expanded, is_range
+
+
+def _requested_years(question):
+    """Return explicitly mentioned non-excluded admission years (preserving contract)."""
+    return {int(value) for value in re.findall(rf"\b{_YEAR}\b", _strip_excluded_years(question))}
 
 
 def requested_academic_period(question):
@@ -323,18 +416,16 @@ def requested_academic_period(question):
                  if int(match[1]) == year and _is_academic_period(question, match)), None)
 
 
-def _extract_year_order(question: str) -> list[int]:
-    """Extract requested years preserving first-seen order without excluded years."""
-    excluded_spans = []
-    for match in _ACADEMIC_YEAR.finditer(question):
-        folded_prefix = " ".join(normalized_tokens(token)[-1] for token in tokenize(question[:match.start()]))
-        if _YEAR_EXCLUSION.search(folded_prefix[-80:]):
-            excluded_spans.append(match.span())
-    cleaned = question
-    for start, end in reversed(excluded_spans):
-        cleaned = cleaned[:start] + " " + cleaned[end:]
-    normalized = normalize_academic_year_ranges(cleaned)
+def _extract_year_order(question: str, *, expand_ranges: bool = False, items=None) -> list[int]:
+    """Extract requested years preserving first-seen order, optionally expanding explicit ranges."""
+    normalized = _strip_excluded_years(question)
     seen, ordered = set(), []
+    if expand_ranges:
+        range_years, _ = _detect_explicit_year_range(question, items=items)
+        for yr in range_years:
+            if yr not in seen:
+                seen.add(yr)
+                ordered.append(yr)
     for val in re.findall(rf"\b{_YEAR}\b", normalized):
         yr = int(val)
         if yr not in seen:
@@ -344,13 +435,21 @@ def _extract_year_order(question: str) -> list[int]:
 
 
 def _resolve_multi_years(question, users, *, items=None) -> list[int]:
-    """Return multiple target years when unambiguous (named programme, multi-topic, or anaphoric correction)."""
-    ordered = _extract_year_order(question)
+    """Return multiple target years for named programmes, ranges, recent-years trends, multi-topic, or anaphoric continuation."""
+    _, is_range = _detect_explicit_year_range(question, items=items)
+    ordered = _extract_year_order(question, expand_ranges=True, items=items)
     if len(ordered) > 1:
         if _programme_subject(question, items=items) or len(_detected_topics(question)) >= 2:
             return ordered
         return []
     folded = _fold(question)
+    if not ordered and _UNBOUNDED_MULTI_YEAR_CUE.search(folded):
+        if _programme_subject(question, items=items) or _detected_topics(question):
+            avail = _available_official_years(items)[:3]
+            if len(avail) >= 2:
+                return sorted(avail)
+            latest = latest_official_year(items)
+            return [latest - 2, latest - 1, latest]
     if not ordered and users and (_MULTI_YEAR_ANAPHORA.search(folded) or (
         _CORRECTION_CUE.search(folded) and bool(_programme_subject(question, items=items))
     )):
@@ -359,6 +458,20 @@ def _resolve_multi_years(question, users, *, items=None) -> list[int]:
             if len(prev_multi) > 1:
                 return prev_multi
     return []
+
+
+def _infer_temporal_mode(question, multi_years, year, *, items=None) -> str:
+    _, is_range = _detect_explicit_year_range(question, items=items)
+    folded = _fold(question)
+    if is_range and len(multi_years) > 1:
+        return "year_range"
+    if len(multi_years) > 1 or (not _extract_year_order(question, expand_ranges=False, items=items) and _UNBOUNDED_MULTI_YEAR_CUE.search(folded)):
+        return "multi_year"
+    if not _extract_year_order(question, expand_ranges=False, items=items) and _LATEST_YEAR_CUE.search(folded):
+        return "latest_available"
+    if year is not None:
+        return "single_year"
+    return "unspecified"
 
 
 def resolve_uet_question(question, history=None, *, selected_year=None, items=None):
@@ -384,6 +497,7 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     folded = " ".join(normalized_tokens(token)[-1] for token in tokenize(question))
     year, topic = _scope(question, selected_year)
     explicit_year = bool(_requested_years(question))
+    latest = latest_official_year(items)
     multi_years = _resolve_multi_years(question, users, items=items)
     current_subject = _programme_subject(question, items=items)
     local_subject = bool(current_subject)
@@ -395,12 +509,16 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     current_is_scoped = explicit_year and (topic is not None or local_subject)
     contextual = subject_deixis or period_deixis or discourse_deixis or correction_followup or (
         leading_continuation and not current_is_scoped)
+    if len(multi_years) > 1:
+        year = next((y for y in sorted(multi_years, reverse=True) if y <= latest), multi_years[-1])
+    elif not explicit_year and _LATEST_YEAR_CUE.search(folded):
+        year = latest
     if year is None and len(_requested_years(question)) > 1:
         if multi_years:
             topics_here = _detected_topics(question)
             topic = topic or (next(iter(topics_here)) if len(topics_here) == 1 else None)
             # Prefer latest non-future season as primary scalar year while keeping multi_years intact.
-            year = next((y for y in sorted(multi_years, reverse=True) if y <= 2026), multi_years[0])
+            year = next((y for y in sorted(multi_years, reverse=True) if y <= latest), multi_years[-1])
         else:
             return question, year, topic, True
     short_clarification = False
@@ -434,8 +552,8 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     if subject_deixis and not subject:
         return question, year, topic, True
     if multi_years and not explicit_year:
-        year = next((y for y in sorted(multi_years, reverse=True) if y <= 2026), multi_years[0])
-    elif not explicit_year and anchor_year is not None:
+        year = next((y for y in sorted(multi_years, reverse=True) if y <= latest), multi_years[-1])
+    elif not explicit_year and anchor_year is not None and not _LATEST_YEAR_CUE.search(folded):
         year = anchor_year
     method = _METHOD.findall(question) or _METHOD.findall(anchor)
     topic = topic or anchor_topic
@@ -454,11 +572,40 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
         else resolve_uet_question(question, history, selected_year=selected_year, items=items)
     )
     if clarify:
-        return {"status": "clarification", "year": year, "topic": topic, "evidence": []}
+        return {
+            "status": "clarification",
+            "year": year,
+            "topic": topic,
+            "years": [year] if year is not None else [],
+            "missing_years": [],
+            "temporal_mode": "unspecified",
+            "year_status": "official",
+            "year_conflict": None,
+            "evidence": [],
+        }
     search_query = normalize_student_query(query)
     progs = _extract_programmes(query, items=items)
     subject = _programme_subject(query, items=items)
     multi_years = _resolve_multi_years(question, prior_users, items=items)
+    latest_official = latest_official_year(items)
+    explicit_req = _extract_year_order(question, expand_ranges=True, items=items)
+    year_conflict = None
+    if selected_year is not None:
+        if explicit_req and selected_year not in explicit_req:
+            year_conflict = {
+                "selected_year": int(selected_year),
+                "requested_years": [int(y) for y in explicit_req],
+            }
+        elif not explicit_req and multi_years and len(multi_years) > 1:
+            year_conflict = {
+                "selected_year": int(selected_year),
+                "requested_years": [int(y) for y in multi_years],
+            }
+        elif not explicit_req and _LATEST_YEAR_CUE.search(_fold(question)) and int(selected_year) != latest_official:
+            year_conflict = {
+                "selected_year": int(selected_year),
+                "requested_years": [int(latest_official)],
+            }
     broad_programmes = (
         topic == "programmes"
         and not subject
@@ -505,8 +652,8 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
             # Retrieve each requested year separately so one season cannot crowd out the other.
             if "hsa_exam" in topics and len(topics) >= 2:
                 # Cross-status multi-topic: e.g., provisional 2027 HSA + official 2026 cutoff.
-                other_years = [y for y in multi_years if y != 2027] or [year]
-                pools.append(retrieve_uet("Kỳ thi HSA 2027 dự kiến", bm25, dense, year=2027, topic="hsa_exam", top_k=4))
+                other_years = [y for y in multi_years if y <= latest_official] or [year]
+                pools.append(retrieve_uet("Kỳ thi HSA dự kiến", bm25, dense, year=max(multi_years), topic="hsa_exam", top_k=4))
                 for sub_topic in sorted(topics - {"hsa_exam"}):
                     for yr in other_years:
                         sub_q = " ".join(filter(None, [subject, _TOPIC_QUERY.get(sub_topic, ""), search_query]))
@@ -514,21 +661,25 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
                         if hits:
                             pools.append(hits)
             else:
+                per_year_k = max(5, min(8, 24 // len(multi_years)))
                 for yr in multi_years:
-                    hits = retrieve_uet(retrieval_query, bm25, dense, year=yr, topic=topic, top_k=6)
+                    hits = retrieve_uet(retrieval_query, bm25, dense, year=yr, topic=topic, top_k=per_year_k)
                     if any(row.get("metadata", {}).get("admission_year") == yr for row in hits):
                         pools.append(hits)
                     else:
                         missing_years.append(yr)
         else:
-            evidence = retrieve_uet(retrieval_query, bm25, dense, year=year, topic=topic)
+            overview_k = (
+                14 if (not subject and not progs and topic in {"cutoff", "entry_threshold", "methods", "scholarships"}) else 8
+            )
+            evidence = retrieve_uet(retrieval_query, bm25, dense, year=year, topic=topic, top_k=overview_k)
             if (
                 not _requested_years(question)
                 and year is not None
                 and topic in {"contact", "enrolment", "applications", "methods", "scholarships"}
                 and not any(row.get("metadata", {}).get("topic") == topic for row in evidence)
             ):
-                fallback_hits = retrieve_uet(retrieval_query, bm25, dense, year=None, topic=topic)
+                fallback_hits = retrieve_uet(retrieval_query, bm25, dense, year=None, topic=topic, top_k=overview_k)
                 if any(row.get("metadata", {}).get("topic") == topic for row in fallback_hits):
                     evidence = fallback_hits
             pools.append(evidence)
@@ -556,9 +707,16 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
             target_year = (pools[0][0]["metadata"]["admission_year"] if pools and pools[0] else year)
             prog_codes_str = " ".join(code for code, _ in progs if code)
             extra_pools = []
+            prov_year = next(
+                (int(row["metadata"]["admission_year"]) for row in (items or [])
+                 if row.get("metadata", {}).get("status") == "provisional"
+                 and row.get("metadata", {}).get("topic") == "hsa_exam"
+                 and row.get("metadata", {}).get("admission_year")),
+                latest_official + 1,
+            )
             for sub_topic in extra_topics[:4]:
                 sub_q = " ".join(filter(None, [prog_codes_str or subject, _TOPIC_QUERY.get(sub_topic, ""), search_query]))
-                sub_yr = 2027 if sub_topic == "hsa_exam" else target_year
+                sub_yr = prov_year if sub_topic == "hsa_exam" else target_year
                 hits = retrieve_uet(sub_q, bm25, dense, year=sub_yr, topic=sub_topic, top_k=5)
                 if (
                     not _requested_years(question)
@@ -585,13 +743,33 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
                     if item["chunk_id"] not in seen:
                         seen.add(item["chunk_id"])
                         merged.append(item)
-        evidence = merged[:16]
+        evidence_cap = min(28, max(16, len(multi_years) * 6)) if len(multi_years) > 1 else 16
+        evidence = merged[:evidence_cap]
+
+    resolved_years = multi_years or (
+        [evidence[0]["metadata"]["admission_year"]]
+        if evidence and evidence[0].get("metadata", {}).get("admission_year")
+        else ([year] if year is not None else [])
+    )
+    temporal_mode = _infer_temporal_mode(question, multi_years, resolved_years[0] if resolved_years else year, items=items)
+    ev_statuses = {row.get("metadata", {}).get("status", "official") for row in evidence if row.get("metadata")}
+    if "provisional" in ev_statuses and "official" in ev_statuses:
+        year_status = "mixed"
+    elif "provisional" in ev_statuses or (year is not None and year > latest_official and not evidence):
+        year_status = "provisional"
+    elif resolved_years and max(resolved_years) < latest_official:
+        year_status = "historical"
+    else:
+        year_status = "official"
     return {
         "status": "evidence_ready" if evidence else "insufficient_evidence",
         "year": evidence[0]["metadata"]["admission_year"] if evidence else year,
         "topic": topic,
         "years": multi_years or ([year] if year is not None else []),
         "missing_years": missing_years,
+        "temporal_mode": temporal_mode,
+        "year_status": year_status,
+        "year_conflict": year_conflict,
         "programmes": progs,
         "evidence": evidence,
     }

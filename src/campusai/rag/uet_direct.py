@@ -123,7 +123,8 @@ def _try_format_comparison(
             "entry_threshold": _format_threshold_row,
         }[topic]
         parts, used = [], []
-        scalar_by_year: dict[int, tuple[Decimal, str]] = {}
+        scalar_by_year: dict[int, tuple[Decimal, str, int]] = {}
+        table_by_year: dict[int, tuple[Decimal | None, str, str, int]] = {}
         for idx, (yr, row) in enumerate(year_rows, 1):
             text = formatter(row, english=english)
             if not text:
@@ -132,17 +133,20 @@ def _try_format_comparison(
             parts.append(text)
             used.append(row)
             if topic == "cutoff":
-                code, name, dec, _ = _cutoff_scalar(row)
+                code, name, dec, raw_lbl = _cutoff_scalar(row)
+                prog_lbl = f"{name} ({code})" if code else name
+                if prog_lbl and raw_lbl:
+                    table_by_year[yr] = (dec, raw_lbl, prog_lbl, len(used))
                 if dec is not None:
-                    scalar_by_year[yr] = (dec, f"{name} ({code})" if code else name)
+                    scalar_by_year[yr] = (dec, prog_lbl, len(used))
         if not parts:
             return None
 
         # Compute exact verified difference when 2 comparable years are present
         if len(scalar_by_year) == 2 and len(year_rows) == 2:
             y_recent, y_prev = sorted(scalar_by_year.keys(), reverse=True)
-            v_recent, label = scalar_by_year[y_recent]
-            v_prev, _ = scalar_by_year[y_prev]
+            v_recent, label, _ = scalar_by_year[y_recent]
+            v_prev, _, _ = scalar_by_year[y_prev]
             diff = abs(v_recent - v_prev)
             markers = "".join(f"[E{i}]" for i in range(1, len(used) + 1))
             if english:
@@ -160,6 +164,31 @@ def _try_format_comparison(
                 else:
                     comp = f"Điểm trúng tuyển năm {y_recent} và năm {y_prev} của ngành {label} bằng nhau (chênh 0 điểm) {markers}."
             parts.append(comp)
+        elif len(table_by_year) >= 3:
+            chron = sorted(table_by_year.keys())
+            label = table_by_year[chron[-1]][2]
+            if english:
+                rows_md = [f"**Multi-year cutoff summary for {label} ({chron[0]}–{chron[-1]}):**", "", "| Year | Cutoff | Change vs prior year | Ref |", "| --- | --- | --- | --- |"]
+            else:
+                rows_md = [f"**Tổng hợp điểm chuẩn {label} giai đoạn {chron[0]}–{chron[-1]}:**", "", "| Năm | Điểm trúng tuyển | Biến động so với năm trước | Nguồn |", "| --- | --- | --- | --- |"]
+            prev_val: Decimal | None = None
+            for yr in chron:
+                dec, raw_lbl, _, e_idx = table_by_year[yr]
+                if dec is not None:
+                    val_str = _fmt_vi_num(dec).replace(",", ".") if english else _fmt_vi_num(dec)
+                    if prev_val is None:
+                        delta_str = "Mốc đầu" if not english else "Baseline"
+                    else:
+                        d = dec - prev_val
+                        delta_str = (
+                            f"+{_fmt_vi_num(d)}" if d > 0 else (_fmt_vi_num(d) if d < 0 else "0")
+                        ) + (" pts" if english else " điểm")
+                else:
+                    val_str = raw_lbl
+                    delta_str = "Theo từng phương thức" if not english else "Per method"
+                rows_md.append(f"| {yr} | {val_str} | {delta_str} | [E{e_idx}] |")
+                prev_val = dec
+            parts.append("\n".join(rows_md))
 
         if missing_years:
             miss_str = ", ".join(str(y) for y in sorted(missing_years))
@@ -741,6 +770,8 @@ def _extract_code_and_name(fields: dict[str, str]) -> tuple[str, str]:
         if fields.get(label):
             name = fields[label]
             break
+    code = re.sub(r"\*+", "", code).strip()
+    name = re.sub(r"\*+", "", name).strip()
     return code, name
 
 
@@ -1701,9 +1732,9 @@ def _try_format_score_band_cutoffs(
 _EXTREMA_MIN_RE = re.compile(r"\b(?:(?:it|thap|nho|be)(?:\s+[a-z0-9]+){0,3}\s+nhat|lowest|fewest|minimum)\b")
 _EXTREMA_MAX_RE = re.compile(r"\b(?:(?:nhieu|cao|lon)(?:\s+[a-z0-9]+){0,3}\s+nhat|highest|most|maximum)\b")
 _FILTERED_PROG_RE = re.compile(
-    r"\b(?:co\s+(?:nganh|chuong\s+trinh)(?:\s+dao\s+tao)?\s+nao(?:\s+(?:ve|lien\s+quan|hoc|thuoc))?|"
+    r"\b(?:co\s+(?:mo\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)(?:\s+dao\s+tao)?(?:\s+nao)?(?:\s+(?:ve|lien\s+quan|hoc|thuoc))?|"
     r"nganh\s+nao\s+(?:ve|lien\s+quan|thuoc|day|dao\s+tao)|"
-    r"does\s+uet\s+(?:have|offer)\s+(?:any\s+)?(?:majors?|programmes?)\s+(?:in|about|related\s+to))\b"
+    r"does\s+uet\s+(?:have|offer)\s+(?:any\s+)?(?:majors?|programmes?)(?:\s+(?:in|about|related\s+to))?)\b"
 )
 _DOMAIN_SYNONYMS: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     (re.compile(r"\b(?:sinh\s+hoc|y\s+sinh|biotech\w*|biology)\b"), ("sinh hoc", "cn21")),
@@ -1827,21 +1858,26 @@ def _try_format_filtered_programmes(
         return None
 
     m_topic = re.search(
-        r"(?:\bve\b|\blien\s+quan(?:\s+den|\s+toi)?\b|\bmang\b|\blinh\s+vuc\b|\btheo\s+huong\b|\b(?:in|about|related\s+to)\b)\s+(.+)$",
+        r"(?:\bve\b|\blien\s+quan(?:\s+den|\s+toi)?\b|\bmang\b|\blinh\s+vuc\b|\btheo\s+huong\b|(?:dao\s+tao|mo)\s+nganh\b|\b(?:in|about|related\s+to)\b)\s+(.+)$",
         folded,
     )
     raw_domain = m_topic.group(1) if m_topic else _FILTERED_PROG_RE.sub(" ", folded)
     stop_toks = {
-        "ve", "linh", "vuc", "mang", "nganh", "dao", "tao", "uet", "vnu", "dhcn",
+        "ve", "linh", "vuc", "mang", "nganh", "mo", "dao", "tao", "uet", "vnu", "dhcn",
         "o", "tai", "cua", "khong", "k", "ko", "nhi", "vay", "ha", "a", "nha", "nhe",
-        "hay", "va", "co", "nao", "gi", "giup", "minh", "tui", "em", "toi",
+        "hay", "hoac", "va", "co", "nao", "gi", "giup", "minh", "tui", "em", "toi",
         "nam", "2020", "2021", "2022", "2023", "2024", "2025", "2026",
-        "any", "majors", "major", "programmes", "programme", "uet", "vnu",
+        "any", "majors", "major", "programmes", "programme", "or",
     }
     search_phrases: list[str] = []
     for pat, syns in _DOMAIN_SYNONYMS:
         if pat.search(raw_domain) or pat.search(folded):
             search_phrases.extend(syns)
+    alt_word_groups = [
+        [w for w in part.split() if w not in stop_toks and len(w) >= 2]
+        for part in re.split(r"\b(?:hay|hoac|or)\b", raw_domain)
+    ]
+    alt_word_groups = [grp for grp in alt_word_groups if grp]
     domain_words = [w for w in raw_domain.split() if w not in stop_toks and len(w) >= 2]
     if not search_phrases and not domain_words:
         return None
@@ -1878,7 +1914,7 @@ def _try_format_filtered_programmes(
         searchable = fold_text(f"{fields.get('nhóm ngành', '')} {fields.get('ngành đào tạo', '')} {fields.get('mã xét tuyển', '')}")
         if any(phrase in searchable for phrase in search_phrases):
             matched.append(row)
-        elif domain_words and all(w in searchable for w in domain_words):
+        elif alt_word_groups and any(all(w in searchable for w in grp) for grp in alt_word_groups):
             matched.append(row)
 
     if 1 <= len(matched) <= 10:

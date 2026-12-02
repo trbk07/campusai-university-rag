@@ -254,6 +254,25 @@ def retrieve_uet(query, bm25, dense, *, year=None, years=None, topic=None, top_k
             lists.append(sc_hits)
             lists.append(sc_hits)
 
+    # Overview/catalog/list queries benefit from prioritizing structured table & summary rows.
+    if not eligibility_codes and re.search(
+        r"\b(?:tong\s+hop|tat\s+ca|danh\s+sach|toan\s+bo|cac\s+(?:phuong\s+thuc|muc|loai|khoa|nganh)|"
+        r"bang\s+(?:diem|hoc\s+phi)|thong\s+ke|overview|summary|list\s+all)\b",
+        user_folded_query,
+    ):
+        summary_hits = [
+            (cid, sc) for cid, sc in expanded_bm25
+            if (
+                "|" in by_id[cid]["content"]
+                or "mã tuyển sinh" in by_id[cid]["content"].lower()
+                or "phương thức" in by_id[cid]["content"].lower()
+                or "học bổng" in by_id[cid]["content"].lower()
+            )
+            and (topic is None or by_id[cid]["metadata"].get("topic") == topic)
+        ][:top_k]
+        if summary_hits:
+            lists.append(summary_hits)
+
     if any(m in user_folded_query for m in ("sat", "hsa")) and any(
         cue in user_folded_query for cue in ("nguong", "diem toi thieu", "diem san", "minimum score", "threshold")
     ):

@@ -8,7 +8,18 @@ const main = document.querySelector("main");
 const mobile = window.matchMedia("(max-width: 899px)");
 const STORAGE_KEY = "campusai_uet_session_v1";
 
+const REQUEST_STATES = Object.freeze({
+  IDLE: "idle",
+  LOADING: "loading",
+  RETRYING: "retrying",
+  SUCCESS: "success",
+  ERROR: "error",
+  ABORTED: "aborted",
+});
+const MAX_MANUAL_RETRIES = 3;
+
 let activeRequest = null;
+let requestState = REQUEST_STATES.IDLE;
 let requestSeq = 0;
 let sessionEpoch = 0;
 let userHistory = [];
@@ -21,9 +32,21 @@ function apiHeaders(extra = {}) {
   return stagingToken ? {...extra, "X-Staging-Token": stagingToken} : {...extra};
 }
 
+function setRequestState(nextState, controller = activeRequest) {
+  requestState = Object.values(REQUEST_STATES).includes(nextState) ? nextState : REQUEST_STATES.IDLE;
+  activeRequest = (requestState === REQUEST_STATES.LOADING || requestState === REQUEST_STATES.RETRYING)
+    ? controller
+    : null;
+  if (form) form.dataset.requestState = requestState;
+  if (document.body) document.body.dataset.requestState = requestState;
+  if (stop) stop.hidden = activeRequest === null;
+  updateComposerState();
+}
+
 function updateComposerState() {
-  const busy = activeRequest !== null;
+  const busy = activeRequest !== null || requestState === REQUEST_STATES.LOADING || requestState === REQUEST_STATES.RETRYING;
   send.dataset.pending = busy ? "true" : "false";
+  send.dataset.requestState = requestState;
   send.dataset.empty = question.value.trim() ? "false" : "true";
   send.disabled = busy;
 }
@@ -247,6 +270,17 @@ function buildCopyButton(textToCopy, cards) {
 }
 
 function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
+  const retriesUsed = Number(entry?.retryCount || 0);
+  if (retriesUsed >= MAX_MANUAL_RETRIES) {
+    const capNote = element(
+      "p",
+      "retry-limit-note",
+      `Đã đạt giới hạn thử lại (${MAX_MANUAL_RETRIES} lần) cho lượt này. Hãy kiểm tra lại câu hỏi hoặc mở cuộc trò chuyện mới.`
+    );
+    turn.append(capNote);
+    return;
+  }
+
   const actions = element("div", "error-actions", "");
   const retryBtn = element("button", "retry", "Thử lại");
   retryBtn.type = "button";
@@ -294,7 +328,7 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
   }
 
   retryBtn.addEventListener("click", () => {
-    if (retryBtn.disabled || activeRequest) return;
+    if (retryBtn.disabled || activeRequest || Number(entry?.retryCount || 0) >= MAX_MANUAL_RETRIES) return;
     sendQuestion(entry.question, {
       existingTurn: turn,
       turnEntry: entry,
@@ -304,8 +338,168 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
   });
 }
 
+function postProcessResponse(rawText) {
+  const input = String(rawText || "").replace(/\r\n/g, "\n").trim();
+  if (!input) return "";
+  const protectedTokens = [];
+  const protect = (match) => {
+    const token = `\u0000CAIPROT${protectedTokens.length}\u0000`;
+    protectedTokens.push(match);
+    return token;
+  };
+  let work = input
+    .replace(/```[\s\S]*?```/g, protect)
+    .replace(/\$\$[\s\S]*?\$\$/g, protect)
+    .replace(/\\\[[\s\S]*?\\\]/g, protect)
+    .replace(/\\\([^\n]+?\\\)/g, protect)
+    .replace(/`[^`\n]+?`/g, protect)
+    .replace(/https:\/\/[^\s<>)\]]+/g, protect)
+    .replace(/\$([^$\n]+?)\$/g, (m, inner) => (
+      /^\d[\d.,]*$/.test(inner.trim()) ? m : protect(m)
+    ));
+
+  work = work
+    .replace(/[ \t]+([.,;:!?])/g, (m, p, offset, full) => (
+      offset > 0 && full[offset - 1] === "\n" ? m : p
+    ))
+    .replace(/(\[\d+\])[ \t]+([.,;:!?])/g, "$1$2")
+    .replace(/(\[\d+\])([^\s.,;:!?)\]\u0000])/g, "$1 $2")
+    .replace(/(\bm)\^?2\b/g, "$1²")
+    .replace(/(\bm)\^?3\b/g, "$1³")
+    .replace(/(\bkm)\^?2\b/gi, "km²")
+    .replace(/([+-]?\d+(?:[.,]\d+)?)\s*(?:°|do|độ)\s*C\b/g, "$1°C")
+    .replace(/[ \t]{2,}/g, (m, offset, full) => {
+      const before = full.slice(Math.max(0, offset - 1), offset);
+      return before === "\n" ? m : " ";
+    })
+    .replace(/\n{3,}/g, "\n\n");
+
+  return work.replace(/\u0000CAIPROT(\d+)\u0000/g, (_, idx) => protectedTokens[Number(idx)] ?? "");
+}
+
+const MATH_SYMBOLS = Object.freeze({
+  alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ",
+  lambda: "λ", mu: "μ", pi: "π", sigma: "σ", phi: "φ", omega: "ω",
+  Gamma: "Γ", Delta: "Δ", Sigma: "Σ", Omega: "Ω",
+  times: "×", cdot: "·", div: "÷", pm: "±", mp: "∓",
+  le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠",
+  approx: "≈", equiv: "≡", to: "→", rightarrow: "→", Rightarrow: "⇒",
+  leftarrow: "←", leftrightarrow: "↔", infty: "∞", sum: "∑", prod: "∏",
+  int: "∫", partial: "∂", in: "∈", notin: "∉", subset: "⊂", subseteq: "⊆",
+  forall: "∀", exists: "∃", ldots: "…", cdots: "⋯", percent: "%",
+});
+
+function readMathGroup(src, pos) {
+  let i = pos;
+  while (i < src.length && src[i] === " ") i += 1;
+  if (i >= src.length) return ["", i];
+  if (src[i] === "{") {
+    let depth = 1;
+    let start = i + 1;
+    i += 1;
+    while (i < src.length && depth > 0) {
+      if (src[i] === "{") depth += 1;
+      else if (src[i] === "}") depth -= 1;
+      i += 1;
+    }
+    return [src.slice(start, Math.max(start, i - 1)), i];
+  }
+  if (src[i] === "\\") {
+    const m = src.slice(i).match(/^\\[a-zA-Z]+/);
+    if (m) return [m[0], i + m[0].length];
+  }
+  return [src[i], i + 1];
+}
+
+function renderMathInto(parent, tex) {
+  const src = String(tex || "").trim();
+  let i = 0;
+  let textBuf = "";
+  const flushText = () => {
+    if (textBuf) {
+      parent.append(document.createTextNode(textBuf));
+      textBuf = "";
+    }
+  };
+  while (i < src.length) {
+    const ch = src[i];
+    if (ch === "^" || ch === "_") {
+      flushText();
+      const [grp, nextPos] = readMathGroup(src, i + 1);
+      const tag = element(ch === "^" ? "sup" : "sub", "math-script", "");
+      renderMathInto(tag, grp);
+      parent.append(tag);
+      i = nextPos;
+    } else if (ch === "\\") {
+      if (src.startsWith("\\frac", i)) {
+        flushText();
+        const [num, p1] = readMathGroup(src, i + 5);
+        const [den, p2] = readMathGroup(src, p1);
+        const frac = element("span", "math-frac", "");
+        const numNode = element("span", "math-num", "");
+        const denNode = element("span", "math-den", "");
+        renderMathInto(numNode, num);
+        renderMathInto(denNode, den);
+        frac.append(numNode, denNode);
+        parent.append(frac);
+        i = p2;
+      } else if (src.startsWith("\\sqrt", i)) {
+        flushText();
+        const [rad, nextPos] = readMathGroup(src, i + 5);
+        const root = element("span", "math-sqrt", "");
+        root.append(element("span", "math-sqrt-sign", "√"));
+        const inner = element("span", "math-rad", "");
+        renderMathInto(inner, rad);
+        root.append(inner);
+        parent.append(root);
+        i = nextPos;
+      } else if (src.startsWith("\\text", i) || src.startsWith("\\mathrm", i)) {
+        flushText();
+        const cmdLen = src.startsWith("\\mathrm", i) ? 7 : 5;
+        const [txt, nextPos] = readMathGroup(src, i + cmdLen);
+        parent.append(element("span", "math-text", txt));
+        i = nextPos;
+      } else {
+        const m = src.slice(i).match(/^\\([a-zA-Z]+|[%$&_])/);
+        if (m) {
+          const sym = MATH_SYMBOLS[m[1]] ?? (["%", "$", "&", "_"].includes(m[1]) ? m[1] : "");
+          if (sym) {
+            textBuf += sym;
+          } else if (["quad", "qquad", ",", ";"].includes(m[1])) {
+            textBuf += " ";
+          }
+          i += m[0].length;
+        } else {
+          i += 1;
+        }
+      }
+    } else if (ch === "{" || ch === "}") {
+      i += 1;
+    } else {
+      textBuf += ch;
+      i += 1;
+    }
+  }
+  flushText();
+}
+
+function renderMathNode(tex, displayMode = false) {
+  const clean = String(tex || "").trim();
+  const node = element(displayMode ? "div" : "span", displayMode ? "answer-math-block" : "answer-math-inline", "");
+  node.setAttribute("role", "math");
+  node.setAttribute("aria-label", clean);
+  renderMathInto(node, clean);
+  return node;
+}
+
+function isInlineMathExpr(inner) {
+  const s = String(inner || "").trim();
+  if (!s || /^\d[\d.,]*$/.test(s)) return false;
+  return /[=^_\\{}<>+\-*/]|\\[a-zA-Z]+/.test(s) || /^[a-zA-Z]\d?$/.test(s);
+}
+
 function appendInlineFormatted(targetNode, text, onCiteClick) {
-  const tokenRe = /(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|\[(\d+)\]|https:\/\/[^\s<>)\]]+)/g;
+  const tokenRe = /(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|\\\([^\n]+?\\\)|\$[^$\n]+?\$|\[([^\]\n]+)\]\((https:\/\/[^\s<>)]+)\)|\[(\d+)\]|https:\/\/[^\s<>)\]]+)/g;
   let lastIndex = 0;
   let match;
   while ((match = tokenRe.exec(text)) !== null) {
@@ -319,8 +513,23 @@ function appendInlineFormatted(targetNode, text, onCiteClick) {
       targetNode.append(element("em", "", token.slice(1, -1)));
     } else if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
       targetNode.append(element("code", "", token.slice(1, -1)));
-    } else if (match[2]) {
-      const idx = Number(match[2]);
+    } else if (token.startsWith("\\(") && token.endsWith("\\)") && token.length > 4) {
+      targetNode.append(renderMathNode(token.slice(2, -2), false));
+    } else if (token.startsWith("$") && token.endsWith("$") && token.length > 2 && isInlineMathExpr(token.slice(1, -1))) {
+      targetNode.append(renderMathNode(token.slice(1, -1), false));
+    } else if (match[2] && match[3]) {
+      const safe = safeUetUrl(match[3], null, null);
+      if (safe) {
+        const link = element("a", "inline-link", match[2]);
+        link.href = safe.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        targetNode.append(link);
+      } else {
+        targetNode.append(document.createTextNode(match[2] + " (" + match[3] + ")"));
+      }
+    } else if (match[4]) {
+      const idx = Number(match[4]);
       const nextChar = text.slice(tokenRe.lastIndex, tokenRe.lastIndex + 1);
       const hasTightPunct = /^[.,;:!?)\]]$/.test(nextChar);
       const chip = element("button", hasTightPunct ? "cite-chip cite-chip-punct" : "cite-chip", "[" + idx + "]");
@@ -373,11 +582,40 @@ function isOrderedListLine(line) {
 }
 
 function renderFormattedAnswer(container, rawText, onCiteClick) {
-  const cleanedText = String(rawText || "")
-    .replace(/\r\n/g, "\n")
-    .replace(/(\[\d+\])[ \t]+([.,;:!?])/g, "$1$2");
-  const blocks = cleanedText.split(/\n{2,}/);
+  const cleanedText = postProcessResponse(rawText);
+  if (!cleanedText) {
+    container.append(element("p", "answer-para", String(rawText || "")));
+    return;
+  }
+
+  const blockTokens = [];
+  const holdBlock = (item) => {
+    const idx = blockTokens.length;
+    blockTokens.push(item);
+    return `\n\n\u0000CAIBLK${idx}\u0000\n\n`;
+  };
+
+  let chunkedText = cleanedText
+    .replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => holdBlock({type: "code", lang: lang || "", content: code.replace(/\n$/, "")}))
+    .replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => holdBlock({type: "math", tex}))
+    .replace(/\\\[([\s\S]*?)\\\]/g, (_, tex) => holdBlock({type: "math", tex}));
+
+  const blocks = chunkedText.split(/\n{2,}/);
   for (const rawBlock of blocks) {
+    const tokenMatch = rawBlock.trim().match(/^\u0000CAIBLK(\d+)\u0000$/);
+    if (tokenMatch) {
+      const held = blockTokens[Number(tokenMatch[1])];
+      if (held?.type === "code") {
+        const pre = element("pre", "answer-code", "");
+        if (held.lang) pre.dataset.lang = held.lang;
+        const codeNode = element("code", "", held.content);
+        pre.append(codeNode);
+        container.append(pre);
+      } else if (held?.type === "math") {
+        container.append(renderMathNode(held.tex, true));
+      }
+      continue;
+    }
     const lines = rawBlock.split("\n").map((l) => l.trimEnd()).filter((l) => l.trim() !== "");
     if (!lines.length) continue;
     let i = 0;
@@ -617,11 +855,40 @@ function renderMediaGallery(rawMedia) {
   return section;
 }
 
+function formatAnswerYearBadge(result) {
+  if (result.status !== "answered") return "";
+  const years = Array.isArray(result.effective_years) && result.effective_years.length
+    ? [...new Set(result.effective_years.map(Number).filter(Number.isFinite))].sort((a, b) => a - b)
+    : (result.year ? [Number(result.year)] : []);
+  if (!years.length) return "";
+  const isContiguous = years.length >= 2 && years.every((y, idx) => idx === 0 || y === years[idx - 1] + 1);
+  const yearLabel = years.length === 1
+    ? "Năm áp dụng: " + years[0]
+    : (isContiguous ? "Giai đoạn: " + years[0] + "–" + years[years.length - 1] : "Các năm: " + years.join(", "));
+  const statusMap = {
+    official: "Chính thức",
+    provisional: "Dự kiến",
+    historical: "Lịch sử",
+    mixed: "Chính thức & Dự kiến",
+  };
+  const tag = result.year_status && statusMap[result.year_status] ? " · " + statusMap[result.year_status] : "";
+  return yearLabel + tag;
+}
+
 function renderSuccessTurn(turn, result) {
   turn.className = "answer";
   const head = element("div", "answer-head", "");
   head.append(element("h2", "", "CampusAI"));
-  if (result.year) head.append(element("span", "answer-year", "Năm áp dụng: " + result.year));
+  const badgeText = formatAnswerYearBadge(result);
+  if (badgeText) head.append(element("span", "answer-year", badgeText));
+  if (result.year_conflict && result.year_conflict.selected_year && Array.isArray(result.year_conflict.requested_years)) {
+    const reqText = result.year_conflict.requested_years.join(", ");
+    head.append(element(
+      "span",
+      "answer-year-conflict",
+      `Đang khóa ${result.year_conflict.selected_year} · Ưu tiên ${reqText}`
+    ));
+  }
 
   const body = element("div", "answer-body", "");
   if (result.status !== "answered") turn.classList.add("notice");
@@ -762,8 +1029,9 @@ document.querySelectorAll("[data-question]").forEach((button) => {
 byId("new-chat").addEventListener("click", () => {
   sessionEpoch += 1;
   requestSeq += 1;
-  activeRequest?.abort("reset");
-  activeRequest = null;
+  const controller = activeRequest;
+  setRequestState(REQUEST_STATES.IDLE, null);
+  controller?.abort("reset");
   userHistory = [];
   turnLog = [];
   clearSessionState();
@@ -772,8 +1040,6 @@ byId("new-chat").addEventListener("click", () => {
   welcome.hidden = false;
   question.value = "";
   resizeQuestion();
-  stop.hidden = true;
-  updateComposerState();
   status.textContent = "Đã xóa cuộc trò chuyện trong tab này.";
   showMenu(false); question.focus();
 });
@@ -782,9 +1048,7 @@ stop.addEventListener("click", () => {
   if (!activeRequest) return;
   const controller = activeRequest;
   requestSeq += 1;
-  activeRequest = null;
-  stop.hidden = true;
-  updateComposerState();
+  setRequestState(REQUEST_STATES.ABORTED, null);
   controller.abort("stop");
 });
 
@@ -955,30 +1219,33 @@ async function sendQuestion(text, options = {}) {
   const controller = new AbortController();
   const mySeq = ++requestSeq;
   const myEpoch = sessionEpoch;
-  activeRequest = controller;
+  const isRetry = Boolean(options.existingTurn);
+  setRequestState(isRetry ? REQUEST_STATES.RETRYING : REQUEST_STATES.LOADING, controller);
   const historySnapshot = Array.isArray(options.historySnapshot) ? [...options.historySnapshot] : [...userHistory];
   const yearSnapshot = options.yearSnapshot !== undefined ? options.yearSnapshot : year.value;
 
   const timer = setTimeout(() => controller.abort("timeout"), 75000);
-  stop.hidden = false;
   welcome.hidden = true;
   conversation.hidden = false;
-  if (!options.existingTurn) {
+  if (!isRetry) {
     question.value = "";
     resizeQuestion();
   }
-  updateComposerState();
-  status.textContent = options.existingTurn ? "Đang thử lại câu hỏi…" : "Đang tìm nguồn và xử lý câu hỏi…";
+  status.textContent = isRetry ? "Đang thử lại câu hỏi…" : "Đang tìm nguồn và xử lý câu hỏi…";
 
   const turn = options.existingTurn || element("article", "answer", "");
   turn.className = "answer";
-  turn.replaceChildren(element("h2", "", "CampusAI"), element("p", "", options.existingTurn ? "Đang thử lại…" : "Đang tìm nguồn…"));
+  turn.replaceChildren(element("h2", "", "CampusAI"), element("p", "", isRetry ? "Đang thử lại…" : "Đang tìm nguồn…"));
   const entry = options.turnEntry || {
     question: text,
     yearSnapshot,
     historySnapshot,
+    retryCount: 0,
     kind: "pending",
   };
+  if (isRetry) {
+    entry.retryCount = Number(entry.retryCount || 0) + 1;
+  }
   if (!options.turnEntry) {
     turnLog.push(entry);
     conversation.append(element("p", "user", text), turn);
@@ -1014,6 +1281,7 @@ async function sendQuestion(text, options = {}) {
       };
       entry.kind = "error";
       entry.error = errPayload;
+      if (activeRequest === controller) setRequestState(REQUEST_STATES.ERROR, null);
       renderErrorTurn(turn, entry, errPayload);
       status.textContent = detail.statusText;
       saveSessionState();
@@ -1037,6 +1305,7 @@ async function sendQuestion(text, options = {}) {
     entry.kind = "success";
     entry.result = result;
     delete entry.error;
+    if (activeRequest === controller) setRequestState(REQUEST_STATES.SUCCESS, null);
     renderSuccessTurn(turn, result);
     status.textContent = result.status === "answered" ? "Đã nhận câu trả lời."
       : result.status === "clarification" ? "Cần làm rõ câu hỏi." : "Chưa đủ nguồn đã xác minh.";
@@ -1052,15 +1321,16 @@ async function sendQuestion(text, options = {}) {
     const errPayload = {message: msg, waitSeconds: 0};
     entry.kind = "error";
     entry.error = errPayload;
+    if (activeRequest === controller) {
+      setRequestState(isStop ? REQUEST_STATES.ABORTED : REQUEST_STATES.ERROR, null);
+    }
     renderErrorTurn(turn, entry, errPayload);
     status.textContent = msg;
     saveSessionState();
   } finally {
     clearTimeout(timer);
     if (activeRequest === controller) {
-      activeRequest = null;
-      stop.hidden = true;
-      updateComposerState();
+      setRequestState(requestState === REQUEST_STATES.LOADING || requestState === REQUEST_STATES.RETRYING ? REQUEST_STATES.IDLE : requestState, null);
     }
     if (myEpoch === sessionEpoch) {
       chat.scrollTop = chat.scrollHeight;

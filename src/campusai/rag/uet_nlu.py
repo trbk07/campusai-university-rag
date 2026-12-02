@@ -51,6 +51,14 @@ _NLU_SCHEMA = {
             "type": "array",
             "items": {"type": "integer"},
         },
+        "admissions_sub_queries": {
+            "type": "array",
+            "items": {"type": "string"},
+        },
+        "temporal_mode": {
+            "type": "string",
+            "enum": ["single_year", "multi_year", "year_range", "latest_available", "unspecified"],
+        },
     },
     "required": [
         "intent_mode",
@@ -144,11 +152,11 @@ def understand_turn_with_llm(
     vis_str = "; ".join(f"{cid}: {desc}" for cid, desc in AVAILABLE_VISUAL_CATEGORIES)
 
     dialogue = []
-    for turn in (history or [])[-8:]:
+    for turn in (history or [])[-6:]:
         if isinstance(turn, dict) and turn.get("role") in {"user", "assistant"}:
             content = str(turn.get("content") or "").strip()
             if content:
-                dialogue.append({"role": turn["role"], "content": content[:500]})
+                dialogue.append({"role": turn["role"], "content": content[:360]})
 
     system_prompt = (
         "You are the semantic NLU and conversational planner for CampusAI — VNU-UET (Truong Dai hoc Cong nghe - DHQGHN).\n"
@@ -156,10 +164,12 @@ def understand_turn_with_llm(
         "Understand slang, unaccented Vietnamese, abbreviations, typos, English, sarcasm, jokes, compliments, teasing, frustration/complaints, corrections, indirect hints, and emoji.\n\n"
         "Mode rules:\n"
         "- 'banter': pure casual chat, jokes, praise, teasing, emotional venting/stress, everyday conversation -> write a warm, witty, emotionally attuned ChatGPT-like 'conversational_reply' matching the user's pronouns/language. Do NOT force admissions back into casual chat or add boilerplate prompts.\n"
-        "- 'outside_factual': user seriously asks factual data outside VNU-UET undergraduate admissions/campus (other universities like HUST/FTU/NEU, master/PhD, part-time, exact KTX monthly room price, external world trivia/weather/code tasks). Write a warm, honest 'conversational_reply' noting clearly that CampusAI's verified data only covers VNU-UET undergraduate admissions & public campus overview (use the phrase 'tuyen sinh dai hoc chinh quy VNU-UET' in Vietnamese or 'VNU-UET undergraduate admissions' in English). Never invent figures.\n"
-        "- 'admissions': user asks factual VNU-UET undergraduate admissions info (cutoffs 2020-2026, tuition 2026-2027, quotas, entry thresholds, THPT/HSA/SAT/IELTS rules, scholarships, enrolment docs, contact, 2027 HSA plan). Rewrite a crisp self-contained 'admissions_query' resolving pronouns/typos/corrections/history! Leave 'explore_query' empty unless they ALSO ask about learning experience/campus/clubs. Leave 'conversational_reply' empty for dry queries, or write a brief 1-2 sentence warm bridge for emotional/joking phrasing (NEVER put numbers/URLs/[1] markers in conversational_reply!).\n"
+        "- 'outside_factual': ONLY when the ENTIRE message asks factual data outside VNU-UET undergraduate admissions/campus (other universities like HUST/FTU/NEU, master/PhD, part-time, exact KTX monthly room price, external world trivia/weather/code tasks) and contains NO VNU-UET undergraduate request. If ANY part of the message also asks valid VNU-UET undergraduate admissions or campus info, NEVER use 'outside_factual' — use 'mixed' and put the valid UET query into 'admissions_query' (or 'explore_query') while noting the out-of-scope limit briefly in 'conversational_reply'.\n"
+        "- 'admissions': user asks factual VNU-UET undergraduate admissions info (cutoffs 2020-2026, tuition 2026-2027, quotas, entry thresholds, THPT/HSA/SAT/IELTS rules, scholarships, enrolment docs, contact, 2027 HSA plan). Rewrite a crisp self-contained 'admissions_query' resolving pronouns/typos/corrections/history WITHOUT repeating previous bot answers! Leave 'explore_query' empty unless they ALSO ask about learning experience/campus/clubs. Leave 'conversational_reply' empty for dry queries, or write a brief 1-2 sentence warm bridge for emotional/joking phrasing (NEVER put numbers/URLs/[1] markers in conversational_reply!).\n"
+        "- Multi-intent 'admissions_sub_queries': when the user asks 2-4 DISTINCT factual admissions questions in one message (e.g. school code + tuition + scholarship eligibility, or enrolment docs + deadline + hotline), split them into self-contained 'admissions_sub_queries' preserving shared year/programme constraints on EVERY sub-query. Leave 'admissions_sub_queries' empty ([]) for single questions or direct 2-year/2-major comparisons so the comparator handles them atomically.\n"
+        "- 'temporal_mode': set 'year_range' for explicit year ranges (e.g. 2022-2025), 'multi_year' for multi-year comparisons or 'các năm gần đây', 'latest_available' when asking for latest/current rules without a year, 'single_year' for one year, or 'unspecified'.\n"
         "- 'explore': user wants to learn about, discover, or see photos of VNU-UET: university leadership (Rector/Hieu truong, Vice-Rectors/Ban Giam hieu, University Council), lecturers/professors/staff (thay co, can bo, giang vien), organizational structure, faculties, majors (what a major studies, curriculum vibe, career prospects), clubs, research labs/centers (phong thi nghiem, lab, vien nghien cuu), campuses (Xuan Thuy/Hoa Lac), events, Job Fair, dorm overview, or student life. Set 'explore_query' clearly, leave 'admissions_query' empty (unless also asking cutoff/tuition/quota!), and set 'visual_categories' to ['leadership_faculty'] for leadership/staff/lecturers or matching visual categories for campus/labs/clubs/faculties!\n"
-        "- 'mixed': user combines multiple distinct needs in one message — e.g. joking/complaining/chatting + a concrete admissions metric (cutoff/tuition/quota/rules) AND/OR exploring campus/clubs/major. Populate 'conversational_reply' (warm 1-2 sentence reaction to joke/emotion/compliment, zero numbers) + 'admissions_query' (ONLY if a factual cutoff/tuition/quota/rule is requested) + 'explore_query' & 'visual_categories' (ONLY if faculty/major overview/labs/clubs/campus fits).\n"
+        "- 'mixed': user combines multiple distinct needs in one message — e.g. joking/complaining/chatting + a concrete admissions metric (cutoff/tuition/quota/rules) AND/OR exploring campus/clubs/major. Populate 'conversational_reply' (warm 1-2 sentence reaction to joke/emotion/compliment, zero numbers) + 'admissions_query' (or 'admissions_sub_queries' if 2-4 distinct factual admissions parts) + 'explore_query' & 'visual_categories' (ONLY if faculty/major overview/labs/clubs/campus fits).\n"
         "- 'clarify': ONLY when intent or crucial slot cannot be inferred even from recent_dialogue + selected_year. Write a brief friendly question in 'conversational_reply' WITHOUT re-asking slots user already provided.\n\n"
         "Strict rules:\n"
         "- NEVER invent cutoffs, tuition, quotas, deadlines, URLs, or [1]/[E1] markers inside conversational_reply.\n"
@@ -179,7 +189,7 @@ def understand_turn_with_llm(
         plan = llm.generate_json(
             system_prompt + "\n" + json.dumps(payload, ensure_ascii=False),
             schema=_NLU_SCHEMA,
-            generationConfig={"temperature": 0.35, "maxOutputTokens": 560},
+            generationConfig={"temperature": 0.35, "maxOutputTokens": 640},
         )
     except TypeError:
         # Support test stubs whose generate_json signature accepts only (prompt, *, schema)
@@ -198,17 +208,34 @@ def understand_turn_with_llm(
         return None
 
     valid_cats = {cid for cid, _ in AVAILABLE_VISUAL_CATEGORIES}
+    valid_tmodes = {"single_year", "multi_year", "year_range", "latest_available", "unspecified"}
     raw_vis = plan.get("visual_categories")
     raw_progs = plan.get("resolved_programmes")
     raw_years = plan.get("resolved_years")
+    raw_subqs = plan.get("admissions_sub_queries")
     lang = str(plan.get("language") or "").strip().lower()
     tone = str(plan.get("tone") or "neutral").strip().lower()
     if tone not in {"neutral", "playful", "praise_tease", "worried_stressed", "complaint_correction", "casual"}:
         tone = "neutral"
+    tmode = str(plan.get("temporal_mode") or "unspecified").strip().lower()
+    if tmode not in valid_tmodes:
+        tmode = "unspecified"
+
+    sub_queries: list[str] = []
+    seen_sq: set[str] = set()
+    for sq in (raw_subqs if isinstance(raw_subqs, list) else []):
+        cleaned_sq = _sanitize_bridge_text(str(sq or ""))
+        key_sq = _fold_simple(cleaned_sq)
+        if cleaned_sq and key_sq and key_sq not in seen_sq:
+            seen_sq.add(key_sq)
+            sub_queries.append(cleaned_sq)
+            if len(sub_queries) >= 4:
+                break
 
     plan["intent_mode"] = mode
     plan["tone"] = tone
     plan["language"] = "en" if lang == "en" else "vi"
+    plan["temporal_mode"] = tmode
     plan["visual_categories"] = [
         str(c) for c in (raw_vis if isinstance(raw_vis, list) else []) if str(c) in valid_cats
     ]
@@ -218,6 +245,7 @@ def understand_turn_with_llm(
     plan["resolved_years"] = [
         int(y) for y in (raw_years if isinstance(raw_years, list) else []) if isinstance(y, int) and 2000 <= y <= 2099
     ]
+    plan["admissions_sub_queries"] = sub_queries
     plan["conversational_reply"] = _sanitize_bridge_text(plan.get("conversational_reply", ""))
     plan["admissions_query"] = str(plan.get("admissions_query") or "").strip()
     plan["explore_query"] = str(plan.get("explore_query") or "").strip()

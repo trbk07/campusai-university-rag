@@ -11,7 +11,7 @@ import pytest
 
 from campusai.http_transport import SECURITY_HEADERS
 from campusai.rag.uet_answer import answer_uet
-from campusai.rag.uet_evidence import resolve_uet_question
+from campusai.rag.uet_evidence import collect_uet_evidence, resolve_uet_question
 from campusai.rag.uet_intent import classify_semantic_intent
 from campusai.rag.uet_media import (
     ALLOWED_MEDIA_HOSTS,
@@ -451,3 +451,121 @@ def test_focused_filtered_programmes_extrema_leadership_and_labs(active_bm25):
     lab_overviews = search_campus_overview("ý t là uet có các phòng nghiên cứu/ lab nào", limit=5)
     lab_titles = " | ".join(o["title"] for o in lab_overviews)
     assert "phòng thí nghiệm" in lab_titles.lower() or "viện trí tuệ" in lab_titles.lower() or "micro & nano" in lab_titles.lower()
+
+
+def test_dynamic_temporal_filter_range_recent3_and_conflict(active_bm25):
+    bm25, _manifest = active_bm25
+
+    # Explicit year range expands middle years and renders a 3+ year chronological summary table
+    ev_range = collect_uet_evidence("Điểm chuẩn CN8 từ năm 2022 đến 2025 biến động ra sao?", bm25, None)
+    assert ev_range["temporal_mode"] == "year_range"
+    assert ev_range["years"] == [2022, 2023, 2024, 2025]
+    ans_range = answer_uet("Điểm chuẩn CN8 từ năm 2022 đến 2025 biến động ra sao?", bm25, None, None, _skip_nlu=True)
+    assert ans_range["status"] == "answered"
+    assert ans_range["temporal_mode"] == "year_range"
+    assert ans_range["effective_years"] == [2022, 2023, 2024, 2025]
+    for yr in ("2022", "2023", "2024", "2025"):
+        assert yr in ans_range["answer"]
+    assert "| Năm |" in ans_range["answer"]
+
+    # Unbounded "qua các năm gần đây" resolves dynamically to 3 latest available official years
+    ev_recent = collect_uet_evidence("Điểm chuẩn CN1 qua các năm gần đây như thế nào?", bm25, None)
+    assert ev_recent["temporal_mode"] == "multi_year"
+    assert len(ev_recent["years"]) == 3
+    assert ev_recent["years"][-1] >= 2026
+
+    # Manual selected_year conflict prioritizes question's requested year and surfaces explicit conflict
+    ans_conflict = answer_uet("Điểm chuẩn CN8 năm 2026 là bao nhiêu?", bm25, None, None, selected_year=2024, _skip_nlu=True)
+    assert ans_conflict["status"] == "answered"
+    assert ans_conflict["year"] == 2026
+    assert ans_conflict["year_conflict"] == {"selected_year": 2024, "requested_years": [2026]}
+    assert "2024" in ans_conflict["answer"] and "2026" in ans_conflict["answer"]
+
+
+def test_parallel_sub_queries_and_partial_failure_isolation(active_bm25):
+    bm25, _manifest = active_bm25
+
+    class MultiSubqueryStub:
+        def generate_json(self, prompt, *, schema):
+            if "intent_mode" in str(schema):
+                return {
+                    "intent_mode": "admissions",
+                    "tone": "neutral",
+                    "language": "vi",
+                    "conversational_reply": "",
+                    "admissions_query": "",
+                    "admissions_sub_queries": [
+                        "Mã trường UET trong tuyển sinh là gì?",
+                        "Học phí ngành CN8 năm 2026 là bao nhiêu?",
+                        "Điểm chuẩn ngành CN999 năm 2026 là bao nhiêu?",
+                    ],
+                    "explore_query": "",
+                    "visual_categories": [],
+                    "resolved_programmes": ["CN8"],
+                    "resolved_years": [2026],
+                    "temporal_mode": "single_year",
+                }
+            raise AssertionError("Should not need extra LLM generation for direct/insufficient sub-queries")
+
+        def complete(self, prompt, **kwargs):
+            raise AssertionError("No explore complete expected")
+
+    res = answer_uet(
+        "Cho hỏi mã trường UET, học phí CN8 2026 và điểm chuẩn ngành CN999 2026?",
+        bm25,
+        None,
+        MultiSubqueryStub(),
+        selected_year=2026,
+    )
+    assert res["status"] == "answered"
+    assert "QHI" in res["answer"]
+    assert "CN8" in res["answer"] or "44" in res["answer"]
+    assert "CN999" in res["answer"]
+    cov = res.get("sub_query_coverage") or []
+    assert len(cov) == 3
+    assert sum(1 for item in cov if item["covered"]) == 2
+    assert any(not item["covered"] for item in cov)
+
+
+def test_filtered_programmes_disjunction_markdown_cleanliness_and_2022_range(active_bm25):
+    bm25, _manifest = active_bm25
+
+    # Filtered disjunction query ("có mở đào tạo ngành Kiến trúc hay Dược học không?") returns direct "Không" without LLM
+    r_arch = answer_uet("ở UET có mở đào tạo ngành Kiến trúc hay Dược học không?", bm25, None, None, _skip_nlu=True)
+    assert r_arch["status"] == "answered"
+    assert r_arch["answer"].startswith("Không") and len(r_arch["citations"]) >= 1
+
+    # Multi-year 2022-2025 comparison includes 2022 row inside the table and strips stray "**"
+    r_cmp = answer_uet("Điểm chuẩn CN8 từ năm 2022 đến 2025 biến động ra sao?", bm25, None, None, _skip_nlu=True)
+    assert r_cmp["status"] == "answered"
+    assert "máy tính **" not in r_cmp["answer"] and "** (" not in r_cmp["answer"]
+    assert "giai đoạn 2022–2025" in r_cmp["answer"]
+    assert "| 2022 |" in r_cmp["answer"]
+
+    # Extrema labels keep balanced bold Markdown without stray markers inside names
+    r_ext = answer_uet("năm 2026 thì những ngành nào ở UET có chỉ tiêu thấp nhất và cao nhất?", bm25, None, None, _skip_nlu=True)
+    assert all(line.count("**") % 2 == 0 for line in r_ext["answer"].splitlines())
+
+
+def test_frontend_postprocess_math_and_state_machine_contract():
+    import subprocess
+    js_path = Path("src/campusai/ui/scripts/admissions.js").resolve()
+    css_text = Path("src/campusai/ui/styles/admissions.css").read_text(encoding="utf-8")
+    js_text = js_path.read_text(encoding="utf-8")
+    for token in ("REQUEST_STATES", "MAX_MANUAL_RETRIES", "postProcessResponse", "renderMathNode", "formatAnswerYearBadge"):
+        assert token in js_text
+    for cls in (".answer-year-conflict", ".answer-code", ".answer-math-block", ".math-frac"):
+        assert cls in css_text
+
+    script = (
+        "const fs = require('fs');\n"
+        f"const src = fs.readFileSync({json.dumps(str(js_path))}, 'utf8');\n"
+        "const start = src.indexOf('function postProcessResponse');\n"
+        "const end = src.indexOf('const MATH_SYMBOLS');\n"
+        "eval(src.slice(start, end));\n"
+        "const out = postProcessResponse('Dien tich 120 m^2 , the tich 5 m3 , 25 do C [1] .\\n```py\\nx = m^2\\n```\\n$$\\\\frac{a}{b}$$');\n"
+        "if (!out.includes('120 m²') || !out.includes('5 m³') || !out.includes('25°C [1].')) { throw new Error('Bad postprocess: ' + out); }\n"
+        "if (!out.includes('x = m^2') || !out.includes('$$\\\\frac{a}{b}$$')) { throw new Error('Corrupted code/math block: ' + out); }\n"
+    )
+    proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, proc.stderr + proc.stdout

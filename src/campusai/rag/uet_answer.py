@@ -1,7 +1,9 @@
 """Generate UET answers with literal quotes; marker checks are not semantic proof."""
 
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 import json
 import re
+import time
 
 from campusai.deployment.config.bot_identity import (
     get_bot_affiliation_statement,
@@ -16,6 +18,7 @@ from campusai.rag.uet_evidence import (
     _programme_subject,
     _requested_years,
     collect_uet_evidence,
+    latest_official_year,
     normalize_student_query,
     requested_academic_period,
     resolve_uet_question,
@@ -155,7 +158,7 @@ def _is_prediction_query(folded: str) -> bool:
     )
 
 
-def _policy_response(question, *, year=None, allow_future=False, allow_scored_prediction=False, english=False):
+def _policy_response(question, *, year=None, allow_future=False, allow_scored_prediction=False, english=False, latest_official: int = 2026):
     """Return a useful, source-free policy answer for unanswerable requests.
 
     These are domain-wide capability boundaries, not fact or question-specific
@@ -191,7 +194,7 @@ def _policy_response(question, *, year=None, allow_future=False, allow_scored_pr
         return ("source_conflict", "Các nguồn đang được kiểm chứng chưa thống nhất về mốc thời gian này, nên CampusAI chưa thể chốt một ngày chắc chắn. "
                 "Mình không tự chọn một nguồn để biến thành lịch chính thức; hãy kiểm tra thông báo cập nhật trên cổng tuyển sinh UET.")
     if allow_future:
-        if year is not None and year >= 2027:
+        if year is not None and year > latest_official:
             period = requested_academic_period(question)
             requested_scope = (f"năm học {period[0]}-{period[1]}" if period
                                else f"năm {year}")
@@ -738,8 +741,167 @@ def _merge_planned_response(
         out["policy_reason"] = policy_reason
     if (admissions_res or {}).get("direct_lookup") and explore_res is None:
         out["direct_lookup"] = True
+    for key in ("effective_years", "temporal_mode", "year_status", "year_conflict", "sub_query_coverage"):
+        val = (admissions_res or {}).get(key)
+        if val is not None:
+            out[key] = val
     if media:
         out["media"] = media
+    return out
+
+
+def _with_temporal_meta(result: dict, scope: dict) -> dict:
+    """Attach temporal metadata from evidence scope and surface any manual selector conflict."""
+    out = {**result}
+    if scope.get("years") is not None:
+        out.setdefault("effective_years", list(scope["years"]))
+    if scope.get("temporal_mode"):
+        out.setdefault("temporal_mode", scope["temporal_mode"])
+    if scope.get("year_status"):
+        out.setdefault("year_status", scope["year_status"])
+    if scope.get("year_conflict"):
+        conf = scope["year_conflict"]
+        out.setdefault("year_conflict", conf)
+        if out.get("status") == "answered" and isinstance(out.get("answer"), str):
+            req_str = ", ".join(str(y) for y in conf["requested_years"])
+            note = (
+                f"*(Lưu ý: Bộ lọc năm đang chọn **{conf['selected_year']}**, nhưng câu hỏi yêu cầu dữ liệu **{req_str}** nên hệ thống ưu tiên trả lời theo **{req_str}**.)*"
+            )
+            if str(conf["selected_year"]) not in out["answer"]:
+                out["answer"] = out["answer"].rstrip() + "\n\n" + note
+    return out
+
+
+def _execute_sub_queries_parallel(
+    sub_queries: list[str],
+    *,
+    bm25,
+    dense,
+    llm,
+    selected_year: int | None,
+    history,
+    generation_mode: str,
+    allow_provider_fallback: bool,
+    english: bool = False,
+) -> dict | None:
+    """Run independent admissions sub-queries in bounded parallel and merge coverage cleanly."""
+    clean_qs = [q.strip() for q in sub_queries if isinstance(q, str) and q.strip()][:4]
+    if len(clean_qs) < 2:
+        return None
+    hist_copy = list(history) if isinstance(history, list) else history
+    results: list[dict | None] = [None] * len(clean_qs)
+    errors: list[Exception | None] = [None] * len(clean_qs)
+
+    def _run_one(sq: str) -> dict:
+        return answer_uet(
+            sq,
+            bm25,
+            dense,
+            llm,
+            selected_year=selected_year,
+            history=hist_copy,
+            generation_mode=generation_mode,
+            allow_provider_fallback=allow_provider_fallback,
+            _skip_decompose=True,
+            _skip_nlu=True,
+        )
+
+    with ThreadPoolExecutor(max_workers=min(3, len(clean_qs))) as pool:
+        future_map = {pool.submit(_run_one, sq): idx for idx, sq in enumerate(clean_qs)}
+        deadline = time.monotonic() + 24.0
+        for fut, idx in future_map.items():
+            rem = max(0.05, deadline - time.monotonic())
+            try:
+                results[idx] = fut.result(timeout=rem)
+            except (LLMRateLimitError, LLMProviderError, LLMResponseError, LLMError, FuturesTimeoutError, ValueError) as exc:
+                errors[idx] = exc
+
+    answered_count = sum(1 for r in results if r and r.get("status") == "answered")
+    if answered_count == 0 and any(isinstance(e, (LLMRateLimitError, LLMProviderError)) for e in errors):
+        first_err = next(e for e in errors if isinstance(e, (LLMRateLimitError, LLMProviderError)))
+        raise first_err
+
+    merged_citations: list[dict] = []
+    cit_key_to_num: dict[tuple, int] = {}
+    coverage: list[dict] = []
+    answer_blocks: list[str] = []
+    media: list[dict] = []
+    seen_media: set[str] = set()
+    first_year = None
+    eff_years: list[int] = []
+    tmode = None
+    ystatus = None
+    yconflict = None
+
+    for sq, res, err in zip(clean_qs, results, errors):
+        if res and res.get("status") == "answered" and res.get("answer"):
+            src_cits = list(res.get("citations") or [])
+            local_map: dict[int, int] = {}
+            for idx, cit in enumerate(src_cits, 1):
+                key = (cit.get("attachment_url") or cit.get("url") or "", cit.get("page"), cit.get("section_id"))
+                if key not in cit_key_to_num:
+                    cit_key_to_num[key] = len(merged_citations) + 1
+                    merged_citations.append(cit)
+                local_map[idx] = cit_key_to_num[key]
+            body = str(res["answer"]).strip()
+            if local_map:
+                body = re.sub(
+                    r"\[(\d+)\]",
+                    lambda m: f"[{local_map[int(m.group(1))]}]" if int(m.group(1)) in local_map else m.group(0),
+                    body,
+                )
+            answer_blocks.append(body)
+            coverage.append({"query": sq, "status": "answered", "covered": True})
+            if first_year is None and res.get("year") is not None:
+                first_year = res.get("year")
+            for yr in (res.get("effective_years") or ([] if res.get("year") is None else [res.get("year")])):
+                if isinstance(yr, int) and yr not in eff_years:
+                    eff_years.append(yr)
+            tmode = tmode or res.get("temporal_mode")
+            ystatus = ystatus or res.get("year_status")
+            yconflict = yconflict or res.get("year_conflict")
+            for m_item in (res.get("media") or []):
+                mu = str(m_item.get("image_url") or "")
+                if mu and mu not in seen_media:
+                    seen_media.add(mu)
+                    media.append(m_item)
+        else:
+            st = (res or {}).get("status") or ("provider_error" if err else "insufficient_evidence")
+            coverage.append({"query": sq, "status": st, "covered": False})
+            if answered_count > 0:
+                if english:
+                    answer_blocks.append(
+                        f"- **Regarding \"{sq}\":** Verified UET sources currently lack sufficient data or could not confirm this specific part."
+                    )
+                else:
+                    answer_blocks.append(
+                        f"- **Về phần \"{sq}\":** Kho nguồn UET đã kiểm chứng hiện chưa có đủ thông tin chính thức hoặc chưa thể xác minh cho ý này."
+                    )
+
+    if answered_count == 0:
+        first_res = next((r for r in results if r is not None), None)
+        if first_res is not None:
+            return {**first_res, "sub_query_coverage": coverage}
+        return None
+
+    out = {
+        "status": "answered",
+        "year": first_year,
+        "topic": None,
+        "answer": "\n\n".join(answer_blocks).strip(),
+        "citations": merged_citations,
+        "sub_query_coverage": coverage,
+    }
+    if eff_years:
+        out["effective_years"] = eff_years
+    if tmode:
+        out["temporal_mode"] = tmode
+    if ystatus:
+        out["year_status"] = ystatus
+    if yconflict:
+        out["year_conflict"] = yconflict
+    if media:
+        out["media"] = media[:5]
     return out
 
 
@@ -764,7 +926,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 code, answer = social
                 return {"status": "answered", "year": None, "topic": None, "answer": answer,
                         "citations": [], "policy_reason": code, "direct_response": True}
-            pol = _policy_response(question, year=selected_year, english=english)
+            pol = _policy_response(question, year=selected_year, english=english, latest_official=latest_official_year(items))
             if pol:
                 code, answer = pol
                 return {"status": "insufficient_evidence", "year": selected_year, "topic": None,
@@ -811,6 +973,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     "answer": plan["conversational_reply"],
                     "citations": [],
                 }
+            sub_qs = plan.get("admissions_sub_queries") or []
             adm_q = plan["admissions_query"]
             exp_q = plan["explore_query"]
             adm_res = None
@@ -820,7 +983,19 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 if len(plan["resolved_years"]) == 1 and selected_year is None
                 else selected_year
             )
-            if adm_q:
+            if len(sub_qs) >= 2:
+                adm_res = _execute_sub_queries_parallel(
+                    sub_qs,
+                    bm25=bm25,
+                    dense=dense,
+                    llm=llm,
+                    selected_year=selected_year,
+                    history=history,
+                    generation_mode=generation_mode,
+                    allow_provider_fallback=allow_provider_fallback,
+                    english=lang_en,
+                )
+            elif adm_q:
                 adm_res = answer_uet(
                     adm_q, bm25, dense, llm,
                     selected_year=eff_year,
@@ -928,12 +1103,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     resolved = resolve_uet_question(question, history, selected_year=selected_year, items=items)
     effective_question, resolved_year, _resolved_topic, _clarify = resolved
     effective_english = _is_english_query(question) or (english and _is_english_query(effective_question.split("\n", 1)[0]))
+    latest_off = latest_official_year(items)
     policy = _policy_response(effective_question, year=resolved_year,
-                              allow_scored_prediction=True, english=effective_english)
+                              allow_scored_prediction=True, english=effective_english, latest_official=latest_off)
     if not policy and semantic_meta in {"outside_scope", "private_submission"}:
         policy = _policy_response(
             "ngoai uet" if semantic_meta == "outside_scope" else "gui cccd luu ho",
-            year=resolved_year, allow_scored_prediction=True, english=effective_english,
+            year=resolved_year, allow_scored_prediction=True, english=effective_english, latest_official=latest_off,
         )
     if policy:
         code, answer = policy
@@ -952,7 +1128,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         *(programme_codes(row["content"], topic) for row in evidence)
     )):
         policy = _policy_response(effective_question, year=scope.get("year"), allow_future=True,
-                                  allow_scored_prediction=False, english=effective_english)
+                                  allow_scored_prediction=False, english=effective_english, latest_official=latest_off)
         if policy:
             code, answer = policy
             return {**scope, "status": "insufficient_evidence",
@@ -1037,11 +1213,14 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                            for idx, r in enumerate(selected_rows, 1) if id(r) in row_ids}
             direct_text = re.sub(r"\[E(\d+)\]", lambda m: f"[{mapped_nums[f'E{m.group(1)}']}]", direct_text)
         direct_text = re.sub(r"(\[\d+\])(?:\s*\1)+", r"\1", direct_text)
-        return _attach_verified_media(
-            {**scope, "status": "answered", "answer": direct_text,
-             "citations": citations, "direct_lookup": True},
-            question,
-            history,
+        return _with_temporal_meta(
+            _attach_verified_media(
+                {**scope, "status": "answered", "answer": direct_text,
+                 "citations": citations, "direct_lookup": True},
+                question,
+                history,
+            ),
+            scope,
         )
     language_instruction = (
         "Answer naturally and completely in English using only the supplied evidence, while keeping exact official codes, numbers, and dates verbatim from the evidence."
@@ -1091,6 +1270,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         recent_ctx = _format_dialogue_context(history, max_turns=4)
         prompt = (
             f"You are CampusAI, a smart, approachable VNU-UET undergraduate admissions assistant. {language_instruction} "
+            "Focus strictly on the user's current question: do NOT repeat answers, scores, or definitions from conversation_context unless the user explicitly asks to recap or compare against them. "
             "Write clear, human-sounding prose like a thoughtful advisor (never robotic 'Theo tài liệu...' boilerplate). "
             "Lead with the direct answer, use concise **bold** highlights for critical scores/fees/dates/conditions, "
             "use clean bullet points or a compact Markdown table when comparing multiple programmes or rules, and do NOT force a trailing follow-up question or overuse headings/emoji. "
@@ -1132,11 +1312,14 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     mapped = {f"E{idx}": cit_nums[f"E{row_ids[id(r)]}"]
                               for idx, r in enumerate(fb_rows, 1) if id(r) in row_ids}
                     fb_text = re.sub(r"\[E(\d+)\]", lambda m: f"[{mapped[f'E{m.group(1)}']}]", fb_text)
-                    return _attach_verified_media(
-                        {**scope, "status": "answered", "answer": fb_text,
-                         "citations": citations, "degraded_fallback": True},
-                        question,
-                        history,
+                    return _with_temporal_meta(
+                        _attach_verified_media(
+                            {**scope, "status": "answered", "answer": fb_text,
+                             "citations": citations, "degraded_fallback": True},
+                            question,
+                            history,
+                        ),
+                        scope,
                     )
             raise
         except LLMResponseError as error:
@@ -1184,10 +1367,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 "direct_response": True,
             }
         final_answer = answer or _ABSENT
-        return _attach_verified_media(
-            {**scope, "status": status, "answer": final_answer, "citations": citations},
-            question,
-            history,
+        return _with_temporal_meta(
+            _attach_verified_media(
+                {**scope, "status": status, "answer": final_answer, "citations": citations},
+                question,
+                history,
+            ),
+            scope,
         )
 
     draft = llm.generate_json(prompt, schema=_ANSWER_SCHEMA)
