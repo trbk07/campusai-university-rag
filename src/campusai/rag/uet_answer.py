@@ -1755,13 +1755,42 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             sub_qs = plan.get("admissions_sub_queries") or []
             adm_q = plan["admissions_query"]
             exp_q = plan["explore_query"]
-            adm_res = None
-            exp_res = None
             eff_year = (
                 plan["resolved_years"][0]
                 if len(plan["resolved_years"]) == 1 and selected_year is None
                 else selected_year
             )
+            if mode == "career_advisory":
+                uet_res = None
+                if len(sub_qs) >= 2:
+                    uet_res = _execute_sub_queries_parallel(
+                        sub_qs, bm25=bm25, dense=dense, llm=llm, selected_year=eff_year,
+                        history=None, generation_mode=generation_mode,
+                        allow_provider_fallback=allow_provider_fallback, english=lang_en,
+                    )
+                elif adm_q:
+                    uet_res = answer_uet(
+                        adm_q, bm25, dense, llm, selected_year=eff_year, history=None,
+                        generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
+                        _skip_decompose=True, _skip_nlu=True,
+                    )
+                elif exp_q:
+                    uet_res = _campus_explore_reply(
+                        exp_q, history=None, llm=llm, english=lang_en,
+                        requested_categories=plan["visual_categories"], force_visual=bool(plan["visual_categories"]),
+                    )
+                return _finalize_uet_result(_career_advisory_reply(
+                    question,
+                    career_query=plan.get("career_query") or question,
+                    history=history,
+                    llm=llm,
+                    items=items,
+                    uet_res=uet_res,
+                    english=lang_en,
+                ))
+
+            adm_res = None
+            exp_res = None
             # Isolate standalone/rewritten turns from old history so prior topics never bleed into new retrieval or answers.
             is_narrow_followup = bool(plan.get("is_followup"))
             if len(sub_qs) >= 2:
@@ -1819,34 +1848,6 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     force_visual=bool(plan["visual_categories"]),
                     has_bridge=bool(plan["conversational_reply"]),
                 )
-            if mode == "career_advisory":
-                uet_res = None
-                if len(sub_qs) >= 2:
-                    uet_res = _execute_sub_queries_parallel(
-                        sub_qs, bm25=bm25, dense=dense, llm=llm, selected_year=eff_year,
-                        history=None, generation_mode=generation_mode,
-                        allow_provider_fallback=allow_provider_fallback, english=lang_en,
-                    )
-                elif adm_q:
-                    uet_res = answer_uet(
-                        adm_q, bm25, dense, llm, selected_year=eff_year, history=None,
-                        generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
-                        _skip_decompose=True, _skip_nlu=True,
-                    )
-                elif exp_q:
-                    uet_res = _campus_explore_reply(
-                        exp_q, history=None, llm=llm, english=lang_en,
-                        requested_categories=plan["visual_categories"], force_visual=bool(plan["visual_categories"]),
-                    )
-                return _finalize_uet_result(_career_advisory_reply(
-                    question,
-                    career_query=plan.get("career_query") or question,
-                    history=history,
-                    llm=llm,
-                    items=items,
-                    uet_res=uet_res,
-                    english=lang_en,
-                ))
             if adm_res is not None or exp_res is not None:
                 return _finalize_uet_result(_merge_planned_response(
                     bridge=plan["conversational_reply"],

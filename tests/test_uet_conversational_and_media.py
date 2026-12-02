@@ -1389,3 +1389,55 @@ def test_comprehensive_intelligence_career_advisory_and_general_knowledge_upgrad
     )
     assert r_ai_anxiety["policy_reason"] == "career_advisory"
     assert "chỉ tiêu tuyển sinh 320" not in r_ai_anxiety["answer"].lower()
+
+
+@pytest.mark.parametrize(
+    ("admissions_queries", "explore", "expected"),
+    [
+        (1, False, "admissions"),
+        (2, False, "multiple"),
+        (0, True, "explore"),
+        (1, True, "admissions"),
+    ],
+)
+def test_career_plan_executes_only_the_evidence_lookup_it_uses(
+    active_bm25, monkeypatch, admissions_queries, explore, expected
+):
+    from campusai.llm.client import LLMResponse
+    from campusai.rag import uet_answer
+
+    bm25, manifest = active_bm25
+    calls = []
+    evidence = {"status": "answered", "answer": "Thông tin đã kiểm chứng.", "citations": []}
+    queries = ["Học phí ngành CN14 ra sao?", "Chỉ tiêu ngành CN14 là bao nhiêu?"]
+
+    def record_evidence(route):
+        def lookup(*args, **kwargs):
+            calls.append(route)
+            return evidence
+
+        return lookup
+
+    class CareerPlanner:
+        def generate_json(self, prompt, *, schema, **kwargs):
+            return {
+                "intent_mode": "career_advisory",
+                "language": "vi",
+                "admissions_query": queries[0] if admissions_queries == 1 else "",
+                "admissions_sub_queries": queries if admissions_queries == 2 else [],
+                "explore_query": "Có ảnh phòng lab không?" if explore else "",
+            }
+
+        def complete(self, prompt, **kwargs):
+            assert json.loads(prompt)["verified_uet_facts"] == evidence["answer"]
+            calls.append("career")
+            return LLMResponse("Hãy bắt đầu với một dự án nhỏ để thử hướng này.", {}, 1.0)
+
+    monkeypatch.setattr(uet_answer, "answer_uet", record_evidence("admissions"))
+    monkeypatch.setattr(uet_answer, "_execute_sub_queries_parallel", record_evidence("multiple"))
+    monkeypatch.setattr(uet_answer, "_campus_explore_reply", record_evidence("explore"))
+    app = make_uet_wsgi_app(bm25, None, CareerPlanner(), manifest=manifest)
+    result = _post_query(app, "Em mê đồ họa 3D mà còn yếu toán, nên theo hướng nào để làm phim?")
+
+    assert result["policy_reason"] == "career_advisory"
+    assert calls == [expected, "career"]
