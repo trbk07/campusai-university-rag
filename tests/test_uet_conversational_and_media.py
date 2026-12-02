@@ -1248,3 +1248,34 @@ def test_style_adjust_validation_cache_scope_timeout_cancellation_and_tuition_un
     ]
     res_t = _try_format_metric_extrema("ngành nào học phí thấp nhất năm 2025", tuition_rows, target_years=[2025])
     assert res_t is not None and "CN12" in res_t[0] and "CN99" not in res_t[0]
+
+    # 6. Live Q2 regression: explicit summarize/condense follow-up NEVER returns banter fallback ("Mình vẫn đang nghe bạn nói nè!")
+    assert classify_semantic_intent("tóm tắt lại thành 1 câu ngắn kèm nguồn giúp mình", has_history=True)["intent"] == "style_adjust"
+
+    class _EmptyOrBanterStyleLLM:
+        def generate_json(self, prompt, *, schema, **kw):
+            props = (schema or {}).get("properties", {}) if isinstance(schema, dict) else {}
+            if "intent_mode" in props:
+                return {
+                    "intent_mode": "banter", "tone": "neutral", "language": "vi", "is_followup": True,
+                    "conversational_reply": "", "admissions_query": "", "admissions_sub_queries": [],
+                    "explore_query": "", "visual_categories": [], "resolved_programmes": [],
+                    "resolved_years": [], "temporal_mode": "unspecified",
+                }
+            return {
+                "status": "answered",
+                "answer_vi": "CN1 năm 2026 có học phí 44.000.000 đồng [E2].",
+                "cited_evidence_ids": ["E2"],
+                "missing_scope_note": "",
+            }
+        def complete(self, prompt, **kw):
+            raise AssertionError("condense follow-up must never call banter complete()")
+
+    res_condense = answer_uet(
+        "tóm tắt lại thành 1 câu ngắn kèm nguồn giúp mình",
+        bm25, None, _EmptyOrBanterStyleLLM(),
+        history=hist_prior, last_turn_meta=prior_meta,
+    )
+    assert res_condense["status"] == "answered" and res_condense["policy_reason"] == "style_adjust"
+    assert "44.000.000" in res_condense["answer"] and "[1]" in res_condense["answer"]
+    assert "vẫn đang nghe bạn nói nè" not in res_condense["answer"]

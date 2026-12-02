@@ -1415,7 +1415,17 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         if plan is not None:
             mode = plan["intent_mode"]
             lang_en = plan["language"] == "en"
-            if mode == "style_adjust" and plan["conversational_reply"]:
+            if (
+                mode == "banter"
+                and (last_turn_meta or history)
+                and re.search(
+                    r"\b(?:tom\s+tat|rut\s+gon|ngan\s+(?:gon|lai|thoi)|noi\s+ngan|gach\s+dau\s+dong|"
+                    r"viet\s+(?:ngan|gon)|summar(?:ize|ise)|condense|shorter|briefly)\b",
+                    _fold_policy_text(question),
+                )
+            ):
+                mode = "style_adjust"
+            if mode == "style_adjust":
                 return _inherit_style_adjust_grounding(
                     plan["conversational_reply"],
                     last_turn_meta,
@@ -1425,7 +1435,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     question=question,
                     english=lang_en,
                 )
-            if mode in {"banter", "general_knowledge", "task_refusal", "style_adjust"}:
+            if mode in {"banter", "general_knowledge", "task_refusal"}:
                 reply_txt = plan["conversational_reply"]
                 if not reply_txt:
                     return _finalize_uet_result(_conversational_reply(question, history=history, llm=llm, english=lang_en))
@@ -1602,6 +1612,16 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             _campus_explore_reply(question, history=history, llm=llm, english=english),
             question,
             history,
+        )
+    if semantic_meta == "style_adjust":
+        return _inherit_style_adjust_grounding(
+            "",
+            last_turn_meta,
+            history,
+            items=items,
+            llm=llm,
+            question=question,
+            english=english,
         )
     if semantic_meta == "banter":
         return _conversational_reply(question, history=history, llm=llm, english=english)

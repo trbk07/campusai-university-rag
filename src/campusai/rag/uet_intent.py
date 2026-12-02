@@ -531,6 +531,19 @@ def classify_semantic_intent(
     ):
         return {"kind": "campus", "intent": "campus_explore", "scores": scores}
 
+    # Style-adjust / summarize follow-up requests over prior answers must never fall into banter
+    if (
+        has_history
+        and not has_programme
+        and not has_year
+        and re.search(
+            r"\b(?:tom\s+tat|rut\s+gon|ngan\s+(?:gon|lai|thoi)|noi\s+ngan|gach\s+dau\s+dong|"
+            r"viet\s+(?:ngan|gon)|summar(?:ize|ise)|condense|shorter|briefly)\b",
+            folded,
+        )
+    ):
+        return {"kind": "meta", "intent": "style_adjust", "scores": scores}
+
     # Natural banter: jokes, praise, teasing, emotional empathy, casual everyday chat
     is_meta_bot_tease = bool(re.search(r"\b(?:ai\s+hay\s+nguoi|nguoi\s+that|con\s+bot|go\s+phim)\b", folded))
     if (
