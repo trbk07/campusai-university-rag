@@ -1,0 +1,167 @@
+{
+  "checked_local_date": "2026-12-05",
+  "tracked_head": "7d9751ae489cb6b0c6705e5ec70623dba5591c22",
+  "kind": "source_freshness_and_offline_temporal_controls",
+  "published_2027_schedule_located": false,
+  "published_2027_format_decision_located": false,
+  "published_uet_2027_cutoff_located": false,
+  "mixed_probe_2026_cn1_official_source": {
+    "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+    "admission_code": "CN1",
+    "cutoff_score": 25
+  },
+  "public_pages_checked": [
+    "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+    "https://idt.vnu.edu.vn/tin-tuc/tin-tuc-hsa",
+    "https://idt.vnu.edu.vn/ky-thi-hsa/de-an-ke-hoach",
+    "https://www.hsa.edu.vn/trang-chu",
+    "https://tuyensinh.uet.vnu.edu.vn/"
+  ],
+  "retained_outlook_sha256": "adb44958a132fe2c2b35d603ec98112c255f576f26f647468068ac306e022687",
+  "institute_reorganisation": {
+    "notice_url": "https://idt.vnu.edu.vn/thong-bao/dhqghn-to-chuc-lai-vien-dao-tao-so-va-khao-thi-thanh-vien-quan-ly-chat-luong-va-khao-thi",
+    "pdf_url": "https://cdnportal.vnu.edu.vn/data/0/documents/2026/08/20/upload_2/4207-qd-dhqghn-2026.pdf",
+    "original_path": "data/uet/review/hsa-2027-freshness-20261205/vnu-decision-4207.pdf",
+    "sha256": "201ed0afe1c668af58870ac25b9e801fff100a354f84cc6176ae23aebed64cd0",
+    "decision_date": "2026-08-17",
+    "effective_date": "2026-09-01",
+    "reorganisation_page": 1,
+    "effective_date_page": 2
+  },
+  "checks_passed": 8,
+  "checks_total": 8,
+  "checks": [
+    {
+      "case": "registration",
+      "question": "HSA ĐHQGHN 2027 đăng ký ca thi ngày nào?",
+      "corpus": "uet-release-reviewed-source-candidate-20261129",
+      "status": "answered",
+      "year": 2027,
+      "year_status": "provisional",
+      "citations": [
+        {
+          "url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+          "year": 2027,
+          "status": "provisional"
+        }
+      ],
+      "answer": "Thông tin dự kiến, chưa phải thông báo tuyển sinh UET đã xác nhận chính thức:\n\nĐối với kỳ thi HSA năm 2027, các nội dung hiện mới ở giai đoạn nghiên cứu, thảo luận và lấy ý kiến chuyên gia, chưa phải phương án chính thức [1]. Đề án tổ chức kỳ thi năm 2027 sẽ tiếp tục được hoàn thiện để trình Giám đốc ĐHQGHN phê duyệt, nên lịch thi cụ thể chưa được ấn định [1]."
+    },
+    {
+      "case": "format",
+      "question": "Kỳ thi HSA 2027 đã chốt dạng đề mới chưa?",
+      "corpus": "uet-release-reviewed-source-candidate-20261129",
+      "status": "answered",
+      "year": 2027,
+      "year_status": "provisional",
+      "citations": [
+        {
+          "url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+          "year": 2027,
+          "status": "provisional"
+        }
+      ],
+      "answer": "Thông tin dự kiến, chưa phải thông báo tuyển sinh UET đã xác nhận chính thức:\n\nĐối với kỳ thi HSA năm 2027, các nội dung hiện mới ở giai đoạn nghiên cứu, thảo luận và lấy ý kiến chuyên gia, chưa phải phương án chính thức [1]. Đề án tổ chức kỳ thi năm 2027 sẽ tiếp tục được hoàn thiện để trình Giám đốc ĐHQGHN phê duyệt, nên lịch thi cụ thể chưa được ấn định [1]."
+    },
+    {
+      "case": "cutoff",
+      "question": "Điểm chuẩn CN1 UET năm 2027 là bao nhiêu?",
+      "corpus": "uet-release-reviewed-source-candidate-20261129",
+      "status": "insufficient_evidence",
+      "year": 2027,
+      "year_status": "provisional",
+      "citations": [],
+      "answer": "Kho nguồn UET đã kiểm chứng hiện chưa đủ thông tin chính thức cho năm 2027. Mình không dùng số liệu của năm khác để thay thế hoặc dự đoán cho năm 2027; bạn có thể hỏi một năm đã có nguồn xác nhận."
+    },
+    {
+      "case": "mixed",
+      "question": "Lịch thi HSA ĐHQGHN năm 2027 và điểm chuẩn CN1 UET năm 2026 là gì?",
+      "corpus": "uet-release-reviewed-source-candidate-20261129",
+      "status": "answered",
+      "year": 2027,
+      "year_status": "mixed",
+      "citations": [
+        {
+          "url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+          "year": 2027,
+          "status": "provisional"
+        },
+        {
+          "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+          "year": 2026,
+          "status": "official"
+        }
+      ],
+      "answer": "Thông tin dự kiến, chưa phải thông báo tuyển sinh UET đã xác nhận chính thức:\n\nĐối với kỳ thi HSA năm 2027, các nội dung hiện mới ở giai đoạn nghiên cứu, thảo luận và lấy ý kiến chuyên gia, chưa phải phương án chính thức [1]. Đề án tổ chức kỳ thi năm 2027 sẽ tiếp tục được hoàn thiện để trình Giám đốc ĐHQGHN phê duyệt, nên lịch thi cụ thể chưa được ấn định [1].\n\nThông tin chính thức đã công bố: Năm 2026, ngành Công nghệ thông tin (CN1) có điểm trúng tuyển là 25 [2]."
+    },
+    {
+      "case": "registration",
+      "question": "HSA ĐHQGHN 2027 đăng ký ca thi ngày nào?",
+      "corpus": "uet-reviewed-scholarship-catalogue-local-20261205",
+      "status": "answered",
+      "year": 2027,
+      "year_status": "provisional",
+      "citations": [
+        {
+          "url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+          "year": 2027,
+          "status": "provisional"
+        }
+      ],
+      "answer": "Thông tin dự kiến, chưa phải thông báo tuyển sinh UET đã xác nhận chính thức:\n\nĐối với kỳ thi HSA năm 2027, các nội dung hiện mới ở giai đoạn nghiên cứu, thảo luận và lấy ý kiến chuyên gia, chưa phải phương án chính thức [1]. Đề án tổ chức kỳ thi năm 2027 sẽ tiếp tục được hoàn thiện để trình Giám đốc ĐHQGHN phê duyệt, nên lịch thi cụ thể chưa được ấn định [1]."
+    },
+    {
+      "case": "format",
+      "question": "Kỳ thi HSA 2027 đã chốt dạng đề mới chưa?",
+      "corpus": "uet-reviewed-scholarship-catalogue-local-20261205",
+      "status": "answered",
+      "year": 2027,
+      "year_status": "provisional",
+      "citations": [
+        {
+          "url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+          "year": 2027,
+          "status": "provisional"
+        }
+      ],
+      "answer": "Thông tin dự kiến, chưa phải thông báo tuyển sinh UET đã xác nhận chính thức:\n\nĐối với kỳ thi HSA năm 2027, các nội dung hiện mới ở giai đoạn nghiên cứu, thảo luận và lấy ý kiến chuyên gia, chưa phải phương án chính thức [1]. Đề án tổ chức kỳ thi năm 2027 sẽ tiếp tục được hoàn thiện để trình Giám đốc ĐHQGHN phê duyệt, nên lịch thi cụ thể chưa được ấn định [1]."
+    },
+    {
+      "case": "cutoff",
+      "question": "Điểm chuẩn CN1 UET năm 2027 là bao nhiêu?",
+      "corpus": "uet-reviewed-scholarship-catalogue-local-20261205",
+      "status": "insufficient_evidence",
+      "year": 2027,
+      "year_status": "provisional",
+      "citations": [],
+      "answer": "Kho nguồn UET đã kiểm chứng hiện chưa đủ thông tin chính thức cho năm 2027. Mình không dùng số liệu của năm khác để thay thế hoặc dự đoán cho năm 2027; bạn có thể hỏi một năm đã có nguồn xác nhận."
+    },
+    {
+      "case": "mixed",
+      "question": "Lịch thi HSA ĐHQGHN năm 2027 và điểm chuẩn CN1 UET năm 2026 là gì?",
+      "corpus": "uet-reviewed-scholarship-catalogue-local-20261205",
+      "status": "answered",
+      "year": 2027,
+      "year_status": "mixed",
+      "citations": [
+        {
+          "url": "https://vnu.edu.vn/hsa-2026-dhqghn-tiep-tuc-nang-cao-chat-luong-ky-thi-danh-gia-nang-luc-theo-huong-chuan-hoa-hien-dai-post40331.html",
+          "year": 2027,
+          "status": "provisional"
+        },
+        {
+          "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+          "year": 2026,
+          "status": "official"
+        }
+      ],
+      "answer": "Thông tin dự kiến, chưa phải thông báo tuyển sinh UET đã xác nhận chính thức:\n\nĐối với kỳ thi HSA năm 2027, các nội dung hiện mới ở giai đoạn nghiên cứu, thảo luận và lấy ý kiến chuyên gia, chưa phải phương án chính thức [1]. Đề án tổ chức kỳ thi năm 2027 sẽ tiếp tục được hoàn thiện để trình Giám đốc ĐHQGHN phê duyệt, nên lịch thi cụ thể chưa được ấn định [1].\n\nThông tin chính thức đã công bố: Năm 2026, ngành Công nghệ thông tin (CN1) có điểm trúng tuyển là 25 [2]."
+    }
+  ],
+  "limitations": [
+    "Publication searches covered the named public pages and official-domain results. Searches do not establish that an unpublished decision does not exist.",
+    "The July outlook predates the institute reorganisation. The deterministic reply uses a stronger claim about schedule finalization than the public material directly establishes."
+  ],
+  "provider_calls": 0,
+  "public_chat_requests": 0
+}
