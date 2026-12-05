@@ -1,0 +1,437 @@
+{
+  "kind": "offline_ielts_scope_and_range_diagnostic",
+  "tracked_head": "58cd831dd8fa6b9d87204ad7e1139ba695ca1dc3",
+  "working_tree_tested": true,
+  "bank_case": "uet-methods-diagnostic-05",
+  "bank_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "source": {
+    "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+    "physical_page": 3,
+    "local_path": "data/uet/raw/2026-admissions-amended.pdf",
+    "sha256": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9"
+  },
+  "unchanged_gold_scope": "methods",
+  "unchanged_gold": [
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+      "span": "10"
+    },
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+      "span": "đủ 4 kỹ năng"
+    },
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+      "span": "2 năm kể từ ngày thi"
+    },
+    {
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5",
+      "span": "Không chấp nhận chứng chỉ thi online;"
+    }
+  ],
+  "probes": {
+    "existing_conversion_range": {
+      "question": "IELTS 7.5-9.0 được quy đổi bao nhiêu điểm môn tiếng Anh UET 2026?",
+      "results": {
+        "frozen": {
+          "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+          "topic_candidates": [
+            "cutoff",
+            "methods"
+          ],
+          "generic_cutoff_match": "bao nhieu diem",
+          "resolved_topic": null,
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 1
+          },
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "stopped_at_local_generation_stub",
+            "gold_spans_in_prompt": {
+              "10": true,
+              "đủ 4 kỹ năng": true,
+              "2 năm kể từ ngày thi": true,
+              "Không chấp nhận chứng chỉ thi online;": true
+            }
+          }
+        },
+        "reviewed": {
+          "corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+          "topic_candidates": [
+            "cutoff",
+            "methods"
+          ],
+          "generic_cutoff_match": "bao nhieu diem",
+          "resolved_topic": null,
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 1
+          },
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "stopped_at_local_generation_stub",
+            "gold_spans_in_prompt": {
+              "10": true,
+              "đủ 4 kỹ năng": true,
+              "2 năm kể từ ngày thi": true,
+              "Không chấp nhận chứng chỉ thi online;": true
+            }
+          }
+        }
+      }
+    },
+    "conversion_without_generic_point_phrase": {
+      "question": "IELTS 7.5-9.0 được quy đổi thành mức điểm tiếng Anh nào UET 2026?",
+      "results": {
+        "frozen": {
+          "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+          "topic_candidates": [
+            "methods"
+          ],
+          "generic_cutoff_match": null,
+          "resolved_topic": "methods",
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 1
+          },
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "deterministic",
+            "status": "answered",
+            "topic": "methods",
+            "year": 2026,
+            "answer": "Với chứng chỉ IELTS Academic 7.5-9.0: bạn có thể dùng để **quy đổi thành 10 điểm** (thang 10) môn Tiếng Anh trong tổ hợp xét tuyển có môn Tiếng Anh, hoặc chuyển sang dùng điểm cộng khuyến khích cho tổ hợp không có Tiếng Anh / bài thi HSA không có môn Tiếng Anh (chỉ áp dụng khi chứng chỉ đủ 4 kỹ năng, không thi online và còn hạn 2 năm từ ngày thi) [1].\n\nNếu chọn phương án cộng điểm khuyến khích (thay cho quy đổi môn Tiếng Anh), mức IELTS 7.0-8.0 được cộng **1,25 điểm (thang 30)** vào tổ hợp không có Tiếng Anh hoặc **vào bài thi HSA không có môn Tiếng Anh** [1]. Tổng điểm cộng không vượt quá 10% thang tối đa và tổng điểm xét không vượt quá 30 [2].",
+            "citation_pages": [
+              3,
+              7
+            ]
+          }
+        },
+        "reviewed": {
+          "corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+          "topic_candidates": [
+            "methods"
+          ],
+          "generic_cutoff_match": null,
+          "resolved_topic": "methods",
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 1
+          },
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "deterministic",
+            "status": "answered",
+            "topic": "methods",
+            "year": 2026,
+            "answer": "Với chứng chỉ IELTS Academic 7.5-9.0: bạn có thể dùng để **quy đổi thành 10 điểm** (thang 10) môn Tiếng Anh trong tổ hợp xét tuyển có môn Tiếng Anh, hoặc chuyển sang dùng điểm cộng khuyến khích cho tổ hợp không có Tiếng Anh / bài thi HSA không có môn Tiếng Anh (chỉ áp dụng khi chứng chỉ đủ 4 kỹ năng, không thi online và còn hạn 2 năm từ ngày thi) [1].\n\nNếu chọn phương án cộng điểm khuyến khích (thay cho quy đổi môn Tiếng Anh), mức IELTS 7.0-8.0 được cộng **1,25 điểm (thang 30)** vào tổ hợp không có Tiếng Anh hoặc **vào bài thi HSA không có môn Tiếng Anh** [1]. Tổng điểm cộng không vượt quá 10% thang tối đa và tổng điểm xét không vượt quá 30 [2].",
+            "citation_pages": [
+              3,
+              7
+            ]
+          }
+        }
+      }
+    },
+    "toefl_conversion": {
+      "question": "TOEFL iBT 102 được quy đổi bao nhiêu điểm môn tiếng Anh UET năm 2026?",
+      "results": {
+        "frozen": {
+          "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+          "topic_candidates": [
+            "cutoff",
+            "methods"
+          ],
+          "generic_cutoff_match": "bao nhieu diem",
+          "resolved_topic": null,
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 1
+          },
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "stopped_at_local_generation_stub",
+            "gold_spans_in_prompt": {
+              "10": true,
+              "đủ 4 kỹ năng": true,
+              "2 năm kể từ ngày thi": true,
+              "Không chấp nhận chứng chỉ thi online;": true
+            }
+          }
+        },
+        "reviewed": {
+          "corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+          "topic_candidates": [
+            "cutoff",
+            "methods"
+          ],
+          "generic_cutoff_match": "bao nhieu diem",
+          "resolved_topic": null,
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 1
+          },
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "stopped_at_local_generation_stub",
+            "gold_spans_in_prompt": {
+              "10": true,
+              "đủ 4 kỹ năng": true,
+              "2 năm kể từ ngày thi": true,
+              "Không chấp nhận chứng chỉ thi online;": true
+            }
+          }
+        }
+      }
+    },
+    "genuine_cutoff_and_conversion": {
+      "question": "IELTS 7.5-9.0 được quy đổi bao nhiêu điểm môn tiếng Anh UET 2026 và điểm chuẩn CN12 năm 2026 là bao nhiêu?",
+      "results": {
+        "frozen": {
+          "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+          "topic_candidates": [
+            "cutoff",
+            "methods"
+          ],
+          "generic_cutoff_match": "bao nhieu diem",
+          "resolved_topic": null,
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 2
+          },
+          "top_five_topics": [
+            "cutoff",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "stopped_at_local_generation_stub",
+            "gold_spans_in_prompt": {
+              "10": true,
+              "đủ 4 kỹ năng": true,
+              "2 năm kể từ ngày thi": true,
+              "Không chấp nhận chứng chỉ thi online;": true
+            }
+          }
+        },
+        "reviewed": {
+          "corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+          "topic_candidates": [
+            "cutoff",
+            "methods"
+          ],
+          "generic_cutoff_match": "bao nhieu diem",
+          "resolved_topic": null,
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 2
+          },
+          "top_five_topics": [
+            "cutoff",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "stopped_at_local_generation_stub",
+            "gold_spans_in_prompt": {
+              "10": true,
+              "đủ 4 kỹ năng": true,
+              "2 năm kể từ ngày thi": true,
+              "Không chấp nhận chứng chỉ thi online;": true
+            }
+          }
+        }
+      }
+    },
+    "lower_bonus_band_control": {
+      "question": "IELTS Academic 7.5 được cộng điểm khuyến khích bao nhiêu ở UET năm 2026?",
+      "results": {
+        "frozen": {
+          "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+          "topic_candidates": [
+            "methods"
+          ],
+          "generic_cutoff_match": null,
+          "resolved_topic": "methods",
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 4
+          },
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "deterministic",
+            "status": "answered",
+            "topic": "methods",
+            "year": 2026,
+            "answer": "Với chứng chỉ IELTS Academic 7.5-9.0: bạn có thể dùng để **quy đổi thành 10 điểm** (thang 10) môn Tiếng Anh trong tổ hợp xét tuyển có môn Tiếng Anh, hoặc chuyển sang dùng điểm cộng khuyến khích cho tổ hợp không có Tiếng Anh / bài thi HSA không có môn Tiếng Anh (chỉ áp dụng khi chứng chỉ đủ 4 kỹ năng, không thi online và còn hạn 2 năm từ ngày thi) [1].\n\nNếu chọn phương án cộng điểm khuyến khích (thay cho quy đổi môn Tiếng Anh), mức IELTS 7.0-8.0 được cộng **1,25 điểm (thang 30)** vào tổ hợp không có Tiếng Anh hoặc **vào bài thi HSA không có môn Tiếng Anh** [1]. Tổng điểm cộng không vượt quá 10% thang tối đa và tổng điểm xét không vượt quá 30 [2].",
+            "citation_pages": [
+              3,
+              7
+            ]
+          }
+        },
+        "reviewed": {
+          "corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+          "topic_candidates": [
+            "methods"
+          ],
+          "generic_cutoff_match": null,
+          "resolved_topic": "methods",
+          "year": 2026,
+          "gold_rank": {
+            "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Quy đổi IELTS/TOEFL iBT sang điểm tiếng Anh:5": 4
+          },
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "deterministic",
+            "status": "answered",
+            "topic": "methods",
+            "year": 2026,
+            "answer": "Với chứng chỉ IELTS Academic 7.5-9.0: bạn có thể dùng để **quy đổi thành 10 điểm** (thang 10) môn Tiếng Anh trong tổ hợp xét tuyển có môn Tiếng Anh, hoặc chuyển sang dùng điểm cộng khuyến khích cho tổ hợp không có Tiếng Anh / bài thi HSA không có môn Tiếng Anh (chỉ áp dụng khi chứng chỉ đủ 4 kỹ năng, không thi online và còn hạn 2 năm từ ngày thi) [1].\n\nNếu chọn phương án cộng điểm khuyến khích (thay cho quy đổi môn Tiếng Anh), mức IELTS 7.0-8.0 được cộng **1,25 điểm (thang 30)** vào tổ hợp không có Tiếng Anh hoặc **vào bài thi HSA không có môn Tiếng Anh** [1]. Tổng điểm cộng không vượt quá 10% thang tối đa và tổng điểm xét không vượt quá 30 [2].",
+            "citation_pages": [
+              3,
+              7
+            ]
+          }
+        }
+      }
+    },
+    "upper_bonus_band_control": {
+      "question": "IELTS Academic 8.5 được cộng điểm khuyến khích ở UET năm 2026 như thế nào?",
+      "results": {
+        "frozen": {
+          "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+          "topic_candidates": [
+            "methods"
+          ],
+          "generic_cutoff_match": null,
+          "resolved_topic": "methods",
+          "year": 2026,
+          "gold_rank": {},
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "deterministic",
+            "status": "answered",
+            "topic": "methods",
+            "year": 2026,
+            "answer": "Với chứng chỉ IELTS Academic 7.5-9.0: bạn có thể dùng để **quy đổi thành 10 điểm** (thang 10) môn Tiếng Anh trong tổ hợp xét tuyển có môn Tiếng Anh, hoặc chuyển sang dùng điểm cộng khuyến khích cho tổ hợp không có Tiếng Anh / bài thi HSA không có môn Tiếng Anh (chỉ áp dụng khi chứng chỉ đủ 4 kỹ năng, không thi online và còn hạn 2 năm từ ngày thi) [1].\n\nNếu chọn phương án cộng điểm khuyến khích (thay cho quy đổi môn Tiếng Anh), mức IELTS 8.5-9.0 được cộng **1,5 điểm (thang 30)** vào tổ hợp không có Tiếng Anh hoặc **vào bài thi HSA không có môn Tiếng Anh** [1]. Tổng điểm cộng không vượt quá 10% thang tối đa và tổng điểm xét không vượt quá 30 [2].",
+            "citation_pages": [
+              3,
+              7
+            ]
+          }
+        },
+        "reviewed": {
+          "corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+          "topic_candidates": [
+            "methods"
+          ],
+          "generic_cutoff_match": null,
+          "resolved_topic": "methods",
+          "year": 2026,
+          "gold_rank": {},
+          "top_five_topics": [
+            "methods",
+            "methods",
+            "methods",
+            "methods",
+            "methods"
+          ],
+          "answer_path": {
+            "kind": "deterministic",
+            "status": "answered",
+            "topic": "methods",
+            "year": 2026,
+            "answer": "Với chứng chỉ IELTS Academic 7.5-9.0: bạn có thể dùng để **quy đổi thành 10 điểm** (thang 10) môn Tiếng Anh trong tổ hợp xét tuyển có môn Tiếng Anh, hoặc chuyển sang dùng điểm cộng khuyến khích cho tổ hợp không có Tiếng Anh / bài thi HSA không có môn Tiếng Anh (chỉ áp dụng khi chứng chỉ đủ 4 kỹ năng, không thi online và còn hạn 2 năm từ ngày thi) [1].\n\nNếu chọn phương án cộng điểm khuyến khích (thay cho quy đổi môn Tiếng Anh), mức IELTS 8.5-9.0 được cộng **1,5 điểm (thang 30)** vào tổ hợp không có Tiếng Anh hoặc **vào bài thi HSA không có môn Tiếng Anh** [1]. Tổng điểm cộng không vượt quá 10% thang tối đa và tổng điểm xét không vượt quá 30 [2].",
+            "citation_pages": [
+              3,
+              7
+            ]
+          }
+        }
+      }
+    }
+  },
+  "source_bonus_bands": [
+    {
+      "band": "5.5-6.5",
+      "bonus_points_on_30": "1,0",
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:1"
+    },
+    {
+      "band": "7.0-8.0",
+      "bonus_points_on_30": "1,25",
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:2"
+    },
+    {
+      "band": "8.5-9.0",
+      "bonus_points_on_30": "1,5",
+      "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:methods:3:Điểm cộng khuyến khích IELTS/TOEFL iBT:3"
+    }
+  ],
+  "root_causes": [
+    "Generic point wording is detected as cutoff alongside certificate conversion. The expected source ranks first, but the scalar topic is unset and the direct formatter is bypassed.",
+    "The deterministic formatter uses the first IELTS number. A conversion range can therefore produce one optional bonus band despite overlapping a second band."
+  ],
+  "provider_calls": 0,
+  "public_chat_requests": 0
+}
