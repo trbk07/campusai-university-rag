@@ -1,0 +1,526 @@
+{
+  "status": "local_review_candidate_withheld",
+  "tracked_head": "587edd0518e7b3cd7e6791abdc4a813dbb7c936d",
+  "frozen_corpus": "uet-release-reviewed-source-candidate-20261129",
+  "frozen_rows": 242,
+  "new_rows": 24,
+  "final_rows": 266,
+  "stage_rebuilds": [
+    {
+      "corpus_id": "uet-reviewed-study-costs-local-20261205",
+      "rows": 248,
+      "bm25_sha256": "2a30e4de9f90de2aa569b116064c1f61912f6969d08a09e04b658051c29a0706",
+      "sources_sha256": "74b42a75df371cb6eb36bdf854a86a77d9d7eced7a128353e626478662d18020",
+      "byte_identical_rebuild": true
+    },
+    {
+      "corpus_id": "uet-reviewed-applicant-services-local-20261205",
+      "rows": 251,
+      "bm25_sha256": "ee79820258075bf6994af7b6121da5f8dae377d76979fe9f4b2a3cf263c1e3cc",
+      "sources_sha256": "cd673b65c5638876c60c0403c7997503a76a19790ebca851982fbed6957e03f7",
+      "byte_identical_rebuild": true
+    },
+    {
+      "corpus_id": "uet-reviewed-applicant-cost-rates-local-20261205",
+      "rows": 254,
+      "bm25_sha256": "470daa3537ce4faafc00edb38b9996364e93846032e6d750183503c51d692a8e",
+      "sources_sha256": "092b2f0d9aee9a2d42899c3283cec79fd2ea3628fe908b2f96fc26e7c4a6bfe1",
+      "byte_identical_rebuild": true
+    },
+    {
+      "corpus_id": "uet-reviewed-government-scholarship-local-20261205",
+      "rows": 260,
+      "bm25_sha256": "8d818f7400e9380da69ca094d4030f5f3aeba11e7510d622582453068918e69e",
+      "sources_sha256": "6fe7bf17aedd05be64b60019546eee55686f52b6f36f5e8819c8d6d16ef79ce1",
+      "byte_identical_rebuild": true
+    },
+    {
+      "corpus_id": "uet-reviewed-scholarship-thresholds-local-20261205",
+      "rows": 262,
+      "bm25_sha256": "d5e6413f29e4afcf71f3759c352e2991b5ccadaeca6d4679fc84ecf00b345cfe",
+      "sources_sha256": "b3d17048944b0188b361e66704dcda5847751915ac0a3922b0697ce210077b8b",
+      "byte_identical_rebuild": true
+    },
+    {
+      "corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+      "rows": 266,
+      "bm25_sha256": "3c92fb4a9884d700f867e926dabf8309fb2628c6e83e4855b232978044b81821",
+      "sources_sha256": "c311873e9af84c415d4ef88fe0bda7a2f339cf82adad1fad64c9e14d08d34691",
+      "byte_identical_rebuild": true
+    }
+  ],
+  "review_inputs": [
+    {
+      "receipt": "data/uet/review/scholarship-1931-20261205/review.json",
+      "records": "data/uet/review/scholarship-1931-20261205/records.jsonl",
+      "records_sha256": "61e85aff87ba212ebc514c6e10170420e9da8181b9c1837bf536cbd724bd18b9",
+      "row_count": 3,
+      "originals": [
+        {
+          "file": "data/uet/review/scholarship-1931-20261205/1931-QD-DHCN.pdf",
+          "sha256": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8"
+        }
+      ]
+    },
+    {
+      "receipt": "data/uet/review/tuition-relief-20261205/review.json",
+      "records": "data/uet/review/tuition-relief-20261205/records.jsonl",
+      "records_sha256": "3be189cc5e9ff7bdcc3588d079dfbfa0c557145759ebf0b8a2606da8bf7ca596",
+      "row_count": 3,
+      "originals": [
+        {
+          "file": "data/uet/review/tuition-relief-20261205/238-2025-ND-CP.pdf",
+          "sha256": "5920c5005b3c537e189c33ef4fcb9e60a38018737e9adb7f3cba6f08f779b573"
+        }
+      ]
+    },
+    {
+      "receipt": "data/uet/review/housing-qh2026-20261205/review.json",
+      "records": "data/uet/review/housing-qh2026-20261205/records.jsonl",
+      "records_sha256": "64aea548b64528a463b8bc5f6b93b6a05bc922c7d9082ef5ee05d7209a9e9fad",
+      "row_count": 3,
+      "originals": [
+        {
+          "file": "data/uet/review/housing-qh2026-20261205/uet-guide.pdf",
+          "sha256": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7"
+        }
+      ]
+    },
+    {
+      "receipt": "data/uet/review/tuition-rates-2377-20261205/review.json",
+      "records": "data/uet/review/tuition-rates-2377-20261205/records.jsonl",
+      "records_sha256": "61724827e76f986730b6f47cc03506940900fd30a94f33c8ecc88090e610ff46",
+      "row_count": 3,
+      "originals": [
+        {
+          "file": "data/uet/review/tuition-rates-2377-20261205/appendix-2377.pdf",
+          "sha256": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88"
+        }
+      ]
+    },
+    {
+      "receipt": "data/uet/review/government-scholarship-179-20261205/review.json",
+      "records": "data/uet/review/government-scholarship-179-20261205/records.jsonl",
+      "records_sha256": "980df7232bcd41119e3250883604668d69d06d510eeae9afb46d4f215c5fc7ff",
+      "row_count": 6,
+      "originals": [
+        {
+          "file": "data/uet/review/government-scholarship-179-20261205/decree-179.pdf",
+          "sha256": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b"
+        }
+      ]
+    },
+    {
+      "receipt": "data/uet/review/government-scholarship-2780-20261205/review.json",
+      "records": "data/uet/review/government-scholarship-2780-20261205/records.jsonl",
+      "records_sha256": "a92fd6ae0b47e228ffac56ec3e1e91a8bd43a8ba44e1357f8b1d35c50da29648",
+      "row_count": 2,
+      "originals": [
+        {
+          "file": "data/uet/review/government-scholarship-2780-20261205/official-page-1.jpg",
+          "sha256": "710f5a646f64721b4d3590a420a96fa05f2c03d63168fce3632faea0aa726c31"
+        },
+        {
+          "file": "data/uet/review/government-scholarship-2780-20261205/official-page-2.jpg",
+          "sha256": "41ea5028d118e43647b8246f1e912f49f2b41c4cbccc9782a6f034da23538906"
+        },
+        {
+          "file": "data/uet/review/government-scholarship-2780-20261205/official-page-3.jpg",
+          "sha256": "53f6c0bad288978de5fb539f01f3e0c0c3e8b1f06ee3843ae6bbe68df066b32c"
+        },
+        {
+          "file": "data/uet/review/government-scholarship-2780-20261205/official-page-4.jpg",
+          "sha256": "9dad9e60a43ceec16b7aeef32c713a399de6663b97a5e50f05502cba3c81d524"
+        }
+      ]
+    },
+    {
+      "receipt": "data/uet/review/government-scholarship-catalogue-20261205/review.json",
+      "records": "data/uet/review/government-scholarship-catalogue-20261205/records.jsonl",
+      "records_sha256": "2055755aea52cea56a8035b9196d6469a2fd3450149ceeb16a355e6faf8dc4fe",
+      "row_count": 4,
+      "originals": [
+        {
+          "file": "data/uet/review/government-scholarship-catalogue-20261205/ministry-1826.pdf",
+          "sha256": "eff804929e4f727bc9d6de1e499825ca0612aa576fe401f064209c1150f76671"
+        },
+        {
+          "file": "data/uet/review/government-scholarship-catalogue-20261205/ministry-1596.pdf",
+          "sha256": "6355f7a36cf9a4f9c65ecc1e4c3bbc82e2a3ace554022e6245c81108e7981f88"
+        },
+        {
+          "file": "data/uet/review/government-scholarship-catalogue-20261205/ministry-2778.pdf",
+          "sha256": "db088c614a8e786ae75211e3b63a4efd80ee398024a67aaa2327fd5e4d555bda"
+        },
+        {
+          "file": "data/uet/review/government-scholarship-catalogue-20261205/ministry-74.pdf",
+          "sha256": "9e67e1ea77d01e9eab1886fd95b592979ec717dd3ba86a7145fa4604ec8647a7"
+        }
+      ]
+    }
+  ],
+  "source_snapshot_coverage": {
+    "passed": 24,
+    "total": 24,
+    "distinct_bound_originals": 11,
+    "distinct_retained_originals": 13
+  },
+  "citation_replay": {
+    "tracked": {
+      "frontend_pass": 0,
+      "backend_followup_pass": 0,
+      "total": 24,
+      "frozen_control_pass": true,
+      "results": [
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:1",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:2",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:3",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "5920c5005b3c537e189c33ef4fcb9e60a38018737e9adb7f3cba6f08f779b573:2026:page:16",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "5920c5005b3c537e189c33ef4fcb9e60a38018737e9adb7f3cba6f08f779b573:2026:page:17",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "5920c5005b3c537e189c33ef4fcb9e60a38018737e9adb7f3cba6f08f779b573:2026:page:18",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:1",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:2",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:3",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:1:1",
+          "canonical_host": "2679558515.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:1:2",
+          "canonical_host": "2679558515.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:2:3",
+          "canonical_host": "2679558515.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:2:1",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:3:2",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:3:3",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:4:4",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:5:5",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:10:6",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "53f6c0bad288978de5fb539f01f3e0c0c3e8b1f06ee3843ae6bbe68df066b32c:2025:page:3",
+          "canonical_host": "xaydungchinhsach.chinhphu.vn",
+          "attachment_host": "xdcs.cdnchinhphu.vn",
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "9dad9e60a43ceec16b7aeef32c713a399de6663b97a5e50f05502cba3c81d524:2026:page:4",
+          "canonical_host": "xaydungchinhsach.chinhphu.vn",
+          "attachment_host": "xdcs.cdnchinhphu.vn",
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "eff804929e4f727bc9d6de1e499825ca0612aa576fe401f064209c1150f76671:2026:page:4",
+          "canonical_host": "xdcs.cdnchinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "6355f7a36cf9a4f9c65ecc1e4c3bbc82e2a3ace554022e6245c81108e7981f88:2026:page:3",
+          "canonical_host": "naem.edu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "db088c614a8e786ae75211e3b63a4efd80ee398024a67aaa2327fd5e4d555bda:2026:page:2",
+          "canonical_host": "cdn.thuvienphapluat.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "9e67e1ea77d01e9eab1886fd95b592979ec717dd3ba86a7145fa4604ec8647a7:2026:page:6",
+          "canonical_host": "xdcs.cdnchinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        }
+      ]
+    },
+    "working_tree": {
+      "frontend_pass": 6,
+      "backend_followup_pass": 0,
+      "total": 24,
+      "frozen_control_pass": true,
+      "results": [
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:1",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": true,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:2",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": true,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:3",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": true,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "5920c5005b3c537e189c33ef4fcb9e60a38018737e9adb7f3cba6f08f779b573:2026:page:16",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "5920c5005b3c537e189c33ef4fcb9e60a38018737e9adb7f3cba6f08f779b573:2026:page:17",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "5920c5005b3c537e189c33ef4fcb9e60a38018737e9adb7f3cba6f08f779b573:2026:page:18",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:1",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": true,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:2",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": true,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:3",
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": true,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:1:1",
+          "canonical_host": "2679558515.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:1:2",
+          "canonical_host": "2679558515.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:2:3",
+          "canonical_host": "2679558515.e.cdneverest.net",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:2:1",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:3:2",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:3:3",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:4:4",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:5:5",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "4694195c42632236a2b6ec231921a181e7db31af2fbe606ca021520fac0e797b:2026:page:10:6",
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "53f6c0bad288978de5fb539f01f3e0c0c3e8b1f06ee3843ae6bbe68df066b32c:2025:page:3",
+          "canonical_host": "xaydungchinhsach.chinhphu.vn",
+          "attachment_host": "xdcs.cdnchinhphu.vn",
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "9dad9e60a43ceec16b7aeef32c713a399de6663b97a5e50f05502cba3c81d524:2026:page:4",
+          "canonical_host": "xaydungchinhsach.chinhphu.vn",
+          "attachment_host": "xdcs.cdnchinhphu.vn",
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "eff804929e4f727bc9d6de1e499825ca0612aa576fe401f064209c1150f76671:2026:page:4",
+          "canonical_host": "xdcs.cdnchinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "6355f7a36cf9a4f9c65ecc1e4c3bbc82e2a3ace554022e6245c81108e7981f88:2026:page:3",
+          "canonical_host": "naem.edu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "db088c614a8e786ae75211e3b63a4efd80ee398024a67aaa2327fd5e4d555bda:2026:page:2",
+          "canonical_host": "cdn.thuvienphapluat.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        },
+        {
+          "chunk_id": "9e67e1ea77d01e9eab1886fd95b592979ec717dd3ba86a7145fa4604ec8647a7:2026:page:6",
+          "canonical_host": "xdcs.cdnchinhphu.vn",
+          "attachment_host": null,
+          "frontend_clickable": false,
+          "backend_followup_retained": false
+        }
+      ]
+    }
+  },
+  "independent_acceptance": "unverified",
+  "observed_public_runtime": "unverified",
+  "provider_calls": 0,
+  "public_chat_requests": 0
+}
