@@ -1,0 +1,271 @@
+{
+  "kind": "loopback_chromium_fixture",
+  "tracked_head": "738e030dcfd680fa95d2af804f2532abd8c070ed",
+  "working_tree_tested": true,
+  "source_sha256": {
+    "src/campusai/ui/pages/admissions.html": "de966e86ef40a909c48587e398e5234baa71116f633f8ece1cb5887aadbc51a5",
+    "src/campusai/ui/styles/admissions.css": "e657a5b0a4d1666214fe654ebb14e1514193107e3fb68085214d2641bcf7ece1",
+    "src/campusai/ui/scripts/admissions.js": "1120738b55c3ec060b1a74a5d19cf45e962a326387f36f1b25af332a114ed741",
+    "src/campusai/uet_web.py": "c81c3b6a96b85b3513a867e301bf9e148157e8bc3886ff52b45eeba0924399fb",
+    "src/campusai/rag/uet_answer.py": "8dcef423a0a9fbc74a2825704c78245134462802ef5968f54ac7b81006344237",
+    "src/campusai/llm/failures.py": "e991528f55570916612d095a477b30dc6b6370a64e596f736573ac8446986a84"
+  },
+  "status": "PASS",
+  "checks_passed": 47,
+  "checks_total": 47,
+  "checks": [
+    {
+      "check": "desktop_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "desktop_primary_token",
+      "pass": true
+    },
+    {
+      "check": "welcome_800_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_800_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "welcome_390_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_390_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "welcome_360_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_focus_and_backdrop",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_escape_returns_focus",
+      "pass": true
+    },
+    {
+      "check": "drawer_360_backdrop_closes",
+      "pass": true
+    },
+    {
+      "check": "source_metadata_and_pdf_anchor",
+      "pass": true
+    },
+    {
+      "check": "physical_page_links_preserved",
+      "pass": true
+    },
+    {
+      "check": "physical_page_excerpts_escaped",
+      "pass": true
+    },
+    {
+      "check": "source_date_label_is_distinct_from_index_date",
+      "pass": true
+    },
+    {
+      "check": "untrusted_answer_is_text",
+      "pass": true
+    },
+    {
+      "check": "source_excerpt_expands",
+      "pass": true
+    },
+    {
+      "check": "long_answer_360_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "copy_contains_source",
+      "pass": true
+    },
+    {
+      "check": "copy_includes_all_physical_pages",
+      "pass": true
+    },
+    {
+      "check": "reset_clears_turns",
+      "pass": true
+    },
+    {
+      "check": "insufficient_evidence_is_visible",
+      "pass": true
+    },
+    {
+      "check": "clarification_is_visible",
+      "pass": true
+    },
+    {
+      "check": "rate_limit_displayed_as_error",
+      "pass": true
+    },
+    {
+      "check": "unavailable_displayed_as_error",
+      "pass": true
+    },
+    {
+      "check": "overloaded_distinct_reason_visible",
+      "pass": true
+    },
+    {
+      "check": "overloaded_http_503",
+      "pass": true
+    },
+    {
+      "check": "overloaded_retry_after_preserved",
+      "pass": true
+    },
+    {
+      "check": "overload_retry_delay_readable",
+      "pass": true
+    },
+    {
+      "check": "overloaded_mobile_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "overloaded_mobile_message_fully_visible",
+      "pass": true
+    },
+    {
+      "check": "overloaded_no_automatic_resend",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_distinct_reason_visible",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_http_503",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_retry_after_preserved",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_mobile_no_horizontal_overflow",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_mobile_message_fully_visible",
+      "pass": true
+    },
+    {
+      "check": "provider_timeout_no_automatic_resend",
+      "pass": true
+    },
+    {
+      "check": "validation_failure_is_not_provider_unavailability",
+      "pass": true
+    },
+    {
+      "check": "validation_failure_is_http_502",
+      "pass": true
+    },
+    {
+      "check": "pending_disables_duplicate_send",
+      "pass": true
+    },
+    {
+      "check": "abort_discloses_server_work",
+      "pass": true
+    },
+    {
+      "check": "reset_after_abort_restores_composer",
+      "pass": true
+    },
+    {
+      "check": "no_browser_exceptions",
+      "pass": true
+    }
+  ],
+  "browser_exceptions": 0,
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "trace_statuses": {
+    "200 OK": 8,
+    "404 Error": 1,
+    "429 Error": 1,
+    "503 Error": 3,
+    "502 Error": 1
+  },
+  "result_and_http_trace": {
+    "path": ".local_artifacts/uet-ui-goal-20261205-loopback/results.json",
+    "sha256": "530d0eecf3d3a9e3042c148b8ea4a0faa35b1d5776e696b241b8dbdcb749b4b2",
+    "bytes": 8078
+  },
+  "screenshots": [
+    {
+      "path": ".local_artifacts/uet-ui-goal-20261205-loopback/desktop-answer-fixture.png",
+      "sha256": "b04e62620460b33e0cc8c906c0cf8191c4219d08bdcc1ff681fecf6a1bfa11c7",
+      "bytes": 110561,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": ".local_artifacts/uet-ui-goal-20261205-loopback/mobile-answer-fixture.png",
+      "sha256": "67ca91737989472938136167c7fdbdc005906c201363cb5df029189bd95aaaa5",
+      "bytes": 44914,
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  ],
+  "recording": {
+    "video": {
+      "path": ".local_artifacts/uet-ui-goal-20261205-loopback/videos/web-session.mp4",
+      "sha256": "b8a4b7186f5b44171f276d2dbf0aa683185daf928e73a02e7173a66cb39341f0",
+      "bytes": 1358219
+    },
+    "metadata": {
+      "path": ".local_artifacts/uet-ui-goal-20261205-loopback/videos/recording.json",
+      "sha256": "11d0ad8a2aabd90be25675cec70b14b2b5657dc6461024388b5013f3aa3f801a",
+      "bytes": 14335
+    },
+    "encoded_frames": 76,
+    "decoded_frames": 76,
+    "fps": 5,
+    "elapsed_seconds": 15.210114699999394,
+    "owner_review_pending": true
+  },
+  "initial_attempt": {
+    "status": "FAIL",
+    "error_type": "ConnectionResetError",
+    "result": {
+      "path": ".local_artifacts/uet-ui-goal-20261205/results.json",
+      "sha256": "083fff76b18278d3cb7685ad31da961c818e995af91c609d8faaf6f070689ace",
+      "bytes": 1161
+    }
+  },
+  "limitations": [
+    "The fixture uses a loopback service and controlled responses. It provides no evidence of public inference, deployed parity, or admissions accuracy.",
+    "The static sidebar coverage text must be reconciled with the chosen corpus before promoting newly reviewed housing and scholarship sources."
+  ]
+}
