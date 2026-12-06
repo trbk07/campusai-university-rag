@@ -1,0 +1,43 @@
+{
+  "review_date": "2026-12-06",
+  "source": {
+    "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+    "path": "data/uet/crawl-20261128/raw/3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487",
+    "sha256": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487",
+    "block_index": 3,
+    "source_note_summary": "Among applicants with the same admissions score at the end of the list, prioritize lower bonus points and then a higher preference rank.",
+    "review_selection": "configs/uet_index_release.json selected only the results table at block 0 for this source."
+  },
+  "baseline": {"items": 293, "bm25_sha256": "5adabf6e0cfa6746d4e9f72c7bd065bc50e117f0f7b1b8132433a239038e4527"},
+  "local_candidate": {
+    "items": 294,
+    "bm25_sha256": "6e438b44e83f74d5069ea3730e92eacc99c5cb2c0259e065f24d9e354b586e74",
+    "sources_sha256": "1f09adfff5e2be3d12041fc4bd65db6b7c3ebf6a9f94c7f1ced464fd1459a4e6",
+    "new_record": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487:2026:cutoff:notes:tiebreak"
+  },
+  "hypothesis": "The official results note can supply both the applicable scenario and priority order without changing the existing programme rows.",
+  "rubric": "Require evidence for the 2026 tie-break condition and priority order in the first five. Where a programme is named, also require its row from the official results table. Programme lookups must distinguish a blank table cell from the general note.",
+  "probes": [
+    {"id": "general_rule", "question": "Thứ tự dùng tiêu chí phụ khi bằng điểm xét ở cuối danh sách UET năm 2026 là gì?", "passed_before": false, "passed_after": false, "note_rank_after": 14},
+    {"id": "cn19_rule", "question": "Tiêu chí phụ của CN19 UET năm 2026 là gì và lúc nào áp dụng?", "passed_before": false, "passed_after": false, "note_rank_after": null},
+    {"id": "cn19_exact_cutoff", "question": "CN19 năm 2026, em có điểm xét tuyển 25,67, điểm cộng 0,7 và NV1. Đọc tiêu chí phụ thế nào?", "passed_before": false, "passed_after": true, "note_rank_after": 2},
+    {"id": "cn19_above_cutoff", "question": "CN19 năm 2026, em có điểm xét tuyển 26,00, điểm cộng 0,7 và NV8. Tiêu chí phụ có áp dụng không?", "passed_before": false, "passed_after": true, "note_rank_after": 2},
+    {"id": "cn1_blank_tiebreak_cell", "question": "CN1 UET năm 2026 có công bố tiêu chí phụ riêng tại mức điểm trúng tuyển không?", "passed_before": false, "passed_after": true, "note_rank_after": 1},
+    {"id": "cn19_score_and_rule", "question": "Điểm chuẩn và tiêu chí phụ CN19 của UET năm 2026 là gì?", "passed_before": false, "passed_after": true, "note_rank_after": 2}
+  ],
+  "results": {
+    "strict_evidence_top_five_before": "0/6",
+    "strict_evidence_top_five_after": "4/6",
+    "original_note_in_local_prompt_before": "0/6",
+    "original_note_in_local_prompt_after": "5/6",
+    "source_diagnostic_both": {"answerable": "18/19", "absence": "1/1"},
+    "controls": "The standalone CN19 cutoff retained the same deterministic answer and citation although the note moved ahead of its source row. First evidence for the CN19 threshold and 2025 cutoff stayed the same. The 2027 question remained without evidence."
+  },
+  "error_analysis": "The parsing stage already exposes the explanation as block 3. The reviewed source selection omitted it. A separate routing issue leaves the CN19 query with no topic when it names only the tie-break. General evidence currently competes with programme rows on plain cutoff lookups.",
+  "decision": "Keep the source-bound record and isolated 294-row candidate for local review. Provider calls and deployment were not used. The prompt observations do not establish generated answer quality or actual admission outcomes.",
+  "local_artifact_directory": "data/uet/review/cutoff-tiebreak-20261206/",
+  "local_artifact_sha256": {
+    "review.json": "1060618c0c3eb3bbe76ca72b1b061ae64ad14162972d3659e14277ba442350ce",
+    "reproduce.py": "26bd65fc49cab7d520392f98f448f8f378e6f840fa6c0f28bf8897420dad011a"
+  }
+}
