@@ -822,24 +822,32 @@ def _deterministic_banter(question: str, *, english: bool = False) -> str:
     folded = _fold_policy_text(question)
     if re.search(r"\b2\s*\+\s*2\b", question):
         return "Bằng 4 nha! Nhẩm nhanh thế này thì làm Toán xét tuyển chắc mượt rồi 😄 Bạn đang ngắm ngành nào ở UET hay chỉ test thử mình thôi?"
+    if re.search(r"\b(?:nguoi\s+yeu|lam\s+ny|co\s+ny|co\s+bo|yeu\s+(?:minh|em|toi|anh|t)|cuoi\s+(?:minh|em|t)|fa|e\s+am)\b", folded):
+        if english:
+            return "My only serious relationship right now is with VNU-UET admissions data 😄 What major are you eyeing?"
+        return "Mình hiện mới chỉ có mối tình sâu đậm với dữ liệu tuyển sinh UET thôi, hẹn hò với mình hơi khô khan đó nha 😄 Còn bạn đang 'crush' ngành nào ở UET rồi?"
+    if re.search(r"\b(?:chay\s+bang\s+com|nguoi\s+that|ai\s+hay\s+nguoi|go\s+phim\s+tay)\b", folded):
+        if english:
+            return "100% powered by electricity, Python, and FIT student coffee—zero bowls of rice harmed 😎"
+        return "Mình chạy bằng điện, Python và cà phê của mấy anh chị sinh viên FIT đó, không tốn hạt cơm nào đâu 😎"
     if re.search(r"\b(?:ngoai\s+hanh\s+tinh)\b", folded):
         return "Hiện UET mới nhận hồ sơ của các bạn Trái Đất thôi nha 👽 Nếu có phi thuyền đáp xuống 144 Xuân Thủy chắc nhà trường phải cập nhật lại quy chế tuyển sinh mất!"
     if re.search(r"\b(?:dep\s+trai|xinh\s+gai)\b", folded):
         return "Chưa nhìn thấy bạn nên mình chưa kiểm chứng được, nhưng sự tự tin thì có vẻ đủ điểm rồi đấy 😎"
-    if re.search(r"\b(?:thong\s+minh|dinh\s+qua|gioi\s+(?:qua|ghe|that)|hay\s+(?:qua|ghe)|xinh|cute|ngoan|smart|clever|awesome|good\s+job)\b", folded):
+    if re.search(r"\b(?:thong\s+minh|dinh\s+(?:qua|cua\s+chop)|qua\s+dinh|xin\s+so|gioi\s+(?:qua|ghe|that)|hay\s+(?:qua|ghe)|xinh|cute|ngoan|smart|clever|awesome|good\s+job)\b", folded):
         if english:
             return "Haha, thank you! You're making my circuits blush a bit. Whenever you want to talk tech, majors, or VNU-UET, I'm here!"
         return "Nghe câu này mát lòng mát dạ ghê! Cứ giữ phong độ giao tiếp thoải mái thế này nhé, cần tâm sự hay hỏi chuyện gì cứ tung sang đây."
-    if re.search(r"\b(?:troll|dua\s+(?:thoi|ti|chut)|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|ngao|bot\s+ga|joke|kidding|funny)\b", folded):
+    if re.search(r"\b(?:troll|dua\s+(?:thoi|ti|chut)|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|ngao|ngoc|bot\s+ga|joke|kidding|funny)\b", folded):
         if english:
-            return "Haha fair enough! Even an AI appreciates good humor—what's on your mind?"
-        return "Haha bắt bài được nhé! Mình giữ bộ nhớ mượt lắm chứ không dễ bị troll đâu—đang muốn chém gió gì tiếp nào?"
+            return "Haha fair enough! Even an AI appreciates good humor—my UET data is still razor-sharp though 😎"
+        return "Haha trêu mình hoài nha! Mình có thể hơi tếu một chút nhưng dữ liệu tuyển sinh UET thì chuẩn từng số một đó 😎"
     if re.search(r"\b(?:stress|ap\s+luc|met\s+(?:moi|qua|ghe)|buon\s+(?:qua|ghe)|hoi\s+hop|so\s+(?:truot|rot)|lo\s+(?:qua|lang)|stressed|worried|tired)\b", folded):
         if english:
             return "Take a deep breath—feeling stressed or worn out is completely valid. Take things one small step at a time; I'm here to listen whenever you want to talk."
         return "Hít thở sâu một nhịp đã nha—cảm thấy áp lực, mệt mỏi hay lo lắng là điều rất bình thường. Cứ nghỉ tay uống ngụm nước, nếu muốn tâm sự hay gỡ rối từng chút một thì mình luôn ở đây lắng nghe bạn."
-    if re.search(r"\b(?:hom\s+nay\s+an\s+gi|an\s+com\s+chua)\b", folded):
-        return "Mình chạy bằng điện với dữ liệu nên lúc nào cũng no pin rồi! Còn bạn thì nhớ ăn uống đủ chất (phở, bún chả hay cơm rang đều ổn áp) để còn giữ sức học và chill nha."
+    if re.search(r"\b(?:hom\s+nay\s+an\s+gi|an\s+(?:com|gi)\s+chua|troi\s+lanh|doi\s+bung)\b", folded):
+        return "Mình chạy bằng điện với dữ liệu nên lúc nào cũng no pin rồi! Trời này bạn nhớ ăn uống ấm bụng (phở, bún chả hay cơm rang đều ổn áp) để giữ sức học và chill nha."
     if re.search(r"\b(?:viet\s+code|code\s+cho\s+minh)\b", folded):
         return "Nghe mùi dân hệ công nghệ rồi đây! Mình là AI do sinh viên nhà FIT tạo ra nên hiện chưa nhận viết code hộ, nhưng bàn về thuật toán, ngành IT hay lộ trình học tập thì lúc nào cũng sẵn sàng."
     if english:
@@ -1377,11 +1385,13 @@ def _execute_sub_queries_parallel(
 _ALLOWED_META_UET_HOSTS = frozenset({
     "uet.vnu.edu.vn",
     "tuyensinh.uet.vnu.edu.vn",
+    "handbook.uet.vnu.edu.vn",
     "fit.uet.vnu.edu.vn",
     "fet.uet.vnu.edu.vn",
     "fema.uet.vnu.edu.vn",
     "vnu.edu.vn",
     "www.vnu.edu.vn",
+    "css.vnu.edu.vn",
 })
 _ALLOWED_YEAR_STATUSES = frozenset({"official", "provisional", "historical", "mixed"})
 _ALLOWED_META_TOPICS = frozenset({
@@ -1973,12 +1983,16 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                         if cl_sem["intent"] == "author"
                         else get_bot_affiliation_statement(english=english)
                     )
+                elif re.search(r"\b(?:hoan\s+canh|kho\s+khan|it\s+tien|ngheo|gia\s+dinh|ap\s+luc|lo\s+lang|stress|so\s+truot|so\s+rot)\b", cl_folded) and not cl_topics:
+                    admissions_clauses.append(cl)
                 elif not is_followup_fragment and (
                     (cl_pol and cl_pol[0] == "outside_scope")
                     or (cl_sem["kind"] == "meta" and cl_sem["intent"] == "outside_scope" and not cl_topics)
                 ):
                     outside_clauses.append(cl)
-                elif cl_sem["kind"] == "meta" and cl_sem["intent"] in {"general_knowledge", "banter"} and not cl_topics and not cl_prog:
+                elif cl_sem["kind"] == "meta" and cl_sem["intent"] == "banter" and not cl_topics and not cl_prog:
+                    meta_prefixes.append(_deterministic_banter(cl, english=cl_en))
+                elif cl_sem["kind"] == "meta" and cl_sem["intent"] == "general_knowledge" and not cl_topics and not cl_prog:
                     outside_clauses.append(cl)
                 elif cl_topics or cl_prog or cl_yr or re.search(r"\b(?:uet|dhcn|tuyen sinh)\b", _fold_policy_text(cl)):
                     has_real_adm = True
@@ -2012,7 +2026,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         has_history=bool(history),
     )
     semantic_meta = sem["intent"] if sem["kind"] == "meta" else None
-    if sem["kind"] == "campus":
+    has_dorm_records = bool(
+        items
+        and "dormitory" in _detected_topics(question)
+        and re.search(r"\b(?:dang\s+ky|dk|o\s+dau|dia\s+chi|hotline|sdt|lien\s+he|cong)\b", _fold_policy_text(question))
+        and any((r.get("metadata") or {}).get("topic") == "dormitory" for r in items)
+    )
+    if sem["kind"] == "campus" and not has_dorm_records:
         return _attach_verified_media(
             _campus_explore_reply(question, history=history, llm=llm, english=english),
             question,
@@ -2241,7 +2261,11 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 "topic": topic,
                 **({"dataset_scope_note": "The verified VNU-UET admissions dataset covers programmes, quotas, cutoffs, tuition, and entrance subject combinations; it does NOT publish course syllabi, per-subject Toán/Lý/coding credit breakdowns, graduate employment percentages, or student loan/KKHT rules. Use status='insufficient_evidence', cited_evidence_ids=[], and write a direct, helpful answer_vi (no URLs or unverified numbers) explaining this boundary."}
                    if is_qualitative_detail_query(effective_question)
-                   else {"dataset_scope_note": "If retrieved records cover Decree 179/2026/ND-CP scholarships, set status='answered' and cite those [E#] records accurately; if the user also asks about separate financial aid, KKHT scholarships, tuition waivers, or student loans not in the retrieved records, state concisely in a plain separate sentence that those items 'chưa được đề cập trong tài liệu' with no unverified numbers."}
+                   and not any(
+                       re.search(r"\b(?:mien\s+100%|mien\s+giam|kkht|khuyen\s+khich\s+hoc\s+tap|tro\s+cap\s+xa\s+hoi)\b", _fold_policy_text(r.get("content", "")))
+                       for r in packed
+                   )
+                   else {"dataset_scope_note": "If retrieved records cover Decree 179/2026/ND-CP scholarships, KKHT scholarships, or tuition waivers, set status='answered' and cite those [E#] records accurately; if the user also asks about separate financial aid or student loans not in the retrieved records, state concisely in a plain separate sentence that those items 'chưa được đề cập trong tài liệu' with no unverified numbers."}
                    if topic == "scholarships" and re.search(r"\b(?:ho\s+tro\s+tai\s+chinh|financial\s+aid|mien\s+giam|vay\s+von)\b", _fold_policy_text(effective_question))
                    else {}),
                 **({"conversation_context": recent_ctx} if recent_ctx else {}),
@@ -2253,16 +2277,22 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             }, ensure_ascii=False)
         )
         try:
+            if llm is None:
+                raise LLMProviderError("LLM client is not configured")
             draft = _generate_grounded(llm, prompt, by_id, codes, topic, question=effective_question)
         except (LLMRateLimitError, LLMProviderError):
             if allow_provider_fallback:
                 from campusai.rag.uet_intent import fold_text as _fold_q
-                sch_asked = bool(re.search(r"\b(?:hoc\s+bong|scholarships?|179)\b", _fold_q(effective_question)))
-                fb_pool = (
-                    ([r for r in packed if r.get("metadata", {}).get("topic") == "scholarships"] if sch_asked else [])
-                    if is_qualitative_detail_query(effective_question)
-                    else packed
-                )
+                folded_eff = _fold_q(effective_question)
+                sch_asked = bool(re.search(r"\b(?:hoc\s+bong|scholarships?|179|kkht)\b", folded_eff))
+                if is_qualitative_detail_query(effective_question):
+                    fb_pool = [
+                        r for r in packed
+                        if (sch_asked and r.get("metadata", {}).get("topic") == "scholarships")
+                        or r.get("metadata", {}).get("publication_status") == "verified_official_source"
+                    ]
+                else:
+                    fb_pool = packed
                 fb = build_provider_fallback(
                     packed_rows=fb_pool, english=effective_english, prediction_framed=prediction_framed
                 )

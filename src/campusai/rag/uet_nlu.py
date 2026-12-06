@@ -161,7 +161,8 @@ def should_skip_nlu_fast_path(question: str, *, history: list | None = None, is_
 
 
 _MATH_PREFIX_SUFFIX_RE = re.compile(
-    r"^\s*(?:tinh\s+(?:giup\s+|ho\s+)?(?:minh\s+|em\s+|toi\s+)?|cho\s+(?:minh\s+)?hoi\s+|"
+    r"^\s*(?:(?:tien\s+the|nhan\s+tien|hoi\s+them|cho\s+hoi)\s+)?"
+    r"(?:tinh\s+(?:giup\s+|ho\s+)?(?:minh\s+|em\s+|toi\s+)?|cho\s+(?:minh\s+)?hoi\s+|"
     r"ket\s+qua\s+(?:cua\s+)?|what\s+is\s+|calculate\s+)?"
     r"([0-9+\-*/().\s,]+?)"
     r"(?:\s*=\s*(?:bao\s+nhieu|may|\?)?|\s*(?:bang|la)\s+(?:bao\s+nhieu|may)|\s*(?:equals?|is\s+what))?[?!.\s]*$",

@@ -28,6 +28,8 @@ _TOPICS = {
     "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen|han dang ky|ma truong|ma co so|le phi xet tuyen|(?:toi da|may|bao nhieu)\s+nguyen vong|dia chi\s+(?:web|dang ky|nop truc tuyen))\b",
     "programmes": r"\b(?:nganh nao|cac nganh|danh sach nganh|chi tieu|so luong tuyen sinh|dao tao nhung nganh|co\s+(?:mo\s+|tuyen(?:\s+sinh)?\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)|programmes?|majors?|quotas?)\b",
     "methods": r"\b(?:phuong thuc|to hop|dieu kien xet tuyen|xet tuyen bang cach nao|dung chung|nguon\s+(?:tuyen|xet\s+tuyen)|admissions methods)\b",
+    "dormitory": r"\b(?:ky tuc xa|ktx|noi tru|phong o|dormitory|dorm)\b",
+    "student_life": r"\b(?:diem ren luyen|drl|chuyen nganh|song bang|bang kep|hai chuong trinh|thu vien|thuc tap|trao doi sinh vien|quy che dao tao|chuan dau ra)\b",
 }
 _TOPIC_QUERY = {
     "tuition": "Học phí", "scholarships": "Học bổng", "contact": "Liên hệ",
@@ -35,6 +37,7 @@ _TOPIC_QUERY = {
     "enrolment": "Nhập học", "applications": "Đăng ký",
     "programmes": "Danh sách ngành", "methods": "Phương thức xét tuyển",
     "hsa_exam": "Kỳ thi HSA",
+    "dormitory": "Ký túc xá", "student_life": "Đời sống sinh viên và quy chế",
 }
 _METHOD = re.compile(
     r"\b(?:SAT|HSA|TSA|THPT|V-SAT|IELTS|TOEFL|xét tuyển thẳng|ưu tiên xét tuyển|đánh giá năng lực)\b", re.I
@@ -704,8 +707,8 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
             and item["metadata"].get("topic") == "tuition"
             and (target_year is None or item["metadata"].get("admission_year") == target_year)
         ]
-        seen = {item["chunk_id"] for item in tuition_rows}
-        evidence = tuition_rows + [item for item in evidence if item["chunk_id"] not in seen]
+        seen = {item["chunk_id"] for item in evidence}
+        evidence = evidence + [item for item in tuition_rows if item["chunk_id"] not in seen]
         evidence = evidence[:24]
     else:
         topics = _detected_topics(query)

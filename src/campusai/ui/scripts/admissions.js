@@ -395,11 +395,14 @@ function resizeQuestion() {
 const ALLOWED_UET_HOSTS = new Set([
   "uet.vnu.edu.vn",
   "tuyensinh.uet.vnu.edu.vn",
+  "handbook.uet.vnu.edu.vn",
   "fit.uet.vnu.edu.vn",
   "fet.uet.vnu.edu.vn",
   "fema.uet.vnu.edu.vn",
   "vnu.edu.vn",
   "www.vnu.edu.vn",
+  "css.vnu.edu.vn",
+  "2489013871.e.cdneverest.net",
 ]);
 const ALLOWED_MEDIA_HOSTS = new Set([
   ...ALLOWED_UET_HOSTS,
