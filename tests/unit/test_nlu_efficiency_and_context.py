@@ -174,3 +174,71 @@ def test_mixed_teencode_admissions_and_arithmetic_works_in_degraded_mode():
     assert res["status"] == "answered"
     assert "60" in res["answer"]
     assert "QHI" in res["answer"]
+
+
+def test_multiyear_followup_comparison_uses_zero_llm_calls_and_no_banter_box():
+    from pathlib import Path
+    import zipfile
+    from scripts.operations.uet_lite import load_lite_index
+
+    root = Path(__file__).resolve().parents[2]
+    index_dir = root / "data" / "uet" / "index-release-reviewed-final-20261129"
+    if (index_dir / "bm25.json").exists() and (index_dir / "sources.json").exists():
+        bm25, _ = load_lite_index(index_dir)
+    else:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            with zipfile.ZipFile(root / "releases" / "uet" / "reviewed-index-20261129.zip") as zf:
+                zf.extractall(tmp)
+            bm25, _ = load_lite_index(Path(tmp))
+
+    history = [
+        {"role": "user", "content": "So sánh điểm chuẩn CN1 năm 2024 và 2025"},
+        {"role": "assistant", "content": "CN1 năm 2024 là 27,8 và 2025 là 28,19."},
+    ]
+    never = _NeverCalledLLM()
+    res = answer_uet(
+        "Còn ngành Trí tuệ nhân tạo thì sao? So sánh đúng hai năm vừa nói nhé.",
+        bm25,
+        None,
+        never,
+        history=history,
+        generation_mode="natural_grounded",
+        allow_provider_fallback=True,
+    )
+    assert never.calls == 0
+    assert res["status"] == "answered"
+    assert res.get("effective_years") == [2024, 2025]
+    assert "Mình đang nghe bạn nè" not in res["answer"]
+    assert "27,12" in res["answer"] or "27.12" in res["answer"]
+    assert "27.75" in res["answer"] or "27,75" in res["answer"]
+    assert len(res["citations"]) == 2
+
+
+def test_rate_limited_nlu_never_double_calls_provider_in_same_turn():
+    from campusai.llm.client import LLMRateLimitError
+
+    class CountingLimitedLLM:
+        def __init__(self):
+            self.calls = 0
+
+        def generate_json(self, *args, **kwargs):
+            self.calls += 1
+            raise LLMRateLimitError("quota_exhausted")
+
+        def complete(self, *args, **kwargs):
+            self.calls += 1
+            raise LLMRateLimitError("quota_exhausted")
+
+    bm25 = BM25Index(_sample_items(), "vi")
+    llm = CountingLimitedLLM()
+    res = answer_uet(
+        "Em muốn tư vấn chọn ngành CNTT hay KHMT phù hợp với bản thân",
+        bm25,
+        None,
+        llm,
+        generation_mode="natural_grounded",
+        allow_provider_fallback=True,
+    )
+    assert res["status"] == "answered"
+    assert llm.calls == 1

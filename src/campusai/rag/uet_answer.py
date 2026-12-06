@@ -1740,9 +1740,67 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 _skip_decompose=True, _skip_nlu=True,
             )
 
+        # Zero-LLM fast path for clean multi-turn admissions follow-ups (e.g., "Còn ngành Trí tuệ nhân tạo thì sao? So sánh đúng hai năm vừa nói nhé.")
+        q_fold_fast = _fold_policy_text(question)
+        if (
+            history
+            and bm25 is not None
+            and quick_meta in {None, "vague_chat"}
+            and quick_sem["kind"] != "campus"
+            and "," not in question
+            and not is_qualitative_detail_query(question)
+            and not re.search(
+                r"\b(?:tom\s+tat|rut\s+gon|ngan\s+(?:gon|lai|thoi)|noi\s+ngan|dai\s+qua|co\s+cua|cua\s+vao|khong\s+co\s+tien|it\s+tien|code\s+cho|tao\s+anh|hieu\s+truong|haha|hehe|troll|stress|ap\s+luc|ngao)\b",
+                q_fold_fast,
+            )
+            and re.search(
+                r"\b(?:con\s+(?:nganh|nam|hoc\s+phi|diem|chi\s+tieu)|the\s+con|thi\s+sao|hai\s+nam|nam\s+(?:do|nay|ay|truoc|ngoai|vua)|nganh\s+(?:do|nay|ay|vua)|cn\d+)\b",
+                q_fold_fast,
+            )
+        ):
+            _fast_res = resolve_uet_question(question, history, selected_year=selected_year, items=items)
+            if not _fast_res[3]:
+                _fast_scope = collect_uet_evidence(question, bm25, dense, selected_year=selected_year, history=history, resolved=_fast_res)
+                _fast_ev = _fast_scope.get("evidence") or []
+                if _fast_ev:
+                    _fast_packed = []
+                    _fast_sz = 0
+                    for _row in _fast_ev:
+                        if _fast_sz + len(_row["content"]) <= 8000:
+                            _fast_packed.append(_row)
+                            _fast_sz += len(_row["content"])
+                    _fast_eff_q = _fast_res[0]
+                    _fast_codes = programme_codes(_fast_eff_q, _fast_scope["topic"]) | {
+                        c for c, _ in _fast_scope.get("programmes", []) if c
+                    }
+                    _fast_direct = try_direct_verified_answer(
+                        question=question,
+                        effective_question=_fast_eff_q,
+                        topic=_fast_scope["topic"],
+                        requested_codes=_fast_codes,
+                        subject_hint=_programme_subject(_fast_eff_q, items=items),
+                        packed_rows=_fast_packed,
+                        english=english,
+                        prediction_framed=_is_prediction_query(_fold_policy_text(_fast_eff_q)),
+                        detected_topics=_detected_topics(_fast_eff_q),
+                        target_years=_fast_scope.get("years"),
+                        missing_years=_fast_scope.get("missing_years"),
+                        all_items=items,
+                    )
+                    if _fast_direct is not None:
+                        return answer_uet(
+                            question, bm25, dense, llm, selected_year=selected_year, history=history,
+                            generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
+                            _skip_decompose=True, _skip_nlu=True,
+                        )
+
         plan = understand_turn_with_llm(
             question, history=history, selected_year=selected_year, items=items, llm=llm
         )
+        if isinstance(plan, dict) and plan.get("_provider_failed"):
+            # Provider is already rate-limited; avoid a second doomed LLM call in this request.
+            plan = None
+            llm = None
         if plan is not None:
             mode = plan["intent_mode"]
             lang_en = plan["language"] == "en"
@@ -1967,7 +2025,11 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 cl_topics = _detected_topics(cl)
                 cl_folded = _fold_policy_text(cl)
                 is_followup_fragment = bool(
-                    history and re.search(r"\b(?:van\s+hai\s+nam|hai\s+nam\s+do|nam\s+(?:do|nay|ay|truoc|ngoai)|nham\s+mat)\b", cl_folded)
+                    history and re.search(
+                        r"\b(?:van\s+hai\s+nam|hai\s+nam\s+(?:do|nay|ay|tren|vua)|nam\s+(?:do|nay|ay|truoc|ngoai|vua)|"
+                        r"vua\s+(?:noi|roi|hoi|nhac)|so\s+sanh|nham\s+mat)\b",
+                        cl_folded,
+                    )
                 )
                 cl_pol = _policy_response(cl, allow_scored_prediction=True, english=english)
                 math_val = try_simple_arithmetic(cl)
@@ -1990,8 +2052,12 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     or (cl_sem["kind"] == "meta" and cl_sem["intent"] == "outside_scope" and not cl_topics)
                 ):
                     outside_clauses.append(cl)
-                elif cl_sem["kind"] == "meta" and cl_sem["intent"] == "banter" and not cl_topics and not cl_prog:
-                    meta_prefixes.append(_deterministic_banter(cl, english=cl_en))
+                elif not is_followup_fragment and cl_sem["kind"] == "meta" and cl_sem["intent"] == "banter" and not cl_topics and not cl_prog:
+                    banter_reply = _deterministic_banter(cl, english=cl_en)
+                    if "Mình đang nghe bạn nè!" in banter_reply or "I'm here and listening!" in banter_reply:
+                        admissions_clauses.append(cl)
+                    else:
+                        meta_prefixes.append(banter_reply)
                 elif cl_sem["kind"] == "meta" and cl_sem["intent"] == "general_knowledge" and not cl_topics and not cl_prog:
                     outside_clauses.append(cl)
                 elif cl_topics or cl_prog or cl_yr or re.search(r"\b(?:uet|dhcn|tuyen sinh)\b", _fold_policy_text(cl)):

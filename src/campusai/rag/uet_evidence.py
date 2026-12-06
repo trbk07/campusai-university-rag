@@ -108,7 +108,9 @@ _CORRECTION_CUE = re.compile(
     r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|doi\s+sang|chuyen\s+sang)\b"
 )
 _MULTI_YEAR_ANAPHORA = re.compile(
-    r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren)|(?:ca\s+)?(?:hai|2|ba|3)\s+nam\s+(?:do|nay|ay|tren)|nhung\s+nam\s+do)\b"
+    r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren|vua\s+(?:noi|roi|hoi|nhac|ke))|"
+    r"(?:ca\s+|dung\s+)?(?:hai|2|ba|3)\s+nam\s+(?:do|nay|ay|tren|vua\s+(?:noi|roi|hoi|nhac|ke))|"
+    r"nhung\s+nam\s+(?:do|vua\s+(?:noi|roi|hoi|nhac|ke)))\b"
 )
 _PREV_YEAR_DEIXIS = re.compile(
     r"\b(?:nam\s+(?:ngoai|truoc)|last\s+year|previous\s+year)\b"
@@ -553,6 +555,8 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     contextual = subject_deixis or period_deixis or discourse_deixis or correction_followup or (
         leading_continuation and not current_is_scoped)
     if len(multi_years) > 1:
+        topics_here = _detected_topics(question)
+        topic = topic or (next(iter(topics_here)) if len(topics_here) == 1 else None)
         year = next((y for y in sorted(multi_years, reverse=True) if y <= latest), multi_years[-1])
     elif not explicit_year and _LATEST_YEAR_CUE.search(folded):
         year = latest

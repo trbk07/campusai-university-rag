@@ -305,7 +305,9 @@ def understand_turn_with_llm(
             system_prompt + "\n" + json.dumps(payload, ensure_ascii=False),
             schema=_NLU_SCHEMA,
         )
-    except (LLMError, LLMRateLimitError, LLMResponseError, ValueError):
+    except (LLMRateLimitError,):
+        return {"_provider_failed": True}
+    except (LLMError, LLMResponseError, ValueError):
         return None
 
     if not isinstance(plan, dict):
