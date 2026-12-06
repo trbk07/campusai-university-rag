@@ -44,9 +44,15 @@ def test_expanded_manifest_and_source_provenance():
         assert meta["status"] in {"official", "provisional"}
 
 
-def test_before_vs_after_retrieval_recall_and_coverage():
-    frozen_bm25, _ = load_lite_index(FROZEN_DIR)
+def test_before_vs_after_retrieval_recall_and_coverage(tmp_path):
     expanded_bm25, _ = _load_expanded()
+    if (FROZEN_DIR / "bm25.json").exists() and (FROZEN_DIR / "sources.json").exists():
+        frozen_bm25, _ = load_lite_index(FROZEN_DIR)
+    else:
+        import zipfile
+        with zipfile.ZipFile(ROOT / "releases" / "uet" / "reviewed-index-20261129.zip") as zf:
+            zf.extractall(tmp_path)
+        frozen_bm25, _ = load_lite_index(tmp_path)
 
     # 8 new-knowledge queries + 4 core admissions queries = 12 total
     eval_cases = [
