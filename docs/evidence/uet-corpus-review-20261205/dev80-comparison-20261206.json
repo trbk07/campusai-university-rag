@@ -1,0 +1,136 @@
+{
+  "kind": "paired_dev80_lexical_retrieval",
+  "hypothesis": "The reviewed additions preserve complete top-five recall of established admissions evidence.",
+  "rubric": "For each of 70 answerable development turns, top five must cover every reviewed source unit. A previously unjudged row receives no credit in the lower bound and may cover all missing units in the upper bound. Ten absence questions are excluded from recall.",
+  "retrieval": "Same question resolution, user-only conversation history and eight-result lexical retrieval as scripts/evaluation/evaluate_uet_lite.py.",
+  "input_sha256": {
+    "benchmarks/uet/bank_commitment.json": "3ecc68966433cde45275c9e0f4e980a43a77e005250f17208cded3f60f6aead5",
+    "benchmarks/uet/development.questions.jsonl": "f64d97318544f920c6cabf2a8de3f88c7e555e8ff87e28b4f4c9d6a7211d448e",
+    "benchmarks/uet/development.gold.jsonl": "97fd7d081bec9cb37118cb607124a74129ac9b355d0af13aee2de21d1d77719c",
+    "benchmarks/uet/results/union-adjudication-20261129/merged-qrels.json": "4e8ca94c923a90a7075d60fe64b956f3b23c24a09b4e38e03ad616bcf4bc0e07"
+  },
+  "runtime_sha256": {
+    "src/campusai/rag/uet_evidence.py": "c37d76a25fa65d7a9c97a61e1475dbefc8afb0adfb1850888e3158edc70dcb72",
+    "src/campusai/retrieval/uet.py": "453369a97a1d9caa39d5879af3eeb9d4787f46d173649eb47fede48f8257240e",
+    "src/campusai/retrieval/bm25_index.py": "8a83037e78fb3d92efced1b7b74b78ce2a05662cf52ce07cc5e8fa0e25e95cb0",
+    "scripts/evaluation/metrics.py": "b5a7084a9daa80d12a13c729299bb4a7cf8504357ab0a203cb530d459b2adf44"
+  },
+  "results": {
+    "frozen_242": {
+      "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+      "item_count": 242,
+      "bm25_sha256": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4",
+      "answerable": 70,
+      "absence_controls": 10,
+      "recall5_confirmed": 68,
+      "recall5_possible_max": 68,
+      "answerable_with_unjudged_top5": 1,
+      "uncertain_case_ids": [],
+      "strict_recall_at_5": {
+        "passed": 68,
+        "total": 70
+      },
+      "missed_case_ids": [
+        "uet-t-scholarship-cn8",
+        "uet-a-d-eligibility"
+      ]
+    },
+    "reviewed_266": {
+      "corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+      "item_count": 266,
+      "bm25_sha256": "3c92fb4a9884d700f867e926dabf8309fb2628c6e83e4855b232978044b81821",
+      "answerable": 70,
+      "absence_controls": 10,
+      "recall5_confirmed": 68,
+      "recall5_possible_max": 69,
+      "answerable_with_unjudged_top5": 21,
+      "uncertain_case_ids": [
+        "uet-t-scholarship-cn8"
+      ],
+      "strict_recall_at_5": {
+        "passed": 68,
+        "total": 70
+      },
+      "missed_case_ids": [
+        "uet-t-scholarship-cn8",
+        "uet-a-d-eligibility"
+      ]
+    },
+    "reviewed_269": {
+      "corpus_id": "uet-reviewed-hsa-a00-local-20261206",
+      "item_count": 269,
+      "bm25_sha256": "323cbd6f3e18a5c67b452458cecfd699a58c3e7377bdae99b7271daa8011ae1a",
+      "answerable": 70,
+      "absence_controls": 10,
+      "recall5_confirmed": 68,
+      "recall5_possible_max": 69,
+      "answerable_with_unjudged_top5": 23,
+      "uncertain_case_ids": [
+        "uet-t-scholarship-cn8"
+      ],
+      "strict_recall_at_5": {
+        "passed": 68,
+        "total": 70
+      },
+      "missed_case_ids": [
+        "uet-t-scholarship-cn8",
+        "uet-a-d-eligibility"
+      ]
+    }
+  },
+  "paired_changes": {
+    "242_to_266": {
+      "confirmed_regressions": [],
+      "confirmed_improvements": [],
+      "confirmed_pass_became_uncertain": [],
+      "different_top5_rankings": 30
+    },
+    "242_to_269": {
+      "confirmed_regressions": [],
+      "confirmed_improvements": [],
+      "confirmed_pass_became_uncertain": [],
+      "different_top5_rankings": 31
+    },
+    "266_to_269": {
+      "confirmed_regressions": [],
+      "confirmed_improvements": [],
+      "confirmed_pass_became_uncertain": [],
+      "different_top5_rankings": 9
+    }
+  },
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "holdout_accessed": false,
+  "supplemental_judgment": {
+    "case_id": "uet-t-scholarship-cn8",
+    "applies_to": [
+      "reviewed_266",
+      "reviewed_269"
+    ],
+    "required_unit": "witness-2",
+    "required_claim": "Under Decree 179, applicants have a chance to be considered for a government scholarship. UET will announce specifics separately.",
+    "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13",
+    "page": 6,
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf",
+    "observed_scope": "Energy Engineering (CN13) programme name, programme code, group, intake quota of 60, and pilot-programme designation.",
+    "units_supported": [],
+    "decision": "The programme quota entry supplies no evidence of CN8 scholarship conditions. Preserve frozen gold and original judgments."
+  },
+  "decision": "The three snapshots have identical complete-evidence outcomes for the 70 Dev80 answerable turns. Keep the source additions local. The targeted HSA and citation-delivery failures remain open.",
+  "limit": "Current working-tree development retrieval comparison only. No held-out cases or live answers. No independent acceptance, coverage estimate, or claim about the deployed runtime.",
+  "local_files": {
+    "reproduce.py": {
+      "path": "data/uet/review/dev80-local-20261206/reproduce.py",
+      "sha256": "a8080cb18c53e3064af5363ca3d3a0f1d85b6da8f1e4313d752c7dfb0e2b20ff"
+    },
+    "ranks.json": {
+      "path": "data/uet/review/dev80-local-20261206/ranks.json",
+      "sha256": "05b7e779c8604ea41d730a9ccc3fb22042eee0351c8a1335bb2941a0eb96f0cb"
+    },
+    "receipt.json": {
+      "path": "data/uet/review/dev80-local-20261206/receipt.json",
+      "sha256": "e9787a587b62d3c3baea7b4a14a97aed051fd07b1da53c816fda6e62d0bcc63d"
+    }
+  },
+  "reproduced_byte_for_byte": true
+}
