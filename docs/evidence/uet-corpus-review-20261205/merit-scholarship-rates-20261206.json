@@ -1,0 +1,251 @@
+{
+  "checked_on": "2026-12-06",
+  "kind": "merit_scholarship_rate_source_review",
+  "annual_rates": {
+    "url": "https://uet.vnu.edu.vn/quy-dinh-muc-hoc-bong-khuyen-khich-hoc-tap-cho-sinh-vien-dai-hoc-he-chinh-quy-trong-nam-hoc-2026-2027/",
+    "path": "data/uet/review/merit-scholarship-rates-20261206/annual-rates.html",
+    "sha256": "8f97075ab4bfc0d793a83edb1ced987a5f462fd5834cdaeea7d2a2c4fa847d30",
+    "published_at": "2026-11-25T10:31:36+07:00",
+    "grade_order": [
+      "excellent",
+      "good",
+      "fair"
+    ],
+    "monthly_vnd": [
+      {
+        "published_programme_group": "Chuẩn, khóa QH-2022 (nhóm 3: Ngành CNNN)",
+        "amounts": [
+          2350000,
+          2250000,
+          2150000
+        ]
+      },
+      {
+        "published_programme_group": "Chuẩn, khóa QH-2022 (nhóm 2: Ngành CN HKVT, ngành CN XDGT)",
+        "amounts": [
+          2900000,
+          2800000,
+          2700000
+        ]
+      },
+      {
+        "published_programme_group": "Chuẩn, khóa QH-2022 (nhóm 1: các ngành còn lại)",
+        "amounts": [
+          3400000,
+          3300000,
+          3200000
+        ]
+      },
+      {
+        "published_programme_group": "Chuẩn, từ khóa QH-2023 đến QH-2026",
+        "amounts": [
+          3800000,
+          3700000,
+          3600000
+        ]
+      },
+      {
+        "published_programme_group": "CLC theo TT23 khóa QH-2022 (ngành MMT&TTDL)",
+        "amounts": [
+          3700000,
+          3600000,
+          3500000
+        ]
+      },
+      {
+        "published_programme_group": "ĐMKTKT, từ khóa QH-2023 đến QH-2026",
+        "amounts": [
+          4600000,
+          4500000,
+          4400000
+        ]
+      }
+    ]
+  },
+  "round_notice": {
+    "url": "https://uet.vnu.edu.vn/danh-sach-cac-sinh-vien-du-kien-dat-hoc-bong-kkht-trong-hoc-ki-i-nam-hoc-2026-2027/",
+    "path": "data/uet/review/merit-scholarship-rates-20261206/provisional-round.html",
+    "sha256": "49a622921915f7d8531bc924824e8958f450ee61d36ab81754c1c08a3ccffb81",
+    "published_at": "2026-11-23T16:46:55+07:00",
+    "assessment_period": "2025-2026 semester II",
+    "payment_period": "2026-2027 semester I",
+    "status": "provisional",
+    "indexed": false,
+    "student_attachments_opened": false
+  },
+  "hypothesis": "The exact published rate for the requested programme group and period will appear in the first five evidence results without leaking to another academic year.",
+  "rubric": "Four fixed questions require all matching cohort/group rate records in the first five for the requested academic-year start. The adjacent-year controls must exclude the new rate records.",
+  "manifest": {
+    "deployment_profile": "uet-lite-bm25",
+    "corpus_id": "uet-reviewed-merit-scholarship-rates-local-20261206",
+    "base_corpus_id": "uet-reviewed-tuition-collection-local-20261206",
+    "item_count": 277,
+    "previous_item_count": 274,
+    "added_item_count": 3,
+    "bm25_sha256": "ce0545b89ca720fe61cf98340cff9de5f32c048367ec52a379001c05f65ce6ff",
+    "sources_sha256": "7f1a79bbc870066e1384eed5a23279273a0fb04a05b901d949676ccf4b84a5eb"
+  },
+  "records_sha256": "3dae4725b2b0d9a4c2166192337260bf33afd3537400fc4f25f4f88f597a0e9a",
+  "diagnostic_bank_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "results": {
+    "before": {
+      "retrieval": {
+        "standard": {
+          "query": "Học bổng khuyến khích học tập loại Giỏi của CTĐT chuẩn khóa QH-2026 tại UET trong năm học 2026–2027 là bao nhiêu mỗi tháng?",
+          "year": 2026,
+          "topic": "scholarships",
+          "witness_positions": {
+            "standard": null
+          },
+          "passed": false
+        },
+        "economic_technical": {
+          "query": "Mức học bổng KKHT loại Xuất sắc cho chương trình ĐMKTKT ở UET năm học 2026–2027 là bao nhiêu?",
+          "year": 2026,
+          "topic": "scholarships",
+          "witness_positions": {
+            "economic_technical": null
+          },
+          "passed": false
+        },
+        "compare": {
+          "query": "Năm học 2026–2027, mức học bổng khuyến khích học tập loại Khá ở UET khác nhau thế nào giữa chương trình chuẩn và ĐMKTKT của khóa QH-2026?",
+          "year": 2026,
+          "topic": "scholarships",
+          "witness_positions": {
+            "standard": null,
+            "economic_technical": null
+          },
+          "passed": false
+        },
+        "legacy_cohort": {
+          "query": "Năm học 2026–2027, mức học bổng KKHT của khóa QH-2022 chương trình CLC theo TT23 ngành MMT&TTDL tại UET là bao nhiêu?",
+          "year": 2026,
+          "topic": null,
+          "witness_positions": {
+            "qh2022": null
+          },
+          "passed": false
+        }
+      },
+      "temporal_controls": {
+        "previous_academic_year": {
+          "query": "Mức học bổng khuyến khích học tập của chương trình chuẩn UET trong năm học 2025–2026 là bao nhiêu?",
+          "year": 2025,
+          "passed": true
+        },
+        "later_academic_year": {
+          "query": "Học bổng khuyến khích học tập loại Giỏi chương trình chuẩn UET năm học 2027–2028 là bao nhiêu?",
+          "year": 2027,
+          "passed": true
+        }
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "standard_rate_answer_probe": {
+        "status": "stopped_before_provider",
+        "operation": "generate_json"
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    },
+    "after": {
+      "retrieval": {
+        "standard": {
+          "query": "Học bổng khuyến khích học tập loại Giỏi của CTĐT chuẩn khóa QH-2026 tại UET trong năm học 2026–2027 là bao nhiêu mỗi tháng?",
+          "year": 2026,
+          "topic": "scholarships",
+          "witness_positions": {
+            "standard": 1
+          },
+          "passed": true
+        },
+        "economic_technical": {
+          "query": "Mức học bổng KKHT loại Xuất sắc cho chương trình ĐMKTKT ở UET năm học 2026–2027 là bao nhiêu?",
+          "year": 2026,
+          "topic": "scholarships",
+          "witness_positions": {
+            "economic_technical": 1
+          },
+          "passed": true
+        },
+        "compare": {
+          "query": "Năm học 2026–2027, mức học bổng khuyến khích học tập loại Khá ở UET khác nhau thế nào giữa chương trình chuẩn và ĐMKTKT của khóa QH-2026?",
+          "year": 2026,
+          "topic": "scholarships",
+          "witness_positions": {
+            "standard": 2,
+            "economic_technical": 1
+          },
+          "passed": true
+        },
+        "legacy_cohort": {
+          "query": "Năm học 2026–2027, mức học bổng KKHT của khóa QH-2022 chương trình CLC theo TT23 ngành MMT&TTDL tại UET là bao nhiêu?",
+          "year": 2026,
+          "topic": null,
+          "witness_positions": {
+            "qh2022": 1
+          },
+          "passed": true
+        }
+      },
+      "temporal_controls": {
+        "previous_academic_year": {
+          "query": "Mức học bổng khuyến khích học tập của chương trình chuẩn UET trong năm học 2025–2026 là bao nhiêu?",
+          "year": 2025,
+          "passed": true
+        },
+        "later_academic_year": {
+          "query": "Học bổng khuyến khích học tập loại Giỏi chương trình chuẩn UET năm học 2027–2028 là bao nhiêu?",
+          "year": 2027,
+          "passed": true
+        }
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "standard_rate_answer_probe": {
+        "status": "stopped_before_provider",
+        "operation": "generate_json"
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    }
+  },
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "heldout_accessed": false,
+  "local_evidence": {
+    "records.jsonl": {
+      "path": "data/uet/review/merit-scholarship-rates-20261206/records.jsonl",
+      "sha256": "3dae4725b2b0d9a4c2166192337260bf33afd3537400fc4f25f4f88f597a0e9a"
+    },
+    "review.json": {
+      "path": "data/uet/review/merit-scholarship-rates-20261206/review.json",
+      "sha256": "a77fc9f7ad8e8020a3bf1fe7ea75d479b2fecd79c5772c986bb08d76120842de"
+    },
+    "reproduce.py": {
+      "path": "data/uet/review/merit-scholarship-rates-20261206/reproduce.py",
+      "sha256": "ec79f673f168564b82ec1ce69db2ac82db4b2da357e57291fb533577ebbdcc5e"
+    }
+  },
+  "reproduced_byte_for_byte": true,
+  "decision": "Keep only the verified generic rate rows in the local review index. Keep the provisional-round notice as documentary context. The rate schedule does not establish individual eligibility or an award. Withhold public promotion."
+}
