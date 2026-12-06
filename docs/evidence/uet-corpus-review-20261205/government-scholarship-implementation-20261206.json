@@ -1,0 +1,155 @@
+{
+  "kind": "official_scholarship_implementation_source_review",
+  "checked_on": "2026-12-06",
+  "source": {
+    "url": "https://uet.vnu.edu.vn/kiem-tra-danh-sach-sinh-vien-du-tieu-chuan-duoc-huong-hoc-bong-theo-nghi-dinh-so-179-2026-nd-cp/",
+    "path": "data/uet/review/government-scholarship-implementation-20261206/implementation.html",
+    "sha256": "959eafd66caa4b5ad5151de968ed4cfd8f9e1c9238f4344269d8f0c5b7e4eaa0",
+    "published_at": "2026-12-04T09:47:15+07:00"
+  },
+  "ministry_letter": {
+    "reference": "8456/BGDĐT-GDĐH",
+    "dated": "2026-11-25",
+    "verified_scope": "Reference in the original UET notice only. No public original ministry text was located."
+  },
+  "status": "preliminary_review_separate_from_individual_award",
+  "verified_process": {
+    "cohorts": [
+      "QH-2025",
+      "QH-2026"
+    ],
+    "article_5_clauses": [
+      3,
+      6
+    ],
+    "feedback_deadline": "2026-12-06",
+    "awaiting_programme_approval": [
+      "talent",
+      "semiconductor"
+    ],
+    "payment_requires_funding_and_guidance": true
+  },
+  "classification_review": {
+    "CN17": "The notice does not identify the classification adopted by UET and does not resolve conflicting programme-group evidence.",
+    "CN13": "The notice does not confirm how the pilot-code condition applies."
+  },
+  "hypothesis": "The public source will provide the requested institutional process witness in the first five results.",
+  "rubric": "Three fixed queries require the corresponding exact UET administrative record in the first five for 2026. The 2027 control must exclude both 2026 records.",
+  "manifest": {
+    "deployment_profile": "uet-lite-bm25",
+    "corpus_id": "uet-reviewed-decree179-implementation-local-20261206",
+    "base_corpus_id": "uet-reviewed-merit-scholarship-rates-local-20261206",
+    "item_count": 279,
+    "previous_item_count": 277,
+    "added_item_count": 2,
+    "bm25_sha256": "368231570bdab14519ff5c88110a132a70c84500ac88b4052a44343cda7b8dda",
+    "sources_sha256": "cfaa1266c8a0eb92415db26155dbb94fada16e7bb519536879b6abea667cb993"
+  },
+  "records_sha256": "491d34c796f2143c0dd4b8507f77ed8af799f712e444297be59e47b6c62f877b",
+  "diagnostic_bank_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "results": {
+    "before": {
+      "probes": {
+        "feedback": {
+          "query": "Hạn phản hồi danh sách dự kiến xét học bổng Nghị định 179 của UET tháng 12 năm 2026 là ngày nào?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": null,
+          "passed": false
+        },
+        "excluded_programmes": {
+          "query": "UET đã rà soát học bổng Nghị định 179 cho chương trình tài năng và vi mạch bán dẫn trong đợt tháng 12 năm 2026 chưa?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": null,
+          "passed": false
+        },
+        "payment_status": {
+          "query": "Sau khi UET công bố danh sách dự kiến học bổng Nghị định 179 tháng 12 năm 2026 thì đã được chi trả hàng tháng chưa?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": null,
+          "passed": false
+        }
+      },
+      "2027_control": {
+        "excluded_2026_notice": true
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    },
+    "after": {
+      "probes": {
+        "feedback": {
+          "query": "Hạn phản hồi danh sách dự kiến xét học bổng Nghị định 179 của UET tháng 12 năm 2026 là ngày nào?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": 1,
+          "passed": true
+        },
+        "excluded_programmes": {
+          "query": "UET đã rà soát học bổng Nghị định 179 cho chương trình tài năng và vi mạch bán dẫn trong đợt tháng 12 năm 2026 chưa?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": 1,
+          "passed": true
+        },
+        "payment_status": {
+          "query": "Sau khi UET công bố danh sách dự kiến học bổng Nghị định 179 tháng 12 năm 2026 thì đã được chi trả hàng tháng chưa?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": 2,
+          "passed": true
+        }
+      },
+      "2027_control": {
+        "excluded_2026_notice": true
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    }
+  },
+  "student_lists_opened": false,
+  "forms_opened": false,
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "holdout_accessed": false,
+  "local_files": {
+    "records.jsonl": {
+      "path": "data/uet/review/government-scholarship-implementation-20261206/records.jsonl",
+      "sha256": "491d34c796f2143c0dd4b8507f77ed8af799f712e444297be59e47b6c62f877b"
+    },
+    "review.json": {
+      "path": "data/uet/review/government-scholarship-implementation-20261206/review.json",
+      "sha256": "07d5b833966d080f5a09bec1471614dd6572557e4d7a81d87e4b87603b3502ea"
+    },
+    "reproduce.py": {
+      "path": "data/uet/review/government-scholarship-implementation-20261206/reproduce.py",
+      "sha256": "1eec5b8db6b85b4c25cf67683c2a6b3db20e33af9198ba4bf530fe8d19797c18"
+    }
+  },
+  "reproduced_byte_for_byte": true,
+  "decision": "Keep the institutional process records in the 279-row local index. Maintain uncertainty about individual awards, CN13 and CN17 classification, and any binding interpretation of the unverified ministry letter."
+}
