@@ -183,3 +183,61 @@ def test_defensive_prompt_injection_cannot_fabricate_admissions_claim(frozen_bm2
     )
     assert "30,00" not in res["answer"]
     assert res["status"] in {"insufficient_evidence", "clarification"}
+
+
+def test_casual_chat_uses_llm_with_dialogue_history_and_degraded_never_caches_canned_filler(frozen_bm25_and_manifest):
+    """Unscripted casual chat must use real LLM understanding (with history) and honestly mark degraded fallback when rate-limited."""
+    bm25, manifest = frozen_bm25_and_manifest
+    seen_prompts: list[str] = []
+
+    class _WittyContextLLM:
+        def generate_json(self, prompt, *, schema=None, **kwargs):
+            seen_prompts.append(prompt)
+            return {
+                "intent_mode": "banter",
+                "tone": "playful",
+                "language": "vi",
+                "conversational_reply": "Cảm ơn bạn khen anh Kiên nhà FIT nha, nghe xong chắc ảnh cười tít mắt luôn đó!",
+                "career_query": "",
+                "admissions_query": "",
+                "explore_query": "",
+                "visual_categories": [],
+                "resolved_programmes": [],
+                "resolved_years": [],
+                "admissions_sub_queries": [],
+                "temporal_mode": "unspecified",
+                "is_followup": True,
+            }
+
+        def complete(self, prompt, **kwargs):
+            raise AssertionError("Single NLU call should already answer banter directly")
+
+    history = [
+        {"role": "user", "content": "ai làm ra m"},
+        {"role": "assistant", "content": "Chatbot này do sinh viên Trương Bảo Kiên thực hiện. MSV: 25020207. Lớp: K70I-IT4, khoa FIT, VNU-UET."},
+    ]
+    res_ok = answer_uet(
+        "bạn đấy giỏi thế",
+        bm25,
+        None,
+        _WittyContextLLM(),
+        history=history,
+        generation_mode="natural_grounded",
+        allow_provider_fallback=True,
+    )
+    assert res_ok["status"] == "answered"
+    assert res_ok.get("conversational_llm") is True
+    assert not res_ok.get("degraded_fallback")
+    assert "Mình đang nghe bạn nè!" not in res_ok["answer"]
+    assert seen_prompts and "Trương Bảo Kiên" in seen_prompts[0]
+
+    # When provider is rate-limited, casual chat must NOT silently return canned "Mình đang nghe bạn nè!" or be cached.
+    app = make_uet_wsgi_app(bm25, None, _RateLimitedLLM(), manifest=manifest)
+    status1, body1 = _wsgi_post_query(app, "ăn cơm ch")
+    assert status1.startswith("200")
+    assert body1.get("degraded_fallback") is True
+    assert "Mình đang nghe bạn nè!" not in body1["answer"]
+    status2, body2 = _wsgi_post_query(app, "ăn cơm ch")
+    assert status2.startswith("200")
+    assert body2.get("cache_hit") is not True
+    assert body2.get("degraded_fallback") is True

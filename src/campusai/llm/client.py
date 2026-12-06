@@ -518,6 +518,8 @@ class OpenAICompatibleClient:
         """Parse only JSON; model output is never executed as Python."""
 
         kwargs = self._structured_options(schema, kwargs)
+        if schema is not None and self.response_format_mode != "json_schema":
+            prompt = prompt + "\nOUTPUT_JSON_SCHEMA:\n" + json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
         text = self.generate(prompt, **kwargs).text.strip()
         fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.I | re.S)
         if fenced:

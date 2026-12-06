@@ -856,29 +856,38 @@ def _deterministic_banter(question: str, *, english: bool = False) -> str:
 
 
 def _conversational_reply(question: str, *, history=None, llm=None, english: bool = False) -> dict:
-    """Handle jokes, praise, teasing, emotions, and natural small talk via LLM with safe fallback."""
+    """Handle jokes, praise, teasing, emotions, and natural small talk via LLM with honest degraded fallback."""
     dialogue = _format_dialogue_context(history, max_turns=6)
     if callable(getattr(llm, "complete", None)):
         lang_hint = "English" if english else "Vietnamese"
         sys_prompt = (
-            "You are CampusAI, an intelligent, warm assistant built by a VNU-UET student (FIT), "
+            "You are CampusAI, an intelligent, witty, warm assistant built by a VNU-UET student (FIT), "
             "specialized in VNU-UET undergraduate admissions and campus life.\n"
             "Guidelines:\n"
-            "- Never get drawn into absurd or endless off-topic loops, and never fabricate UET facts or scores. For simple everyday chat, jokes, or emotional sharing, respond naturally, wittily, or empathetically without forcing an awkward admissions pivot unless it fits organically.\n"
-            "- Understand nuance, jokes, teasing, compliments, slang, unaccented Vietnamese, typos, emoji, and subtext.\n"
+            "- Truly understand what the user is saying or implying in context — including Vietnamese slang/abbreviations "
+            "('ch'='chưa', 'k'/'ko'='không', 'm'='mày', 't'='tao', 'đc'='được'), typos, unaccented text, jokes, teasing, "
+            "everyday chat, compliments, or follow-up reactions referring to someone or something just mentioned in recent dialogue.\n"
+            "- Answer DIRECTLY and ON-POINT to their exact message in 1-3 natural, engaging, human-like sentences. "
+            "NEVER reply with generic filler like 'Mình đang nghe bạn nè!' or force an awkward admissions pivot when they're just chatting.\n"
             "- Mirror the user's register naturally (e.g., em/mình, bạn/mình, bro) and respond in "
             + lang_hint
             + ".\n"
-            "- Keep replies concise (1-3 natural sentences), engaging, and human-like. Do NOT sound robotic, preachy, or stiff.\n"
             "- STRICT FACTUALITY: NEVER invent or guess UET admission scores, tuition numbers, quotas, deadlines, or official rules; "
-            "invite the user to share the specific major, score band, or admissions year so you can check verified VNU-UET records."
+            "only cite verified numbers if they were already provided in verified context."
         )
-        user_payload = json.dumps({"recent_dialogue": dialogue, "message": question}, ensure_ascii=False)
+        if dialogue:
+            history_lines = "\n".join(
+                f"- {'Người dùng' if t['role'] == 'user' else 'CampusAI'}: {t['content']}"
+                for t in dialogue
+            )
+            user_payload = f"Lịch sử hội thoại gần nhất:\n{history_lines}\n\nTin nhắn hiện tại của người dùng: {question}"
+        else:
+            user_payload = question
         try:
             resp = llm.complete(
                 user_payload,
                 system_prompt=sys_prompt,
-                generationConfig={"temperature": 0.35, "maxOutputTokens": 420},
+                generationConfig={"temperature": 0.7, "maxOutputTokens": 768},
             )
             text = (resp.text or "").strip()
             if text:
@@ -893,11 +902,34 @@ def _conversational_reply(question: str, *, history=None, llm=None, english: boo
                 }
         except (LLMError, LLMRateLimitError, ValueError, TypeError):
             pass
+    fallback_text = _deterministic_banter(question, english=english)
+    is_generic_catchall = (
+        "Mình đang nghe bạn nè!" in fallback_text
+        or "I'm here and listening!" in fallback_text
+    )
+    if is_generic_catchall:
+        degraded_msg = (
+            "The AI conversation engine is temporarily busy or rate-limited, so I couldn't reply naturally to that message yet — "
+            "please try again in a few seconds! (Verified VNU-UET lookups like cutoffs, tuition, and quotas still work immediately.)"
+            if english else
+            "Hệ thống AI trò chuyện đang tạm chạm hạn mức hoặc quá tải nên mình chưa kịp phản hồi tự nhiên cho câu này — "
+            "bạn thử gửi lại sau vài giây nhé! (Các tra cứu chính thức về điểm chuẩn, học phí, chỉ tiêu UET vẫn hoạt động ngay lập tức.)"
+        )
+        return {
+            "status": "answered",
+            "year": None,
+            "topic": None,
+            "answer": degraded_msg,
+            "citations": [],
+            "policy_reason": "banter",
+            "direct_response": True,
+            "degraded_fallback": True,
+        }
     return {
         "status": "answered",
         "year": None,
         "topic": None,
-        "answer": _deterministic_banter(question, english=english),
+        "answer": fallback_text,
         "citations": [],
         "policy_reason": "banter",
         "direct_response": True,
