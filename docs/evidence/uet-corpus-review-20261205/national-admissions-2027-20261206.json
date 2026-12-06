@@ -1,0 +1,55 @@
+{
+  "review_date": "2026-12-06",
+  "source": {
+    "title": "Thông tư 95/2026/TT-BGDĐT",
+    "authority": "Ministry of Education and Training",
+    "jurisdiction": "national",
+    "issued_on": "2026-11-11",
+    "listing": "https://vanban.chinhphu.vn/?classid=0&docid=220267&pageid=27160",
+    "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/95-bgddt.signed.pdf",
+    "path": "data/uet/review/national-admissions-2027-20261206/circular-95.pdf",
+    "sha256": "ea2573de3667290f08f71671bed11ed3ba8941127c6d3f25c8ff2ef6b8bc8cc8",
+    "pages": 17,
+    "verified_clauses": [
+      {"page": 2, "article": "3(1)", "summary": "Five methods per institution. Three per programme and mode of study from 2027 and two from 2028, excluding direct admission and designated recruitment."},
+      {"page": 12, "article": "23", "summary": "General effective date November 11, 2026. Articles 1–9 take effect January 1, 2027."},
+      {"page": 13, "article": "25(1)", "summary": "Institutions that previously used bonus points under Circular 06 may continue in 2027 subject to a combined maximum of 0.50 on a 30-point scale and an explanation. Institutional bonus points end from the 2028 admissions cycle."}
+    ]
+  },
+  "uet_publication_check": {
+    "sources": [
+      "https://tuyensinh.uet.vnu.edu.vn/",
+      "https://uet.vnu.edu.vn/tuyen-sinh",
+      "https://tuyensinh.uet.vnu.edu.vn/ban-nen-biet/thong-tin-tuyen-sinh-dhcq-nam-2026-cap-nhat/"
+    ],
+    "finding": "The checked UET admissions surfaces still showed 2026 admissions information. No 2027 UET programme-method table, quota table or cutoff publication was found in the reviewed sources."
+  },
+  "experiment": {
+    "baseline": "uet-reviewed-scholarship-transfer-local-20261206 (293 records)",
+    "baseline_bm25_sha256": "5adabf6e0cfa6746d4e9f72c7bd065bc50e117f0f7b1b8132433a239038e4527",
+    "hypothesis": "A national methods record encoded as official for 2027 could supply the national answer and shift the default UET admissions year.",
+    "counterfactual": "Append only the page-two rule in memory with ordinary official 2027 methods metadata and explicit national jurisdiction. Retain all baseline rows and compare under the same evidence assembler.",
+    "rubric": "Compare the evidence, resolved year, and year status on the five fixed offline probes. Require the national witness in the first five for the national question and preserve evidence scope for the four controls.",
+    "latest_official_year": {"baseline": 2026, "counterfactual": 2027},
+    "national_top_five": {"baseline": "0/1", "counterfactual": "1/1"},
+    "controls_preserving_baseline_scope": {"baseline": "4/4", "counterfactual": "0/4"},
+    "probes": [
+      {"id": "latest_uet_cn1_cutoff", "question": "Điểm chuẩn UET mới nhất của CN1 là bao nhiêu?", "before": "2026 official, one cutoff witness", "after": "2027 official, no evidence"},
+      {"id": "explicit_2026_uet_cn1_cutoff", "question": "Điểm chuẩn UET năm 2026 của CN1 là bao nhiêu?", "before": "2026 official, one cutoff witness", "after": "2026 historical, same cutoff witness"},
+      {"id": "explicit_2027_uet_cn1_cutoff", "question": "Điểm chuẩn UET năm 2027 của CN1 là bao nhiêu?", "before": "2027 provisional, no evidence", "after": "2027 official, no evidence"},
+      {"id": "provisional_2027_hsa", "question": "Lịch thi HSA dự kiến năm 2027 của ĐHQGHN là khi nào?", "before": "2027 provisional, two witnesses", "after": "2027 mixed, original two witnesses and the national methods rule at rank three"},
+      {"id": "national_2027_methods", "question": "Theo Thông tư 95, mỗi chương trình được sử dụng tối đa bao nhiêu phương thức tuyển sinh năm 2027?", "before": "No evidence", "after": "National methods rule at rank one"}
+    ],
+    "error_analysis": "The resolver computes the latest year from every official admission_year. It does not consult source jurisdiction. Provisional HSA assembly also lets a national admissions-method record enter a schedule query.",
+    "decision": "Reject this encoding and retain verified national source evidence locally. Require institution-specific publication status to remain distinct from the effective year of national policy.",
+    "verification": "The observations on the working-tree and committed evidence resolver were identical. This was a retrieval and temporal scope diagnostic with no generation, live chat or held-out data."
+  },
+  "local_artifact_directory": "data/uet/review/national-admissions-2027-20261206/",
+  "local_artifact_sha256": {
+    "observations.json": "669fd1de82038ce9b9c9c8b7a7250bffc849a6cf95561981d376b949b1dd11d2",
+    "reproduce.py": "cad1d255afe3dba702e1801d6fa754c524077ee5e7e6208c43888572b1e1b68f",
+    "page-2.png": "50753b436314969a19a1326398b95cc04e60381fdfd9df95cd157483f4d3a21e",
+    "page-12.png": "cdcbcc9166220c355fbf58cb94be700afb91b9ef8fef9f46c4ecce9e89a1860d",
+    "page-13.png": "7c39c03dc03a1450f77a90174ce65afd132690e01207751ce53677e22b2bef3f"
+  }
+}
