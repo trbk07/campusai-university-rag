@@ -1722,6 +1722,39 @@ def _inherit_style_adjust_grounding(
         except (LLMError, LLMRateLimitError, LLMProviderError, LLMResponseError, ValueError):
             pass
 
+    # Deterministic, zero-fabrication fallback when provider is unavailable:
+    # condense already-verified cited lines from prev_assistant into clean bullets.
+    if not reply_txt and prev_assistant and src_cits:
+        prev_blocks = [
+            re.sub(r"^\s*[-•*]\s*", "", ln.strip())
+            for ln in prev_assistant.splitlines()
+            if ln.strip() and re.search(r"\[\d+\]", ln)
+        ]
+        if prev_blocks:
+            m_lim = re.search(r"\b([1-5])\s*(?:gach\s+dau\s+dong|y|dong|bullet|point)", _fold_policy_text(question))
+            if m_lim:
+                lim = int(m_lim.group(1))
+                if len(prev_blocks) > lim and lim >= 1:
+                    if lim == 2 and len(prev_blocks) == 3:
+                        prev_blocks = [f"{prev_blocks[0]} {prev_blocks[1]}", prev_blocks[2]]
+                    else:
+                        prev_blocks = prev_blocks[:lim]
+            condensed = "\n".join(f"- {blk}" for blk in prev_blocks)
+            used_nums = list(dict.fromkeys(
+                int(n) for n in re.findall(r"\[(\d+)\]", condensed) if 1 <= int(n) <= len(src_cits)
+            ))
+            if used_nums:
+                remap = {idx: pos for pos, idx in enumerate(used_nums, 1)}
+                out["answer"] = re.sub(
+                    r"\[(\d+)\]",
+                    lambda m: f"[{remap[int(m.group(1))]}]" if int(m.group(1)) in remap else "",
+                    condensed,
+                )
+                out["citations"] = [src_cits[idx - 1] for idx in used_nums]
+                out["conversational_llm"] = False
+                out["degraded_fallback"] = True
+                return _attach_meta(out)
+
     # Fail closed if no citation-validated rewrite could be produced.
     return {
         "status": "insufficient_evidence",
@@ -2234,6 +2267,28 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             "What would you like me to check instead — programmes, cutoffs (2020–2026), entry thresholds, admissions methods, tuition fees (2026–2027), scholarships, or enrolment documents?"
             if effective_english else _ABSENT
         )
+        if scope["status"] != "clarification" and codes and scope.get("year") is not None and items:
+            req_yr = scope["year"]
+            hist_years_by_code = []
+            for cd in sorted(codes):
+                yrs = sorted({
+                    int(r["metadata"]["admission_year"])
+                    for r in items
+                    if isinstance(r.get("metadata", {}).get("admission_year"), int)
+                    and cd in programme_codes(r.get("content", ""), None)
+                })
+                if yrs and req_yr not in yrs:
+                    hist_years_by_code.append((cd, yrs))
+            if hist_years_by_code:
+                code_str = ", ".join(cd for cd, _ in hist_years_by_code)
+                yrs_str = ", ".join(str(y) for y in sorted({y for _, ys in hist_years_by_code for y in ys}))
+                absent_answer = (
+                    f"Verified VNU-UET undergraduate admissions records for {req_yr} do not list programme code **{code_str}** "
+                    f"(it only appears in historical records for {yrs_str}). Would you like to check {code_str} in those earlier years or an active {req_yr} programme?"
+                    if effective_english else
+                    f"Kho nguồn tuyển sinh đại học chính quy UET năm {req_yr} hiện không có mã xét tuyển **{code_str}** "
+                    f"(mã này chỉ xuất hiện trong dữ liệu lịch sử năm {yrs_str}). Bạn có muốn xem thông tin của {code_str} ở các năm trước hoặc tra một mã ngành đang tuyển năm {req_yr} không?"
+                )
         return {
             **scope,
             "status": ("clarification" if scope["status"] == "clarification"
@@ -2497,6 +2552,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             scope,
         )
 
+    if llm is None:
+        raise LLMRateLimitError("provider_rate_limited")
     draft = llm.generate_json(prompt, schema=_ANSWER_SCHEMA)
     with stage("uet_validation"):
         claims = _validate_answer_sections(draft, by_id)

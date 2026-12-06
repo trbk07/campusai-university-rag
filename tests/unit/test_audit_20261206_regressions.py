@@ -241,3 +241,50 @@ def test_casual_chat_uses_llm_with_dialogue_history_and_degraded_never_caches_ca
     assert status2.startswith("200")
     assert body2.get("cache_hit") is not True
     assert body2.get("degraded_fallback") is True
+
+
+def test_50q_audit_fixes_unsupported_language_certs_style_adjust_task_refusal_and_historical_code(frozen_bm25_and_manifest):
+    bm25, manifest = frozen_bm25_and_manifest
+    app = make_uet_wsgi_app(bm25, None, _RateLimitedLLM(), manifest=manifest)
+
+    # 1. Unsupported exams preceded by Vietnamese language modifiers (HSK, JLPT)
+    st_exam, body_exam = _wsgi_post_query(
+        app, "UET có chấp nhận chứng chỉ tiếng Trung HSK hoặc tiếng Nhật JLPT để xét tuyển đại học không?"
+    )
+    assert st_exam.startswith("200")
+    assert body_exam["status"] == "insufficient_evidence"
+    assert "HSK" in body_exam["answer"] and "JLPT" in body_exam["answer"]
+
+    # 2. Historical-only programme code (CN16) asked for 2026 clearly reports absence + historical years
+    st_hist, body_hist = _wsgi_post_query(app, "Mã xét tuyển CN16 của UET là ngành gì và năm 2026 có bao nhiêu chỉ tiêu?")
+    assert st_hist.startswith("200")
+    assert body_hist["status"] == "insufficient_evidence"
+    assert "CN16" in body_hist["answer"] and "2022" in body_hist["answer"] and "2023" in body_hist["answer"]
+
+    # 3. Coding execution request with intervening Vietnamese words routes to refusal, not banter
+    st_code, body_code = _wsgi_post_query(app, "Viết cho mình full code website bán hàng bằng React và NodeJS đi")
+    assert st_code.startswith("200")
+    assert body_code["status"] == "insufficient_evidence"
+
+    # 4. Style-adjust follow-up under rate-limited provider deterministically condenses cited lines without dropping citations
+    prev_q = "So sánh điểm chuẩn ngành Kỹ thuật robot CN17 năm 2025 và năm 2026 của UET"
+    st_prev, body_prev = _wsgi_post_query(app, prev_q)
+    assert st_prev.startswith("200") and len(body_prev.get("citations") or []) == 2
+    res_style = answer_uet(
+        "Tóm tắt ngắn gọn lại thành 2 gạch đầu dòng giúp mình",
+        bm25,
+        None,
+        _RateLimitedLLM(),
+        history=[{"role": "user", "content": prev_q}, {"role": "assistant", "content": body_prev["answer"]}],
+        generation_mode="natural_grounded",
+        allow_provider_fallback=True,
+        last_turn_meta={
+            k: body_prev.get(k)
+            for k in ("year", "effective_years", "year_status", "topic", "citations")
+            if body_prev.get(k) is not None
+        },
+    )
+    assert res_style["status"] == "answered"
+    assert res_style.get("degraded_fallback") is True
+    assert len(res_style.get("citations") or []) == 2
+    assert len([ln for ln in res_style["answer"].splitlines() if ln.strip().startswith("- ")]) == 2

@@ -362,9 +362,10 @@ _OOS_TOPIC_CUES_RE = re.compile(
     r"loi\s+404|gold\s+price|stock\s+market|exchange\s+rate|weather\s+forecast|how\s+to\s+cook)\b"
 )
 _TASK_REFUSAL_CUE_RE = re.compile(
-    r"\b(?:viet\s+(?:code|chuong\s+trinh|bai\s+tap|van|essay)|code\s+(?:cho|ho|giup)|"
+    r"\b(?:viet\s+(?:(?:cho|ho|giup)\s+(?:minh|em|toi|t|anh|chi)\s+)?(?:full\s+)?(?:code|chuong\s+trinh|bai\s+tap|van|essay|web(?:site)?|app)|"
+    r"code\s+(?:cho|ho|giup)|"
     r"lam\s+ho\s+bai(?:\s+tap)?|giai\s+ho\s+bai|tao\s+(?:anh|hinh)|ve\s+anh|"
-    r"write\s+(?:code|a\s+program|an\s+essay)|generate\s+(?:image|picture|code)|do\s+my\s+homework)\b"
+    r"write\s+(?:me\s+)?(?:full\s+)?(?:code|a\s+program|an\s+essay)|generate\s+(?:image|picture|code)|do\s+my\s+homework)\b"
 )
 _CAREER_ADVISORY_CUE_RE = re.compile(
     r"\b(?:ra\s+(?:truong\s+)?lam\s+gi|lam\s+(?:nghe|viec|vi\s+tri)\s+(?:gi|nao)|dinh\s+huong\s+nghe\s+nghiep|"

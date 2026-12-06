@@ -261,7 +261,8 @@ def _unsupported_exam_response(question: str, items: list[dict], selected_year: 
             re.search(
                 r"\b(?:ky\s+thi|bai\s+thi|chung\s+chi|diem\s+thi|diem|bang|"
                 r"xet\s+tuyen\s+(?:bang|theo|dung)|nhan|chap\s+nhan|su\s+dung|dung|"
-                r"danh\s+gia\s+(?:tu\s+duy|nang\s+luc)|hay|hoac|va|or|and)\s*$",
+                r"danh\s+gia\s+(?:tu\s+duy|nang\s+luc)|hay|hoac|va|or|and)"
+                r"(?:\s+(?:tieng\s+[a-z]+|ngoai\s+ngu))?\s*$",
                 prefix_f,
             )
             or re.search(r"^(?:exam|test|certificate|score|quoc\s+te)\b", suffix_f)
