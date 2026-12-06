@@ -1,0 +1,37 @@
+{
+  "review_date": "2026-12-06",
+  "scope": "All 20 programme codes in the official 2026 UET threshold and final-cutoff tables.",
+  "sources": {
+    "thresholds": {
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+      "sha256": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef"
+    },
+    "final_cutoffs": {
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+      "sha256": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487"
+    },
+    "raw_path": "data/uet/crawl-20261128/raw/<sha256>"
+  },
+  "fixed_cohort_templates": {
+    "threshold": "Ngưỡng đầu vào của {code} UET năm 2026 là bao nhiêu?",
+    "cutoff": "Điểm chuẩn UET năm 2026 của {code} là bao nhiêu?",
+    "both": "Năm 2026, ngưỡng đầu vào và điểm chuẩn của {code} tại UET lần lượt là bao nhiêu?"
+  },
+  "hypothesis": "Reported partial answers could reflect table extraction, topic routing, evidence selection, or formatting. Source-row reconciliation and an isolated routing comparison separate these layers.",
+  "rubric": "Match exact programme code, 2026 year, score type, decimal value, source URL, original table row, and any tie-break text. For joint questions, report labelled factual coverage and requested answer order separately. The source-table parser reads the retained HTML, including rowspan values.",
+  "baseline_and_expansion": [
+    {"index": "frozen_242", "index_sha256": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4", "source_rows_matched": "40/40", "threshold_top_five": "20/20", "cutoff_top_five": "20/20", "joint_top_five": "0/20", "threshold_answers": "20/20", "cutoff_answers": "20/20", "joint_labelled_answers": "0/20"},
+    {"index": "reviewed_293", "index_sha256": "5adabf6e0cfa6746d4e9f72c7bd065bc50e117f0f7b1b8132433a239038e4527", "source_rows_matched": "40/40", "threshold_top_five": "20/20", "cutoff_top_five": "20/20", "joint_top_five": "0/20", "threshold_answers": "20/20", "cutoff_answers": "20/20", "joint_labelled_answers": "0/20"}
+  ],
+  "reviewed_293_diagnostic": [
+    {"intervention": "Use the equivalent điểm sàn wording and keep the resolver untouched.", "joint_top_five": "20/20", "joint_labelled_answers": "20/20", "requested_order": "0/20"},
+    {"intervention": "Restore the explicit cutoff topic in memory for the original cohort. This isolates routing and is not a proposed implementation rule.", "joint_top_five": "20/20", "joint_labelled_answers": "20/20", "requested_order": "0/20"}
+  ],
+  "error_analysis": "The joint-question resolver discards cutoff when the threshold intent contains ngưỡng even when điểm chuẩn is explicit. The deterministic multi-topic formatter lists cutoff before threshold regardless of the order requested.",
+  "decision": "Keep the source tables and preserve this cohort as offline regression evidence. Address routing and answer order during authorized runtime work. Semantic NLU was skipped for isolation. No provider, live chat, deployment, or held-out data were used.",
+  "local_artifact_directory": "data/uet/review/programme-score-audit-20261206/",
+  "local_artifact_sha256": {
+    "reproduce.py": "3a1c1d4f8b99406818e3ee8befc19c176adb2bef8f6345bacff3516cb9a50926",
+    "observations.json": "1f53cda018bb8014dc85cb73dfdb5d5128f8cd7a2f6dfbec286da14027b59929"
+  }
+}
