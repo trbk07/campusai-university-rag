@@ -2045,6 +2045,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                         if cl_sem["intent"] == "author"
                         else get_bot_affiliation_statement(english=english)
                     )
+                elif re.search(
+                    r"\b(?:nguon\s+(?:chinh\s+thuc|goc|nao|o\s+dau)|xem\s+(?:o\s+dau|tai\s+dau)|"
+                    r"tai\s+lieu\s+(?:nao|chinh\s+thuc)|link\s+(?:chinh\s+thuc|goc|nguon)|"
+                    r"official\s+source|where\s+is\s+the\s+source)\b",
+                    cl_folded,
+                ) and not cl_topics:
+                    admissions_clauses.append(cl)
                 elif re.search(r"\b(?:hoan\s+canh|kho\s+khan|it\s+tien|ngheo|gia\s+dinh|ap\s+luc|lo\s+lang|stress|so\s+truot|so\s+rot)\b", cl_folded) and not cl_topics:
                     admissions_clauses.append(cl)
                 elif not is_followup_fragment and (
@@ -2247,6 +2254,23 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                            for idx, r in enumerate(selected_rows, 1) if id(r) in row_ids}
             direct_text = re.sub(r"\[E(\d+)\]", lambda m: f"[{mapped_nums[f'E{m.group(1)}']}]", direct_text)
         direct_text = re.sub(r"(\[\d+\])(?:\s*\1)+", r"\1", direct_text)
+        if citations and re.search(
+            r"\b(?:nguon\s+(?:chinh\s+thuc|goc|nao|o\s+dau)|tai\s+lieu\s+(?:nao|chinh\s+thuc)|official\s+source)\b",
+            _fold_policy_text(question),
+        ):
+            from urllib.parse import urlparse as _urlparse
+            src0 = citations[0]
+            src_title = str(src0.get("title") or "").split(" / ")[0].strip()
+            src_url = str(src0.get("attachment_url") or src0.get("url") or "").strip()
+            src_host = _urlparse(src_url).hostname or ""
+            if src_title and src_title.lower() not in direct_text.lower():
+                host_part = f" ({src_host})" if src_host else ""
+                src_line = (
+                    f"Official source: **{src_title}**{host_part} [1]."
+                    if effective_english else
+                    f"Nguồn chính thức: **{src_title}**{host_part} [1]."
+                )
+                direct_text = f"{direct_text}\n\n{src_line}"
         return _with_temporal_meta(
             _attach_verified_media(
                 {**scope, "status": "answered", "answer": direct_text,
@@ -2360,7 +2384,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 else:
                     fb_pool = packed
                 fb = build_provider_fallback(
-                    packed_rows=fb_pool, english=effective_english, prediction_framed=prediction_framed
+                    packed_rows=fb_pool, english=effective_english, prediction_framed=prediction_framed, topic=topic
                 )
                 if fb is not None:
                     fb_text, fb_rows = fb

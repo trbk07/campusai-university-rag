@@ -296,7 +296,7 @@ function renderTurnLog() {
     const turn = element("article", "answer", "");
     conversation.append(userNode, turn);
     if (entry.kind === "success" && entry.result) {
-      renderSuccessTurn(turn, entry.result);
+      renderSuccessTurn(turn, entry.result, entry);
     } else if (entry.kind === "error" && entry.error) {
       const remaining = Number.isFinite(Number(entry.error.retryReadyAt)) && Number(entry.error.retryReadyAt) > Date.now()
         ? Math.ceil((Number(entry.error.retryReadyAt) - Date.now()) / 1000)
@@ -1167,12 +1167,15 @@ function formatAnswerYearBadge(result) {
   return yearLabel + tag;
 }
 
-function renderSuccessTurn(turn, result) {
+function renderSuccessTurn(turn, result, entry = null) {
   turn.className = "answer";
   const head = element("div", "answer-head", "");
   head.append(element("h2", "", "CampusAI"));
   const badgeText = formatAnswerYearBadge(result);
   if (badgeText) head.append(element("span", "answer-year", badgeText));
+  if (result.degraded_fallback) {
+    head.append(element("span", "answer-year answer-degraded", "Trích nguồn dự phòng"));
+  }
   if (result.year_conflict && result.year_conflict.selected_year && Array.isArray(result.year_conflict.requested_years)) {
     const reqText = result.year_conflict.requested_years.join(", ");
     head.append(element(
@@ -1221,6 +1224,22 @@ function renderSuccessTurn(turn, result) {
   const mediaGallery = renderMediaGallery(result.media);
   const actions = element("div", "answer-actions", "");
   actions.append(buildCopyButton(result.answer, cards));
+  if (result.degraded_fallback && entry && entry.question && Number(entry.retryCount || 0) < MAX_MANUAL_RETRIES) {
+    const retryBtn = element("button", "copy-btn retry-degraded-btn", "Thử tổng hợp lại");
+    retryBtn.type = "button";
+    retryBtn.addEventListener("click", () => {
+      if (activeRequest || retryBtn.disabled) return;
+      retryBtn.disabled = true;
+      sendQuestion(entry.question, {
+        existingTurn: turn,
+        turnEntry: entry,
+        historySnapshot: entry.historySnapshot,
+        yearSnapshot: entry.yearSnapshot,
+        lastTurnMeta: entry.lastTurnMeta,
+      });
+    });
+    actions.append(retryBtn);
+  }
 
   turn.replaceChildren(head, body);
   if (mediaGallery) turn.append(mediaGallery);
@@ -1557,6 +1576,7 @@ async function sendQuestion(text, options = {}) {
   saveSessionState();
   chat.scrollTop = chat.scrollHeight;
 
+  const reqStartMs = performance.now();
   try {
     const response = await fetch(apiUrl("/api/query"), {
       credentials: "omit", cache: "no-store",
@@ -1615,8 +1635,11 @@ async function sendQuestion(text, options = {}) {
     entry.result = result;
     delete entry.error;
     if (activeRequest === controller) setRequestState(REQUEST_STATES.SUCCESS, null);
-    renderSuccessTurn(turn, result);
-    status.textContent = result.status === "answered" ? "Đã nhận câu trả lời."
+    turn.dataset.clientLatencyMs = String(Math.max(0, Math.round(performance.now() - reqStartMs)));
+    renderSuccessTurn(turn, result, entry);
+    status.textContent = result.degraded_fallback
+      ? "Đã hiển thị trích nguồn xác minh (chế độ dự phòng khi hệ thống AI tạm giới hạn)."
+      : result.status === "answered" ? "Đã nhận câu trả lời."
       : result.status === "clarification" ? "Cần làm rõ câu hỏi." : "Chưa đủ nguồn đã xác minh.";
     saveSessionState();
   } catch (error) {

@@ -147,7 +147,7 @@ def should_skip_nlu_fast_path(question: str, *, history: list | None = None, is_
         words = folded.split()
         # Any turn without explicit UET domain signals, with anaphoric pronouns over history, or with nuance/emotion/slang/ambiguity uses full semantic NLU.
         if (
-            len(words) <= 12
+            len(words) <= 15
             and _EXPLICIT_UET_FAST_SIGNAL_RE.search(folded)
             and not (history and re.search(r"\b(?:(?:hai|2|ba|3|ca\s+hai|ca\s+2|cac|nhung|may)\s+nganh|nganh\s+(?:do|nay|ay|tren)|nam\s+(?:do|ay|truoc|ngoai))\b", folded))
             and not _CONVERSATIONAL_NUANCE_HINT_RE.search(folded)

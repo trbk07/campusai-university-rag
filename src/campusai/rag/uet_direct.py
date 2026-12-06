@@ -2422,16 +2422,27 @@ def build_provider_fallback(
     packed_rows: list[dict],
     english: bool,
     prediction_framed: bool,
+    topic: str | None = None,
 ) -> tuple[str, list[dict]] | None:
     """Build a fallback from verified retrieved records when the AI provider fails."""
+    candidates = list(packed_rows or [])
+    if topic:
+        same_topic = [row for row in candidates if (row.get("metadata") or {}).get("topic") == topic]
+        if same_topic:
+            candidates = same_topic
     selected = []
     lines = []
-    for row in packed_rows:
+    for row in candidates:
         snippets = _provider_fallback_snippets(str(row.get("content") or ""))
         if not snippets:
             continue
         selected.append(row)
-        lines.extend(f"- {snippet} [E{len(selected)}]" for snippet in snippets)
+        yr = (row.get("metadata") or {}).get("admission_year")
+        yr_prefix = (f"Year {yr}: " if english else f"Năm {yr}: ") if yr else ""
+        for idx_s, snippet in enumerate(snippets):
+            if idx_s == 0 and yr_prefix and str(yr) not in snippet:
+                snippet = yr_prefix + snippet
+            lines.append(f"- {snippet} [E{len(selected)}]")
         if len(selected) == 3:
             break
     if not lines:
