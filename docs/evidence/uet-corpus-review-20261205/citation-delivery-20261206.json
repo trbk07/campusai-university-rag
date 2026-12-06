@@ -1,0 +1,275 @@
+{
+  "checked_on": "2026-12-06",
+  "kind": "offline_citation_component_replay",
+  "hypothesis": "The official UET hosts for the eight newer HTML records already support clickable links and recoverable follow-up evidence.",
+  "rubric": "Observe actual sourceCard href selection, compact browser citation metadata, server sanitizer and full original row reconstruction through the deployed-style component chain. Require the physical page anchor for PDF rows.",
+  "tracked_reference": "587edd0518e7b3cd7e6791abdc4a813dbb7c936d",
+  "candidate_manifest": {
+    "deployment_profile": "uet-lite-bm25",
+    "corpus_id": "uet-reviewed-tuition-collection-local-20261206",
+    "base_corpus_id": "uet-reviewed-tuition-cohort-local-20261206",
+    "item_count": 274,
+    "previous_item_count": 270,
+    "added_item_count": 4,
+    "bm25_sha256": "8d8df874fa33f584530f0bc9e4d6cf50f4aaaffc4eb65cc6cc0d769b5f5410c8",
+    "sources_sha256": "2ef341d70d3f87f1da5c0fc41976fdb2a60ab473048168d12390fbaacaeee5f7"
+  },
+  "results": {
+    "tracked": {
+      "js_sha256": "a33c26220c3b9176228625fb4b4c833b4dcaffc250687d198c58e20507f410f0",
+      "answer_py_sha256": "2094993b6c50e6e651ff1d525b865b9dc859976216b2554e4536c7b1cdb925d2",
+      "frozen_control": {
+        "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1",
+        "canonical_host": "tuyensinh.uet.vnu.edu.vn",
+        "attachment_host": null,
+        "topic": "tuition",
+        "page": 10,
+        "href": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf#page=10",
+        "physical_page_anchor": true,
+        "retained_citations": 1,
+        "original_excerpt_recovered_from_index": true,
+        "recovered_includes_other_text": true,
+        "browser_citation_sent": true
+      },
+      "counts": {
+        "all_additions": {
+          "rows": 32,
+          "frontend_clickable": 8,
+          "followup_retained": 8,
+          "original_excerpt_recovered": 8,
+          "physical_pages_total": 24,
+          "physical_page_anchors_preserved": 0
+        },
+        "prior_24": {
+          "rows": 24,
+          "frontend_clickable": 0,
+          "followup_retained": 0,
+          "original_excerpt_recovered": 0,
+          "physical_pages_total": 24,
+          "physical_page_anchors_preserved": 0
+        },
+        "hsa_3": {
+          "rows": 3,
+          "frontend_clickable": 3,
+          "followup_retained": 3,
+          "original_excerpt_recovered": 3,
+          "physical_pages_total": 0,
+          "physical_page_anchors_preserved": 0
+        },
+        "tuition_5": {
+          "rows": 5,
+          "frontend_clickable": 5,
+          "followup_retained": 5,
+          "original_excerpt_recovered": 5,
+          "physical_pages_total": 0,
+          "physical_page_anchors_preserved": 0
+        }
+      },
+      "host_results": [
+        {
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "records": 6,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "records": 9,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "2679558515.e.cdneverest.net",
+          "attachment_host": null,
+          "records": 3,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "xaydungchinhsach.chinhphu.vn",
+          "attachment_host": "xdcs.cdnchinhphu.vn",
+          "records": 2,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "xdcs.cdnchinhphu.vn",
+          "attachment_host": null,
+          "records": 2,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "naem.edu.vn",
+          "attachment_host": null,
+          "records": 1,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "cdn.thuvienphapluat.vn",
+          "attachment_host": null,
+          "records": 1,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "tuyensinh.uet.vnu.edu.vn",
+          "attachment_host": null,
+          "records": 3,
+          "link_passed": 3,
+          "followup_retained": 3
+        },
+        {
+          "canonical_host": "uet.vnu.edu.vn",
+          "attachment_host": null,
+          "records": 5,
+          "link_passed": 5,
+          "followup_retained": 5
+        }
+      ],
+      "followup_reconstructed_alongside_other_index_text": 7
+    },
+    "working_tree": {
+      "js_sha256": "1120738b55c3ec060b1a74a5d19cf45e962a326387f36f1b25af332a114ed741",
+      "answer_py_sha256": "8dcef423a0a9fbc74a2825704c78245134462802ef5968f54ac7b81006344237",
+      "frozen_control": {
+        "chunk_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:1",
+        "canonical_host": "tuyensinh.uet.vnu.edu.vn",
+        "attachment_host": null,
+        "topic": "tuition",
+        "page": 10,
+        "href": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-dieu-chinh.pdf#page=10",
+        "physical_page_anchor": true,
+        "retained_citations": 1,
+        "original_excerpt_recovered_from_index": true,
+        "recovered_includes_other_text": true,
+        "browser_citation_sent": true
+      },
+      "counts": {
+        "all_additions": {
+          "rows": 32,
+          "frontend_clickable": 14,
+          "followup_retained": 8,
+          "original_excerpt_recovered": 8,
+          "physical_pages_total": 24,
+          "physical_page_anchors_preserved": 6
+        },
+        "prior_24": {
+          "rows": 24,
+          "frontend_clickable": 6,
+          "followup_retained": 0,
+          "original_excerpt_recovered": 0,
+          "physical_pages_total": 24,
+          "physical_page_anchors_preserved": 6
+        },
+        "hsa_3": {
+          "rows": 3,
+          "frontend_clickable": 3,
+          "followup_retained": 3,
+          "original_excerpt_recovered": 3,
+          "physical_pages_total": 0,
+          "physical_page_anchors_preserved": 0
+        },
+        "tuition_5": {
+          "rows": 5,
+          "frontend_clickable": 5,
+          "followup_retained": 5,
+          "original_excerpt_recovered": 5,
+          "physical_pages_total": 0,
+          "physical_page_anchors_preserved": 0
+        }
+      },
+      "host_results": [
+        {
+          "canonical_host": "2489013871.e.cdneverest.net",
+          "attachment_host": null,
+          "records": 6,
+          "link_passed": 6,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "congbao.chinhphu.vn",
+          "attachment_host": null,
+          "records": 9,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "2679558515.e.cdneverest.net",
+          "attachment_host": null,
+          "records": 3,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "xaydungchinhsach.chinhphu.vn",
+          "attachment_host": "xdcs.cdnchinhphu.vn",
+          "records": 2,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "xdcs.cdnchinhphu.vn",
+          "attachment_host": null,
+          "records": 2,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "naem.edu.vn",
+          "attachment_host": null,
+          "records": 1,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "cdn.thuvienphapluat.vn",
+          "attachment_host": null,
+          "records": 1,
+          "link_passed": 0,
+          "followup_retained": 0
+        },
+        {
+          "canonical_host": "tuyensinh.uet.vnu.edu.vn",
+          "attachment_host": null,
+          "records": 3,
+          "link_passed": 3,
+          "followup_retained": 3
+        },
+        {
+          "canonical_host": "uet.vnu.edu.vn",
+          "attachment_host": null,
+          "records": 5,
+          "link_passed": 5,
+          "followup_retained": 5
+        }
+      ],
+      "followup_reconstructed_alongside_other_index_text": 7
+    }
+  },
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "browser_run": false,
+  "heldout_accessed": false,
+  "limitations": "Synthetic citation rows through real link and metadata functions with a DOM stub. This measures delivery and witness recovery given a selected citation. It does not measure whether a generated answer selected the right citation or whether the external URL is reachable.",
+  "provenance": {
+    "matched_reviewed_records": 32,
+    "total_reviewed_records": 32,
+    "distinct_bound_originals": 14
+  },
+  "decision": "Retain the 274-row snapshot locally. The current allowed UET HTML domains support the newer records. The original PDF URLs and page bindings must remain intact. Verified physical PDF citation display and follow-up support remain prerequisites for promotion.",
+  "local_evidence": {
+    "review.json": {
+      "path": "data/uet/review/citation-delivery-20261206/review.json",
+      "sha256": "79fada0134523c9797d431bb58ee379a38fd023bfd027f61a7219b3c10323d48"
+    },
+    "reproduce.py": {
+      "path": "data/uet/review/citation-delivery-20261206/reproduce.py",
+      "sha256": "cc322793e7c2f1b22f6cd49169fc0404585bcfc65c6ef9b018d82d5c17c03e1b"
+    }
+  },
+  "reproduced_byte_for_byte": true
+}
