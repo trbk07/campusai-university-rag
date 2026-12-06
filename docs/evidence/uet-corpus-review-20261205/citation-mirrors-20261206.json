@@ -1,0 +1,171 @@
+{
+  "kind": "source_link_review_and_offline_counterfactual",
+  "checked_on": "2026-12-06",
+  "hypothesis": "An official article URL plus the identical linked PDF can retain both clickable page links and complete PDF evidence on follow-up using the existing runtime.",
+  "rubric": "Preserve the literal PDF URL and physical page for link delivery, then recover the full same-source row and digest during a compact follow-up.",
+  "cases": {
+    "housing": {
+      "article_url": "https://uet.vnu.edu.vn/thu-tuc-nhap-hoc-vao-truong-dai-hoc-cong-nghe-dhqghn-danh-cho-tan-sinh-vien-khoa-qh-2026/",
+      "article_path": "data/uet/review/citation-mirrors-20261206/housing.html",
+      "article_sha256": "10dcaae32869cb91cf5c6ebe4e9ac577bdd52c42bed4efcc0af6663c744c7cbf",
+      "verified_linked_attachment": "https://2489013871.e.cdneverest.net/uet.edu.vn/2026/08/2-Huong-dan-so-2-Thu-tuc-dang-ky-Tieu-chi-vao-Ky-tuc-xa.docx.pdf",
+      "retained_attachment_sha256": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7",
+      "outcomes": [
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:1",
+          "page": 1,
+          "href": "https://2489013871.e.cdneverest.net/uet.edu.vn/2026/08/2-Huong-dan-so-2-Thu-tuc-dang-ky-Tieu-chi-vao-Ky-tuc-xa.docx.pdf#page=1",
+          "links_to_original_pdf_page": true,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": false
+        },
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:2",
+          "page": 2,
+          "href": "https://2489013871.e.cdneverest.net/uet.edu.vn/2026/08/2-Huong-dan-so-2-Thu-tuc-dang-ky-Tieu-chi-vao-Ky-tuc-xa.docx.pdf#page=2",
+          "links_to_original_pdf_page": true,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": false
+        },
+        {
+          "chunk_id": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7:2026:page:3",
+          "page": 3,
+          "href": "https://2489013871.e.cdneverest.net/uet.edu.vn/2026/08/2-Huong-dan-so-2-Thu-tuc-dang-ky-Tieu-chi-vao-Ky-tuc-xa.docx.pdf#page=3",
+          "links_to_original_pdf_page": true,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": false
+        }
+      ]
+    },
+    "scholarship": {
+      "article_url": "https://uet.vnu.edu.vn/quy-dinh-ve-viec-xet-cap-hoc-bong-khuyen-khich-hoc-tap-tai-truong-dai-hoc-cong-nghe/",
+      "article_path": "data/uet/review/citation-mirrors-20261206/scholarship.html",
+      "article_sha256": "7c8da84d6024c8c15cea003e263e8bfa666f687d0545f64453bfeef771c85cc0",
+      "verified_linked_attachment": "https://2489013871.e.cdneverest.net/uet.edu.vn/2026/08/Quy-dinh-Hoc-bong-KKHT-UET-2026.pdf",
+      "retained_attachment_sha256": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8",
+      "outcomes": [
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:1",
+          "page": 1,
+          "href": "https://2489013871.e.cdneverest.net/uet.edu.vn/2026/08/Quy-dinh-Hoc-bong-KKHT-UET-2026.pdf#page=1",
+          "links_to_original_pdf_page": true,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": false
+        },
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:2",
+          "page": 2,
+          "href": "https://2489013871.e.cdneverest.net/uet.edu.vn/2026/08/Quy-dinh-Hoc-bong-KKHT-UET-2026.pdf#page=2",
+          "links_to_original_pdf_page": true,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": false
+        },
+        {
+          "chunk_id": "df2cbc51876f7ab3b61a6601a82ec55e9711e17a87cc1c173a854c78b34c2dc8:2026:page:3",
+          "page": 3,
+          "href": "https://2489013871.e.cdneverest.net/uet.edu.vn/2026/08/Quy-dinh-Hoc-bong-KKHT-UET-2026.pdf#page=3",
+          "links_to_original_pdf_page": true,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": false
+        }
+      ]
+    },
+    "tuition": {
+      "article_url": "https://uet.vnu.edu.vn/quy-dinh-dinh-muc-hoc-phi-cac-ctdt-nam-hoc-2026-2027/",
+      "article_path": "data/uet/review/citation-mirrors-20261206/tuition.html",
+      "article_sha256": "ee22f262c2a318219617b44f67d4cc6c28394522e1444084c1c92c3af97b0611",
+      "verified_linked_attachment": "https://2679558515.e.cdneverest.net/uet.edu.vn/2026/09/dinh-muc-hoc-phi-nam-hoc-2026-2027_tb-nguoi-hoc.pdf",
+      "retained_attachment_sha256": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88",
+      "outcomes": [
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:1:1",
+          "page": 1,
+          "href": "https://uet.vnu.edu.vn/quy-dinh-dinh-muc-hoc-phi-cac-ctdt-nam-hoc-2026-2027/#page=1",
+          "links_to_original_pdf_page": false,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": true
+        },
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:1:2",
+          "page": 1,
+          "href": "https://uet.vnu.edu.vn/quy-dinh-dinh-muc-hoc-phi-cac-ctdt-nam-hoc-2026-2027/#page=1",
+          "links_to_original_pdf_page": false,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": true
+        },
+        {
+          "chunk_id": "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:2:3",
+          "page": 2,
+          "href": "https://uet.vnu.edu.vn/quy-dinh-dinh-muc-hoc-phi-cac-ctdt-nam-hoc-2026-2027/#page=2",
+          "links_to_original_pdf_page": false,
+          "has_article_url_on_followup": true,
+          "has_original_pdf_url_on_followup": false,
+          "full_original_indexed_excerpt_recovered": false,
+          "resolved_metadata_has_original_pdf_digest": false,
+          "landing_page_got_pdf_page_fragment": true
+        }
+      ]
+    }
+  },
+  "original_pdf_page_links": 6,
+  "landings_with_misapplied_page_fragments": 3,
+  "article_urls_retained": 9,
+  "pdf_urls_retained": 0,
+  "full_original_excerpts_recovered": 0,
+  "total": 9,
+  "housing_window": {
+    "start": "2026-08-12",
+    "end": "2026-08-17",
+    "scope": "UET incoming QH-2026 students",
+    "physical_page": 1,
+    "pdf_sha256": "58cc0f3d40ff720250b6a346d4b8bdb2b8808cb4a17eb3a39daae143888679f7",
+    "retained_pdf_path": "data/uet/review/housing-qh2026-20261205/uet-guide.pdf",
+    "visual_check_path": "data/uet/review/citation-mirrors-20261206/housing-guide-page-1.png",
+    "visual_check_sha256": "67825e56327437d01203e5ab1b3698752833df5e07dba9c3730feb68459a7600",
+    "corroboration": "The official article and the PDF it links agree on both dates."
+  },
+  "decision": "Reject substituting landing pages for PDF locations in the existing runtime. Preserve exact PDF URLs and page anchors. No index or runtime changes.",
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "browser_sessions": 0,
+  "local_evidence": {
+    "review.json": {
+      "path": "data/uet/review/citation-mirrors-20261206/review.json",
+      "sha256": "81ea452ae8273f61e57ebad1692681bc962cc37e03b6d47110440a7fdaf00511"
+    },
+    "reproduce.py": {
+      "path": "data/uet/review/citation-mirrors-20261206/reproduce.py",
+      "sha256": "d7d80b4bec78c8225d7607853a5e7ecb9118d2d1b8376c6ae5abb8f99b94660d"
+    }
+  },
+  "reused_local_component_replay": {
+    "path": "data/uet/review/citation-delivery-20261206/reproduce.py",
+    "sha256": "cc322793e7c2f1b22f6cd49169fc0404585bcfc65c6ef9b018d82d5c17c03e1b"
+  },
+  "reproduced_byte_for_byte": true,
+  "limitations": "The nine samples cover the three official UET publication pages tested here. The replay uses synthetic selected rows and a DOM stub. It makes no claim about other publisher mirrors, external PDF reachability in a browser, or independent answer accuracy."
+}
