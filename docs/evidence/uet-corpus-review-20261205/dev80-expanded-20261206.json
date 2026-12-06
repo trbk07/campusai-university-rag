@@ -1,0 +1,494 @@
+{
+  "kind": "offline_paired_development_corpus_comparison",
+  "checked_on": "2026-12-06",
+  "hypothesis": "The 21 new source-bound additions retain established complete source evidence under both offline retrieval protocols.",
+  "inputs_sha256": {
+    "benchmarks/uet/development.questions.jsonl": "f64d97318544f920c6cabf2a8de3f88c7e555e8ff87e28b4f4c9d6a7211d448e",
+    "benchmarks/uet/development.gold.jsonl": "97fd7d081bec9cb37118cb607124a74129ac9b355d0af13aee2de21d1d77719c",
+    "benchmarks/uet/results/union-adjudication-20261129/merged-qrels.json": "4e8ca94c923a90a7075d60fe64b956f3b23c24a09b4e38e03ad616bcf4bc0e07",
+    "benchmarks/uet/bank_commitment.json": "3ecc68966433cde45275c9e0f4e980a43a77e005250f17208cded3f60f6aead5"
+  },
+  "runtime_sha256": {
+    "src/campusai/rag/uet_evidence.py": "c37d76a25fa65d7a9c97a61e1475dbefc8afb0adfb1850888e3158edc70dcb72",
+    "src/campusai/retrieval/uet.py": "453369a97a1d9caa39d5879af3eeb9d4787f46d173649eb47fede48f8257240e",
+    "src/campusai/retrieval/bm25_index.py": "8a83037e78fb3d92efced1b7b74b78ce2a05662cf52ce07cc5e8fa0e25e95cb0"
+  },
+  "rubric": "Use the same 80 frozen development questions and the same judgement units. Score the 70 answerable turns at K=5. Lower bounds count judged support only. The upper bound allows an unjudged hit to supply the missing units.",
+  "protocols": {
+    "lexical": {
+      "snapshots": {
+        "frozen_242": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 68,
+          "recall5_possible_max": 68,
+          "answerable_with_unjudged_top5": 1,
+          "uncertain_case_ids": [],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 68,
+            "total": 70
+          }
+        },
+        "reviewed_269": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 68,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 23,
+          "uncertain_case_ids": [
+            "uet-t-scholarship-cn8"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 68,
+            "total": 70
+          }
+        },
+        "reviewed_270": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 68,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 23,
+          "uncertain_case_ids": [
+            "uet-t-scholarship-cn8"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 68,
+            "total": 70
+          }
+        },
+        "reviewed_274": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 67,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 23,
+          "uncertain_case_ids": [
+            "uet-t-cn15",
+            "uet-t-scholarship-cn8"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 67,
+            "total": 70
+          }
+        },
+        "reviewed_277": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 67,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 23,
+          "uncertain_case_ids": [
+            "uet-t-cn15",
+            "uet-t-scholarship-cn8"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 67,
+            "total": 70
+          }
+        },
+        "reviewed_279": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 67,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 23,
+          "uncertain_case_ids": [
+            "uet-t-cn15",
+            "uet-t-scholarship-cn8"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 67,
+            "total": 70
+          }
+        },
+        "reviewed_282": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 67,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 30,
+          "uncertain_case_ids": [
+            "uet-t-cn15",
+            "uet-t-scholarship-cn8"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 67,
+            "total": 70
+          }
+        },
+        "reviewed_286": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 67,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 30,
+          "uncertain_case_ids": [
+            "uet-t-cn15",
+            "uet-t-scholarship-cn8"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 67,
+            "total": 70
+          }
+        },
+        "reviewed_290": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 67,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 30,
+          "uncertain_case_ids": [
+            "uet-t-cn15",
+            "uet-t-scholarship-cn8"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 67,
+            "total": 70
+          }
+        }
+      },
+      "from_269": {
+        "reviewed_270": {
+          "rankings_changed": 9,
+          "confirmed_lost": [],
+          "confirmed_gained": [],
+          "confirmed_to_uncertain": [],
+          "uncertain_to_confirmed": []
+        },
+        "reviewed_274": {
+          "rankings_changed": 19,
+          "confirmed_lost": [],
+          "confirmed_gained": [],
+          "confirmed_to_uncertain": [
+            "uet-t-cn15"
+          ],
+          "uncertain_to_confirmed": []
+        },
+        "reviewed_277": {
+          "rankings_changed": 22,
+          "confirmed_lost": [],
+          "confirmed_gained": [],
+          "confirmed_to_uncertain": [
+            "uet-t-cn15"
+          ],
+          "uncertain_to_confirmed": []
+        },
+        "reviewed_279": {
+          "rankings_changed": 28,
+          "confirmed_lost": [],
+          "confirmed_gained": [],
+          "confirmed_to_uncertain": [
+            "uet-t-cn15"
+          ],
+          "uncertain_to_confirmed": []
+        },
+        "reviewed_282": {
+          "rankings_changed": 37,
+          "confirmed_lost": [],
+          "confirmed_gained": [],
+          "confirmed_to_uncertain": [
+            "uet-t-cn15"
+          ],
+          "uncertain_to_confirmed": []
+        },
+        "reviewed_286": {
+          "rankings_changed": 38,
+          "confirmed_lost": [],
+          "confirmed_gained": [],
+          "confirmed_to_uncertain": [
+            "uet-t-cn15"
+          ],
+          "uncertain_to_confirmed": []
+        },
+        "reviewed_290": {
+          "rankings_changed": 39,
+          "confirmed_lost": [],
+          "confirmed_gained": [],
+          "confirmed_to_uncertain": [
+            "uet-t-cn15"
+          ],
+          "uncertain_to_confirmed": []
+        }
+      },
+      "frozen_to_290": {
+        "rankings_changed": 40,
+        "confirmed_lost": [],
+        "confirmed_gained": [],
+        "confirmed_to_uncertain": [
+          "uet-t-cn15"
+        ],
+        "uncertain_to_confirmed": []
+      },
+      "adjudicated_269_to_290": {
+        "lost": [
+          "uet-t-cn15"
+        ],
+        "gained": []
+      }
+    },
+    "assembled": {
+      "snapshots": {
+        "frozen_242": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 68,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 14,
+          "uncertain_case_ids": [
+            "uet-m-d-x06"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 68,
+            "total": 70
+          }
+        },
+        "reviewed_269": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 68,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 30,
+          "uncertain_case_ids": [
+            "uet-m-d-x06"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 68,
+            "total": 70
+          }
+        },
+        "reviewed_290": {
+          "answerable": 70,
+          "absence_controls": 10,
+          "recall5_confirmed": 67,
+          "recall5_possible_max": 69,
+          "answerable_with_unjudged_top5": 34,
+          "uncertain_case_ids": [
+            "uet-m-d-x06",
+            "uet-t-cn15"
+          ],
+          "adjudicated_strict_recall_at_5": {
+            "passed": 67,
+            "total": 70
+          }
+        }
+      },
+      "from_269": {
+        "reviewed_290": {
+          "rankings_changed": 39,
+          "confirmed_lost": [],
+          "confirmed_gained": [],
+          "confirmed_to_uncertain": [
+            "uet-t-cn15"
+          ],
+          "uncertain_to_confirmed": []
+        }
+      },
+      "frozen_to_290": {
+        "rankings_changed": 40,
+        "confirmed_lost": [],
+        "confirmed_gained": [],
+        "confirmed_to_uncertain": [
+          "uet-t-cn15"
+        ],
+        "uncertain_to_confirmed": []
+      },
+      "adjudicated_269_to_290": {
+        "lost": [
+          "uet-t-cn15"
+        ],
+        "gained": []
+      }
+    }
+  },
+  "manifests": {
+    "frozen_242": {
+      "item_count": 242,
+      "corpus_id": "uet-release-reviewed-source-candidate-20261129",
+      "sha256": "dc01f199b5fde61173fdfbfd27125e6818a78c8bddd151f9b461b0a3667f74d4",
+      "sources_sha256": "5cb51d0528243d8623d18fec450352617c3b70dfc150a8eb416eea392ae55a48"
+    },
+    "reviewed_269": {
+      "item_count": 269,
+      "corpus_id": "uet-reviewed-hsa-a00-local-20261206",
+      "sha256": "323cbd6f3e18a5c67b452458cecfd699a58c3e7377bdae99b7271daa8011ae1a",
+      "sources_sha256": "0e3498621c503c66644a42b9a97921823c970862ab6da2fffe64924ef7559892"
+    },
+    "reviewed_270": {
+      "item_count": 270,
+      "corpus_id": "uet-reviewed-tuition-cohort-local-20261206",
+      "sha256": "81acfdf4d7a791c57e70c1730097ef51e6bf4a39b9c89760d86f11e946f20cee",
+      "sources_sha256": "20e9cd6110e6d0a58824e4fa461a135301ff8526dd2961f516bcf170dcf49e0f"
+    },
+    "reviewed_274": {
+      "item_count": 274,
+      "corpus_id": "uet-reviewed-tuition-collection-local-20261206",
+      "sha256": "8d8df874fa33f584530f0bc9e4d6cf50f4aaaffc4eb65cc6cc0d769b5f5410c8",
+      "sources_sha256": "2ef341d70d3f87f1da5c0fc41976fdb2a60ab473048168d12390fbaacaeee5f7"
+    },
+    "reviewed_277": {
+      "item_count": 277,
+      "corpus_id": "uet-reviewed-merit-scholarship-rates-local-20261206",
+      "sha256": "ce0545b89ca720fe61cf98340cff9de5f32c048367ec52a379001c05f65ce6ff",
+      "sources_sha256": "7f1a79bbc870066e1384eed5a23279273a0fb04a05b901d949676ccf4b84a5eb"
+    },
+    "reviewed_279": {
+      "item_count": 279,
+      "corpus_id": "uet-reviewed-decree179-implementation-local-20261206",
+      "sha256": "368231570bdab14519ff5c88110a132a70c84500ac88b4052a44343cda7b8dda",
+      "sources_sha256": "cfaa1266c8a0eb92415db26155dbb94fada16e7bb519536879b6abea667cb993"
+    },
+    "reviewed_282": {
+      "item_count": 282,
+      "corpus_id": "uet-reviewed-cn13-pilot-classification-local-20261206",
+      "sha256": "7ca52d23d24626fab0763754fa91ad22c4bb9aa02b7e6b21cabe611241ef5907",
+      "sources_sha256": "5605ab1a703d0c544f29d3eb3e1e9588219ffcfad27858e91fb971c71845d326"
+    },
+    "reviewed_286": {
+      "item_count": 286,
+      "corpus_id": "uet-reviewed-decree179-ministry-guidance-local-20261206",
+      "sha256": "9bdaae34c0776cb4bf8be13a90806ec8ac4bedb32d7c9f6ce19cde736d1798f2",
+      "sources_sha256": "06e392b895eb8d4243754dd3cb30bc801bf6339c6674b8ab7a223c7b69edbd50"
+    },
+    "reviewed_290": {
+      "item_count": 290,
+      "corpus_id": "uet-reviewed-cn17-code-transition-local-20261206",
+      "sha256": "d18f2df270f6fb0394d4b8db8170684832caaca793b7c946f0dd2be0b48dff09",
+      "sources_sha256": "cfefaa4082c5bf69e0caf4562080cc200e5ee0cd5a4e37777bd154b5ec72aec6"
+    }
+  },
+  "historic_baselines_reproduced_exactly": true,
+  "provider_requests": 0,
+  "public_chat_requests": 0,
+  "heldout_accessed": false,
+  "supplemental_judgments": {
+    "uet-t-scholarship-cn8": {
+      "reason": "Missing the conditional nature of CN8 scholarship consideration. The unjudged records describe other programmes and quotas.",
+      "units_supported": [],
+      "reviewed_chunk_ids": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:10",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:6:4. Số lượng tuyển sinh:13"
+      ]
+    },
+    "uet-t-cn15": {
+      "reason": "Missing annual CN15 charge. The unjudged records cover the rate group, payment instalments or deferral, monthly/per-credit rates, or relief. They provide no annual programme-specific figure.",
+      "units_supported": [],
+      "reviewed_chunk_ids": [
+        "25001a5056181081447269b1f6aee3b226fd5f4d31acf4dc9ebb8ff0500fb2a1:2026:tuition:semester-1:deferral",
+        "25001a5056181081447269b1f6aee3b226fd5f4d31acf4dc9ebb8ff0500fb2a1:2026:tuition:semester-1:instalments",
+        "b646eccb515fe0b98ef3544d6dd90778e7a639939e9fec651905891b69248d1a:2026:tuition:qh2026-programme-tiers",
+        "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:1:1",
+        "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:1:2",
+        "eb870e0740aa853f38a5f387417be7260080adf2b58b3e16ddec7c4efb6bbe88:2026:page:2:3"
+      ]
+    },
+    "uet-m-d-x06": {
+      "reason": "Missing the exact subject combination and its applicability to all programmes. The unjudged records are individual programme quotas.",
+      "units_supported": [],
+      "reviewed_chunk_ids": [
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:1",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:2",
+        "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:programmes:5:4. Số lượng tuyển sinh:5"
+      ]
+    }
+  },
+  "cn15_breakdown": {
+    "query": "Xin mức học phí theo năm học 2026-2027 cho ngành CN15.",
+    "frozen_witness_id": "270351834dee2949312dd7faaf33e4e7de6d84cd756b5282e3948ac4c28757f9:tuition:10:12",
+    "required_fact": "Học phí CN15 năm học 2026-2027: 44.000.000 đồng/năm, không phải mức tháng/học kỳ.",
+    "results": {
+      "frozen_242": {
+        "witness_ranks": {
+          "lexical": 1,
+          "assembled": 1
+        },
+        "local_answer": {
+          "status": "answered",
+          "direct_lookup": true,
+          "answer": "Học phí năm học 2026-2027 của ngành Mạng máy tính và truyền thông dữ liệu (CN15) là 44.000.000 đồng [1]."
+        }
+      },
+      "reviewed_269": {
+        "witness_ranks": {
+          "lexical": 4,
+          "assembled": 4
+        },
+        "local_answer": {
+          "status": "answered",
+          "direct_lookup": true,
+          "answer": "Học phí năm học 2026-2027 của ngành Mạng máy tính và truyền thông dữ liệu (CN15) là 44.000.000 đồng [1]."
+        }
+      },
+      "reviewed_270": {
+        "witness_ranks": {
+          "lexical": 5
+        },
+        "local_answer": {
+          "status": "answered",
+          "direct_lookup": true,
+          "answer": "Học phí năm học 2026-2027 của ngành Mạng máy tính và truyền thông dữ liệu (CN15) là 44.000.000 đồng [1]."
+        }
+      },
+      "reviewed_274": {
+        "witness_ranks": {
+          "lexical": 7
+        },
+        "local_answer": {
+          "status": "answered",
+          "direct_lookup": true,
+          "answer": "Học phí năm học 2026-2027 của ngành Mạng máy tính và truyền thông dữ liệu (CN15) là 44.000.000 đồng [1]."
+        }
+      },
+      "reviewed_290": {
+        "witness_ranks": {
+          "lexical": 7,
+          "assembled": 7
+        },
+        "local_answer": {
+          "status": "answered",
+          "direct_lookup": true,
+          "answer": "Học phí năm học 2026-2027 của ngành Mạng máy tính và truyền thông dữ liệu (CN15) là 44.000.000 đồng [1]."
+        }
+      }
+    },
+    "scope": "Deterministic local answer with a stop before provider access.",
+    "provider_calls": 0
+  },
+  "source_provenance": {
+    "index_sha256": "d18f2df270f6fb0394d4b8db8170684832caaca793b7c946f0dd2be0b48dff09",
+    "new_records_verified": 48,
+    "distinct_bound_originals": 22,
+    "duplicates_by_normalized_exact_text": [],
+    "new_by_topic": {
+      "dormitory": 3,
+      "methods": 3,
+      "programmes": 2,
+      "scholarships": 29,
+      "tuition": 11
+    }
+  },
+  "local_evidence": {
+    "reproduce.py": {
+      "path": "data/uet/review/dev80-expanded-20261206/reproduce.py",
+      "sha256": "1a1227e9262cbe7ef489f1453217ed95ec9b08b9e7b8f36e9b65f3ce5abad075"
+    },
+    "ranks.json": {
+      "path": "data/uet/review/dev80-expanded-20261206/ranks.json",
+      "sha256": "7d81cdc74f160e7e5efc0b9a19ff1c374d2fed9258aa7d53fe352f78e8c1fc3d"
+    },
+    "review.json": {
+      "path": "data/uet/review/dev80-expanded-20261206/review.json",
+      "sha256": "55c3a7ca374a19e1c8e72ee6010e4fffc6bafd8ebfa8d7b6030f668cc2228114"
+    },
+    "provenance.json": {
+      "path": "data/uet/review/dev80-expanded-20261206/provenance.json",
+      "sha256": "87860c0ea07e479b883bc7849976df6d96f8156d0eb5ce358ec7ab01f526a7e9"
+    },
+    "cn15-breakdown.json": {
+      "path": "data/uet/review/dev80-expanded-20261206/cn15-breakdown.json",
+      "sha256": "61ecbdbcb251a622859f966bfa0b8fc62eb756dcf3eb20ae1a2254c79e177c49"
+    }
+  },
+  "decision": "The 290-row snapshot lost one established top-five witness in both development protocols. Keep it local. Preserve annual, monthly, per-credit, and payment procedure scope during evidence ranking.",
+  "limitations": "Established development set and working-tree retrieval only. Supplemental review covered outcome-relevant unjudged hits and did not edit existing judgments or frozen gold. No independent quality or deployment measurement."
+}
