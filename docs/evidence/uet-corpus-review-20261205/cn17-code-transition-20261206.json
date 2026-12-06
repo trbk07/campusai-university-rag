@@ -1,0 +1,279 @@
+{
+  "kind": "verified_admissions_code_history_and_circular_review",
+  "checked_on": "2026-12-06",
+  "sources": {
+    "circular": {
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/80-2026-bgddt.signed.pdf",
+      "path": "data/uet/review/cn17-code-transition-20261206/circular-80.pdf",
+      "sha256": "62404e331b95d77df846f6ee9b298c6b77289ac19aeaa2a3cf1e11fb8af00c65",
+      "pages": 24
+    },
+    "2025": {
+      "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2025-QHI.pdf",
+      "path": "data/uet/review/cn17-code-transition-20261206/uet-2025-admissions.pdf",
+      "sha256": "32af040e742fc443f2836ee6e320007271abb3d796eafd8790ceb2e0f8cd26b6",
+      "pages": 13
+    },
+    "2026_update": {
+      "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
+      "path": "data/uet/review/cn17-code-transition-20261206/uet-2026-update.pdf",
+      "sha256": "f60cf76391aa687b61eb89f6c535a681f422e43007a7ad7e5c4f6d79daf4634b",
+      "pages": 11
+    },
+    "2026_results": {
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+      "path": "data/uet/review/cn17-code-transition-20261206/uet-2026-results.html",
+      "sha256": "ba094823ab00029e5fd24ff8df52a9e37273f3d889d82f15acf5f3a50af47f6b"
+    }
+  },
+  "classification": {
+    "2025": {
+      "admissions_code": "CN17",
+      "published_major_code": "7520217",
+      "physical_page": 5
+    },
+    "2026": {
+      "admissions_code": "CN17",
+      "published_major_code": "7520107",
+      "physical_page": 6,
+      "programme_group_label_in_UET_table": "Kỹ thuật điện, điện tử và viễn thông"
+    },
+    "2026_historical_table": {
+      "physical_page": 11,
+      "row_code": "7520217",
+      "year_columns": [
+        2024,
+        2025
+      ]
+    },
+    "remaining": "The rule protects previously determined rights. The records do not settle UET’s disputed 2026 group label or verify any award."
+  },
+  "hypothesis": "The new cohort code and scholarship guidance will appear alongside any required existing witness in the top five.",
+  "rubric": "Each question requires every listed evidence record in the first five and matched to its exact requested admissions year.",
+  "manifest": {
+    "deployment_profile": "uet-lite-bm25",
+    "corpus_id": "uet-reviewed-cn17-code-transition-local-20261206",
+    "base_corpus_id": "uet-reviewed-decree179-ministry-guidance-local-20261206",
+    "item_count": 290,
+    "previous_item_count": 286,
+    "added_item_count": 4,
+    "bm25_sha256": "d18f2df270f6fb0394d4b8db8170684832caaca793b7c946f0dd2be0b48dff09",
+    "sources_sha256": "cfefaa4082c5bf69e0caf4562080cc200e5ee0cd5a4e37777bd154b5ec72aec6"
+  },
+  "records_sha256": "a9dc7208a906e7b58810d7d4afb820064ffbb796b801fb2b4502174ccd512216",
+  "bank_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "results": {
+    "before": {
+      "probes": {
+        "robot_2025": {
+          "query": "Mã ngành đào tạo Kỹ thuật Robot CN17 của UET trong tuyển sinh năm 2025 là gì?",
+          "year": 2025,
+          "requested_years": [
+            2025
+          ],
+          "topic": "programmes",
+          "ranks": {
+            "robot_2025": null
+          },
+          "passed": false
+        },
+        "robot_2026": {
+          "query": "Mã ngành đào tạo Kỹ thuật Robot CN17 của UET trong tuyển sinh năm 2026 là gì?",
+          "year": 2026,
+          "requested_years": [
+            2026
+          ],
+          "topic": "programmes",
+          "ranks": {
+            "robot_2026_existing": 2
+          },
+          "passed": true
+        },
+        "cohort_comparison": {
+          "query": "So sánh mã ngành đào tạo Kỹ thuật Robot CN17 của UET năm 2025 và năm 2026.",
+          "year": 2025,
+          "requested_years": [
+            2025,
+            2026
+          ],
+          "topic": null,
+          "ranks": {
+            "robot_2025": null,
+            "robot_2026_existing": 2
+          },
+          "passed": false
+        },
+        "protected_award": {
+          "query": "Theo Thông tư 80 năm 2026, nếu Bộ cập nhật mã ngành thì sinh viên đã được xác định hưởng học bổng Nghị định 179 có mất quyền hưởng không?",
+          "year": 2026,
+          "requested_years": [
+            2026
+          ],
+          "topic": "scholarships",
+          "ranks": {
+            "protected_award": null
+          },
+          "passed": false
+        },
+        "alternate_admissions": {
+          "query": "Em vào UET bằng HSA năm 2026 nhưng vẫn thi THPT, có được xét trong nhóm 30% học bổng Nghị định 179 không?",
+          "year": 2026,
+          "requested_years": [
+            2026
+          ],
+          "topic": "scholarships",
+          "ranks": {
+            "alternate_admissions": null,
+            "score_inputs": null
+          },
+          "passed": false
+        }
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    },
+    "after": {
+      "probes": {
+        "robot_2025": {
+          "query": "Mã ngành đào tạo Kỹ thuật Robot CN17 của UET trong tuyển sinh năm 2025 là gì?",
+          "year": 2025,
+          "requested_years": [
+            2025
+          ],
+          "topic": "programmes",
+          "ranks": {
+            "robot_2025": 1
+          },
+          "passed": true
+        },
+        "robot_2026": {
+          "query": "Mã ngành đào tạo Kỹ thuật Robot CN17 của UET trong tuyển sinh năm 2026 là gì?",
+          "year": 2026,
+          "requested_years": [
+            2026
+          ],
+          "topic": "programmes",
+          "ranks": {
+            "robot_2026_existing": 2
+          },
+          "passed": true
+        },
+        "cohort_comparison": {
+          "query": "So sánh mã ngành đào tạo Kỹ thuật Robot CN17 của UET năm 2025 và năm 2026.",
+          "year": 2025,
+          "requested_years": [
+            2025,
+            2026
+          ],
+          "topic": null,
+          "ranks": {
+            "robot_2025": 1,
+            "robot_2026_existing": 2
+          },
+          "passed": true
+        },
+        "protected_award": {
+          "query": "Theo Thông tư 80 năm 2026, nếu Bộ cập nhật mã ngành thì sinh viên đã được xác định hưởng học bổng Nghị định 179 có mất quyền hưởng không?",
+          "year": 2026,
+          "requested_years": [
+            2026
+          ],
+          "topic": "scholarships",
+          "ranks": {
+            "protected_award": 1
+          },
+          "passed": true
+        },
+        "alternate_admissions": {
+          "query": "Em vào UET bằng HSA năm 2026 nhưng vẫn thi THPT, có được xét trong nhóm 30% học bổng Nghị định 179 không?",
+          "year": 2026,
+          "requested_years": [
+            2026
+          ],
+          "topic": "scholarships",
+          "ranks": {
+            "alternate_admissions": 2,
+            "score_inputs": 8
+          },
+          "passed": false
+        }
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    }
+  },
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "holdout_accessed": false,
+  "official_circular_listing": {
+    "path": "data/uet/review/cn17-code-transition-20261206/circular-80-listing.html",
+    "sha256": "77162ee3573f854646d1d5444ca9f163f375f34386f0ae952c36d296f0feb744",
+    "url": "https://vanban.chinhphu.vn/?classid=1&docid=219769&orggroupid=4&pageid=27160"
+  },
+  "local_evidence": {
+    "circular-80-1.png": {
+      "path": "data/uet/review/cn17-code-transition-20261206/circular-80-1.png",
+      "sha256": "f468b2c453a933afcfa30f76d5e02af55f18b0a281bb06546ce331fc855cd92f"
+    },
+    "circular-80-2.png": {
+      "path": "data/uet/review/cn17-code-transition-20261206/circular-80-2.png",
+      "sha256": "2cde4ae5f2b38b54c0d02745224c4f1dcc48d20e74f4e7893e9c0b94a015482e"
+    },
+    "circular-80-3.png": {
+      "path": "data/uet/review/cn17-code-transition-20261206/circular-80-3.png",
+      "sha256": "ace9aac52b12af602475559418567e6748bcc7950002c6bc99d63e51264df555"
+    },
+    "circular-80-4.png": {
+      "path": "data/uet/review/cn17-code-transition-20261206/circular-80-4.png",
+      "sha256": "239f11c1eae0ff86eb72034e9ffa77218a26bd285b860829a89ee2c1502e3ffb"
+    },
+    "uet-2025-admissions-5.png": {
+      "path": "data/uet/review/cn17-code-transition-20261206/uet-2025-admissions-5.png",
+      "sha256": "7037a35731441fa772b497a8fc94a0666b6833793fa68e52ff9cd97f358d0431"
+    },
+    "uet-2026-update-6.png": {
+      "path": "data/uet/review/cn17-code-transition-20261206/uet-2026-update-6.png",
+      "sha256": "860d7c3a6eca47ea7520e67af9cfcd899580d954c6814180735cdf3d2dbe1216"
+    },
+    "uet-2026-update-11.png": {
+      "path": "data/uet/review/cn17-code-transition-20261206/uet-2026-update-11.png",
+      "sha256": "b4aa857d3428e32d8f69106fa0b5c00342b0bc848e9b1517fa3afa48f15934ad"
+    },
+    "review.json": {
+      "path": "data/uet/review/cn17-code-transition-20261206/review.json",
+      "sha256": "e501526bdf8f168cec43bf1bba4ae242ac7938cf7f3cb00d7266e1f2e94c4109"
+    },
+    "records.jsonl": {
+      "path": "data/uet/review/cn17-code-transition-20261206/records.jsonl",
+      "sha256": "a9dc7208a906e7b58810d7d4afb820064ffbb796b801fb2b4502174ccd512216"
+    },
+    "reproduce.py": {
+      "path": "data/uet/review/cn17-code-transition-20261206/reproduce.py",
+      "sha256": "f99724e029013597ae413fcfb74fc50d401adb0b1159e0f3e9dba77242cc9caa"
+    }
+  },
+  "reproduced_byte_for_byte": true,
+  "decision": "Retain the cohort-bound evidence and the signed implementation rules locally. For Decree 179, distinguish the code reported at enrolment, the published catalogue group, and an already determined scholarship right. UET has not confirmed how it maps the disputed 2026 Robotics group."
+}
