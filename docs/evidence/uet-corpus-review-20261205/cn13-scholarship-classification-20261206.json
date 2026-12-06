@@ -1,0 +1,192 @@
+{
+  "kind": "source_bound_pilot_code_classification_review",
+  "checked_on": "2026-12-06",
+  "sources": {
+    "uet_curriculum": {
+      "path": "data/uet/review/cn13-scholarship-classification-20261206/curriculum.html",
+      "sha256": "d124a94063e3afacd0c6de7385fb98c9cd239493f494b2aa1c4de7221b5e5d74",
+      "url": "https://uet.vnu.edu.vn/chuong-trinh-dao-tao-nganh-ky-thuat-nang-luong-8/"
+    },
+    "uet_2026_scholarship_programme_list": {
+      "path": "data/uet/review/cn13-scholarship-classification-20261206/scholarship-programmes.html",
+      "sha256": "4395a55ad521fcb187e11b7518a4da09455c049d1c89320f8b94aa51a0ce2861",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/ban-nen-biet/thong-tin-ve-cac-nganh-dao-tao-duoc-ap-dung-chinh-sach-hoc-bong-theo-nghi-dinh-so-179-2026-nd-cp/"
+    },
+    "decision_1826": {
+      "path": "data/uet/review/government-scholarship-catalogue-20261205/ministry-1826.pdf",
+      "sha256": "eff804929e4f727bc9d6de1e499825ca0612aa576fe401f064209c1150f76671",
+      "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/29/1826-qd-bgddt-2e3b5-1782717682747719644250.pdf"
+    },
+    "decision_2780_2026_appendix_page": {
+      "path": "data/uet/review/government-scholarship-2780-20261205/official-page-4.jpg",
+      "sha256": "9dad9e60a43ceec16b7aeef32c713a399de6663b97a5e50f05502cba3c81d524",
+      "url": "https://xaydungchinhsach.chinhphu.vn/quyet-dinh-2780-qd-bgddt-ve-muc-diem-xet-huong-chinh-sach-hoc-bong-voi-cac-nam-tuyen-sinh-2025-va-2026-119260922171403565.htm"
+    }
+  },
+  "classification": {
+    "uet_programme_code": "CN13",
+    "published_major_code": "7520406",
+    "six_digit_code": "520406",
+    "pilot_group_prefix": "5204",
+    "decision_1826_group": "XII Vật lý kỹ thuật",
+    "same_name_decision_1826_code": "520135",
+    "same_name_group_prefix": "5201",
+    "threshold_group_code": "75204",
+    "published_2026_group_threshold": "24,35",
+    "scope": "Source-supported programme-group interpretation. The threshold is for the national top-30-percent route. Individual eligibility and UET processing remain unverified."
+  },
+  "hypothesis": "Source-bound curriculum and catalogue evidence can supply the required programme-group witnesses and the existing score table in the first five retrieval results.",
+  "manifest": {
+    "deployment_profile": "uet-lite-bm25",
+    "corpus_id": "uet-reviewed-cn13-pilot-classification-local-20261206",
+    "base_corpus_id": "uet-reviewed-decree179-implementation-local-20261206",
+    "item_count": 282,
+    "previous_item_count": 279,
+    "added_item_count": 3,
+    "bm25_sha256": "7ca52d23d24626fab0763754fa91ad22c4bb9aa02b7e6b21cabe611241ef5907",
+    "sources_sha256": "5605ab1a703d0c544f29d3eb3e1e9588219ffcfad27858e91fb971c71845d326"
+  },
+  "records_sha256": "af8d4fffcff04c88db8ce313985deaa52fa092d1991ef06fbbc2070214ebb662",
+  "results": {
+    "before": {
+      "probes": {
+        "pilot": {
+          "question": "Chương trình ngành Kỹ thuật năng lượng UET có phải là ngành thí điểm và mã ngành nào dùng năm 2026?",
+          "year": 2026,
+          "topic": "programmes",
+          "ranks": {
+            "pilot": null
+          },
+          "threshold_table_rank": null,
+          "passed": false
+        },
+        "national_group": {
+          "question": "Theo Quyết định 1826, nhóm Vật lý kỹ thuật gồm mã ngành nào trong danh mục học bổng Nghị định 179 năm 2026?",
+          "year": 2026,
+          "topic": null,
+          "ranks": {
+            "national_group": null
+          },
+          "threshold_table_rank": 7,
+          "passed": false
+        },
+        "pilot_rule": {
+          "question": "Theo Quyết định 1826, dùng mấy chữ số để xác định nhóm ngành thí điểm xét học bổng Nghị định 179 năm 2026?",
+          "year": 2026,
+          "topic": null,
+          "ranks": {
+            "pilot_rule": null
+          },
+          "threshold_table_rank": 3,
+          "passed": false
+        },
+        "applicant_bundle": {
+          "question": "CN13 Kỹ thuật năng lượng của UET áp dụng nhóm nào để xét mốc điểm học bổng Chính phủ theo Nghị định 179 năm 2026?",
+          "year": 2026,
+          "topic": "scholarships",
+          "ranks": {
+            "pilot": null,
+            "national_group": null,
+            "pilot_rule": null
+          },
+          "threshold_table_rank": null,
+          "passed": false
+        }
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "after": {
+      "probes": {
+        "pilot": {
+          "question": "Chương trình ngành Kỹ thuật năng lượng UET có phải là ngành thí điểm và mã ngành nào dùng năm 2026?",
+          "year": 2026,
+          "topic": "programmes",
+          "ranks": {
+            "pilot": 1
+          },
+          "threshold_table_rank": null,
+          "passed": true
+        },
+        "national_group": {
+          "question": "Theo Quyết định 1826, nhóm Vật lý kỹ thuật gồm mã ngành nào trong danh mục học bổng Nghị định 179 năm 2026?",
+          "year": 2026,
+          "topic": null,
+          "ranks": {
+            "national_group": 3
+          },
+          "threshold_table_rank": 11,
+          "passed": true
+        },
+        "pilot_rule": {
+          "question": "Theo Quyết định 1826, dùng mấy chữ số để xác định nhóm ngành thí điểm xét học bổng Nghị định 179 năm 2026?",
+          "year": 2026,
+          "topic": null,
+          "ranks": {
+            "pilot_rule": 1
+          },
+          "threshold_table_rank": 5,
+          "passed": true
+        },
+        "applicant_bundle": {
+          "question": "CN13 Kỹ thuật năng lượng của UET áp dụng nhóm nào để xét mốc điểm học bổng Chính phủ theo Nghị định 179 năm 2026?",
+          "year": 2026,
+          "topic": "scholarships",
+          "ranks": {
+            "pilot": null,
+            "national_group": null,
+            "pilot_rule": null
+          },
+          "threshold_table_rank": null,
+          "passed": false
+        }
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    }
+  },
+  "diagnostic_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "heldout_accessed": false,
+  "local_files": {
+    "records.jsonl": {
+      "path": "data/uet/review/cn13-scholarship-classification-20261206/records.jsonl",
+      "sha256": "af8d4fffcff04c88db8ce313985deaa52fa092d1991ef06fbbc2070214ebb662"
+    },
+    "review.json": {
+      "path": "data/uet/review/cn13-scholarship-classification-20261206/review.json",
+      "sha256": "a27e9ab7d139dc1e7183080fd33e281ff9c41b8d670c301e1d83f8c7903de6ca"
+    },
+    "reproduce.py": {
+      "path": "data/uet/review/cn13-scholarship-classification-20261206/reproduce.py",
+      "sha256": "4e0777d4d2fcd258d75c6cd53d877b6ec325df07417995513f3598f49a705a22"
+    },
+    "decision-1826-page-5.png": {
+      "path": "data/uet/review/cn13-scholarship-classification-20261206/decision-1826-page-5.png",
+      "sha256": "9514dc1eef2df5975b240c40a2e06e876e7da35fee92deb4262cd62d4a5e550a"
+    },
+    "decision-1826-page-6.png": {
+      "path": "data/uet/review/cn13-scholarship-classification-20261206/decision-1826-page-6.png",
+      "sha256": "1b7bcb466411583d32740c51cb41903c89470ae95a212776053b61f451afbf32"
+    }
+  },
+  "reproduced_byte_for_byte": true,
+  "decision": "Retain the three separately sourced records locally. The evidence supports Engineering Physics under the published pilot-code rule. The applicant probe still assembled none of the four required witnesses. Prefer institution-confirmed classifications for award decisions and keep the review snapshot local."
+}
