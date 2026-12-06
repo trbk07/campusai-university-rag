@@ -1,0 +1,328 @@
+{
+  "kind": "offline_source_review",
+  "checked_on": "2026-12-06",
+  "sources": {
+    "september": {
+      "url": "https://uet.vnu.edu.vn/nop-ho-so-mien-giam-hoc-phi-hoc-ky-i-nam-hoc-2026-2027/",
+      "sha256": "d32e522243ca048a573842d403dcfe459f3e3d46fce4eb38702f1327bb26aa10",
+      "path": "data/uet/review/tuition-cohort-notices-20261206/september-official-mirror.html",
+      "published_at": "2026-09-16T15:15:15+07:00",
+      "title": "Nộp hồ sơ miễn giảm học phí học kỳ I năm học 2026-2027"
+    },
+    "preliminary": {
+      "url": "https://uet.vnu.edu.vn/thu-hoc-phi-cua-sinh-vien-trong-hki-nam-hoc-2026-2027/",
+      "sha256": "4ad834480fa8950d052babb73f6cc3d0f8d10471bef95e6084e84bda370e784d",
+      "path": "data/uet/review/tuition-cohort-notices-20261206/november-plan-official-mirror.html",
+      "published_at": "2026-11-05T14:18:42+07:00",
+      "title": "Kiểm tra thông tin cá nhân, thông tin các môn học đã đăng kí và số tiền học phí dự kiến phải nộp"
+    },
+    "implementation": {
+      "url": "https://uet.vnu.edu.vn/trien-khai-thu-hp-cua-sinh-vien-trong-hki-nam-hoc-2026-2027/",
+      "sha256": "25001a5056181081447269b1f6aee3b226fd5f4d31acf4dc9ebb8ff0500fb2a1",
+      "path": "data/uet/review/tuition-cohort-notices-20261206/november-implementation-official-mirror.html",
+      "published_at": "2026-11-17T11:27:26+07:00",
+      "title": "Triển khai thu học phí của Sinh viên trong HKI năm học 2026-2027"
+    }
+  },
+  "hypothesis": "The dated implementation notice will supply the exact published payment rule in the first five evidence results without applying it to another academic year.",
+  "rubric": "Each of four fixed probes requires the designated implementation record and every required value in its text, within the first five and scoped to 2026.",
+  "scope_decision": "The November 5 preliminary notice is retained for audit and omitted from the index. January 25 is scoped to an approved deferral. Semester rates, published annual tuition and individual balances are distinct.",
+  "record_ids": {
+    "deadline": "25001a5056181081447269b1f6aee3b226fd5f4d31acf4dc9ebb8ff0500fb2a1:2026:tuition:semester-1:deadline",
+    "deferral": "25001a5056181081447269b1f6aee3b226fd5f4d31acf4dc9ebb8ff0500fb2a1:2026:tuition:semester-1:deferral",
+    "instalments": "25001a5056181081447269b1f6aee3b226fd5f4d31acf4dc9ebb8ff0500fb2a1:2026:tuition:semester-1:instalments",
+    "offset": "25001a5056181081447269b1f6aee3b226fd5f4d31acf4dc9ebb8ff0500fb2a1:2026:tuition:semester-1:offset"
+  },
+  "records_sha256": "10bcc7805fabdc84f46e0a40bbfaedeb7d1e2d5a52485849dc2eb04016f4eb8c",
+  "manifest": {
+    "deployment_profile": "uet-lite-bm25",
+    "corpus_id": "uet-reviewed-tuition-collection-local-20261206",
+    "base_corpus_id": "uet-reviewed-tuition-cohort-local-20261206",
+    "item_count": 274,
+    "previous_item_count": 270,
+    "added_item_count": 4,
+    "bm25_sha256": "8d8df874fa33f584530f0bc9e4d6cf50f4aaaffc4eb65cc6cc0d769b5f5410c8",
+    "sources_sha256": "2ef341d70d3f87f1da5c0fc41976fdb2a60ab473048168d12390fbaacaeee5f7"
+  },
+  "diagnostic_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "heldout_accessed": false,
+  "student_lists_opened": false,
+  "results": {
+    "before": {
+      "retrieval": {
+        "deadline": {
+          "query": "Hạn nộp học phí học kỳ I năm học 2026–2027 của UET là ngày nào?",
+          "year": 2026,
+          "status": "evidence_ready",
+          "topic": "tuition",
+          "rank": null,
+          "passed": false
+        },
+        "deferral": {
+          "query": "Học kỳ I 2026–2027 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "year": null,
+          "status": "clarification",
+          "topic": null,
+          "rank": null,
+          "passed": false
+        },
+        "instalments": {
+          "query": "UET cho nộp học phí niên chế theo tháng với những mức phần trăm nào trong kỳ I năm học 2026–2027?",
+          "year": 2026,
+          "status": "evidence_ready",
+          "topic": "tuition",
+          "rank": null,
+          "passed": false
+        },
+        "offset": {
+          "query": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I 2026–2027 ở UET?",
+          "year": null,
+          "status": "clarification",
+          "topic": null,
+          "rank": null,
+          "passed": false
+        }
+      },
+      "temporal_controls": {
+        "previous_semester": {
+          "query": "Hạn nộp học phí học kỳ I năm học 2025–2026 của UET là ngày nào?",
+          "year": 2025,
+          "passed": true
+        },
+        "later_semester": {
+          "query": "Hạn nộp học phí học kỳ I năm học 2027–2028 của UET là ngày nào?",
+          "year": 2027,
+          "passed": true
+        }
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "deterministic_answer_check": {
+        "deadline": {
+          "status": "answered",
+          "direct_lookup": true,
+          "policy_reason": null,
+          "topic": "tuition",
+          "year": 2026,
+          "answer_sha256": "d2c78db131c6f49479b9ee3cd4c8de89897cf92fb4b57af4a9432edd715d07a6",
+          "mentions_ordinary_deadline": false,
+          "mentions_deferral_deadline": false,
+          "annual_fee_summary": true
+        },
+        "deferral": {
+          "status": "clarification",
+          "direct_lookup": null,
+          "policy_reason": null,
+          "topic": null,
+          "year": null,
+          "answer_sha256": "f80d5c29ce3934082f39fdddfb2f060a7e4634e2c83fa60c3ab660215b47f074",
+          "mentions_ordinary_deadline": false,
+          "mentions_deferral_deadline": false,
+          "annual_fee_summary": false
+        }
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    },
+    "after": {
+      "retrieval": {
+        "deadline": {
+          "query": "Hạn nộp học phí học kỳ I năm học 2026–2027 của UET là ngày nào?",
+          "year": 2026,
+          "status": "evidence_ready",
+          "topic": "tuition",
+          "rank": 1,
+          "passed": true
+        },
+        "deferral": {
+          "query": "Học kỳ I 2026–2027 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "year": null,
+          "status": "clarification",
+          "topic": null,
+          "rank": null,
+          "passed": false
+        },
+        "instalments": {
+          "query": "UET cho nộp học phí niên chế theo tháng với những mức phần trăm nào trong kỳ I năm học 2026–2027?",
+          "year": 2026,
+          "status": "evidence_ready",
+          "topic": "tuition",
+          "rank": 1,
+          "passed": true
+        },
+        "offset": {
+          "query": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I 2026–2027 ở UET?",
+          "year": null,
+          "status": "clarification",
+          "topic": null,
+          "rank": null,
+          "passed": false
+        }
+      },
+      "temporal_controls": {
+        "previous_semester": {
+          "query": "Hạn nộp học phí học kỳ I năm học 2025–2026 của UET là ngày nào?",
+          "year": 2025,
+          "passed": true
+        },
+        "later_semester": {
+          "query": "Hạn nộp học phí học kỳ I năm học 2027–2028 của UET là ngày nào?",
+          "year": 2027,
+          "passed": true
+        }
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "deterministic_answer_check": {
+        "deadline": {
+          "status": "answered",
+          "direct_lookup": true,
+          "policy_reason": null,
+          "topic": "tuition",
+          "year": 2026,
+          "answer_sha256": "2838589c6c0df38b52347d6d825cfd580266759022af827b0b048a2a3652a6d7",
+          "mentions_ordinary_deadline": false,
+          "mentions_deferral_deadline": false,
+          "annual_fee_summary": true
+        },
+        "deferral": {
+          "status": "clarification",
+          "direct_lookup": null,
+          "policy_reason": null,
+          "topic": null,
+          "year": null,
+          "answer_sha256": "f80d5c29ce3934082f39fdddfb2f060a7e4634e2c83fa60c3ab660215b47f074",
+          "mentions_ordinary_deadline": false,
+          "mentions_deferral_deadline": false,
+          "annual_fee_summary": false
+        }
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    }
+  },
+  "scope_controls": {
+    "before": {
+      "deferral": [
+        {
+          "query": "Học kỳ I 2026–2027 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "parsed_period": "Học kỳ I 2026–2027 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "status": "clarification",
+          "year": null,
+          "evidence_ranks": []
+        },
+        {
+          "query": "Học kỳ I năm học 2026–2027 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "parsed_period": "Học kỳ I năm học 2026 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "status": "evidence_ready",
+          "year": 2026,
+          "evidence_ranks": []
+        }
+      ],
+      "offset": [
+        {
+          "query": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I 2026–2027 ở UET?",
+          "parsed_period": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I 2026–2027 ở UET?",
+          "status": "clarification",
+          "year": null,
+          "evidence_ranks": []
+        },
+        {
+          "query": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I năm học 2026–2027 ở UET?",
+          "parsed_period": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I năm học 2026 ở UET?",
+          "status": "evidence_ready",
+          "year": 2026,
+          "evidence_ranks": []
+        }
+      ],
+      "annual_catalogue": {
+        "query": "Học phí năm học 2026–2027 của các ngành UET là bao nhiêu?",
+        "status": "stopped_before_provider",
+        "operation": "generate_json"
+      }
+    },
+    "after": {
+      "deferral": [
+        {
+          "query": "Học kỳ I 2026–2027 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "parsed_period": "Học kỳ I 2026–2027 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "status": "clarification",
+          "year": null,
+          "evidence_ranks": []
+        },
+        {
+          "query": "Học kỳ I năm học 2026–2027 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "parsed_period": "Học kỳ I năm học 2026 ở UET, được duyệt nộp học phí muộn thì hạn cuối là ngày nào?",
+          "status": "evidence_ready",
+          "year": 2026,
+          "evidence_ranks": [
+            1
+          ]
+        }
+      ],
+      "offset": [
+        {
+          "query": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I 2026–2027 ở UET?",
+          "parsed_period": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I 2026–2027 ở UET?",
+          "status": "clarification",
+          "year": null,
+          "evidence_ranks": []
+        },
+        {
+          "query": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I năm học 2026–2027 ở UET?",
+          "parsed_period": "Tiền học phí tạm thu đầu năm của K71 được đối trừ ra sao khi tính học phí kỳ I năm học 2026 ở UET?",
+          "status": "evidence_ready",
+          "year": 2026,
+          "evidence_ranks": [
+            1
+          ]
+        }
+      ],
+      "annual_catalogue": {
+        "query": "Học phí năm học 2026–2027 của các ngành UET là bao nhiêu?",
+        "status": "stopped_before_provider",
+        "operation": "generate_json"
+      }
+    }
+  },
+  "decision": "Retain the verified payment rules in the 274-row local index. Withhold promotion pending semester-label normalization, more precise direct-answer dispatch, and independent release verification.",
+  "local_evidence": {
+    "records.jsonl": {
+      "path": "data/uet/review/tuition-collection-20261206/records.jsonl",
+      "sha256": "10bcc7805fabdc84f46e0a40bbfaedeb7d1e2d5a52485849dc2eb04016f4eb8c"
+    },
+    "reproduce.py": {
+      "path": "data/uet/review/tuition-collection-20261206/reproduce.py",
+      "sha256": "1f462ad54398ac1d663a89a18fbe012bc6a1fbe3fc74d4f89a2b2463dc649196"
+    },
+    "review.json": {
+      "path": "data/uet/review/tuition-collection-20261206/review.json",
+      "sha256": "5b37bc758d34f603704156fde13761a6daf8ba9523e56a388ab9dca7fc8bbcdd"
+    },
+    "scope-controls.json": {
+      "path": "data/uet/review/tuition-collection-20261206/scope-controls.json",
+      "sha256": "81065f016cfcdf1e42a089574920a0372416e3a88973f6303e1bfe6e5e9d63c6"
+    }
+  },
+  "main_receipt_reproduced_byte_for_byte": true
+}
