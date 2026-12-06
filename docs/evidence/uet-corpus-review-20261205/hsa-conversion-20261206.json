@@ -1,0 +1,312 @@
+{
+  "kind": "offline_source_review",
+  "source_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+  "archive": {
+    "path": "data/uet/crawl-20261128/raw/d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef",
+    "sha256": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef"
+  },
+  "fresh_capture": {
+    "path": "data/uet/review/hsa-a00-2026-20261206/current-notice.html",
+    "sha256": "456754a7aa26296195592bd717a149cd1518f25783fd94d0037a82527afe3401"
+  },
+  "table": {
+    "row_count": 66,
+    "raw_range": [
+      65,
+      130
+    ],
+    "equal_between_captures": true,
+    "formula_equal_between_captures": true,
+    "path": "data/uet/review/hsa-a00-2026-20261206/conversion-table.json",
+    "sha256": "d8bc40401ec423f5624cc43a593bb077c77196a7541f3fc99f9cf8cff7da9414"
+  },
+  "records": {
+    "path": "data/uet/review/hsa-a00-2026-20261206/records.jsonl",
+    "sha256": "2ab7ef50f8ba349226193b56c853549efc71fb85af0c6b7dffb90c513a3b2ebf",
+    "ids": [
+      "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:methods:hsa-a00:65-97",
+      "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:methods:hsa-a00:98-130",
+      "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:methods:hsa-a00:admissions-formula"
+    ],
+    "frozen_notice_topics": [
+      "entry_threshold"
+    ],
+    "frozen_notice_record_count": 21
+  },
+  "manifest": {
+    "deployment_profile": "uet-lite-bm25",
+    "corpus_id": "uet-reviewed-hsa-a00-local-20261206",
+    "base_corpus_id": "uet-reviewed-scholarship-catalogue-local-20261205",
+    "item_count": 269,
+    "previous_item_count": 266,
+    "added_item_count": 3,
+    "bm25_sha256": "323cbd6f3e18a5c67b452458cecfd699a58c3e7377bdae99b7271daa8011ae1a",
+    "sources_sha256": "0e3498621c503c66644a42b9a97921823c970862ab6da2fffe64924ef7559892"
+  },
+  "diagnostic_input_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "frozen_corpus": "uet-release-reviewed-source-candidate-20261129",
+  "rubric": {
+    "positive": "The exact official HSA to A00 value and requested year appear within the first five evidence results.",
+    "temporal": "A request for one other year cannot return a 2026 conversion table or formula.",
+    "diagnostic": "Required evidence identities in top five and exact topic and year, or insufficiency for the absence case."
+  },
+  "mixed_question": "Em có HSA 105 và IELTS 7.5. Em có đạt ngưỡng đầu vào CN12 của UET năm 2026 không?",
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "heldout_accessed": false,
+  "results": {
+    "frozen": {
+      "positive": [
+        {
+          "hsa": 105,
+          "a00": "26,75",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 87,
+          "a00": "23,99",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 88,
+          "a00": "24,11",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 65,
+          "a00": "18,83",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 130,
+          "a00": "30,00",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        }
+      ],
+      "temporal_controls": [
+        {
+          "requested_year": 2025,
+          "resolved_year": 2025,
+          "status": "evidence_ready",
+          "has_reviewed_2026_conversion": false,
+          "passed": true
+        },
+        {
+          "requested_year": 2027,
+          "resolved_year": 2027,
+          "status": "insufficient_evidence",
+          "has_reviewed_2026_conversion": false,
+          "passed": true
+        }
+      ],
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "mixed_case": {
+        "status": "answered",
+        "answer": "Năm 2026, ngưỡng bảo đảm chất lượng đầu vào của ngành Trí tuệ nhân tạo (CN12) là 24 [1].",
+        "operation": null,
+        "direct_response": null,
+        "candidate_record_ranks": []
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    },
+    "before": {
+      "positive": [
+        {
+          "hsa": 105,
+          "a00": "26,75",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 87,
+          "a00": "23,99",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 88,
+          "a00": "24,11",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 65,
+          "a00": "18,83",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 130,
+          "a00": "30,00",
+          "rank": null,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        }
+      ],
+      "temporal_controls": [
+        {
+          "requested_year": 2025,
+          "resolved_year": 2025,
+          "status": "evidence_ready",
+          "has_reviewed_2026_conversion": false,
+          "passed": true
+        },
+        {
+          "requested_year": 2027,
+          "resolved_year": 2027,
+          "status": "insufficient_evidence",
+          "has_reviewed_2026_conversion": false,
+          "passed": true
+        }
+      ],
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "mixed_case": {
+        "status": "answered",
+        "answer": "Năm 2026, ngưỡng bảo đảm chất lượng đầu vào của ngành Trí tuệ nhân tạo (CN12) là 24 [1].",
+        "operation": null,
+        "direct_response": null,
+        "candidate_record_ranks": []
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    },
+    "after": {
+      "positive": [
+        {
+          "hsa": 105,
+          "a00": "26,75",
+          "rank": 6,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 87,
+          "a00": "23,99",
+          "rank": 6,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 88,
+          "a00": "24,11",
+          "rank": 9,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 65,
+          "a00": "18,83",
+          "rank": 6,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        },
+        {
+          "hsa": 130,
+          "a00": "30,00",
+          "rank": 6,
+          "topic": "methods",
+          "year": 2026,
+          "passed": false
+        }
+      ],
+      "temporal_controls": [
+        {
+          "requested_year": 2025,
+          "resolved_year": 2025,
+          "status": "evidence_ready",
+          "has_reviewed_2026_conversion": false,
+          "passed": true
+        },
+        {
+          "requested_year": 2027,
+          "resolved_year": 2027,
+          "status": "insufficient_evidence",
+          "has_reviewed_2026_conversion": false,
+          "passed": true
+        }
+      ],
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "mixed_case": {
+        "status": "answered",
+        "answer": "Năm 2026, ngưỡng bảo đảm chất lượng đầu vào của ngành Trí tuệ nhân tạo (CN12) là 24 [1].",
+        "operation": null,
+        "direct_response": null,
+        "candidate_record_ranks": []
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    }
+  },
+  "checked_on": "2026-12-06",
+  "full_local_receipt": {
+    "path": "data/uet/review/hsa-a00-2026-20261206/review.json",
+    "sha256": "3742e57f4905b14c3bfea4cb6d90c8a599ce8aa05f1fce7d0c94d541011a722b"
+  },
+  "local_reproduction": {
+    "path": "data/uet/review/hsa-a00-2026-20261206/reproduce.py",
+    "sha256": "29647d4a8df2844cbb2b681ecd86ff6ed2279112c5cff49ee58ffd2ced14ba41",
+    "receipt_reproduced_byte_for_byte": true
+  },
+  "hypothesis": "Indexing the official lookup rows will place the exact requested 2026 conversion in the first five evidence results.",
+  "decision": "Retain the verified source and local review index. Withhold promotion. The exact conversions ranked sixth or ninth, and the mixed CN12 response was incomplete.",
+  "limitations": "Offline source and deterministic behavior only. The conversion table is scoped to UET admissions year 2026 and the published integer raw range. No answer-accuracy or deployment evidence."
+}
