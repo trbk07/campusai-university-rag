@@ -1,0 +1,117 @@
+{
+  "checked_on": "2026-12-06",
+  "hypothesis": "The initial pool finds the conversions, but later pool merging lowers their ranks. In the mixed question, both routing and the direct formatter can independently omit the conversion.",
+  "fixed_cohort": {
+    "pure_conversion_cases": 5,
+    "mixed_cases": 1
+  },
+  "rubric": {
+    "conversion": "Exact published row in the top five before and after evidence-pool merging.",
+    "mixed": "The route obtains the conversion and the direct response uses the supplied conversion and formula to address the original comparison."
+  },
+  "conversion_ranks": [
+    {
+      "hsa": 105,
+      "primary": 2,
+      "merged": 6
+    },
+    {
+      "hsa": 87,
+      "primary": 2,
+      "merged": 6
+    },
+    {
+      "hsa": 88,
+      "primary": 3,
+      "merged": 9
+    },
+    {
+      "hsa": 65,
+      "primary": 2,
+      "merged": 6
+    },
+    {
+      "hsa": 130,
+      "primary": 2,
+      "merged": 6
+    }
+  ],
+  "pure_top_five": {
+    "primary": 5,
+    "merged": 0,
+    "total": 5
+  },
+  "mixed_retrieval": {
+    "resolved_topic": "entry_threshold",
+    "detected_topics": [
+      "entry_threshold"
+    ],
+    "calls": [
+      {
+        "query": "Em có HSA 105 và IELTS 7.5. Em có đạt ngưỡng đầu vào CN12 của UET năm 2026 không?",
+        "topic": "entry_threshold",
+        "year": 2026,
+        "cap": 8,
+        "requested_records": {}
+      }
+    ],
+    "final_ranks": {}
+  },
+  "mixed_direct_baseline": {
+    "topic": "entry_threshold",
+    "detected_topics": [
+      "entry_threshold"
+    ],
+    "requested_record_ranks": {},
+    "returned": true,
+    "answer": "Năm 2026, ngưỡng bảo đảm chất lượng đầu vào của ngành Trí tuệ nhân tạo (CN12) là 24 [1].",
+    "selected_record_topics": [
+      "entry_threshold"
+    ],
+    "final_response": {
+      "status": "answered",
+      "answer": "Năm 2026, ngưỡng bảo đảm chất lượng đầu vào của ngành Trí tuệ nhân tạo (CN12) là 24 [1].",
+      "direct_lookup": true
+    }
+  },
+  "mixed_direct_with_supplied_conversion_evidence": {
+    "topic": "entry_threshold",
+    "detected_topics": [
+      "entry_threshold"
+    ],
+    "requested_record_ranks": {
+      "98-130": 1,
+      "admissions-formula": 2
+    },
+    "returned": true,
+    "answer": "Năm 2026, ngưỡng bảo đảm chất lượng đầu vào của ngành Trí tuệ nhân tạo (CN12) là 24 [1].",
+    "selected_record_topics": [
+      "entry_threshold"
+    ],
+    "final_response": {
+      "status": "answered",
+      "answer": "Năm 2026, ngưỡng bảo đảm chất lượng đầu vào của ngành Trí tuệ nhân tạo (CN12) là 24 [1].",
+      "direct_lookup": true
+    }
+  },
+  "decision": "Retain the verified conversion rows and reject promotion. Prevent ancillary retrieval from burying precise matches and require mixed-method completeness before a threshold-only direct lookup can return answered.",
+  "limitation": "Diagnostic interception in an offline process. The direct counterfactual manually supplied the published table and formula and kept the original scope and formatter. These are stage measurements, not answer-accuracy or public inference results.",
+  "local_trace": {
+    "path": "data/uet/review/hsa-a00-2026-20261206/route-trace.json",
+    "sha256": "049e9be6b302761f77b8dda4d796f40a2fd0e324d0841da8b71f570a740d3164",
+    "reproduced_byte_for_byte": true
+  },
+  "local_script": {
+    "path": "data/uet/review/hsa-a00-2026-20261206/trace_routes.py",
+    "sha256": "c26bef80e98916656ba4175d110635318c17f83171d894d0cd46d992d1f584b9"
+  },
+  "runtime_files_sha256": {
+    "src/campusai/rag/uet_answer.py": "8dcef423a0a9fbc74a2825704c78245134462802ef5968f54ac7b81006344237",
+    "src/campusai/rag/uet_direct.py": "b6dfecd562cef963e703ca5412d79fe96e12e5457ece310c224da274671f6c5d",
+    "src/campusai/rag/uet_evidence.py": "c37d76a25fa65d7a9c97a61e1475dbefc8afb0adfb1850888e3158edc70dcb72",
+    "src/campusai/retrieval/uet.py": "453369a97a1d9caa39d5879af3eeb9d4787f46d173649eb47fede48f8257240e"
+  },
+  "index_sha256": "323cbd6f3e18a5c67b452458cecfd699a58c3e7377bdae99b7271daa8011ae1a",
+  "provider_calls": 0,
+  "public_requests": 0
+}
