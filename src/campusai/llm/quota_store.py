@@ -600,8 +600,10 @@ class SQLiteQuotaStore(QuotaStore):
 
     @contextmanager
     def _tx(self, path: Path, timeout: float):
-        db = sqlite3.connect(path, timeout=timeout)
+        effective_timeout = max(float(timeout), 5.0)
+        db = sqlite3.connect(path, timeout=effective_timeout)
         try:
+            db.execute(f"PRAGMA busy_timeout = {int(effective_timeout * 1000)}")
             db.execute("BEGIN IMMEDIATE")
             yield db
             db.commit()
