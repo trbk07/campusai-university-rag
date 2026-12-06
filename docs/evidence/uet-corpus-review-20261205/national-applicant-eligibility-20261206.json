@@ -1,0 +1,47 @@
+{
+  "review_date": "2026-12-06",
+  "national_source": {
+    "title": "Thông tư 95/2026/TT-BGDĐT",
+    "clause": "Article 3(3), amending Article 6(3) of the admissions regulations",
+    "page": 3,
+    "effective_on": "2027-01-01",
+    "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/95-bgddt.signed.pdf#page=3",
+    "sha256": "ea2573de3667290f08f71671bed11ed3ba8941127c6d3f25c8ff2ef6b8bc8cc8",
+    "scope": "National undergraduate applicant eligibility, with distinct routes and exemption for graduation in 2025 or earlier.",
+    "qualification": "The THPT exam route uses three exam subjects from an admissions combination, or Mathematics, Literature and another exam subject, at a total of at least 15/30. Points b–đ cover waived or special graduation procedures, designated categories cross-referenced in Circular 06, qualifying vocational credentials with waiting periods and exceptions, and qualifying vocational exam results under annual rules."
+  },
+  "uet_controls": {
+    "2026_cn1_entry_threshold": 24,
+    "2026_cn1_entry_threshold_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+    "2026_cn1_threshold_witness": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef:2026:14:1",
+    "2026_cn1_final_cutoff": 25,
+    "2026_cn1_final_cutoff_url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+    "2027_cn1_entry_threshold": "No UET publication located in the reviewed sources."
+  },
+  "experiment": {
+    "baseline": "uet-reviewed-scholarship-transfer-local-20261206 (293 records)",
+    "baseline_bm25_sha256": "5adabf6e0cfa6746d4e9f72c7bd065bc50e117f0f7b1b8132433a239038e4527",
+    "hypothesis": "A provisional or null admissions year may allow the enacted national rule to be retrieved without misrepresenting UET publication status.",
+    "rubric": "On the same six offline probes, require the national source in the first five for the two policy questions, preserve exact CN1 threshold evidence and scope on the three UET controls, and inspect both jurisdictions on the mixed question.",
+    "variants": [
+      {"metadata": "no new record", "policy_top_five": "0/2", "uet_controls_preserved": "3/3"},
+      {"metadata": "official with admission_year 2027", "policy_top_five": "1/2", "uet_controls_preserved": "0/3"},
+      {"metadata": "provisional with admission_year 2027", "policy_top_five": "0/2", "uet_controls_preserved": "3/3"},
+      {"metadata": "official with admission_year null", "policy_top_five": "0/2", "uet_controls_preserved": "3/3"}
+    ],
+    "observations": [
+      "The 24-point CN1 row was rank two for both latest and explicit 2026 questions on the baseline and the provisional and null-year variants.",
+      "With the official 2027 variant, the new national record was the sole witness for both the latest and explicit 2027 CN1 questions. The explicit 2026 CN1 question retained its original threshold evidence with a historical label.",
+      "The mixed question returned the national witness with the official 2027 variant. It had no UET 2027 threshold witness.",
+      "The two-year applicant question triggered clarification in all variants, before evidence retrieval."
+    ],
+    "error_analysis": "Official rows of any jurisdiction define the latest year. The programme filter allows general records with no explicit codes when the topic matches, so it admits the national record. Provisional non-HSA rows are filtered out, and the exact year filter excludes the null-year row from the measured queries. Graduation year and application year are treated as admissions seasons in the eligibility question.",
+    "decision": "Retain the verified source outside the index. Reject all three encodings. Reproduced 24 observations with the committed resolver. No generation, live chat, deployment, or held-out data were used."
+  },
+  "local_artifact_directory": "data/uet/review/national-admissions-2027-20261206/",
+  "local_artifact_sha256": {
+    "page-3.png": "4e9a85fbe01ba33bff1072f98ac901561ba0bd606eb766b8ef4e543286b8344f",
+    "reproduce-source-eligibility.py": "8a922781f1235dfeeb452797cacbe40f19fbdf2380047449b383dd120c1c6601",
+    "source-eligibility-observations.json": "5ef7013cd5deb218919c6010d5868c42b7fb9a8e2c25e5dcc2a44d92a551dfc0"
+  }
+}
