@@ -1,0 +1,163 @@
+{
+  "kind": "scholarship_transfer_source_review",
+  "checked_on": "2026-12-06",
+  "sources": {
+    "80": {
+      "sha256": "62404e331b95d77df846f6ee9b298c6b77289ac19aeaa2a3cf1e11fb8af00c65",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/80-2026-bgddt.signed.pdf",
+      "title": "Thông tư 80/2026/TT-BGDĐT",
+      "path": "data/uet/review/cn17-code-transition-20261206/circular-80.pdf"
+    },
+    "8456": {
+      "sha256": "2322a39509d18e0e16b5c3b278012a40bb31fe15530be6d4271914484b544cef",
+      "url": "https://sdh.hcmus.edu.vn/wp-content/uploads/2026/11/CV-8456-Bo-GDDT-Huong-dan-doi-soat-du-toan-HB-179.pdf",
+      "title": "Công văn 8456/BGDĐT-GDĐH",
+      "path": "data/uet/review/decree179-ministry-guidance-20261206/ministry-8456.pdf"
+    }
+  },
+  "government_answer_context": {
+    "path": "data/uet/review/decree179-transfer-dual-degree-20261206/government-answer-redacted.json",
+    "sha256": "0d25c8a9ae5ce519ab1d9d02b38d111a0dda21e320c7dad7937daaedf3eabd1b",
+    "indexed": false,
+    "canonical_url": "https://chinhsachonline.chinhphu.vn/sinh-vien-chuyen-nganh-hoac-hoc-song-bang-co-duoc-xet-hoc-bong-theo-nghi-dinh-179-94134.htm",
+    "published_on": "2026-12-01",
+    "answering_authority": "Ministry of Education and Training",
+    "publisher": "Vietnam Government Portal",
+    "original_sha256": "8bb21705de9e8b6c5ca3d4765ee031349c033303edb7c4ed7db4df5178cc629a",
+    "retention": "Retained general answer facts only; omitted personal question details and original HTML bytes.",
+    "answers": {
+      "first_review_basis": "Official initial admission in the national common admissions round for that enrollment year and a field covered by Decree 179.",
+      "transfer_or_second_programme": "Changing to an eligible major or enrolling in a second programme does not automatically establish a scholarship right.",
+      "rank": "Subject-combination percentile is not a substitute for the national top-30-percent comparison by discipline group.",
+      "claim_process": "The institution reviews eligible students using confirmed data. No separate scholarship application is required."
+    }
+  },
+  "hypothesis": "The signed public rules can supply the exact transfer and application witness in the top five.",
+  "rubric": "Each of three fixed queries requires the designated legal witness among the first five sources with matching 2026 context.",
+  "manifest": {
+    "deployment_profile": "uet-lite-bm25",
+    "corpus_id": "uet-reviewed-scholarship-transfer-local-20261206",
+    "base_corpus_id": "uet-reviewed-cn17-code-transition-local-20261206",
+    "item_count": 293,
+    "previous_item_count": 290,
+    "added_item_count": 3,
+    "bm25_sha256": "5adabf6e0cfa6746d4e9f72c7bd065bc50e117f0f7b1b8132433a239038e4527",
+    "sources_sha256": "4732304ce698e7679fa11c93ddfcffe3b5e76c028fd7578c9c47ac633866b600"
+  },
+  "records_sha256": "731cb688d63c9dae954ff7076d2837021a83e6b8c0b3ab83cb3b54d6eb767c2e",
+  "diagnostic_sha256": "324f21527aaf7835f88bed6a25e03a096274eedac70dba45a4757e49b4bc4fa0",
+  "results": {
+    "before": {
+      "probes": {
+        "continue_after_transfer": {
+          "query": "Đang hưởng học bổng Nghị định 179 năm 2026, chuyển trường có phải nộp đơn riêng xin tiếp tục hưởng không?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": null,
+          "passed": false
+        },
+        "new_school_conditions": {
+          "query": "Năm 2026 nếu chuyển trường từ ngành không được hưởng sang ngành thuộc diện học bổng Nghị định 179 thì áp dụng điều kiện nào?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": null,
+          "passed": false
+        },
+        "separate_application": {
+          "query": "Để được xét học bổng Nghị định 179 năm 2026, sinh viên có phải nộp hồ sơ đề nghị xét hưởng học bổng riêng không?",
+          "topic": null,
+          "year": 2026,
+          "rank": null,
+          "passed": false
+        }
+      },
+      "case_privacy_control": {
+        "selected_anonymized_case_advice": false,
+        "purpose": "The anonymized response remains documentary context rather than an indexed ruling for an individual."
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    },
+    "after": {
+      "probes": {
+        "continue_after_transfer": {
+          "query": "Đang hưởng học bổng Nghị định 179 năm 2026, chuyển trường có phải nộp đơn riêng xin tiếp tục hưởng không?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": 1,
+          "passed": true
+        },
+        "new_school_conditions": {
+          "query": "Năm 2026 nếu chuyển trường từ ngành không được hưởng sang ngành thuộc diện học bổng Nghị định 179 thì áp dụng điều kiện nào?",
+          "topic": "scholarships",
+          "year": 2026,
+          "rank": 1,
+          "passed": true
+        },
+        "separate_application": {
+          "query": "Để được xét học bổng Nghị định 179 năm 2026, sinh viên có phải nộp hồ sơ đề nghị xét hưởng học bổng riêng không?",
+          "topic": null,
+          "year": 2026,
+          "rank": 2,
+          "passed": true
+        }
+      },
+      "case_privacy_control": {
+        "selected_anonymized_case_advice": false,
+        "purpose": "The anonymized response remains documentary context rather than an indexed ruling for an individual."
+      },
+      "diagnostic": {
+        "answerable": {
+          "passed": 18,
+          "total": 19
+        },
+        "absence": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "diagnostic_failed_ids": [
+        "uet-methods-diagnostic-05"
+      ]
+    }
+  },
+  "provider_calls": 0,
+  "public_chat_requests": 0,
+  "holdout_accessed": false,
+  "individual_student_data_retained": false,
+  "local_evidence": {
+    "review.json": {
+      "path": "data/uet/review/decree179-transfer-dual-degree-20261206/review.json",
+      "sha256": "5a294e971b665705a497a14b27c4df80db7f0c54b97a54570fdde2631f5ab0be"
+    },
+    "reproduce.py": {
+      "path": "data/uet/review/decree179-transfer-dual-degree-20261206/reproduce.py",
+      "sha256": "45654aa8424259953e70769fca215db8c43254f9778a16a461c979f6b088ef0e"
+    },
+    "records.jsonl": {
+      "path": "data/uet/review/decree179-transfer-dual-degree-20261206/records.jsonl",
+      "sha256": "731cb688d63c9dae954ff7076d2837021a83e6b8c0b3ab83cb3b54d6eb767c2e"
+    },
+    "circular-80-page-7.png": {
+      "path": "data/uet/review/decree179-transfer-dual-degree-20261206/circular-80-page-7.png",
+      "sha256": "603518ee92382226f7b573171370dc4d5d00c83e08160e5f4c637a6e884782e3"
+    },
+    "letter-8456-page-4.png": {
+      "path": "data/uet/review/decree179-transfer-dual-degree-20261206/letter-8456-page-4.png",
+      "sha256": "f4198cba178bc97a46f3eca0be18dc10c7d019aeabbf2ec49d070bd45335ecb2"
+    }
+  },
+  "reproduced_byte_for_byte": true,
+  "decision": "Keep the three signed-text witnesses in the 293-row local index. Keep the anonymized reply as documentary corroboration. Keep first-time eligibility, continuing entitlement, and programme or school transfer distinct. No individual award is inferred."
+}
