@@ -1,0 +1,148 @@
+{
+  "current_evidence_date": "2026-12-06",
+  "release_status": "NOT_VERIFIED",
+  "public_frontend": {
+    "method": "GET",
+    "url": "https://uet-admissions.vercel.app/",
+    "http_status": 200,
+    "curl_tls_verify_result": 0
+  },
+  "public_readiness": {
+    "method": "GET",
+    "url": "https://campusai-uet-admissions-api.onrender.com/ready",
+    "http_status": 200,
+    "curl_tls_verify_result": 0,
+    "status": "ready",
+    "reported_snapshot": "uet-release-reviewed-source-candidate-20261129",
+    "latest_official_year": 2026,
+    "provisional_years": [
+      2027
+    ],
+    "request_id": "a5b23e9fa6434660baf8c6c14fbad7d4",
+    "reports_source_commit": false
+  },
+  "working_tree_regression": {
+    "tracked_head": "cb9f1c1734f49953b46c36c50ba6233a59c4bc2c",
+    "local_changes_sha256": {
+      "src/campusai/rag/uet_answer.py": "8dcef423a0a9fbc74a2825704c78245134462802ef5968f54ac7b81006344237",
+      "src/campusai/rag/uet_evidence.py": "c37d76a25fa65d7a9c97a61e1475dbefc8afb0adfb1850888e3158edc70dcb72",
+      "src/campusai/ui/scripts/admissions.js": "1120738b55c3ec060b1a74a5d19cf45e962a326387f36f1b25af332a114ed741",
+      "campusai_uet_admissions_master_plan_v3_3.md": "b64b9a9c4110359774c14ac1c14fb1db006c5546deacb0c18fd174262bdcd460",
+      "configs/uet_expanded_bm25.yaml": "91a321df36b753da4a8bdd1cac3f85eb49f77f77884147be14cc450407771a78",
+      "scripts/operations/build_uet_expanded_index.py": "ec28804c708f906e349b98451169532352c184d46afccba1bafe35321feef220",
+      "tests/unit/test_expanded_corpus_coverage.py": "6de4d6339a9cc969a59ef814a269405cdced600fd2b280fa227580cf2a22d24e"
+    },
+    "junit": {
+      "path": "data/uet/review/release-acceptance-20261206/tests.xml",
+      "sha256": "cee951e291e210ffafb2c2c0a97c5c554f5abcfe5a00b415e57adb0ca696dc29"
+    },
+    "python_command": "python -m pytest -q tests --basetemp .tmp/pytest-acceptance-20261206 --junitxml data/uet/review/release-acceptance-20261206/tests.xml",
+    "node_syntax": "pass",
+    "passed": 3849,
+    "tests": 3850,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "skip_details": [
+      {
+        "case": "tests.test_uet_frontend_build.test_symlink_cannot_redirect_build_outside_checkout",
+        "reason": "Symlink creation unavailable for this local Windows account"
+      }
+    ],
+    "warning": "Pytest could not update its local node-ID cache."
+  },
+  "browser_fixture": {
+    "current_source_digests_matched": 6,
+    "local_evidence_digests_matched": 5,
+    "checks_passed": 47,
+    "checks_total": 47,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "source_provenance": {
+    "matched_new_records": 27,
+    "total_new_records": 27,
+    "bound_originals": 12,
+    "reviewed_index_sha256": "323cbd6f3e18a5c67b452458cecfd699a58c3e7377bdae99b7271daa8011ae1a"
+  },
+  "historical_aggregate": {
+    "path": "benchmarks/uet/results/post_t7_final/scores.json",
+    "sha256": "e3d1e11f416d260c3761b5ff86a11e391d50c9492ee88e3d93cbaa07b45cb32f",
+    "gate_results": {
+      "gate_1_e2e_accuracy": {
+        "passed": 24,
+        "total": 24,
+        "rate": 1.0,
+        "status": "PASS"
+      },
+      "gate_2_strict_recall_at_5": {
+        "passed": 20,
+        "total": 20,
+        "rate": 1.0,
+        "status": "PASS"
+      },
+      "gate_3_citation_semantic_precision": {
+        "supported_citations": 25,
+        "emitted_citations": 25,
+        "rate": 1.0,
+        "hard_citation_errors": 0,
+        "status": "PASS"
+      },
+      "gate_4_complete_cited_coverage": {
+        "passed": 20,
+        "total": 20,
+        "rate": 1.0,
+        "status": "PASS"
+      },
+      "gate_5_false_rejection_rate": {
+        "false_rejections": 0,
+        "total": 20,
+        "rate": 0.0,
+        "status": "PASS"
+      },
+      "gate_6_critical_misinformation": {
+        "count": 0,
+        "total": 24,
+        "status": "PASS"
+      }
+    }
+  },
+  "phase_ledger": {
+    "path": "benchmarks/uet/recovery/ledger.json",
+    "sha256": "f05ab8dea5050b0a014588fe338befdb03042b0cb659bbeaeb10c919d8bbdaf6",
+    "consumed": {
+      "technical_groups": 3,
+      "native_development_turns": 60,
+      "generation_configurations": 2,
+      "total_questions": 60,
+      "total_provider_calls": 53
+    }
+  },
+  "public_chat_posts": 0,
+  "provider_calls": 0,
+  "deployment_actions": 0,
+  "gates": {
+    "e2e_task_success_at_least_95_pct": "Unverified on a current named candidate. The independent 24/24 result is historical and applies to 9b18296b.",
+    "factual_correctness_at_least_95_pct": "Unverified on a current candidate with its own rubric and denominator.",
+    "answer_completeness_at_least_95_pct": "Unverified. The local HSA and IELTS controls show incomplete direct responses and do not establish a rate.",
+    "citation_support_at_least_95_pct": "Unverified on a current candidate with its own rubric. The separate 24-row citation delivery check passed 6/24 frontend links and 0/24 follow-up references in the working tree.",
+    "retrieval_recall_at_least_95_pct": "Unverified on a current independent cohort. The local 18/19 answerable source diagnostic and five HSA probes cover narrower fixed samples.",
+    "knowledge_coverage_at_least_95_pct": "Unverified. Corpus row growth and narrow diagnostics do not establish topic coverage across in-scope admissions requests.",
+    "false_rejection_at_most_5_pct": "Unverified. The historical 0/20 applies to the frozen cohort at 9b18296b.",
+    "critical_cases_all_pass": "Unverified. No current complete critical-case pass has been collected.",
+    "required_regressions_all_pass": "3849 passed, no failures, one Windows symlink case skipped. Exact-candidate execution of that check remains unverified.",
+    "new_source_provenance_all_pass": "Verified for 27/27 additions to the local 269-row snapshot, with 12 bound originals.",
+    "no_known_p0_or_p1_in_critical_flows": "Unverified. Documented correctness, completeness, and citation findings remain open; no current comprehensive severity audit was located.",
+    "chromium_target_viewports": "Verified in controlled loopback at both target viewports. The public HTTPS check did not exercise Chromium with inference.",
+    "secure_public_https_and_real_inference": "Current TLS and readiness verified. Current backend source identity, actual inference and operational security/cost parity remain unverified.",
+    "december_5_production_audit": "The named original audit has not been located in the accessible materials."
+  }
+}
