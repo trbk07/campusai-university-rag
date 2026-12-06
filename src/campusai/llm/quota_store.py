@@ -906,7 +906,7 @@ class RemoteKVQuotaStore(QuotaStore):
     Fails closed (``QuotaStoreUnavailable``) whenever state cannot be verified.
     """
 
-    def __init__(self, url: str, token: str, *, timeout_seconds: float = 3.0,
+    def __init__(self, url: str, token: str, *, timeout_seconds: float = 8.0,
                  allow_insecure_loopback: bool = False,
                  client_hmac_key: bytes | None = None) -> None:
         self.url = _validate_remote_url(url, allow_insecure_loopback=allow_insecure_loopback)

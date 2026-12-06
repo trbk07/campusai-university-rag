@@ -6,7 +6,14 @@ import json
 import re
 import unicodedata
 
-from campusai.llm.client import LLMError, LLMRateLimitError, LLMResponseError
+from campusai.llm.client import (
+    LLMAuthenticationError,
+    LLMError,
+    LLMProviderError,
+    LLMRateLimitError,
+    LLMResponseError,
+)
+from campusai.llm.failures import public_provider_failure
 from campusai.rag.uet_intent import extract_corpus_programmes
 
 AVAILABLE_VISUAL_CATEGORIES: tuple[tuple[str, str], ...] = (
@@ -147,8 +154,9 @@ def should_skip_nlu_fast_path(question: str, *, history: list | None = None, is_
         words = folded.split()
         # Any turn without explicit UET domain signals, with anaphoric pronouns over history, or with nuance/emotion/slang/ambiguity uses full semantic NLU.
         if (
-            len(words) <= 15
+            len(words) <= 28
             and _EXPLICIT_UET_FAST_SIGNAL_RE.search(folded)
+            and not re.search(r"\b(?:tien\s+the|nhan\s+tien|ngoai\s+ra|voi\s+lai|ben\s+canh\s+do)\b", folded)
             and not (history and re.search(r"\b(?:(?:hai|2|ba|3|ca\s+hai|ca\s+2|cac|nhung|may)\s+nganh|nganh\s+(?:do|nay|ay|tren)|nam\s+(?:do|ay|truoc|ngoai))\b", folded))
             and not _CONVERSATIONAL_NUANCE_HINT_RE.search(folded)
             and not re.search(r"[\U0001F300-\U0001FAFF]", question)
@@ -306,8 +314,8 @@ def understand_turn_with_llm(
             system_prompt + "\n" + json.dumps(payload, ensure_ascii=False),
             schema=_NLU_SCHEMA,
         )
-    except (LLMRateLimitError,):
-        return {"_provider_failed": True}
+    except (LLMRateLimitError, LLMProviderError, LLMAuthenticationError) as err:
+        return {"_provider_failed": True, "_error_code": public_provider_failure(err)["error_code"]}
     except (LLMError, LLMResponseError, ValueError):
         return None
 

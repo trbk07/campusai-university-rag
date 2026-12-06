@@ -303,7 +303,27 @@ def create_llm(
         "retry_max_wait_seconds": retry_max_wait,
     }
     if provider == "gemini":
+        overload_cooldown = _integer(config, "overload_cooldown_seconds", 60, minimum=1)
+        if overload_cooldown > 300:
+            raise ValueError("overload_cooldown_seconds must be <= 300")
+        auto_pool_names = config.get("auto_pool_env_keys")
+        if credentials is None and isinstance(auto_pool_names, list) and overload_path and isinstance(quota, dict) and max_retries == 0:
+            discovered = []
+            seen_vals: set[str] = set()
+            for kname in auto_pool_names:
+                if isinstance(kname, str) and re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", kname):
+                    val = (env.get(kname) or "").strip()
+                    if val and val == env.get(kname) and val not in seen_vals:
+                        seen_vals.add(val)
+                        discovered.append((kname, val))
+            if len(discovered) >= 2:
+                credentials = discovered
+                quota_failover = True
+                overload_failover = True
+                timeout_failover = True
+
         gemini_options = dict(common)
+        gemini_options["overload_cooldown_seconds"] = overload_cooldown
         if credentials is not None:
             from .project_router import GeminiProjectRouter
             gemini_options['project_router'] = GeminiProjectRouter(
@@ -329,6 +349,66 @@ def create_llm(
             gemini_options['max_retries']=0
             for name in ('project_quota_failover','project_overload_failover','project_timeout_failover'):
                 gemini_options[name]=False
+        fb_clients: list[GeminiClient] = []
+        raw_fallbacks = config.get("fallback_models")
+        if not enabled and not config.get("endpoint") and isinstance(raw_fallbacks, list):
+            for fb_model_raw in raw_fallbacks:
+                fb_model = str(fb_model_raw or "").strip()
+                if not fb_model or fb_model == model or not re.fullmatch(r"gemini-[A-Za-z0-9._-]+", fb_model):
+                    continue
+                fb_opts = {
+                    "cache": SQLiteLLMCache(":memory:"),
+                    "limiter": RateLimiter(requests_per_minute),
+                    "timeout": timeout,
+                    "max_retries": max_retries,
+                    "retry_only_503": retry_only_503,
+                    "retry_min_wait_seconds": retry_min_wait,
+                    "retry_max_wait_seconds": retry_max_wait,
+                    "overload_cooldown_seconds": overload_cooldown,
+                }
+                if credentials is not None:
+                    from .project_router import GeminiProjectRouter
+                    fb_opts["project_router"] = GeminiProjectRouter(
+                        credentials, health_path=overload_path, model=fb_model
+                    )
+                    fb_opts["project_quota_failover"] = quota_failover
+                    fb_opts["project_overload_failover"] = overload_failover
+                    fb_opts["project_timeout_failover"] = timeout_failover
+                    fb_opts["project_failover_window_seconds"] = failover_window
+                if quota is not None:
+                    fb_policy = QuotaPolicy(
+                        requests_per_minute,
+                        quota.get("input_tokens_per_minute"),
+                        quota.get("requests_per_day"),
+                        quota.get("total_tokens_per_day"),
+                        quota.get("max_in_flight", 1),
+                    )
+                    fb_scope = f"{quota['scope']}:fallback:{fb_model}"[:200]
+                    fb_state = None if remote_quota_store is not None else state_path(f"{quota['state_path']}.{fb_model}")
+                    fb_opts["quota_governor"] = QuotaGovernor(
+                        fb_state,
+                        fb_scope,
+                        fb_policy,
+                        max_wait_seconds=quota.get("max_wait_seconds", 2),
+                        store=remote_quota_store,
+                    )
+                if overload_path:
+                    if remote_quota_store is not None:
+                        fb_opts["overload_circuit_store"] = remote_quota_store
+                    else:
+                        fb_opts["overload_circuit_path"] = overload_path
+                fb_clients.append(
+                    GeminiClient(
+                        api_key,
+                        model=fb_model,
+                        generation_config=generation_config,
+                        json_mode=json_mode,
+                        allow_pdf_scope=False,
+                        **fb_opts,
+                    )
+                )
+        if fb_clients:
+            gemini_options["fallback_clients"] = fb_clients
         gemini = GeminiClient(api_key, model=model, generation_config=generation_config,
                               json_mode=json_mode, allow_pdf_scope=allow_pdf_scope, **gemini_options)
         if enabled:

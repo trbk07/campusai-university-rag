@@ -158,7 +158,8 @@ class QuotaGovernor:
             if remaining <= 0 or (reason != 'in_flight' and delay > remaining):
                 raise QuotaExceeded(reason, delay)
             # No SQLite lock is held while waiting. Recheck outage/policy/state.
-            time.sleep(min(delay, remaining, 0.25))
+            sleep_cap = 0.25 if reason == 'in_flight' else 1.0
+            time.sleep(min(delay, remaining, sleep_cap))
 
     def finish(self, reservation, usage=None):
         usage = usage if isinstance(usage, dict) else {}

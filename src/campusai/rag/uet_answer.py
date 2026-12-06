@@ -612,7 +612,10 @@ def _general_knowledge_reply(question: str, *, history=None, llm=None, english: 
                     "policy_reason": "general_knowledge",
                     "conversational_llm": True,
                 }
-        except (LLMError, LLMRateLimitError, ValueError, TypeError):
+        except (LLMError, LLMRateLimitError) as err:
+            from campusai.llm.failures import public_provider_failure
+            err_code = public_provider_failure(err)["error_code"]
+        except (ValueError, TypeError):
             pass
     fallback_msg = (
         "I can answer general knowledge and concept questions when the AI model is available, though my AI quota is briefly busy right now—please try again in a moment."
@@ -657,7 +660,10 @@ def _task_refusal_reply(question: str, *, history=None, llm=None, english: bool 
                     "policy_reason": "task_refusal",
                     "conversational_llm": True,
                 }
-        except (LLMError, LLMRateLimitError, ValueError, TypeError):
+        except (LLMError, LLMRateLimitError) as err:
+            from campusai.llm.failures import public_provider_failure
+            err_code = public_provider_failure(err)["error_code"]
+        except (ValueError, TypeError):
             pass
     default_msg = (
         "I was built by FIT-UET students, so I don't directly execute tasks like writing full programs, completing homework, or generating images — though I'm happy to explain concepts, discuss tech careers, or guide you on VNU-UET pathways!"
@@ -789,7 +795,10 @@ def _career_advisory_reply(
                     if uet_res and uet_res.get(key):
                         out[key] = uet_res[key]
                 return out
-        except (LLMError, LLMRateLimitError, ValueError, TypeError):
+        except (LLMError, LLMRateLimitError) as err:
+            from campusai.llm.failures import public_provider_failure
+            err_code = public_provider_failure(err)["error_code"]
+        except (ValueError, TypeError):
             pass
 
     if uet_text:
@@ -855,9 +864,12 @@ def _deterministic_banter(question: str, *, english: bool = False) -> str:
     return "Mình đang nghe bạn nè! Có chuyện gì thú vị, muốn tán gẫu, hỏi kiến thức hay bàn về định hướng học tập – UET cứ chia sẻ thoải mái nhé."
 
 
-def _conversational_reply(question: str, *, history=None, llm=None, english: bool = False) -> dict:
+def _conversational_reply(
+    question: str, *, history=None, llm=None, english: bool = False, degraded_reason: str | None = None
+) -> dict:
     """Handle jokes, praise, teasing, emotions, and natural small talk via LLM with honest degraded fallback."""
     dialogue = _format_dialogue_context(history, max_turns=6)
+    err_code = degraded_reason
     if callable(getattr(llm, "complete", None)):
         lang_hint = "English" if english else "Vietnamese"
         sys_prompt = (
@@ -900,7 +912,10 @@ def _conversational_reply(question: str, *, history=None, llm=None, english: boo
                     "policy_reason": "banter",
                     "conversational_llm": True,
                 }
-        except (LLMError, LLMRateLimitError, ValueError, TypeError):
+        except (LLMError, LLMRateLimitError) as err:
+            from campusai.llm.failures import public_provider_failure
+            err_code = public_provider_failure(err)["error_code"]
+        except (ValueError, TypeError):
             pass
     fallback_text = _deterministic_banter(question, english=english)
     is_generic_catchall = (
@@ -915,7 +930,7 @@ def _conversational_reply(question: str, *, history=None, llm=None, english: boo
             "Hệ thống AI trò chuyện đang tạm chạm hạn mức hoặc quá tải nên mình chưa kịp phản hồi tự nhiên cho câu này — "
             "bạn thử gửi lại sau vài giây nhé! (Các tra cứu chính thức về điểm chuẩn, học phí, chỉ tiêu UET vẫn hoạt động ngay lập tức.)"
         )
-        return {
+        out_deg = {
             "status": "answered",
             "year": None,
             "topic": None,
@@ -925,6 +940,9 @@ def _conversational_reply(question: str, *, history=None, llm=None, english: boo
             "direct_response": True,
             "degraded_fallback": True,
         }
+        if err_code:
+            out_deg["degraded_reason"] = err_code
+        return out_deg
     return {
         "status": "answered",
         "year": None,
@@ -1862,8 +1880,10 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         plan = understand_turn_with_llm(
             question, history=history, selected_year=selected_year, items=items, llm=llm
         )
+        nlu_error_code = None
         if isinstance(plan, dict) and plan.get("_provider_failed"):
-            # Provider is already rate-limited; avoid a second doomed LLM call in this request.
+            # Provider is already rate-limited/unavailable; avoid a second doomed LLM call in this request.
+            nlu_error_code = plan.get("_error_code")
             plan = None
             llm = None
         if plan is not None:
@@ -2195,7 +2215,9 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             english=english,
         )
     if semantic_meta == "banter":
-        return _conversational_reply(question, history=history, llm=llm, english=english)
+        return _conversational_reply(
+            question, history=history, llm=llm, english=english, degraded_reason=locals().get("nlu_error_code")
+        )
     social = _social_response(question, english=english, semantic_meta=semantic_meta)
     if social:
         code, answer = social
@@ -2457,9 +2479,11 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             if llm is None:
                 raise LLMProviderError("LLM client is not configured")
             draft = _generate_grounded(llm, prompt, by_id, codes, topic, question=effective_question)
-        except (LLMRateLimitError, LLMProviderError):
+        except (LLMRateLimitError, LLMProviderError) as prov_err:
             if allow_provider_fallback:
+                from campusai.llm.failures import public_provider_failure
                 from campusai.rag.uet_intent import fold_text as _fold_q
+                deg_code = locals().get("nlu_error_code") or public_provider_failure(prov_err)["error_code"]
                 folded_eff = _fold_q(effective_question)
                 sch_asked = bool(re.search(r"\b(?:hoc\s+bong|scholarships?|179|kkht)\b", folded_eff))
                 if is_qualitative_detail_query(effective_question):
@@ -2484,7 +2508,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     return _with_temporal_meta(
                         _attach_verified_media(
                             {**scope, "status": "answered", "answer": fb_text,
-                             "citations": citations, "degraded_fallback": True},
+                             "citations": citations, "degraded_fallback": True, "degraded_reason": deg_code},
                             question,
                             history,
                         ),

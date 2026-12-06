@@ -288,3 +288,60 @@ def test_50q_audit_fixes_unsupported_language_certs_style_adjust_task_refusal_an
     assert res_style.get("degraded_fallback") is True
     assert len(res_style.get("citations") or []) == 2
     assert len([ln for ln in res_style["answer"].splitlines() if ln.strip().startswith("- ")]) == 2
+
+
+def test_quota_failover_model_chain_and_expanded_zero_llm_direct_lookups(tmp_path, frozen_bm25_and_manifest, monkeypatch):
+    from campusai.llm.client import GeminiClient, LLMResponse
+    from campusai.llm.factory import create_llm
+
+    env = {"GEMINI_API_KEY": "unit-test-key-primary", "CAMPUSAI_MULTI_PROVIDER": "false"}
+    llm = create_llm(ROOT / "configs" / "free_llm.yaml", environ=env, state_root=tmp_path)
+    try:
+        assert isinstance(llm, GeminiClient)
+        assert llm.model == "gemini-3.5-flash-lite"
+        assert llm.quota_governor.policy.requests_per_day == 450
+        assert len(llm.fallback_clients) == 1
+        assert llm.fallback_clients[0].model == "gemini-3-flash-preview"
+
+        # Primary rate-limited -> seamlessly fails over to gemini-3-flash-preview
+        def fail_primary(*args, **kwargs):
+            raise LLMRateLimitError("primary_rpd_exhausted")
+
+        monkeypatch.setattr(llm, "_send", fail_primary)
+        monkeypatch.setattr(
+            llm.fallback_clients[0],
+            "complete",
+            lambda prompt, **kw: LLMResponse("Mình tản nhiệt bằng gió điều hòa phòng server FIT nên mát rượi nha 😄", {}, 12.0),
+        )
+        resp = llm.complete("Trưa nay trời nóng quá, bot có bị quá nhiệt không?")
+        assert "mát rượi" in resp.text
+    finally:
+        llm.close()
+
+    # Auto-pooling when >=2 distinct GEMINI_API_KEY* env vars exist
+    env_pool = {
+        "GEMINI_API_KEY": "unit-test-key-1",
+        "GEMINI_API_KEY_2": "unit-test-key-2",
+        "CAMPUSAI_MULTI_PROVIDER": "false",
+    }
+    llm_pool = create_llm(ROOT / "configs" / "free_llm.yaml", environ=env_pool, state_root=tmp_path / "pool")
+    try:
+        assert llm_pool.project_router is not None
+        assert llm_pool.project_router.project_count == 2
+    finally:
+        llm_pool.close()
+
+    # Broad tuition, plain methods, and SAT threshold run at 0 LLM calls (direct_lookup=True)
+    bm25, manifest = frozen_bm25_and_manifest
+    probe = _RateLimitedLLM()
+    app = make_uet_wsgi_app(bm25, None, probe, manifest=manifest)
+    for q in (
+        "Mức học phí các ngành đại học chính quy năm 2026 của UET dao động khoảng bao nhiêu?",
+        "Năm 2026 UET xét tuyển đại học chính quy theo những phương thức nào?",
+        "UET năm 2026 có xét tuyển bằng chứng chỉ SAT không và ngưỡng điểm tối thiểu bao nhiêu?",
+    ):
+        st, body = _wsgi_post_query(app, q)
+        assert st.startswith("200"), q
+        assert body.get("direct_lookup") is True, (q, body)
+        assert not body.get("degraded_fallback"), q
+    assert probe.calls == 0

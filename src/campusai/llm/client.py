@@ -553,6 +553,8 @@ class GeminiClient(OpenAICompatibleClient):
         project_timeout_failover: bool = False,
         project_failover_window_seconds: float = 10.0,
         overload_circuit_store=None,
+        overload_cooldown_seconds: int = 60,
+        fallback_clients: list[Any] | None = None,
         **kwargs: Any,
     ) -> None:
         if generation_config is not None and not isinstance(generation_config, dict):
@@ -603,9 +605,19 @@ class GeminiClient(OpenAICompatibleClient):
             raise ValueError('project timeout failover requires explicit independent project routing')
         self.project_timeout_failover = project_timeout_failover
         self.project_failover_window_seconds = project_failover_window_seconds
+        if type(overload_cooldown_seconds) is not int or not 1 <= overload_cooldown_seconds <= 300:
+            raise ValueError('overload_cooldown_seconds must be an integer between 1 and 300')
+        self.fallback_clients = list(fallback_clients or [])
         self.overload_circuit = (OverloadCircuit(overload_circuit_path, _safe_endpoint(endpoint),
+                                                 cooldown=overload_cooldown_seconds,
                                                  store=overload_circuit_store)
                                  if (overload_circuit_path or overload_circuit_store is not None) else None)
+
+    def close(self) -> None:
+        super().close()
+        fallbacks, self.fallback_clients = self.fallback_clients, []
+        for fb in fallbacks:
+            fb.close()
 
     @property
     def count_tokens_quota_governor(self):
@@ -937,7 +949,18 @@ class GeminiClient(OpenAICompatibleClient):
                 send_options['token_budget'] = budget
             if stream is not None:
                 send_options['stream'] = stream
-            data = self._send(request, **send_options)
+            try:
+                data = self._send(request, **send_options)
+            except (LLMRateLimitError, LLMProviderError) as primary_err:
+                if not self.fallback_clients or pdf_mode or stream is not None:
+                    raise
+                last_err: Exception = primary_err
+                for fb in self.fallback_clients:
+                    try:
+                        return fb.complete(prompt, **kwargs)
+                    except (LLMRateLimitError, LLMProviderError) as fb_err:
+                        last_err = fb_err
+                raise last_err
             try:
                 candidate = data["candidates"][0]
                 parts = candidate["content"]["parts"]

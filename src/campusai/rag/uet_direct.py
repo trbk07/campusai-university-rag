@@ -402,6 +402,8 @@ def _try_format_methods_with_scores(
     packed_rows: list[dict],
     *,
     english: bool,
+    all_items: list[dict] | None = None,
+    target_years: list[int] | None = None,
 ) -> tuple[str, list[dict], bool] | None:
     """Answer admission methods combined with IELTS / HSA / SAT scores & thresholds from verified corpus tables."""
     folded = fold_text(question)
@@ -421,10 +423,48 @@ def _try_format_methods_with_scores(
         re.search(r"\b(?:ielts|toefl)\b", folded)
         and re.search(r"\b(?:online|truc tuyen|o nha|tai nha|home edition|internet)\b", folded)
     )
-    if not (ielts_m or hsa_m or sat_m or asks_online_cert or (asks_sat and asks_threshold) or (asks_hsa and asks_threshold)):
+    asks_plain_methods = bool(
+        re.search(
+            r"\b(?:nhung\s+phuong\s+thuc|cac\s+phuong\s+thuc|phuong\s+thuc\s+(?:nao|gi|xet\s+tuyen|tuyen\s+sinh)|"
+            r"may\s+phuong\s+thuc|what\s+(?:admission\s+)?methods)\b",
+            folded,
+        )
+        and not re.search(
+            r"\b(?:uu\s+tien|cong\s+diem|quy\s+doi|ho\s+so|minh\s+chung|nguon\s+tuyen|dieu\s+kien|thang\s+diem|cong\s+thuc)\b",
+            folded,
+        )
+    )
+    if not (
+        ielts_m
+        or hsa_m
+        or sat_m
+        or asks_online_cert
+        or asks_plain_methods
+        or (asks_sat and asks_threshold)
+        or (asks_hsa and asks_threshold)
+    ):
         return None
+    eff_years = set(target_years or []) or {
+        int(r["metadata"]["admission_year"])
+        for r in packed_rows
+        if isinstance(r.get("metadata", {}).get("admission_year"), int)
+    }
     methods_rows = [r for r in packed_rows if r.get("metadata", {}).get("topic") == "methods"]
+    if all_items and (not methods_rows or (asks_sat and not any("2.2.3." in r.get("content", "").lower() for r in methods_rows)) or (asks_hsa and not any("2.2.2." in r.get("content", "").lower() for r in methods_rows))):
+        extra_m = [
+            r for r in all_items
+            if r.get("metadata", {}).get("topic") == "methods"
+            and (not eff_years or r.get("metadata", {}).get("admission_year") in eff_years)
+            and r not in methods_rows
+        ]
+        methods_rows = methods_rows + extra_m
     thresh_rows = [r for r in packed_rows if r.get("metadata", {}).get("topic") == "entry_threshold"]
+    if all_items and not thresh_rows and asks_threshold:
+        thresh_rows = [
+            r for r in all_items
+            if r.get("metadata", {}).get("topic") == "entry_threshold"
+            and (not eff_years or r.get("metadata", {}).get("admission_year") in eff_years)
+        ]
     if not methods_rows and not thresh_rows:
         return None
 
@@ -618,7 +658,15 @@ def _try_format_methods_with_scores(
                     f"Lưu ý về điểm thô tối thiểu: các nguồn công khai đã kiểm chứng của UET hiện **không công bố ngưỡng điểm thô riêng** hay bảng quy đổi điểm {exam_vi} sang thang 30, mà chỉ quy định ngưỡng đầu vào thống nhất theo thang điểm 30 sau quy đổi như trên."
                 )
 
-    min_sections = 1 if ((ielts_m and (conv_row or bonus_row)) or (sat_rule_row and asks_sat) or (hsa_rule_row and asks_hsa)) else 2
+    plain_overview = (
+        asks_plain_methods
+        and eff_years == {2026}
+        and overview_row is not None
+        and overview_row.get("metadata", {}).get("admission_year") == 2026
+    )
+    min_sections = 1 if (
+        plain_overview or (ielts_m and (conv_row or bonus_row)) or (sat_rule_row and asks_sat) or (hsa_rule_row and asks_hsa)
+    ) else 2
     if len(sections) < min_sections:
         return None
     return "\n\n".join(sections), used, True
@@ -2094,7 +2142,9 @@ def try_direct_verified_answer(
             or re.search(r"\b(?:ielts|toefl)\b", fold_text(effective_question))
         )
     ):
-        res = _try_format_methods_with_scores(question, packed_rows, english=english)
+        res = _try_format_methods_with_scores(
+            question, packed_rows, english=english, all_items=all_items, target_years=target_years
+        )
         if res is not None:
             return res
 
@@ -2229,19 +2279,36 @@ def try_direct_verified_answer(
             )
             return txt + extra, used_rows, used_e
 
+    folded = fold_text(effective_question)
+    if (
+        "tuition" in detected_topics
+        and detected_topics <= {"tuition", "programmes"}
+        and not requested_codes
+        and not matched_specific_prog
+        and not re.search(r"\b(?:chi\s+tieu|ma\s+nganh|to\s+hop|quota|major\s+code)\b", folded)
+    ):
+        t_pool = list(packed_rows)
+        if all_items:
+            eff_yrs = set(target_years or []) or {
+                int(r["metadata"]["admission_year"])
+                for r in packed_rows
+                if isinstance(r.get("metadata", {}).get("admission_year"), int)
+            }
+            t_pool = [
+                r for r in all_items
+                if r.get("metadata", {}).get("topic") == "tuition"
+                and (not eff_yrs or r.get("metadata", {}).get("admission_year") in eff_yrs)
+            ]
+        res = _try_format_general_tuition(t_pool, english=english)
+        if res is not None:
+            return res
     if not topic:
         return None
     # Keep multi-part or nuanced comparison queries on LLM reasoning.
     if len(detected_topics - {"hsa_exam"}) > 1 and topic != "programmes":
         return None
-    folded = fold_text(effective_question)
     if _COMPARISON_OR_NUANCE_RE.search(folded):
         return None
-
-    if topic == "tuition" and not requested_codes and not subject_hint:
-        res = _try_format_general_tuition(packed_rows, english=english)
-        if res is not None:
-            return res
 
     if topic == "contact":
         for row in packed_rows:
