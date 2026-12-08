@@ -1,5 +1,7 @@
 from hashlib import sha256
 
+from campusai.rag import uet_answer
+from campusai.retrieval.bm25_index import BM25Index
 from campusai.rag.uet_direct import (
     _extract_hsa_conversion_table,
     _try_format_cutoff_with_candidate_score,
@@ -105,3 +107,22 @@ def test_programme_with_blank_tie_break_field_is_not_exempt_from_general_note():
     assert rows == [cutoff, rule] and "để trống" in response and "điểm cộng thấp hơn" in response
     assert verified_cutoff_priority(question, [rule, cutoff], year=2023, subject_hint="CN17", english=False) is None
     assert _detected_topics("Tiêu chí phụ và học phí của CN17?") == {"cutoff", "tuition"}
+
+
+def test_compound_campus_lookup_preserves_both_parts_and_original_order(monkeypatch):
+    dorm_url = "https://css.vnu.edu.vn/example/"
+    club_url = "https://uet.vnu.edu.vn/example/"
+    row = {"chunk_id": "dorm", "doc_id": "dorm", "heading_path": [],
+           "content": "Sinh viên đăng ký nội trú tại cổng dangkynoitru.css.vnu.edu.vn.",
+           "metadata": {"admission_year": 2026, "topic": "dormitory", "status": "official", "canonical_url": dorm_url}}
+    index = BM25Index([row])
+    def club_result(question, **kwargs):
+        assert "Robotics" in question and "KTX" not in question
+        return {"status": "answered", "answer": "Có CLB Robotics [1].", "citations": [{"url": club_url}]}
+    monkeypatch.setattr(uet_answer, "_campus_explore_reply", club_result)
+    result = uet_answer.answer_uet("UET có CLB Robotics không? Đăng ký KTX Hòa Lạc năm 2026 ở đâu?", index, None, None)
+    assert [card["url"] for card in result["citations"]] == [club_url, dorm_url]
+    assert "Có CLB Robotics [1]" in result["answer"] and "dangkynoitru.css.vnu.edu.vn. [2]" in result["answer"]
+    missing = uet_answer.answer_uet("Đăng ký KTX năm 2025 ở đâu và UET có CLB Robotics không?", index, None, None)
+    assert "chưa tìm thấy hướng dẫn đăng ký" in missing["answer"] and "Có CLB Robotics [1]" in missing["answer"]
+    assert uet_answer._split_campus_requests("Cho xem ảnh CLB Robotics trong KTX Hòa Lạc") is None
