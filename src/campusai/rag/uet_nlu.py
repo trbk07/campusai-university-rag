@@ -173,9 +173,11 @@ _MATH_PREFIX_SUFFIX_RE = re.compile(
     r"(?:tinh\s+(?:giup\s+|ho\s+)?(?:minh\s+|em\s+|toi\s+)?|cho\s+(?:minh\s+)?hoi\s+|"
     r"ket\s+qua\s+(?:cua\s+)?|what\s+is\s+|calculate\s+)?"
     r"([0-9+\-*/().\s,]+?)"
-    r"(?:\s*=\s*(?:bao\s+nhieu|may|\?)?|\s*(?:bang|la)\s+(?:bao\s+nhieu|may)|\s*(?:equals?|is\s+what))?[?!.\s]*$",
+    r"(?:\s*=\s*(?:bao\s+nhieu|may|\?)?|\s*(?:bang|la|ra)\s+(?:bao\s+nhieu|may)|\s*(?:equals?|is\s+what))?[?!.\s]*$",
     re.I,
 )
+_SPOKEN_OPERATOR_RE = re.compile(r"(?<=\d)\s+(cong|tru|nhan|chia)\s+(?=\d)")
+_SPOKEN_OPERATORS = {"cong": "+", "tru": "-", "nhan": "*", "chia": "/"}
 
 
 def _eval_safe_ast(node: ast.AST, depth: int = 0) -> float:
@@ -218,6 +220,7 @@ def try_simple_arithmetic(question: str) -> str | None:
         return None
     folded = unicodedata.normalize("NFD", raw.casefold()).replace("đ", "d")
     folded = "".join(ch for ch in folded if not unicodedata.combining(ch))
+    folded = _SPOKEN_OPERATOR_RE.sub(lambda match: _SPOKEN_OPERATORS[match[1]], folded)
     match = _MATH_PREFIX_SUFFIX_RE.match(folded)
     if not match:
         return None

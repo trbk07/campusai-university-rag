@@ -22,7 +22,7 @@ _TOPICS = {
     "tuition": r"\b(?:hoc ph[iy]|tuition|tuition fees?|cost)\b",
     "scholarships": r"\b(?:hoc bong|scholarships?)\b",
     "contact": r"\b(?:lien he|so dien thoai|sdt|hotline|email|e mail|tu van|dia chi(?!(?:\s+web|\s+website|\s+dang\s+ky|\s+nop\s+truc\s+tuyen|\s+truy\s+cap)\b)|contacts?|phone)\b",
-    "cutoff": r"\b(?:diem chuan|diem trung tuyen|lay\s+(?:bao\s+nhieu|bn|bnh|may)\s+diem|(?:bao\s+nhieu|bn|bnh|may)\s+diem|diem\s+(?:dau\s+vao|thi|xet)|cutoffs?|admission scores?)\b",
+    "cutoff": r"\b(?:diem chuan|diem trung tuyen|tieu chi phu|tie[- ]break(?:er)?|lay\s+(?:bao\s+nhieu|bn|bnh|may)\s+diem|(?:bao\s+nhieu|bn|bnh|may)\s+diem|diem\s+(?:dau\s+vao|thi|xet)|cutoffs?|admission scores?)\b",
     "entry_threshold": r"\b(?:nguong(?: dau vao| bao dam)?|diem san|entry threshold|minimum score)\b",
     "enrolment": r"\b(?:ho\s+so\s+nhap\s+hoc|thu\s+tuc\s+nhap\s+hoc|xac\s+nhan\s+nhap\s+hoc|minh\s+chung|studenthub|enrol[l]?ment|giay\s+khai\s+sinh|ban\s+chinh|ban\s+sao(?:\s+y)?|giay\s+bao\s+trung\s+tuyen|giay\s+kham\s+suc\s+khoe|nghia\s+vu\s+quan\s+su|(?<!sinh vien moi )(?<!sinh vien )nhap hoc)\b",
     "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen|han dang ky|ma truong|ma co so|le phi xet tuyen|(?:toi da|may|bao nhieu)\s+nguyen vong|dia chi\s+(?:web|dang ky|nop truc tuyen))\b",
@@ -108,7 +108,9 @@ _LEADING_GREETING = re.compile(
     re.I,
 )
 _CORRECTION_CUE = re.compile(
-    r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|(?<!quy\s)doi\s+sang|chuyen\s+sang|thay\s+bang|(?:khong|ko)\s+phai\s+cn\d+)\b"
+    r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|"
+    r"(?<!quy\s)doi\s+sang(?!\s+(?:[a-z]\d{2}|thang\s+(?:diem\s+)?\d+)\b)|"
+    r"chuyen\s+sang|thay\s+bang|(?:khong|ko)\s+phai\s+cn\d+)\b"
 )
 _MULTI_YEAR_ANAPHORA = re.compile(
     r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren|vua\s+(?:noi|roi|hoi|nhac|ke))|"
@@ -273,7 +275,7 @@ def _programme_subject(question, items=None):
     # Keep only the named programme, never earlier factual prose or amounts.
     match = re.search(
         r"\bng[àa]nh\s+(?!(?:đó|do|này|nay|ấy|ay|nào|nao|gì|gi|vừa\s+nãy|vua\s+nay|ban\s+nãy|ban\s+nay|lúc\s+nãy|luc\s+nay|vừa\s+rồi|vua\s+roi|trên|tren|kia|"
-        r"đào\s+tạo|dao\s+tao|học|hoc|tuyển\s+sinh|tuyen\s+sinh|mới|moi|khác|khac|đại\s+học|dai\s+hoc|chính\s+quy|chinh\s+quy|phù\s+hợp|phu\s+hop)\b)([^?.!;\n]+)",
+        r"đào\s+tạo|dao\s+tao|học|hoc|tuyển\s+sinh|tuyen\s+sinh|mới|moi|khác|khac|đại\s+học|dai\s+hoc|chính\s+quy|chinh\s+quy|phù\s+hợp|phu\s+hop|kèm|kem|và|va)\b)([^?.!;\n]+)",
         expanded,
         re.I,
     )
@@ -318,7 +320,7 @@ def _detected_topics(question):
         if re.search(r"\bnguong\b", folded):
             topics.discard("cutoff")
     if "tuition" in topics and re.search(r"\bhoc phi\b", folded) and not re.search(
-        r"\b(?:diem chuan|diem trung tuyen|diem dau vao)\b", folded
+        r"\b(?:diem chuan|diem trung tuyen|diem dau vao|tieu chi phu|tie[- ]break(?:er)?)\b", folded
     ):
         topics.discard("cutoff")
     if "cutoff" in topics and re.search(r"\bdiem\s+(?:ielts|toefl|hsa|sat|tsa)\b", folded) and not re.search(
@@ -536,6 +538,76 @@ def _infer_temporal_mode(question, multi_years, year, *, items=None) -> str:
     if year is not None:
         return "single_year"
     return "unspecified"
+
+
+_SCORE_REVISION_START = re.compile(r"^(?:(?:a|em|minh|toi|t|the|vay)\s+)*(?:con|neu|sua|chinh|doi|tang|giam|cap nhat)\b")
+_SCORE_VALUE = re.compile(r"(?<!\w)(?<!\d[.,])\d{2,3}(?:[.,]\d{1,2})?(?!\w|[.,]\d)")
+_PREFERENCE_VALUE = re.compile(r"\b(?:nv|nguyện\s+vọng|nguyen\s+vong)\s*(?:(?:thứ|thu)\s+)?(\d{1,2})\b", re.I)
+_BONUS_VALUE = re.compile(r"\b(?:điểm\s+cộng|diem\s+cong|bonus\s+points?)\s*(?:(?:của|cua)\s+(?:em|mình|minh|tôi|toi)\s*)?(?:là\s+|la\s+|[:=]\s*)?(\d{1,2}(?:[.,]\d{1,2})?)(?!\d|[.,]\d)", re.I)
+_SCORE_SCALE = re.compile(r"/\s*(?:30|150)\b")
+
+
+def candidate_bonus_field(question):
+    """Capture a single explicitly labelled bonus, never infer it from the total."""
+    matches = list(_BONUS_VALUE.finditer(question))
+    return matches[0] if len(matches) == 1 else None
+
+
+def _score_revision_values(question):
+    return _SCORE_VALUE.findall(_SCORE_SCALE.sub("", _BONUS_VALUE.sub("", _PREFERENCE_VALUE.sub("", question))))
+
+
+def resolve_admissions_score_revision(question, history, *, items=None):
+    """Resolve an explicitly revised score from an identifiable recent score task."""
+    current = _fold(question).strip()
+    current_bonus = candidate_bonus_field(question)
+    if not _SCORE_REVISION_START.search(current) and not (current_bonus and re.match(r"^(?:diem cong|bonus points?)\b", current)):
+        return None
+    if re.search(r"\d\s*(?:trieu|nghin|dong|tuoi|phan tram)\b", current):
+        return None
+    if _programme_subject(question, items=items) or _requested_years(question):
+        return None
+    current_nv = _PREFERENCE_VALUE.search(question)
+    if current_bonus is None and (_BONUS_VALUE.search(question) or re.search(r"\bdiem cong khong phai\b", current)):
+        return None
+    values = _score_revision_values(question)
+    if not history or len(values) > 1 or (not values and current_bonus is None and current_nv is None):
+        return None
+    value = values[0] if values else None
+    carried_nv = current_nv.group(1) if current_nv else None
+    carried_bonus = current_bonus.group(1) if current_bonus else None
+    for role, anchor in reversed(validate_history(history)[-8:]):
+        if role != "user":
+            continue
+        anchor_text = _fold(anchor)
+        if not carried_nv and (nv := _PREFERENCE_VALUE.search(anchor)):
+            carried_nv = nv.group(1)
+        if carried_bonus is None and (bonus := candidate_bonus_field(anchor)):
+            carried_bonus = bonus.group(1)
+        years = _requested_years(anchor)
+        if len(years) == 1 and re.search(r"\bhsa\b", anchor_text) and re.search(r"\bquy doi\b|\ba00\b", anchor_text):
+            if value and value.isdigit() and not (current_nv or current_bonus):
+                return f"Điểm HSA {value} quy đổi A00 năm {next(iter(years))} là bao nhiêu?"
+            return None
+        subject = _programme_subject(anchor, items=items)
+        if value is None:
+            prior_scores = _score_revision_values(anchor)
+            if len(prior_scores) > 1:
+                return None
+            if prior_scores:
+                value = prior_scores[0]
+        if len(years) == 1 and subject and re.search(r"\bdiem xet\b", anchor_text):
+            if value is None or not 10 <= float(value.replace(",", ".")) <= 30:
+                return None
+            preference = f", nguyện vọng {carried_nv}" if carried_nv else ""
+            bonus = f", điểm cộng {carried_bonus}" if carried_bonus is not None else ""
+            method = " ".join(dict.fromkeys(_METHOD.findall(anchor)))
+            year = next(iter(years))
+            return f"{subject} năm {year}, điểm xét tuyển {method} {value}/30{preference}{bonus}: có đỗ không theo mốc điểm chuẩn và tiêu chí phụ?"
+        is_bonus_reply = bool(bonus := candidate_bonus_field(anchor)) and anchor.startswith(bonus.group(0))
+        if subject or years or not (_SCORE_REVISION_START.search(anchor_text.strip()) or is_bonus_reply):
+            break
+    return None
 
 
 def resolve_uet_question(question, history=None, *, selected_year=None, items=None):

@@ -763,3 +763,19 @@ The existing “điểm sàn” wording and an in-memory topic-restoration diagn
 UET's results notice applies the tie-break to applicants with the same admissions score at the end of the list. Lower bonus points take precedence, followed by a higher preference ranking. CN19's row also identifies the published boundary (25.67, bonus points at most 0.5 and preference rank at most 7). CN1's row leaves its programme-specific tie-break cell blank. The reviewed HTML manifest selected the table. The note is a separate block that the parser already extracts. [UET's 2026 results and notes](https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/)
 
 Added the original note as one source-bound record in a 294-row local review snapshot. Exact top-five evidence rose from 0/6 to 4/6 on the fixed tie-break questions. The broad rule reached rank 14 and entered the captured prompt. The CN19 question phrased only as “tiêu chí phụ” still missed both required records. The general note displaced the CN19 row at rank one on a plain cutoff question, while the direct answer still gave the original programme value and citation. The established admissions diagnostic stayed at 18/19 answerable and 1/1 absence. Retain the candidate locally while the remaining intent and ranking failures are open. [Cutoff tie-break review](docs/evidence/uet-corpus-review-20261205/cutoff-tiebreak-20261206.json)
+
+### December 8 local recovery candidate
+
+The reviewed 2026 threshold source snapshot matches the official page by SHA-256. Its frozen manifest selected the threshold section and omitted the HSA conversion table. The separate lexical overlay now retains both parallel sets of conversion columns as individually cited records and preserves the baseline snapshot. The candidate adds 66 HSA values and one formula to the existing 255-record expanded base. Local browser observations confirmed direct and follow-up HSA lookups, an out-of-range reply, score revisions around programme cutoffs, academic-year qualifiers, and retention of an arithmetic result alongside cited tuition in a shortened reply. The local candidate disables the external provider. Production activation, combined tie-break completeness, and remaining advising and scope issues are open.
+
+
+### December 8 tie-break and follow-up verification
+
+The official cutoff notice includes a priority note that is independent of
+programme-specific table cells. The opt-in lexical overlay adds that note
+under a separate topic, without displacing score rows on ordinary lookups.
+Within the same year and source, explicit tie-break lookups can cite both
+records. At the cutoff boundary the assistant requests missing bonus points
+and keeps the user's score and preference when the answer supplies them.
+This change is scoped to the reviewed candidate and preserves the pinned
+production defaults.

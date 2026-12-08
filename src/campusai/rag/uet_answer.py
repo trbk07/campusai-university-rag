@@ -11,9 +11,14 @@ from campusai.deployment.config.bot_identity import (
     get_bot_author_statement,
 )
 from campusai.llm.client import LLMError, LLMRateLimitError, LLMProviderError, LLMResponseError
-from campusai.rag.context import meaningless_fragment
+from campusai.rag.context import meaningless_fragment, validate_history
 from campusai.rag.grounding import validate_quote
-from campusai.rag.uet_direct import build_provider_fallback, try_direct_verified_answer
+from campusai.rag.uet_direct import (
+    build_provider_fallback,
+    explicit_hsa_score,
+    try_direct_verified_answer,
+    verified_cutoff_priority,
+)
 from campusai.rag.uet_evidence import (
     _detected_topics,
     _programme_subject,
@@ -23,6 +28,7 @@ from campusai.rag.uet_evidence import (
     latest_official_year,
     normalize_student_query,
     requested_academic_period,
+    resolve_admissions_score_revision,
     resolve_uet_question,
 )
 from campusai.rag.uet_intent import classify_semantic_intent, is_english_query, normalize_smart_punctuation
@@ -395,6 +401,7 @@ def _split_mixed_clauses(question: str) -> list[str]:
     rough = [part.strip() for part in re.split(r"[?;\n]+|(?<!\d)\.\s+|,\s+|(?<!\d),(?!\d)", question) if part.strip()]
     clauses: list[str] = []
     for chunk in rough:
+        chunk = re.sub(r"^(?:và|va|and)\s+", "", chunk, flags=re.I)
         parts = re.split(
             r"\s+(?:với\s+lại|voi\s+lai|tiện\s+thể|tien\s+the|\b(?:và|va|với|voi|còn|con|đồng\s+thời|ngoài\s+ra|and)\b)\s+",
             chunk,
@@ -1882,11 +1889,20 @@ def _inherit_style_adjust_grounding(
             if ln.strip() and re.search(r"\[\d+\]", ln)
         ]
         if prev_blocks:
-            m_lim = re.search(r"\b([1-5])\s*(?:gach\s+dau\s+dong|y|dong|bullet|point)", _fold_policy_text(question))
+            previous_user = next((text for role, text in reversed(validate_history(history)) if role == "user"), "")
+            math_results = [v for clause in _split_mixed_clauses(previous_user)
+                            if (v := try_simple_arithmetic(clause)) is not None]
+            if math_results:
+                prefix = "Calculation: " if english else "Kết quả phép tính: "
+                prev_blocks.insert(0, prefix + ", ".join(math_results) + ".")
+            m_lim = re.search(r"\b([1-5]|mot|hai|ba|bon|nam)\s*(?:gach\s+dau\s+dong|y|dong|bullet|point)\b", _fold_policy_text(question))
             if m_lim:
-                lim = int(m_lim.group(1))
+                limit = m_lim.group(1)
+                lim = int(limit) if limit.isdigit() else ("mot", "hai", "ba", "bon", "nam").index(limit) + 1
                 if len(prev_blocks) > lim and lim >= 1:
-                    if lim == 2 and len(prev_blocks) == 3:
+                    if math_results:
+                        prev_blocks = prev_blocks[:lim - 1] + [" ".join(prev_blocks[lim - 1:])]
+                    elif lim == 2 and len(prev_blocks) == 3:
                         prev_blocks = [f"{prev_blocks[0]} {prev_blocks[1]}", prev_blocks[2]]
                     else:
                         prev_blocks = prev_blocks[:lim]
@@ -1928,7 +1944,38 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         raise ValueError("Invalid UET generation mode")
     english = _is_english_query(question)
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
-    if not _skip_nlu and can_use_semantic_nlu(llm) and not should_skip_nlu_fast_path(question, history=history):
+    if items and re.search(r"\b(?:tieu chi phu|tie breaker|tie break)\b", _fold_policy_text(question)):
+        years = _requested_years(question)
+        topic_hints = _detected_topics(question)
+        if len(years) <= 1 and topic_hints <= {"cutoff", "programmes"}:
+            year = next(iter(years), selected_year or latest_official_year(items))
+            subject = _programme_subject(question, items=items)
+            if (subject or re.search(r"\b(?:uet|dhcn|vnu)\b", _fold_policy_text(question))) and not _policy_response(
+                question, year=year, english=english, latest_official=latest_official_year(items)
+            ):
+                priority = verified_cutoff_priority(question, items, year=year, subject_hint=subject, english=english)
+                if priority is not None:
+                    answer, rows = priority
+                    citations, _ = _merge_citations(list(range(1, len(rows) + 1)), dict(enumerate(rows, 1)))
+                    return {"status": "answered", "year": year, "topic": "cutoff", "answer": answer,
+                            "citations": citations, "direct_lookup": True}
+    if (explicit_hsa_score(question) and len(_requested_years(question)) == 1
+            and _detected_topics(question) <= {"methods", "hsa_exam", "entry_threshold", "cutoff"}
+            and not any(try_simple_arithmetic(part) is not None for part in _split_mixed_clauses(question))):
+        _skip_decompose = _skip_nlu = True
+    score_revision = resolve_admissions_score_revision(question, history, items=items)
+    if score_revision is not None:
+        return answer_uet(
+            score_revision, bm25, dense, llm, selected_year=selected_year, history=history,
+            generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
+            _skip_decompose=True, _skip_nlu=True, last_turn_meta=last_turn_meta,
+        )
+    mixed_math = False
+    if not _skip_decompose and not _skip_nlu:
+        parts = _split_mixed_clauses(question)
+        mixed_math = (len(parts) > 1 and any(try_simple_arithmetic(part) is not None for part in parts)
+                      and any(_detected_topics(part) or _programme_subject(part, items=items) for part in parts))
+    if not _skip_nlu and not mixed_math and can_use_semantic_nlu(llm) and not should_skip_nlu_fast_path(question, history=history):
         quick_sem = classify_semantic_intent(
             question,
             has_programme=bool(_programme_subject(question, items=items)),
@@ -2273,10 +2320,10 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         has_year=bool(_requested_years(question)),
         has_history=bool(history),
     )
-    if not _skip_decompose and not (
+    if not _skip_decompose and (mixed_math or not (
         whole_sem_pre["kind"] == "meta"
         and whole_sem_pre["intent"] in {"career_advisory", "general_knowledge", "banter", "style_adjust"}
-    ):
+    )):
         # Do not split a single-intent private_submission refusal unless another independent clause (e.g. capability or arithmetic) is present.
         clauses = _split_mixed_clauses(question)
         if len(clauses) >= 2 and whole_sem_pre["kind"] == "meta" and whole_sem_pre["intent"] == "private_submission":
@@ -2348,6 +2395,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     admissions_clauses.append(cl)
                 elif re.search(r"\b(?:hoan\s+canh|kho\s+khan|it\s+tien|ngheo|gia\s+dinh|ap\s+luc|lo\s+lang|stress|so\s+truot|so\s+rot)\b", cl_folded) and not cl_topics:
                     admissions_clauses.append(cl)
+                elif cl_yr and re.fullmatch(r"\s*(?:(?:trong|vao|cho)\s+)?(?:nam|mua|ky|khoa)\s+20\d{2}\s*", cl_folded):
+                    admissions_clauses.append(cl)
                 elif not is_followup_fragment and (
                     (cl_pol and cl_pol[0] == "outside_scope")
                     or (cl_sem["kind"] == "meta" and cl_sem["intent"] == "outside_scope" and not cl_topics)
@@ -2381,7 +2430,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 sub_res = answer_uet(
                     sub_q, bm25, dense, llm, selected_year=selected_year, history=history,
                     generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
-                    _skip_decompose=True,
+                    _skip_decompose=True, _skip_nlu=mixed_math,
                 )
                 extra_blocks = list(meta_prefixes)
                 if outside_clauses:

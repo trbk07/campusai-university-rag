@@ -660,7 +660,8 @@ def classify_semantic_intent(
         and not has_year
         and re.search(
             r"\b(?:tom\s+tat|rut\s+gon|ngan\s+(?:gon|lai|thoi)|noi\s+ngan|gach\s+dau\s+dong|"
-            r"viet\s+(?:ngan|gon)|summar(?:ize|ise)|condense|shorter|briefly)\b",
+            r"viet\s+(?:ngan|gon)|summar(?:ize|ise)|condense|shorter|briefly|"
+            r"(?:chot|viet|chi|dung)\s+(?:[1-5]|mot|hai|ba|bon|nam)\s+dong)\b",
             folded,
         )
     ):
