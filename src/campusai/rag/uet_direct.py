@@ -6,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 from difflib import SequenceMatcher
 import re
 
-from campusai.rag.uet_evidence import candidate_bonus_field
+from campusai.rag.uet_evidence import asks_institution_code, candidate_bonus_field
 from campusai.rag.uet_intent import fold_text
 
 
@@ -3348,10 +3348,14 @@ def try_direct_verified_answer(
     if topic == "applications":
         if (
             not re.search(r"\b(?:(?:toi\s+da|bao\s+nhieu|may)\s+nguyen\s+vong|cong dang ky|dkytuyensinh|portal|le phi|fee|how many preferences)\b", folded)
-            and re.search(r"\b(?:ma\s+truong|ma\s+co\s+so|school\s+code|institution\s+code)\b", folded)
+            and asks_institution_code(folded)
         ):
             code_row = next(
-                (r for r in (packed_rows + list(all_items or [])) if "mã cơ sở đào tạo trong tuyển sinh" in r.get("content", "").lower()),
+                (
+                    r for r in (packed_rows + list(all_items or []))
+                    if "mã cơ sở đào tạo trong tuyển sinh" in r.get("content", "").lower()
+                    and (not target_years or r.get("metadata", {}).get("admission_year") in target_years)
+                ),
                 None,
             )
             if code_row is not None:
