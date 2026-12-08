@@ -1390,7 +1390,8 @@ stop.addEventListener("click", () => {
 
 const topics = {cutoff: "điểm chuẩn", tuition: "học phí", scholarships: "học bổng (NĐ 179)", contact: "liên hệ",
   programmes: "ngành/chỉ tiêu", methods: "phương thức",
-  entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến"};
+  entry_threshold: "ngưỡng đầu vào", enrolment: "nhập học", applications: "đăng ký", hsa_exam: "kỳ thi HSA dự kiến",
+  cutoff_tiebreak: "tiêu chí phụ", dormitory: "ký túc xá", student_life: "đời sống sinh viên"};
 
 let splashStartedAt = Date.now();
 let splashHideTimer = null;
@@ -1464,7 +1465,6 @@ async function loadReadiness(attempt = 0) {
     if (data.index_built_at && !Number.isNaN(built.valueOf())) {
       coverage.append(element("span", "coverage-row", "Chỉ mục tạo ngày " + built.toLocaleDateString("vi-VN") + ". Không đồng bộ nguồn trực tiếp."));
     }
-    coverage.append(element("span", "coverage-row", "Lưu ý: Chưa gồm đề cương chi tiết môn học, KTX Hòa Lạc hoặc học bổng KKHT."));
     if (attempt > 0) status.textContent = "Máy chủ dữ liệu đã sẵn sàng.";
     dismissStartupSplash({focusComposer: true});
   } catch (error) {
