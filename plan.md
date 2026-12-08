@@ -779,3 +779,9 @@ records. At the cutoff boundary the assistant requests missing bonus points
 and keeps the user's score and preference when the answer supplies them.
 This change is scoped to the reviewed candidate and preserves the pinned
 production defaults.
+
+### Quality recovery verification (2026-12-09)
+
+- PR #1 merged at `6372ca23`. Validated local HSA conversion, cutoff tie-break rules and independent dormitory and club intents against the reviewed 323-item corpus.
+- The Lite packaging change verifies the archive and index hashes at build time. Both embedded profiles passed the isolated Linux runtime check in GitHub Actions ([frozen](https://github.com/trbk07/campusai-university-rag/actions/runs/48130681946), [candidate](https://github.com/trbk07/campusai-university-rag/actions/runs/48130675599)). The frozen profile is still the default.
+- Production readiness reports the frozen snapshot. Final conversational acceptance with the candidate corpus and production provider remains open, along with ambiguous school codes, unknown programmes, fallback relevance and production-only UI checks.
