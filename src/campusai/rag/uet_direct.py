@@ -3309,15 +3309,13 @@ def build_provider_fallback(
     if question and candidates:
         q_tokens = {
             tok for tok in fold_text(question).split()
-            if len(tok) >= 3 and tok not in _FALLBACK_STOPWORDS
+            if (len(tok) >= 3 or tok in {"ma", "ai", "cn"}) and tok not in _FALLBACK_STOPWORDS
         }
         if q_tokens:
-            scored_cands = []
-            for idx, row in enumerate(candidates):
-                row_tokens = set(fold_text(str(row.get("content") or "")).split())
-                overlap = len(q_tokens & row_tokens)
-                scored_cands.append((overlap, -idx, row))
-            relevant = [r for ov, _, r in sorted(scored_cands, key=lambda x: (-x[0], x[1])) if ov >= 1]
+            relevant = [
+                row for row in candidates
+                if q_tokens & set(fold_text(str(row.get("content") or "")).split())
+            ]
             if relevant:
                 candidates = relevant
             elif not topic and not requested_codes:
@@ -3344,13 +3342,13 @@ def build_provider_fallback(
         "provider_overloaded": "Nhà cung cấp AI hiện đang quá tải",
         "provider_timeout": "Nhà cung cấp AI phản hồi quá thời gian chờ",
         "provider_unavailable": "Nhà cung cấp AI hiện tạm gián đoạn",
-    }.get(degraded_reason or "", "Khâu tổng hợp AI tạm thời gián đoạn")
+    }.get(degraded_reason or "", "Hệ thống AI tạm thời chạm hạn mức hoặc quá tải")
     reason_en = {
         "provider_rate_limited": "The AI provider is temporarily rate-limited",
         "provider_overloaded": "The AI provider is temporarily overloaded",
         "provider_timeout": "The AI provider timed out",
         "provider_unavailable": "The AI provider is temporarily unavailable",
-    }.get(degraded_reason or "", "AI synthesis is temporarily unavailable")
+    }.get(degraded_reason or "", "AI generation is temporarily rate-limited or overloaded")
     header = (
         f"{reason_en}; below are verified excerpts directly relevant to your question from VNU-UET official sources (you may retry shortly for a synthesized reply):"
         if english else
