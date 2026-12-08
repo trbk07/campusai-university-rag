@@ -9,7 +9,7 @@ COPY releases/uet/reviewed-index-20261129.manifest.json releases/uet/reviewed-in
 COPY releases/uet/quality-recovery-candidate.zip /tmp/uet-release/
 COPY configs/uet_lite_bm25.yaml /tmp/uet-release/
 COPY scripts/operations/install_lite_release.py /tmp/install_lite_release.py
-ARG UET_LITE_INDEX_VARIANT=frozen
+ARG UET_LITE_INDEX_VARIANT=quality-recovery
 RUN pip install --no-cache-dir -r requirements-lite.txt \
     && python /tmp/install_lite_release.py "$UET_LITE_INDEX_VARIANT" /tmp/uet-release /app/index \
     && rm -rf /tmp/uet-release /tmp/install_lite_release.py \
