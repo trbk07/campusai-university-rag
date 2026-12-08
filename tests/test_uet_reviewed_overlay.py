@@ -10,6 +10,7 @@ from campusai.rag.uet_direct import (
 )
 from campusai.rag.uet_evidence import _detected_topics, _programme_subject, resolve_admissions_score_revision
 from campusai.rag.uet_nlu import try_simple_arithmetic
+from campusai.rag.uet_media import parse_media_constraints, search_campus_overview
 from scripts.operations.build_uet_index import records
 
 
@@ -126,3 +127,10 @@ def test_compound_campus_lookup_preserves_both_parts_and_original_order(monkeypa
     missing = uet_answer.answer_uet("Đăng ký KTX năm 2025 ở đâu và UET có CLB Robotics không?", index, None, None)
     assert "chưa tìm thấy hướng dẫn đăng ký" in missing["answer"] and "Có CLB Robotics [1]" in missing["answer"]
     assert uet_answer._split_campus_requests("Cho xem ảnh CLB Robotics trong KTX Hòa Lạc") is None
+
+
+def test_full_club_name_does_not_turn_the_club_into_an_exclusion():
+    for question in ("Trường có câu lạc bộ Robotics không?", "Câu lạc bộ Robotics của UET"):
+        assert parse_media_constraints(question)["excluded_terms"] == set()
+        assert any("Robotics" in entry["title"] for entry in search_campus_overview(question))
+    assert "robotics" in parse_media_constraints("Xem ảnh CLB, bỏ Robotics.")["excluded_terms"]
