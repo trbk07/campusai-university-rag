@@ -1,4 +1,6 @@
 from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile
 
 from campusai.rag import uet_answer
 from campusai.retrieval.bm25_index import BM25Index
@@ -12,6 +14,35 @@ from campusai.rag.uet_evidence import _detected_topics, _programme_subject, reso
 from campusai.rag.uet_nlu import try_simple_arithmetic
 from campusai.rag.uet_media import parse_media_constraints, search_campus_overview
 from scripts.operations.build_uet_index import records
+from scripts.operations.uet_lite import load_lite_index
+
+
+def test_institution_identifier_uses_verified_record_and_year(tmp_path):
+    release = Path(__file__).resolve().parents[1] / "releases/uet/quality-recovery-candidate.zip"
+    with ZipFile(release) as archive:
+        for name in ("bm25.json", "sources.json", "manifest.yaml"):
+            (tmp_path / name).write_bytes(archive.read(name))
+    index, _ = load_lite_index(tmp_path, config=tmp_path / "manifest.yaml")
+
+    for text in (
+        "Ký hiệu của UET trên phiếu nguyện vọng 2026 là gì?",
+        "ki hieu co so dao tao uet 2026 la gi",
+        "UET đăng ký nguyện vọng bằng mã nào năm 2026?",
+    ):
+        result = uet_answer.answer_uet(text, index, None, None)
+        assert result["status"] == "answered"
+        assert "**QHI**" in result["answer"] and "2026" in result["answer"]
+        assert any("Thong-tin-tuyen-sinh-DHCQ-nam-2026" in item["url"] for item in result["citations"])
+
+    wrong_year = uet_answer.answer_uet(
+        "Ký hiệu trường UET trên phiếu nguyện vọng 2027 là gì?", index, None, None)
+    assert wrong_year["status"] == "insufficient_evidence"
+    assert "QHI" not in wrong_year["answer"]
+
+    major = uet_answer.answer_uet(
+        "Ký hiệu ngành Trí tuệ nhân tạo của UET năm 2026 là gì?", index, None, None)
+    assert major["status"] == "answered"
+    assert "CN12" in major["answer"] and "QHI" not in major["answer"]
 
 
 def test_parallel_table_groups_emit_independent_provenanced_rows(tmp_path):

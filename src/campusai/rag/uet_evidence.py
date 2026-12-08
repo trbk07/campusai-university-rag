@@ -25,7 +25,7 @@ _TOPICS = {
     "cutoff": r"\b(?:diem chuan|diem trung tuyen|tieu chi phu|tie[- ]break(?:er)?|lay\s+(?:bao\s+nhieu|bn|bnh|may)\s+diem|(?:bao\s+nhieu|bn|bnh|may)\s+diem|diem\s+(?:dau\s+vao|thi|xet)|cutoffs?|admission scores?)\b",
     "entry_threshold": r"\b(?:nguong(?: dau vao| bao dam)?|diem san|entry threshold|minimum score)\b",
     "enrolment": r"\b(?:ho\s+so\s+nhap\s+hoc|thu\s+tuc\s+nhap\s+hoc|xac\s+nhan\s+nhap\s+hoc|minh\s+chung|studenthub|enrol[l]?ment|giay\s+khai\s+sinh|ban\s+chinh|ban\s+sao(?:\s+y)?|giay\s+bao\s+trung\s+tuyen|giay\s+kham\s+suc\s+khoe|nghia\s+vu\s+quan\s+su|(?<!sinh vien moi )(?<!sinh vien )nhap hoc)\b",
-    "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen|han dang ky|ma truong|ma co so|le phi xet tuyen|(?:toi da|may|bao nhieu)\s+nguyen vong|dia chi\s+(?:web|dang ky|nop truc tuyen))\b",
+    "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen|han dang ky|le phi xet tuyen|(?:toi da|may|bao nhieu)\s+nguyen vong|dia chi\s+(?:web|dang ky|nop truc tuyen))\b",
     "programmes": r"\b(?:nganh nao|cac nganh|danh sach nganh|chi tieu|so luong tuyen sinh|dao tao nhung nganh|co\s+(?:mo\s+|tuyen(?:\s+sinh)?\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)|programmes?|majors?|quotas?)\b",
     "methods": r"\b(?:(?<!cung\s)phuong thuc|to hop|dieu kien xet tuyen|xet tuyen bang cach nao|dung chung|nguon\s+(?:tuyen|xet\s+tuyen)|admissions methods)\b",
     "dormitory": r"\b(?:ky tuc xa|ktx|noi tru|phong o|dormitory|dorm)\b",
@@ -302,12 +302,29 @@ def _needs_programme(question, topic, subject):
     return False
 
 
+def asks_institution_code(folded: str) -> bool:
+    """Identify an institution-level identifier request in normalized text."""
+    if re.search(
+        r"\b(?:(?:ma|k[yi] hieu) (?:cua )?(?:truong|co so|uet|dhcn)|school code|institution code)\b",
+        folded,
+    ):
+        return True
+    return all(re.search(pattern, folded) for pattern in (
+        r"\b(?:uet|dhcn|truong)\b",
+        r"\b(?:nguyen vong|dang ky xet tuyen)\b",
+        r"\b(?:ma|k[yi] hieu) (?:nao|gi)\b",
+    )) and not re.search(r"\b(?:nganh|chuong trinh|to hop|cn\d+)\b", folded)
+
+
 def _detected_topics(question):
     expanded = normalize_student_query(question)
     folded = _fold(expanded)
     topics = {
         topic for topic, pattern in _TOPICS.items() if re.search(pattern, folded)
     }
+    institution_code = asks_institution_code(folded)
+    if institution_code:
+        topics.add("applications")
     if "enrolment" in topics:
         topics.discard("methods")
         if re.search(r"\b(?:nop(?:\s+truc\s+tuyen)?\s+(?:o|qua|tai)\s+dau|dia chi dang ky)\b", folded):
@@ -342,8 +359,8 @@ def _detected_topics(question):
         topics.add("methods")
         if re.search(r"\bhsa\b", folded) and re.search(r"\b(?:quy doi|bang tra|a00)\b", folded) and not re.search(r"\b(?:nguong\s+dau\s+vao\s+la|diem\s+san\s+la|phan\s+biet)\b", folded):
             topics.discard("entry_threshold")
-    if "applications" in topics and _METHOD.search(expanded) and not re.search(
-        r"\b(?:cong nop ho so|dia chi dang ky|application portal|ma truong|ma co so|le phi)\b", folded
+    if "applications" in topics and _METHOD.search(expanded) and not institution_code and not re.search(
+        r"\b(?:cong nop ho so|dia chi dang ky|application portal|le phi)\b", folded
     ):
         topics.discard("applications")
         if not topics:
