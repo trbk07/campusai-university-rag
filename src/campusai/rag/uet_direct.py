@@ -212,8 +212,10 @@ def _try_format_hsa_score_or_cutoff(
     combined_folded = f"{folded_q} {folded_eff}"
     if not re.search(r"\bhsa\b", combined_folded):
         return None
-    # Do not intercept 2027 provisional HSA exam schedule/format queries.
+    # Do not intercept 2027 provisional HSA exam schedule/format queries or composite IELTS+methods queries.
     if re.search(r"\b(?:lich\s+thi|ky\s+thi|dinh\s+huong|du\s+kien|to\s+chuc|cau\s+truc\s+de)\b", folded_q) and not _HSA_EXPLICIT_SCORE_RE.search(question):
+        return None
+    if re.search(r"\b(?:ielts|toefl|sat)\b", folded_q) and not _HSA_SCALE_150_RE.search(folded_q):
         return None
 
     hsa_score_m = _HSA_EXPLICIT_SCORE_RE.search(question) or _HSA_EXPLICIT_SCORE_RE.search(effective_question)
@@ -1376,7 +1378,7 @@ def _try_format_methods_with_scores(
                 )
                 sections.append(
                     f"Về điểm HSA {hsa_val}/150: thí sinh dùng kết quả HSA còn hạn {validity_num} năm và đạt ngưỡng đầu vào từng ngành được xét tuyển tất cả các ngành năm {yr_str} {h_ref}.{thresh_note}\n\n"
-                    f"Kết luận từ dữ liệu hiện có: {ielts_clause}**kho nguồn đã tra trong hệ thống hiện chưa có bảng/công thức quy đổi điểm HSA thang 150 sang thang 30 cho năm {yr_str}** (đây là giới hạn nguồn đã tra, không khẳng định UET chưa công bố), nên chưa thể tự quy đổi mức HSA {hsa_val}/150 sang thang 30 hay kết luận đạt ngưỡng/đỗ — bạn cần đối chiếu bảng quy đổi chính thức của kỳ {yr_str} cùng điểm cộng và điểm ưu tiên (nếu có)."
+                    f"Kết luận từ dữ liệu hiện có: {ielts_clause}**kho nguồn đã tra trong hệ thống hiện chưa có (chưa công bố trong chỉ mục) bảng/công thức quy đổi điểm HSA thang 150 sang thang 30 cho năm {yr_str}**, nên chưa thể tự quy đổi mức HSA {hsa_val}/150 sang thang 30 hay kết luận đạt ngưỡng/đỗ — bạn cần đối chiếu bảng quy đổi chính thức của kỳ {yr_str} cùng điểm cộng và điểm ưu tiên (nếu có)."
                 )
         else:
             if english:
