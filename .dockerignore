@@ -28,6 +28,7 @@
 !releases/uet/
 !releases/uet/reviewed-index-20261129.manifest.json
 !releases/uet/reviewed-index-20261129.zip
+!releases/uet/quality-recovery-candidate.zip
 **/__pycache__/**
 **/*.pyc
 **/.env*
