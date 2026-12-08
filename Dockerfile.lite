@@ -6,23 +6,20 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/app/src:/app \
 WORKDIR /app
 COPY requirements-lite.txt Dockerfile.lite ./
 COPY releases/uet/reviewed-index-20261129.manifest.json releases/uet/reviewed-index-20261129.zip /tmp/uet-release/
+COPY releases/uet/quality-recovery-candidate.zip /tmp/uet-release/
+COPY configs/uet_lite_bm25.yaml /tmp/uet-release/
+COPY scripts/operations/install_lite_release.py /tmp/install_lite_release.py
+ARG UET_LITE_INDEX_VARIANT=frozen
 RUN pip install --no-cache-dir -r requirements-lite.txt \
-    && python -c "import hashlib, json, pathlib, zipfile; \
-        rel = pathlib.Path('/tmp/uet-release'); \
-        man = json.loads((rel / 'reviewed-index-20261129.manifest.json').read_text()); \
-        z = rel / man['archive']; \
-        assert hashlib.sha256(z.read_bytes()).hexdigest() == man['archive_sha256']; \
-        out = pathlib.Path('/app/index'); out.mkdir(parents=True, exist_ok=True); \
-        zf = zipfile.ZipFile(z); \
-        exec('for n in (\"bm25.json\", \"sources.json\"):\n d = zf.read(n)\n assert hashlib.sha256(d).hexdigest() == man[\"files_sha256\"][n]\n (out / n).write_bytes(d)'); \
-        zf.close()" \
-    && rm -rf /tmp/uet-release \
-    && chmod 555 /app/index && chmod 444 /app/index/bm25.json /app/index/sources.json \
+    && python /tmp/install_lite_release.py "$UET_LITE_INDEX_VARIANT" /tmp/uet-release /app/index \
+    && rm -rf /tmp/uet-release /tmp/install_lite_release.py \
+    && chmod 555 /app/index && chmod 444 /app/index/* \
     && useradd --uid 10001 --create-home campusai \
     && mkdir -p /var/lib/campusai && chown campusai:campusai /var/lib/campusai
 COPY src/campusai ./src/campusai
 COPY scripts ./scripts
 COPY configs/free_llm.yaml configs/free_multi_project.yaml configs/uet_lite_bm25.yaml configs/uet_bot_identity.json configs/uet_media_catalog.json configs/uet_campus_overview.json ./configs/
+ENV CAMPUSAI_UET_LITE_MANIFEST=/app/index/manifest.yaml
 USER 10001:10001
 EXPOSE 8000
 ENTRYPOINT ["python", "-m", "scripts.operations.serve_uet_public"]

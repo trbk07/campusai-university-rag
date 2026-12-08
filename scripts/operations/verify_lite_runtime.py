@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--expect-snapshot")
     args = parser.parse_args()
     started = time.perf_counter()
     from unittest.mock import patch
@@ -34,7 +35,10 @@ def main():
         captured = []
         response = b"".join(app({"REQUEST_METHOD": "GET", "PATH_INFO": "/ready"},
                                  lambda status, headers: captured.append(status)))
-        assert captured == ["200 OK"] and json.loads(response)["status"] == "ready"
+        readiness = json.loads(response)
+        assert captured == ["200 OK"] and readiness["status"] == "ready"
+        if args.expect_snapshot:
+            assert readiness["snapshot"] == args.expect_snapshot
     finally:
         close()
     forbidden = ("torch", "transformers", "sentence_transformers", "nvidia", "bgem3")
@@ -59,7 +63,8 @@ def main():
              *root.glob('scripts/operations/*.py')]
     receipt = dict(kind='uet_lite_actual_linux_container_startup', recorded_utc=datetime.now(timezone.utc).isoformat(),
                    source_commit=os.environ.get('CAMPUSAI_MEASUREMENT_SOURCE_SHA'),
-                   deployment_profile='uet-lite-bm25', gate='PASS' if resource_pass else 'NOT_MET',
+                   deployment_profile='uet-lite-bm25', snapshot=readiness["snapshot"],
+                   gate='PASS' if resource_pass else 'NOT_MET',
                    startup_seconds=elapsed, process_rss_bytes=rss, process_peak_rss_bytes=peak,
                    cgroup=cgroup, forbidden_loaded_modules=modules, forbidden_installed_distributions=bad_packages,
                    installed_distributions=distributions, uid=os.geteuid(), provider_constructed=False,
