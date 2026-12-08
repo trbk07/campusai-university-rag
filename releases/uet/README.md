@@ -28,11 +28,12 @@ Free Tier inference entitlement, answer accuracy, TLS or the final release.
 
 ## December 8 quality-recovery candidate
 
-This opt-in lexical candidate preserves the expanded base and adds a reviewed
+This lexical release preserves the expanded base and adds a reviewed
 HSA table, its formula, and the priority note from the 2026 cutoff announcement.
 The archive contains the lexical index, its source registry, and a manifest
-that binds both files. It is for local or isolated review; production still
-uses its pinned index by default.
+that binds both files. Dockerfile.lite selects this release by default.
+Use the Docker build argument UET_LITE_INDEX_VARIANT=frozen to build the
+previous corpus for rollback or to reproduce the frozen benchmark.
 
 To use the candidate with the existing local server, extract the archive into
 a new directory and set CAMPUSAI_UET_RETRIEVAL_PROFILE to uet-lite-bm25 and
