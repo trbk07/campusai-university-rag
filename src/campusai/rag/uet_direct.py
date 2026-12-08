@@ -416,9 +416,9 @@ def _try_format_hsa_score_or_cutoff(
             if entries:
                 lo_hsa, hi_hsa = min(entries), max(entries)
                 gap_msg = (
-                    f"Bảng quy đổi HSA năm {target_year} trong kho nguồn đã tra chỉ liệt kê dải từ **HSA {lo_hsa}/150 đến {hi_hsa}/150**, nên chưa có dòng tra trực tiếp cho **HSA {hsa_disp}/150**."
+                    f"Bảng quy đổi HSA năm {target_year} trong nguồn chính thức chỉ công bố dải từ **HSA {lo_hsa}/150 đến {hi_hsa}/150**, nên **không có dòng tra trực tiếp cho HSA {hsa_disp}/150** (hệ thống không tự nội suy/ngoại suy ngoài bảng công bố)."
                     if not english else
-                    f"The indexed {target_year} HSA conversion table covers **HSA {lo_hsa}/150 to {hi_hsa}/150**, so **HSA {hsa_disp}/150** is outside the indexed table range."
+                    f"The official {target_year} HSA conversion table only covers **HSA {lo_hsa}/150 to {hi_hsa}/150**, so **HSA {hsa_disp}/150** is outside the published table (CampusAI does not interpolate or extrapolate beyond published rows)."
                 )
             else:
                 gap_msg = (
@@ -501,6 +501,127 @@ def _try_format_hsa_score_or_cutoff(
     if not sections or not used:
         return None
     return "\n\n".join(sections), used, True
+
+
+_CANDIDATE_SCORE_RE = re.compile(
+    r"(?:(?:dat|đạt|duoc|được|muc|mức|diem|điểm|neu|nếu|la|là|co|có|voi|với|dung|đúng)\s+)*"
+    r"(\d{2}(?:[.,]\d{1,2})?)\s*(?:diem|điểm|/\s*30|\b(?=\s*(?:nv\s*\d|nguyen\s+vong|thi\s+sao|co\s+do|co\s+cua)))",
+    re.I,
+)
+_CANDIDATE_NV_RE = re.compile(r"\b(?:nv|nguyện\s+vọng|nguyen\s+vong)\s*[:=]?\s*(\d{1,2})\b", re.I)
+_TIEBREAK_NV_RE = re.compile(r"\bnv\s*(?:<=|≤)\s*(\d{1,2})\b", re.I)
+
+
+def _try_format_cutoff_with_candidate_score(
+    *,
+    question: str,
+    effective_question: str,
+    cutoff_row: dict,
+    packed_rows: list[dict],
+    english: bool,
+) -> tuple[str, list[dict], bool] | None:
+    """Compare a candidate's explicit score (and optional preference NV) against a verified cutoff & tie-breaker."""
+    # Extract candidate score from current user question ONLY (never from history or year numbers).
+    m_sc = _CANDIDATE_SCORE_RE.search(question)
+    if not m_sc:
+        return None
+    u_score = _to_decimal(m_sc.group(1))
+    if u_score is None or not (Decimal("10") <= u_score <= Decimal("30")):
+        return None
+    entry = _parse_admission_score_entry(cutoff_row, score_type="cutoff")
+    if entry is None or entry.decimal_score is None or entry.scale != 30:
+        return None
+
+    m_nv = _CANDIDATE_NV_RE.search(question)
+    u_nv = int(m_nv.group(1)) if m_nv else None
+    tb_m = _TIEBREAK_NV_RE.search(entry.tie_breaker) if entry.tie_breaker else None
+    max_nv = int(tb_m.group(1)) if tb_m else None
+
+    prog_label = f"{entry.name} ({entry.code})" if entry.code else entry.name
+    u_disp = _fmt_vi_num(u_score).replace(",", ".") if english else _fmt_vi_num(u_score)
+    c_disp = entry.raw_score.replace(",", ".") if english else entry.raw_score
+    tb_vi = f" (tiêu chí phụ: **{entry.tie_breaker}**)" if entry.tie_breaker else ""
+    tb_en = f" (tie-breaker: **{entry.tie_breaker}**)" if entry.tie_breaker else ""
+
+    selected = [cutoff_row]
+    thresh_rows = [
+        r for r in packed_rows
+        if (r.get("metadata") or {}).get("topic") == "entry_threshold"
+        and _extract_code_and_name(_parse_pipe_fields(r.get("content", "")))[0].upper() == entry.code
+    ]
+    thresh_line = ""
+    if thresh_rows:
+        t_entry = _parse_admission_score_entry(thresh_rows[0], score_type="entry_threshold")
+        if t_entry:
+            selected.append(thresh_rows[0])
+            t_disp = t_entry.raw_score.replace(",", ".") if english else t_entry.raw_score
+            thresh_line = (
+                f"\n- **Entry threshold ({entry.year}, /30):** **{t_disp}/30** [E2]."
+                if english else
+                f"\n- **Ngưỡng đầu vào năm {entry.year} (thang 30):** **{t_disp}/30** [E2]."
+            )
+
+    if u_score == entry.decimal_score:
+        if entry.tie_breaker:
+            tb_rule_vi = (
+                f"Tiêu chí phụ (**{entry.tie_breaker}**) chỉ áp dụng khi thí sinh có **điểm xét tuyển bằng đúng điểm trúng tuyển ({c_disp}/30)** ở cuối danh sách, xét theo đúng thứ tự công bố [E1]."
+            )
+            tb_rule_en = (
+                f"The tie-breaker (**{entry.tie_breaker}**) applies **only** when candidates tie at the exact cutoff score (**{c_disp}/30**) at the bottom of the list, evaluated in published order [E1]."
+            )
+            if u_nv is not None and max_nv is not None:
+                if u_nv > max_nv:
+                    verdict_vi = f"Với mức đúng **{u_disp}/30** và đặt **NV{u_nv}**, điều kiện tiêu chí phụ **{entry.tie_breaker}** **không đạt** theo mốc năm {entry.year} [E1]."
+                    verdict_en = f"At exactly **{u_disp}/30** with preference **NV{u_nv}**, the published tie-breaker **{entry.tie_breaker}** is **not met** for {entry.year} [E1]."
+                else:
+                    verdict_vi = f"Với mức đúng **{u_disp}/30** và đặt **NV{u_nv}**, thí sinh đáp ứng mốc điểm trúng tuyển và tiêu chí phụ **{entry.tie_breaker}** của năm {entry.year} [E1]."
+                    verdict_en = f"At **{u_disp}/30** with preference **NV{u_nv}**, the {entry.year} cutoff and tie-breaker **{entry.tie_breaker}** are met [E1]."
+            else:
+                verdict_vi = f"Vì **{u_disp}/30** bằng đúng điểm trúng tuyển, bạn cần kiểm tra điều kiện tiêu chí phụ **{entry.tie_breaker}** [E1]."
+                verdict_en = f"Because **{u_disp}/30** equals the cutoff, the tie-breaker **{entry.tie_breaker}** must be satisfied [E1]."
+            comp_block = f"{tb_rule_en} {verdict_en}" if english else f"{tb_rule_vi} {verdict_vi}"
+        else:
+            comp_block = (
+                f"Your score (**{u_disp}/30**) equals the {entry.year} cutoff (**{c_disp}/30**) [E1]."
+                if english else
+                f"Mức **{u_disp}/30** bằng đúng điểm trúng tuyển năm {entry.year} (**{c_disp}/30**) [E1]."
+            )
+    elif u_score > entry.decimal_score:
+        tb_note_vi = (
+            f" Do **{u_disp}/30 cao hơn hẳn mức điểm trúng tuyển {c_disp}/30**, **tiêu chí phụ ({entry.tie_breaker}) không áp dụng** (tiêu chí phụ chỉ dùng khi đồng điểm ở cuối danh sách) [E1]."
+            if entry.tie_breaker else ""
+        )
+        tb_note_en = (
+            f" Because **{u_disp}/30 exceeds the cutoff of {c_disp}/30**, the **tie-breaker ({entry.tie_breaker}) does not apply** (tie-breakers only apply to ties at the cutoff) [E1]."
+            if entry.tie_breaker else ""
+        )
+        comp_block = (
+            f"**{u_disp}/30** is above the {entry.year} admission cutoff (**{c_disp}/30**) for **{prog_label}** [E1].{tb_note_en}"
+            if english else
+            f"Mức **{u_disp}/30** cao hơn điểm trúng tuyển năm {entry.year} của ngành **{prog_label}** (**{c_disp}/30**) [E1].{tb_note_vi}"
+        )
+    else:
+        comp_block = (
+            f"**{u_disp}/30** is below the {entry.year} admission cutoff (**{c_disp}/30**) for **{prog_label}** [E1]."
+            if english else
+            f"Mức **{u_disp}/30** thấp hơn điểm trúng tuyển năm {entry.year} của ngành **{prog_label}** (**{c_disp}/30**) [E1]."
+        )
+
+    if english:
+        ans = (
+            f"CampusAI cannot guarantee admission; below is the official {entry.year} reference benchmark for **{prog_label}** (30-point scale):\n\n"
+            f"- **Admission cutoff ({entry.year}, /30):** **{c_disp}/30**{tb_en} [E1].{thresh_line}\n"
+            f"- **Comparison for {u_disp}/30:** {comp_block}\n\n"
+            f"Note: Admission requires meeting all eligibility rules, subject-combination/conversion rules, and valid preference ordering."
+        )
+    else:
+        ans = (
+            f"CampusAI không thể cam kết đỗ hay trượt; dưới đây là mốc tham khảo chính thức năm {entry.year} của ngành **{prog_label}** (thang 30):\n\n"
+            f"- **Điểm trúng tuyển năm {entry.year} (thang 30):** **{c_disp}/30**{tb_vi} [E1].{thresh_line}\n"
+            f"- **Đối chiếu mức {u_disp}/30:** {comp_block}\n\n"
+            f"Lưu ý: Kết quả thực tế còn phụ thuộc điều kiện hồ sơ, quy tắc quy đổi/điểm ưu tiên và thứ tự nguyện vọng hợp lệ."
+        )
+    return ans, selected, True
 
 
 def _cutoff_scalar(row: dict) -> tuple[str, str, Decimal | None, str]:
@@ -1846,6 +1967,8 @@ def _try_format_programmes_request(
     english: bool,
 ) -> tuple[str, list[dict], bool] | None:
     """Format single/multi-programme metadata or programme-count + campus summary dynamically."""
+    from campusai.rag.uet_evidence import _strip_negated_entity_spans
+    effective_question = _strip_negated_entity_spans(effective_question)
     folded_q = fold_text(effective_question)
     prog_rows = [
         r for r in packed_rows
@@ -2680,6 +2803,8 @@ def _try_format_filtered_programmes(
     english: bool = False,
 ) -> tuple[str, list[dict], bool] | None:
     """Filter official programmes by thematic domain rather than dumping all 20 rows."""
+    from campusai.rag.uet_evidence import _strip_negated_entity_spans
+    effective_question = _strip_negated_entity_spans(effective_question)
     folded = fold_text(effective_question)
     if _EXTREMA_MIN_RE.search(folded) or _EXTREMA_MAX_RE.search(folded):
         return None
@@ -2838,6 +2963,15 @@ def try_direct_verified_answer(
         if len(matched) != 1:
             return None
         cutoff_row = matched[0]
+        res_score_cmp = _try_format_cutoff_with_candidate_score(
+            question=question,
+            effective_question=effective_question,
+            cutoff_row=cutoff_row,
+            packed_rows=packed_rows,
+            english=english,
+        )
+        if res_score_cmp is not None:
+            return res_score_cmp
         cutoff_fields = _parse_pipe_fields(cutoff_row.get("content", ""))
         code, name = _extract_code_and_name(cutoff_fields)
         cutoff_text = _format_cutoff_row(cutoff_row, english=english)
@@ -3108,11 +3242,11 @@ def try_direct_verified_answer(
 
     if topic == "applications":
         if (
-            not re.search(r"\b(?:nguyen vong|cong dang ky|dkytuyensinh|portal|le phi|fee|preferences)\b", folded)
+            not re.search(r"\b(?:(?:toi\s+da|bao\s+nhieu|may)\s+nguyen\s+vong|cong dang ky|dkytuyensinh|portal|le phi|fee|how many preferences)\b", folded)
             and re.search(r"\b(?:ma\s+truong|ma\s+co\s+so|school\s+code|institution\s+code)\b", folded)
         ):
             code_row = next(
-                (r for r in packed_rows if "mã cơ sở đào tạo trong tuyển sinh" in r.get("content", "").lower()),
+                (r for r in (packed_rows + list(all_items or [])) if "mã cơ sở đào tạo trong tuyển sinh" in r.get("content", "").lower()),
                 None,
             )
             if code_row is not None:
@@ -3231,6 +3365,16 @@ def try_direct_verified_answer(
             return None
 
     chosen = candidates[0]
+    if topic == "cutoff":
+        res_score_cmp = _try_format_cutoff_with_candidate_score(
+            question=question,
+            effective_question=effective_question,
+            cutoff_row=chosen,
+            packed_rows=packed_rows,
+            english=english,
+        )
+        if res_score_cmp is not None:
+            return res_score_cmp
     formatter = {
         "cutoff": _format_cutoff_row,
         "tuition": _format_tuition_row,

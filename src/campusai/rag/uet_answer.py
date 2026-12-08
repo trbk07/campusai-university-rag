@@ -817,6 +817,23 @@ def _career_advisory_reply(
 
     if uet_text:
         return {**(uet_res or {}), "policy_reason": "career_advisory"}
+    mentioned_codes = list(dict.fromkeys(c.upper() for c in re.findall(r"\bCN\d+\b", question, re.I)))
+    if len(mentioned_codes) >= 2:
+        c_pair = " và ".join(mentioned_codes[:3]) if not english else " vs ".join(mentioned_codes[:3])
+        offline_msg = (
+            f"When choosing between **{c_pair}** for your goal, compare how much you want broad software/engineering foundations versus specialized domain depth, check each programme's official curriculum & training orientation, and weigh their published cutoffs and tuition. (AI synthesis is currently busy; I can immediately look up the verified cutoffs, tuition, or quotas for {c_pair} if you'd like.)"
+            if english else
+            f"Khi cân nhắc giữa **{c_pair}** theo mục tiêu của bạn, bạn nên so sánh hai trục chính: (1) mức độ ưu tiên nền tảng kỹ thuật/phát triển sản phẩm rộng hay đi sâu vào hướng chuyên biệt, và (2) đối chiếu khung chương trình đào tạo chính thức cùng mức điểm chuẩn/học phí từng ngành. (Khâu tổng hợp AI đang tạm bận; bạn có thể nhắn mình tra ngay bảng điểm chuẩn và học phí chính thức của {c_pair} để đối chiếu nhé.)"
+        )
+        return {
+            "status": "answered",
+            "year": None,
+            "topic": None,
+            "answer": offline_msg,
+            "citations": [],
+            "policy_reason": "career_advisory",
+            "degraded_fallback": True,
+        }
     offline_msg = (
         "I can help analyze tech majors, daily job roles, skills, and learning paths personalized to your strengths and interests, though the AI advisor is temporarily rate-limited right now—please retry in a moment."
         if english else
@@ -865,6 +882,10 @@ def _deterministic_banter(question: str, *, english: bool = False) -> str:
         if english:
             return "Haha good one! Even an AI appreciates a good joke — let me know whenever you want to chat or check anything about VNU-UET 😄"
         return "Haha nghe vui ghê! Đùa chút cho đỡ căng thẳng nha — lúc nào bạn muốn hỏi nghiêm túc về UET hay tán gẫu tiếp cứ nhắn mình nhé 😄"
+    if re.search(r"\b(?:dong\s+vien|co\s+vu|tiep\s+suc|chuc\s+(?:minh|em|toi)\s+thi)\b", folded):
+        if english:
+            return "You've got this — stay calm, trust your preparation, and give it your best shot!"
+        return "Cố lên nha — bạn đã nỗ lực rất nhiều rồi, cứ giữ tinh thần bình tĩnh, tự tin và làm hết sức mình!"
     if re.search(r"\b(?:stress|ap\s+luc|met\s+(?:moi|qua|ghe)|buon\s+(?:qua|ghe)|hoi\s+hop|so\s+(?:truot|rot)|lo\s+(?:qua|lang)|thay\s+lo|(?:khong|ko)\s+du\s+gioi|tu\s+ti|stressed|worried|tired)\b", folded):
         if english:
             return "Take a deep breath — feeling worried or doubting yourself is completely normal. Nobody starts out knowing everything; take it one small step at a time, and I'm here to listen whenever you want to talk."
@@ -1164,7 +1185,7 @@ def _campus_explore_reply(
         if not answer_text:
             bullets = "\n".join(
                 f"- **{c['title']}**: {c['excerpt']} [{idx}]"
-                for idx, c in enumerate(citations[:2] if len(citations) > 2 else citations, 1)
+                for idx, c in enumerate(citations[:3] if len(citations) > 3 else citations, 1)
                 if c.get("excerpt")
             )
             if english:
@@ -1721,6 +1742,28 @@ def _inherit_style_adjust_grounding(
         "conversational_llm": True,
     }
     safe_meta = sanitize_last_turn_meta(last_turn_meta)
+    prev_assistant_raw = next(
+        (
+            str(t.get("content") or "").strip()
+            for t in reversed(history or [])
+            if isinstance(t, dict) and t.get("role") == "assistant" and str(t.get("content") or "").strip()
+        ),
+        "",
+    )
+    if not out["answer"] and prev_assistant_raw:
+        # Deterministic line-bounded condensation when LLM synthesis is unavailable.
+        line_words = {"mot": 1, "1": 1, "hai": 2, "2": 2, "ba": 3, "3": 3, "bon": 4, "4": 4, "nam": 5, "5": 5}
+        m_lim = re.search(r"\b(1|2|3|4|5|mot|hai|ba|bon|nam)\s*(?:dong|cau|y|lines?|sentences?)\b", _fold_policy_text(question))
+        max_lines = line_words.get(m_lim.group(1), 2) if m_lim else 2
+        raw_lines = [ln.strip() for ln in prev_assistant_raw.splitlines() if ln.strip()]
+        if len(raw_lines) < max_lines:
+            raw_lines = [s.strip() for s in re.split(r"(?<=[.!?])\s+", prev_assistant_raw) if s.strip()]
+        condensed_lines = raw_lines[:max_lines]
+        condensed = "\n".join(condensed_lines)
+        if not safe_meta or not safe_meta.get("citations"):
+            condensed = re.sub(r"\s*\[\d+\]", "", condensed).strip()
+        out["answer"] = condensed
+        out["conversational_llm"] = False
     if not safe_meta:
         return out
     src_cits = list(safe_meta.get("citations") or [])

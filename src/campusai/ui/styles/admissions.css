@@ -572,6 +572,19 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
   .stop {font-size:13px;padding:8px}
   .composer {gap:8px}
   .answer {padding:14px 14px}
+  .answer-table-wrap {
+    -webkit-overflow-scrolling:touch;
+    background:
+      linear-gradient(to right,#fff 20%,rgba(255,255,255,0)) left/24px 100% no-repeat local,
+      linear-gradient(to left,#fff 20%,rgba(255,255,255,0)) right/24px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%,rgba(15,23,42,.14),rgba(15,23,42,0)) left/12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%,rgba(15,23,42,.14),rgba(15,23,42,0)) right/12px 100% no-repeat scroll,
+      #fff
+  }
+  .answer-table-wrap:focus-visible {outline:2px solid var(--primary);outline-offset:2px}
+  .answer-table {font-size:13px}
+  .answer-table th {white-space:normal;word-break:break-word}
+  .answer-table th,.answer-table td {padding:6px 8px}
 }
 /* Conversational polish, quote blocks & visual media gallery/lightbox */
 .answer {box-shadow:0 2px 10px #172b4d08;transition:box-shadow .2s ease}

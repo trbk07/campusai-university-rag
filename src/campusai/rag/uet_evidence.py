@@ -19,7 +19,7 @@ _YEAR_EXCLUSION = re.compile(
     r"instead\s+of|rather\s+than|not)\b(?:\s+muc)?\s*$"
 )
 _TOPICS = {
-    "tuition": r"\b(?:hoc phi|tuition|tuition fees?|cost)\b",
+    "tuition": r"\b(?:hoc ph[iy]|tuition|tuition fees?|cost)\b",
     "scholarships": r"\b(?:hoc bong|scholarships?)\b",
     "contact": r"\b(?:lien he|so dien thoai|sdt|hotline|email|e mail|tu van|dia chi(?!(?:\s+web|\s+website|\s+dang\s+ky|\s+nop\s+truc\s+tuyen|\s+truy\s+cap)\b)|contacts?|phone)\b",
     "cutoff": r"\b(?:diem chuan|diem trung tuyen|lay\s+(?:bao\s+nhieu|bn|bnh|may)\s+diem|(?:bao\s+nhieu|bn|bnh|may)\s+diem|diem\s+(?:dau\s+vao|thi|xet)|cutoffs?|admission scores?)\b",
@@ -53,6 +53,9 @@ _SHORTHAND_REPLACEMENTS = (
     (re.compile(r"(?<!\w)AI(?!\w)"), "Trí tuệ nhân tạo"),
     (re.compile(r"\b(ngành|môn|thế|còn|về|với|học phí|điểm)\s+ai\b", re.I), r"\1 Trí tuệ nhân tạo"),
     (re.compile(r"\bdtvt\b|\bđtvt\b", re.I), "Kỹ thuật điện tử viễn thông"),
+    (re.compile(r"\bh[oọ]c\s+ph[yýỳỷỹỵ]\b", re.I), "học phí"),
+    (re.compile(r"\bdime\s+chuan\b", re.I), "điểm chuẩn"),
+    (re.compile(r"\bchi\s+teiu\b", re.I), "chỉ tiêu"),
     (re.compile(r"\b(?:bnhiu|bnh|bn)\b", re.I), "bao nhiêu"),
     (re.compile(r"\b(?:computer science)\b", re.I), "Khoa học máy tính"),
     (re.compile(r"\b(?:computer engineering)\b", re.I), "Kỹ thuật máy tính"),
@@ -105,7 +108,7 @@ _LEADING_GREETING = re.compile(
     re.I,
 )
 _CORRECTION_CUE = re.compile(
-    r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|doi\s+sang|chuyen\s+sang|thay\s+bang|(?:khong|ko)\s+phai\s+cn\d+)\b"
+    r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|(?<!quy\s)doi\s+sang|chuyen\s+sang|thay\s+bang|(?:khong|ko)\s+phai\s+cn\d+)\b"
 )
 _MULTI_YEAR_ANAPHORA = re.compile(
     r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren|vua\s+(?:noi|roi|hoi|nhac|ke))|"
@@ -188,8 +191,21 @@ def normalize_academic_year_ranges(question):
     )
 
 
+_NEGATED_ENTITY_SPAN_RE = re.compile(
+    r"(?:,\s*|\s+)(?:kh[oô]ng\s+ph[aả]i|ko\s+ph[aả]i|kh[oô]ng\s+h[oỏ]i|tr[uừ]\s+ng[aà]nh|not)\s+"
+    r"[^,;.!?]+?(?=(?:\s+(?:kh[oô]ng|ko|nh[eé]|nha|v[aậ]y|ch[uứ]|m[aà]|hay|v[aà])\b|[,;.!?]|$))",
+    re.I,
+)
+
+
+def _strip_negated_entity_spans(text: str) -> str:
+    """Remove explicitly negated entity clauses ('không phải Công nghệ sinh học') before programme extraction."""
+    return _NEGATED_ENTITY_SPAN_RE.sub(" ", str(text or "")).strip()
+
+
 def _extract_programmes(question, items=None):
     """Extract all distinct programmes mentioned in question in order, resolved against corpus."""
+    question = _strip_negated_entity_spans(question)
     corpus_pairs = extract_corpus_programmes(items)
     name_to_code = {_fold(label): code.upper() for code, label in corpus_pairs}
     code_to_name = {code.upper(): label for code, label in corpus_pairs}
@@ -241,6 +257,7 @@ def _extract_programmes(question, items=None):
 
 
 def _programme_subject(question, items=None):
+    question = _strip_negated_entity_spans(question)
     codes = re.findall(r"\bCN\d+\b", question, re.I)
     if codes:
         return " ".join(dict.fromkeys(code.upper() for code in codes))
@@ -294,7 +311,8 @@ def _detected_topics(question):
         if re.search(r"\b(?:nop(?:\s+truc\s+tuyen)?\s+(?:o|qua|tai)\s+dau|dia chi dang ky)\b", folded):
             topics.add("applications")
     if "entry_threshold" in topics:
-        topics.discard("methods")
+        if not (re.search(r"\bhsa\b", folded) and re.search(r"\b(?:quy\s+doi|bang\s+tra|a00)\b", folded)):
+            topics.discard("methods")
         if re.search(r"\b(?:co phai|khac|phan biet)\b.{0,24}\b(?:diem chuan|diem trung tuyen)\b", folded):
             topics.discard("cutoff")
         if re.search(r"\bnguong\b", folded):
@@ -316,10 +334,12 @@ def _detected_topics(question):
     ) and not re.search(r"\bchi\s+tieu\b", folded):
         topics.add("cutoff")
         topics.discard("programmes")
-    if re.search(r"\b(?:ielts|toefl)\b", folded) and re.search(
-        r"\b(?:quy doi|cong diem|diem cong|conversion|bonus|dung chung)\b", folded
+    if re.search(r"\b(?:ielts|toefl|hsa|sat)\b", folded) and re.search(
+        r"\b(?:quy doi|bang tra|a00|cong diem|diem cong|conversion|bonus|dung chung)\b", folded
     ):
         topics.add("methods")
+        if re.search(r"\bhsa\b", folded) and re.search(r"\b(?:quy doi|bang tra|a00)\b", folded) and not re.search(r"\b(?:nguong\s+dau\s+vao\s+la|diem\s+san\s+la|phan\s+biet)\b", folded):
+            topics.discard("entry_threshold")
     if "applications" in topics and _METHOD.search(expanded) and not re.search(
         r"\b(?:cong nop ho so|dia chi dang ky|application portal|ma truong|ma co so|le phi)\b", folded
     ):

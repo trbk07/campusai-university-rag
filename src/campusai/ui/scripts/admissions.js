@@ -8,7 +8,7 @@ const main = document.querySelector("main");
 const mobile = window.matchMedia("(max-width: 899px)");
 const STORAGE_KEY = "campusai_uet_session_v1";
 const SESSIONS_STORAGE_KEY = "campusai_uet_sessions_v2";
-const MAX_SAVED_SESSIONS = 20;
+const MAX_SAVED_SESSIONS = 50;
 
 const REQUEST_STATES = Object.freeze({
   IDLE: "idle",
@@ -571,6 +571,18 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
   const computeRemaining = () => (readyAt > Date.now() ? Math.ceil((readyAt - Date.now()) / 1000) : 0);
   let remaining = computeRemaining();
 
+  const baseMessage = String(messageNode?.textContent || "");
+  const syncMessageCountdown = () => {
+    if (!messageNode || !baseMessage) return;
+    if (remaining > 0) {
+      if (/sau\s+\d+\s+giây/i.test(baseMessage)) {
+        messageNode.textContent = baseMessage.replace(/sau\s+\d+\s+giây/i, "sau " + remaining + " giây");
+      }
+    } else if (/vui\s+lòng\s+thử\s+lại\s+sau\s+\d+\s+giây\.?/i.test(baseMessage)) {
+      messageNode.textContent = baseMessage.replace(/\s*vui\s+lòng\s+thử\s+lại\s+sau\s+\d+\s+giây\.?/i, " Bạn có thể bấm Thử lại ngay bây giờ.");
+    }
+  };
+
   const updateButtonLabel = () => {
     if (remaining > 0) {
       retryBtn.disabled = true;
@@ -579,6 +591,7 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
       retryBtn.disabled = false;
       retryBtn.textContent = "Thử lại";
     }
+    syncMessageCountdown();
   };
 
   updateButtonLabel();
@@ -923,6 +936,9 @@ function renderFormattedAnswer(container, rawText, onCiteClick) {
       } else if (i + 1 < lines.length && isTableRowLine(lines[i]) && isTableSeparator(lines[i + 1])) {
         const headers = parseTableRow(lines[i]);
         const wrap = element("div", "answer-table-wrap", "");
+        wrap.tabIndex = 0;
+        wrap.setAttribute("role", "region");
+        wrap.setAttribute("aria-label", "Bảng dữ liệu — vuốt hoặc cuộn ngang để xem thêm cột");
         const table = element("table", "answer-table", "");
         const thead = element("thead", "", "");
         const headRow = element("tr", "", "");
@@ -1158,10 +1174,10 @@ function formatAnswerYearBadge(result) {
     ? "Năm áp dụng: " + years[0]
     : (isContiguous ? "Giai đoạn: " + years[0] + "–" + years[years.length - 1] : "Các năm: " + years.join(", "));
   const statusMap = {
-    official: "Chính thức",
-    provisional: "Dự kiến",
-    historical: "Lịch sử",
-    mixed: "Chính thức & Dự kiến",
+    official: "Nguồn UET chính thức",
+    provisional: "Nguồn dự kiến",
+    historical: "Nguồn lịch sử",
+    mixed: "Nguồn chính thức & Dự kiến",
   };
   const tag = result.year_status && statusMap[result.year_status] ? " · " + statusMap[result.year_status] : "";
   return yearLabel + tag;

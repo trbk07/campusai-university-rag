@@ -514,3 +514,102 @@ def test_ca07_upstream_error_preserves_direct_structured_answers_and_filters_noi
     )
     assert fb_rl is not None and "chạm hạn mức" in fb_rl[0]
     assert fb_ov is not None and "quá tải" in fb_ov[0]
+
+
+# --- 14-issue QA batch regressions (normal + fallback + UI contracts) ---
+
+def test_qa14_hsa_section3_lookup_and_out_of_table_no_interpolation():
+    bm25 = _build_multi_year_fixture()
+    r_105 = answer_uet(
+        "Theo mục 3 thông báo ngưỡng và quy đổi UET 2026, HSA 105 quy đổi sang A00 là bao nhiêu?",
+        bm25, None, None, selected_year=2026, _skip_nlu=True,
+    )
+    assert r_105["status"] == "answered"
+    assert "26,75/30" in r_105["answer"]
+    assert any("nguong-hsa-2026" in c["url"] for c in r_105["citations"])
+
+    r_oob = answer_uet(
+        "HSA 50/150 năm 2026 quy đổi sang A00 là bao nhiêu?",
+        bm25, None, None, selected_year=2026, _skip_nlu=True,
+    )
+    assert r_oob["status"] == "answered"
+    assert "không tự nội suy" in r_oob["answer"].lower()
+
+
+def test_qa14_tie_breaker_2686_nv2_then_2700_followup():
+    bm25 = _build_multi_year_fixture()
+    q1 = "CN8 năm 2026 đạt đúng 26,86 điểm nhưng đặt NV2 thì có đỗ không?"
+    r1 = answer_uet(q1, bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert r1["status"] == "answered"
+    assert "26,86/30" in r1["answer"]
+    assert "không đạt" in r1["answer"].lower()
+    assert "tiêu chí phụ" in r1["answer"].lower()
+
+    r2 = answer_uet(
+        "Thế nếu đạt 27,00 điểm thì sao?",
+        bm25, None, None, selected_year=2026,
+        history=[{"role": "user", "content": q1}, {"role": "assistant", "content": r1["answer"]}],
+        _skip_nlu=True,
+    )
+    assert r2["status"] == "answered"
+    assert "CN8" in r2["answer"] and "27/30" in r2["answer"]
+    assert "không áp dụng" in r2["answer"].lower()
+    assert "không thể cam kết" in r2["answer"].lower()
+
+
+def test_qa14_typo_tuition_equivalence_and_negated_programme():
+    bm25 = _build_multi_year_fixture()
+    r_typo = answer_uet("uet học phý khmt 2026 bn?", bm25, None, None, selected_year=2026, _skip_nlu=True)
+    r_full = answer_uet("Học phí ngành Khoa học máy tính UET năm học 2026-2027 bao nhiêu?", bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert r_typo["status"] == "answered" and r_typo["topic"] == "tuition"
+    assert "44.000.000" in r_typo["answer"] and "44.000.000" in r_full["answer"]
+
+    # Negated entity must not be returned when checking catalogue
+    bm25_prog = BM25Index(bm25.items + [
+        _make_record(
+            "prog-2026-cn21",
+            "Mã ngành: 7420201 | Ngành đào tạo: Công nghệ sinh học | Mã xét tuyển: CN21 | Số lượng tuyển sinh: 60",
+            topic="programmes",
+            year=2026,
+        ),
+    ])
+    r_neg = answer_uet("UET có ngành Y khoa, không phải Công nghệ sinh học không?", bm25_prog, None, None, selected_year=2026, _skip_nlu=True)
+    assert r_neg["status"] == "answered"
+    assert "CN21" not in r_neg["answer"]
+    assert "không có ngành" in r_neg["answer"].lower()
+
+
+def test_qa14_shortening_encouragement_advisory_affiliation_and_ui_contracts():
+    from pathlib import Path
+
+    bm25 = _build_multi_year_fixture()
+    r_short = answer_uet(
+        "Rút gọn đúng hai dòng thôi.",
+        bm25, None, None, selected_year=2026,
+        history=[
+            {"role": "user", "content": "2+3 bằng mấy và học phí CN8 năm học 2026-2027 bao nhiêu?"},
+            {"role": "assistant", "content": "Phép tính đó bằng **5** nha.\n\nHọc phí năm học 2026-2027 của ngành Khoa học máy tính (CN8) là 44.000.000 đồng [1]."},
+        ],
+        _skip_nlu=True,
+    )
+    assert r_short["status"] == "answered"
+    lines = [ln for ln in r_short["answer"].splitlines() if ln.strip()]
+    assert len(lines) == 2 and "5" in r_short["answer"] and "44.000.000" in r_short["answer"]
+
+    r_enc = answer_uet("Động viên mình một câu trước kỳ thi với!", bm25, None, None, _skip_nlu=True)
+    assert r_enc["status"] == "answered" and r_enc["policy_reason"] == "banter"
+    assert "hotline" not in r_enc["answer"].lower() and "024." not in r_enc["answer"]
+
+    r_adv = answer_uet("Mình thích làm sản phẩm phần mềm, nên chọn CN8 hay CN12 ở UET?", bm25, None, None, _skip_nlu=True)
+    assert r_adv["status"] == "answered" and r_adv["policy_reason"] == "career_advisory"
+    assert "CN8" in r_adv["answer"] and "CN12" in r_adv["answer"]
+
+    r_aff = answer_uet("CampusAI có phải cổng chính thức của UET không?", bm25, None, None, _skip_nlu=True)
+    assert r_aff["status"] == "answered" and r_aff["policy_reason"] == "affiliation"
+
+    js_text = Path("src/campusai/ui/scripts/admissions.js").read_text(encoding="utf-8")
+    css_text = Path("src/campusai/ui/styles/admissions.css").read_text(encoding="utf-8")
+    assert "MAX_SAVED_SESSIONS = 50" in js_text
+    assert "syncMessageCountdown" in js_text
+    assert ".answer-table th {white-space:normal" in css_text
+

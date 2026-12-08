@@ -324,12 +324,13 @@ def get_intent_router() -> SemanticIntentRouter:
 
 
 _AFFILIATION_SUBJECT_RE = re.compile(
-    r"\b(?:trang(?:\s+web)?|web(?:site)?|cong\s+thong\s+tin|portal|chat\s*bot|bot|"
+    r"\b(?:campus\s*ai|dich\s+vu|trang(?:\s+web)?|web(?:site)?|cong\s+thong\s+tin|portal|chat\s*bot|bot|"
     r"tro\s+ly|du\s+an|he\s+thong|site|app|assistant|project|ben\s+ngoai|sinh\s+vien|"
     r"affiliated|unofficial|day\s+(?:la|co\s+phai)|is\s+this|are\s+you)\b"
 )
 _PORTAL_BOT_REFERENT_RE = re.compile(
-    r"\b(?:trang(?:\s+(?:web|nay|chinh\s+thuc|chu|cua\s+truong))?|web(?:site)?(?:\s+(?:nay|chinh\s+thuc))?|cong\s+thong\s+tin(?:\s+nay)?|"
+    r"\b(?:campus\s*ai|dich\s+vu|trang(?:\s+(?:web|nay|chinh\s+thuc|chu|cua\s+truong))?|web(?:site)?(?:\s+(?:nay|chinh\s+thuc))?|cong\s+thong\s+tin(?:\s+nay)?|"
+    r"cong\s+chinh\s+thuc|"
     r"chat\s*bot|bot\b|tro\s+ly(?:\s+(?:ao|nay))?|du\s+an\s+sinh\s+vien|unofficial|"
     r"this\s+(?:website|site|portal|chatbot|bot|assistant)|cua\s+truong\s+hay\s+ben\s+ngoai)\b"
 )
@@ -371,11 +372,11 @@ _CAREER_ADVISORY_CUE_RE = re.compile(
     r"\b(?:ra\s+(?:truong\s+)?lam\s+gi|lam\s+(?:nghe|viec|vi\s+tri)\s+(?:gi|nao)|dinh\s+huong\s+nghe\s+nghiep|"
     r"nghe\s+nghiep|lo\s+trinh\s+hoc|co\s+hoi\s+nghe\s+nghiep|tuong\s+lai\s+nganh|"
     r"(?:bi\s+)?ai\s+thay\s+the|thay\s+the\s+het|cai\s+nao\s+ngon\s+hon|ngon\s+hon|"
-    r"thich\s+(?:lam\s+|phat\s+trien\s+|thiet\s+ke\s+)?(?:game|lap\s+trinh|ai|du\s+lieu|robot|web|app|phan\s+mem)|"
+    r"thich\s+(?:lam\s+|phat\s+trien\s+|thiet\s+ke\s+)?(?:san\s+pham|game|lap\s+trinh|ai|du\s+lieu|robot|web|app|phan\s+mem)|"
     r"(?:khong|ko|chua)\s+gioi\s+toan|yeu\s+toan|"
     r"so\s+(?:toan|code|lap\s+trinh|hoc\s+toan|khong\s+theo\s+duoc|bi\s+duoi)|"
     r"(?:co\s+|xin\s+)?loi\s+khuyen(?:\s+gi)?|tu\s+van\s+(?:chon\s+nganh|dinh\s+huong|nghe)|"
-    r"nen\s+hoc\s+nganh|chon\s+nganh|phu\s+hop\s+voi\s+nganh|chuyen\s+nganh\s+nao|career\s+path|job\s+prospects)\b"
+    r"nen\s+(?:hoc|chon)\s+(?:nganh|cn\d+)|chon\s+nganh|phu\s+hop\s+voi\s+nganh|chuyen\s+nganh\s+nao|career\s+path|job\s+prospects)\b"
 )
 _STUDY_TOOL_CUE_RE = re.compile(
     r"\b(?:laptops?|macbooks?|macos|windows|linux|he dieu hanh|may tinh xach tay|cau hinh (?:may|toi thieu)|"
@@ -404,6 +405,7 @@ _BANTER_CUE_RE = re.compile(
     r"so\s+(?:truot|rot)|lo\s+(?:qua|lang)|thay\s+lo|(?:khong|ko)\s+du\s+gioi|tu\s+ti|an\s+com\s+chua|hom\s+nay\s+an\s+gi|2\s+2\s+bang\s+may|"
     r"nguoi\s+ngoai\s+hanh\s+tinh|dep\s+trai|xinh\s+gai|"
     r"ngu\s+ngon|chao\s+buoi\s+toi|bro\b|bestie\b|"
+    r"dong\s+vien|co\s+vu|tiep\s+suc|chuc\s+(?:minh|em|toi)\s+thi|"
     r"joke|kidding|funny|awesome|stressed|worried|tired|smart\s+bot)\b"
 )
 _CAMPUS_EXPLORE_RE = re.compile(
@@ -429,7 +431,7 @@ _CAPABILITY_CUE_RE = re.compile(
 )
 _UET_ADMISSIONS_CUE_RE = re.compile(
     r"\b(?:uet|dhcn|dhqghn|vnu|qhi|cong\s+nghe|tuyen\s+sinh|xet\s+tuyen|du\s+tuyen|xet\s+thuong|"
-    r"dieu\s+kien|doi\s+tuong|quy\s+dinh|ap\s+dung|hoc\s+phi|"
+    r"dieu\s+kien|doi\s+tuong|quy\s+dinh|ap\s+dung|hoc\s+ph[iy]|"
     r"diem\s+chuan|diem\s+san|diem\s+cong|diem\s+uu\s+tien|diem\s+thi|chi\s+tieu|nganh|chuyen\s+nganh|"
     r"hoc\s+bong|nhap\s+hoc|ho\s+so|minh\s+chung|nguyen\s+vong|trung\s+tuyen|dang\s+ky|le\s+phi|"
     r"giay\s+khai\s+sinh|ban\s+chinh|ban\s+sao(?:\s+y)?|giay\s+bao\s+trung\s+tuyen|xac\s+nhan\s+nhap\s+hoc|"
@@ -513,21 +515,30 @@ def classify_semantic_intent(
     has_portal_referent = bool(_PORTAL_BOT_REFERENT_RE.search(folded))
     has_data_subject = bool(_DATA_ANNOUNCEMENT_REFERENT_RE.search(folded))
     if (
-        best_meta == "affiliation"
-        and best_meta_score >= 0.14
-        and best_meta_score > best_topic_score + 0.02
+        (
+            (best_meta == "affiliation" and best_meta_score >= 0.14 and best_meta_score > best_topic_score + 0.02)
+            or bool(re.search(r"\bcampus\s*ai\b", folded))
+        )
         and has_portal_referent
-        and not (has_data_subject and not re.search(r"\b(?:chat\s*bot|bot|tro\s+ly|trang\s+web\s+nay|web\s+nay)\b", folded))
+        and not (has_data_subject and not re.search(r"\b(?:campus\s*ai|chat\s*bot|bot|tro\s+ly|trang\s+web\s+nay|web\s+nay)\b", folded))
         and (not has_year or (not has_programme and not has_admissions_reference))
         and _AFFILIATION_SUBJECT_RE.search(folded)
         and (not _CAMPUS_EXPLORE_RE.search(folded) or has_portal_referent)
         and re.search(r"\b(?:chinh thuc|cua truong|cua uet|cong thong tin|nha truong|official|affiliated|unofficial)\b", folded)
         and (
             not _ADMISSIONS_ARTIFACT_RE.search(folded)
-            or bool(re.search(r"\b(?:chat\s*bot|bot|tro\s+ly|du\s+an|trang\s+web|website|portal|unofficial|affiliated)\b", folded))
+            or bool(re.search(r"\b(?:campus\s*ai|chat\s*bot|bot|tro\s+ly|du\s+an|trang\s+web|website|portal|unofficial|affiliated)\b", folded))
         )
     ):
         return {"kind": "meta", "intent": "affiliation", "scores": scores}
+
+    explicit_encouragement = bool(
+        re.search(r"\b(?:dong\s+vien|co\s+vu|tiep\s+suc|chuc\s+(?:minh|em|toi)\s+thi)\b", folded)
+        and not has_admissions_metric
+        and not has_programme_code
+    )
+    if explicit_encouragement:
+        return {"kind": "meta", "intent": "banter", "scores": scores}
 
     # Explicit jokes ("tui giỡn thôi", "đùa thôi 😹") or self-doubt empathy ("thấy lo, chắc không đủ giỏi")
     # must route to banter BEFORE admissions/prediction triggers hijack embedded keywords like CN8 or đăng ký.
@@ -559,7 +570,9 @@ def classify_semantic_intent(
     if not has_programme and _OOS_TOPIC_CUES_RE.search(folded) and not _UET_ADMISSIONS_CUE_RE.search(folded):
         return {"kind": "meta", "intent": "outside_scope", "scores": scores}
     # Out-of-scope action execution tasks in non-LLM heuristic fallback keep outside_scope boundary contract
-    if _TASK_REFUSAL_CUE_RE.search(folded) and not re.search(r"\b(?:ai|nguoi\s+nao|sinh\s+vien\s+nao|tac\s+gia|author|who)\b", folded):
+    # Respect explicit negation ("không viết code", "đừng viết code") so conceptual explanations stay general_knowledge.
+    negated_code_ask = bool(re.search(r"\b(?:khong|ko|dung)\s+(?:viet\s+)?code\b", folded))
+    if _TASK_REFUSAL_CUE_RE.search(folded) and not negated_code_ask and not re.search(r"\b(?:ai|nguoi\s+nao|sinh\s+vien\s+nao|tac\s+gia|author|who)\b", folded):
         return {"kind": "meta", "intent": "outside_scope", "scores": scores}
 
     has_admissions_lookup = has_admissions_metric or bool(_ADMISSIONS_PROCESS_CUE_RE.search(folded))
