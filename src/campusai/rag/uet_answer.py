@@ -1742,29 +1742,28 @@ def _inherit_style_adjust_grounding(
         "conversational_llm": True,
     }
     safe_meta = sanitize_last_turn_meta(last_turn_meta)
-    prev_assistant_raw = next(
-        (
-            str(t.get("content") or "").strip()
-            for t in reversed(history or [])
-            if isinstance(t, dict) and t.get("role") == "assistant" and str(t.get("content") or "").strip()
-        ),
-        "",
-    )
-    if not out["answer"] and prev_assistant_raw:
-        # Deterministic line-bounded condensation when LLM synthesis is unavailable.
-        line_words = {"mot": 1, "1": 1, "hai": 2, "2": 2, "ba": 3, "3": 3, "bon": 4, "4": 4, "nam": 5, "5": 5}
-        m_lim = re.search(r"\b(1|2|3|4|5|mot|hai|ba|bon|nam)\s*(?:dong|cau|y|lines?|sentences?)\b", _fold_policy_text(question))
-        max_lines = line_words.get(m_lim.group(1), 2) if m_lim else 2
-        raw_lines = [ln.strip() for ln in prev_assistant_raw.splitlines() if ln.strip()]
-        if len(raw_lines) < max_lines:
-            raw_lines = [s.strip() for s in re.split(r"(?<=[.!?])\s+", prev_assistant_raw) if s.strip()]
-        condensed_lines = raw_lines[:max_lines]
-        condensed = "\n".join(condensed_lines)
-        if not safe_meta or not safe_meta.get("citations"):
-            condensed = re.sub(r"\s*\[\d+\]", "", condensed).strip()
-        out["answer"] = condensed
-        out["conversational_llm"] = False
     if not safe_meta:
+        prev_assistant_raw = next(
+            (
+                str(t.get("content") or "").strip()
+                for t in reversed(history or [])
+                if isinstance(t, dict) and t.get("role") == "assistant" and str(t.get("content") or "").strip()
+            ),
+            "",
+        )
+        if not out["answer"] and prev_assistant_raw:
+            line_words = {"mot": 1, "1": 1, "hai": 2, "2": 2, "ba": 3, "3": 3, "bon": 4, "4": 4, "nam": 5, "5": 5}
+            m_lim = re.search(r"\b(1|2|3|4|5|mot|hai|ba|bon|nam)\s*(?:dong|cau|y|lines?|sentences?)\b", _fold_policy_text(question))
+            max_lines = line_words.get(m_lim.group(1), 2) if m_lim else 2
+            raw_lines = [ln.strip() for ln in prev_assistant_raw.splitlines() if ln.strip()]
+            if len(raw_lines) < max_lines:
+                raw_lines = [s.strip() for s in re.split(r"(?<=[.!?])\s+", prev_assistant_raw) if s.strip()]
+            condensed = "\n".join(raw_lines[:max_lines])
+            condensed = re.sub(r"\s*\[\d+\]", "", condensed).strip()
+            out["answer"] = condensed
+            out["conversational_llm"] = False
+            if llm is None:
+                out["degraded_fallback"] = True
         return out
     src_cits = list(safe_meta.get("citations") or [])
 
