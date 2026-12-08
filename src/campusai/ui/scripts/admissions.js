@@ -571,16 +571,14 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
   const computeRemaining = () => (readyAt > Date.now() ? Math.ceil((readyAt - Date.now()) / 1000) : 0);
   let remaining = computeRemaining();
 
-  const baseMessage = String(messageNode?.textContent || "");
+  const baseMessage = String(messageNode?.textContent || "").replace(
+    /\s+(?:vui\s+lòng\s+)?thử\s+lại\s+sau\s+\d+\s+giây\.?$/i, ""
+  );
   const syncMessageCountdown = () => {
-    if (!messageNode || !baseMessage) return;
-    if (remaining > 0) {
-      if (/sau\s+\d+\s+giây/i.test(baseMessage)) {
-        messageNode.textContent = baseMessage.replace(/sau\s+\d+\s+giây/i, "sau " + remaining + " giây");
-      }
-    } else if (/vui\s+lòng\s+thử\s+lại\s+sau\s+\d+\s+giây\.?/i.test(baseMessage)) {
-      messageNode.textContent = baseMessage.replace(/\s*vui\s+lòng\s+thử\s+lại\s+sau\s+\d+\s+giây\.?/i, " Bạn có thể bấm Thử lại ngay bây giờ.");
-    }
+    if (!messageNode || !baseMessage || !readyAt) return;
+    messageNode.textContent = remaining > 0
+      ? baseMessage + " Thử lại sau " + remaining + " giây."
+      : baseMessage + " Bạn có thể bấm Thử lại ngay bây giờ.";
   };
 
   const updateButtonLabel = () => {
@@ -1493,7 +1491,7 @@ loadReadiness();
 
 function describeFailure(httpStatus, failure, waitSeconds) {
   const retryHint = Number.isFinite(waitSeconds) && waitSeconds > 0
-    ? " Thử lại sau " + Math.ceil(waitSeconds) + " giây."
+    ? ""
     : " Bạn có thể bấm Thử lại.";
   if (httpStatus === 401 && failure.error === "staging_auth_required") {
     return {kind: "auth", message: "Phiên staging yêu cầu mã xác thực truy cập hợp lệ ở thanh bên.", statusText: "Yêu cầu mã xác thực staging."};
@@ -1624,8 +1622,8 @@ async function sendQuestion(text, options = {}) {
       entry.kind = "error";
       entry.error = errPayload;
       if (activeRequest === controller) setRequestState(REQUEST_STATES.ERROR, null);
-      renderErrorTurn(turn, entry, errPayload);
       status.textContent = detail.statusText;
+      renderErrorTurn(turn, entry, errPayload);
       saveSessionState();
       return;
     }

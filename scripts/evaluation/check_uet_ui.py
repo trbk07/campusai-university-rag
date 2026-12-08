@@ -192,6 +192,8 @@ def main():
             check(mode + "_retry_after_preserved", "true" if trace[-1]["retry_after"] == retry else "false")
             if retry:
                 check("overload_retry_delay_readable", "document.querySelector('.answer:last-child').textContent.includes('37 gi\u00e2y')")
+                check("overload_initial_status_matches_retry_button",
+                      r"(() => { const button = document.querySelector('.answer:last-child .retry'); return button.disabled && document.querySelector('#service-status').textContent.includes(button.textContent.match(/\d+/)[0] + ' giây'); })()")
             browser.screenshot(mode + "-desktop-fixture.png")
             viewport(390, 844)
             browser.evaluate("document.querySelector('#chat').scrollTop = document.querySelector('#chat').scrollHeight")
@@ -200,6 +202,11 @@ def main():
             browser.screenshot(mode + "-mobile-fixture.png")
             # Hold the actual browser state long enough for owner review.
             time.sleep(6)
+            if retry:
+                browser.wait_for("document.querySelector('.answer:last-child .retry')?.disabled === false",
+                                 int(retry) + 2, "overload_retry_expired")
+                check("overload_expiry_updates_message_and_button",
+                      "(() => { const turn = document.querySelector('.answer:last-child'); return turn.querySelector('p').textContent.includes('ngay bây giờ') && turn.querySelector('.retry').textContent === 'Thử lại' && document.querySelector('#service-status').textContent.includes('Đã hết thời gian chờ'); })()")
             after = len([row for row in trace if row["method"] == "POST"])
             check(mode + "_no_automatic_resend", "true" if after == before + 1 else "false")
             viewport(1440, 900)
