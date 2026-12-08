@@ -19,7 +19,7 @@ def build_application(index, *, state_root=None, preload_encoder=False):
     manifest = None
     if profile == "uet-lite-bm25":
         from .uet_lite import load_lite_index
-        bm25, manifest = load_lite_index(index)
+        bm25, manifest = load_lite_index(index, config=env.get("CAMPUSAI_UET_LITE_MANIFEST") or None)
         dense = None
     elif profile == "hybrid-bge-m3":
         from campusai.retrieval.dense_index import DenseIndex

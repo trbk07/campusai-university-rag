@@ -253,10 +253,10 @@ _REQUESTED_COUNT_RE = re.compile(
 )
 _NEGATED_TERM_RE = re.compile(
     r"\b(?:khong|ko)\s+(?:can\s+|lay\s+|xem\s+)?(?:hinh\s+|anh\s+)?([a-z0-9]+(?:\s+[a-z0-9]+){0,2})\s+nua\b"
-    r"|\b(?:khong\s+can|loai|bo|dung\s+lay|khong\s+lay|tru)\s+(?:hinh\s+|anh\s+)?(hoi\s+nghi|hoi\s+thao|su\s+kien|robot(?:ics)?|xuan\s+thuy|hoa\s+lac)\b"
+    r"|\b(?:khong\s+can|loai|(?<!lac\s)bo|dung\s+lay|khong\s+lay|tru)\s+(?:hinh\s+|anh\s+)?(hoi\s+nghi|hoi\s+thao|su\s+kien|robot(?:ics)?|xuan\s+thuy|hoa\s+lac)\b"
 )
 _CLUB_ENTITY_RE = re.compile(
-    r"\b(?:clb|cau\s+lac\s+bo)\s+([a-z0-9]+(?:\s+[a-z0-9]+){0,2}?)(?=\s+(?:uet|vnu|dhcn|co|o|tai|nhu|the|nao|gi|hay|thu|vui|la|khong|ko|cho|de|va|hoat|xin)\b|$)"
+    r"\b(?:clb|cau\s+lac\s+bo)\s+([a-z0-9]+(?:\s+[a-z0-9]+){0,2}?)(?=\s+(?:uet|vnu|dhcn|cua|co|o|tai|nhu|the|nao|gi|hay|thu|vui|la|khong|ko|cho|de|va|hoat|xin)\b|$)"
 )
 _LAB_ENTITY_RE = re.compile(
     r"\b(?:lab|phong\s+thi\s+nghiem|phong\s+nghien\s+cuu)\s+(?:nghien\s+cuu\s+)?([a-z0-9]+(?:\s+[a-z0-9]+){0,3}?)(?=\s+(?:uet|vnu|nao|gi|hay|thu|vui|cho|cua|o|tai|khong|ko|minh|can|va|hoac)\b|$)"

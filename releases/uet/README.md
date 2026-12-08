@@ -25,3 +25,26 @@ startup helper patches provider construction; no admissions question is sent.
 Compact JSON evidence is retained in the job log, without uploading weights or
 large artifacts. Linux startup evidence alone cannot qualify public hosting,
 Free Tier inference entitlement, answer accuracy, TLS or the final release.
+
+## December 8 quality-recovery candidate
+
+This opt-in lexical candidate preserves the expanded base and adds a reviewed
+HSA table, its formula, and the priority note from the 2026 cutoff announcement.
+The archive contains the lexical index, its source registry, and a manifest
+that binds both files. It is for local or isolated review; production still
+uses its pinned index by default.
+
+To use the candidate with the existing local server, extract the archive into
+a new directory and set CAMPUSAI_UET_RETRIEVAL_PROFILE to uet-lite-bm25 and
+CAMPUSAI_UET_LITE_MANIFEST to the extracted manifest.yaml. Pass the extraction
+directory as the index argument to python -m scripts.operations.serve_uet.
+Use the existing approved provider configuration when testing generated
+answers. The loader rejects file hashes or item counts that do not match the
+selected manifest.
+
+To rebuild against the same reviewed sources, run
+python -m scripts.operations.build_uet_lexical_overlay with the expanded index,
+configs/uet_expanded_bm25.yaml as its base config,
+configs/uet_hsa_conversion_review.json as the review, and the SHA-addressed
+official HTML snapshots referenced by the review. The overlay script requires a
+new output directory and verifies the input before adding records.

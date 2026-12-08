@@ -11,9 +11,14 @@ from campusai.deployment.config.bot_identity import (
     get_bot_author_statement,
 )
 from campusai.llm.client import LLMError, LLMRateLimitError, LLMProviderError, LLMResponseError
-from campusai.rag.context import meaningless_fragment
+from campusai.rag.context import meaningless_fragment, validate_history
 from campusai.rag.grounding import validate_quote
-from campusai.rag.uet_direct import build_provider_fallback, try_direct_verified_answer
+from campusai.rag.uet_direct import (
+    build_provider_fallback,
+    explicit_hsa_score,
+    try_direct_verified_answer,
+    verified_cutoff_priority,
+)
 from campusai.rag.uet_evidence import (
     _detected_topics,
     _programme_subject,
@@ -23,6 +28,7 @@ from campusai.rag.uet_evidence import (
     latest_official_year,
     normalize_student_query,
     requested_academic_period,
+    resolve_admissions_score_revision,
     resolve_uet_question,
 )
 from campusai.rag.uet_intent import classify_semantic_intent, is_english_query, normalize_smart_punctuation
@@ -395,6 +401,7 @@ def _split_mixed_clauses(question: str) -> list[str]:
     rough = [part.strip() for part in re.split(r"[?;\n]+|(?<!\d)\.\s+|,\s+|(?<!\d),(?!\d)", question) if part.strip()]
     clauses: list[str] = []
     for chunk in rough:
+        chunk = re.sub(r"^(?:và|va|and)\s+", "", chunk, flags=re.I)
         parts = re.split(
             r"\s+(?:với\s+lại|voi\s+lai|tiện\s+thể|tien\s+the|\b(?:và|va|với|voi|còn|con|đồng\s+thời|ngoài\s+ra|and)\b)\s+",
             chunk,
@@ -1248,6 +1255,46 @@ def _campus_explore_reply(
     return result
 
 
+_CLUB_MENTION = re.compile(r"\b(?:clb|cau lac bo|clubs?)\b")
+_CAMPUS_REQUEST_BOUNDARY = re.compile(r"[?;\n]+|,\s+|\s+(?:và|va|với\s+lại|and|also)\s+", re.I)
+_DORM_REGISTRATION = re.compile(r"\b(?:dang ky|dk|apply|register|registration)\b")
+
+
+def _split_campus_requests(question):
+    """Keep a dormitory lookup separate from a club request with its own clause."""
+    folded = _fold_policy_text(question)
+    if not _CLUB_MENTION.search(folded) or "dormitory" not in _detected_topics(question):
+        return None
+    for boundary in _CAMPUS_REQUEST_BOUNDARY.finditer(question):
+        left, right = question[:boundary.start()].strip(), question[boundary.end():].strip()
+        left_club = bool(_CLUB_MENTION.search(_fold_policy_text(left)))
+        right_club = bool(_CLUB_MENTION.search(_fold_policy_text(right)))
+        if left_club == right_club:
+            continue
+        dorm, club = (right, left) if left_club else (left, right)
+        if ("dormitory" in _detected_topics(dorm)
+                and not (_detected_topics(club) - {"contact", "applications"})):
+            return dorm, club, left_club
+    return None
+
+
+def _dorm_registration_reply(question, bm25, dense, *, selected_year, history, english):
+    scope = collect_uet_evidence(question, bm25, dense, selected_year=selected_year, history=history)
+    for row in scope.get("evidence") or []:
+        meta = row["metadata"]
+        if meta.get("topic") != "dormitory" or meta.get("status") != "official":
+            continue
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+", row["content"]):
+            folded = _fold_policy_text(sentence)
+            if _DORM_REGISTRATION.search(folded) and (re.search(r"\b(?:cong|portal)\b", folded) or re.search(r"\.vn\b", sentence, re.I)):
+                return _with_temporal_meta({"status": "answered", "year": meta["admission_year"],
+                    "topic": "dormitory", "answer": f"{sentence.strip()} [1]",
+                    "citations": [_citation_card(row)], "direct_lookup": True}, scope)
+    message = ("I haven't found registration instructions in the verified dormitory sources for this request."
+               if english else "Mình chưa tìm thấy hướng dẫn đăng ký trong nguồn ký túc xá đã kiểm chứng cho câu hỏi này.")
+    return {"status": "insufficient_evidence", "topic": "dormitory", "answer": message, "citations": []}
+
+
 def _merge_planned_response(
     *,
     bridge: str,
@@ -1256,6 +1303,8 @@ def _merge_planned_response(
     visual_categories: list[str],
     question: str,
     history,
+    preserve_parts: bool = False,
+    explore_first: bool = False,
 ) -> dict:
     """Combine optional conversational bridge, verified admissions answer, and campus exploration cleanly."""
     merged_citations: list[dict] = []
@@ -1284,17 +1333,18 @@ def _merge_planned_response(
     parts: list[str] = []
     if bridge:
         parts.append(bridge)
-    adm_text = _register_and_remap(admissions_res)
-    exp_text = _register_and_remap(explore_res)
+    if explore_first:
+        exp_text = _register_and_remap(explore_res)
+        adm_text = _register_and_remap(admissions_res)
+    else:
+        adm_text = _register_and_remap(admissions_res)
+        exp_text = _register_and_remap(explore_res)
     # Avoid prepending/appending a generic missing note when the other verified channel answered cleanly.
-    if adm_text and explore_res and explore_res.get("status") != "answered" and admissions_res and admissions_res.get("status") == "answered":
+    if not preserve_parts and adm_text and explore_res and explore_res.get("status") != "answered" and admissions_res and admissions_res.get("status") == "answered":
         exp_text = ""
-    if exp_text and admissions_res and admissions_res.get("status") != "answered" and explore_res and explore_res.get("status") == "answered":
+    if not preserve_parts and exp_text and admissions_res and admissions_res.get("status") != "answered" and explore_res and explore_res.get("status") == "answered":
         adm_text = ""
-    if adm_text:
-        parts.append(adm_text)
-    if exp_text:
-        parts.append(exp_text)
+    parts.extend(filter(None, (exp_text, adm_text) if explore_first else (adm_text, exp_text)))
 
     if admissions_res and admissions_res.get("status") == "answered":
         status = "answered"
@@ -1882,11 +1932,20 @@ def _inherit_style_adjust_grounding(
             if ln.strip() and re.search(r"\[\d+\]", ln)
         ]
         if prev_blocks:
-            m_lim = re.search(r"\b([1-5])\s*(?:gach\s+dau\s+dong|y|dong|bullet|point)", _fold_policy_text(question))
+            previous_user = next((text for role, text in reversed(validate_history(history)) if role == "user"), "")
+            math_results = [v for clause in _split_mixed_clauses(previous_user)
+                            if (v := try_simple_arithmetic(clause)) is not None]
+            if math_results:
+                prefix = "Calculation: " if english else "Kết quả phép tính: "
+                prev_blocks.insert(0, prefix + ", ".join(math_results) + ".")
+            m_lim = re.search(r"\b([1-5]|mot|hai|ba|bon|nam)\s*(?:gach\s+dau\s+dong|y|dong|bullet|point)\b", _fold_policy_text(question))
             if m_lim:
-                lim = int(m_lim.group(1))
+                limit = m_lim.group(1)
+                lim = int(limit) if limit.isdigit() else ("mot", "hai", "ba", "bon", "nam").index(limit) + 1
                 if len(prev_blocks) > lim and lim >= 1:
-                    if lim == 2 and len(prev_blocks) == 3:
+                    if math_results:
+                        prev_blocks = prev_blocks[:lim - 1] + [" ".join(prev_blocks[lim - 1:])]
+                    elif lim == 2 and len(prev_blocks) == 3:
                         prev_blocks = [f"{prev_blocks[0]} {prev_blocks[1]}", prev_blocks[2]]
                     else:
                         prev_blocks = prev_blocks[:lim]
@@ -1928,7 +1987,50 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         raise ValueError("Invalid UET generation mode")
     english = _is_english_query(question)
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
-    if not _skip_nlu and can_use_semantic_nlu(llm) and not should_skip_nlu_fast_path(question, history=history):
+    campus_parts = _split_campus_requests(question) if not _skip_decompose else None
+    if campus_parts and not _policy_response(question, year=selected_year, english=english,
+                                             latest_official=latest_official_year(items)):
+        dorm, club, club_first = campus_parts
+        if (_DORM_REGISTRATION.search(_fold_policy_text(dorm))
+                and _detected_topics(dorm) <= {"dormitory", "contact", "applications"}):
+            dorm_result = _dorm_registration_reply(dorm, bm25, dense, selected_year=selected_year,
+                                                   history=history, english=english)
+            club_result = _campus_explore_reply(club, english=english, items=items)
+            return _merge_planned_response(bridge="", admissions_res=dorm_result, explore_res=club_result,
+                                           visual_categories=[], question=question, history=history,
+                                           preserve_parts=True, explore_first=club_first)
+    if items and re.search(r"\b(?:tieu chi phu|tie breaker|tie break)\b", _fold_policy_text(question)):
+        years = _requested_years(question)
+        topic_hints = _detected_topics(question)
+        if len(years) <= 1 and topic_hints <= {"cutoff", "programmes"}:
+            year = next(iter(years), selected_year or latest_official_year(items))
+            subject = _programme_subject(question, items=items)
+            if (subject or re.search(r"\b(?:uet|dhcn|vnu)\b", _fold_policy_text(question))) and not _policy_response(
+                question, year=year, english=english, latest_official=latest_official_year(items)
+            ):
+                priority = verified_cutoff_priority(question, items, year=year, subject_hint=subject, english=english)
+                if priority is not None:
+                    answer, rows = priority
+                    citations, _ = _merge_citations(list(range(1, len(rows) + 1)), dict(enumerate(rows, 1)))
+                    return {"status": "answered", "year": year, "topic": "cutoff", "answer": answer,
+                            "citations": citations, "direct_lookup": True}
+    if (explicit_hsa_score(question) and len(_requested_years(question)) == 1
+            and _detected_topics(question) <= {"methods", "hsa_exam", "entry_threshold", "cutoff"}
+            and not any(try_simple_arithmetic(part) is not None for part in _split_mixed_clauses(question))):
+        _skip_decompose = _skip_nlu = True
+    score_revision = resolve_admissions_score_revision(question, history, items=items)
+    if score_revision is not None:
+        return answer_uet(
+            score_revision, bm25, dense, llm, selected_year=selected_year, history=history,
+            generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
+            _skip_decompose=True, _skip_nlu=True, last_turn_meta=last_turn_meta,
+        )
+    mixed_math = False
+    if not _skip_decompose and not _skip_nlu:
+        parts = _split_mixed_clauses(question)
+        mixed_math = (len(parts) > 1 and any(try_simple_arithmetic(part) is not None for part in parts)
+                      and any(_detected_topics(part) or _programme_subject(part, items=items) for part in parts))
+    if not _skip_nlu and not mixed_math and can_use_semantic_nlu(llm) and not should_skip_nlu_fast_path(question, history=history):
         quick_sem = classify_semantic_intent(
             question,
             has_programme=bool(_programme_subject(question, items=items)),
@@ -2273,10 +2375,10 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         has_year=bool(_requested_years(question)),
         has_history=bool(history),
     )
-    if not _skip_decompose and not (
+    if not _skip_decompose and (mixed_math or not (
         whole_sem_pre["kind"] == "meta"
         and whole_sem_pre["intent"] in {"career_advisory", "general_knowledge", "banter", "style_adjust"}
-    ):
+    )):
         # Do not split a single-intent private_submission refusal unless another independent clause (e.g. capability or arithmetic) is present.
         clauses = _split_mixed_clauses(question)
         if len(clauses) >= 2 and whole_sem_pre["kind"] == "meta" and whole_sem_pre["intent"] == "private_submission":
@@ -2348,6 +2450,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     admissions_clauses.append(cl)
                 elif re.search(r"\b(?:hoan\s+canh|kho\s+khan|it\s+tien|ngheo|gia\s+dinh|ap\s+luc|lo\s+lang|stress|so\s+truot|so\s+rot)\b", cl_folded) and not cl_topics:
                     admissions_clauses.append(cl)
+                elif cl_yr and re.fullmatch(r"\s*(?:(?:trong|vao|cho)\s+)?(?:nam|mua|ky|khoa)\s+20\d{2}\s*", cl_folded):
+                    admissions_clauses.append(cl)
                 elif not is_followup_fragment and (
                     (cl_pol and cl_pol[0] == "outside_scope")
                     or (cl_sem["kind"] == "meta" and cl_sem["intent"] == "outside_scope" and not cl_topics)
@@ -2381,7 +2485,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 sub_res = answer_uet(
                     sub_q, bm25, dense, llm, selected_year=selected_year, history=history,
                     generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
-                    _skip_decompose=True,
+                    _skip_decompose=True, _skip_nlu=mixed_math,
                 )
                 extra_blocks = list(meta_prefixes)
                 if outside_clauses:

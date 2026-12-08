@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "methods",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+      "sha256": "d8cfbbad071e35db85cfdbc46b6dc8b04a67e9c3490ad7136e05941dc676c2ef",
+      "blocks": [
+        {
+          "index": 8,
+          "expected_text": "Điểm XT = (điểm HSA quy đổi + điểm cộng (nếu có))+ điểm ưu tiên (nếu có)"
+        },
+        {
+          "index": 16,
+          "columns": ["Thứ hạng (%)", "HSA", "A00"],
+          "column_groups": [[0, 1, 2], [3, 4, 5]]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "official",
+      "topic": "cutoff_tiebreak",
+      "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/",
+      "sha256": "3b45607a46d62f59958d914f0c1c3018e3884812064dff2981983b4d906f1487",
+      "blocks": [{"index": 3, "expected_text": "2, Tiêu chí phụ trường hợp nhiều thí sinh có cùng điểm xét ở cuối danh sách,"}]
+    }
+  ]
+}

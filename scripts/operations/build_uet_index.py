@@ -328,39 +328,48 @@ def records(sources, raw_dir):
             if block.rows:
                 grid = table_grid(block.rows)
                 headers = selection["columns"]
-                indexes = selection.get("column_indexes", list(range(len(grid[0]))))
+                groups = selection.get("column_groups")
+                if groups is None:
+                    groups = [selection.get("column_indexes", list(range(len(grid[0]))))]
                 header_row = selection.get("header_row", 0)
-                if headers != [grid[header_row][index].text for index in indexes]:
-                    raise ValueError(f"Reviewed headers changed for {url}, block {block_number}")
+                for indexes in groups:
+                    if headers != [grid[header_row][index].text for index in indexes]:
+                        raise ValueError(f"Reviewed headers changed for {url}, block {block_number}")
                 for index in selection.get("season_columns", []):
                     if grid[0][index].text != f"Năm {source['year']}":
                         raise ValueError(f"Reviewed season changed for {url}, block {block_number}")
                 first_row = header_row + 1
                 excluded = set(selection.get("excluded_rows", []))
                 rows = [
-                    (row_number, " | ".join(
+                    (row_number, group_number if len(groups) > 1 else None, " | ".join(
                         f"{label}: {cell.text}" for label, cell in zip(headers, (row[i] for i in indexes))
                         if cell and cell.text
                     ))
                     for row_number, row in enumerate(grid[first_row:], start=first_row)
                     if row_number not in excluded
+                    for group_number, indexes in enumerate(groups)
                 ]
             else:
                 if block.text != selection["expected_text"] and not block.text.startswith(
                     selection["expected_text"] + " "
                 ):
                     raise ValueError(f"Reviewed text changed for {url}, block {block_number}")
-                rows = [(None, block.text)]
-            for row_number, content in rows:
+                rows = [(None, None, block.text)]
+            for row_number, group_number, content in rows:
                 if content:
                     content = " | ".join([content, *context])
+                    chunk_id = f"{digest}:{source['year']}:{block_number}:{row_number}"
+                    row_metadata = {**metadata, "row_index": row_number}
+                    if group_number is not None:
+                        chunk_id += f":{group_number}"
+                        row_metadata["column_group"] = group_number
                     result.append({
-                        "chunk_id": f"{digest}:{source['year']}:{block_number}:{row_number}",
+                        "chunk_id": chunk_id,
                         "doc_id": digest,
                         "content": content,
                         "heading_path": list(block.headings),
                         "content_type": "table_row" if row_number is not None else "text",
-                        "metadata": {**metadata, "row_index": row_number},
+                        "metadata": row_metadata,
                     })
     if not result or len({row["chunk_id"] for row in result}) != len(result):
         raise ValueError("Expected a nonempty corpus with unique evidence IDs")

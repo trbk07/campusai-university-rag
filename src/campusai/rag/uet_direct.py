@@ -6,6 +6,7 @@ from decimal import Decimal, InvalidOperation
 from difflib import SequenceMatcher
 import re
 
+from campusai.rag.uet_evidence import candidate_bonus_field
 from campusai.rag.uet_intent import fold_text
 
 
@@ -67,10 +68,17 @@ _HSA_EXPLICIT_SCORE_RE = re.compile(
     r"\bhsa(?:\s+(?:dat|đạt|duoc|được|muc|mức|goc|gốc|diem|điểm|la|là))?\s*(\d{2,3}(?:[.,]\d{1,2})?)(?:\s*/\s*150)?\b",
     re.I,
 )
+_HSA_RAW_NUMBER_RE = re.compile(r"\b(\d{2,3})\s*(?:/\s*150|(?:điểm|diem)\s+(?:gốc|goc|thô|tho))\b", re.I)
 _HSA_SCALE_150_RE = re.compile(
     r"\b(?:thang\s*(?:diem\s*)?150|/\s*150|diem\s+hsa\s+goc|hsa\s+goc|hsa\s+tho|raw\s+hsa|150[\s-]*point)\b",
     re.I,
 )
+
+
+def explicit_hsa_score(question: str):
+    if not re.search(r"\bhsa\b", question, re.I):
+        return None
+    return _HSA_EXPLICIT_SCORE_RE.search(question) or _HSA_RAW_NUMBER_RE.search(question)
 
 
 def _infer_score_scale(raw_score: str, fields: dict[str, str], content: str) -> int:
@@ -218,7 +226,7 @@ def _try_format_hsa_score_or_cutoff(
     if re.search(r"\b(?:ielts|toefl|sat)\b", folded_q) and not _HSA_SCALE_150_RE.search(folded_q):
         return None
 
-    hsa_score_m = _HSA_EXPLICIT_SCORE_RE.search(question) or _HSA_EXPLICIT_SCORE_RE.search(effective_question)
+    hsa_score_m = explicit_hsa_score(question) or explicit_hsa_score(effective_question)
     asks_150_scale = bool(_HSA_SCALE_150_RE.search(folded_q) or _HSA_SCALE_150_RE.search(folded_eff))
     asks_cutoff_or_admit = bool(
         re.search(
@@ -317,6 +325,7 @@ def _try_format_hsa_score_or_cutoff(
             )
 
     if hsa_score_m:
+        conversion_only = not (requested_codes or subject_hint or asks_cutoff_or_admit or asks_distinguish)
         raw_hsa_str = hsa_score_m.group(1).replace(",", ".")
         hsa_dec = _to_decimal(raw_hsa_str)
         hsa_int = int(hsa_dec) if hsa_dec is not None and hsa_dec == int(hsa_dec) else None
@@ -329,10 +338,11 @@ def _try_format_hsa_score_or_cutoff(
             f_note = ""
             if formula_row is not None:
                 f_ref = ref(formula_row)
+                formula_text = str(formula_row["content"]).split(" | ", 1)[0].strip()
                 f_note = (
-                    f" Official admission score formula: `Điểm XT = (điểm HSA quy đổi + điểm cộng (nếu có)) + điểm ưu tiên (nếu có)` {f_ref}."
+                    f" Official admission score formula: **{formula_text}** {f_ref}."
                     if english else
-                    f" Công thức tính điểm xét tuyển: **Điểm XT = (điểm HSA quy đổi + điểm cộng (nếu có)) + điểm ưu tiên (nếu có)** {f_ref}."
+                    f" Công thức tính điểm xét tuyển: **{formula_text}** {f_ref}."
                 )
             pct_note = (f" (xếp thứ hạng {pct_str})" if pct_str and not english else (f" (percentile {pct_str.replace(',', '.')})" if pct_str else ""))
             if english:
@@ -343,6 +353,8 @@ def _try_format_hsa_score_or_cutoff(
                 sections.append(
                     f"**Quy đổi HSA năm {target_year} theo bảng chính thức:** Mức **HSA {hsa_disp}/150** quy đổi sang thang 30 (tổ hợp A00) là **{a00_disp}/30** (trước điểm cộng và điểm ưu tiên){pct_note} {c_ref}.{f_note}"
                 )
+            if conversion_only:
+                return "\n\n".join(sections), used, True
             # Compare against threshold & cutoff if available
             comp_lines: list[str] = []
             if thresh_entry and thresh_entry.decimal_score is not None:
@@ -415,6 +427,10 @@ def _try_format_hsa_score_or_cutoff(
                 )
             if entries:
                 lo_hsa, hi_hsa = min(entries), max(entries)
+                if conversion_only:
+                    sections.clear()
+                    used.clear()
+                table_ref = ref(entries[lo_hsa][3])
                 gap_msg = (
                     f"Bảng quy đổi HSA năm {target_year} trong nguồn chính thức chỉ công bố dải từ **HSA {lo_hsa}/150 đến {hi_hsa}/150**, nên **không có dòng tra trực tiếp cho HSA {hsa_disp}/150** (hệ thống không tự nội suy/ngoại suy ngoài bảng công bố)."
                     if not english else
@@ -426,7 +442,7 @@ def _try_format_hsa_score_or_cutoff(
                     if not english else
                     f"**Indexed-source limitation:** The sources currently indexed here do **not** include the {target_year} HSA (/150) to 30-point conversion table (this reflects indexed coverage, not necessarily whether UET has published it). Therefore, **HSA {hsa_disp}/150** cannot be converted or confirmed as admitted from these sources alone; you need the official {target_year} HSA-to-30 conversion table plus any bonus/priority points."
                 )
-            sections.append(gap_msg)
+            sections.append(f"{gap_msg} {table_ref}" if entries else gap_msg)
     else:
         # Case B: Asking what raw HSA /150 score is needed for admission/cutoff for a programme
         if cutoff_entry is not None:
@@ -510,6 +526,80 @@ _CANDIDATE_SCORE_RE = re.compile(
 )
 _CANDIDATE_NV_RE = re.compile(r"\b(?:nv|nguyện\s+vọng|nguyen\s+vong)\s*[:=]?\s*(\d{1,2})\b", re.I)
 _TIEBREAK_NV_RE = re.compile(r"\bnv\s*(?:<=|≤)\s*(\d{1,2})\b", re.I)
+_TIEBREAK_BONUS_RE = re.compile(r"(?:đc|điểm cộng)\s*(?:<=|≤)\s*(\d+(?:[.,]\d+)?)", re.I)
+
+
+def _cutoff_priority_note(rows, cutoff_row):
+    source = cutoff_row.get("metadata") or {}
+    url = source.get("canonical_url")
+    if not url:
+        return None
+    return next((row for row in rows if (meta := row.get("metadata") or {}).get("topic") == "cutoff_tiebreak"
+                 and meta.get("admission_year") == source.get("admission_year")
+                 and meta.get("canonical_url") == url), None)
+
+
+def _describe_bonus_boundary(rule, question, preference, *, english):
+    """Explain the published numeric fields without predicting an admission outcome."""
+    bonus_limit = _TIEBREAK_BONUS_RE.search(rule)
+    if bonus_limit is None:
+        return ""
+    field = candidate_bonus_field(question)
+    if field is None:
+        if english:
+            return " To compare against this rule, what are your bonus points (ĐC)?"
+        return " Bạn có bao nhiêu **điểm cộng (ĐC)**? Cần giá trị này để đối chiếu tiêu chí phụ."
+    bonus = _to_decimal(field.group(1))
+    ceiling = _to_decimal(bonus_limit.group(1))
+    show = lambda value: _fmt_vi_num(value).replace(",", ".") if english else _fmt_vi_num(value)
+    if english:
+        relation = "above" if bonus > ceiling else "equal to" if bonus == ceiling else "below"
+        text = f" Your bonus of **{show(bonus)}** is {relation} the published bonus boundary of **{show(ceiling)}**."
+        if _TIEBREAK_NV_RE.search(rule) and preference is None:
+            text += " What is your preference rank?"
+    else:
+        relation = "cao hơn" if bonus > ceiling else "bằng" if bonus == ceiling else "thấp hơn"
+        text = f" Điểm cộng của bạn là **{show(bonus)}**, {relation} mốc điểm cộng công bố **{show(ceiling)}**."
+        if _TIEBREAK_NV_RE.search(rule) and preference is None:
+            text += " Bạn đặt ngành này ở nguyện vọng thứ mấy?"
+    return text
+
+
+def verified_cutoff_priority(question, rows, *, year, subject_hint, english):
+    """Answer an explicit policy lookup using the note and the matching result row."""
+    folded = fold_text(question)
+    if not re.search(r"\b(?:tieu chi phu|tie breaker|tie break)\b", folded):
+        return None
+    if _CANDIDATE_SCORE_RE.search(question) or _CANDIDATE_NV_RE.search(question) or candidate_bonus_field(question):
+        return None
+    notes = [row for row in rows if (meta := row.get("metadata") or {}).get("topic") == "cutoff_tiebreak"
+             and meta.get("admission_year") == year]
+    if len(notes) != 1:
+        return None
+    note = notes[0]
+    text = (
+        "For applicants tied at the end of the list, UET prioritizes lower bonus points and then higher preference rank."
+        if english else
+        "Khi nhiều thí sinh bằng điểm xét ở cuối danh sách, UET ưu tiên **điểm cộng thấp hơn**, rồi đến **thứ tự nguyện vọng cao hơn**."
+    )
+    if not subject_hint:
+        return text + " [1]", [note]
+    codes = {code.upper() for code in re.findall(r"\bCN\d+\b", subject_hint, re.I)}
+    if len(codes) > 1:
+        return None
+    matched = [row for row in rows if (meta := row.get("metadata") or {}).get("topic") == "cutoff"
+               and meta.get("admission_year") == year and _cutoff_priority_note(notes, row)
+               and _match_row_to_programme(row, codes, subject_hint)]
+    if len(matched) != 1 or not (entry := _parse_admission_score_entry(matched[0], score_type="cutoff")):
+        return None
+    label = f"**{entry.name} ({entry.code})**"
+    if entry.tie_breaker:
+        lead = (f"{label} lists **{entry.tie_breaker}** in the {year} cutoff table." if english
+                else f"Bảng điểm trúng tuyển {year} ghi tiêu chí phụ của {label} là **{entry.tie_breaker}**.")
+    else:
+        lead = (f"The {year} cutoff table has no separate tie-break entry for {label}." if english
+                else f"Ô tiêu chí phụ của {label} trong bảng điểm trúng tuyển {year} để trống.")
+    return f"{lead} [1]\n\n{text} [1]", [matched[0], note]
 
 
 def _try_format_cutoff_with_candidate_score(
@@ -519,6 +609,7 @@ def _try_format_cutoff_with_candidate_score(
     cutoff_row: dict,
     packed_rows: list[dict],
     english: bool,
+    all_items: list[dict] | None = None,
 ) -> tuple[str, list[dict], bool] | None:
     """Compare a candidate's explicit score (and optional preference NV) against a verified cutoff & tie-breaker."""
     # Extract candidate score from current user question ONLY (never from history or year numbers).
@@ -534,7 +625,8 @@ def _try_format_cutoff_with_candidate_score(
 
     m_nv = _CANDIDATE_NV_RE.search(question)
     u_nv = int(m_nv.group(1)) if m_nv else None
-    tb_m = _TIEBREAK_NV_RE.search(entry.tie_breaker) if entry.tie_breaker else None
+    # An NV-only threshold cannot decide a combined rule that also uses point bonuses.
+    tb_m = _TIEBREAK_NV_RE.fullmatch(entry.tie_breaker.strip()) if entry.tie_breaker else None
     max_nv = int(tb_m.group(1)) if tb_m else None
 
     prog_label = f"{entry.name} ({entry.code})" if entry.code else entry.name
@@ -579,7 +671,19 @@ def _try_format_cutoff_with_candidate_score(
             else:
                 verdict_vi = f"Vì **{u_disp}/30** bằng đúng điểm trúng tuyển, bạn cần kiểm tra điều kiện tiêu chí phụ **{entry.tie_breaker}** [E1]."
                 verdict_en = f"Because **{u_disp}/30** equals the cutoff, the tie-breaker **{entry.tie_breaker}** must be satisfied [E1]."
-            comp_block = f"{tb_rule_en} {verdict_en}" if english else f"{tb_rule_vi} {verdict_vi}"
+            bonus_detail = _describe_bonus_boundary(entry.tie_breaker, question, u_nv, english=english)
+            comp_block = tb_rule_en if english else tb_rule_vi
+            if not bonus_detail:
+                comp_block += f" {verdict_en if english else verdict_vi}"
+            note = _cutoff_priority_note(all_items or packed_rows, cutoff_row)
+            if note:
+                selected.append(note)
+                source_ref = f"[E{len(selected)}]"
+                if english:
+                    comp_block += f" UET prioritizes lower bonus points first, then higher preference rank {source_ref}."
+                else:
+                    comp_block += f" UET ưu tiên **điểm cộng thấp hơn**, sau đó mới xét **thứ tự nguyện vọng cao hơn** {source_ref}."
+            comp_block += bonus_detail
         else:
             comp_block = (
                 f"Your score (**{u_disp}/30**) equals the {entry.year} cutoff (**{c_disp}/30**) [E1]."
@@ -2969,6 +3073,7 @@ def try_direct_verified_answer(
             cutoff_row=cutoff_row,
             packed_rows=packed_rows,
             english=english,
+            all_items=all_items,
         )
         if res_score_cmp is not None:
             return res_score_cmp
@@ -3372,6 +3477,7 @@ def try_direct_verified_answer(
             cutoff_row=chosen,
             packed_rows=packed_rows,
             english=english,
+            all_items=all_items,
         )
         if res_score_cmp is not None:
             return res_score_cmp
