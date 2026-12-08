@@ -24,10 +24,10 @@ _TOPICS = {
     "contact": r"\b(?:lien he|so dien thoai|sdt|hotline|email|e mail|tu van|dia chi(?!(?:\s+web|\s+website|\s+dang\s+ky|\s+nop\s+truc\s+tuyen|\s+truy\s+cap)\b)|contacts?|phone)\b",
     "cutoff": r"\b(?:diem chuan|diem trung tuyen|lay\s+(?:bao\s+nhieu|bn|bnh|may)\s+diem|(?:bao\s+nhieu|bn|bnh|may)\s+diem|diem\s+(?:dau\s+vao|thi|xet)|cutoffs?|admission scores?)\b",
     "entry_threshold": r"\b(?:nguong(?: dau vao| bao dam)?|diem san|entry threshold|minimum score)\b",
-    "enrolment": r"\b(?:ho\s+so\s+nhap\s+hoc|thu\s+tuc\s+nhap\s+hoc|minh\s+chung|studenthub|enrol[l]?ment|(?<!sinh vien moi )(?<!sinh vien )nhap hoc)\b",
+    "enrolment": r"\b(?:ho\s+so\s+nhap\s+hoc|thu\s+tuc\s+nhap\s+hoc|xac\s+nhan\s+nhap\s+hoc|minh\s+chung|studenthub|enrol[l]?ment|giay\s+khai\s+sinh|ban\s+chinh|ban\s+sao(?:\s+y)?|giay\s+bao\s+trung\s+tuyen|giay\s+kham\s+suc\s+khoe|nghia\s+vu\s+quan\s+su|(?<!sinh vien moi )(?<!sinh vien )nhap hoc)\b",
     "applications": r"\b(?:cong nop ho so|nop ho so|application portal|dang ky xet tuyen|han dang ky|ma truong|ma co so|le phi xet tuyen|(?:toi da|may|bao nhieu)\s+nguyen vong|dia chi\s+(?:web|dang ky|nop truc tuyen))\b",
     "programmes": r"\b(?:nganh nao|cac nganh|danh sach nganh|chi tieu|so luong tuyen sinh|dao tao nhung nganh|co\s+(?:mo\s+|tuyen(?:\s+sinh)?\s+)?(?:dao\s+tao\s+)?(?:nganh|chuong\s+trinh)|programmes?|majors?|quotas?)\b",
-    "methods": r"\b(?:phuong thuc|to hop|dieu kien xet tuyen|xet tuyen bang cach nao|dung chung|nguon\s+(?:tuyen|xet\s+tuyen)|admissions methods)\b",
+    "methods": r"\b(?:(?<!cung\s)phuong thuc|to hop|dieu kien xet tuyen|xet tuyen bang cach nao|dung chung|nguon\s+(?:tuyen|xet\s+tuyen)|admissions methods)\b",
     "dormitory": r"\b(?:ky tuc xa|ktx|noi tru|phong o|dormitory|dorm)\b",
     "student_life": r"\b(?:diem ren luyen|drl|chuyen nganh|song bang|bang kep|hai chuong trinh|thu vien|thuc tap|trao doi sinh vien|quy che dao tao|chuan dau ra)\b",
 }
@@ -105,7 +105,7 @@ _LEADING_GREETING = re.compile(
     re.I,
 )
 _CORRECTION_CUE = re.compile(
-    r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|doi\s+sang|chuyen\s+sang)\b"
+    r"\b(?:lon|nham|nham\s+mat|sua\s+lai|y\s+(?:em|minh|toi)\s+la|doi\s+sang|chuyen\s+sang|thay\s+bang|(?:khong|ko)\s+phai\s+cn\d+)\b"
 )
 _MULTI_YEAR_ANAPHORA = re.compile(
     r"\b(?:van\s+(?:hai|2|ba|3|may|nhung)\s+nam\s+(?:do|nay|ay|tren|vua\s+(?:noi|roi|hoi|nhac|ke))|"
@@ -545,14 +545,23 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     multi_years = _resolve_multi_years(question, users, items=items)
     current_subject = _programme_subject(question, items=items)
     local_subject = bool(current_subject)
-    subject_deixis = bool(re.search(r"\b(?:nganh|cai|ban)\s+(?:do|nay|ay|luc\s+nay|ban\s+nay|vua\s+nay)\b", folded)) and not local_subject
+    subject_deixis = bool(re.search(r"\b(?:nganh|cai|ban)\s+(?:do|day|nay|ay|luc\s+nay|ban\s+nay|vua\s+nay)\b", folded)) and not local_subject
     prev_year_deixis = bool(_PREV_YEAR_DEIXIS.search(folded)) and not explicit_year
-    period_deixis = prev_year_deixis or (bool(re.search(r"\b(?:nam|mua)\s+(?:do|ay)\b", folded) or (users and re.search(r"\b(?:nam|mua)\s+nay\b", folded))) and not explicit_year)
-    discourse_deixis = bool(re.search(r"(?:(?<!\bthoi\s)\bdiem\s+do\b|\b(?:quy\s+dinh\s+do|nhu\s+(?:tren|vay)|thi\s+sao|quay\s+lai|luc\s+nay|ban\s+nay|vua\s+noi)\b)", folded))
+    period_deixis = prev_year_deixis or (bool(re.search(r"\b(?:nam|mua)\s+(?:do|day|ay)\b", folded) or (users and re.search(r"\b(?:nam|mua)\s+nay\b", folded))) and not explicit_year)
+    enrol_doc_followup = bool(
+        users
+        and re.search(
+            r"\b(?:giay\s+khai\s+sinh|hoc\s+ba|cccd|can\s+cuoc|ban\s+chinh|ban\s+sao|ban\s+nao|giay\s+bao\s+trung\s+tuyen|"
+            r"giay\s+chung\s+nhan\s+tot\s+nghiep|giay\s+kham\s+suc\s+khoe|anh\s+the|nghia\s+vu\s+quan\s+su|truc\s+tuyen|truc\s+tiep)\b",
+            folded,
+        )
+        and not explicit_year
+    )
+    discourse_deixis = bool(re.search(r"(?:(?<!\bthoi\s)\bdiem\s+do\b|\b(?:quy\s+dinh\s+do|cung\s+phuong\s+thuc|van\s+(?:nganh|bang|nam|nhu)|nhu\s+(?:tren|vay)|thi\s+sao|quay\s+lai|luc\s+nay|ban\s+nay|vua\s+noi|link\s+(?:vua\s+noi|chinh\s+thuc)|trich\s+dan\s+(?:kia|do|vua\s+roi)|ve\s+(?:dau|sau))\b)", folded))
     correction_followup = bool(_CORRECTION_CUE.search(folded) or _MULTI_YEAR_ANAPHORA.search(folded))
     leading_continuation = bool(re.match(r"^\s*(?:the(?:\s+con)?|con|vay(?:\s+con)?|how\s+about|what\s+about)\b", folded))
     current_is_scoped = explicit_year and (topic is not None or local_subject)
-    contextual = subject_deixis or period_deixis or discourse_deixis or correction_followup or (
+    contextual = subject_deixis or period_deixis or discourse_deixis or correction_followup or enrol_doc_followup or (
         leading_continuation and not current_is_scoped)
     if len(multi_years) > 1:
         topics_here = _detected_topics(question)
@@ -593,6 +602,20 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
         return question, year, topic, True
     anchor_subject = _programme_subject(anchor, items=items)
     codes = re.findall(r"\bCN\d+\b", anchor_subject, re.I)
+    # Handle explicit programme replacement in multi-programme context (e.g. "à ko phải CN8, thay bằng CN2, vẫn bảng đó").
+    replace_m = re.search(
+        r"\b(?:khong|ko)\s+phai\s+(cn\d+)\b.*?\b(?:thay\s+bang|doi\s+sang|ma\s+la)\s+(cn\d+)\b",
+        folded,
+    )
+    if replace_m and codes:
+        old_c = replace_m.group(1).upper()
+        new_c = replace_m.group(2).upper()
+        kept_codes = [c.upper() for c in dict.fromkeys(c.upper() for c in codes) if c.upper() != old_c]
+        if new_c not in kept_codes:
+            kept_codes.append(new_c)
+        if kept_codes:
+            current_subject = ", ".join(kept_codes)
+            local_subject = True
     plural_referent = bool(
         re.search(
             r"\b(?:hai|2|ba|3|ca\s+hai|ca\s+2|cac|nhung|may)\s+nganh(?:\s+(?:do|nay|ay|vua\s+roi|vua\s+nay|tren))?\b",
@@ -616,12 +639,26 @@ def resolve_user_referents(question, users, *, selected_year=None, items=None):
     elif not explicit_year and anchor_year is not None and not _LATEST_YEAR_CUE.search(folded):
         year = anchor_year
     method = _METHOD.findall(question) or _METHOD.findall(anchor)
+    cohort_m = re.search(r"\b(?:K\d{2}|QH-\d{4})\b", question, re.I) or re.search(r"\b(?:K\d{2}|QH-\d{4})\b", anchor, re.I)
+    cohort_ctx = cohort_m.group(0).upper() if cohort_m else ""
+    stage_m = re.search(
+        r"\b(?:nhập học trực tuyến|nhập học trực tiếp|hồ sơ nhập học|xác nhận nhập học|minh chứng đăng ký xét tuyển|"
+        r"nhap hoc truc tuyen|nhap hoc truc tiep|ho so nhap hoc|xac nhan nhap hoc|minh chung dang ky xet tuyen)\b",
+        question,
+        re.I,
+    ) or re.search(
+        r"\b(?:nhập học trực tuyến|nhập học trực tiếp|hồ sơ nhập học|xác nhận nhập học|minh chứng đăng ký xét tuyển|"
+        r"nhap hoc truc tuyen|nhap hoc truc tiep|ho so nhap hoc|xac nhan nhap hoc|minh chung dang ky xet tuyen)\b",
+        anchor,
+        re.I,
+    )
+    stage_ctx = stage_m.group(0) if stage_m else ""
     topic = topic or anchor_topic
     topic_label = _TOPIC_QUERY.get(topic) or " ".join(
         _TOPIC_QUERY[t] for t in sorted(_detected_topics(anchor)) if t in _TOPIC_QUERY
     )
     year_ctx = f"năm {year}" if prev_year_deixis and year is not None else ""
-    context = " / ".join(filter(None, [subject, year_ctx, " ".join(dict.fromkeys(method)), topic_label]))
+    context = " / ".join(filter(None, [subject, cohort_ctx, stage_ctx, year_ctx, " ".join(dict.fromkeys(method)), topic_label]))
     return question + "\nNgữ cảnh từ người hỏi: " + context, year, topic, _needs_programme(question, topic, subject)
 
 

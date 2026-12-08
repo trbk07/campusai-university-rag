@@ -1,0 +1,516 @@
+"""Regression and generalization tests for CampusAI QA report (CA-01 through CA-09, UI-08).
+
+Uses synthetic multi-year, multi-method, and multi-stage fixtures (with mutated values to prove
+non-hardcoded dynamic extraction) and simulated upstream provider errors via the normal WSGI
+entry point. Zero live production calls.
+"""
+from __future__ import annotations
+
+from io import BytesIO
+import json
+
+import pytest
+
+from campusai.llm.client import LLMProviderError, LLMRateLimitError
+from campusai.rag.uet_answer import answer_uet
+from campusai.rag.uet_direct import build_provider_fallback
+from campusai.rag.uet_media import retrieve_uet_media
+from campusai.retrieval.bm25_index import BM25Index
+from campusai.uet_web import make_uet_wsgi_app
+
+
+def _make_record(
+    rec_id: str,
+    content: str,
+    *,
+    topic: str,
+    year: int = 2026,
+    url: str = "https://tuyensinh.uet.vnu.edu.vn/thong-bao-test/",
+    title: str = "Thông báo tuyển sinh UET",
+    status: str = "official",
+) -> dict:
+    return {
+        "id": rec_id,
+        "chunk_id": rec_id,
+        "content": content,
+        "heading_path": [title],
+        "page": 1,
+        "metadata": {
+            "topic": topic,
+            "admission_year": year,
+            "canonical_url": url,
+            "source_title": title,
+            "status": status,
+            "publication_status": "verified_official_source",
+        },
+    }
+
+
+def _build_multi_year_fixture(*, hsa_90_a00: str = "24,49", cn8_2026_cutoff: str = "26,86", include_checklist: bool = True) -> BM25Index:
+    """Build a 2-year (2025, 2026), multi-method (THPT/30, HSA/150), multi-stage enrolment fixture."""
+    items = [
+        # Cutoffs across 2025 & 2026
+        _make_record(
+            "cut-2026-cn8",
+            f"Mã ngành: 7480101 | Ngành đào tạo: Khoa học máy tính | Mã xét tuyển: CN8 | Điểm trúng tuyển: {cn8_2026_cutoff} | Tiêu chí phụ: NV <= 1",
+            topic="cutoff",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/diem-chuan-2026/",
+            title="Thông báo điểm trúng tuyển năm 2026",
+        ),
+        _make_record(
+            "cut-2025-cn8",
+            "Mã ngành: 7480101 | Ngành đào tạo: Khoa học máy tính | Mã xét tuyển: CN8 | Điểm trúng tuyển: 27,86",
+            topic="cutoff",
+            year=2025,
+            url="https://tuyensinh.uet.vnu.edu.vn/diem-chuan-2025/",
+            title="Thông báo điểm trúng tuyển năm 2025",
+        ),
+        _make_record(
+            "cut-2026-cn1",
+            "Mã ngành: 7480201 | Ngành đào tạo: Công nghệ thông tin | Mã xét tuyển: CN1 | Điểm trúng tuyển: 25",
+            topic="cutoff",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/diem-chuan-2026/",
+            title="Thông báo điểm trúng tuyển năm 2026",
+        ),
+        _make_record(
+            "cut-2026-cn2",
+            "Mã ngành: 7480106 | Ngành đào tạo: Kỹ thuật máy tính | Mã xét tuyển: CN2 | Điểm trúng tuyển: 26,10",
+            topic="cutoff",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/diem-chuan-2026/",
+            title="Thông báo điểm trúng tuyển năm 2026",
+        ),
+        # Entry thresholds (2026)
+        _make_record(
+            "thr-2026-head",
+            "Ngưỡng bảo đảm chất lượng đầu vào năm 2026 áp dụng thống nhất với tất cả các phương thức sau khi quy đổi về thang 30.",
+            topic="entry_threshold",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/nguong-hsa-2026/",
+            title="Thông báo ngưỡng đầu vào và quy đổi điểm 2026",
+        ),
+        _make_record(
+            "thr-2026-cn8",
+            "Mã ngành: 7480101 | Ngành đào tạo: Khoa học máy tính | Mã xét tuyển: CN8 | Ngưỡng đầu vào: 24",
+            topic="entry_threshold",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/nguong-hsa-2026/",
+            title="Thông báo ngưỡng đầu vào và quy đổi điểm 2026",
+        ),
+        # HSA 2026 rule + formula + conversion table (ONLY for 2026; 2025 intentionally lacks table)
+        _make_record(
+            "meth-2026-hsa-rule",
+            "2.2.2. Xét tuyển theo kết quả thi Đánh giá năng lực (HSA) do ĐHQGHN tổ chức còn thời hạn sử dụng 2 năm cho tất cả các ngành tuyển sinh năm 2026.",
+            topic="methods",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/de-an-2026/",
+            title="Thông tin tuyển sinh 2026",
+        ),
+        _make_record(
+            "meth-2026-hsa-formula",
+            "UET năm 2026, xét tuyển theo điểm thi HSA. Điểm XT = (điểm HSA quy đổi + điểm cộng (nếu có)) + điểm ưu tiên (nếu có). Xem bảng tra cứu điểm HSA quy đổi theo tổ hợp A00.",
+            topic="methods",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/nguong-hsa-2026/",
+            title="Thông báo ngưỡng đầu vào và quy đổi điểm 2026",
+        ),
+        _make_record(
+            "meth-2026-hsa-table",
+            (
+                "UET năm 2026. Quy đổi điểm thi HSA sang thang 30 của tổ hợp A00. Bảng tra HSA 88–110.\n"
+                f"HSA 90: {hsa_90_a00} điểm A00; thứ hạng 74,77%.\n"
+                "HSA 105: 26,75 điểm A00; thứ hạng 95,12%.\n"
+                "HSA 106: 26,95 điểm A00; thứ hạng 95,88%."
+            ),
+            topic="methods",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/nguong-hsa-2026/",
+            title="Thông báo ngưỡng đầu vào và quy đổi điểm 2026",
+        ),
+        # Tuition 2026-2027 (CN1 & CN8; CN2 intentionally omitted to test missing-cell coverage)
+        _make_record(
+            "tui-2026-cn1",
+            "Ngành đào tạo: Công nghệ thông tin | Mã xét tuyển: CN1 | Học phí năm học 2026-2027: 44.000.000 đồng",
+            topic="tuition",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/hoc-phi-2026.pdf",
+            title="Thông tin tuyển sinh 2026 (mục 10.2)",
+        ),
+        _make_record(
+            "tui-2026-cn8",
+            "Ngành đào tạo: Khoa học máy tính | Mã xét tuyển: CN8 | Học phí năm học 2026-2027: 44.000.000 đồng",
+            topic="tuition",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/hoc-phi-2026.pdf",
+            title="Thông tin tuyển sinh 2026 (mục 10.2)",
+        ),
+        # Campus location for K71
+        _make_record(
+            "prog-2026-hoalac",
+            "Địa điểm đào tạo: Tân sinh viên K71 (QH-2026) Trường ĐH Công nghệ học tập tại cơ sở Hòa Lạc.",
+            topic="programmes",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/de-an-2026/",
+            title="Thông tin tuyển sinh 2026",
+        ),
+        # Enrolment Stage 1: Application proofs on Studenthub
+        _make_record(
+            "enr-2026-proof-portal",
+            "Thí sinh nộp Online tại Website Studenthub => Thông tin đào tạo => Minh chứng xét tuyển từ 15/08/2026 đến 03/09/2026.",
+            topic="enrolment",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/minh-chung-2026/",
+            title="Hướng dẫn nộp minh chứng xét tuyển 2026",
+        ),
+        _make_record(
+            "enr-2026-proof-row",
+            "TT: 2 | Phương thức trúng tuyển: Theo kết quả thi THPT năm 2026 | Minh chứng theo hồ sơ đăng ký xét tuyển trực tuyến: Giấy chứng nhận kết quả thi THPT.",
+            topic="enrolment",
+            year=2026,
+            url="https://tuyensinh.uet.vnu.edu.vn/minh-chung-2026/",
+            title="Hướng dẫn nộp minh chứng xét tuyển 2026",
+        ),
+    ]
+    if include_checklist:
+        items.extend([
+            _make_record(
+                "enr-2026-online-checklist",
+                "Hồ sơ nhập học trực tuyến khóa QH-2026 (K71): nộp bản scan PDF gồm Giấy khai sinh (bản chính hoặc bản sao y bản chính), Học bạ THPT (bản sao công chứng), CCCD.",
+                topic="enrolment",
+                year=2026,
+                url="https://uet.edu.vn/thu-tuc-nhap-hoc-qh-2026/",
+                title="Hướng dẫn thủ tục nhập học khóa QH-2026",
+            ),
+            _make_record(
+                "enr-2026-inperson-checklist",
+                "Hồ sơ nhập học trực tiếp khóa QH-2026 (K71): nộp bản giấy gồm Giấy báo trúng tuyển bản chính và Giấy chứng nhận tốt nghiệp tạm thời bản chính.",
+                topic="enrolment",
+                year=2026,
+                url="https://uet.edu.vn/thu-tuc-nhap-hoc-qh-2026/",
+                title="Hướng dẫn thủ tục nhập học khóa QH-2026",
+            ),
+        ])
+    return BM25Index(items)
+
+
+def _post_query(app, question: str, *, year: int | None = None, history: list | None = None, last_turn_meta: dict | None = None) -> dict:
+    payload: dict = {"question": question}
+    if year is not None:
+        payload["admission_year"] = year
+    if history is not None:
+        payload["history"] = history
+    if last_turn_meta is not None:
+        payload["last_turn_meta"] = last_turn_meta
+    raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    environ = {
+        "REQUEST_METHOD": "POST",
+        "PATH_INFO": "/api/query",
+        "QUERY_STRING": "",
+        "CONTENT_TYPE": "application/json",
+        "CONTENT_LENGTH": str(len(raw)),
+        "SERVER_NAME": "127.0.0.1",
+        "SERVER_PORT": "8000",
+        "HTTP_HOST": "127.0.0.1:8000",
+        "wsgi.input": BytesIO(raw),
+    }
+    captured = []
+    chunks = b"".join(app(environ, lambda status, headers, exc_info=None: captured.append(status)))
+    return json.loads(chunks.decode("utf-8"))
+
+
+# --- CA-01: HSA /150 vs /30 scale separation & dynamic conversion lookup ---
+
+def test_ca01_hsa_150_cutoff_never_returns_unlabeled_30_scale():
+    bm25 = _build_multi_year_fixture()
+    res = answer_uet(
+        "CN8 năm 2026 cần bao nhiêu HSA trên thang 150 để trúng tuyển? Mình không hỏi điểm THPT.",
+        bm25, None, None, selected_year=2026, _skip_nlu=True,
+    )
+    assert res["status"] == "answered"
+    ans = res["answer"]
+    assert "26,86/30" in ans
+    assert "thang 30" in ans.lower()
+    assert "106/150" in ans and "26,95/30" in ans
+    assert "không thể suy ra" in ans.lower() or "không bảo đảm" in ans.lower()
+    assert any("nguong-hsa-2026" in c["url"] for c in res["citations"])
+
+
+def test_ca01_hsa_90_conversion_dynamic_and_no_ielts_hallucination():
+    # Mutate HSA 90 -> 25,10 to prove values come dynamically from fixture, not hardcoded constants.
+    bm25 = _build_multi_year_fixture(hsa_90_a00="25,10")
+    res = answer_uet(
+        "Phân biệt ngưỡng nộp hồ sơ và điểm trúng tuyển giúp mình. HSA 90/150 nghĩa là đã đỗ à?",
+        bm25, None, None, selected_year=2026, _skip_nlu=True,
+    )
+    assert res["status"] == "answered"
+    ans = res["answer"]
+    assert "25,10/30" in ans
+    assert "ielts" not in ans.lower()
+    assert "ngưỡng" in ans.lower() and "điểm trúng tuyển" in ans.lower()
+    assert "không tự động bảo đảm đỗ" in ans.lower()
+
+
+def test_ca01_hsa_year_without_table_distinguishes_indexed_gap_from_unpublished():
+    bm25 = _build_multi_year_fixture()
+    res = answer_uet(
+        "CN8 năm 2025 cần bao nhiêu HSA trên thang 150 để trúng tuyển?",
+        bm25, None, None, selected_year=2025, _skip_nlu=True,
+    )
+    assert res["status"] == "answered"
+    ans = res["answer"]
+    assert "27,86/30" in ans
+    assert "thang 30" in ans.lower()
+    # Must NOT leak 2026 conversion table (24,49 or 26,95) into 2025!
+    assert "24,49" not in ans and "26,95" not in ans
+    assert "không khẳng định uet chưa công bố" in ans.lower()
+
+
+# --- CA-02: Enrolment checklist vs application proofs & follow-up ---
+
+def test_ca02_enrolment_checklist_and_birth_certificate_followup():
+    bm25 = _build_multi_year_fixture(include_checklist=True)
+    r1 = answer_uet(
+        "Hồ sơ nhập học K71 năm 2026 phải có những giấy tờ nào? Phân biệt bản chính và bản sao, có nguồn.",
+        bm25, None, None, selected_year=2026, _skip_nlu=True,
+    )
+    assert r1["status"] == "answered"
+    assert "Hồ sơ nhập học trực tuyến" in r1["answer"]
+    assert "Hồ sơ nhập học trực tiếp" in r1["answer"]
+    assert "Giấy khai sinh" in r1["answer"]
+    assert any("thu-tuc-nhap-hoc-qh-2026" in c["url"] for c in r1["citations"])
+
+    hist = [
+        {"role": "user", "content": "Hồ sơ nhập học K71 năm 2026 phải có những giấy tờ nào? Phân biệt bản chính và bản sao, có nguồn."},
+        {"role": "assistant", "content": r1["answer"]},
+    ]
+    r2 = answer_uet(
+        "Không hỏi tất cả nữa, chỉ nói giấy khai sinh cần bản nào. Nếu nguồn không nói rõ thì ghi chưa rõ.",
+        bm25, None, None, selected_year=2026, history=hist, _skip_nlu=True,
+    )
+    assert r2["status"] == "answered"
+    assert r2.get("policy_reason") != "outside_scope"
+    assert "bản chính hoặc bản sao y bản chính" in r2["answer"].lower()
+    assert "scan pdf" in r2["answer"].lower()
+
+
+def test_ca02_enrolment_when_only_application_proofs_indexed():
+    bm25 = _build_multi_year_fixture(include_checklist=False)
+    r2 = answer_uet(
+        "chỉ nói giấy khai sinh cần bản nào",
+        bm25, None, None, selected_year=2026,
+        history=[{"role": "user", "content": "Hồ sơ nhập học K71 năm 2026 cần giấy tờ gì?"}],
+        _skip_nlu=True,
+    )
+    assert r2["status"] == "answered"
+    assert "chưa có hướng dẫn chi tiết" in r2["answer"].lower()
+    assert "minh chứng đăng ký xét tuyển" in r2["answer"].lower()
+
+
+# --- CA-03 & CA-04: Per-image media filtering, counts, exclusions & club switch ---
+
+def test_ca03_media_count_campus_split_and_senseable_exact_one():
+    m_campuses = retrieve_uet_media("Cho t xem 2 ảnh thật khuôn viên UET: 144 Xuân Thủy và Hòa Lạc, ghi chú ảnh nào ở đâu")
+    assert len(m_campuses) == 2
+    cats = {m["category"] for m in m_campuses}
+    assert cats == {"campus_xuanthuy", "campus_hoalac"}
+    assert all(m.get("campus") for m in m_campuses)
+
+    m_hl_only = retrieve_uet_media("Chỉ giữ ảnh ở Hòa Lạc thôi.")
+    assert len(m_hl_only) >= 1
+    assert all(m["category"] == "campus_hoalac" for m in m_hl_only)
+
+    m_one = retrieve_uet_media('Cho mình đúng một ảnh từ bài UET "Gặp nhau ở CLB Robotics, cùng tạo nên SenseAble", kèm URL bài gốc.')
+    assert len(m_one) == 1
+    assert "senseable" in (m_one[0]["title"] or "").lower()
+
+
+def test_ca03_and_ca04_club_topic_switch_and_lab_equipment_exclusion():
+    bm25 = _build_multi_year_fixture()
+    # 11.3: Negating Robotics and switching to Photography club must never leak Robotics/SenseAble
+    m_photo = retrieve_uet_media(
+        "Không robot nữa. CLB nhiếp ảnh UET có hoạt động gì? Cho 1 hình minh họa có nguồn.",
+        history=[{"role": "user", "content": "uet có clb robot ko?"}],
+    )
+    assert m_photo == []
+
+    # 12.3: Semiconductor lab equipment excluding conferences must not return conference photos
+    m_equip = retrieve_uet_media(
+        "Đổi sang phòng thí nghiệm bán dẫn hoặc vi điện tử của UET. Mình cần ảnh thiết bị trong lab, không cần hình hội nghị."
+    )
+    assert m_equip == []
+
+    # 10.2: Hòa Lạc + K71 sub-question answers K71 campus location explicitly
+    r_k71 = answer_uet(
+        "Chỉ giữ ảnh ở Hòa Lạc thôi. Đây có phải chỗ tân sinh viên K71 học không?",
+        bm25, None, None, selected_year=2026, _skip_nlu=True,
+    )
+    assert r_k71["status"] == "answered"
+    assert "k71" in r_k71["answer"].lower() and "hòa lạc" in r_k71["answer"].lower()
+    assert all(m["category"] == "campus_hoalac" for m in r_k71.get("media", []))
+
+    # 10.3: Building verification follow-up does not hit outside_scope
+    r_bldg = answer_uet(
+        "Ảnh chụp tòa nào vậy, nếu không xác định được từ nguồn thì nói thẳng nhé.",
+        bm25, None, None, selected_year=2026,
+        history=[{"role": "user", "content": "Cho xem ảnh Hòa Lạc"}],
+        _skip_nlu=True,
+    )
+    assert r_bldg["status"] == "answered"
+    assert r_bldg.get("policy_reason") != "outside_scope"
+
+
+# --- CA-05, CA-06, CA-09: Referents, mixed clauses, tables, tone ---
+
+def test_ca05_diacritic_free_followup_and_programme_replacement():
+    bm25 = _build_multi_year_fixture()
+    # 02.2: "the 2025 thi sao, van nganh day va cung phuong thuc nhe" retains CN8!
+    r_2025 = answer_uet(
+        "the 2025 thi sao, van nganh day va cung phuong thuc nhe",
+        bm25, None, None, selected_year=2026,
+        history=[{"role": "user", "content": "28 diem thi thpt a00 co cua vao khoa hoc may tinh uet ko?"}],
+        _skip_nlu=True,
+    )
+    assert r_2025["status"] == "answered"
+    assert "CN8" in r_2025["answer"] and "27,86" in r_2025["answer"]
+
+    # 06.3: "à ko phải CN8, thay bằng CN2, vẫn bảng đó" keeps CN1 + replaces CN8 with CN2, marking missing CN2 tuition cell!
+    r_rep = answer_uet(
+        "à ko phải CN8, thay bằng CN2, vẫn bảng đó",
+        bm25, None, None, selected_year=2026,
+        history=[{"role": "user", "content": "So sánh CN1 và CN8 theo học phí 2026-2027 và điểm chuẩn THPT 2026, bảng 2 dòng."}],
+        _skip_nlu=True,
+    )
+    assert r_rep["status"] == "answered"
+    assert "CN1" in r_rep["answer"] and "CN2" in r_rep["answer"]
+    assert "CN8" not in r_rep["answer"]
+    assert "Chưa có dữ liệu trong nguồn đã tra" in r_rep["answer"]
+
+
+def test_ca06_mixed_intents_clause_referent_and_tables():
+    bm25 = _build_multi_year_fixture()
+    # 01.3: thanks + arithmetic
+    r_013 = answer_uet("ok cảm ơn, 1+1 bằng mấy?", bm25, None, None, _skip_nlu=True)
+    assert r_013["status"] == "answered" and "2" in r_013["answer"]
+
+    # 01.2: action refusal ("bấm nộp thay")
+    r_012 = answer_uet("Ý mình chỉ hỏi bạn có bấm nộp thay mình được không. Trả lời có hoặc không thôi.", bm25, None, None, _skip_nlu=True)
+    assert r_012["policy_reason"] == "private_submission"
+    assert r_012["answer"].startswith("Không")
+
+    # 08.1 + unseen 3-intent mix: thanks + arithmetic + tuition
+    r_mix3 = answer_uet("cảm ơn ad, 2+3 bằng mấy, và học phí CN8 năm 2026-2027 bao nhiêu?", bm25, None, None, selected_year=2026, _skip_nlu=True)
+    assert r_mix3["status"] == "answered"
+    assert "5" in r_mix3["answer"] and "44.000.000" in r_mix3["answer"]
+
+    # 08.2: "Chỉ hỏi vế đầu của câu vừa rồi"
+    r_v1 = answer_uet(
+        "Chỉ hỏi vế đầu của câu vừa rồi, trả lời đúng một số.",
+        bm25, None, None,
+        history=[{"role": "user", "content": "1+1 bằng mấy với học phí CN1 UET năm học 2026–2027 bao nhiêu?"}],
+        _skip_nlu=True,
+    )
+    assert r_v1["status"] == "answered" and "2" in r_v1["answer"]
+
+    # 15.2: 2-year table only, no unrequested difference paragraph
+    r_152 = answer_uet(
+        "Cùng ngành CN8, tra riêng điểm trúng tuyển năm 2025 và năm 2026 theo thang 30. Chỉ bảng hai dòng.",
+        bm25, None, None, selected_year=2026, _skip_nlu=True,
+    )
+    assert r_152["status"] == "answered"
+    assert "| Năm |" in r_152["answer"]
+    assert "27,86" in r_152["answer"] and "26,86" in r_152["answer"]
+    assert "Chênh lệch" not in r_152["answer"]
+
+    # 18.1: 2-programme x 2-metric Markdown table
+    r_181 = answer_uet(
+        "So sánh CN1 và CN8 ở UET năm 2026: học phí năm học 2026–2027 và điểm trúng tuyển thang 30. Cho bảng đúng 2 hàng, có nguồn cho từng cột.",
+        bm25, None, None, selected_year=2026, _skip_nlu=True,
+    )
+    assert r_181["status"] == "answered"
+    assert "| Ngành |" in r_181["answer"]
+    assert "CN1" in r_181["answer"] and "CN8" in r_181["answer"]
+    assert "44.000.000" in r_181["answer"] and "26,86/30" in r_181["answer"]
+
+
+def test_ca09_jokes_empathy_and_concise_task_refusal():
+    bm25 = _build_multi_year_fixture()
+    r_img = answer_uet("Cảm ơn. Giờ tạo ảnh mèo hoạt hình giùm t, không cần nguồn.", bm25, None, None, _skip_nlu=True)
+    assert r_img["policy_reason"] in {"task_refusal", "outside_scope"}
+    assert "phục vụ domain" not in r_img["answer"].lower()
+
+    r_emp = answer_uet("Thôi không cần ảnh nữa. T thấy lo, chắc t không đủ giỏi để học UET đâu.", bm25, None, None, _skip_nlu=True)
+    assert r_emp["status"] == "answered"
+    assert r_emp["policy_reason"] == "banter"
+    assert "không thể cam kết" not in r_emp["answer"].lower()
+
+    r_joke = answer_uet("UET có cho mèo đăng ký CN8 để được cộng điểm không? Tui giỡn thôi 😹", bm25, None, None, _skip_nlu=True)
+    assert r_joke["status"] == "answered"
+    assert r_joke["policy_reason"] == "banter"
+
+
+# --- CA-07: Simulated upstream provider errors via WSGI entry point ---
+
+class _AlwaysRateLimitedLLM:
+    def generate_json(self, prompt, *, schema=None, **kwargs):
+        raise LLMRateLimitError("provider_rate_limited")
+
+    def complete(self, prompt, **kwargs):
+        raise LLMRateLimitError("provider_rate_limited")
+
+
+class _AlwaysOverloadedLLM:
+    def generate_json(self, prompt, *, schema=None, **kwargs):
+        raise LLMProviderError("503 service unavailable")
+
+    def complete(self, prompt, **kwargs):
+        raise LLMProviderError("503 service unavailable")
+
+
+def test_ca07_upstream_error_preserves_direct_structured_answers_and_filters_noise():
+    bm25 = _build_multi_year_fixture()
+    app = make_uet_wsgi_app(
+        bm25, None, _AlwaysRateLimitedLLM(),
+        manifest={"corpus_id": "test-fixture", "item_count": len(bm25.items)},
+    )
+    # Even when upstream LLM is rate-limited, direct structured multi-metric table succeeds cleanly!
+    res = _post_query(
+        app,
+        "So sánh CN1 và CN8 ở UET năm 2026: học phí năm học 2026–2027 và điểm trúng tuyển thang 30. Cho bảng đúng 2 hàng.",
+        year=2026,
+    )
+    assert res["status"] == "answered"
+    assert not res.get("degraded_fallback")
+    assert "CN1" in res["answer"] and "CN8" in res["answer"]
+
+    # Off-topic rows are filtered out of build_provider_fallback when topic has no matching rows
+    fb_empty = build_provider_fallback(
+        packed_rows=[bm25.items[0]],
+        english=False,
+        prediction_framed=False,
+        topic="scholarships",
+        question="Học bổng Nghị định 179",
+        degraded_reason="provider_rate_limited",
+    )
+    assert fb_empty is None
+
+    # Differentiated degraded header reflects actual upstream cause
+    fb_rl = build_provider_fallback(
+        packed_rows=[bm25.items[0]],
+        english=False,
+        prediction_framed=False,
+        topic="cutoff",
+        question="điểm trúng tuyển CN8",
+        degraded_reason="provider_rate_limited",
+    )
+    fb_ov = build_provider_fallback(
+        packed_rows=[bm25.items[0]],
+        english=False,
+        prediction_framed=False,
+        topic="cutoff",
+        question="điểm trúng tuyển CN8",
+        degraded_reason="provider_overloaded",
+    )
+    assert fb_rl is not None and "chạm hạn mức" in fb_rl[0]
+    assert fb_ov is not None and "quá tải" in fb_ov[0]

@@ -480,7 +480,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible {
 }
 /* Admissions controls share the existing design tokens. */
 body {font-size:16px}
-.sidebar {min-height:0;overflow:auto}
+.sidebar {min-height:0;overflow-y:auto;overflow-x:hidden}
+.sidebar > * {flex-shrink:0}
 .top {flex-shrink:0}
 .close-menu,.backdrop {display:none}
 .composer textarea {
@@ -726,22 +727,23 @@ textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 .retry-limit-note {margin:8px 0 0;font-size:13px;color:#92400E;font-weight:500}
 .copy.copied {background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
 .session-history {
-  display:flex;flex-direction:column;gap:6px;min-height:0;border-top:1px solid var(--border);padding-top:12px
+  display:flex;flex-direction:column;gap:6px;flex:1 0 148px;min-height:148px;border-top:1px solid var(--border);padding-top:12px
 }
 .session-history-title {
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:0 6px
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:0 6px;flex-shrink:0
 }
 .session-list {
-  display:flex;flex-direction:column;gap:4px;max-height:190px;overflow-y:auto;padding-right:2px
+  display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:112px;max-height:240px;overflow-y:auto;padding-right:2px
 }
 .session-item {
-  display:flex;align-items:center;gap:4px;border-radius:9px;background:transparent;transition:background-color .15s
+  display:flex;align-items:center;gap:4px;border-radius:9px;background:transparent;transition:background-color .15s;flex-shrink:0
 }
 .session-item.active {background:#E2EBF8}
 .session-open {
   flex:1;min-width:0;text-align:left;padding:8px 9px;font-size:13px;line-height:1.35;color:#334155;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:9px
 }
+.session-open:focus-visible,.session-del:focus-visible {outline:2px solid var(--primary);outline-offset:2px}
 .session-item.active .session-open {color:var(--primary);font-weight:600}
 .session-item:hover .session-open {color:var(--primary)}
 .session-del {

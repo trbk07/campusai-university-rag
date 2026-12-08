@@ -399,9 +399,9 @@ _NON_UNDERGRAD_UET_RE = re.compile(
 _BANTER_CUE_RE = re.compile(
     r"\b(?:thong\s+minh|dinh\s+qua|xinh|ngoan|cute|gioi\s+(?:qua|ghe|that)|hay\s+(?:qua|ghe)|"
     r"muot\s+(?:du|qua|ghe|the)|ai\s+hay\s+nguoi|nguoi\s+that|go\s+phim|buon\s+ngu|"
-    r"troll|dua\s+(?:thoi|ti|chut)|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|"
+    r"troll|dua\s+(?:thoi|ti|chut)|gion\s+(?:thoi|ti|chut)|choc\s+thoi|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|"
     r"ngao|bot\s+ga|stress|ap\s+luc|met\s+(?:moi|qua|ghe)|buon\s+(?:qua|ghe)|hoi\s+hop|"
-    r"so\s+(?:truot|rot)|lo\s+(?:qua|lang)|an\s+com\s+chua|hom\s+nay\s+an\s+gi|2\s+2\s+bang\s+may|"
+    r"so\s+(?:truot|rot)|lo\s+(?:qua|lang)|thay\s+lo|(?:khong|ko)\s+du\s+gioi|tu\s+ti|an\s+com\s+chua|hom\s+nay\s+an\s+gi|2\s+2\s+bang\s+may|"
     r"nguoi\s+ngoai\s+hanh\s+tinh|dep\s+trai|xinh\s+gai|"
     r"ngu\s+ngon|chao\s+buoi\s+toi|bro\b|bestie\b|"
     r"joke|kidding|funny|awesome|stressed|worried|tired|smart\s+bot)\b"
@@ -414,7 +414,7 @@ _CAMPUS_EXPLORE_RE = re.compile(
     r"hieu\s+truong|pho\s+hieu\s+truong|ban\s+giam\s+hieu|hoi\s+dong\s+truong|co\s+cau\s+to\s+chuc|lanh\s+dao|"
     r"thay\s+co|giang\s+vien|nha\s+giao|giao\s+su|pho\s+giao\s+su|ban\s+chu\s+nhiem|vien\s+tri\s+tue\s+nhan\s+tao|"
     r"can\s+bo(?!\s+tu\s+van)|"
-    r"hinh\s+anh|xem\s+anh|co\s+anh|review\s+(?:truong|uet|hoa\s+lac)|kham\s+pha|"
+    r"hinh\s+anh|xem\s+anh|co\s+anh|anh\s+(?:chup\s+toa\s+nao|cai\s+lab|thiet\s+bi|minh\s+hoa)|chu\s+thich\s+goc|review\s+(?:truong|uet|hoa\s+lac)|kham\s+pha|"
     r"gioi\s+thieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien)|tim\s+hieu\s+(?:ve\s+)?(?:truong|uet|khoa|vien))\b"
 )
 _AUTHOR_CUE_RE = re.compile(
@@ -432,6 +432,8 @@ _UET_ADMISSIONS_CUE_RE = re.compile(
     r"dieu\s+kien|doi\s+tuong|quy\s+dinh|ap\s+dung|hoc\s+phi|"
     r"diem\s+chuan|diem\s+san|diem\s+cong|diem\s+uu\s+tien|diem\s+thi|chi\s+tieu|nganh|chuyen\s+nganh|"
     r"hoc\s+bong|nhap\s+hoc|ho\s+so|minh\s+chung|nguyen\s+vong|trung\s+tuyen|dang\s+ky|le\s+phi|"
+    r"giay\s+khai\s+sinh|ban\s+chinh|ban\s+sao(?:\s+y)?|giay\s+bao\s+trung\s+tuyen|xac\s+nhan\s+nhap\s+hoc|"
+    r"giay\s+kham\s+suc\s+khoe|nghia\s+vu\s+quan\s+su|k\d{2}|qh-\d{4}|"
     r"dkytuyensinh|studenthub|hotline|tong\s+dai|phong\s+dao\s+tao|can\s+bo\s+tu\s+van|"
     r"co\s+so\s+(?:dao\s+tao|hoc)|dia\s+diem\s+hoc|xuan\s+thuy|ton\s+that\s+thuyet|kieu\s+mai|hoa\s+lac|"
     r"chinh\s+quy|tot\s+nghiep|hoc\s+ba|hsa|sat|ielts|toefl|act|tsa|pte|duolingo|topik|v-sat|a-level|"
@@ -527,8 +529,29 @@ def classify_semantic_intent(
     ):
         return {"kind": "meta", "intent": "affiliation", "scores": scores}
 
-    # Private document submission & clear out-of-scope / non-undergraduate domains
-    if best_meta == "private_submission" and best_meta_score >= 0.14 and best_meta_score > best_topic_score:
+    # Explicit jokes ("tui giỡn thôi", "đùa thôi 😹") or self-doubt empathy ("thấy lo, chắc không đủ giỏi")
+    # must route to banter BEFORE admissions/prediction triggers hijack embedded keywords like CN8 or đăng ký.
+    explicit_joke = bool(
+        re.search(r"\b(?:gion\s+thoi|dua\s+thoi|troll\s+thoi|choc\s+thoi|just\s+kidding|jk)\b", folded)
+        or any(ch in question for ch in ("😹", "😂", "🤣"))
+    )
+    explicit_self_doubt = bool(
+        re.search(r"\b(?:thay\s+lo|(?:khong|ko)\s+du\s+gioi|tu\s+ti|so\s+(?:khong|ko)\s+theo\s+noi)\b", folded)
+        and not has_admissions_metric
+        and not has_programme_code
+    )
+    if explicit_joke and not has_admissions_metric:
+        return {"kind": "meta", "intent": "banter", "scores": scores}
+    if explicit_self_doubt:
+        return {"kind": "meta", "intent": "banter", "scores": scores}
+
+    # Private document submission & action-execution requests ("bấm nộp thay", "nộp hồ sơ giùm")
+    if (
+        best_meta == "private_submission" and best_meta_score >= 0.14 and best_meta_score > best_topic_score
+    ) or re.search(
+        r"\b(?:bam\s+nop\s+(?:thay|ho(?!\s+so\b)|gium)|nop\s+(?:ho\s+so\s+)?(?:gium|ho(?!\s+so\b)|thay)|dang\s+ky\s+(?:ho(?!\s+so\b)|gium|thay))\b",
+        folded,
+    ):
         return {"kind": "meta", "intent": "private_submission", "scores": scores}
     # Prefer factual external/non-undergraduate scope checks before casual banter
     if _NON_UNDERGRAD_UET_RE.search(folded) and not re.search(r"\b(?:diem\s+chuan|chi\s+tieu|cn\d+|hoc\s+phi\s+nganh)\b", folded):
@@ -606,8 +629,12 @@ def classify_semantic_intent(
         re.search(r"\b(?:diem\s+chuan|diem\s+trung\s+tuyen|hoc\s+phi|chi\s+tieu|bao\s+nhieu\s+nganh|nguong|diem\s+san|ho\s+so\s+nhap\s+hoc)\b", folded)
         or has_year
     )
+    is_club_explore = bool(
+        re.search(r"\b(?:clb|cau\s+lac\s+bo)\b", folded)
+        and not re.search(r"\b(?:diem\s+chuan|hoc\s+phi|chi\s+tieu|diem\s+cong\s+xet\s+tuyen)\b", folded)
+    )
     if (
-        not has_dry_metric
+        (is_club_explore or not has_dry_metric)
         and (_CAMPUS_EXPLORE_RE.search(folded) or (best_meta == "campus_explore" and best_meta_score >= 0.14 and best_meta_score > best_topic_score + 0.02))
         and ("uet" in words or "cong nghe" in folded or "dhcn" in words or "hoa lac" in folded or "xuan thuy" in folded or "my dinh" in folded or _CAMPUS_EXPLORE_RE.search(folded))
     ):
@@ -672,11 +699,23 @@ def classify_semantic_intent(
         or (has_year and re.fullmatch(r"(?:nam\s+)?20\d{2}", folded))
         or (
             has_history
-            and len(words) <= 8
             and (
-                bool(re.search(r"\bc[oò]n\b", question, re.I)) and bool(re.search(r"\bcòn\b", question, re.I))
-                or _FOLLOWUP_CONTINUATION_RE.search(folded)
-                or re.search(r"\b(?:quay\s+lai|luc\s+nay|ban\s+nay|vua\s+roi|nganh\s+do|anh\s+(?:thi\s+sao|dau|di))\b", folded)
+                (
+                    len(words) <= 8
+                    and (
+                        bool(re.search(r"\bc[oò]n\b", question, re.I)) and bool(re.search(r"\bcòn\b", question, re.I))
+                        or _FOLLOWUP_CONTINUATION_RE.search(folded)
+                        or re.search(r"\b(?:quay\s+lai|luc\s+nay|ban\s+nay|vua\s+roi|nganh\s+(?:do|day)|anh\s+(?:thi\s+sao|dau|di))\b", folded)
+                    )
+                )
+                or bool(
+                    re.search(
+                        r"\b(?:link\s+(?:vua\s+noi|chinh\s+thuc|goc)|trich\s+dan\s+(?:kia|do|vua)|"
+                        r"ve\s+(?:dau|sau)|cung\s+phuong\s+thuc|van\s+(?:nganh\s+(?:do|day)|bang\s+do)|"
+                        r"thay\s+bang\s+cn\d+|duong\s+nhiem)\b",
+                        folded,
+                    )
+                )
             )
         )
     )

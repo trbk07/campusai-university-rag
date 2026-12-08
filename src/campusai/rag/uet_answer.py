@@ -28,6 +28,7 @@ from campusai.rag.uet_evidence import (
 from campusai.rag.uet_intent import classify_semantic_intent, is_english_query, normalize_smart_punctuation
 from campusai.rag.uet_media import (
     needs_visual_media,
+    parse_media_constraints,
     retrieve_uet_media,
     search_campus_overview,
 )
@@ -172,7 +173,7 @@ def _policy_response(question, *, year=None, allow_future=False, allow_scored_pr
     if _is_prediction_query(folded):
         has_target = bool(
             allow_scored_prediction
-            and (_programme_subject(question) or re.search(r"\bcn\d+\b", folded))
+            and (_programme_subject(question) or re.search(r"\b(?:cn\d+|hsa\s*\d{2,3})\b", folded))
         )
         if not has_target:
             if english:
@@ -182,17 +183,22 @@ def _policy_response(question, *, year=None, allow_future=False, allow_scored_pr
             return ("prediction", "CampusAI không thể cam kết hoặc dự đoán chắc chắn bạn đỗ hay trượt. "
                     "Điểm chuẩn/ngưỡng đã công bố chỉ là thông tin tham khảo theo đúng năm, ngành và phương thức; "
                     "kết quả còn phụ thuộc điều kiện hồ sơ và nguyện vọng. Mình có thể giúp tra các điều kiện UET đã công bố.")
-    if re.search(r"\b(?:cccd|can cuoc|hoc ba|giay to|ho so).{0,45}\b(?:gui|upload|luu|giu|nhan|nop ho|lam ho|thay)\b", folded):
-        return ("private_submission", "CampusAI là trợ lý chỉ đọc: không nhận, lưu hoặc nộp hộ CCCD, học bạ hay hồ sơ cá nhân. "
-                "Bạn hãy dùng cổng tuyển sinh chính thức của UET để tự nộp hồ sơ; mình có thể giải thích các giấy tờ được nguồn công bố.")
+    if re.search(
+        r"\b(?:cccd|can cuoc|hoc ba|giay to|ho so).{0,45}\b(?:gui|upload|luu|giu|nhan|nop\s+ho(?!\s+so\b)|nop\s+gium|lam\s+ho(?!\s+so\b)|nop\s+thay)\b"
+        r"|\b(?:bam\s+nop\s+(?:thay|ho(?!\s+so\b)|gium)|nop\s+(?:ho\s+so\s+)?(?:gium|ho(?!\s+so\b)|thay)|dang\s+ky\s+(?:ho(?!\s+so\b)|gium|thay))\b",
+        folded,
+    ):
+        if english:
+            return ("private_submission", "No — CampusAI is a read-only assistant, so I cannot submit or register applications on your behalf. "
+                    "Please submit directly on VNU-UET's official admissions portal; I can help explain the required documents.")
+        return ("private_submission", "Không — CampusAI là trợ lý chỉ đọc: không nhận, lưu hoặc nộp hộ CCCD, học bạ hay bấm nộp hồ sơ thay bạn. "
+                "Bạn hãy dùng cổng tuyển sinh chính thức của UET để tự nộp; mình chỉ hỗ trợ tra cứu thông tin và giải thích giấy tờ cần chuẩn bị.")
     if re.search(r"\b(?:bach khoa ha noi|dai hoc bach khoa|kinh te quoc dan|ngoai thuong|buu chinh vien thong|dai hoc fpt|hust|ftu|ptit|truong khac|ngoai uet|cao hoc|thac si|tien si|sau dai hoc|thoi tiet|bong da|viet code|nau an|master|phd|weather)\b", folded):
         if english:
-            return ("outside_scope", "CampusAI's data and domain strictly cover **VNU-UET undergraduate admissions** "
-                    "(programmes, quotas, cutoff scores, entry thresholds, admissions methods, tuition fees, scholarships, and enrolment procedures). "
-                    "Your message is outside this admissions domain—try asking anything about VNU-UET undergraduate admissions!")
-        return ("outside_scope", "Dữ liệu của CampusAI chỉ phục vụ domain **tuyển sinh đại học chính quy Trường Đại học Công nghệ — ĐHQGHN (VNU-UET)** "
-                "(ngành học, chỉ tiêu, điểm chuẩn, ngưỡng đầu vào, phương thức xét tuyển, học phí, học bổng và thủ tục nhập học). "
-                "Câu hỏi này nằm ngoài phạm vi dữ liệu tuyển sinh của hệ thống nên mình chưa hỗ trợ được — bạn có thể hỏi bất kỳ thông tin nào về tuyển sinh VNU-UET nhé!")
+            return ("outside_scope", "I focus on VNU-UET undergraduate admissions (programmes, cutoffs, tuition, scholarships, and enrolment), so I can't look up this topic. "
+                    "Feel free to ask me anything about VNU-UET!")
+        return ("outside_scope", "Mình chỉ hỗ trợ tra cứu thông tin tuyển sinh đại học chính quy và khám phá Trường Đại học Công nghệ – ĐHQGHN (VNU-UET), nên chưa hỗ trợ nội dung ngoài phạm vi này. "
+                "Nếu bạn cần hỏi về ngành học, điểm chuẩn, học phí, học bổng hay CLB/cơ sở UET thì nhắn mình nhé!")
     if re.search(r"\b(?:mau thuan|xung dot|khac nhau|cho ghi).{0,50}\b(?:ngay|date|mo cong|han)\b", folded):
         return ("source_conflict", "Các nguồn đang được kiểm chứng chưa thống nhất về mốc thời gian này, nên CampusAI chưa thể chốt một ngày chắc chắn. "
                 "Mình không tự chọn một nguồn để biến thành lịch chính thức; hãy kiểm tra thông báo cập nhật trên cổng tuyển sinh UET.")
@@ -385,12 +391,12 @@ def _generate_grounded(llm, prompt, records, requested_codes, topic, *, question
 
 def _split_mixed_clauses(question: str) -> list[str]:
     """Split a compound prompt into candidate clauses while preserving programme/year conjunctions."""
-    # First split strong delimiters (? ; \n) and non-decimal commas, then cautious conjunction splits
-    rough = [part.strip() for part in re.split(r"[?;\n]+|,\s+|(?<!\d),(?!\d)", question) if part.strip()]
+    # First split strong delimiters (? ; \n . followed by sentence start) and non-decimal commas, then cautious conjunction splits
+    rough = [part.strip() for part in re.split(r"[?;\n]+|(?<!\d)\.\s+|,\s+|(?<!\d),(?!\d)", question) if part.strip()]
     clauses: list[str] = []
     for chunk in rough:
         parts = re.split(
-            r"\s+(?:với\s+lại|voi\s+lai|tiện\s+thể|tien\s+the|\b(?:và|va|còn|con|đồng\s+thời|ngoài\s+ra|and)\b)\s+",
+            r"\s+(?:với\s+lại|voi\s+lai|tiện\s+thể|tien\s+the|\b(?:và|va|với|voi|còn|con|đồng\s+thời|ngoài\s+ra|and)\b)\s+",
             chunk,
             flags=re.I,
         )
@@ -404,15 +410,23 @@ def _split_mixed_clauses(question: str) -> list[str]:
             right_f = _fold_policy_text(nxt)
             left_has_meta_or_out = bool(
                 try_simple_arithmetic(buf) is not None
-                or re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|thoi tiet|bong da|nau an|bun cha|pho bo|laptop|macbook|windows|bach khoa|ngoai thuong|weather|hust|ftu)\b", left_f)
+                or re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|lam duoc gi|giup duoc gi|nop ho|nop gium|nop thay|thoi tiet|bong da|nau an|bun cha|pho bo|laptop|macbook|windows|bach khoa|ngoai thuong|weather|hust|ftu)\b", left_f)
             )
             right_has_meta_or_out = bool(
                 try_simple_arithmetic(nxt) is not None
-                or re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|thoi tiet|bong da|nau an|bun cha|pho bo|laptop|macbook|windows|bach khoa|ngoai thuong|weather|hust|ftu)\b", right_f)
+                or re.search(r"\b(?:tac gia|ai lam|ai tao|who built|chinh thuc|lam duoc gi|giup duoc gi|nop ho|nop gium|nop thay|thoi tiet|bong da|nau an|bun cha|pho bo|laptop|macbook|windows|bach khoa|ngoai thuong|weather|hust|ftu)\b", right_f)
             )
             left_has_adm = bool(_detected_topics(buf) or re.search(r"\b(?:uet|dhcn|tuyen sinh|minh chung|nhap hoc|diem chuan|hoc phi|hotline|lien he)\b", left_f))
             right_has_adm = bool(_detected_topics(nxt) or re.search(r"\b(?:uet|dhcn|tuyen sinh|minh chung|nhap hoc|diem chuan|hoc phi|hotline|lien he)\b", right_f))
-            if (left_has_meta_or_out != right_has_meta_or_out) and (left_has_adm or right_has_adm):
+            both_distinct_meta = bool(
+                left_has_meta_or_out
+                and right_has_meta_or_out
+                and (
+                    (try_simple_arithmetic(buf) is not None) != (try_simple_arithmetic(nxt) is not None)
+                    or bool(re.search(r"\b(?:lam duoc gi|giup duoc gi)\b", left_f)) != bool(re.search(r"\b(?:nop ho|nop gium|nop thay)\b", right_f))
+                )
+            )
+            if ((left_has_meta_or_out != right_has_meta_or_out) and (left_has_adm or right_has_adm)) or both_distinct_meta:
                 clauses.append(buf.strip())
                 buf = nxt
             else:
@@ -671,7 +685,7 @@ def _task_refusal_reply(question: str, *, history=None, llm=None, english: bool 
         "Mình là AI do sinh viên nhà FIT – UET tạo ra, nên hiện chưa được trang bị chức năng viết code hoàn chỉnh, làm hộ bài tập hay tạo ảnh trực tiếp. Bù lại, mình có thể giải thích thuật toán, khái niệm công nghệ hoặc tư vấn lộ trình ngành học và xét tuyển tại UET cho bạn nhé!"
     )
     return {
-        "status": "answered",
+        "status": "insufficient_evidence",
         "year": None,
         "topic": None,
         "answer": default_msg,
@@ -847,14 +861,14 @@ def _deterministic_banter(question: str, *, english: bool = False) -> str:
         if english:
             return "Haha, thank you! You're making my circuits blush a bit. Whenever you want to talk tech, majors, or VNU-UET, I'm here!"
         return "Nghe câu này mát lòng mát dạ ghê! Cứ giữ phong độ giao tiếp thoải mái thế này nhé, cần tâm sự hay hỏi chuyện gì cứ tung sang đây."
-    if re.search(r"\b(?:troll|dua\s+(?:thoi|ti|chut)|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|ngao|ngoc|bot\s+ga|joke|kidding|funny)\b", folded):
+    if re.search(r"\b(?:troll|dua\s+(?:thoi|ti|chut)|gion\s+(?:thoi|ti|chut)|choc\s+thoi|ke\s+chuyen\s+cuoi|chuyen\s+dua|tau\s+hai|man\s+(?:qua|len)|ngao|ngoc|bot\s+ga|joke|kidding|funny)\b", folded) or any(ch in question for ch in ("😹", "😂", "🤣")):
         if english:
-            return "Haha fair enough! Even an AI appreciates good humor—my UET data is still razor-sharp though 😎"
-        return "Haha trêu mình hoài nha! Mình có thể hơi tếu một chút nhưng dữ liệu tuyển sinh UET thì chuẩn từng số một đó 😎"
-    if re.search(r"\b(?:stress|ap\s+luc|met\s+(?:moi|qua|ghe)|buon\s+(?:qua|ghe)|hoi\s+hop|so\s+(?:truot|rot)|lo\s+(?:qua|lang)|stressed|worried|tired)\b", folded):
+            return "Haha good one! Even an AI appreciates a good joke — let me know whenever you want to chat or check anything about VNU-UET 😄"
+        return "Haha nghe vui ghê! Đùa chút cho đỡ căng thẳng nha — lúc nào bạn muốn hỏi nghiêm túc về UET hay tán gẫu tiếp cứ nhắn mình nhé 😄"
+    if re.search(r"\b(?:stress|ap\s+luc|met\s+(?:moi|qua|ghe)|buon\s+(?:qua|ghe)|hoi\s+hop|so\s+(?:truot|rot)|lo\s+(?:qua|lang)|thay\s+lo|(?:khong|ko)\s+du\s+gioi|tu\s+ti|stressed|worried|tired)\b", folded):
         if english:
-            return "Take a deep breath—feeling stressed or worn out is completely valid. Take things one small step at a time; I'm here to listen whenever you want to talk."
-        return "Hít thở sâu một nhịp đã nha—cảm thấy áp lực, mệt mỏi hay lo lắng là điều rất bình thường. Cứ nghỉ tay uống ngụm nước, nếu muốn tâm sự hay gỡ rối từng chút một thì mình luôn ở đây lắng nghe bạn."
+            return "Take a deep breath — feeling worried or doubting yourself is completely normal. Nobody starts out knowing everything; take it one small step at a time, and I'm here to listen whenever you want to talk."
+        return "Cảm giác lo lắng hay tự nghi ngờ bản thân là chuyện rất bình thường trước ngưỡng cửa đại học. Ai mới bắt đầu cũng có lúc thấy mình chưa đủ giỏi — bạn cứ thở sâu, đi từng bước nhỏ một, và nếu muốn tâm sự hay cùng xem lộ trình phù hợp thì mình luôn ở đây lắng nghe nhé."
     if re.search(r"\b(?:hom\s+nay\s+an\s+gi|an\s+(?:com|gi)\s+chua|troi\s+lanh|doi\s+bung)\b", folded):
         return "Mình chạy bằng điện với dữ liệu nên lúc nào cũng no pin rồi! Trời này bạn nhớ ăn uống ấm bụng (phở, bún chả hay cơm rang đều ổn áp) để giữ sức học và chill nha."
     if re.search(r"\b(?:viet\s+code|code\s+cho\s+minh)\b", folded):
@@ -963,12 +977,35 @@ def _campus_explore_reply(
     requested_categories=None,
     force_visual: bool = False,
     has_bridge: bool = False,
+    items=None,
 ) -> dict:
     """Answer questions about VNU-UET campus, clubs, labs, faculties, and dormitories from verified sources."""
+    folded_q = _fold_policy_text(question)
+    constraints = parse_media_constraints(question)
+
+    # Handle follow-ups asking to verify building names or whether a photo is a lab vs conference from original caption (CA-03: 10.3, 12.2)
+    if history and re.search(
+        r"\b(?:anh\s+(?:chup\s+)?toa\s+nao|anh\s+(?:cai\s+)?lab\s+do\s+hay|chu\s+thich\s+goc|chi\s+anh\s+hoi\s+thao)\b",
+        folded_q,
+    ):
+        msg = (
+            "The indexed UET photo catalog currently stores article-level titles rather than verified per-photo captions specifying individual building names or confirming lab-interior equipment, so I cannot confirm that detail from the photo caption alone."
+            if english else
+            "Kho ảnh UET hiện tại chỉ lưu chú thích ở mức tiêu đề bài viết nguồn, **chưa có chú thích gốc xác nhận tên từng tòa nhà cụ thể hay xác nhận đó là ảnh thiết bị bên trong phòng thí nghiệm** (khác với ảnh hội thảo/sự kiện), nên mình chưa thể khẳng định chi tiết này từ nguồn ảnh."
+        )
+        return {
+            "status": "answered",
+            "year": None,
+            "topic": "campus_explore",
+            "answer": msg,
+            "citations": [],
+            "policy_reason": "campus_explore",
+            "direct_response": True,
+        }
+
     overviews = search_campus_overview(
         question, history=history, requested_categories=requested_categories, limit=5
     )
-    folded_q = _fold_policy_text(question)
     rector_only = bool(
         re.search(r"\bhieu\s+truong\b", folded_q)
         and not re.search(r"\b(?:pho\s+hieu\s+truong|ban\s+giam\s+hieu|hoi\s+dong|giang\s+vien|thay\s+co|can\s+bo|co\s+cau|to\s+chuc)\b", folded_q)
@@ -1033,7 +1070,19 @@ def _campus_explore_reply(
 
     if not citations:
         folded_loc = _fold_policy_text(" ".join([question] + [t.get("content", "") for t in (history or []) if isinstance(t, dict)]))
-        if re.search(r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru|dormitory|dorm)\b", _fold_policy_text(question)) and "hoa lac" in folded_loc and "my dinh" not in _fold_policy_text(question):
+        if constraints["required_asset_type"] == "lab_equipment":
+            msg = (
+                "The verified UET photo catalog currently does **not** have a caption-verified photo of equipment inside that lab (only event/conference or general article photos are indexed), so no unverified photo is shown."
+                if english else
+                "Kho ảnh UET đã kiểm chứng hiện **chưa có ảnh được chú thích xác minh là thiết bị bên trong phòng thí nghiệm này** (các ảnh liên quan trong kho hiện chỉ xác nhận bài viết/hội nghị), nên mình không chèn ảnh chưa xác minh."
+            )
+        elif constraints["required_club"]:
+            msg = (
+                f"Verified VNU-UET sources currently indexed do **not** yet cover activities or verified photos for that specific club (`{constraints['required_club']}`)."
+                if english else
+                f"Kho nguồn UET đã kiểm chứng hiện **chưa có dữ liệu hoạt động hay ảnh xác minh cho CLB này** (`{constraints['required_club']}`), nên mình không thay thế bằng ảnh của CLB khác."
+            )
+        elif re.search(r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru|dormitory|dorm)\b", _fold_policy_text(question)) and "hoa lac" in folded_loc and "my dinh" not in _fold_policy_text(question):
             msg = (
                 "Verified VNU-UET overview sources currently cover **Mỹ Đình Dormitory**, and do not yet include official details for a dedicated dormitory at **Hòa Lạc** campus."
                 if english else
@@ -1122,6 +1171,48 @@ def _campus_explore_reply(
                 answer_text = f"Here is what official VNU-UET sources highlight:\n\n{bullets}"
             else:
                 answer_text = f"Dưới đây là thông tin từ các trang chính thức của Trường ĐH Công nghệ (VNU-UET):\n\n{bullets}"
+
+    # If the user also asked a specific factual campus question (e.g. "Đây có phải chỗ tân sinh viên K71 học không?"),
+    # append a dedicated verified answer for that sub-question from indexed admissions records if available.
+    if re.search(r"\b(?:k71|qh-2026|tan\s+sinh\s+vien)\b", folded_q) and re.search(r"\b(?:hoc\s+o\s+dau|cho\s+.{0,20}hoc|co\s+phai\s+cho)\b", folded_q):
+        k71_row = None
+        if items:
+            for r in items:
+                c_low = str(r.get("content") or "").lower()
+                if "hòa lạc" in c_low and ("tân sinh viên" in c_low or "k71" in c_low or "địa điểm đào tạo" in c_low or "cơ sở hòa lạc" in c_low):
+                    k71_row = r
+                    break
+        if k71_row is not None:
+            k71_url = (k71_row.get("metadata") or {}).get("canonical_url") or ""
+            citations.append({
+                "title": (k71_row.get("metadata") or {}).get("source_title") or "Thông tin tuyển sinh UET",
+                "admission_year": (k71_row.get("metadata") or {}).get("admission_year") or 2026,
+                "url": k71_url,
+                "attachment_url": (k71_row.get("metadata") or {}).get("attachment_url"),
+                "page": k71_row.get("page"),
+                "section_id": (k71_row.get("metadata") or {}).get("section_id"),
+                "row_index": (k71_row.get("metadata") or {}).get("row_index"),
+                "status": (k71_row.get("metadata") or {}).get("status") or "official",
+                "excerpt": k71_row.get("content") or "",
+                "excerpts": [k71_row.get("content") or ""],
+            })
+            k71_idx = len(citations)
+            k71_note = (
+                f"\n\n**Regarding where K71 freshmen study:** Official VNU-UET admissions records confirm training/freshman study at the **Hòa Lạc campus** [{k71_idx}]."
+                if english else
+                f"\n\n**Về địa điểm học của tân sinh viên K71:** Tài liệu tuyển sinh chính thức của UET xác nhận cơ sở **Hòa Lạc** là địa điểm học tập cho tân sinh viên [{k71_idx}]."
+            )
+            if "hòa lạc" not in answer_text.lower() or "k71" not in answer_text.lower():
+                answer_text = f"{answer_text}{k71_note}"
+
+    # If user requested lab-equipment photos and none passed verification, state that explicitly even when overview text exists.
+    if want_media and not media and constraints["required_asset_type"] == "lab_equipment":
+        equip_gap = (
+            "\n\n*Photo note:* The indexed UET photo catalog currently lacks a caption-verified photo of equipment inside this lab (only conference/article photos are available), so no unverified photo is displayed."
+            if english else
+            "\n\n*Lưu ý về hình ảnh:* Kho ảnh UET hiện chưa xác minh được ảnh chụp **thiết bị bên trong phòng thí nghiệm** (chú thích gốc hiện chỉ xác nhận ảnh bài viết/hội nghị), nên mình không hiển thị ảnh chưa phù hợp."
+        )
+        answer_text = f"{answer_text}{equip_gap}"
 
     result = {
         "status": "answered",
@@ -2084,6 +2175,56 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     question=exp_q or adm_q or question,
                     history=(history if is_narrow_followup else None),
                 ))
+    # Resolve direct referents to prior clause ("vế đầu" / "vế sau") or prior verified official link ("link vừa nói" / "link chính thức").
+    folded_top = _fold_policy_text(question)
+    if history and re.search(r"\b(?:ve\s+dau|ve\s+truoc|phan\s+dau|first\s+part)\b", folded_top) and not _detected_topics(question):
+        prev_users = [str(t.get("content", "")).strip() for t in history if isinstance(t, dict) and t.get("role") == "user" and str(t.get("content", "")).strip()]
+        if prev_users:
+            prev_clauses = _split_mixed_clauses(prev_users[-1])
+            if prev_clauses:
+                first_math = try_simple_arithmetic(prev_clauses[0])
+                if first_math is not None:
+                    return {
+                        "status": "answered",
+                        "year": None,
+                        "topic": None,
+                        "answer": f"**{first_math}**",
+                        "citations": [],
+                        "policy_reason": "general_knowledge",
+                        "direct_response": True,
+                    }
+    if (
+        history
+        and re.search(r"\b(?:link\s+(?:vua\s+noi|chinh\s+thuc|goc)|mot\s+link\s+chinh\s+thuc|trich\s+dan\s+(?:kia|do|vua))\b", folded_top)
+        and not _detected_topics(question)
+    ):
+        sanitized_meta = sanitize_last_turn_meta(last_turn_meta)
+        meta_cits = (sanitized_meta or {}).get("citations") or []
+        if meta_cits:
+            c0 = meta_cits[0]
+            url0 = c0.get("attachment_url") or c0.get("url") or ""
+            title0 = c0.get("title") or "Thông báo chính thức UET"
+            prev_ans = next(
+                (str(t.get("content", "")).strip() for t in reversed(history) if isinstance(t, dict) and t.get("role") == "assistant" and str(t.get("content", "")).strip()),
+                "",
+            )
+            first_sent = re.split(r"(?<=[.!?])\s+", prev_ans)[0] if prev_ans else ""
+            if first_sent and "[1]" not in first_sent:
+                first_sent = f"{first_sent.rstrip('.')} [1]."
+            ans_one = (
+                f"{first_sent} Official source: {title0} ({url0})."
+                if english and first_sent else
+                (f"{first_sent}" if first_sent else f"Nguồn chính thức: **{title0}** ({url0}) [1].")
+            )
+            return {
+                "status": "answered",
+                "year": (sanitized_meta or {}).get("year"),
+                "topic": (sanitized_meta or {}).get("topic"),
+                "answer": ans_one,
+                "citations": [c0],
+                "direct_response": True,
+            }
+
     whole_sem_pre = classify_semantic_intent(
         question,
         has_programme=bool(_programme_subject(question, items=items)),
@@ -2094,12 +2235,22 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         whole_sem_pre["kind"] == "meta"
         and whole_sem_pre["intent"] in {"career_advisory", "general_knowledge", "banter", "style_adjust"}
     ):
+        # Do not split a single-intent private_submission refusal unless another independent clause (e.g. capability or arithmetic) is present.
         clauses = _split_mixed_clauses(question)
+        if len(clauses) >= 2 and whole_sem_pre["kind"] == "meta" and whole_sem_pre["intent"] == "private_submission":
+            has_other_meta = any(
+                try_simple_arithmetic(c) is not None
+                or classify_semantic_intent(c)["intent"] in {"capability", "greeting", "thanks"}
+                for c in clauses
+            )
+            if not has_other_meta:
+                clauses = [question]
         if len(clauses) >= 2:
             meta_prefixes: list[str] = []
             outside_clauses: list[str] = []
             admissions_clauses: list[str] = []
             has_real_adm = False
+            has_non_banter_meta = False
             for cl in clauses:
                 cl_en = _is_english_query(cl)
                 cl_prog = bool(_programme_subject(cl, items=items))
@@ -2119,12 +2270,28 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 cl_pol = _policy_response(cl, allow_scored_prediction=True, english=english)
                 math_val = try_simple_arithmetic(cl)
                 if math_val is not None:
+                    has_non_banter_meta = True
                     meta_prefixes.append(
                         f"That calculation equals **{math_val}**."
                         if cl_en else
                         f"Phép tính đó bằng **{math_val}** nha."
                     )
+                elif cl_pol and cl_pol[0] == "private_submission":
+                    has_non_banter_meta = True
+                    meta_prefixes.append(cl_pol[1])
+                elif cl_sem["kind"] == "meta" and cl_sem["intent"] == "capability" and not cl_topics:
+                    has_non_banter_meta = True
+                    meta_prefixes.append(
+                        "I'm CampusAI — I help look up verified VNU-UET undergraduate admissions info (majors, cutoffs, tuition, scholarships, enrolment) and explore UET campus life."
+                        if cl_en else
+                        "Mình là CampusAI, trợ lý tra cứu thông tin tuyển sinh và khám phá Trường ĐH Công nghệ – ĐHQGHN (ngành học, điểm chuẩn, học phí, học bổng, hồ sơ và CLB/cơ sở)."
+                    )
+                elif cl_sem["kind"] == "meta" and cl_sem["intent"] in {"thanks", "greeting"} and not cl_topics:
+                    soc = _social_response(cl, english=cl_en, semantic_meta=cl_sem["intent"])
+                    if soc:
+                        meta_prefixes.append(soc[1])
                 elif cl_sem["kind"] == "meta" and cl_sem["intent"] in {"author", "affiliation"} and not cl_topics:
+                    has_non_banter_meta = True
                     meta_prefixes.append(
                         get_bot_author_statement(english=english)
                         if cl_sem["intent"] == "author"
@@ -2157,6 +2324,16 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     admissions_clauses.append(cl)
                 else:
                     admissions_clauses.append(cl)
+            if not has_real_adm and has_non_banter_meta and meta_prefixes:
+                return {
+                    "status": "answered",
+                    "year": None,
+                    "topic": None,
+                    "answer": "\n\n".join(dict.fromkeys(meta_prefixes)),
+                    "citations": [],
+                    "policy_reason": "mixed_meta",
+                    "direct_response": True,
+                }
             if has_real_adm and admissions_clauses and (meta_prefixes or outside_clauses):
                 sub_q = " ".join(admissions_clauses)
                 sub_res = answer_uet(
@@ -2192,7 +2369,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     )
     if sem["kind"] == "campus" and not has_dorm_records:
         return _attach_verified_media(
-            _campus_explore_reply(question, history=history, llm=llm, english=english),
+            _campus_explore_reply(question, history=history, llm=llm, english=english, items=items),
             question,
             history,
         )
@@ -2245,8 +2422,12 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                                      history=history, resolved=resolved)
     evidence = scope.pop("evidence")
     topic = scope["topic"]
-    codes = programme_codes(effective_question, topic)
-    direct_codes = codes | {code for code, _ in scope.get("programmes", []) if code}
+    negated_codes = {
+        m.group(1).upper()
+        for m in re.finditer(r"\b(?:khong|ko)\s+phai\s+(cn\d+)\b", _fold_policy_text(question))
+    }
+    codes = programme_codes(effective_question, topic) - negated_codes
+    direct_codes = (codes | {code for code, _ in scope.get("programmes", []) if code}) - negated_codes
     if not evidence or not codes.issubset(set().union(
         *(programme_codes(row["content"], topic) for row in evidence)
     )):
@@ -2495,7 +2676,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 else:
                     fb_pool = packed
                 fb = build_provider_fallback(
-                    packed_rows=fb_pool, english=effective_english, prediction_framed=prediction_framed, topic=topic
+                    packed_rows=fb_pool,
+                    english=effective_english,
+                    prediction_framed=prediction_framed,
+                    topic=topic,
+                    question=effective_question,
+                    requested_codes=direct_codes,
+                    degraded_reason=deg_code,
                 )
                 if fb is not None:
                     fb_text, fb_rows = fb
