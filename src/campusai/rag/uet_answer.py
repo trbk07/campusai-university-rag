@@ -16,6 +16,7 @@ from campusai.rag.grounding import validate_quote
 from campusai.rag.uet_direct import (
     annual_tuition_budget,
     build_provider_fallback,
+    catalogue_membership,
     explicit_hsa_score,
     try_direct_verified_answer,
     verified_cutoff_priority,
@@ -2094,6 +2095,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     english = _is_english_query(question)
     nlu_error_code = None
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
+    if items and not english and _detected_topics(question) <= {"programmes", "applications"}:
+        membership = catalogue_membership(question, items, default_year=selected_year or latest_official_year(items))
+        if membership is not None:
+            status, year, answer, rows = membership
+            citations = [_citation_card(row) for row in rows]
+            return {"status": status, "year": year, "topic": "programmes", "answer": answer,
+                    "citations": citations, "direct_lookup": bool(rows)}
     if history and items:
         budget = _tuition_budget_followup(question, history, items, selected_year=selected_year, english=english)
         if budget is not None:

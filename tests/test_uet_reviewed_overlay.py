@@ -17,6 +17,46 @@ from scripts.operations.build_uet_index import records
 from scripts.operations.uet_lite import load_lite_index
 
 
+def test_catalogue_membership_preserves_name_scope_and_source(tmp_path):
+    release = Path(__file__).resolve().parents[1] / "releases/uet/quality-recovery-candidate.zip"
+    with ZipFile(release) as archive:
+        for name in ("bm25.json", "sources.json", "manifest.yaml"):
+            (tmp_path / name).write_bytes(archive.read(name))
+    index, _ = load_lite_index(tmp_path, config=tmp_path / "manifest.yaml")
+
+    for question, label in (
+        ("Ngành Kế toán có trong tuyển sinh UET năm 2026 không?", "Kế toán"),
+        ("UET có tuyển ngành Dược học năm 2026 không? Không phải Công nghệ sinh học.", "Dược học"),
+        ("UET có mở ngành Điều dưỡng năm 2026 không, mình không hỏi ngành Kỹ thuật vật liệu.", "Điều dưỡng"),
+        ("UET co tuyen nganh Duoc hoc nam 2026 ko?", "Duoc hoc"),
+    ):
+        result = uet_answer.answer_uet(question, index, None, None)
+        assert result["direct_lookup"] and result["year"] == 2026
+        assert f"không có ngành mang tên **{label}**" in result["answer"]
+        assert "danh mục tuyển sinh đại học chính quy UET năm 2026 đã đối chiếu" in result["answer"]
+        assert "Công nghệ sinh học" not in result["answer"]
+        assert {source["page"] for source in result["citations"]} == {5, 6}
+    positive = uet_answer.answer_uet(
+        "Ngành Khoa học máy tính có trong tuyển sinh UET năm 2026 không?", index, None, None)
+    assert positive["status"] == "answered" and "CN8" in positive["answer"]
+    abbreviated = uet_answer.answer_uet(
+        "UET có tuyển ngành KHMT năm 2026 không?", index, None, None)
+    assert "CN8" in abbreviated["answer"]
+    for label, code in (
+        ("Kỹ thuật hàng không vũ trụ", "CN7"),
+        ("Kỹ thuật vật liệu và vi điện tử", "CN19"),
+        ("Khoa học và Kỹ thuật dữ liệu", "CN20"),
+        ("Công nghệ kỹ thuật sinh học", "CN21"),
+    ):
+        programme = uet_answer.answer_uet(f"UET có ngành {label} năm 2026 không?", index, None, None)
+        assert programme["direct_lookup"] and programme["status"] == "answered"
+        assert label in programme["answer"] and f"({code})" in programme["answer"]
+    future = uet_answer.answer_uet(
+        "Ngành Kế toán có trong tuyển sinh UET năm 2027 không?", index, None, None)
+    assert future["status"] == "insufficient_evidence" and future["year"] == 2027
+    assert not future["citations"]
+
+
 def test_tuition_budget_resolves_the_official_amount_instead_of_trusting_history(tmp_path):
     release = Path(__file__).resolve().parents[1] / "releases/uet/quality-recovery-candidate.zip"
     with ZipFile(release) as archive:
