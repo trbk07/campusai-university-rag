@@ -44,6 +44,11 @@ function deriveSessionTitle(turns) {
 
 const MAX_QUERY_JSON_BYTES = 14000;
 
+function assistantHistoryText(result) {
+  const limit = result.policy_reason === "career_advisory" ? 1200 : 600;
+  return result.answer.trim().slice(0, limit);
+}
+
 function buildCompactLastTurnMeta(result) {
   if (!result || result.status !== "answered") return null;
   const rawCits = Array.isArray(result.citations) ? result.citations.slice(0, 6) : [];
@@ -1636,7 +1641,7 @@ async function sendQuestion(text, options = {}) {
     }
     if ((result.status === "answered" || result.status === "clarification") && result.policy_reason !== "vague_clarify") {
       const nextHist = [...historySnapshot, {role: "user", content: text}];
-      const ansClip = result.answer.trim().slice(0, 600);
+      const ansClip = assistantHistoryText(result);
       if (ansClip) nextHist.push({role: "assistant", content: ansClip});
       userHistory = nextHist;
       while (userHistory.length > 8 || userHistory.reduce((n, item) => n + item.content.length, 0) > 8000) {

@@ -1021,12 +1021,17 @@ def test_issue6_postprocessing_and_ui_persistence():
         + "\nconst meta = buildCompactLastTurnMeta({status: 'answered', year: 2026, year_status: 'official', citations: bigCits});"
         + "\nconst bigHist = Array.from({length: 8}, (_, i) => ({role: i % 2 ? 'assistant' : 'user', content: 'Thông tin tuyển sinh '.repeat(80)}));"
         + "\nconst raw = buildBoundedQueryBody({question: 'tóm tắt 2 dòng', history: bigHist, admissionYear: 2026, lastTurnMeta: meta});"
-        + "\nconsole.log(JSON.stringify({bytes: Buffer.byteLength(raw, 'utf8'), cits: meta.citations.length, hasFrags: Boolean(meta.citations[0].fragments)}));"
+        + "\nconst answer = 'x'.repeat(700) + 'Phương án thứ hai' + 'z'.repeat(600);"
+        + "\nconst advice = assistantHistoryText({answer, policy_reason: 'career_advisory'});"
+        + "\nconst lookup = assistantHistoryText({answer, policy_reason: 'budget_estimate'});"
+        + "\nconsole.log(JSON.stringify({bytes: Buffer.byteLength(raw, 'utf8'), cits: meta.citations.length, hasFrags: Boolean(meta.citations[0].fragments), advice, lookup}));"
     )
     proc_b = subprocess.run(["node", "-e", node_budget_script], capture_output=True, text=True, check=True, encoding="utf-8")
     out_b = json.loads(proc_b.stdout.strip())
     assert out_b["bytes"] <= 14500
     assert out_b["cits"] == 6 and out_b["hasFrags"] is False
+    assert len(out_b["advice"]) == 1200 and "Phương án thứ hai" in out_b["advice"]
+    assert len(out_b["lookup"]) == 600
 
 
 def test_last_turn_meta_trust_boundary_and_cache_isolation(active_bm25):
@@ -1533,6 +1538,34 @@ def test_mixed_unverified_part_cannot_confirm_or_deny_a_school_policy():
     assert "hỏi thư viện" in response["answer"]
 
 
+def test_career_followup_preserves_later_options_and_the_users_constraints():
+    import json
+
+    from campusai.llm.client import LLMResponse
+    from campusai.rag.uet_answer import _career_advisory_reply
+
+    request = "Mình chỉ có bút giấy. Cho hai hoạt động thử."
+    second_activity = "Hai: Lập bảng phân loại dữ liệu."
+    feedback = "Bài thứ hai hợp với mình hơn."
+    history = [
+        {"role": "assistant", "content": "x" * 1500},
+        {"role": "user", "content": request},
+        {"role": "assistant", "content": "Một: " + "Đo và ghi số liệu. " * 38 + second_activity},
+    ]
+
+    class Advisor:
+        def complete(self, prompt, **options):
+            payload = json.loads(prompt)
+            assert payload["user_question"] == feedback
+            assert len(payload["recent_dialogue"][0]["content"]) == 360
+            assert payload["recent_dialogue"][1]["content"] == request
+            assert payload["recent_dialogue"][2]["content"].endswith(second_activity)
+            return LLMResponse("Thử vẽ thêm một cách phân nhóm dữ liệu trên giấy.", {}, 1.0)
+
+    result = _career_advisory_reply(feedback, history=history, llm=Advisor())
+    assert result["status"] == "answered"
+
+
 @pytest.mark.parametrize("finish_reason", ["STOP", "MAX_TOKENS"])
 def test_career_with_no_source_omits_institutional_claims_and_truncated_drafts(finish_reason):
     from campusai.llm.client import LLMResponse
@@ -1550,3 +1583,19 @@ def test_career_with_no_source_omits_institutional_claims_and_truncated_drafts(f
     assert not result["citations"]
     assert "phòng máy ngoài giờ" not in result["answer"]
     assert ("mẫu giao diện trên giấy" in result["answer"]) is (finish_reason == "STOP")
+
+
+def test_career_provider_overload_does_not_claim_rate_limit():
+    from urllib.error import HTTPError
+
+    from campusai.llm.client import LLMProviderError
+    from campusai.rag.uet_answer import _career_advisory_reply
+
+    class Advisor:
+        def complete(self, *_args, **_kwargs):
+            raise LLMProviderError("overloaded") from HTTPError("https://example.invalid", 503, "", {}, None)
+
+    result = _career_advisory_reply("Tư vấn giúp mình chọn ngành", llm=Advisor())
+    assert result["degraded_fallback"]
+    assert result["degraded_reason"] == "provider_overloaded"
+    assert "gián đoạn" in result["answer"] and "hạn mức" not in result["answer"]

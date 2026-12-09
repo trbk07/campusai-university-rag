@@ -42,6 +42,7 @@ from campusai.rag.uet_media import (
     search_campus_overview,
 )
 from campusai.rag.uet_nlu import (
+    build_semantic_dialogue,
     can_use_semantic_nlu,
     should_skip_nlu_fast_path,
     try_simple_arithmetic,
@@ -753,16 +754,20 @@ def _career_advisory_reply(
         uet_text = _separate_advice_from_institutional_claims(uet_text)
     programmes = extract_corpus_programmes(items) if items else ()
     truncated = False
+    err_code = None
 
     if callable(getattr(llm, "complete", None)):
-        dialogue = _format_dialogue_context(history, max_turns=6)
+        dialogue = build_semantic_dialogue(history)
         lang_hint = "English" if english else "Vietnamese"
         sys_prompt = (
             "You are CampusAI, an AI assistant helping people think through majors and career choices. Never claim to be a student, human, or university representative.\n"
             f"Respond in {lang_hint} with a concise, complete answer tailored to the user's interests, strengths, worries, finances, and goals. "
             "Honor a requested format or length. Otherwise use at most 120 words, prioritize the most useful next step, and finish all points.\n"
             "Rules:\n"
-            "- Explain concrete job roles, day-to-day work, core skills/tools, portfolio/internship steps, and cross-major transition paths — never just dump a bare list of job titles.\n"
+            "- Carry forward the user's time, tools, and skill constraints. A trial activity should be technically correct and ready to start with what the user has. If it needs data or materials the user did not mention, include a small, clearly hypothetical example or choose an activity that does not need them.\n"
+            "- Prefer a small exercise the learner can check from its own instructions. Make sure the result follows from each operation and given inputs. If the task depends on uncertain technical details, simplify the activity instead of assuming how a real device or process works.\n"
+            "- In follow-ups, match references like 'the second exercise' to the earlier answer before interpreting feedback. The user's own words take priority over any inferred career focus; suggest a reversible next step when the fit is uncertain.\n"
+            "- For broad career questions, give concrete examples of work, skills, or learning paths that answer the question. For a bounded request, give exactly the requested number of activities or steps and stop. Do not append extra reading, tools, actions, or a programme recommendation.\n"
             "- When comparing majors or addressing fears (e.g., 'thích game nhưng không giỏi toán', 'AI vs KHMT', 'AI thay thế IT?'), give an objective, realistic tradeoff analysis and actionable learning path; NEVER assume high-cutoff/'hot' majors fit everyone or make rigid verdicts about the user's potential.\n"
             "- Give general advice and practical comparisons. Programme names are labels supplied for disambiguation; they do not establish curriculum, facilities, requirements, or outcomes. "
             "The server supplies verified institutional facts separately. Never assert institution-specific facts, infer tuition collection schedules, or emit citation markers. "
@@ -887,11 +892,12 @@ def _career_advisory_reply(
             "citations": [],
             "policy_reason": "career_advisory",
             "degraded_fallback": True,
+            **({"degraded_reason": err_code} if err_code else {}),
         }
     offline_msg = (
-        "I can help analyze tech majors, daily job roles, skills, and learning paths personalized to your strengths and interests, though the AI advisor is temporarily rate-limited right now—please retry in a moment."
+        "Personalized advice is temporarily unavailable. Please try again later."
         if english else
-        "Mình có thể tư vấn sâu về định hướng ngành công nghệ, công việc thực tế, bộ kỹ năng cần chuẩn bị và lộ trình học tập phù hợp với thế mạnh của bạn; hiện hệ thống AI đang chạm hạn mức tạm thời nên chưa sinh phân tích chi tiết lúc này — bạn thử gửi lại sau vài giây nhé."
+        "Phần tư vấn đang tạm gián đoạn. Bạn có thể thử hỏi lại sau."
     )
     if truncated:
         offline_msg = (
@@ -907,6 +913,7 @@ def _career_advisory_reply(
         "citations": [],
         "policy_reason": "career_advisory",
         "degraded_fallback": True,
+        **({"degraded_reason": err_code} if err_code else {}),
     }
 
 
