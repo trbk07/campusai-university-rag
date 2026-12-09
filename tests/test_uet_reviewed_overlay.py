@@ -17,6 +17,36 @@ from scripts.operations.build_uet_index import records
 from scripts.operations.uet_lite import load_lite_index
 
 
+def test_catalogue_membership_preserves_name_scope_and_source(tmp_path):
+    release = Path(__file__).resolve().parents[1] / "releases/uet/quality-recovery-candidate.zip"
+    with ZipFile(release) as archive:
+        for name in ("bm25.json", "sources.json", "manifest.yaml"):
+            (tmp_path / name).write_bytes(archive.read(name))
+    index, _ = load_lite_index(tmp_path, config=tmp_path / "manifest.yaml")
+
+    for question, label in (
+        ("Ngành Kế toán có trong tuyển sinh UET năm 2026 không?", "Kế toán"),
+        ("UET có tuyển ngành Dược học năm 2026 không? Không phải Công nghệ sinh học.", "Dược học"),
+        ("UET có mở ngành Điều dưỡng năm 2026 không, mình không hỏi ngành Kỹ thuật vật liệu.", "Điều dưỡng"),
+        ("UET co tuyen nganh Duoc hoc nam 2026 ko?", "Duoc hoc"),
+    ):
+        result = uet_answer.answer_uet(question, index, None, None)
+        assert result["direct_lookup"] and result["year"] == 2026
+        assert f"**{label}**" in result["answer"] and "chưa thấy" in result["answer"]
+        assert "Công nghệ sinh học" not in result["answer"]
+        assert {source["page"] for source in result["citations"]} == {5, 6}
+    positive = uet_answer.answer_uet(
+        "Ngành Khoa học máy tính có trong tuyển sinh UET năm 2026 không?", index, None, None)
+    assert positive["status"] == "answered" and "CN8" in positive["answer"]
+    abbreviated = uet_answer.answer_uet(
+        "UET có tuyển ngành KHMT năm 2026 không?", index, None, None)
+    assert "CN8" in abbreviated["answer"]
+    future = uet_answer.answer_uet(
+        "Ngành Kế toán có trong tuyển sinh UET năm 2027 không?", index, None, None)
+    assert future["status"] == "insufficient_evidence" and future["year"] == 2027
+    assert not future["citations"]
+
+
 def test_tuition_budget_resolves_the_official_amount_instead_of_trusting_history(tmp_path):
     release = Path(__file__).resolve().parents[1] / "releases/uet/quality-recovery-candidate.zip"
     with ZipFile(release) as archive:

@@ -6,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 from difflib import SequenceMatcher
 import re
 
-from campusai.rag.uet_evidence import asks_institution_code, candidate_bonus_field
+from campusai.rag.uet_evidence import asks_institution_code, candidate_bonus_field, normalize_student_query
 from campusai.rag.uet_intent import fold_text
 
 
@@ -1972,6 +1972,64 @@ def _format_programme_row(row: dict, *, english: bool) -> str | None:
         parts.append(f"chỉ tiêu tuyển sinh **{quota}**")
     note = " (lưu ý: đây là chương trình đào tạo thí điểm)" if is_pilot else ""
     return ", ".join(parts) + note + " [1]."
+
+
+_CATALOGUE_MEMBERSHIP = re.compile(
+    r"^(?:(?:o |tai )?(?:uet|vnu uet|truong) co (?:mo |tuyen(?: sinh)? |dao tao )?nganh "
+    r"(?P<after>.+?)(?: nam (?P<after_year>20\d{2}))? (?:khong|ko)|"
+    r"nganh (?P<before>.+?) co (?:trong (?:danh muc|(?:ky )?tuyen sinh)(?: cua)?|duoc tuyen tai) "
+    r"(?:uet|vnu uet|truong)(?: nam (?P<before_year>20\d{2}))? (?:khong|ko))$"
+)
+
+
+def catalogue_membership(question: str, items: list[dict], *, default_year: int):
+    """Check a named programme against the published catalogue for the requested year."""
+    from campusai.rag.uet_evidence import _strip_negated_entity_spans
+
+    cleaned = re.sub(r"([,;.!?]\s*)(?:mình|minh|em|tôi|toi)\s+(?=(?:không|khong|ko)\b)",
+                     r"\1", question, flags=re.I)
+    cleaned = _strip_negated_entity_spans(cleaned).rstrip("?.! ")
+    if re.search(r"[,;!?]", cleaned):
+        return None
+    words = re.findall(r"[^\W_]+", cleaned)
+    normalized = [fold_text(word) for word in words]
+    match = _CATALOGUE_MEMBERSHIP.fullmatch(" ".join(normalized))
+    if match is None:
+        return None
+    group = "after" if match["after"] else "before"
+    name = match[group]
+    if len(name.split()) > 12 or re.search(r"\b(?:20\d{2}|hay|hoac|lien quan|ve|nao|gi)\b", name):
+        return None
+    start = len(match.string[:match.start(group)].split())
+    label = " ".join(words[start:start + len(name.split())])
+    year = int(match[group + "_year"] or default_year)
+    name = fold_text(normalize_student_query(label))
+
+    covered_pages = {}
+    related = False
+    for row in items:
+        meta = row.get("metadata", {})
+        if (meta.get("topic"), meta.get("status"), meta.get("admission_year")) != ("programmes", "official", year):
+            continue
+        fields = _parse_pipe_fields(row.get("content", ""))
+        if not _has_canonical_subject(fields):
+            continue
+        code, official_name = _extract_code_and_name(fields)
+        if not code or not official_name or not meta.get("canonical_url"):
+            continue
+        normalized_name = fold_text(official_name)
+        base_name = fold_text(official_name.split("(", 1)[0])
+        if name in {fold_text(code), normalized_name, base_name}:
+            return "answered", year, f"Có. Danh mục tuyển sinh UET năm {year} ghi **{official_name} ({code})** [1].", [row]
+        related |= f" {name} " in f" {normalized_name} "
+        covered_pages.setdefault((meta["canonical_url"], row.get("page")), row)
+
+    if related or re.search(r"\bva\b", name):
+        return None
+    if not covered_pages:
+        return "insufficient_evidence", year, f"Mình chưa có danh mục tuyển sinh UET năm {year} đã xác minh để kiểm tra ngành **{label}**.", []
+    sources = " ".join(f"[{idx}]" for idx in range(1, len(covered_pages) + 1))
+    return "answered", year, f"Mình chưa thấy ngành **{label}** trong các trang danh mục tuyển sinh đại học chính quy UET năm {year} đã đối chiếu {sources}.", list(covered_pages.values())
 
 
 def _format_programmes_catalogue(
