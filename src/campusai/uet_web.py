@@ -443,12 +443,14 @@ class _VersionedAnswerCache:
                 self._entries.move_to_end(key)
             return dict(hit) if hit is not None else None
 
-    def put(self, key: str, value: dict) -> None:
+    def put(self, key: str, value: dict, *, stateless: bool = False) -> None:
         if value.get("status") != "answered" or value.get("degraded_fallback"):
             return
-        if value.get("conversational_llm") or value.get("policy_reason") in {
-            "banter", "general_knowledge", "task_refusal", "career_advisory",
-        }:
+        policy = value.get("policy_reason")
+        if policy == "general_knowledge":
+            if not stateless:
+                return
+        elif value.get("conversational_llm") or policy in {"banter", "task_refusal", "career_advisory"}:
             return
         with self._lock:
             self._entries[key] = dict(value)
@@ -580,7 +582,7 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
                 )
             answer = _reconcile_citation_year(_dedup_citation_titles(answer))
             if unpatched and cache_key is not None:
-                answer_cache.put(cache_key, answer)
+                answer_cache.put(cache_key, answer, stateless=not history and not last_turn_meta)
             return respond({**answer, "snapshot": snapshot})
         except LLMRateLimitError as error:
             failure = public_provider_failure(error)
@@ -654,7 +656,7 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
                     allow_provider_fallback=False,
                 )
             answer = _reconcile_citation_year(_dedup_citation_titles(answer))
-            answer_cache.put(cache_key, answer)
+            answer_cache.put(cache_key, answer, stateless=not history and not last_turn_meta)
             return _json_response({**answer, "snapshot": snapshot, "request_id": request_id}, start_response, 200)
         except _NeedsLLMError:
             return None

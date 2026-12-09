@@ -305,6 +305,9 @@ def test_answer_cache_excludes_personal_conversation_and_keeps_grounded_lookup()
         assert cache.get(policy) is None
     cache.put("generated", {"status": "answered", "conversational_llm": True})
     assert cache.get("generated") is None
+    knowledge = {"status": "answered", "policy_reason": "general_knowledge", "conversational_llm": True}
+    cache.put("standalone", knowledge, stateless=True)
+    assert cache.get("standalone") == knowledge
     cached = {"status": "answered", "answer": "Programme facts", "citations": [{"id": 1}]}
     cache.put("grounded", cached)
     assert cache.get("grounded") == cached
