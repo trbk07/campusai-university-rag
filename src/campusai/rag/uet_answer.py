@@ -14,6 +14,7 @@ from campusai.llm.client import LLMError, LLMRateLimitError, LLMProviderError, L
 from campusai.rag.context import meaningless_fragment, validate_history
 from campusai.rag.grounding import validate_quote
 from campusai.rag.uet_direct import (
+    annual_tuition_budget,
     build_provider_fallback,
     explicit_hsa_score,
     try_direct_verified_answer,
@@ -21,6 +22,7 @@ from campusai.rag.uet_direct import (
 )
 from campusai.rag.uet_evidence import (
     _detected_topics,
+    _extract_programmes,
     _programme_subject,
     _requested_years,
     collect_uet_evidence,
@@ -702,6 +704,35 @@ def _task_refusal_reply(question: str, *, history=None, llm=None, english: bool 
     }
 
 
+_INSTITUTIONAL_CLAIM = re.compile(
+    r"\b(?:(?:truong|uet|dhcn|vnu|university)\b.{0,48}\b(?:thu|quy dinh|cam ket|dam bao|"
+    r"bat buoc|dao tao|cung cap|cho phep|yeu cau|tao dieu kien|"
+    r"(?:chua|khong)?\s*co chinh sach|charges?|requires?|guarantees?|provides?|allows?)|"
+    r"(?:phong may|phong thi nghiem|thiet bi)\b.{0,45}\b(?:cua truong|tai truong|tai uet)|"
+    r"(?:thu|dong|nop|thanh toan)\s+(?:hoc phi\s+)?(?:theo|moi)\s+(?:tung\s+)?(?:hoc ky|ky|thang|nam)|"
+    r"(?:tuition|fees?)\s+(?:is\s+|are\s+)?(?:due|collected|paid|charged)\s+"
+    r"(?:each|per|every|by|in)\s+|(?:ca hai nganh|hai chuong trinh|both programmes|both majors)\s+"
+    r"(?:deu\s+|both\s+)?(?:hoc|day|yeu cau|include|teach|require)|"
+    r"(?:voi vai tro la|em la|minh la|toi la)\s+(?:mot\s+)?sinh vien|"
+    r"(?:as|i am)\s+(?:a\s+)?(?:uet|vnu)\s+student)\b"
+)
+
+
+def _separate_advice_from_institutional_claims(text: str) -> str:
+    """Leave institutional assertions to the cited response, keeping advice and conversation."""
+    from campusai.rag.uet_grounded import split_clauses
+
+    paragraphs = []
+    for paragraph in text.splitlines():
+        clauses = split_clauses(paragraph)
+        if any(_INSTITUTIONAL_CLAIM.search(_fold_policy_text(clause)) for clause in clauses):
+            paragraph = " ".join(
+                clause for clause in clauses if not _INSTITUTIONAL_CLAIM.search(_fold_policy_text(clause))
+            )
+        paragraphs.append(paragraph)
+    return "\n".join(paragraphs).strip()
+
+
 def _career_advisory_reply(
     question: str,
     *,
@@ -717,36 +748,44 @@ def _career_advisory_reply(
 
     citations = list((uet_res or {}).get("citations") or [])
     uet_text = str((uet_res or {}).get("answer") or "").strip() if (uet_res and uet_res.get("status") == "answered") else ""
-    progs = extract_corpus_programmes(items) if items else ()
-    prog_summary = ", ".join(f"{c}: {n}" for c, n in progs[:22])
+    if uet_text and not citations:
+        uet_text = _separate_advice_from_institutional_claims(uet_text)
+    programmes = extract_corpus_programmes(items) if items else ()
+    truncated = False
 
     if callable(getattr(llm, "complete", None)):
         dialogue = _format_dialogue_context(history, max_turns=6)
         lang_hint = "English" if english else "Vietnamese"
         sys_prompt = (
-            "You are CampusAI, a knowledgeable, thoughtful FIT–VNU-UET student advisor helping users with majors, career paths, and skill development.\n"
-            f"Respond naturally and thoroughly in {lang_hint} tailored directly to the user's interests, strengths, worries, finances, and goals.\n"
+            "You are CampusAI, an AI assistant helping people think through majors and career choices. Never claim to be a student, human, or university representative.\n"
+            f"Respond in {lang_hint} with a concise, complete answer tailored to the user's interests, strengths, worries, finances, and goals. "
+            "Honor a requested format or length. Otherwise use at most 120 words, prioritize the most useful next step, and finish all points.\n"
             "Rules:\n"
             "- Explain concrete job roles, day-to-day work, core skills/tools, portfolio/internship steps, and cross-major transition paths — never just dump a bare list of job titles.\n"
             "- When comparing majors or addressing fears (e.g., 'thích game nhưng không giỏi toán', 'AI vs KHMT', 'AI thay thế IT?'), give an objective, realistic tradeoff analysis and actionable learning path; NEVER assume high-cutoff/'hot' majors fit everyone or make rigid verdicts about the user's potential.\n"
-            "- Clearly separate general industry/career guidance from verified VNU-UET official facts.\n"
-            "- STRICT DATA INTEGRITY: NEVER fabricate salaries, graduate employment percentages, corporate partner lists, or unverified UET course syllabi. If verified_uet_facts is provided, weave ONLY those verified facts accurately keeping their [1], [2] markers verbatim; if no verified_uet_facts applies, omit [1] markers completely.\n"
+            "- Give general advice and practical comparisons. Programme names are labels supplied for disambiguation; they do not establish curriculum, facilities, requirements, or outcomes. "
+            "The server supplies verified institutional facts separately. Never assert institution-specific facts, infer tuition collection schedules, or emit citation markers. "
+            "If facts are missing, explain the uncertainty and give a useful next step the person can take without assuming those facts.\n"
             "- Avoid robotic boilerplate or forced admissions sales pitches."
         )
         payload = {
             "user_question": question,
             "career_focus": career_query or question,
             "recent_dialogue": dialogue,
-            "uet_official_programmes_catalog": prog_summary,
+            "programme_names_for_disambiguation": ", ".join(f"{code}: {name}" for code, name in programmes[:22]),
             **({"verified_uet_facts": uet_text, "citations_count": len(citations)} if uet_text else {}),
         }
         try:
             resp = llm.complete(
                 json.dumps(payload, ensure_ascii=False),
                 system_prompt=sys_prompt,
-                generationConfig={"temperature": 0.35, "maxOutputTokens": 920},
+                generationConfig={"temperature": 0.35, "maxOutputTokens": 1100},
             )
             txt = (resp.text or "").strip()
+            truncated = getattr(resp, "finish_reason", None) in {"MAX_TOKENS", "length"}
+            if truncated:
+                # Do not display a truncated plan or spend a retry on the same draft.
+                txt = ""
             if txt:
                 cited_nums = {int(n) for n in re.findall(r"\[(\d+)\]", txt)}
                 if not citations:
@@ -803,6 +842,13 @@ def _career_advisory_reply(
                         return {**(uet_res or {}), "policy_reason": "career_advisory"}
                     if uet_text not in txt:
                         txt = f"{uet_text}\n\n{txt}"
+                if uet_text and txt.startswith(uet_text):
+                    txt = txt[len(uet_text):].lstrip()
+                txt = _separate_advice_from_institutional_claims(txt)
+                if uet_text:
+                    txt = _dedupe_response_blocks("\n\n".join((uet_text, txt)))
+                if not txt:
+                    raise LLMResponseError("Advisory draft has no usable guidance")
                 out = {
                     "status": "answered",
                     "year": (uet_res or {}).get("year") if citations else None,
@@ -823,7 +869,7 @@ def _career_advisory_reply(
             pass
 
     if uet_text:
-        return {**(uet_res or {}), "policy_reason": "career_advisory"}
+        return {**(uet_res or {}), "answer": uet_text, "policy_reason": "career_advisory"}
     mentioned_codes = list(dict.fromkeys(c.upper() for c in re.findall(r"\bCN\d+\b", question, re.I)))
     if len(mentioned_codes) >= 2:
         c_pair = " và ".join(mentioned_codes[:3]) if not english else " vs ".join(mentioned_codes[:3])
@@ -846,6 +892,12 @@ def _career_advisory_reply(
         if english else
         "Mình có thể tư vấn sâu về định hướng ngành công nghệ, công việc thực tế, bộ kỹ năng cần chuẩn bị và lộ trình học tập phù hợp với thế mạnh của bạn; hiện hệ thống AI đang chạm hạn mức tạm thời nên chưa sinh phân tích chi tiết lúc này — bạn thử gửi lại sau vài giây nhé."
     )
+    if truncated:
+        offline_msg = (
+            "The advice was cut short before it was complete. Try narrowing it to one comparison or next step."
+            if english else
+            "Phần tư vấn bị cắt trước khi hoàn tất. Bạn có thể thử lại với một tiêu chí so sánh hoặc một bước cụ thể."
+        )
     return {
         "status": "answered",
         "year": None,
@@ -1315,6 +1367,15 @@ def _merge_planned_response(
             return ""
         text = str(res.get("answer") or "").strip()
         src_cits = list(res.get("citations") or [])
+        if res.get("status") == "answered" and not src_cits:
+            checked = _separate_advice_from_institutional_claims(text)
+            if checked != text:
+                uncertainty = (
+                    "I have no verified source for that institutional detail."
+                    if _is_english_query(question) else
+                    "Mình chưa có nguồn chính thức để xác nhận chi tiết đó."
+                )
+                text = "\n\n".join(filter(None, (checked, uncertainty)))
         local_map: dict[int, int] = {}
         for idx, cit in enumerate(src_cits, 1):
             key = (cit.get("attachment_url") or cit.get("url") or "", cit.get("page"), cit.get("section_id"))
@@ -1331,6 +1392,8 @@ def _merge_planned_response(
         return text
 
     parts: list[str] = []
+    if admissions_res or explore_res:
+        bridge = _separate_advice_from_institutional_claims(bridge)
     if bridge:
         parts.append(bridge)
     if explore_first:
@@ -1377,6 +1440,8 @@ def _merge_planned_response(
     }
     if policy_reason:
         out["policy_reason"] = policy_reason
+    if bridge or any((part or {}).get("conversational_llm") for part in (admissions_res, explore_res)):
+        out["conversational_llm"] = True
     if (admissions_res or {}).get("direct_lookup") and explore_res is None:
         out["direct_lookup"] = True
     for key in ("effective_years", "temporal_mode", "year_status", "year_conflict", "sub_query_coverage"):
@@ -1980,13 +2045,59 @@ def _inherit_style_adjust_grounding(
     }
 
 
+def _monthly_budget_period(question):
+    folded = _fold_policy_text(question)
+    month_counts = re.findall(r"\b(\d{1,3})\s+(?:thang|months?)\b", folded)
+    if (len(month_counts) != 1 or not 1 <= int(month_counts[0]) <= 120
+            or not re.search(r"\b(?:de danh|danh dum|tiet kiem|tich luy|tu danh|ngan sach|save|saving|budget)\b", folded)
+            or not re.search(r"\b(?:moi thang|hang thang|thang bao nhieu|bao nhieu tien|per month|each month|monthly)\b", folded)
+            or re.search(r"\b\d+\s*(?:trieu|nghin|ngan|dong|vnd|million)\b", folded)
+            or _detected_topics(question) - {"tuition"}):
+        return None
+    return int(month_counts[0])
+
+
+def _tuition_budget_followup(question, history, items, *, selected_year, english):
+    months = _monthly_budget_period(question)
+    if months is None:
+        return None
+    previous = next((text for turn in reversed(history)
+                     if isinstance(turn, dict) and turn.get("role") == "user"
+                     and (text := str(turn.get("content") or "").strip())
+                     and (_monthly_budget_period(text) is None or _requested_years(text)
+                          or _extract_programmes(text, items=items))), "")
+    if _detected_topics(previous) != {"tuition"}:
+        return None
+    programmes = _extract_programmes(previous, items=items)
+    previous_years = _requested_years(previous)
+    if len(programmes) != 1 or not programmes[0][0] or len(previous_years) > 1:
+        return None
+    year = next(iter(previous_years), selected_year or latest_official_year(items))
+    if (_requested_years(question) - {year}
+            or {code for code, _ in _extract_programmes(question, items=items)} - {programmes[0][0]}):
+        return None
+    budget = annual_tuition_budget(items, code=programmes[0][0], year=year,
+                                  months=months, english=english)
+    if budget is None:
+        return None
+    answer, row = budget
+    citations, _ = _merge_citations([1], {1: row})
+    return {"status": "answered", "year": year, "topic": "tuition", "answer": answer,
+            "citations": citations, "direct_lookup": True, "policy_reason": "budget_estimate"}
+
+
 def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                generation_mode="legacy_claims", allow_provider_fallback=False,
                _skip_decompose=False, _skip_nlu=False, last_turn_meta=None):
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
         raise ValueError("Invalid UET generation mode")
     english = _is_english_query(question)
+    nlu_error_code = None
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
+    if history and items:
+        budget = _tuition_budget_followup(question, history, items, selected_year=selected_year, english=english)
+        if budget is not None:
+            return budget
     campus_parts = _split_campus_requests(question) if not _skip_decompose else None
     if campus_parts and not _policy_response(question, year=selected_year, english=english,
                                              latest_official=latest_official_year(items)):
@@ -2055,7 +2166,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             return answer_uet(
                 question, bm25, dense, llm, selected_year=selected_year, history=history,
                 generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
-                _skip_decompose=True, _skip_nlu=True,
+                _skip_decompose=True, _skip_nlu=True, last_turn_meta=last_turn_meta,
             )
 
         # Zero-LLM fast path for clean multi-turn admissions follow-ups (e.g., "Còn ngành Trí tuệ nhân tạo thì sao? So sánh đúng hai năm vừa nói nhé.")
@@ -2109,13 +2220,12 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                         return answer_uet(
                             question, bm25, dense, llm, selected_year=selected_year, history=history,
                             generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
-                            _skip_decompose=True, _skip_nlu=True,
+                            _skip_decompose=True, _skip_nlu=True, last_turn_meta=last_turn_meta,
                         )
 
         plan = understand_turn_with_llm(
             question, history=history, selected_year=selected_year, items=items, llm=llm
         )
-        nlu_error_code = None
         if isinstance(plan, dict) and plan.get("_provider_failed"):
             # Provider is already rate-limited/unavailable; avoid a second doomed LLM call in this request.
             nlu_error_code = plan.get("_error_code")
@@ -2539,7 +2649,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         )
     if semantic_meta == "banter":
         return _conversational_reply(
-            question, history=history, llm=llm, english=english, degraded_reason=locals().get("nlu_error_code")
+            question, history=history, llm=llm, english=english, degraded_reason=nlu_error_code
         )
     social = _social_response(question, english=english, semantic_meta=semantic_meta)
     if social:
@@ -2552,6 +2662,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     latest_off = latest_official_year(items)
     policy = _policy_response(effective_question, year=resolved_year,
                               allow_scored_prediction=True, english=effective_english, latest_official=latest_off)
+    if (not policy and nlu_error_code and semantic_meta == "outside_scope"
+            and not sem.get("scope_explicit")
+            and not (_requested_years(question) or _detected_topics(question)
+                     or _programme_subject(question, items=items))):
+        return _conversational_reply(
+            question, history=history, english=effective_english, degraded_reason=nlu_error_code,
+        )
     if not policy and semantic_meta in {"outside_scope", "private_submission"}:
         policy = _policy_response(
             "ngoai uet" if semantic_meta == "outside_scope" else "gui cccd luu ho",
@@ -2810,7 +2927,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             if allow_provider_fallback:
                 from campusai.llm.failures import public_provider_failure
                 from campusai.rag.uet_intent import fold_text as _fold_q
-                deg_code = locals().get("nlu_error_code") or public_provider_failure(prov_err)["error_code"]
+                deg_code = nlu_error_code or public_provider_failure(prov_err)["error_code"]
                 folded_eff = _fold_q(effective_question)
                 sch_asked = bool(re.search(r"\b(?:hoc\s+bong|scholarships?|179|kkht)\b", folded_eff))
                 if is_qualitative_detail_query(effective_question):

@@ -265,21 +265,44 @@ def test_memory_survives_intervening_jokes_and_topic_switches(active_bm25):
     assert stub.json_calls == 0
 
 
+def test_uncertain_scope_during_provider_outage_keeps_honest_availability(active_bm25, monkeypatch):
+    from campusai.llm.client import LLMProviderError
+    from campusai.rag import uet_answer
+
+    class OfflineProvider:
+        def generate_json(self, prompt, *, schema, **options):
+            raise LLMProviderError("controlled outage")
+
+        def complete(self, prompt, **options):
+            raise AssertionError("Do not attempt a second model call during the same outage")
+
+    bm25, _ = active_bm25
+    monkeypatch.setattr(uet_answer, "classify_semantic_intent",
+                        lambda *a, **kw: {"kind": "meta", "intent": "outside_scope"})
+    result = uet_answer.answer_uet("Hôm nay mình muốn tìm một việc nhỏ nên làm trước.",
+                                   bm25, None, OfflineProvider())
+    assert result["degraded_reason"] == "provider_unavailable"
+    assert result["degraded_fallback"] and not result["citations"]
+    explicit = uet_answer.answer_uet("Dự báo thời tiết Hà Nội ngày mai giúp mình.",
+                                     bm25, None, OfflineProvider())
+    assert explicit["policy_reason"] == "outside_scope"
+
+
 def test_conversational_and_campus_explore_end_to_end(active_bm25):
     bm25, manifest = active_bm25
     stub = _StubConversationLLM()
     app = make_uet_wsgi_app(bm25, None, stub, manifest=manifest)
 
-    # Banter uses single semantic NLU call + returns rich natural reply + caches hits
+    # Banter returns a natural reply with one semantic call per request.
     r_joke = _post_query(app, "haha bot thông minh ghê, đùa tí thôi", year=2026)
     assert r_joke["status"] == "answered"
     assert r_joke["policy_reason"] == "banter"
     assert stub.json_calls == 1
     assert stub.complete_calls == 0
-    # Cached hit skips redundant LLM call
+    # Open-ended conversation should be handled as a new turn.
     r_joke2 = _post_query(app, "haha bot thông minh ghê, đùa tí thôi", year=2026)
-    assert r_joke2.get("cache_hit") is True
-    assert stub.json_calls == 1
+    assert r_joke2.get("cache_hit") is not True
+    assert stub.json_calls == 2
 
     # Campus exploration synthesizes official overview + cites official URL + attaches verified media
     r_campus = _post_query(app, "Khuôn viên UET Hòa Lạc và các CLB sinh viên có gì vui? Cho xem ảnh nhé", year=2026)
@@ -1477,3 +1500,53 @@ def test_career_draft_cannot_reassign_an_existing_citation(draft, supported):
     assert "997" not in result["answer"]
     assert result["citations"] == cited_result["citations"]
     assert bool(result.get("conversational_llm")) is supported
+
+
+def test_mixed_bridge_preserves_advice_without_asserting_a_payment_schedule():
+    from campusai.rag.uet_answer import _merge_planned_response
+
+    source = {"url": "https://tuyensinh.uet.vnu.edu.vn/example"}
+    response = _merge_planned_response(
+        bridge="Bạn có thể lập quỹ dự phòng riêng. Trường thu học phí theo từng học kỳ.",
+        admissions_res={"status": "answered", "answer": "Mức công bố là 38 triệu đồng/năm [1].",
+                        "citations": [source]},
+        explore_res=None, visual_categories=[], question="Lập ngân sách thế nào?", history=None,
+    )
+    assert response["citations"] == [source]
+    assert "38 triệu đồng/năm [1]" in response["answer"]
+    assert "lập quỹ dự phòng riêng" in response["answer"]
+    assert "thu học phí theo từng học kỳ" not in response["answer"]
+    assert response["conversational_llm"] is True
+
+
+def test_mixed_unverified_part_cannot_confirm_or_deny_a_school_policy():
+    from campusai.rag.uet_answer import _merge_planned_response
+
+    response = _merge_planned_response(
+        bridge="Bạn có thể hỏi thư viện về phương án mượn thiết bị.",
+        admissions_res={"status": "answered", "answer": "UET chưa có chính sách cho mượn máy tính.",
+                        "citations": []},
+        explore_res=None, visual_categories=[], question="Thông tin này đã xác minh chưa?", history=None,
+    )
+    assert "chưa có nguồn chính thức" in response["answer"]
+    assert "chưa có chính sách" not in response["answer"]
+    assert "hỏi thư viện" in response["answer"]
+
+
+@pytest.mark.parametrize("finish_reason", ["STOP", "MAX_TOKENS"])
+def test_career_with_no_source_omits_institutional_claims_and_truncated_drafts(finish_reason):
+    from campusai.llm.client import LLMResponse
+    from campusai.rag.uet_answer import _career_advisory_reply
+
+    class Advisor:
+        def complete(self, prompt, **options):
+            return LLMResponse(
+                "UET cho phép sinh viên dùng phòng máy ngoài giờ. "
+                "Hãy vẽ thử hai mẫu giao diện trên giấy.",
+                {}, 1.0, finish_reason=finish_reason,
+            )
+
+    result = _career_advisory_reply("Em nên thử ngành thiết kế thế nào?", llm=Advisor())
+    assert not result["citations"]
+    assert "phòng máy ngoài giờ" not in result["answer"]
+    assert ("mẫu giao diện trên giấy" in result["answer"]) is (finish_reason == "STOP")

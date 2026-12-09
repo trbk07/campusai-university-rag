@@ -1855,6 +1855,37 @@ def _format_tuition_row(row: dict, *, english: bool) -> str | None:
     return f"Học phí năm học {period} của ngành {label} là {fee} [1]."
 
 
+def annual_tuition_budget(items: list[dict], *, code: str, year: int, months: int, english: bool):
+    """Divide a single verified annual tuition amount into voluntary monthly savings."""
+    matches = []
+    for row in items:
+        meta = row.get("metadata", {})
+        if (meta.get("topic"), meta.get("admission_year"), meta.get("status")) != ("tuition", year, "official"):
+            continue
+        fields = _parse_pipe_fields(row.get("content", ""))
+        if not _has_canonical_subject(fields) or _extract_code_and_name(fields)[0] != code:
+            continue
+        for key, amount in fields.items():
+            if re.fullmatch(r"học phí năm học \d{4}\s*[-–—]\s*\d{4}", key):
+                match = re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+)\s*đồng", amount.strip())
+                if match:
+                    matches.append((int(match[1].replace(".", "")), row))
+    if not matches or len({amount for amount, _ in matches}) != 1:
+        return None
+    annual, row = matches[0]
+    summary = _format_tuition_row(row, english=english)
+    if not summary:
+        return None
+    monthly = round(Decimal(annual) / months)
+    amount = f"{monthly:,}"
+    if english:
+        answer = f"{summary} Saving over {months} months would take about **{amount} VND per month**. This is a personal budget estimate; check the university's payment notice for actual due dates."
+    else:
+        amount = amount.replace(",", ".")
+        answer = f"{summary} Nếu dành đều trong {months} tháng, bạn cần khoảng **{amount} đồng/tháng**. Đây là khoản tự dành; lịch đóng học phí theo thông báo của trường."
+    return answer, row
+
+
 def _format_threshold_row(row: dict, *, english: bool) -> str | None:
     fields = _parse_pipe_fields(row.get("content", ""))
     if not _has_canonical_subject(fields):
