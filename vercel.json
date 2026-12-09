@@ -4,6 +4,7 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "node scripts/release/build_uet_frontend.mjs",
+  "ignoreCommand": "git log -1 --format=%B | grep -Fq '[skip vercel]'",
   "outputDirectory": "dist",
   "headers": [
     {

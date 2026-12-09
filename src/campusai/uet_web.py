@@ -583,7 +583,8 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
             answer = _reconcile_citation_year(_dedup_citation_titles(answer))
             if unpatched and cache_key is not None:
                 answer_cache.put(cache_key, answer, stateless=not history and not last_turn_meta)
-            return respond({**answer, "snapshot": snapshot})
+            retry_after = answer.get("retry_after_seconds") if answer.get("degraded_fallback") else None
+            return respond({**answer, "snapshot": snapshot}, retry_after=retry_after)
         except LLMRateLimitError as error:
             failure = public_provider_failure(error)
             return respond({"error": "provider_rate_limit", **failure}, 429,

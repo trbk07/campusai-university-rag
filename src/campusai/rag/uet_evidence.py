@@ -194,7 +194,7 @@ def normalize_academic_year_ranges(question):
 
 
 _NEGATED_ENTITY_SPAN_RE = re.compile(
-    r"(?:,\s*|\s+)(?:kh[oô]ng\s+ph[aả]i|ko\s+ph[aả]i|kh[oô]ng\s+h[oỏ]i|tr[uừ]\s+ng[aà]nh|not)\s+"
+    r"(?:^|,\s*|\s+)(?:kh[oô]ng\s+ph[aả]i|(?:ko|k)\s+ph[aả]i|kh[oô]ng\s+h[oỏ]i|tr[uừ]\s+ng[aà]nh|not)\s+"
     r"[^,;.!?]+?(?=(?:\s+(?:kh[oô]ng|ko|nh[eé]|nha|v[aậ]y|ch[uứ]|m[aà]|hay|v[aà])\b|[,;.!?]|$))",
     re.I,
 )
@@ -316,6 +316,14 @@ def asks_institution_code(folded: str) -> bool:
     )) and not re.search(r"\b(?:nganh|chuong trinh|to hop|cn\d+)\b", folded)
 
 
+_THRESHOLD_LABEL = r"(?:diem san|nguong(?: (?:dau vao|nop(?: ho so)?|bao dam chat luong dau vao))?)"
+_CUTOFF_LABEL = r"(?:diem chuan|diem trung tuyen)"
+_DISTINCT_SCORE_METRICS = re.compile(
+    rf"\b(?:{_THRESHOLD_LABEL}\b[^?.!]{{0,50}}?\b(?:va|voi|khac|so voi)\s+{_CUTOFF_LABEL}|"
+    rf"{_CUTOFF_LABEL}\b[^?.!]{{0,50}}?\b(?:va|voi|khac|so voi)\s+{_THRESHOLD_LABEL})\b"
+)
+
+
 def _detected_topics(question):
     expanded = normalize_student_query(question)
     folded = _fold(expanded)
@@ -325,6 +333,11 @@ def _detected_topics(question):
     institution_code = asks_institution_code(folded)
     if institution_code:
         topics.add("applications")
+    if "tuition" in topics and "enrolment" in topics:
+        # A date modifier on a fee question does not ask for enrolment procedures.
+        without_fee_period = re.sub(r"\b(?:dot|mua|luc)\s+nhap\s+hoc\b", "", folded)
+        if not re.search(_TOPICS["enrolment"], without_fee_period):
+            topics.discard("enrolment")
     if "enrolment" in topics:
         topics.discard("methods")
         if re.search(r"\b(?:nop(?:\s+truc\s+tuyen)?\s+(?:o|qua|tai)\s+dau|dia chi dang ky)\b", folded):
@@ -332,9 +345,10 @@ def _detected_topics(question):
     if "entry_threshold" in topics:
         if not (re.search(r"\bhsa\b", folded) and re.search(r"\b(?:quy\s+doi|bang\s+tra|a00)\b", folded)):
             topics.discard("methods")
-        if re.search(r"\b(?:co phai|khac|phan biet)\b.{0,24}\b(?:diem chuan|diem trung tuyen)\b", folded):
-            topics.discard("cutoff")
-        if re.search(r"\bnguong\b", folded):
+        if not _DISTINCT_SCORE_METRICS.search(folded) and (
+            re.search(r"\b(?:co phai|khac|phan biet)\b.{0,24}\b(?:diem chuan|diem trung tuyen)\b", folded)
+            or re.search(r"\bnguong\b", folded)
+        ):
             topics.discard("cutoff")
     if "tuition" in topics and re.search(r"\bhoc phi\b", folded) and not re.search(
         r"\b(?:diem chuan|diem trung tuyen|diem dau vao|tieu chi phu|tie[- ]break(?:er)?)\b", folded
@@ -568,9 +582,16 @@ def _infer_temporal_mode(question, multi_years, year, *, items=None) -> str:
 
 _SCORE_REVISION_START = re.compile(r"^(?:(?:a|em|minh|toi|t|the|vay)\s+)*(?:con|neu|sua|chinh|doi|tang|giam|cap nhat)\b")
 _SCORE_VALUE = re.compile(r"(?<!\w)(?<!\d[.,])\d{2,3}(?:[.,]\d{1,2})?(?!\w|[.,]\d)")
-_PREFERENCE_VALUE = re.compile(r"\b(?:nv|nguyện\s+vọng|nguyen\s+vong)\s*(?:(?:thứ|thu)\s+)?(\d{1,2})\b", re.I)
+_PREFERENCE_VALUE = re.compile(r"\b(?:nv|nguyện\s+vọng|nguyen\s+vong)\s*(?:(?:thứ|thu|số|so)\s+)?[:=]?\s*(\d{1,2})(?!\w|[.,]\d)", re.I)
 _BONUS_VALUE = re.compile(r"\b(?:điểm\s+cộng|diem\s+cong|bonus\s+points?)\s*(?:(?:của|cua)\s+(?:em|mình|minh|tôi|toi)\s*)?(?:là\s+|la\s+|[:=]\s*)?(\d{1,2}(?:[.,]\d{1,2})?)(?!\d|[.,]\d)", re.I)
-_SCORE_SCALE = re.compile(r"/\s*(?:30|150)\b")
+_SCORE_SCALE = re.compile(
+    r"/\s*(?:30|150)\b|\b(?:tr[eê]n\s+(?:thang\s+)?|thang\s+)(?:(?:điểm|diem)\s+)?(?:30|150)\b",
+    re.I,
+)
+_CUTOFF_SCOPE = re.compile(r"\b(?:diem (?:chuan|trung tuyen|xet)|tieu chi phu|cutoff)\b")
+_UNCONVERTED_SCORE = re.compile(r"/\s*150\b|\b(?:(?:thang|tren)\s+(?:diem\s+)?150|diem\s+goc|chua\s+quy\s+doi)\b")
+_SCORE_COMPARISON = re.compile(r"\b(?:so|khác(?:\s+gì)?|khac(?:\s+gi)?)\s+(?:với|voi)\b", re.I)
+_SCORE_TOPICS = {"cutoff", "entry_threshold", "programmes"}
 
 
 def candidate_bonus_field(question):
@@ -579,60 +600,144 @@ def candidate_bonus_field(question):
     return matches[0] if len(matches) == 1 else None
 
 
+def candidate_preference_field(question):
+    """Return one unambiguous, explicitly labelled preference rank."""
+    matches = list(_PREFERENCE_VALUE.finditer(question))
+    return matches[0] if len(matches) == 1 and int(matches[0].group(1)) > 0 else None
+
+
 def _score_revision_values(question):
     return _SCORE_VALUE.findall(_SCORE_SCALE.sub("", _BONUS_VALUE.sub("", _PREFERENCE_VALUE.sub("", question))))
 
 
+def _score_revision_turn(question, folded, preference, bonus):
+    return bool(
+        _SCORE_REVISION_START.search(folded)
+        or _CUTOFF_SCOPE.search(folded)
+        or (preference and re.match(r"^giu\b", folded))
+        or (bonus and question.startswith(bonus.group(0)))
+    )
+
+
+def _score_programme_key(subject, items):
+    if re.fullmatch(r"CN\d+", subject):
+        return subject
+    name = _fold(re.sub(r"^ngành\s+", "", subject, flags=re.I))
+    codes = {code for code, label in extract_corpus_programmes(items) if _fold(label) == name and code}
+    return next(iter(codes)) if len(codes) == 1 else name
+
+
+def _unconverted_score(question, folded):
+    return bool(_UNCONVERTED_SCORE.search(question) or _UNCONVERTED_SCORE.search(folded))
+
+
 def resolve_admissions_score_revision(question, history, *, items=None):
     """Resolve an explicitly revised score from an identifiable recent score task."""
+    if not history or _requested_years(question):
+        return None
     current = _fold(question).strip()
     current_bonus = candidate_bonus_field(question)
-    if not _SCORE_REVISION_START.search(current) and not (current_bonus and re.match(r"^(?:diem cong|bonus points?)\b", current)):
+    current_nv = candidate_preference_field(question)
+    if not _score_revision_turn(question, current, current_nv, current_bonus):
         return None
-    if re.search(r"\d\s*(?:trieu|nghin|dong|tuoi|phan tram)\b", current):
+    if re.search(r"\d\s*(?:trieu|nghin|dong|tuoi|phan tram|nguoi|tin chi|ngay|thang|nam|mon)\b", current):
         return None
-    if _programme_subject(question, items=items) or _requested_years(question):
+    if _detected_topics(question) - _SCORE_TOPICS:
         return None
-    current_nv = _PREFERENCE_VALUE.search(question)
+    if re.search(r"\b(?:chi tieu|so luong tuyen sinh|ma (?:nganh|truong)|danh sach nganh)\b", current):
+        return None
     if current_bonus is None and (_BONUS_VALUE.search(question) or re.search(r"\bdiem cong khong phai\b", current)):
         return None
-    values = _score_revision_values(question)
-    if not history or len(values) > 1 or (not values and current_bonus is None and current_nv is None):
+    if current_nv is None and _PREFERENCE_VALUE.search(question):
+        return None
+    compared_score = None
+    primary, *comparison = _SCORE_COMPARISON.split(question, maxsplit=1)
+    values = _score_revision_values(primary)
+    if comparison:
+        comparison_values = _score_revision_values(comparison[0])
+        if comparison_values and (len(comparison_values) != 1 or not values or not _CUTOFF_SCOPE.search(current)):
+            return None
+        if comparison_values:
+            compared_score = comparison_values[0]
+    if len(values) > 1 or (not values and current_bonus is None and current_nv is None):
         return None
     value = values[0] if values else None
     carried_nv = current_nv.group(1) if current_nv else None
     carried_bonus = current_bonus.group(1) if current_bonus else None
+    subject = _programme_subject(question, items=items)
+    if subject and len(_extract_programmes(question, items=items)) > 1:
+        return None
+    method = _METHOD.findall(question)
+    if len(method) > 1:
+        return None
+    has_unconverted_score = _unconverted_score(question, current)
+    confirmed_comparison = compared_score is None
     for role, anchor in reversed(validate_history(history)[-8:]):
         if role != "user":
             continue
         anchor_text = _fold(anchor)
-        if not carried_nv and (nv := _PREFERENCE_VALUE.search(anchor)):
-            carried_nv = nv.group(1)
-        if carried_bonus is None and (bonus := candidate_bonus_field(anchor)):
-            carried_bonus = bonus.group(1)
         years = _requested_years(anchor)
-        if len(years) == 1 and re.search(r"\bhsa\b", anchor_text) and re.search(r"\bquy doi\b|\ba00\b", anchor_text):
-            if value and value.isdigit() and not (current_nv or current_bonus):
+        anchor_subject = _programme_subject(anchor, items=items)
+        nv = candidate_preference_field(anchor)
+        bonus = candidate_bonus_field(anchor)
+        if (
+            len(years) == 1 and not subject and not anchor_subject
+            and _SCORE_REVISION_START.search(current)
+            and not method and re.search(r"\bhsa\b", anchor_text)
+            and re.search(r"\bquy doi\b|\ba00\b", anchor_text)
+        ):
+            if value and not (current_nv or current_bonus):
                 return f"Điểm HSA {value} quy đổi A00 năm {next(iter(years))} là bao nhiêu?"
             return None
-        subject = _programme_subject(anchor, items=items)
-        if value is None:
+        if not _score_revision_turn(anchor, anchor_text, nv, bonus) or _detected_topics(anchor) - _SCORE_TOPICS:
+            break
+        if len(years) > 1 or (anchor_subject and len(_extract_programmes(anchor, items=items)) > 1):
+            break
+        if anchor_subject:
+            if subject and _score_programme_key(subject, items) != _score_programme_key(anchor_subject, items):
+                break
+            subject = anchor_subject
+        if (nv is None and _PREFERENCE_VALUE.search(anchor)) or (bonus is None and _BONUS_VALUE.search(anchor)):
+            break
+        if not carried_nv and nv:
+            carried_nv = nv.group(1)
+        if carried_bonus is None and bonus:
+            carried_bonus = bonus.group(1)
+        anchor_methods = _METHOD.findall(anchor)
+        if len(anchor_methods) > 1 or (method and anchor_methods and _fold(method[0]) != _fold(anchor_methods[0])):
+            break
+        method = method or anchor_methods
+        if not confirmed_comparison and not _unconverted_score(anchor, anchor_text):
+            prior_primary = _SCORE_COMPARISON.split(anchor, maxsplit=1)[0]
+            prior_values = _score_revision_values(prior_primary)
+            if len(prior_values) == 1 and (nv or _CUTOFF_SCOPE.search(anchor_text)):
+                confirmed_comparison = float(prior_values[0].replace(",", ".")) == float(compared_score.replace(",", "."))
+                if not confirmed_comparison:
+                    break
+        if value is None and (nv or bonus or _CUTOFF_SCOPE.search(anchor_text)):
             prior_scores = _score_revision_values(anchor)
             if len(prior_scores) > 1:
-                return None
-            if prior_scores:
+                break
+            if prior_scores and re.search(r"\bdiem xet\b", anchor_text):
                 value = prior_scores[0]
-        if len(years) == 1 and subject and re.search(r"\bdiem xet\b", anchor_text):
-            if value is None or not 10 <= float(value.replace(",", ".")) <= 30:
-                return None
-            preference = f", nguyện vọng {carried_nv}" if carried_nv else ""
-            bonus = f", điểm cộng {carried_bonus}" if carried_bonus is not None else ""
-            method = " ".join(dict.fromkeys(_METHOD.findall(anchor)))
-            year = next(iter(years))
-            return f"{subject} năm {year}, điểm xét tuyển {method} {value}/30{preference}{bonus}: có đỗ không theo mốc điểm chuẩn và tiêu chí phụ?"
-        is_bonus_reply = bool(bonus := candidate_bonus_field(anchor)) and anchor.startswith(bonus.group(0))
-        if subject or years or not (_SCORE_REVISION_START.search(anchor_text.strip()) or is_bonus_reply):
+                has_unconverted_score = _unconverted_score(anchor, anchor_text)
+        if not years:
+            continue
+        if not anchor_subject or not subject or value is None or has_unconverted_score or not confirmed_comparison:
             break
+        if not 10 <= float(value.replace(",", ".")) <= 30:
+            break
+        if method and method[0].upper() not in {"THPT"}:
+            break
+        preference = f", nguyện vọng {carried_nv}" if carried_nv else ""
+        bonus_detail = f", điểm cộng {carried_bonus}" if carried_bonus is not None else ""
+        method_text = " " + method[0] if method else ""
+        year = next(iter(years))
+        comparison_note = f" So với điểm xét tuyển trước đó là {compared_score}/30." if compared_score else ""
+        return (
+            f"{subject} năm {year}, điểm xét tuyển{method_text} {value}/30{preference}{bonus_detail}: "
+            f"có đỗ không theo mốc điểm chuẩn và tiêu chí phụ?{comparison_note}"
+        )
     return None
 
 
@@ -811,7 +916,7 @@ def collect_uet_evidence(question, bm25, dense, *, selected_year=None, history=N
             "year_conflict": None,
             "evidence": [],
         }
-    search_query = normalize_student_query(query)
+    search_query = normalize_student_query(_strip_negated_entity_spans(query))
     progs = _extract_programmes(query, items=items)
     subject = _programme_subject(query, items=items)
     multi_years = _resolve_multi_years(question, prior_users, items=items)

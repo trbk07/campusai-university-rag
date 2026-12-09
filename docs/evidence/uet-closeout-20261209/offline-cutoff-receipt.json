@@ -1,0 +1,50 @@
+{
+  "date_asia_bangkok": "2026-12-09",
+  "candidate_status": "local / NOT_MET",
+  "baseline_commit": "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2",
+  "comparison_scope": "Paired provider-disabled developmental probe of four reserved cases; not native acceptance.",
+  "archive_sha256": "91eabf87eaac77127811204380f5997588b1c170a6554e7be1c03227ed805ea1",
+  "locked_development_trace_sha256": "5cf08446ec691f1ec74f6b0c30c779bcfe9ed99fe9ef7d5945643d111c4195af",
+  "probe_receipt_sha256": "97a654cc7b09a611e4b6aef70ddd7a4821c7d4a666f081381f21ff8187fa1924",
+  "affected_files_sha256": {
+    "src/campusai/rag/uet_evidence.py": "2154acbfc6c5411af4466fb9565729867aa6d1510f0e53ce5f7d490fc95bba0d",
+    "src/campusai/rag/uet_direct.py": "30e168d7b2438a37a44160a13939a284eb8c245b051bdceb37fdeffd04d54e75",
+    "tests/test_uet_qa_report_regressions.py": "a71a7b06868ce3fd17b9a22c3834924ec640e370356b5923282a541bf91e6fec"
+  },
+  "offline_pass_counts": {
+    "committed_base": 0,
+    "local_candidate": 4
+  },
+  "offline_total_per_arm": 4,
+  "native_provider_calls": 0,
+  "local_regression": {
+    "tests": 3908,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 18,
+    "passed": 3890,
+    "duration_seconds": 67.013,
+    "junit_sha256": "093468547276c2ee62781be17531cb35d4d7566f9bffa3359d4c6d3955e1acf3"
+  },
+  "existing_committed_ci": {
+    "head": "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2",
+    "run_id": 48233206152,
+    "six_jobs_passed": true,
+    "lite_source": "d43a7110fcb7fe1eb7ca5b4fb135de18c4b43e5b",
+    "lite_workflow_run_id": 48232520396,
+    "pending_candidate_ci": null
+  },
+  "public_read_only": {
+    "health_http": 200,
+    "health_elapsed_seconds": 18.05,
+    "readiness_http": 200,
+    "readiness_after_health_elapsed_seconds": 0.301,
+    "snapshot": "uet-expanded-official-20261205-html-a33de836b201",
+    "frontend_asset_sha256": "89b2bfcee434f025f7db6ddde075db64fe1e121f50416b57ded8e287f9865543",
+    "frontend_matches_committed_head": true,
+    "backend_source_commit": null,
+    "image_digest": null,
+    "idle_sleep_observed": false,
+    "generation_measured": false
+  }
+}

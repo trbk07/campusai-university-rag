@@ -1,0 +1,62 @@
+{
+  "kind": "local_closeout_release_identity",
+  "base_commit": "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2",
+  "provider_calls": 0,
+  "candidate_committed": false,
+  "deployed": false,
+  "oci_image_digest": null,
+  "runtime_identity": {
+    "kind": "uet_lite_runtime_identity_v1",
+    "source_commit": null,
+    "generation_mode": "natural_grounded",
+    "multi_provider": false,
+    "configured_provider": "gemini",
+    "configured_primary_model": "gemini-3.5-flash-lite",
+    "index": {
+      "deployment_profile": "uet-lite-bm25",
+      "corpus_id": "uet-expanded-official-20261205-html-a33de836b201",
+      "corpus_hash": "d418e5903aaa9ad69f5c6e94e4ab05c494c9aff4233e55f487f1bb5452e6fc55",
+      "bm25_sha256": "a46bb2920428f4688994c3eca1fb9e3a597b6bbd6458c8cfd6dd48d08303b2fe",
+      "sources_sha256": "5e9898661b108ba724040bcc95d603f4f7a7e4060b42287656f449e5e2bbee35"
+    },
+    "fingerprints": {
+      "prompt_sources": "8d8b3b9fad48d6db206e4d9a89b5d058c5ab6f9163ea8df778bddb2c5dc722d8",
+      "guard_sources": "c05bc5b54a680956d39e2fd2a67af65e3701f05e0fa3b07144a44d8ffccfcc04",
+      "runtime_configuration": "81496f0473c6feea9130152b39d70d4bd40c7df6425506c2878f43ea2351ab7c",
+      "serving_sources": "da60961361b795ae41e8ecf1bf67cbb2e4708c093d7e715a5d71162aee79e0b2"
+    }
+  },
+  "local_fixture_startup_ms": 322.08,
+  "quality_recovery_archive_sha256": "91eabf87eaac77127811204380f5997588b1c170a6554e7be1c03227ed805ea1",
+  "frontend_build": {
+    "kind": "uet_static_frontend_build",
+    "api_origin": "https://campusai-uet-admissions-api.onrender.com",
+    "files": {
+      "index.html": {
+        "source": "src/campusai/ui/pages/admissions.html",
+        "source_sha256": "d967fff95984936ed08bed9aefc72241d664b424636f72d2a71fdc5410a09df5",
+        "sha256": "b45415726f534a24d86810652a5f534d72deedcd8bf73890a0bef1e5c7307789",
+        "bytes": 7977
+      },
+      "uet-assets/admissions.css": {
+        "source": "src/campusai/ui/styles/admissions.css",
+        "source_sha256": "5fe11e97c7aeac768102e8abb7118f691f1fdcf94662de5fe59263c416bbaec9",
+        "sha256": "5fe11e97c7aeac768102e8abb7118f691f1fdcf94662de5fe59263c416bbaec9",
+        "bytes": 27536
+      },
+      "uet-assets/admissions.js": {
+        "source": "src/campusai/ui/scripts/admissions.js",
+        "source_sha256": "6f8375f82ec0b8c03662bdc1f3ee97a8854ab5fc24997434fe8f6bd54bac1ed0",
+        "sha256": "6f8375f82ec0b8c03662bdc1f3ee97a8854ab5fc24997434fe8f6bd54bac1ed0",
+        "bytes": 69564
+      }
+    },
+    "deployed": false,
+    "inference_verified": false,
+    "secrets_included": false
+  },
+  "limitations": [
+    "Candidate bytes from an uncommitted Windows worktree with a provider-disabled startup.",
+    "No deployed image digest or cloud account proof. Match OCI digest through registry/deploy control plane and actual model through native observations."
+  ]
+}

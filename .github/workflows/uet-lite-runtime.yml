@@ -9,9 +9,14 @@ on:
       - configs/uet_lite_bm25.yaml
       - src/campusai/**
       - scripts/operations/serve_uet.py
+      - scripts/operations/serve_uet_public.py
+      - scripts/operations/uet_public.py
       - scripts/operations/uet_lite.py
+      - scripts/operations/uet_runtime_identity.py
       - scripts/operations/verify_lite_runtime.py
       - scripts/operations/install_lite_release.py
+      - scripts/release/verify_uet_oci_artifact.py
+      - configs/free_llm.yaml
       - releases/uet/quality-recovery-candidate.zip
       - .github/workflows/uet-lite-runtime.yml
   workflow_dispatch:
@@ -21,6 +26,10 @@ on:
         type: choice
         options: [image-default, frozen, quality-recovery]
         default: image-default
+      retain_oci:
+        description: Retain the exact tested Lite image as an OCI archive
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -57,11 +66,22 @@ jobs:
           os.chmod(Path(os.environ['RUNNER_TEMP'],'uet-lite-output'),0o777)
           PY
       - name: Build the isolated Lite image
+        env:
+          RETAIN_OCI: ${{ inputs.retain_oci == true }}
         run: |
           python3 - <<'PY'
           import os, subprocess
           from pathlib import Path
-          build=['docker','build','--progress=plain','-f','Dockerfile.lite']
+          retain_oci=os.environ['RETAIN_OCI']=='true'
+          if retain_oci:
+              archive=Path(os.environ['RUNNER_TEMP'],'campusai-uet-lite.oci.tar')
+              subprocess.run(['docker','buildx','create','--name','uet-oci','--driver','docker-container'],check=True)
+              build=['docker','buildx','build','--builder','uet-oci','--platform','linux/amd64',
+                     '--provenance=false','--sbom=false','--output',f'type=oci,dest={archive},oci-mediatypes=true',
+                     '--label','org.opencontainers.image.revision='+os.environ['GITHUB_SHA']]
+          else:
+              build=['docker','build']
+          build.extend(['--progress=plain','-f','Dockerfile.lite'])
           if os.environ['INDEX_VARIANT']:
               build.extend(['--build-arg','UET_LITE_INDEX_VARIANT='+os.environ['INDEX_VARIANT']])
           result=subprocess.run([*build,'-t','campusai:uet-lite','.'],
@@ -72,6 +92,9 @@ jobs:
               trace=result.stdout[-8000:].replace('%','%25').replace('\r','%0D').replace('\n','%0A')
               print('::error title=CampusAI Lite image build::'+trace)
               raise SystemExit(result.returncode)
+          if retain_oci:
+              subprocess.run(['skopeo','copy',f'oci-archive:{archive}',
+                              'docker-daemon:campusai:uet-lite'],check=True)
           PY
       - name: Measure the real 512 MB one-CPU container
         run: |
@@ -104,6 +127,23 @@ jobs:
           assert receipt['uid']=='10001:10001' and host['Memory']==512*1024**2
           assert host['NanoCpus']==1000000000 and host['NetworkMode']=='none' and host['ReadonlyRootfs']
           PY
+      - name: Bind the OCI archive to the tested container
+        if: inputs.retain_oci == true
+        run: |
+          output="$RUNNER_TEMP/uet-lite-output"
+          archive="$RUNNER_TEMP/campusai-uet-lite.oci.tar"
+          python3 -m scripts.release.verify_uet_oci_artifact \
+            --archive "$archive" \
+            --container "$output/container.json" --runtime "$output/local-metrics.json" \
+            --output "$output/oci-receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: inputs.retain_oci == true
+        with:
+          name: uet-lite-tested-oci
+          path: ${{ runner.temp }}/campusai-uet-lite.oci.tar
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

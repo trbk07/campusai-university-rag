@@ -28,8 +28,9 @@ def main():
             pass
 
     os.environ["CAMPUSAI_UET_RETRIEVAL_PROFILE"] = "uet-lite-bm25"
+    identities = []
     with patch.object(serve_uet, "create_llm", return_value=NoProvider()):
-        app, close = serve_uet.build_application(args.index, preload_encoder=True)
+        app, close = serve_uet.build_application(args.index, preload_encoder=True, report_identity=identities.append)
     elapsed = time.perf_counter() - started
     try:
         captured = []
@@ -64,6 +65,7 @@ def main():
     receipt = dict(kind='uet_lite_actual_linux_container_startup', recorded_utc=datetime.now(timezone.utc).isoformat(),
                    source_commit=os.environ.get('CAMPUSAI_MEASUREMENT_SOURCE_SHA'),
                    deployment_profile='uet-lite-bm25', snapshot=readiness["snapshot"],
+                   runtime_identity=identities[0],
                    gate='PASS' if resource_pass else 'NOT_MET',
                    startup_seconds=elapsed, process_rss_bytes=rss, process_peak_rss_bytes=peak,
                    cgroup=cgroup, forbidden_loaded_modules=modules, forbidden_installed_distributions=bad_packages,

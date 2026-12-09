@@ -4,6 +4,7 @@ No listening socket, account creation or deployment is performed here. The TLS
 proxy must preserve Host, overwrite X-Forwarded-For with one client IP, and set
 X-Forwarded-Proto itself. Keep the backend reachable only by this trusted proxy.
 """
+import json
 import os
 
 from campusai.deployment.uet_admission import DurableQueryAdmission
@@ -41,7 +42,12 @@ def build_public_application(index, *, state_root, host, origin, trusted_proxy,
     )
     # Validate ingress before loading assets or constructing the provider client.
     public_uet_ingress(None, admission, **ingress_kwargs)
-    app, close = build_application(index, state_root=state_root, preload_encoder=True)
+
+    def log_identity(identity):
+        print("CAMPUSAI_UET_RUNTIME_IDENTITY=" + json.dumps(identity, sort_keys=True), flush=True)
+
+    app, close = build_application(index, state_root=state_root, preload_encoder=True,
+                                   report_identity=log_identity)
     try:
         return public_uet_ingress(app, admission, **ingress_kwargs), close
     except BaseException:

@@ -12,7 +12,7 @@ from campusai.uet_web import make_uet_wsgi_app
 
 
 
-def build_application(index, *, state_root=None, preload_encoder=False):
+def build_application(index, *, state_root=None, preload_encoder=False, report_identity=None):
     root = Path(__file__).resolve().parents[2]
     env = dict(os.environ)
     profile = env.get("CAMPUSAI_UET_RETRIEVAL_PROFILE", "hybrid-bge-m3")
@@ -50,7 +50,11 @@ def build_application(index, *, state_root=None, preload_encoder=False):
     llm = create_llm(root / "configs" / "free_llm.yaml", environ=env, state_root=state_root)
     try:
         options = {"manifest": manifest} if dense is None else {}
-        return make_uet_wsgi_app(bm25, dense, llm, **options), llm.close
+        app = make_uet_wsgi_app(bm25, dense, llm, **options)
+        if report_identity is not None and profile == "uet-lite-bm25":
+            from .uet_runtime_identity import lite_runtime_identity
+            report_identity(lite_runtime_identity(root, manifest, env))
+        return app, llm.close
     except BaseException:
         llm.close()
         raise

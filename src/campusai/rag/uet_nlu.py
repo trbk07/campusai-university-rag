@@ -13,7 +13,6 @@ from campusai.llm.client import (
     LLMRateLimitError,
     LLMResponseError,
 )
-from campusai.llm.failures import public_provider_failure
 from campusai.rag.uet_intent import extract_corpus_programmes
 
 AVAILABLE_VISUAL_CATEGORIES: tuple[tuple[str, str], ...] = (
@@ -314,25 +313,26 @@ def understand_turn_with_llm(
         "current_message": question,
     }
 
+    prompt = system_prompt + "\n" + json.dumps(payload, ensure_ascii=False)
     try:
-        plan = llm.generate_json(
-            system_prompt + "\n" + json.dumps(payload, ensure_ascii=False),
-            schema=_NLU_SCHEMA,
-            generationConfig={"temperature": 0.4, "maxOutputTokens": 1024},
-        )
-    except TypeError:
-        # Support test stubs whose generate_json signature accepts only (prompt, *, schema)
-        plan = llm.generate_json(
-            system_prompt + "\n" + json.dumps(payload, ensure_ascii=False),
-            schema=_NLU_SCHEMA,
-        )
+        try:
+            plan = llm.generate_json(
+                prompt, schema=_NLU_SCHEMA,
+                generationConfig={"temperature": 0.4, "maxOutputTokens": 1024},
+            )
+        except TypeError as err:
+            if "unexpected keyword argument 'generationConfig'" not in str(err):
+                raise
+            plan = llm.generate_json(prompt, schema=_NLU_SCHEMA)
     except (LLMRateLimitError, LLMProviderError, LLMAuthenticationError) as err:
-        return {"_provider_failed": True, "_error_code": public_provider_failure(err)["error_code"]}
+        return {"_provider_failed": True, "_provider_exception": err}
     except (LLMError, LLMResponseError, ValueError):
         return None
 
     if not isinstance(plan, dict):
         return None
+    plan.pop("_provider_failed", None)
+    plan.pop("_provider_exception", None)
     valid_modes = {
         "banter",
         "general_knowledge",

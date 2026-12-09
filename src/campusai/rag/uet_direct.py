@@ -6,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 from difflib import SequenceMatcher
 import re
 
-from campusai.rag.uet_evidence import asks_institution_code, candidate_bonus_field, normalize_student_query
+from campusai.rag.uet_evidence import asks_institution_code, candidate_bonus_field, candidate_preference_field, normalize_student_query
 from campusai.rag.uet_intent import fold_text
 
 
@@ -69,6 +69,12 @@ _HSA_EXPLICIT_SCORE_RE = re.compile(
     re.I,
 )
 _HSA_RAW_NUMBER_RE = re.compile(r"\b(\d{2,3})\s*(?:/\s*150|(?:điểm|diem)\s+(?:gốc|goc|thô|tho))\b", re.I)
+_HSA_NUMBER_BEFORE_CONVERSION_RE = re.compile(
+    r"(?<![\w.,])(\d{2,3}(?:[.,]\d{1,2})?)\s+(?:điểm|diem)\s+"
+    r"(?:(?:quy\s+)?(?:đổi|doi)|tương\s+đương|tuong\s+duong)\s+"
+    r"(?:(?:sang|ra|về|ve)\s+)?(?:a00|thang\s*(?:(?:điểm|diem)\s*)?30)\b",
+    re.I,
+)
 _HSA_SCALE_150_RE = re.compile(
     r"\b(?:thang\s*(?:diem\s*)?150|/\s*150|diem\s+hsa\s+goc|hsa\s+goc|hsa\s+tho|raw\s+hsa|150[\s-]*point)\b",
     re.I,
@@ -78,7 +84,15 @@ _HSA_SCALE_150_RE = re.compile(
 def explicit_hsa_score(question: str):
     if not re.search(r"\bhsa\b", question, re.I):
         return None
-    return _HSA_EXPLICIT_SCORE_RE.search(question) or _HSA_RAW_NUMBER_RE.search(question)
+    explicit = _HSA_EXPLICIT_SCORE_RE.search(question) or _HSA_RAW_NUMBER_RE.search(question)
+    if explicit is not None:
+        return explicit
+    # A table heading can separate HSA from the score. The number must still
+    # directly introduce an A00/30 conversion, rather than merely occur nearby.
+    if re.search(r"\b(?:sat|ielts|toefl|thpt)\b", question, re.I):
+        return None
+    matches = list(_HSA_NUMBER_BEFORE_CONVERSION_RE.finditer(question))
+    return matches[0] if len(matches) == 1 else None
 
 
 def _infer_score_scale(raw_score: str, fields: dict[str, str], content: str) -> int:
@@ -524,9 +538,9 @@ _CANDIDATE_SCORE_RE = re.compile(
     r"(\d{2}(?:[.,]\d{1,2})?)\s*(?:diem|điểm|/\s*30|\b(?=\s*(?:nv\s*\d|nguyen\s+vong|thi\s+sao|co\s+do|co\s+cua)))",
     re.I,
 )
-_CANDIDATE_NV_RE = re.compile(r"\b(?:nv|nguyện\s+vọng|nguyen\s+vong)\s*[:=]?\s*(\d{1,2})\b", re.I)
 _TIEBREAK_NV_RE = re.compile(r"\bnv\s*(?:<=|≤)\s*(\d{1,2})\b", re.I)
 _TIEBREAK_BONUS_RE = re.compile(r"(?:đc|điểm cộng)\s*(?:<=|≤)\s*(\d+(?:[.,]\d+)?)", re.I)
+_PRIOR_CANDIDATE_SCORE_RE = re.compile(r"\bso với điểm xét tuyển trước đó là (\d{2}(?:[.,]\d{1,2})?)/30\b", re.I)
 
 
 def _cutoff_priority_note(rows, cutoff_row):
@@ -570,7 +584,7 @@ def verified_cutoff_priority(question, rows, *, year, subject_hint, english):
     folded = fold_text(question)
     if not re.search(r"\b(?:tieu chi phu|tie breaker|tie break)\b", folded):
         return None
-    if _CANDIDATE_SCORE_RE.search(question) or _CANDIDATE_NV_RE.search(question) or candidate_bonus_field(question):
+    if _CANDIDATE_SCORE_RE.search(question) or candidate_preference_field(question) or candidate_bonus_field(question):
         return None
     notes = [row for row in rows if (meta := row.get("metadata") or {}).get("topic") == "cutoff_tiebreak"
              and meta.get("admission_year") == year]
@@ -623,7 +637,7 @@ def _try_format_cutoff_with_candidate_score(
     if entry is None or entry.decimal_score is None or entry.scale != 30:
         return None
 
-    m_nv = _CANDIDATE_NV_RE.search(question)
+    m_nv = candidate_preference_field(question)
     u_nv = int(m_nv.group(1)) if m_nv else None
     # An NV-only threshold cannot decide a combined rule that also uses point bonuses.
     tb_m = _TIEBREAK_NV_RE.fullmatch(entry.tie_breaker.strip()) if entry.tie_breaker else None
@@ -639,6 +653,7 @@ def _try_format_cutoff_with_candidate_score(
     thresh_rows = [
         r for r in packed_rows
         if (r.get("metadata") or {}).get("topic") == "entry_threshold"
+        and (r.get("metadata") or {}).get("admission_year") == entry.year
         and _extract_code_and_name(_parse_pipe_fields(r.get("content", "")))[0].upper() == entry.code
     ]
     thresh_line = ""
@@ -692,11 +707,11 @@ def _try_format_cutoff_with_candidate_score(
             )
     elif u_score > entry.decimal_score:
         tb_note_vi = (
-            f" Do **{u_disp}/30 cao hơn hẳn mức điểm trúng tuyển {c_disp}/30**, **tiêu chí phụ ({entry.tie_breaker}) không áp dụng** (tiêu chí phụ chỉ dùng khi đồng điểm ở cuối danh sách) [E1]."
+            f" **Tiêu chí phụ ({entry.tie_breaker}) không áp dụng** ở mức điểm này (chỉ dùng khi đồng điểm ở cuối danh sách) [E1]."
             if entry.tie_breaker else ""
         )
         tb_note_en = (
-            f" Because **{u_disp}/30 exceeds the cutoff of {c_disp}/30**, the **tie-breaker ({entry.tie_breaker}) does not apply** (tie-breakers only apply to ties at the cutoff) [E1]."
+            f" The **tie-breaker ({entry.tie_breaker}) does not apply** at this score (tie-breakers only apply to ties at the cutoff) [E1]."
             if entry.tie_breaker else ""
         )
         comp_block = (
@@ -710,6 +725,15 @@ def _try_format_cutoff_with_candidate_score(
             if english else
             f"Mức **{u_disp}/30** thấp hơn điểm trúng tuyển năm {entry.year} của ngành **{prog_label}** (**{c_disp}/30**) [E1]."
         )
+    prior = _PRIOR_CANDIDATE_SCORE_RE.search(question)
+    if prior and entry.tie_breaker:
+        prior_score = _to_decimal(prior.group(1))
+        if prior_score == entry.decimal_score and u_score != entry.decimal_score:
+            comp_block += (
+                f" The previous **{c_disp}/30** scenario was at the cutoff, where the tie-breaker may apply [E1]."
+                if english else
+                f" Trường hợp trước ở **{c_disp}/30** bằng mốc công bố nên cần xét tiêu chí phụ khi đồng điểm cuối danh sách [E1]."
+            )
 
     if english:
         ans = (
@@ -1855,8 +1879,8 @@ def _format_tuition_row(row: dict, *, english: bool) -> str | None:
     return f"Học phí năm học {period} của ngành {label} là {fee} [1]."
 
 
-def annual_tuition_budget(items: list[dict], *, code: str, year: int, months: int, english: bool):
-    """Divide a single verified annual tuition amount into voluntary monthly savings."""
+def verified_annual_tuition(items: list[dict], *, code: str, year: int):
+    """Find a source row with one consistent annual amount for this programme and year."""
     matches = []
     for row in items:
         meta = row.get("metadata", {})
@@ -1865,24 +1889,42 @@ def annual_tuition_budget(items: list[dict], *, code: str, year: int, months: in
         fields = _parse_pipe_fields(row.get("content", ""))
         if not _has_canonical_subject(fields) or _extract_code_and_name(fields)[0] != code:
             continue
-        for key, amount in fields.items():
-            if re.fullmatch(r"học phí năm học \d{4}\s*[-–—]\s*\d{4}", key):
-                match = re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+)\s*đồng", amount.strip())
-                if match:
-                    matches.append((int(match[1].replace(".", "")), row))
-    if not matches or len({amount for amount, _ in matches}) != 1:
+        fee_fields = [(key, amount) for key, amount in fields.items() if key.startswith("học phí")]
+        if len(fee_fields) != 1:
+            continue
+        key, amount = fee_fields[0]
+        if not re.fullmatch(rf"học phí năm học {year}\s*[-–—]\s*{year + 1}", key):
+            continue
+        match = re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+)\s*đồng", amount.strip())
+        if match:
+            matches.append((int(match[1].replace(".", "")), row))
+    return matches[0] if matches and len({amount for amount, _ in matches}) == 1 else None
+
+
+def annual_tuition_budget(items: list[dict], *, code: str, year: int, months: int, english: bool,
+                          already_saved: int = 0):
+    """Estimate voluntary monthly savings using the annual fee and user inputs."""
+    verified = verified_annual_tuition(items, code=code, year=year)
+    if verified is None or not 1 <= months <= 120 or already_saved < 0:
         return None
-    annual, row = matches[0]
+    annual, row = verified
     summary = _format_tuition_row(row, english=english)
     if not summary:
         return None
-    monthly = round(Decimal(annual) / months)
+    remaining = max(annual - already_saved, 0)
+    monthly = round(Decimal(remaining) / months)
     amount = f"{monthly:,}"
     if english:
-        answer = f"{summary} Saving over {months} months would take about **{amount} VND per month**. This is a personal budget estimate; check the university's payment notice for actual due dates."
+        saved = (f" With **{already_saved:,} VND** already set aside, **{remaining:,} VND** remains."
+                 if already_saved else "")
+        answer = f"{summary}{saved} Saving over {months} months would take about **{amount} VND per month**. This is a personal budget estimate; check the university's payment notice for actual due dates."
     else:
         amount = amount.replace(",", ".")
-        answer = f"{summary} Nếu dành đều trong {months} tháng, bạn cần khoảng **{amount} đồng/tháng**. Đây là khoản tự dành; lịch đóng học phí theo thông báo của trường."
+        saved_amount = f"{already_saved:,}".replace(",", ".")
+        remaining_amount = f"{remaining:,}".replace(",", ".")
+        saved = (f" Bạn đã để riêng **{saved_amount} đồng**, nên còn **{remaining_amount} đồng**."
+                 if already_saved else "")
+        answer = f"{summary}{saved} Nếu dành đều trong {months} tháng, bạn cần khoảng **{amount} đồng/tháng**. Đây là khoản tự dành; lịch đóng học phí theo thông báo của trường."
     return answer, row
 
 

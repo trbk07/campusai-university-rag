@@ -1,0 +1,36 @@
+{
+  "status": "NOT_MET",
+  "baseline_commit": "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2",
+  "date_asia_bangkok": "2026-12-09",
+  "scope": "Local offline candidate. No native model calls, deploy or formal independent score.",
+  "changed_runtime_sha256": {
+    "src/campusai/rag/uet_direct.py": "a23b11162f8c7ccedc38bd818f11884d4329c31bcd4cdc189c0375d6ae301065"
+  },
+  "verification": {
+    "runtime_archive_sha256": "91eabf87eaac77127811204380f5997588b1c170a6554e7be1c03227ed805ea1",
+    "item_count": 323,
+    "hsa_direct_a00": {
+      "94": "25.02",
+      "113": "28.00"
+    },
+    "above_table": "132 reported absent from the 2026 table without extrapolation",
+    "year_boundary": "2027 request did not substitute the 2026 table",
+    "test_python": "3.14 / Windows",
+    "counts": {
+      "tests": 3906,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 18,
+      "passed": 3888
+    },
+    "suite_duration_seconds": 61.605,
+    "private_local_junit_sha256": "9ae2a0eebb1e3a0556a04c67fc8c3016cbe8fc01c6ca981ee48fcfdb9d41b59d",
+    "warning": "Waitress test thread reported WinError 10038 during teardown; suite returned exit 0.",
+    "sandbox_run": "3880 passed, 18 skipped, 8 failed due to localhost socket permissions; full rerun allowed localhost.",
+    "frozen_history_matches_v1_0_0": [
+      "docs/UET_CONTRACT_v3_0.md",
+      "benchmarks/uet/results/final",
+      "benchmarks/uet/results/post_t7_final"
+    ]
+  }
+}

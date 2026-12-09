@@ -1,5 +1,11 @@
 # CampusAI UET quality and release report
 
+## Post-release closeout status
+
+The current closeout is **NOT_MET**. The 30 November release evidence below
+binds its own candidate only. The [current closeout audit](UET_CLOSEOUT_AUDIT.md)
+tracks regressions, candidate parity and the outstanding acceptance gates.
+
 ## Current Release — 30 November 2026 — `T8` Public Launch Complete (`v1.0.0`, `$0` Free Tier) & `post_t7_final` `PASS_6_OF_6`
 
 Following the owner-authorized post-`T7` remediation cycle (`A1`, `2026-11-30 13:54:10Z`) while leaving the frozen `held-out40` baseline (`uet-pre-heldout` `db720fb0`, `NOT_MET`, `4/6` gates) permanently unmodified and locked, the final **`uet-lite-bm25`** / **`natural_grounded`** candidate (`9b18296b`, frozen at commit `17f1361d`, tag **`uet-post-t7-final`**, CI `46438171162` `6/6`, Lite runtime `46438171059` `PASS`) achieved **`6 / 6` Acceptance Gates (`100%`)** on the fresh 24-turn blind independent cohort `post_t7_final`, unlocked public `$0` production on Render + Vercel + Upstash (`a0da516` matching serving code `9b18296b`), passed unauthenticated public security checks (`9/9`), and completed external Desktop (`1440x900`) and Mobile (`390x844`) public browser smoke testing:

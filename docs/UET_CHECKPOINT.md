@@ -1,5 +1,13 @@
 # CampusAI continuation checkpoint
 
+## Final acceptance in progress — 9 December 2026
+
+The latest production diagnostic confirms admissions follow-up and HSA failures.
+The current [closeout audit](UET_CLOSEOUT_AUDIT.md) distinguishes those failures
+from the historical acceptance receipts. The first HSA fix is local. Keep the
+original locked results, and wait for candidate readiness and an explicitly
+approved native budget before opening fresh independent evaluation.
+
 ## `T8` PUBLIC LAUNCH COMPLETE — Live `$0` Website + `post_t7_final` `6/6` PASS (`v1.0.0`) - 30 November 2026 (Asia/Bangkok)
 
 After the owner-authorized post-`T7` remediation cycle (`A1`, Round 1 40-turn diagnostic [`uet-post-t7-eval`] -> Round 2 fix `9b18296b`, `3,720 passed / 1 skipped`, `32/32` Replay PASS -> blind 24-turn `post_t7_final` frozen at `17f1361d`, tag `uet-post-t7-final`, **`PASS_6_OF_6` 100%** across all 6 Acceptance Gates), **`T8` Public Launch is COMPLETE on `$0` Free infrastructure** (zero credit cards/billing, zero held-out40 modification, all local MP4s retained):

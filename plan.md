@@ -793,3 +793,43 @@ Reviewed the retained 50-turn production cohort after deployment. The observed f
 Local verification passed 83 tests across the policy, conversational/media, optimization, and QA regression modules, plus syntax compilation and focused routing probes. The reviewed-overlay module was not runnable in this environment because `pdfplumber` is unavailable. The 50 production questions remain locked; no live replay or production response claim is made for this patch. A fresh independently authored live cohort and deployed parity check remain open.
 
 The first pushed build additionally exposed a real regression in the new academic-year follow-up case: `requested_academic_period` required a single extracted year even though a valid labelled period contains two years. The resolver now recognizes one labelled/conventional academic period before handling standalone years, and savings calculations take the period's starting admissions year. The exact production wording `năm 2026-2027` also needed the preceding `năm` marker to be treated as an academic period. A direct probe against the frozen candidate index now returns the cited 38,000,000 VND annual tuition and the explicitly estimated 3,800,000 VND/month. The four local regression modules still pass (83 tests); a direct answer probe also passes. The reviewed-overlay module's PDF build imports are unavailable in this workstation, but the corrected `d43a711` CI completed successfully across all four test matrix jobs; the Lite runtime gate also passed. The public page returned HTTP 200 and the API returned `/health=ok` and `/ready=ready` with the expected corpus snapshot. These endpoints do not report a source commit, so production commit parity and post-fix live answers remain unverified. The locked 50-question cohort was not replayed; a fresh cohort is still required for conversational production acceptance.
+
+### Final acceptance audit (2026-12-09)
+
+The current closeout remains **NOT_MET**. The [closeout audit](docs/UET_CLOSEOUT_AUDIT.md)
+separates historical release evidence from current production failures and
+pending acceptance gates. The first local HSA fix recovers explicit table-first
+conversions against the pinned 323-record index without generation, and refuses
+to interpolate or substitute a different year. The historical release receipt
+and locked evaluations remain intact.
+
+The local cutoff follow-up change preserves independently named thresholds
+and cutoffs, then resolves score and preference revisions within an
+unambiguous recent programme and season. Four reserved development turns
+improved from 0/4 to 4/4 in a matched provider-disabled comparison. Full local
+regression is 3,890 passed and 18 skipped. Production read-only checks still
+cannot bind the backend build. [Cutoff receipt](docs/evidence/uet-closeout-20261209/offline-cutoff-receipt.json).
+
+The local tuition follow-up change separates an intake modifier from an
+enrolment request, preserves programme exclusions during retrieval, and
+uses the verified annual fee to explain units and compute personal savings
+after one clearly labelled starting balance. Three reserved development turns
+improved from 0/3 to 3/3 in the matched provider-disabled comparison. Full
+local regression is 3,892 passed and 18 skipped. [Tuition receipt](docs/evidence/uet-closeout-20261209/offline-tuition-receipt.json).
+
+The local provider change preserves safe retry metadata when partial verified
+answers are composed, excludes degraded results from caching, and stops
+additional generation after a definitive provider failure in governed
+sub-queries. Three focused regressions and all five isolated Chrome checks
+passed. Full local regression is 3,895 passed and 18 skipped. The cooldown
+test used an upstream fixture, with no native calls or deployment.
+[Provider receipt](docs/evidence/uet-closeout-20261209/offline-provider-receipt.json).
+
+The local inline formatter preserves multiplication operators while retaining
+Markdown emphasis. Chrome passed 52 fixture checks and 10 separate responsive
+table, history and retry checks. The full local suite passed 3,954 tests with 18
+skipped. The paired Dev80 lexical replay retained 68/70 confirmed source-witness
+recall at 5 with identical ranks on the same expanded index. The source and
+artifact hashes are in the [local receipt](docs/evidence/uet-closeout-20261209/offline-ui-retrieval-receipt.json).
+The [closeout audit](docs/UET_CLOSEOUT_AUDIT.md#native-and-public-acceptance-proposal)
+records the proposed native cohorts, free-tier preflight and release evidence.

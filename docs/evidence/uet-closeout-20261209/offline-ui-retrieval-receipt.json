@@ -1,0 +1,341 @@
+{
+  "kind": "offline_candidate_ui_and_development_retrieval",
+  "reference_main_commit": "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2",
+  "snapshot": "uet-expanded-official-20261205-html-a33de836b201",
+  "corpus_hash": "d418e5903aaa9ad69f5c6e94e4ab05c494c9aff4233e55f487f1bb5452e6fc55",
+  "provider_calls": 0,
+  "heldout_questions_read": 0,
+  "development_retrieval": {
+    "turns": 80,
+    "answerable": 70,
+    "absence_controls": 10,
+    "changed_top5_rankings": 0,
+    "confirmed_recall_at_5": [
+      68,
+      70
+    ],
+    "possible_upper_bound_at_5": [
+      69,
+      70
+    ],
+    "answerable_with_unjudged_top5": 18,
+    "inputs_sha256": {
+      "development.questions.jsonl": "f64d97318544f920c6cabf2a8de3f88c7e555e8ff87e28b4f4c9d6a7211d448e",
+      "development.gold.jsonl": "97fd7d081bec9cb37118cb607124a74129ac9b355d0af13aee2de21d1d77719c",
+      "bank_commitment.json": "3ecc68966433cde45275c9e0f4e980a43a77e005250f17208cded3f60f6aead5",
+      "merged-qrels.json": "4e8ca94c923a90a7075d60fe64b956f3b23c24a09b4e38e03ad616bcf4bc0e07",
+      "manifest.yaml": "deb9c8a1d5267fcd8c9eeceb2aa47ef7799412cedcff2308e3d77d3c821ef7fa"
+    },
+    "main_runtime_sha256": {
+      "uet_evidence.py": "46b5ca8a29c45729d34b7cd58510dae181f7ed2fce0539dad995181c8d80c56b",
+      "uet.py": "3bca2ee01ef20f906727d168b908ab8b919b1b4a7eef043148a51f7befb51d9b"
+    },
+    "candidate_runtime_sha256": {
+      "uet_evidence.py": "6cff3b743f02bfc73b3ba8fc282373d989c0be64723d6c93c609ae4ba1b728a2",
+      "uet.py": "3bca2ee01ef20f906727d168b908ab8b919b1b4a7eef043148a51f7befb51d9b"
+    },
+    "script_sha256": "3771a1b67a3262ee4eaf97591326346e48f1e829ab7ecb8eaacccae5b8f85f74"
+  },
+  "ui": {
+    "fixture_checks": [
+      {
+        "check": "desktop_no_horizontal_overflow",
+        "pass": true
+      },
+      {
+        "check": "desktop_primary_token",
+        "pass": true
+      },
+      {
+        "check": "welcome_800_no_horizontal_overflow",
+        "pass": true
+      },
+      {
+        "check": "drawer_800_focus_and_backdrop",
+        "pass": true
+      },
+      {
+        "check": "drawer_800_escape_returns_focus",
+        "pass": true
+      },
+      {
+        "check": "drawer_800_backdrop_closes",
+        "pass": true
+      },
+      {
+        "check": "welcome_390_no_horizontal_overflow",
+        "pass": true
+      },
+      {
+        "check": "drawer_390_focus_and_backdrop",
+        "pass": true
+      },
+      {
+        "check": "drawer_390_escape_returns_focus",
+        "pass": true
+      },
+      {
+        "check": "drawer_390_backdrop_closes",
+        "pass": true
+      },
+      {
+        "check": "welcome_360_no_horizontal_overflow",
+        "pass": true
+      },
+      {
+        "check": "drawer_360_focus_and_backdrop",
+        "pass": true
+      },
+      {
+        "check": "drawer_360_escape_returns_focus",
+        "pass": true
+      },
+      {
+        "check": "drawer_360_backdrop_closes",
+        "pass": true
+      },
+      {
+        "check": "source_metadata_and_pdf_anchor",
+        "pass": true
+      },
+      {
+        "check": "physical_page_links_preserved",
+        "pass": true
+      },
+      {
+        "check": "physical_page_excerpts_escaped",
+        "pass": true
+      },
+      {
+        "check": "source_date_label_is_distinct_from_index_date",
+        "pass": true
+      },
+      {
+        "check": "untrusted_answer_is_text",
+        "pass": true
+      },
+      {
+        "check": "arithmetic_operators_are_literal",
+        "pass": true
+      },
+      {
+        "check": "inline_markdown_still_renders",
+        "pass": true
+      },
+      {
+        "check": "source_excerpt_expands",
+        "pass": true
+      },
+      {
+        "check": "long_answer_360_no_horizontal_overflow",
+        "pass": true
+      },
+      {
+        "check": "copy_contains_source",
+        "pass": true
+      },
+      {
+        "check": "copy_includes_all_physical_pages",
+        "pass": true
+      },
+      {
+        "check": "copy_preserves_arithmetic_operators",
+        "pass": true
+      },
+      {
+        "check": "reset_clears_turns",
+        "pass": true
+      },
+      {
+        "check": "insufficient_evidence_is_visible",
+        "pass": true
+      },
+      {
+        "check": "clarification_is_visible",
+        "pass": true
+      },
+      {
+        "check": "rate_limit_displayed_as_error",
+        "pass": true
+      },
+      {
+        "check": "unavailable_displayed_as_error",
+        "pass": true
+      },
+      {
+        "check": "overloaded_distinct_reason_visible",
+        "pass": true
+      },
+      {
+        "check": "overloaded_http_503",
+        "pass": true
+      },
+      {
+        "check": "overloaded_retry_after_preserved",
+        "pass": true
+      },
+      {
+        "check": "overload_retry_delay_readable",
+        "pass": true
+      },
+      {
+        "check": "overload_initial_status_matches_retry_button",
+        "pass": true
+      },
+      {
+        "check": "overloaded_mobile_no_horizontal_overflow",
+        "pass": true
+      },
+      {
+        "check": "overloaded_mobile_message_fully_visible",
+        "pass": true
+      },
+      {
+        "check": "overload_expiry_updates_message_and_button",
+        "pass": true
+      },
+      {
+        "check": "overloaded_no_automatic_resend",
+        "pass": true
+      },
+      {
+        "check": "provider_timeout_distinct_reason_visible",
+        "pass": true
+      },
+      {
+        "check": "provider_timeout_http_503",
+        "pass": true
+      },
+      {
+        "check": "provider_timeout_retry_after_preserved",
+        "pass": true
+      },
+      {
+        "check": "provider_timeout_mobile_no_horizontal_overflow",
+        "pass": true
+      },
+      {
+        "check": "provider_timeout_mobile_message_fully_visible",
+        "pass": true
+      },
+      {
+        "check": "provider_timeout_no_automatic_resend",
+        "pass": true
+      },
+      {
+        "check": "validation_failure_is_not_provider_unavailability",
+        "pass": true
+      },
+      {
+        "check": "validation_failure_is_http_502",
+        "pass": true
+      },
+      {
+        "check": "pending_disables_duplicate_send",
+        "pass": true
+      },
+      {
+        "check": "abort_discloses_server_work",
+        "pass": true
+      },
+      {
+        "check": "reset_after_abort_restores_composer",
+        "pass": true
+      },
+      {
+        "check": "no_browser_exceptions",
+        "pass": true
+      }
+    ],
+    "edge_checks": [
+      {
+        "id": "CA-12_renders_25_saved_chats",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-12_opens_25th_and_restores_year",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-12_persists_selection_and_all_25",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-13_table_scrolls_without_page_overflow",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-13_keyboard_focus_and_scroll",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-14_header_wins_over_body",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-14_status_matches_at_arrival",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-14_message_button_and_status_match",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-14_expired_message_shows_no_wait",
+        "pass": true,
+        "actual": true
+      },
+      {
+        "id": "CA-14_retry_recovers_same_turn",
+        "pass": true,
+        "actual": true
+      }
+    ],
+    "edge_table": {
+      "viewport": 390,
+      "page": 390,
+      "client": 326,
+      "scroll": 382,
+      "label": "Bảng dữ liệu — vuốt hoặc cuộn ngang để xem thêm cột"
+    },
+    "baseline_reproduced_missing_operators_in_actual_inline_function": true,
+    "candidate_preserved_operators_in_actual_inline_function": true
+  },
+  "pytest": {
+    "passed": 3954,
+    "skipped": 18,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 67.47
+  },
+  "candidate_source_sha256": {
+    "scripts/evaluation/check_uet_ui.py": "bc6b870ec9e13baeda95fb79b83e7c2d6db4c38cbdc70ee617a00f91cb56b26d",
+    "src/campusai/ui/scripts/admissions.js": "6f8375f82ec0b8c03662bdc1f3ee97a8854ab5fc24997434fe8f6bd54bac1ed0",
+    "src/campusai/rag/uet_nlu.py": "2531d20ccea20e9b477f6b6c0ef6e257dee64a7ea44031a7add7677ddafda28f",
+    "src/campusai/rag/uet_direct.py": "a48e4f85532893a6310214df16cbdfc7b2881af8833d2a81d02ffa74e41d4e90",
+    "src/campusai/rag/uet_answer.py": "75df73a31b6f8ba5a764620a9729ed903e26a6e7111a1af45702aba121a3b5b6",
+    "src/campusai/rag/uet_evidence.py": "6cff3b743f02bfc73b3ba8fc282373d989c0be64723d6c93c609ae4ba1b728a2",
+    "src/campusai/uet_web.py": "d75652db373f25ed870fec14cf508f3d3175e2bf4552bac9fc4d82a2fa6413dc"
+  },
+  "local_raw_artifacts_sha256": {
+    "CampusAI-closeout-dev80-main.json": "a956841f7268c64ea1957c5e878b8f87f7d1dd081c078935f630904f8a1bd313",
+    "CampusAI-closeout-dev80-candidate.json": "f55f5f3d2867bd0740c145aa9f832f947ced38fc34594047c72d634e37b753eb",
+    "results.json": "1bb78d6caab5ccd6661197fb1ba7945ba43dbc368d52ea2cd813da3bc5f9b856",
+    "CampusAI-closeout-ui-edges-verified.json": "68500368fa38055b4ead38760c7c6ba8a7e950dd90dad0ff55562abe8611c37d",
+    "CampusAI-closeout-ui-regression.xml": "540fbbc433addfea5768fba02575db867f01227ca51baf5c830a0c44e492c509",
+    "web-session.mp4": "473a5c423a978274969e147e178c4237588528317713602790aeb6845567e231",
+    "CampusAI-closeout-ui-edges-verified.mp4": "7d27feeb4a895397c4c73856ad9be376559cc638987c50c9b926f65c3fadd176"
+  },
+  "limitations": [
+    "Reviewed lexical retrieval only. Does not score actual answer completeness, live latency, generation or abstention.",
+    "Chrome exercised the local WSGI surface with controlled data and responses. This is development evidence, not public or deployed parity."
+  ]
+}

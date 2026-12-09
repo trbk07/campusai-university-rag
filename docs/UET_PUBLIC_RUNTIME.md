@@ -1,5 +1,55 @@
 # UET public runtime boundary
 
+## Current parity boundary — 9 December 2026
+
+The current Dockerfile selects the expanded quality-recovery index, and recent
+public browser receipts report that same snapshot. The public response does
+not bind backend code, runtime configuration, model or image digest. The
+November account, security and restart measurements below describe that
+historical deployment. See the [closeout audit](UET_CLOSEOUT_AUDIT.md) for the
+remaining runtime receipts.
+
+### Compare the candidate and deployment
+
+- Use `runtime_identity` from the `uet-lite-runtime` CI artifact and the
+  `CAMPUSAI_UET_RUNTIME_IDENTITY` line from the same backend deployment's
+  operator logs. Match the Git SHA, verified index, generation mode,
+  configured provider/model and source/configuration fingerprints. Match the
+  actual provider model from authoritative request observations during native
+  acceptance. The operator log and CI startup receipt do not include secrets.
+- Record the registry OCI digest from the tested Lite image and the digest
+  selected by the Render deployment. The CI container ID identifies the local
+  image configuration, while Render's Git-backed build creates a separate
+  artifact. The generic release workflow builds the default Dockerfile. An
+  approved image-backed Render release can select the immutable Lite digest
+  directly. Record the previous deploy and image for rollback before switching
+  an existing service, since a source change triggers a deployment.
+  [Render image deployment](https://render.com/docs/deploying-an-image) ·
+  [Render source changes](https://render.com/changelog/change-your-services-backing-repo-or-image-in-the-render-dashboard).
+- Compare all three static asset hashes and the API origin with the approved
+  output of `scripts/release/build_uet_frontend.mjs`. Record the Vercel deployment
+  identifier and Git SHA from the control plane. For an image-backed backend
+  without `RENDER_GIT_COMMIT`, reconcile the source SHA through the image build's
+  provenance and matching runtime fingerprints.
+
+[Local identity and frontend artifact](evidence/uet-closeout-20261209/offline-release-identity.json).
+
+To upload a candidate for CI while holding production, include both
+`[skip render]` and `[skip vercel]` in the commit message. The former uses
+Render's skip phrase. The latter is evaluated by the ignored build step in
+`vercel.json`. Use a separate authorized promotion of the accepted candidate.
+[Render deploy controls](https://render.com/docs/deploys#skipping-an-auto-deploy) ·
+[Vercel ignored build step](https://vercel.com/docs/project-configuration/vercel-json#ignorecommand).
+
+After CI passes, an operator can dispatch **UET Lite actual runtime** with
+`retain_oci` on the approved commit. Download `uet-lite-tested-oci` and the
+companion `oci-receipt.json` from `uet-lite-runtime`. CI validates the archive
+manifest and layer hashes and compares its configuration digest to the tested
+container's image ID. For an authorized image-backed release, publish the
+retained archive with digest preservation and compare the registry's returned
+manifest digest to `oci_manifest_digest` before selecting that digest on Render.
+The workflow itself only produces GitHub Actions artifacts.
+
 ## Verified Live Stream B (`H1–H3`) Staging Receipt - 30 November 2026 (Asia/Bangkok)
 
 All `H1–H3` prerequisites are verified live at `$0` (zero billing/credit card, commit `1c3e6427`):

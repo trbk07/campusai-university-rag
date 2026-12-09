@@ -547,7 +547,7 @@ function buildCopyButton(textToCopy, cards) {
   return copy;
 }
 
-function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
+function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0, options = {}) {
   const retriesUsed = Number(entry?.retryCount || 0);
   if (retriesUsed >= MAX_MANUAL_RETRIES) {
     const capNote = element(
@@ -559,13 +559,16 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
     return;
   }
 
-  const actions = element("div", "error-actions", "");
-  const retryBtn = element("button", "retry", "Thử lại");
+  const actions = options.actions || element("div", "error-actions", "");
+  const retryLabel = options.label || "Thử lại";
+  const retryBtn = element("button", options.className || "retry", retryLabel);
   retryBtn.type = "button";
   actions.append(retryBtn);
-  turn.append(actions);
+  if (!options.actions) turn.append(actions);
 
   const epochAtBind = sessionEpoch;
+  const requestAtBind = requestSeq;
+  const canUpdateStatus = () => requestAtBind === requestSeq && !activeRequest && entry === turnLog.at(-1);
   const initialWait = typeof errPayloadOrWait === "object" && errPayloadOrWait !== null
     ? Number(errPayloadOrWait.waitSeconds || 0) : Number(errPayloadOrWait || 0);
   const explicitReadyAt = typeof errPayloadOrWait === "object" && errPayloadOrWait !== null
@@ -583,7 +586,7 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
     if (!messageNode || !baseMessage || !readyAt) return;
     messageNode.textContent = remaining > 0
       ? baseMessage + " Thử lại sau " + remaining + " giây."
-      : baseMessage + " Bạn có thể bấm Thử lại ngay bây giờ.";
+      : baseMessage + " Bạn có thể bấm " + retryLabel + " ngay bây giờ.";
   };
 
   const updateButtonLabel = () => {
@@ -592,14 +595,14 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
       retryBtn.textContent = "Thử lại sau " + remaining + " giây";
     } else {
       retryBtn.disabled = false;
-      retryBtn.textContent = "Thử lại";
+      retryBtn.textContent = retryLabel;
     }
     syncMessageCountdown();
   };
 
   updateButtonLabel();
   if (remaining > 0) {
-    status.textContent = "Vui lòng chờ " + remaining + " giây trước khi thử lại.";
+    if (canUpdateStatus()) status.textContent = "Vui lòng chờ " + remaining + " giây trước khi thử lại.";
     const interval = setInterval(() => {
       if (sessionEpoch !== epochAtBind || !turn.isConnected) {
         clearInterval(interval);
@@ -608,10 +611,10 @@ function attachRetryControl(turn, entry, messageNode, errPayloadOrWait = 0) {
       remaining = computeRemaining();
       updateButtonLabel();
       if (remaining > 0) {
-        status.textContent = "Vui lòng chờ " + remaining + " giây trước khi thử lại.";
+        if (canUpdateStatus()) status.textContent = "Vui lòng chờ " + remaining + " giây trước khi thử lại.";
       } else {
         clearInterval(interval);
-        status.textContent = "Đã hết thời gian chờ, bạn có thể bấm Thử lại.";
+        if (canUpdateStatus()) status.textContent = "Đã hết thời gian chờ, bạn có thể bấm " + retryLabel + ".";
       }
     }, 1000);
   }
@@ -807,7 +810,8 @@ function isInlineMathExpr(inner) {
 }
 
 function appendInlineFormatted(targetNode, text, onCiteClick) {
-  const tokenRe = /(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|\\\([^\n]+?\\\)|\$[^$\n]+?\$|\[([^\]\n]+)\]\((https:\/\/[^\s<>)]+)\)|\[(\d+)\]|https:\/\/[^\s<>)\]]+)/g;
+  // Whitespace beside an opening or closing delimiter is literal, as in 4 * 6 * 2.
+  const tokenRe = /((?<!\*)\*\*(?=\S)[^*\n]+?(?<=\S)\*\*(?!\*)|(?<!\*)\*(?=\S)[^*\n]+?(?<=\S)\*(?!\*)|`[^`\n]+?`|\\\([^\n]+?\\\)|\$[^$\n]+?\$|\[([^\]\n]+)\]\((https:\/\/[^\s<>)]+)\)|\[(\d+)\]|https:\/\/[^\s<>)\]]+)/g;
   let lastIndex = 0;
   let match;
   while ((match = tokenRe.exec(text)) !== null) {
@@ -1244,27 +1248,17 @@ function renderSuccessTurn(turn, result, entry = null) {
   const mediaGallery = renderMediaGallery(result.media);
   const actions = element("div", "answer-actions", "");
   actions.append(buildCopyButton(result.answer, cards));
-  if (result.degraded_fallback && entry && entry.question && Number(entry.retryCount || 0) < MAX_MANUAL_RETRIES) {
-    const retryBtn = element("button", "copy-btn retry-degraded-btn", "Thử tổng hợp lại");
-    retryBtn.type = "button";
-    retryBtn.addEventListener("click", () => {
-      if (activeRequest || retryBtn.disabled) return;
-      retryBtn.disabled = true;
-      sendQuestion(entry.question, {
-        existingTurn: turn,
-        turnEntry: entry,
-        historySnapshot: entry.historySnapshot,
-        yearSnapshot: entry.yearSnapshot,
-        lastTurnMeta: entry.lastTurnMeta,
-      });
-    });
-    actions.append(retryBtn);
-  }
-
   turn.replaceChildren(head, body);
   if (mediaGallery) turn.append(mediaGallery);
   turn.append(actions);
   if (sourcesDrawer) turn.append(sourcesDrawer);
+  if (result.degraded_fallback && entry && entry.question && Number(entry.retryCount || 0) < MAX_MANUAL_RETRIES) {
+    const message = element("p", "retry-limit-note", "Phần tổng hợp AI đang tạm gián đoạn.");
+    if (entry.retryReadyAt > Date.now()) turn.append(message);
+    attachRetryControl(turn, entry, message, {retryReadyAt: entry.retryReadyAt}, {
+      actions, label: "Thử tổng hợp lại", className: "copy-btn retry-degraded-btn",
+    });
+  }
 }
 
 function renderErrorTurn(turn, entry, errPayload) {
@@ -1654,15 +1648,18 @@ async function sendQuestion(text, options = {}) {
     entry.kind = "success";
     entry.result = result;
     delete entry.error;
+    const providerWait = Number(result.retry_after_seconds);
+    entry.retryReadyAt = result.degraded_fallback && Number.isFinite(providerWait) && providerWait > 0
+      ? Date.now() + providerWait * 1000 : 0;
     if (activeRequest === controller) setRequestState(REQUEST_STATES.SUCCESS, null);
     turn.dataset.clientLatencyMs = String(Math.max(0, Math.round(performance.now() - reqStartMs)));
-    renderSuccessTurn(turn, result, entry);
     status.textContent = result.degraded_fallback
       ? (result.citations.length
         ? "Đã hiển thị trích nguồn xác minh (chế độ dự phòng khi hệ thống AI tạm giới hạn)."
         : "AI tạm gián đoạn. Bạn có thể thử lại.")
       : result.status === "answered" ? "Đã nhận câu trả lời."
       : result.status === "clarification" ? "Cần làm rõ câu hỏi." : "Chưa đủ nguồn đã xác minh.";
+    renderSuccessTurn(turn, result, entry);
     saveSessionState();
   } catch (error) {
     if (myEpoch !== sessionEpoch) return;

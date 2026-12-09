@@ -62,6 +62,7 @@ def main():
         "chunk_id": "ui-fixture", "page": 1,
         "heading_path": ["UI fixture — not admissions evidence"],
         "content": ("Dữ liệu kiểm thử giao diện, không phải câu trả lời tuyển sinh. " * 24
+                    + "Phép thử 4 * 6 * 2 = 48. Giữ *chữ nghiêng*, **chữ đậm** và `7 * 5`. "
                     + '<img src=x onerror="window.__fixture_xss=1">'),
         "metadata": {"admission_year": 2026, "status": "official", "topic": "tuition",
                      "published_at": "2026-05-20T00:00:00Z", "publication_status": "declared_by_source_metadata",
@@ -150,6 +151,8 @@ def main():
         check("physical_page_excerpts_escaped", "document.querySelector('.source-excerpt').textContent.includes('Trang 2') && document.querySelector('.source-excerpt').textContent.includes('nguồn nhiều trang') && !document.querySelector('.source-excerpt img')")
         check("source_date_label_is_distinct_from_index_date", "document.querySelector('.source-meta').textContent.includes('Nguồn ghi ngày')")
         check("untrusted_answer_is_text", "!document.querySelector('.conversation img') && !window.__fixture_xss && document.querySelector('.answer p').textContent.includes('<img')")
+        check("arithmetic_operators_are_literal", "document.querySelector('.answer p').textContent.includes('4 * 6 * 2 = 48')")
+        check("inline_markdown_still_renders", "document.querySelector('.answer em')?.textContent === 'chữ nghiêng' && document.querySelector('.answer strong')?.textContent === 'chữ đậm' && document.querySelector('.answer code')?.textContent === '7 * 5'")
         click(".source summary")
         check("source_excerpt_expands", "document.querySelector('.source details').open")
         check("long_answer_360_no_horizontal_overflow", "document.documentElement.scrollWidth <= innerWidth")
@@ -163,6 +166,7 @@ def main():
         browser.wait_for("document.querySelector('#service-status').textContent.includes('Đã sao chép')", 5, "copy")
         check("copy_contains_source", "navigator.clipboard.readText().then(text => text.includes('https://uet.vnu.edu.vn/#page=1'))")
         check("copy_includes_all_physical_pages", "navigator.clipboard.readText().then(text => text.includes('https://uet.vnu.edu.vn/#page=2'))")
+        check("copy_preserves_arithmetic_operators", "navigator.clipboard.readText().then(text => text.includes('4 * 6 * 2 = 48'))")
 
         click("#new-chat")
         check("reset_clears_turns", "!document.querySelector('#welcome').hidden && document.querySelector('#conversation').childElementCount === 0")

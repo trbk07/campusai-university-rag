@@ -1,0 +1,30 @@
+{
+  "date_asia_bangkok": "2026-12-09",
+  "candidate_status": "local / NOT_MET",
+  "baseline_commit": "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2",
+  "comparison_scope": "Paired provider-disabled tuition developmental probe on reserved cases; not native acceptance.",
+  "archive_sha256": "91eabf87eaac77127811204380f5997588b1c170a6554e7be1c03227ed805ea1",
+  "locked_development_trace_sha256": "32399db632830429d90c244c5337586b7234460fd5fa20666ba094829e1e73c2",
+  "probe_receipt_sha256": "6c7d4492b308b459fd068e001f3670fb71e941c9517a35e98810bee1fd3652f4",
+  "affected_files_sha256": {
+    "src/campusai/rag/uet_answer.py": "9e69cee401472cedb7d2fc25338f9cb3541be3efccb6945c175e73cf29eced48",
+    "src/campusai/rag/uet_direct.py": "a48e4f85532893a6310214df16cbdfc7b2881af8833d2a81d02ffa74e41d4e90",
+    "src/campusai/rag/uet_evidence.py": "6cff3b743f02bfc73b3ba8fc282373d989c0be64723d6c93c609ae4ba1b728a2",
+    "tests/test_uet_qa_report_regressions.py": "4309e80e5d2b30c00a7b70b7b77bf89a392a2a61e0d91d1796149e005fc38ada"
+  },
+  "offline_pass_counts": {
+    "committed_base": 0,
+    "local_candidate": 3
+  },
+  "offline_total_per_arm": 3,
+  "native_provider_calls": 0,
+  "local_regression": {
+    "tests": 3910,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 18,
+    "passed": 3892,
+    "duration_seconds": 57.957,
+    "junit_sha256": "bfd9ec9cde49763eb7af293de75b2d612390401f6b9bddbfd10df3adc1cd0dd3"
+  }
+}

@@ -195,7 +195,8 @@ def _build_multi_year_fixture(*, hsa_90_a00: str = "24,49", cn8_2026_cutoff: str
     return BM25Index(items)
 
 
-def _post_query(app, question: str, *, year: int | None = None, history: list | None = None, last_turn_meta: dict | None = None) -> dict:
+def _post_query(app, question: str, *, year: int | None = None, history: list | None = None,
+                last_turn_meta: dict | None = None, response_meta: dict | None = None) -> dict:
     payload: dict = {"question": question}
     if year is not None:
         payload["admission_year"] = year
@@ -215,8 +216,10 @@ def _post_query(app, question: str, *, year: int | None = None, history: list | 
         "HTTP_HOST": "127.0.0.1:8000",
         "wsgi.input": BytesIO(raw),
     }
-    captured = []
-    chunks = b"".join(app(environ, lambda status, headers, exc_info=None: captured.append(status)))
+    def start(status, headers, exc_info=None):
+        if response_meta is not None:
+            response_meta.update(status=status, headers=dict(headers))
+    chunks = b"".join(app(environ, start))
     return json.loads(chunks.decode("utf-8"))
 
 
@@ -468,6 +471,140 @@ class _AlwaysOverloadedLLM:
         raise LLMProviderError("503 service unavailable")
 
 
+def _mixed_rate_limited_index():
+    bm25 = _build_multi_year_fixture()
+    return BM25Index(bm25.items + [
+        _make_record(
+            "sch-2026",
+            "Học bổng khuyến khích học tập năm 2026 xét theo kết quả học tập và rèn luyện của sinh viên.",
+            topic="scholarships",
+            url="https://tuyensinh.uet.vnu.edu.vn/hoc-bong-2026/",
+        ),
+    ])
+
+
+def test_multi_intent_provider_limit_survives_to_api_and_stops_governed_fanout(monkeypatch):
+    bm25 = _mixed_rate_limited_index()
+    monkeypatch.setenv("CAMPUSAI_UET_GENERATION_MODE", "natural_grounded")
+
+    class GovernedProvider:
+        quota_governor = object()
+
+        def __init__(self):
+            self.requests = []
+
+        def generate_json(self, prompt, *, schema, **kwargs):
+            if "intent_mode" in schema.get("properties", {}):
+                self.requests.append("nlu")
+                return {
+                    "intent_mode": "admissions",
+                    "admissions_sub_queries": [
+                        "Học bổng khuyến khích học tập năm 2026 cần điều kiện gì?",
+                        "Miễn giảm học phí và xét học bổng khuyến khích học tập UET năm 2026 thế nào?",
+                        "Học phí CN8 UET năm 2026 bao nhiêu?",
+                    ],
+                }
+            self.requests.append("generation")
+            failure = LLMRateLimitError("private provider payload")
+            failure.retry_after_seconds = 37
+            raise failure
+
+        def complete(self, prompt, **kwargs):
+            raise AssertionError("verified excerpts and table values should be delivered without more synthesis")
+
+    provider = GovernedProvider()
+    app = make_uet_wsgi_app(
+        bm25, None, provider, manifest={"corpus_id": "test-fixture"},
+    )
+    query = "Mình muốn hỏi học bổng, trường xét miễn giảm ra sao và học phí CN8 năm 2026?"
+    for iteration in (1, 2):
+        response = {}
+        result = _post_query(app, query, year=2026, response_meta=response)
+        assert response["status"].startswith("200")
+        assert response["headers"]["Retry-After"] == "37"
+        assert result["degraded_fallback"] and result["degraded_reason"] == "provider_rate_limited"
+        assert result["retry_after_seconds"] == 37 and not result.get("cache_hit")
+        assert len(result["sub_query_coverage"]) == 3
+        assert "44.000.000" in result["answer"] and "rèn luyện" in result["answer"]
+        assert result["answer"].count("tạm chạm hạn mức") == 1
+        assert "private provider payload" not in result["answer"]
+        assert provider.requests == ["nlu", "generation"] * iteration
+
+
+def test_nlu_provider_limit_keeps_retry_delay_and_does_not_try_generation_again():
+    bm25 = _mixed_rate_limited_index()
+
+    class RateLimitedPlanner:
+        def __init__(self):
+            self.calls = 0
+
+        def generate_json(self, prompt, *, schema, **kwargs):
+            self.calls += 1
+            assert "intent_mode" in schema["properties"]
+            error = LLMRateLimitError("private details")
+            error.retry_after_seconds = 52
+            raise error
+
+        def complete(self, prompt, **kwargs):
+            raise AssertionError("provider already failed in NLU")
+
+    provider = RateLimitedPlanner()
+    result = answer_uet(
+        "Em muốn lập kế hoạch, học bổng khuyến khích học tập UET năm 2026 cần điều kiện gì?",
+        bm25, None, provider, generation_mode="natural_grounded", allow_provider_fallback=True,
+    )
+    assert provider.calls == 1 and result["degraded_fallback"]
+    assert result["degraded_reason"] == "provider_rate_limited" and result["retry_after_seconds"] == 52
+    assert "private details" not in result["answer"]
+
+
+def test_degraded_browser_retry_reuses_absolute_deadline_and_does_not_override_new_status():
+    from pathlib import Path
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("Node is required to execute the actual retry code")
+    js = Path("src/campusai/ui/scripts/admissions.js")
+    script = r"""
+const assert = require("node:assert/strict");
+const src = require("node:fs").readFileSync(process.argv[1], "utf8");
+const entry = {question: "Test", retryCount: 0};
+const button = {addEventListener: (_, callback) => button.click = callback};
+let sessionEpoch = 1, requestSeq = 1, activeRequest = null, changes = 0, tick;
+const turnLog = [entry], status = {}, turn = {isConnected: true, append() {}};
+const actions = {append(node) { assert.equal(node, button); }};
+const element = () => button, MAX_MANUAL_RETRIES = 2;
+const sendQuestion = () => changes++;
+const setInterval = f => { tick = f; return 1; }, clearInterval = () => {};
+const Date = {now: () => now};
+let now = 2_000;
+const notice = {textContent: "Phần tổng hợp AI đang tạm gián đoạn."};
+const bind = eval("(" + src.slice(src.indexOf("function attachRetryControl"), src.indexOf("function postProcessResponse")) + ")");
+bind(turn, entry, notice, {retryReadyAt: 5_000}, {actions, label: "Thử tổng hợp lại"});
+assert.equal(button.disabled, true);
+assert.match(button.textContent, /3 giây/);
+assert.match(notice.textContent, /3 giây/);
+assert.match(status.textContent, /3 giây/);
+button.click();
+assert.equal(changes, 0);
+now = 3_500;
+tick();
+assert.match(button.textContent, /2 giây/);
+assert.match(status.textContent, /2 giây/);
+requestSeq++;
+status.textContent = "Đã có câu trả lời mới.";
+now = 5_001;
+tick();
+assert.equal(status.textContent, "Đã có câu trả lời mới.");
+assert.equal(button.disabled, false);
+assert.equal(button.textContent, "Thử tổng hợp lại");
+button.click();
+assert.equal(changes, 1);
+"""
+    subprocess.run(["node", "-e", script, str(js)], capture_output=True, text=True, check=True)
+
+
 def test_ca07_upstream_error_preserves_direct_structured_answers_and_filters_noise():
     bm25 = _build_multi_year_fixture()
     app = make_uet_wsgi_app(
@@ -536,6 +673,31 @@ def test_qa14_hsa_section3_lookup_and_out_of_table_no_interpolation():
     assert "không tự nội suy" in r_oob["answer"].lower()
 
 
+def test_hsa_table_first_score_lookup_skips_provider_even_with_year_before_score():
+    bm25 = _build_multi_year_fixture(hsa_90_a00="25,10")
+
+    def unexpected_call(*args, **kwargs):
+        raise AssertionError("a lookup backed by a table row must not call the provider")
+
+    for question in (
+        "Trong bảng HSA UET 2026, 90 điểm tương đương A00 bao nhiêu? Cho mình link tới bảng.",
+        "Bang HSA nam 2026 cua UET: 90 diem doi sang thang 30 the nao?",
+    ):
+        result = answer_uet(question, bm25, None, unexpected_call, selected_year=2025)
+        assert result["status"] == "answered"
+        assert result["direct_lookup"] is True and result["year"] == 2026
+        assert "25,10/30" in result["answer"]
+        assert any("nguong-hsa-2026" in source["url"] for source in result["citations"])
+
+
+def test_hsa_table_first_score_parser_requires_one_unambiguous_conversion():
+    from campusai.rag.uet_direct import explicit_hsa_score
+
+    assert explicit_hsa_score("Bảng HSA 2026 của UET nằm ở đâu?") is None
+    assert explicit_hsa_score("HSA 2026: 90 điểm đổi sang A00 hay 92 điểm đổi sang A00?") is None
+    assert explicit_hsa_score("So với HSA, 90 điểm đổi sang A00 của bài thi THPT thế nào?") is None
+
+
 def test_qa14_tie_breaker_2686_nv2_then_2700_followup():
     bm25 = _build_multi_year_fixture()
     q1 = "CN8 năm 2026 đạt đúng 26,86 điểm nhưng đặt NV2 thì có đỗ không?"
@@ -555,6 +717,53 @@ def test_qa14_tie_breaker_2686_nv2_then_2700_followup():
     assert "CN8" in r2["answer"] and "27/30" in r2["answer"]
     assert "không áp dụng" in r2["answer"].lower()
     assert "không thể cam kết" in r2["answer"].lower()
+
+
+def test_cutoff_followups_preserve_named_programme_year_score_and_preference():
+    bm25 = _build_multi_year_fixture(cn8_2026_cutoff="26,65")
+
+    def unexpected_call(*args, **kwargs):
+        raise AssertionError("these comparisons should use the actual cutoff row")
+
+    history = []
+    cases = (
+        ("Cho em ngưỡng nộp và điểm trúng tuyển ngành Khoa học máy tính UET 2026.",
+         ("26,65", "24", "ngưỡng"), 2),
+        ("Em được 26,64 điểm xét tuyển cuối cùng trên 30 của CN8. So với mốc vừa nêu thế nào?",
+         ("26,64/30", "thấp hơn", "26,65/30"), 2),
+        ("Đính chính thành 26,65 điểm xét, ngành đó nhưng đặt nguyện vọng số 3.",
+         ("26,65/30", "NV3", "không đạt", "không thể cam kết"), 2),
+        ("Giữ NV3 nhưng tăng điểm xét cuối cùng lên 26,80. Tiêu chí phụ khác gì với trường hợp 26,65?",
+         ("26,8/30", "cao hơn", "không áp dụng", "Trường hợp trước"), 2),
+    )
+    for question, expected, source_count in cases:
+        result = answer_uet(question, bm25, None, unexpected_call, selected_year=2025, history=history)
+        assert result["status"] == "answered" and result["direct_lookup"] and result["year"] == 2026
+        assert all(part.lower() in result["answer"].lower() for part in expected)
+        assert len(result["citations"]) == source_count
+        assert all("2026" in source["url"] for source in result["citations"])
+        history.extend([{"role": "user", "content": question}, {"role": "assistant", "content": result["answer"]}])
+
+
+def test_cutoff_revision_does_not_import_conflicting_scope_or_ambiguous_values():
+    from campusai.rag.uet_evidence import resolve_admissions_score_revision
+
+    bm25 = _build_multi_year_fixture()
+    history = [{"role": "user", "content": "CN8 năm 2026, điểm xét THPT 26,86/30 và NV2 có đỗ không?"}]
+    for question in (
+        "Còn CN2, em được 26,86 điểm xét cuối cùng.",
+        "Còn 26 điểm trên thang 150 thì sao?",
+        "Còn 26/150 điểm thì sao?",
+        "Còn 26 người thì sao?",
+        "Sửa thành 26,86 hoặc 27,00.",
+        "Còn điểm xét 26,86 và học phí là bao nhiêu?",
+        "Sửa thành NV3 hay NV4?",
+        "Giữ NV2, điểm mới 27,20 điểm xét. Tiêu chí phụ khác gì với trường hợp 25?",
+    ):
+        assert resolve_admissions_score_revision(question, history, items=bm25.items) is None, question
+
+    interrupted = history + [{"role": "user", "content": "CN2 có học phí bao nhiêu?"}]
+    assert resolve_admissions_score_revision("Nếu tăng lên 27,10 thì sao?", interrupted, items=bm25.items) is None
 
 
 def test_qa14_typo_tuition_equivalence_and_negated_programme():
@@ -577,6 +786,66 @@ def test_qa14_typo_tuition_equivalence_and_negated_programme():
     assert r_neg["status"] == "answered"
     assert "CN21" not in r_neg["answer"]
     assert "không có ngành" in r_neg["answer"].lower()
+
+
+def test_tuition_unit_and_savings_keep_the_verified_annual_fee_across_turns():
+    bm25 = _build_multi_year_fixture()
+
+    def unexpected_call(*args, **kwargs):
+        raise AssertionError("verified tuition arithmetic does not require a provider")
+
+    history = []
+    cases = (
+        ("Học phí CN8 đợt nhập học UET 2026–27 bao nhiêu, chứ k phải CN1?",
+         ("CN8", "44.000.000")),
+        ("Mức đó tính cả năm hay mỗi học kỳ? Link nào của trường nói vậy?",
+         ("cả năm học", "CN8")),
+        ("Em đã để riêng 6,5 triệu, phần còn lại để dành trong 10 tháng thì mỗi tháng bao nhiêu?",
+         ("6.500.000", "37.500.000", "3.750.000 đồng/tháng")),
+        ("Nếu chia phần còn lại để dành trong 5 tháng thì sao?",
+         ("6.500.000", "7.500.000 đồng/tháng")),
+    )
+    for question, expected in cases:
+        result = answer_uet(question, bm25, None, unexpected_call, history=history, selected_year=2025)
+        assert result["status"] == "answered" and result["direct_lookup"] and result["year"] == 2026
+        assert all(token in result["answer"] for token in expected)
+        assert "CN1" not in result["answer"]
+        assert len(result["citations"]) == 1 and "hoc-phi-2026.pdf" in result["citations"][0]["url"]
+        history.extend([{"role": "user", "content": question}, {"role": "assistant", "content": "Đã tra."}])
+    # Deliberately start a fresh request within the same conversation.
+    result = answer_uet(
+        "Nếu để dành toàn bộ học phí trong 10 tháng, mỗi tháng bao nhiêu?",
+        bm25, None, unexpected_call, history=history,
+    )
+    assert result["direct_lookup"] and "4.400.000 đồng/tháng" in result["answer"]
+    assert "6.500.000" not in result["answer"]
+
+
+def test_tuition_savings_avoids_ambiguous_balances_and_topic_switches():
+    from campusai.rag.uet_answer import _tuition_budget_followup
+    from campusai.rag.uet_evidence import _detected_topics
+
+    bm25 = _build_multi_year_fixture()
+    history = [{"role": "user", "content": "Học phí CN8 UET 2026 là bao nhiêu?"}]
+    for question in (
+        "Đã có 5 triệu hay 6 triệu, phần còn lại để dành trong 9 tháng?",
+        "Có 5 triệu, gửi góp trong 9 tháng thì lãi bao nhiêu?",
+        "Để dành phần còn lại trong 9 tháng thì mỗi tháng bao nhiêu?",
+        "Em đã có 5 triệu, phần còn lại để dành trong 9 tháng cho CN1?",
+        "Em đã có 5 triệu, phần còn lại để dành trong 9 tháng cho năm 2027?",
+        "Em đã để riêng 1.234 triệu, phần còn lại để dành trong 9 tháng?",
+        "Em đã để riêng - 5 triệu, phần còn lại để dành trong 9 tháng?",
+    ):
+        assert _tuition_budget_followup(question, history, bm25.items, selected_year=2026, english=False) is None, question
+
+    interrupted = history + [{"role": "user", "content": "Điểm chuẩn CN8 2026 bao nhiêu?"}]
+    assert _tuition_budget_followup(
+        "Đã có 5 triệu, phần còn lại để dành trong 9 tháng?", interrupted, bm25.items,
+        selected_year=2026, english=False,
+    ) is None
+    assert _detected_topics("Học phí đợt nhập học CN8 năm 2026 và hồ sơ nhập học cần những gì?") >= {
+        "tuition", "enrolment",
+    }
 
 
 def test_qa14_shortening_encouragement_advisory_affiliation_and_ui_contracts():

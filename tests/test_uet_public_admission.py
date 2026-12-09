@@ -192,7 +192,51 @@ def test_public_factory_validates_before_provider_and_preserves_private_profile(
         host='api.example.test', origin='https://ui.example.test',
         trusted_proxy='127.0.0.1', daily_limit=10)
     assert callable(app) and callable(close)
-    assert seen == [dict(state_root=tmp_path, preload_encoder=True)]
+    assert len(seen) == 1 and seen[0]['state_root'] == tmp_path and seen[0]['preload_encoder']
+    assert callable(seen[0]['report_identity'])
+
+
+def test_lite_startup_reports_the_same_verified_identity_to_ci_and_public_logs(tmp_path, monkeypatch, capsys):
+    from pathlib import Path
+    from zipfile import ZipFile
+
+    from scripts.operations import serve_uet, uet_public
+
+    class NoProvider:
+        def close(self):
+            pass
+
+    root = Path(__file__).resolve().parents[1]
+    index = tmp_path / 'index'
+    index.mkdir()
+    with ZipFile(root / 'releases/uet/quality-recovery-candidate.zip') as bundle:
+        for name in ('bm25.json', 'sources.json', 'manifest.yaml'):
+            (index / name).write_bytes(bundle.read(name))
+    monkeypatch.setenv('CAMPUSAI_UET_RETRIEVAL_PROFILE', 'uet-lite-bm25')
+    monkeypatch.setenv('CAMPUSAI_UET_LITE_MANIFEST', str(index / 'manifest.yaml'))
+    monkeypatch.setenv('CAMPUSAI_UET_GENERATION_MODE', 'natural_grounded')
+    monkeypatch.setenv('GEMINI_API_KEY', 'local-test-placeholder')
+    monkeypatch.delenv('RENDER_GIT_COMMIT', raising=False)
+    monkeypatch.setenv('CAMPUSAI_MEASUREMENT_SOURCE_SHA', 'a' * 40)
+    monkeypatch.setattr(serve_uet, 'create_llm', lambda *a, **k: NoProvider())
+    identities = []
+    ci_app, close = serve_uet.build_application(index, report_identity=identities.append)
+    try:
+        ready = b''.join(ci_app({'REQUEST_METHOD': 'GET', 'PATH_INFO': '/ready'}, lambda *_: None))
+        assert json.loads(ready)['snapshot'] == identities[0]['index']['corpus_id']
+        assert 'fingerprints' not in json.loads(ready)
+    finally:
+        close()
+    monkeypatch.delenv('CAMPUSAI_MEASUREMENT_SOURCE_SHA')
+    monkeypatch.setenv('RENDER_GIT_COMMIT', 'a' * 40)
+    _, close = uet_public.build_public_application(index, state_root=tmp_path / 'state',
+        host='api.example.test', origin='https://ui.example.test', trusted_proxy='127.0.0.1', daily_limit=10)
+    close()
+    output = capsys.readouterr().out
+    line = next(line for line in output.splitlines() if line.startswith('CAMPUSAI_UET_RUNTIME_IDENTITY='))
+    assert json.loads(line.split('=', 1)[1]) == identities[0]
+    assert identities[0]['source_commit'] == 'a' * 40
+    assert 'local-test-placeholder' not in output
 
 
 def test_cidr_proxy_cgnat_rightmost_hops_and_edge_header_block_xff_spoofing(tmp_path):

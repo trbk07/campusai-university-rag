@@ -1,6 +1,7 @@
 """Generate UET answers with literal quotes; marker checks are not semantic proof."""
 
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
+from decimal import Decimal
 import json
 import re
 import threading
@@ -10,7 +11,8 @@ from campusai.deployment.config.bot_identity import (
     get_bot_affiliation_statement,
     get_bot_author_statement,
 )
-from campusai.llm.client import LLMError, LLMRateLimitError, LLMProviderError, LLMResponseError
+from campusai.llm.client import LLMAuthenticationError, LLMError, LLMRateLimitError, LLMProviderError, LLMResponseError
+from campusai.llm.failures import public_provider_failure
 from campusai.rag.context import meaningless_fragment, validate_history
 from campusai.rag.grounding import validate_quote
 from campusai.rag.uet_direct import (
@@ -19,6 +21,7 @@ from campusai.rag.uet_direct import (
     catalogue_membership,
     explicit_hsa_score,
     try_direct_verified_answer,
+    verified_annual_tuition,
     verified_cutoff_priority,
 )
 from campusai.rag.uet_evidence import (
@@ -26,6 +29,7 @@ from campusai.rag.uet_evidence import (
     _extract_programmes,
     _programme_subject,
     _requested_years,
+    _strip_negated_entity_spans,
     collect_uet_evidence,
     is_qualitative_detail_query,
     latest_official_year,
@@ -474,7 +478,9 @@ def _sanitize_output_text(text: str) -> str:
 
 
 _DEGRADED_BANNER_PREFIX_RE = re.compile(
-    r"^(?:Hệ thống AI tạm thời chạm hạn mức hoặc quá tải[^\n]*|"
+    r"^(?:Nhà cung cấp AI[^\n;]*; dưới đây là trích đoạn xác minh[^\n]*|"
+    r"Hệ thống AI tạm thời chạm hạn mức hoặc quá tải[^\n]*|"
+    r"The AI provider[^\n;]*; below are verified excerpts[^\n]*|"
     r"AI generation is temporarily rate-limited or overloaded[^\n]*)\n+",
     re.IGNORECASE,
 )
@@ -518,6 +524,30 @@ def _finalize_uet_result(res: dict) -> dict:
     if isinstance(ans, str):
         return {**res, "answer": _dedupe_response_blocks(ans)}
     return res
+
+
+def _merge_degraded_delivery(*parts: dict | None) -> dict:
+    """Keep provider status and retry wait when a verified fallback is composed."""
+    degraded = [part for part in parts if part and part.get("degraded_fallback")]
+    if not degraded:
+        return {}
+    reasons = [part.get("degraded_reason") for part in degraded if part.get("degraded_reason")]
+    delay = max((part.get("retry_after_seconds") or 0 for part in degraded), default=0)
+    reason = next((code for code in reasons if code == "provider_rate_limited"), reasons[0] if reasons else None)
+    return {
+        "degraded_fallback": True,
+        **({"degraded_reason": reason} if reason else {}),
+        **({"retry_after_seconds": delay} if delay > 0 else {}),
+    }
+
+
+def _degraded_delivery_for_error(error: LLMError) -> dict:
+    failure = public_provider_failure(error)
+    return {
+        "degraded_fallback": True,
+        "degraded_reason": failure["error_code"],
+        **({"retry_after_seconds": failure["retry_after_seconds"]} if "retry_after_seconds" in failure else {}),
+    }
 
 
 def _attach_verified_media(result: dict, question: str, history) -> dict:
@@ -752,6 +782,12 @@ def _career_advisory_reply(
     uet_text = str((uet_res or {}).get("answer") or "").strip() if (uet_res and uet_res.get("status") == "answered") else ""
     if uet_text and not citations:
         uet_text = _separate_advice_from_institutional_claims(uet_text)
+    if uet_text and (uet_res or {}).get("degraded_reason") in {
+        "provider_rate_limited", "provider_authentication_failed",
+    }:
+        note = ("Personalized advice is temporarily unavailable; the verified information is above."
+                if english else "Phần tư vấn riêng đang tạm gián đoạn. Bạn có thể đối chiếu thông tin đã xác minh ở trên.")
+        return {**uet_res, "answer": f"{uet_text}\n\n{note}", "policy_reason": "career_advisory"}
     programmes = extract_corpus_programmes(items) if items else ()
     truncated = False
     err_code = None
@@ -1452,6 +1488,7 @@ def _merge_planned_response(
         out["conversational_llm"] = True
     if (admissions_res or {}).get("direct_lookup") and explore_res is None:
         out["direct_lookup"] = True
+    out.update(_merge_degraded_delivery(admissions_res, explore_res))
     for key in ("effective_years", "temporal_mode", "year_status", "year_conflict", "sub_query_coverage"):
         val = (admissions_res or {}).get(key)
         if val is not None:
@@ -1502,30 +1539,34 @@ def _execute_sub_queries_parallel(
     results: list[dict | None] = [None] * len(clean_qs)
     errors: list[Exception | None] = [None] * len(clean_qs)
 
-    def _run_one(sq: str) -> dict:
-        # Run each rewritten sub-query with isolated turn state (history=None) so prior turns never bleed in.
-        return answer_uet(
-            sq,
-            bm25,
-            dense,
-            llm,
-            selected_year=selected_year,
-            history=None,
-            generation_mode=generation_mode,
-            allow_provider_fallback=allow_provider_fallback,
-            _skip_decompose=True,
-            _skip_nlu=True,
-        )
-
-    # Quota-governed free-tier clients serialize via max_in_flight=1 + rpm_spacing; avoid parallel worker starvation.
-    workers = 1 if getattr(llm, "quota", None) is not None else min(3, len(clean_qs))
+    # Gemini exposes quota_governor. Keep compatibility with quota-based adapters.
+    governed = getattr(llm, "quota_governor", None) is not None or getattr(llm, "quota", None) is not None
+    workers = 1 if governed else min(3, len(clean_qs))
     cancel_event = threading.Event()
     deadline = time.monotonic() + 28.0
+    provider_failure = None
 
     def _run_guarded(sq: str) -> dict:
+        nonlocal provider_failure
         if cancel_event.is_set() or time.monotonic() >= deadline:
             raise FuturesTimeoutError("sub_query_deadline_exceeded")
-        return _run_one(sq)
+        try:
+            result = answer_uet(
+                sq, bm25, dense, llm, selected_year=selected_year, history=None,
+                generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
+                _skip_decompose=True, _skip_nlu=True, _provider_exception=provider_failure,
+            )
+        except (LLMRateLimitError, LLMAuthenticationError) as error:
+            if governed:
+                provider_failure = error
+            raise
+        if governed and result.get("degraded_reason") in {"provider_rate_limited", "provider_authentication_failed"}:
+            # Only one governed worker touches this state. Keep resolving independent
+            # local lookups without starting another request to the blocked provider.
+            kind = LLMRateLimitError if result["degraded_reason"] == "provider_rate_limited" else LLMAuthenticationError
+            provider_failure = kind("provider unavailable for this turn")
+            provider_failure.retry_after_seconds = result.get("retry_after_seconds")
+        return result
 
     pool = ThreadPoolExecutor(max_workers=workers)
     try:
@@ -1558,8 +1599,9 @@ def _execute_sub_queries_parallel(
         )
 
     answered_count = sum(1 for r in results if _is_substantive_sub_answer(r))
-    if answered_count == 0 and any(isinstance(e, (LLMRateLimitError, LLMProviderError)) for e in errors):
-        first_err = next(e for e in errors if isinstance(e, (LLMRateLimitError, LLMProviderError)))
+    operational_errors = [e for e in errors if isinstance(e, (LLMRateLimitError, LLMProviderError, LLMAuthenticationError))]
+    if answered_count == 0 and operational_errors:
+        first_err = operational_errors[0]
         raise first_err
 
     merged_citations: list[dict] = []
@@ -1592,7 +1634,8 @@ def _execute_sub_queries_parallel(
                     body,
                 )
             answer_blocks.append(body)
-            coverage.append({"query": sq, "status": "answered", "covered": True})
+            coverage.append({"query": sq, "status": "answered", "covered": True,
+                             **({"degraded_fallback": True} if res.get("degraded_fallback") else {})})
             if first_year is None and res.get("year") is not None:
                 first_year = res.get("year")
             for yr in (res.get("effective_years") or ([] if res.get("year") is None else [res.get("year")])):
@@ -1615,7 +1658,11 @@ def _execute_sub_queries_parallel(
             )
             coverage.append({"query": sq, "status": st, "covered": False})
             if answered_count > 0:
-                if english:
+                if isinstance(err, (LLMRateLimitError, LLMProviderError, LLMAuthenticationError, FuturesTimeoutError)):
+                    note = ("AI could not complete this part right now." if english
+                            else "AI tạm thời chưa xử lý được phần này.")
+                    answer_blocks.append(f'- **{sq}:** {note}')
+                elif english:
                     answer_blocks.append(
                         f"- **Regarding \"{sq}\":** Verified UET sources currently lack sufficient data or could not confirm this specific part."
                     )
@@ -1653,6 +1700,9 @@ def _execute_sub_queries_parallel(
         "answer": _dedupe_response_blocks("\n\n".join(answer_blocks)),
         "citations": merged_citations,
         "sub_query_coverage": coverage,
+        **_merge_degraded_delivery(
+            *results, *(_degraded_delivery_for_error(error) for error in operational_errors)
+        ),
     }
     if eff_years:
         out["effective_years"] = eff_years
@@ -2053,26 +2103,81 @@ def _inherit_style_adjust_grounding(
     }
 
 
-def _monthly_budget_period(question):
+_SAVINGS_MONEY = re.compile(
+    r"(?<![\w.,])(?P<number>\d{1,3}(?:\.\d{3})+|\d{1,9}(?:[.,]\d{1,3})?)\s*"
+    r"(?P<unit>triệu|trieu|million(?:\s+vnd)?|đồng|dong|vnd|nghìn|nghin|ngàn|ngan)\b",
+    re.I,
+)
+_SAVINGS_ALREADY_SET_ASIDE = re.compile(
+    r"\b(?:da (?:co|de danh|de rieng|tiet kiem|danh dum)|de rieng truoc|"
+    r"(?:already (?:saved|have)|set aside))\s*$"
+)
+_SAVINGS_REMAINDER = re.compile(r"\b(?:phan con lai|khoan con lai|so tien con lai|remaining|remainder)\b")
+_SAVINGS_FULL_TOTAL = re.compile(r"\b(?:toan bo hoc phi|ca khoan hoc phi|full tuition|(?:khong|chua) tru)\b")
+_TUITION_UNIT_FOLLOWUP = re.compile(
+    r"\b(?:tien|khoan|muc|hoc phi)\s+(?:do|nay|ay)\b.*"
+    r"\b(?:nguyen nam|ca nam|moi(?: hoc)? ky|tung(?: hoc)? ky|per semester|per year)\b"
+)
+
+
+def _monthly_budget_inputs(question):
+    """Return the saving period and an explicitly labelled starting balance."""
     folded = _fold_policy_text(question)
     month_counts = re.findall(r"\b(\d{1,3})\s+(?:thang|months?)\b", folded)
+    remaining = _SAVINGS_REMAINDER.search(folded)
+    personal_savings = re.search(
+        r"\b(?:de danh|danh dum|tiet kiem|tich luy|tu danh|ngan sach|save|saving|budget)\b", folded
+    )
     if (len(month_counts) != 1 or not 1 <= int(month_counts[0]) <= 120
-            or not re.search(r"\b(?:de danh|danh dum|tiet kiem|tich luy|tu danh|ngan sach|save|saving|budget)\b", folded)
-            or re.search(r"\b\d+\s*(?:trieu|nghin|ngan|dong|vnd|million)\b", folded)
+            or not (personal_savings or (remaining and re.search(r"\b(?:chia deu|can danh|save|saving)\b", folded)))
             or _detected_topics(question) - {"tuition"}):
         return None
-    return int(month_counts[0])
-
-
-def _tuition_budget_followup(question, history, items, *, selected_year, english):
-    months = _monthly_budget_period(question)
-    if months is None:
+    months = int(month_counts[0])
+    money = list(_SAVINGS_MONEY.finditer(question))
+    if not money:
+        if re.search(r"\b\d+\s*(?:trieu|nghin|ngan|dong|vnd|million)\b", folded):
+            return None
+        return months, None
+    if len(money) != 1 or not remaining:
         return None
-    previous = next((text for turn in reversed(history)
-                     if isinstance(turn, dict) and turn.get("role") == "user"
-                     and (text := str(turn.get("content") or "").strip())
-                     and (_monthly_budget_period(text) is None or _requested_years(text)
-                          or _extract_programmes(text, items=items))), "")
+    match = money[0]
+    prefix = question[:match.start()]
+    if prefix.rstrip().endswith(("-", "−", "–")) or not _SAVINGS_ALREADY_SET_ASIDE.search(_fold_policy_text(prefix)):
+        return None
+    raw = match["number"]
+    unit = _fold_policy_text(match["unit"])
+    if unit in {"dong", "vnd"}:
+        if not re.fullmatch(r"\d+|\d{1,3}(?:\.\d{3})+", raw):
+            return None
+        balance = Decimal(raw.replace(".", ""))
+    else:
+        if raw.count(".") > 1 or re.fullmatch(r"\d{1,3}\.\d{3}", raw):
+            return None
+        factor = 1_000 if unit in {"nghin", "ngan"} else 1_000_000
+        balance = Decimal(raw.replace(",", ".")) * factor
+    if not 0 <= balance <= 1_000_000_000 or balance != balance.to_integral_value():
+        return None
+    return months, int(balance)
+
+
+def _tuition_followup_anchor(question, history, items, *, selected_year, savings=False):
+    previous = ""
+    saved = None
+    for role, text in reversed(validate_history(history)):
+        if role != "user":
+            continue
+        if not (_requested_years(text) or _extract_programmes(text, items=items)):
+            if _TUITION_UNIT_FOLLOWUP.search(_fold_policy_text(text)) and _detected_topics(text) <= {"tuition"}:
+                continue
+            plan = _monthly_budget_inputs(text) if savings else None
+            if plan is not None:
+                if saved is None:
+                    saved = plan[1]
+                continue
+        previous = text
+        break
+    if not previous:
+        return None
     if _detected_topics(previous) != {"tuition"}:
         return None
     programmes = _extract_programmes(previous, items=items)
@@ -2086,8 +2191,25 @@ def _tuition_budget_followup(question, history, items, *, selected_year, english
     if (_requested_years(question) - {year}
             or {code for code, _ in _extract_programmes(question, items=items)} - {programmes[0][0]}):
         return None
-    budget = annual_tuition_budget(items, code=programmes[0][0], year=year,
-                                  months=months, english=english)
+    return programmes[0][0], programmes[0][1], year, saved
+
+
+def _tuition_budget_followup(question, history, items, *, selected_year, english):
+    plan = _monthly_budget_inputs(question)
+    if plan is None:
+        return None
+    anchor = _tuition_followup_anchor(question, history, items, selected_year=selected_year, savings=True)
+    if anchor is None:
+        return None
+    code, _, year, earlier_saved = anchor
+    months, saved = plan
+    folded = _fold_policy_text(question)
+    if saved is None and _SAVINGS_REMAINDER.search(folded) and earlier_saved is None:
+        return None
+    if saved is None and _SAVINGS_FULL_TOTAL.search(folded):
+        saved = 0
+    budget = annual_tuition_budget(items, code=code, year=year, months=months, english=english,
+                                  already_saved=saved if saved is not None else (earlier_saved or 0))
     if budget is None:
         return None
     answer, row = budget
@@ -2096,13 +2218,37 @@ def _tuition_budget_followup(question, history, items, *, selected_year, english
             "citations": citations, "direct_lookup": True, "policy_reason": "budget_estimate"}
 
 
+def _tuition_unit_followup(question, history, items, *, selected_year, english):
+    if not _TUITION_UNIT_FOLLOWUP.search(_fold_policy_text(question)) or _detected_topics(question) - {"tuition"}:
+        return None
+    anchor = _tuition_followup_anchor(question, history, items, selected_year=selected_year)
+    if anchor is None:
+        return None
+    code, programme, year, _ = anchor
+    verified = verified_annual_tuition(items, code=code, year=year)
+    if verified is None:
+        return None
+    amount, row = verified
+    citations, _ = _merge_citations([1], {1: row})
+    if english:
+        answer = f"UET lists **{amount:,} VND** for the full {year}–{year + 1} academic year for {programme} ({code}) [1]. See UET's payment notice for semester due dates."
+    else:
+        fee = f"{amount:,}".replace(",", ".")
+        answer = f"UET công bố **{fee} đồng cho cả năm học {year}–{year + 1}** của ngành {programme} ({code}) [1]. Xem thông báo thu của trường để biết lịch đóng từng kỳ."
+    return {"status": "answered", "year": year, "topic": "tuition", "answer": answer,
+            "citations": citations, "direct_lookup": True}
+
+
 def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                generation_mode="legacy_claims", allow_provider_fallback=False,
-               _skip_decompose=False, _skip_nlu=False, last_turn_meta=None):
+               _skip_decompose=False, _skip_nlu=False, last_turn_meta=None, _provider_exception=None):
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
         raise ValueError("Invalid UET generation mode")
     english = _is_english_query(question)
-    nlu_error_code = None
+    provider_exception = _provider_exception
+    if provider_exception is not None:
+        llm = None
+    nlu_error_code = public_provider_failure(provider_exception)["error_code"] if provider_exception else None
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
     if items and not english and _detected_topics(question) <= {"programmes", "applications"}:
         membership = catalogue_membership(question, items, default_year=selected_year or latest_official_year(items))
@@ -2115,6 +2261,9 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         budget = _tuition_budget_followup(question, history, items, selected_year=selected_year, english=english)
         if budget is not None:
             return budget
+        fee_units = _tuition_unit_followup(question, history, items, selected_year=selected_year, english=english)
+        if fee_units is not None:
+            return fee_units
     campus_parts = _split_campus_requests(question) if not _skip_decompose else None
     if campus_parts and not _policy_response(question, year=selected_year, english=english,
                                              latest_official=latest_official_year(items)):
@@ -2230,7 +2379,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                             _fast_packed.append(_row)
                             _fast_sz += len(_row["content"])
                     _fast_eff_q = _fast_res[0]
-                    _fast_codes = programme_codes(_fast_eff_q, _fast_scope["topic"]) | {
+                    _fast_codes = programme_codes(_strip_negated_entity_spans(_fast_eff_q), _fast_scope["topic"]) | {
                         c for c, _ in _fast_scope.get("programmes", []) if c
                     }
                     _fast_direct = try_direct_verified_answer(
@@ -2259,7 +2408,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         )
         if isinstance(plan, dict) and plan.get("_provider_failed"):
             # Provider is already rate-limited/unavailable; avoid a second doomed LLM call in this request.
-            nlu_error_code = plan.get("_error_code")
+            provider_exception = plan["_provider_exception"]
+            nlu_error_code = public_provider_failure(provider_exception)["error_code"]
             plan = None
             llm = None
         if plan is not None:
@@ -2626,7 +2776,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 sub_res = answer_uet(
                     sub_q, bm25, dense, llm, selected_year=selected_year, history=history,
                     generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
-                    _skip_decompose=True, _skip_nlu=mixed_math,
+                    _skip_decompose=True, _skip_nlu=mixed_math, _provider_exception=provider_exception,
                 )
                 extra_blocks = list(meta_prefixes)
                 if outside_clauses:
@@ -2716,11 +2866,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                                      history=history, resolved=resolved)
     evidence = scope.pop("evidence")
     topic = scope["topic"]
-    negated_codes = {
-        m.group(1).upper()
-        for m in re.finditer(r"\b(?:khong|ko)\s+phai\s+(cn\d+)\b", _fold_policy_text(question))
-    }
-    codes = programme_codes(effective_question, topic) - negated_codes
+    negated_codes = programme_codes(question, topic) - programme_codes(_strip_negated_entity_spans(question), topic)
+    codes = programme_codes(_strip_negated_entity_spans(effective_question), topic) - negated_codes
     direct_codes = (codes | {code for code, _ in scope.get("programmes", []) if code}) - negated_codes
     if not evidence or not codes.issubset(set().union(
         *(programme_codes(row["content"], topic) for row in evidence)
@@ -2951,14 +3098,16 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             }, ensure_ascii=False)
         )
         try:
+            if provider_exception is not None:
+                raise provider_exception
             if llm is None:
                 raise LLMProviderError("LLM client is not configured")
             draft = _generate_grounded(llm, prompt, by_id, codes, topic, question=effective_question)
-        except (LLMRateLimitError, LLMProviderError) as prov_err:
+        except (LLMRateLimitError, LLMProviderError, LLMAuthenticationError) as prov_err:
             if allow_provider_fallback:
-                from campusai.llm.failures import public_provider_failure
                 from campusai.rag.uet_intent import fold_text as _fold_q
-                deg_code = nlu_error_code or public_provider_failure(prov_err)["error_code"]
+                delivery = _degraded_delivery_for_error(prov_err)
+                deg_code = delivery["degraded_reason"]
                 folded_eff = _fold_q(effective_question)
                 sch_asked = bool(re.search(r"\b(?:hoc\s+bong|scholarships?|179|kkht)\b", folded_eff))
                 if is_qualitative_detail_query(effective_question):
@@ -2989,7 +3138,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     return _with_temporal_meta(
                         _attach_verified_media(
                             {**scope, "status": "answered", "answer": fb_text,
-                             "citations": citations, "degraded_fallback": True, "degraded_reason": deg_code},
+                             "citations": citations, **delivery},
                             question,
                             history,
                         ),
@@ -3057,6 +3206,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             scope,
         )
 
+    if provider_exception is not None:
+        raise provider_exception
     if llm is None:
         raise LLMRateLimitError("provider_rate_limited")
     draft = llm.generate_json(prompt, schema=_ANSWER_SCHEMA)

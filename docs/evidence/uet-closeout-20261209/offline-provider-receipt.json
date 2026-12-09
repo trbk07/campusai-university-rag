@@ -1,0 +1,80 @@
+{
+  "date_asia_bangkok": "2026-12-09",
+  "status": "local fixture verified / final acceptance NOT_MET",
+  "baseline_commit": "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2",
+  "affected_files_sha256": {
+    "src/campusai/rag/uet_answer.py": "75df73a31b6f8ba5a764620a9729ed903e26a6e7111a1af45702aba121a3b5b6",
+    "src/campusai/rag/uet_direct.py": "a48e4f85532893a6310214df16cbdfc7b2881af8833d2a81d02ffa74e41d4e90",
+    "src/campusai/rag/uet_evidence.py": "6cff3b743f02bfc73b3ba8fc282373d989c0be64723d6c93c609ae4ba1b728a2",
+    "src/campusai/rag/uet_nlu.py": "2531d20ccea20e9b477f6b6c0ef6e257dee64a7ea44031a7add7677ddafda28f",
+    "src/campusai/uet_web.py": "d75652db373f25ed870fec14cf508f3d3175e2bf4552bac9fc4d82a2fa6413dc",
+    "src/campusai/ui/scripts/admissions.js": "2a046e1dfbcbe8e5632e9cc100733cb870188f183a03b0b5a5320126790832e7",
+    "tests/test_uet_qa_report_regressions.py": "ffba464d5661bf8d45e4ba4925929ae8a1789c9f5fbb5b6ac6e2ca2f14af3200"
+  },
+  "archive_sha256": "91eabf87eaac77127811204380f5997588b1c170a6554e7be1c03227ed805ea1",
+  "targeted_controls": {
+    "baseline_fail": 3,
+    "candidate_pass": 3
+  },
+  "browser": {
+    "checks": [
+      {
+        "id": "verified fee and degraded label coexist",
+        "pass": true
+      },
+      {
+        "id": "button message and status share a countdown",
+        "pass": true
+      },
+      {
+        "id": "reload keeps the original deadline",
+        "pass": true
+      },
+      {
+        "id": "cooldown expiry updates the status",
+        "pass": true
+      },
+      {
+        "id": "retry recovers in the same turn",
+        "pass": true
+      }
+    ],
+    "fixture_requests": [
+      {
+        "status": "200 OK",
+        "retry_after": "12"
+      },
+      {
+        "status": "200 OK",
+        "retry_after": null
+      }
+    ],
+    "fixture_planner_and_generation_calls": [
+      "planner",
+      "generation",
+      "planner",
+      "generation"
+    ],
+    "native_provider_calls": 0,
+    "local_trace_sha256": "b01d7d84340a6a57c8a324f1d63bde7f017f888bbe88060de342e9599005d50c",
+    "local_video_sha256": "7f5a1841c6681725e98fb0982057c7c10c2bb88f3b53365befdbd4afeff8901b",
+    "video_frame_count": 26,
+    "local_screenshots_sha256": {
+      "provider-cooldown.png": "77b127c575c0539599c434ae6ae0f968e72aeb09968323a1c11b856d69310e40",
+      "provider-recovered.png": "1221ea5805b004414f495b0a7cd0901fd6bdf795be6ce63a2b09dc93b1d2144a"
+    }
+  },
+  "local_regression": {
+    "tests": 3913,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 18,
+    "passed": 3895,
+    "duration_seconds": 58.13,
+    "junit_sha256": "ae879e9de34274af6e29e20ad72da15c84aa3bcdc5d0b367e8357d9a812add17"
+  },
+  "static_frontend_fixture_build": "passed",
+  "repository_secret_scan": "passed",
+  "docker_engine": "unavailable during local inspection",
+  "production_effect": "none"
+}
