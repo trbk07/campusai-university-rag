@@ -179,7 +179,7 @@ def _is_academic_period(question, match):
     if int(match[2]) != int(match[1]) + 1:
         return False
     prefix = _fold(question[:match.start()])
-    labelled = bool(re.search(r"\b(?:nam hoc|nien khoa|khoa|academic year)\s*$", prefix))
+    labelled = bool(re.search(r"\b(?:nam(?: hoc)?|nien khoa|khoa|academic year)\s*$", prefix))
     # A slash is the conventional compact academic-year label. A comparison
     # cue without a label instead denotes two years and must stay ambiguous.
     slash = "/" in match[0] and not re.search(r"\b(?:so sanh|doi chieu|compare)\b", prefix)
