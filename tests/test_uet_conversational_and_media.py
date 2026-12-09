@@ -265,21 +265,44 @@ def test_memory_survives_intervening_jokes_and_topic_switches(active_bm25):
     assert stub.json_calls == 0
 
 
+def test_uncertain_scope_during_provider_outage_keeps_honest_availability(active_bm25, monkeypatch):
+    from campusai.llm.client import LLMProviderError
+    from campusai.rag import uet_answer
+
+    class OfflineProvider:
+        def generate_json(self, prompt, *, schema, **options):
+            raise LLMProviderError("controlled outage")
+
+        def complete(self, prompt, **options):
+            raise AssertionError("Do not attempt a second model call during the same outage")
+
+    bm25, _ = active_bm25
+    monkeypatch.setattr(uet_answer, "classify_semantic_intent",
+                        lambda *a, **kw: {"kind": "meta", "intent": "outside_scope"})
+    result = uet_answer.answer_uet("Hôm nay mình muốn tìm một việc nhỏ nên làm trước.",
+                                   bm25, None, OfflineProvider())
+    assert result["degraded_reason"] == "provider_unavailable"
+    assert result["degraded_fallback"] and not result["citations"]
+    explicit = uet_answer.answer_uet("Dự báo thời tiết Hà Nội ngày mai giúp mình.",
+                                     bm25, None, OfflineProvider())
+    assert explicit["policy_reason"] == "outside_scope"
+
+
 def test_conversational_and_campus_explore_end_to_end(active_bm25):
     bm25, manifest = active_bm25
     stub = _StubConversationLLM()
     app = make_uet_wsgi_app(bm25, None, stub, manifest=manifest)
 
-    # Banter uses single semantic NLU call + returns rich natural reply + caches hits
+    # Banter returns a natural reply with one semantic call per request.
     r_joke = _post_query(app, "haha bot thông minh ghê, đùa tí thôi", year=2026)
     assert r_joke["status"] == "answered"
     assert r_joke["policy_reason"] == "banter"
     assert stub.json_calls == 1
     assert stub.complete_calls == 0
-    # Cached hit skips redundant LLM call
+    # Open-ended conversation should be handled as a new turn.
     r_joke2 = _post_query(app, "haha bot thông minh ghê, đùa tí thôi", year=2026)
-    assert r_joke2.get("cache_hit") is True
-    assert stub.json_calls == 1
+    assert r_joke2.get("cache_hit") is not True
+    assert stub.json_calls == 2
 
     # Campus exploration synthesizes official overview + cites official URL + attaches verified media
     r_campus = _post_query(app, "Khuôn viên UET Hòa Lạc và các CLB sinh viên có gì vui? Cho xem ảnh nhé", year=2026)

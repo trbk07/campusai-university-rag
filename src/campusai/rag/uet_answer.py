@@ -1986,6 +1986,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     if generation_mode not in {"legacy_claims", "natural_grounded"}:
         raise ValueError("Invalid UET generation mode")
     english = _is_english_query(question)
+    nlu_error_code = None
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
     campus_parts = _split_campus_requests(question) if not _skip_decompose else None
     if campus_parts and not _policy_response(question, year=selected_year, english=english,
@@ -2055,7 +2056,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             return answer_uet(
                 question, bm25, dense, llm, selected_year=selected_year, history=history,
                 generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
-                _skip_decompose=True, _skip_nlu=True,
+                _skip_decompose=True, _skip_nlu=True, last_turn_meta=last_turn_meta,
             )
 
         # Zero-LLM fast path for clean multi-turn admissions follow-ups (e.g., "Còn ngành Trí tuệ nhân tạo thì sao? So sánh đúng hai năm vừa nói nhé.")
@@ -2109,13 +2110,12 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                         return answer_uet(
                             question, bm25, dense, llm, selected_year=selected_year, history=history,
                             generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
-                            _skip_decompose=True, _skip_nlu=True,
+                            _skip_decompose=True, _skip_nlu=True, last_turn_meta=last_turn_meta,
                         )
 
         plan = understand_turn_with_llm(
             question, history=history, selected_year=selected_year, items=items, llm=llm
         )
-        nlu_error_code = None
         if isinstance(plan, dict) and plan.get("_provider_failed"):
             # Provider is already rate-limited/unavailable; avoid a second doomed LLM call in this request.
             nlu_error_code = plan.get("_error_code")
@@ -2539,7 +2539,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         )
     if semantic_meta == "banter":
         return _conversational_reply(
-            question, history=history, llm=llm, english=english, degraded_reason=locals().get("nlu_error_code")
+            question, history=history, llm=llm, english=english, degraded_reason=nlu_error_code
         )
     social = _social_response(question, english=english, semantic_meta=semantic_meta)
     if social:
@@ -2552,6 +2552,13 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     latest_off = latest_official_year(items)
     policy = _policy_response(effective_question, year=resolved_year,
                               allow_scored_prediction=True, english=effective_english, latest_official=latest_off)
+    if (not policy and nlu_error_code and semantic_meta == "outside_scope"
+            and not sem.get("scope_explicit")
+            and not (_requested_years(question) or _detected_topics(question)
+                     or _programme_subject(question, items=items))):
+        return _conversational_reply(
+            question, history=history, english=effective_english, degraded_reason=nlu_error_code,
+        )
     if not policy and semantic_meta in {"outside_scope", "private_submission"}:
         policy = _policy_response(
             "ngoai uet" if semantic_meta == "outside_scope" else "gui cccd luu ho",
@@ -2810,7 +2817,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             if allow_provider_fallback:
                 from campusai.llm.failures import public_provider_failure
                 from campusai.rag.uet_intent import fold_text as _fold_q
-                deg_code = locals().get("nlu_error_code") or public_provider_failure(prov_err)["error_code"]
+                deg_code = nlu_error_code or public_provider_failure(prov_err)["error_code"]
                 folded_eff = _fold_q(effective_question)
                 sch_asked = bool(re.search(r"\b(?:hoc\s+bong|scholarships?|179|kkht)\b", folded_eff))
                 if is_qualitative_detail_query(effective_question):

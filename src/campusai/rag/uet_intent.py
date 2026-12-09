@@ -566,14 +566,14 @@ def classify_semantic_intent(
         return {"kind": "meta", "intent": "private_submission", "scores": scores}
     # Prefer factual external/non-undergraduate scope checks before casual banter
     if _NON_UNDERGRAD_UET_RE.search(folded) and not re.search(r"\b(?:diem\s+chuan|chi\s+tieu|cn\d+|hoc\s+phi\s+nganh)\b", folded):
-        return {"kind": "meta", "intent": "outside_scope", "scores": scores}
+        return {"kind": "meta", "intent": "outside_scope", "scores": scores, "scope_explicit": True}
     if not has_programme and _OOS_TOPIC_CUES_RE.search(folded) and not _UET_ADMISSIONS_CUE_RE.search(folded):
-        return {"kind": "meta", "intent": "outside_scope", "scores": scores}
+        return {"kind": "meta", "intent": "outside_scope", "scores": scores, "scope_explicit": True}
     # Out-of-scope action execution tasks in non-LLM heuristic fallback keep outside_scope boundary contract
     # Respect explicit negation ("không viết code", "đừng viết code") so conceptual explanations stay general_knowledge.
     negated_code_ask = bool(re.search(r"\b(?:khong|ko|dung)\s+(?:viet\s+)?code\b", folded))
     if _TASK_REFUSAL_CUE_RE.search(folded) and not negated_code_ask and not re.search(r"\b(?:ai|nguoi\s+nao|sinh\s+vien\s+nao|tac\s+gia|author|who)\b", folded):
-        return {"kind": "meta", "intent": "outside_scope", "scores": scores}
+        return {"kind": "meta", "intent": "outside_scope", "scores": scores, "scope_explicit": True}
 
     has_admissions_lookup = has_admissions_metric or bool(_ADMISSIONS_PROCESS_CUE_RE.search(folded))
     # A year or inferred programme can be context for a study-tool question.

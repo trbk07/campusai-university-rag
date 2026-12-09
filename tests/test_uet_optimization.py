@@ -296,6 +296,20 @@ def test_versioned_answer_cache_reuses_hits_and_invalidates_on_corpus_change(mon
     assert llm.calls == 2
 
 
+def test_answer_cache_excludes_personal_conversation_and_keeps_grounded_lookup():
+    from campusai.uet_web import _VersionedAnswerCache
+
+    cache = _VersionedAnswerCache("verified-corpus")
+    for policy in ("banter", "general_knowledge", "task_refusal", "career_advisory"):
+        cache.put(policy, {"status": "answered", "policy_reason": policy, "answer": "Reply"})
+        assert cache.get(policy) is None
+    cache.put("generated", {"status": "answered", "conversational_llm": True})
+    assert cache.get("generated") is None
+    cached = {"status": "answered", "answer": "Programme facts", "citations": [{"id": 1}]}
+    cache.put("grounded", cached)
+    assert cache.get("grounded") == cached
+
+
 def test_provider_rate_or_overload_degrades_gracefully_with_verified_evidence(monkeypatch):
     monkeypatch.setenv("CAMPUSAI_UET_GENERATION_MODE", "natural_grounded")
     bm25 = BM25Index(_reviewed_style_items(), "vi")

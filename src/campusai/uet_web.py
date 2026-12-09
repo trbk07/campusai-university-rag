@@ -410,12 +410,6 @@ def _meta_cache_scope(last_turn_meta: dict | None) -> tuple | None:
     )
 
 
-_CONTEXT_ANAPHORA_RE = re.compile(
-    r"\b(?:con|the\s+con|thi\s+sao|do|nay|ay|vua|tren|ngoai|truoc|tom\s+tat|rut\s+gon|ngan|"
-    r"ban\s+day|anh\s+ay|chi\s+ay|ong\s+ay|co\s+ay|that|those|previous|above|shorter|summarize)\b"
-)
-
-
 class _VersionedAnswerCache:
     """In-memory bounded SHA-256 cache bound to corpus version; stores no questions on disk."""
 
@@ -451,6 +445,10 @@ class _VersionedAnswerCache:
 
     def put(self, key: str, value: dict) -> None:
         if value.get("status") != "answered" or value.get("degraded_fallback"):
+            return
+        if value.get("conversational_llm") or value.get("policy_reason") in {
+            "banter", "general_knowledge", "task_refusal", "career_advisory",
+        }:
             return
         with self._lock:
             self._entries[key] = dict(value)
@@ -556,19 +554,12 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
         try:
             unpatched = answer_uet is _DEFAULT_ANSWER_UET
             cache_key = None
-            standalone_key = None
             raw_q = question.strip()
             if unpatched:
                 cache_key = answer_cache.make_key(
                     raw_q, year, history, generation_mode, resolved_scope=_meta_cache_scope(last_turn_meta)
                 )
                 cached = answer_cache.get(cache_key)
-                if history and not _CONTEXT_ANAPHORA_RE.search(fold_text(raw_q)):
-                    standalone_key = answer_cache.make_key(raw_q, year, None, generation_mode)
-                    if cached is None and standalone_key != cache_key:
-                        st_hit = answer_cache.get(standalone_key)
-                        if st_hit is not None and st_hit.get("policy_reason") in {"banter", "general_knowledge", "task_refusal"}:
-                            cached = st_hit
                 if cached is not None:
                     return respond({**cached, "snapshot": snapshot, "cache_hit": True})
                 unsupported = _unsupported_exam_response(raw_q, items, year)
@@ -590,13 +581,6 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
             answer = _reconcile_citation_year(_dedup_citation_titles(answer))
             if unpatched and cache_key is not None:
                 answer_cache.put(cache_key, answer)
-                if (
-                    answer.get("policy_reason") in {"banter", "general_knowledge", "task_refusal"}
-                    and not _CONTEXT_ANAPHORA_RE.search(fold_text(raw_q))
-                ):
-                    st_k = standalone_key or answer_cache.make_key(raw_q, year, None, generation_mode)
-                    if st_k != cache_key:
-                        answer_cache.put(st_k, answer)
             return respond({**answer, "snapshot": snapshot})
         except LLMRateLimitError as error:
             failure = public_provider_failure(error)
@@ -651,11 +635,6 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
                 raw_q, year, history, generation_mode, resolved_scope=_meta_cache_scope(last_turn_meta)
             )
             cached = answer_cache.get(cache_key)
-            if cached is None and history and not _CONTEXT_ANAPHORA_RE.search(fold_text(raw_q)):
-                st_key = answer_cache.make_key(raw_q, year, None, generation_mode)
-                st_hit = answer_cache.get(st_key)
-                if st_hit is not None and st_hit.get("policy_reason") in {"banter", "general_knowledge", "task_refusal"}:
-                    cached = st_hit
             if cached is not None:
                 return _json_response({**cached, "snapshot": snapshot, "cache_hit": True, "request_id": request_id}, start_response, 200)
             unsupported = _unsupported_exam_response(raw_q, items, year)
@@ -671,6 +650,7 @@ def make_uet_wsgi_app(bm25, dense, llm, *, max_concurrent_queries=2, manifest=No
                     selected_year=year,
                     history=history,
                     generation_mode=generation_mode,
+                    last_turn_meta=last_turn_meta,
                     allow_provider_fallback=False,
                 )
             answer = _reconcile_citation_year(_dedup_citation_titles(answer))

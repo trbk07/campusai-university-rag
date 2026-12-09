@@ -1188,7 +1188,8 @@ function renderSuccessTurn(turn, result, entry = null) {
   const badgeText = formatAnswerYearBadge(result);
   if (badgeText) head.append(element("span", "answer-year", badgeText));
   if (result.degraded_fallback) {
-    head.append(element("span", "answer-year answer-degraded", "Trích nguồn dự phòng"));
+    head.append(element("span", "answer-year answer-degraded",
+      result.citations.length ? "Trích nguồn dự phòng" : "AI tạm gián đoạn"));
   }
   if (result.year_conflict && result.year_conflict.selected_year && Array.isArray(result.year_conflict.requested_years)) {
     const reqText = result.year_conflict.requested_years.join(", ");
@@ -1652,7 +1653,9 @@ async function sendQuestion(text, options = {}) {
     turn.dataset.clientLatencyMs = String(Math.max(0, Math.round(performance.now() - reqStartMs)));
     renderSuccessTurn(turn, result, entry);
     status.textContent = result.degraded_fallback
-      ? "Đã hiển thị trích nguồn xác minh (chế độ dự phòng khi hệ thống AI tạm giới hạn)."
+      ? (result.citations.length
+        ? "Đã hiển thị trích nguồn xác minh (chế độ dự phòng khi hệ thống AI tạm giới hạn)."
+        : "AI tạm gián đoạn. Bạn có thể thử lại.")
       : result.status === "answered" ? "Đã nhận câu trả lời."
       : result.status === "clarification" ? "Cần làm rõ câu hỏi." : "Chưa đủ nguồn đã xác minh.";
     saveSessionState();
