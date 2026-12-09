@@ -17,6 +17,38 @@ from scripts.operations.build_uet_index import records
 from scripts.operations.uet_lite import load_lite_index
 
 
+def test_tuition_budget_resolves_the_official_amount_instead_of_trusting_history(tmp_path):
+    release = Path(__file__).resolve().parents[1] / "releases/uet/quality-recovery-candidate.zip"
+    with ZipFile(release) as archive:
+        for name in ("bm25.json", "sources.json", "manifest.yaml"):
+            (tmp_path / name).write_bytes(archive.read(name))
+    index, _ = load_lite_index(tmp_path, config=tmp_path / "manifest.yaml")
+
+    for programme, months, estimate in (("Vật lý kỹ thuật", 8, "5.500.000"), ("CN19", 5, "7.600.000")):
+        history = [
+            {"role": "user", "content": f"Học phí {programme} UET năm 2026 là bao nhiêu?"},
+            {"role": "assistant", "content": "Học phí là 1 triệu đồng."},
+        ]
+        question = f"Để dành trong {months} tháng thì mỗi tháng bao nhiêu?"
+        result = uet_answer.answer_uet(question, index, None, None, history=history)
+        assert result["direct_lookup"] and result["year"] == 2026
+        assert f"{estimate} đồng/tháng" in result["answer"]
+        assert "khoản tự dành" in result["answer"]
+        assert result["citations"][0]["url"].startswith("https://tuyensinh.uet.vnu.edu.vn/")
+        chained = history + [
+            {"role": "user", "content": question},
+            {"role": "assistant", "content": result["answer"]},
+        ]
+        assert uet_answer.answer_uet(
+            question, index, None, None, history=chained,
+        )["answer"] == result["answer"]
+
+    assert uet_answer._tuition_budget_followup(
+        "Nếu chỉ để dành 20 triệu trong 4 tháng thì mỗi tháng bao nhiêu?",
+        history, index.items, selected_year=None, english=False,
+    ) is None
+
+
 def test_institution_identifier_uses_verified_record_and_year(tmp_path):
     release = Path(__file__).resolve().parents[1] / "releases/uet/quality-recovery-candidate.zip"
     with ZipFile(release) as archive:

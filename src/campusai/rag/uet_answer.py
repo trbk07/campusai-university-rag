@@ -14,6 +14,7 @@ from campusai.llm.client import LLMError, LLMRateLimitError, LLMProviderError, L
 from campusai.rag.context import meaningless_fragment, validate_history
 from campusai.rag.grounding import validate_quote
 from campusai.rag.uet_direct import (
+    annual_tuition_budget,
     build_provider_fallback,
     explicit_hsa_score,
     try_direct_verified_answer,
@@ -21,6 +22,7 @@ from campusai.rag.uet_direct import (
 )
 from campusai.rag.uet_evidence import (
     _detected_topics,
+    _extract_programmes,
     _programme_subject,
     _requested_years,
     collect_uet_evidence,
@@ -2043,6 +2045,47 @@ def _inherit_style_adjust_grounding(
     }
 
 
+def _monthly_budget_period(question):
+    folded = _fold_policy_text(question)
+    month_counts = re.findall(r"\b(\d{1,3})\s+(?:thang|months?)\b", folded)
+    if (len(month_counts) != 1 or not 1 <= int(month_counts[0]) <= 120
+            or not re.search(r"\b(?:de danh|danh dum|tiet kiem|tich luy|tu danh|ngan sach|save|saving|budget)\b", folded)
+            or not re.search(r"\b(?:moi thang|hang thang|thang bao nhieu|bao nhieu tien|per month|each month|monthly)\b", folded)
+            or re.search(r"\b\d+\s*(?:trieu|nghin|ngan|dong|vnd|million)\b", folded)
+            or _detected_topics(question) - {"tuition"}):
+        return None
+    return int(month_counts[0])
+
+
+def _tuition_budget_followup(question, history, items, *, selected_year, english):
+    months = _monthly_budget_period(question)
+    if months is None:
+        return None
+    previous = next((text for turn in reversed(history)
+                     if isinstance(turn, dict) and turn.get("role") == "user"
+                     and (text := str(turn.get("content") or "").strip())
+                     and (_monthly_budget_period(text) is None or _requested_years(text)
+                          or _extract_programmes(text, items=items))), "")
+    if _detected_topics(previous) != {"tuition"}:
+        return None
+    programmes = _extract_programmes(previous, items=items)
+    previous_years = _requested_years(previous)
+    if len(programmes) != 1 or not programmes[0][0] or len(previous_years) > 1:
+        return None
+    year = next(iter(previous_years), selected_year or latest_official_year(items))
+    if (_requested_years(question) - {year}
+            or {code for code, _ in _extract_programmes(question, items=items)} - {programmes[0][0]}):
+        return None
+    budget = annual_tuition_budget(items, code=programmes[0][0], year=year,
+                                  months=months, english=english)
+    if budget is None:
+        return None
+    answer, row = budget
+    citations, _ = _merge_citations([1], {1: row})
+    return {"status": "answered", "year": year, "topic": "tuition", "answer": answer,
+            "citations": citations, "direct_lookup": True, "policy_reason": "budget_estimate"}
+
+
 def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                generation_mode="legacy_claims", allow_provider_fallback=False,
                _skip_decompose=False, _skip_nlu=False, last_turn_meta=None):
@@ -2051,6 +2094,10 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
     english = _is_english_query(question)
     nlu_error_code = None
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
+    if history and items:
+        budget = _tuition_budget_followup(question, history, items, selected_year=selected_year, english=english)
+        if budget is not None:
+            return budget
     campus_parts = _split_campus_requests(question) if not _skip_decompose else None
     if campus_parts and not _policy_response(question, year=selected_year, english=english,
                                              latest_official=latest_official_year(items)):
