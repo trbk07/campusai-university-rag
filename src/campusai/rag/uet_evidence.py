@@ -491,6 +491,15 @@ def _requested_years(question):
 
 
 def requested_academic_period(question):
+    periods = [
+        (int(match[1]), int(match[2]))
+        for match in _ACADEMIC_YEAR.finditer(question)
+        if _is_academic_period(question, match)
+    ]
+    if len(periods) == 1:
+        return periods[0]
+    if periods:
+        return None
     years = _requested_years(question)
     if len(years) != 1:
         return None

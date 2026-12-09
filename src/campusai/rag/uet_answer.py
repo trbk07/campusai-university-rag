@@ -2076,10 +2076,13 @@ def _tuition_budget_followup(question, history, items, *, selected_year, english
     if _detected_topics(previous) != {"tuition"}:
         return None
     programmes = _extract_programmes(previous, items=items)
+    previous_period = requested_academic_period(previous)
     previous_years = _requested_years(previous)
-    if len(programmes) != 1 or not programmes[0][0] or len(previous_years) > 1:
+    if (len(programmes) != 1 or not programmes[0][0]
+            or (len(previous_years) > 1 and previous_period is None)):
         return None
-    year = next(iter(previous_years), selected_year or latest_official_year(items))
+    year = (previous_period[0] if previous_period else
+            next(iter(previous_years), selected_year or latest_official_year(items)))
     if (_requested_years(question) - {year}
             or {code for code, _ in _extract_programmes(question, items=items)} - {programmes[0][0]}):
         return None
