@@ -27,13 +27,12 @@ def get_bot_author_statement(*, english: bool = False) -> str:
 
 
 def get_bot_affiliation_statement(*, english: bool = False) -> str:
-    """Return the independent student project disclaimer backed by single identity config."""
+    """Return the project-status disclaimer without exposing personal author details."""
     identity = load_bot_identity()
-    author = get_bot_author_statement(english=english)
     if english:
         prefix = identity.get("affiliation_prefix_en", "")
         suffix = identity.get("affiliation_suffix_en", "")
-        return f"{prefix}{author}{suffix}".strip()
+        return f"{prefix}{suffix}".strip()
     prefix = identity.get("affiliation_prefix_vi", "")
     suffix = identity.get("affiliation_suffix_vi", "")
-    return f"{prefix}{author}{suffix}".strip()
+    return f"{prefix}{suffix}".strip()

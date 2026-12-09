@@ -87,6 +87,12 @@ def test_tuition_budget_resolves_the_official_amount_instead_of_trusting_history
         "Nếu chỉ để dành 20 triệu trong 4 tháng thì mỗi tháng bao nhiêu?",
         history, index.items, selected_year=None, english=False,
     ) is None
+    implicit_monthly = uet_answer.answer_uet(
+        "Vậy chia khoản tự tiết kiệm trong 10 tháng, đừng dự đoán trường thu lúc nào.",
+        index, None, None,
+        history=[{"role": "user", "content": "Học phí CN19 UET năm 2026-2027 là bao nhiêu?"}],
+    )
+    assert implicit_monthly["direct_lookup"] and "3.800.000 đồng/tháng" in implicit_monthly["answer"]
 
 
 def test_institution_identifier_uses_verified_record_and_year(tmp_path):

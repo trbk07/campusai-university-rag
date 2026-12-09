@@ -2058,7 +2058,6 @@ def _monthly_budget_period(question):
     month_counts = re.findall(r"\b(\d{1,3})\s+(?:thang|months?)\b", folded)
     if (len(month_counts) != 1 or not 1 <= int(month_counts[0]) <= 120
             or not re.search(r"\b(?:de danh|danh dum|tiet kiem|tich luy|tu danh|ngan sach|save|saving|budget)\b", folded)
-            or not re.search(r"\b(?:moi thang|hang thang|thang bao nhieu|bao nhieu tien|per month|each month|monthly)\b", folded)
             or re.search(r"\b\d+\s*(?:trieu|nghin|ngan|dong|vnd|million)\b", folded)
             or _detected_topics(question) - {"tuition"}):
         return None
@@ -2171,7 +2170,21 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 return {"status": "answered", "year": None, "topic": None, "answer": answer,
                         "citations": [], "policy_reason": code, "direct_response": True}
             pol = _policy_response(question, year=selected_year, english=english, latest_official=latest_official_year(items))
-            if pol:
+            # A refusal about doing a task must not swallow a separate factual
+            # question in the same message (for example, refusing to register
+            # an application while still explaining where official registration
+            # information can be found). Let the mixed-intent planner split it.
+            has_independent_request = any(
+                _detected_topics(clause)
+                or _programme_subject(clause, items=items)
+                or _requested_years(clause)
+                for clause in _split_mixed_clauses(question)
+                if not _policy_response(
+                    clause, year=selected_year, english=english,
+                    latest_official=latest_official_year(items),
+                )
+            )
+            if pol and not (pol[0] == "private_submission" and has_independent_request):
                 code, answer = pol
                 return {"status": "insufficient_evidence", "year": selected_year, "topic": None,
                         "answer": answer, "citations": [], "policy_reason": code}
@@ -2194,7 +2207,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             and "," not in question
             and not is_qualitative_detail_query(question)
             and not re.search(
-                r"\b(?:tom\s+tat|rut\s+gon|ngan\s+(?:gon|lai|thoi)|noi\s+ngan|dai\s+qua|co\s+cua|cua\s+vao|khong\s+co\s+tien|it\s+tien|code\s+cho|tao\s+anh|hieu\s+truong|haha|hehe|troll|stress|ap\s+luc|ngao)\b",
+                r"\b(?:tom\s+tat|rut\s+gon|noi\s+lai|dinh\s+dang|format|ngan\s+(?:gon|lai|thoi)|noi\s+ngan|dai\s+qua|co\s+cua|cua\s+vao|khong\s+co\s+tien|it\s+tien|code\s+cho|tao\s+anh|hieu\s+truong|haha|hehe|troll|stress|ap\s+luc|ngao)\b",
                 q_fold_fast,
             )
             and re.search(

@@ -659,9 +659,11 @@ def classify_semantic_intent(
         and not has_programme
         and not has_year
         and re.search(
-            r"\b(?:tom\s+tat|rut\s+gon|ngan\s+(?:gon|lai|thoi)|noi\s+ngan|gach\s+dau\s+dong|"
+            r"\b(?:tom\s+tat|rut\s+gon|noi\s+lai|ngan\s+(?:gon|lai|thoi)|noi\s+ngan|gach\s+dau\s+dong|"
             r"viet\s+(?:ngan|gon)|summar(?:ize|ise)|condense|shorter|briefly|"
-            r"(?:chot|viet|chi|dung)\s+(?:[1-5]|mot|hai|ba|bon|nam)\s+dong)\b",
+            r"(?:chi\s+)?(?:giu|lay)\s+(?:(?:y|phan|muc|dong)\s+)?(?:thu\s+)?(?:[1-5]|mot|hai|ba|bon|nam)|"
+            r"(?:chot|viet|chi|dung)\s+(?:[1-5]|mot|hai|ba|bon|nam)\s+dong|"
+            r"(?:truong\s+hop|scenario).{0,30}\b(?:dong|line|bullet|y)\b)\b",
             folded,
         )
     ):

@@ -430,7 +430,8 @@ def test_affiliation_single_config_and_composite_author_contact():
     assert aff["status"] == "answered"
     assert aff["year"] is None and aff["policy_reason"] == "affiliation"
     assert get_bot_affiliation_statement(english=False) == aff["answer"]
-    assert "Trương Bảo Kiên" in aff["answer"]
+    assert "Trương Bảo Kiên" not in aff["answer"]
+    assert "25020207" not in aff["answer"]
 
     joint = answer_uet("ai làm ra chatbot này và cho xin hotline phòng tuyển sinh UET?", bm25, None, never, selected_year=2024, generation_mode="natural_grounded")
     assert joint["status"] == "answered"
