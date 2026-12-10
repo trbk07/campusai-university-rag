@@ -403,12 +403,22 @@ def _generate_grounded(llm, prompt, records, requested_codes, topic, *, question
             }, ensure_ascii=False) + separator + payload
 
 
+_RESPONSE_FORMAT_FRAGMENT = re.compile(
+    r"(?:trinh bay|tra loi|viet|answer|respond)\s+(?:(?:trong|in|dung|exactly)\s+)?"
+    r"(?:[1-5]|mot|hai|ba|bon|nam|one|two|three|four|five)\s+(?:dong|lines?|bullets?|gach dau dong)"
+    r"|(?:moi dong|moi y|each line|each bullet)\s+(?:kem nguon|co nguon|gan nguon|with (?:a )?source)"
+)
+
+
 def _split_mixed_clauses(question: str) -> list[str]:
     """Split a compound prompt into candidate clauses while preserving programme/year conjunctions."""
     # First split strong delimiters (? ; \n . followed by sentence start) and non-decimal commas, then cautious conjunction splits
     rough = [part.strip() for part in re.split(r"[?;\n]+|(?<!\d)\.\s+|,\s+|(?<!\d),(?!\d)", question) if part.strip()]
     clauses: list[str] = []
     for chunk in rough:
+        if clauses and _RESPONSE_FORMAT_FRAGMENT.fullmatch(_fold_policy_text(chunk)):
+            clauses[-1] += ". " + chunk
+            continue
         chunk = re.sub(r"^(?:và|va|and)\s+", "", chunk, flags=re.I)
         parts = re.split(
             r"\s+(?:với\s+lại|voi\s+lai|tiện\s+thể|tien\s+the|\b(?:và|va|với|voi|còn|con|đồng\s+thời|ngoài\s+ra|and)\b)\s+",

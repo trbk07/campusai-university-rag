@@ -238,6 +238,24 @@ omitted the cutoff. These are deterministic product findings; the result says
 nothing about how the model would respond. The open conversation was not sent.
 [Deterministic observations](evidence/uet-closeout-20261210/paired-dev-offline-admissions.json).
 
+### Repairs to the offline admissions paths
+
+The splitter now treats narrowly recognized formatting and citation fragments
+as presentation constraints. A paired cutoff and threshold lookup retains the
+explicit `respectively` order and each fact's source. The score revision path
+recognizes a labelled abbreviated preference rank and separates an explicit
+score scale from non-score units across sentence boundaries. The verified
+priority formatter includes the matching cutoff when both facts are requested.
+
+All four development turns satisfied their existing rubric through local WSGI
+with the provider disabled. Three generalization tests failed on `5e6c200` and
+passed on the repair. Dev80 retained 68/70 confirmed evidence recall at 5 and
+the G3 draft replay retained 32/32 valid drafts and blocked 6/6 negative
+controls. These results cover the local paths. The serving code has changed
+since the previous Lite build, so its OCI receipt remains bound to `5e6c200`.
+Fresh native acceptance and production parity remain open.
+[Repair regression receipt](evidence/uet-closeout-20261210/admission-paths-regression.json).
+
 ## Native and public acceptance proposal
 
 The following allocation requires separate owner approval and current free-tier

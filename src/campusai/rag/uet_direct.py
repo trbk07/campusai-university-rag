@@ -606,6 +606,13 @@ def verified_cutoff_priority(question, rows, *, year, subject_hint, english):
                and _match_row_to_programme(row, codes, subject_hint)]
     if len(matched) != 1 or not (entry := _parse_admission_score_entry(matched[0], score_type="cutoff")):
         return None
+    cutoff_label = r"(?:diem chuan|diem trung tuyen|(?:admission )?cutoff(?: score)?)"
+    tie_label = r"(?:tieu chi phu|tie break(?:er)?)"
+    if re.search(rf"\b(?:{cutoff_label}\s+(?:va|kem|cung|and|with)\s+{tie_label}|"
+                 rf"{tie_label}\s+(?:va|kem|cung|and|with)\s+{cutoff_label})\b", folded):
+        lead = _format_cutoff_row(matched[0], english=english)
+        if lead:
+            return f"{lead}\n\n{text} [1]", [matched[0], note]
     label = f"**{entry.name} ({entry.code})**"
     if entry.tie_breaker:
         lead = (f"{label} lists **{entry.tie_breaker}** in the {year} cutoff table." if english
@@ -3415,6 +3422,13 @@ def try_direct_verified_answer(
 
     # Verified multi-topic lookup for a single programme (e.g. cutoff + tuition after partial clarification)
     tabular_topics = [t for t in ("programmes", "cutoff", "tuition", "entry_threshold") if t in detected_topics]
+    folded_question = fold_text(question)
+    if re.search(r"\b(?:lan luot|respectively)\b", folded_question) and {"cutoff", "entry_threshold"} <= set(tabular_topics):
+        threshold_cue = re.search(r"\b(?:nguong|diem san|entry threshold)\b", folded_question)
+        cutoff_cue = re.search(r"\b(?:diem chuan|diem trung tuyen|admission cutoff|cutoff(?: score)?)\b", folded_question)
+        if threshold_cue and cutoff_cue and threshold_cue.start() < cutoff_cue.start():
+            tabular_topics.remove("entry_threshold")
+            tabular_topics.insert(tabular_topics.index("cutoff"), "entry_threshold")
     if len(tabular_topics) >= 2 and (len(requested_codes) == 1 or (subject_hint and len(requested_codes) <= 1)):
         fmt_map = {
             "programmes": _format_programme_row,

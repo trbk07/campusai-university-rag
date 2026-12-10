@@ -1,0 +1,39 @@
+{
+  "kind": "admission_routing_local_regression",
+  "previous_runtime": "5e6c200207148df92d13405b099554cae0c98ccd",
+  "provider_requests": 0,
+  "heldout_queries": 0,
+  "wsgi_development_rubric": {
+    "passed": 4,
+    "total": 4,
+    "corpus": "uet-expanded-official-20261205-html-a33de836b201"
+  },
+  "matched_generalization_tests": {
+    "old_failures": 3,
+    "repaired_passes": 3
+  },
+  "local_full_suite": {
+    "passed": 3966,
+    "skipped": 18
+  },
+  "dev80_confirmed_recall_at_5": [
+    68,
+    70
+  ],
+  "g3": {
+    "valid_drafts_preserved": 32,
+    "negative_controls_blocked": 6
+  },
+  "candidate_file_sha256": {
+    "src/campusai/rag/uet_answer.py": "8099443706b5d449759cace3cf1b1fe597ffcff13379b09fd4b0af93042154ea",
+    "src/campusai/rag/uet_direct.py": "8f41429f2d488b45584048f1d2128bdfc0e0ab718c3b514828c906184a72d175",
+    "src/campusai/rag/uet_evidence.py": "d7c91d45b228e3d3af535240973690e825a7f70d09dc08e7fdbf0909182c1e07"
+  },
+  "local_raw_artifacts_sha256": {
+    "CampusAI-closeout-admissions-WSGI-retained.json": "0854586301c6b3a92180829da47a9e0d5288a6cea08ed57cd383670f70041643",
+    "CampusAI-closeout-admission-paths.xml": "db05c27a9101bfad942e9aff8c7b9830d3d4a7620eb21595b278c2da0d5f4317",
+    "CampusAI-closeout-G3-admission-paths.json": "2cc6bfda8302d12c762cc27df8c4941cbc7e0fedf6e0c67c13fd9679e88fe381",
+    "CampusAI-closeout-dev80-admission-paths.json": "9ab2bbba5b50ebba0253fd107d23325d7d3e7ae72846474ff75216676286b75c"
+  },
+  "limitations": "Controlled local development only. A new image and independent native acceptance are required for this changed runtime."
+}

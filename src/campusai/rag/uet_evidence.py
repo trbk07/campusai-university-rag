@@ -582,7 +582,7 @@ def _infer_temporal_mode(question, multi_years, year, *, items=None) -> str:
 
 _SCORE_REVISION_START = re.compile(r"^(?:(?:a|em|minh|toi|t|the|vay)\s+)*(?:con|neu|sua|chinh|doi|tang|giam|cap nhat)\b")
 _SCORE_VALUE = re.compile(r"(?<!\w)(?<!\d[.,])\d{2,3}(?:[.,]\d{1,2})?(?!\w|[.,]\d)")
-_PREFERENCE_VALUE = re.compile(r"\b(?:nv|nguyện\s+vọng|nguyen\s+vong)\s*(?:(?:thứ|thu|số|so)\s+)?[:=]?\s*(\d{1,2})(?!\w|[.,]\d)", re.I)
+_PREFERENCE_VALUE = re.compile(r"\b(?:nv|nguyện\s+vọng|nguyen\s+vong|ng\s+v[oọ]ng)\s*(?:(?:thứ|thu|số|so)\s+)?[:=]?\s*(\d{1,2})(?!\w|[.,]\d)", re.I)
 _BONUS_VALUE = re.compile(r"\b(?:điểm\s+cộng|diem\s+cong|bonus\s+points?)\s*(?:(?:của|cua)\s+(?:em|mình|minh|tôi|toi)\s*)?(?:là\s+|la\s+|[:=]\s*)?(\d{1,2}(?:[.,]\d{1,2})?)(?!\d|[.,]\d)", re.I)
 _SCORE_SCALE = re.compile(
     r"/\s*(?:30|150)\b|\b(?:tr[eê]n\s+(?:thang\s+)?|thang\s+)(?:(?:điểm|diem)\s+)?(?:30|150)\b",
@@ -640,7 +640,10 @@ def resolve_admissions_score_revision(question, history, *, items=None):
     current_nv = candidate_preference_field(question)
     if not _score_revision_turn(question, current, current_nv, current_bonus):
         return None
-    if re.search(r"\d\s*(?:trieu|nghin|dong|tuoi|phan tram|nguoi|tin chi|ngay|thang|nam|mon)\b", current):
+    # An explicitly named score scale is separate from an amount followed by a unit.
+    without_scale = re.split(r"[;!?\n]|\.(?!\d)", _SCORE_SCALE.sub("", question))
+    if any(re.search(r"\d\s*(?:trieu|nghin|dong|tuoi|phan tram|nguoi|tin chi|ngay|thang|nam|mon)\b",
+                     _fold(clause)) for clause in without_scale):
         return None
     if _detected_topics(question) - _SCORE_TOPICS:
         return None

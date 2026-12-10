@@ -745,6 +745,47 @@ def test_cutoff_followups_preserve_named_programme_year_score_and_preference():
         history.extend([{"role": "user", "content": question}, {"role": "assistant", "content": result["answer"]}])
 
 
+def test_score_lookup_keeps_attached_format_and_respects_explicit_metric_order():
+    bm25 = _build_multi_year_fixture(cn8_2026_cutoff="26,65")
+    for metrics, expected in (
+        ("ngưỡng đầu vào và điểm trúng tuyển", ("24", "26,65")),
+        ("điểm trúng tuyển và ngưỡng đầu vào", ("26,65", "24")),
+    ):
+        result = answer_uet(f"UET 2026, {metrics} của CN8 lần lượt là bao nhiêu? Viết hai dòng, mỗi dòng có nguồn.",
+                            bm25, None, None)
+        lines = [line for line in result["answer"].splitlines() if line.strip()]
+        assert result["direct_lookup"] and len(lines) == len(result["citations"]) == 2
+        assert all(value in line for value, line in zip(expected, lines))
+        assert "ngoài phạm vi" not in result["answer"]
+
+
+def test_score_revision_separates_an_unaccented_scale_and_abbreviated_rank_from_other_units():
+    from campusai.rag.uet_evidence import resolve_admissions_score_revision
+
+    bm25 = _build_multi_year_fixture(cn8_2026_cutoff="26,65")
+    history = [{"role": "user", "content": "UET 2026: ngưỡng đầu vào và điểm chuẩn CN8 là bao nhiêu?"}]
+    result = answer_uet("t dat ng vong 3, diem xet 26,65 thang 30. dong diem thi tieu chi phu tinh sao?",
+                        bm25, None, None, history=history, selected_year=2025)
+    assert result["direct_lookup"] and result["year"] == 2026
+    assert all(part in result["answer"] for part in ("26,65/30", "CN8", "NV3", "không đạt"))
+    assert resolve_admissions_score_revision(
+        "Nếu đổi thành 26 tháng và NV3 thì sao?", history, items=bm25.items,
+    ) is None
+
+
+def test_cutoff_and_priority_request_keeps_both_details_after_programme_switch():
+    bm25 = _build_multi_year_fixture(cn8_2026_cutoff="26,65")
+    note = _make_record("priority", "Khi có cùng điểm xét, ưu tiên điểm cộng thấp hơn, sau đó thứ tự nguyện vọng.",
+                        topic="cutoff_tiebreak", url="https://tuyensinh.uet.vnu.edu.vn/diem-chuan-2026/")
+    bm25 = BM25Index([*bm25.items, note])
+    history = [{"role": "user", "content": "Điểm chuẩn CN2 năm 2026 là bao nhiêu?"}]
+    result = answer_uet("Chuyển sang CN8 cùng năm, cho em điểm chuẩn kèm tiêu chí phụ.",
+                        bm25, None, None, history=history, selected_year=2026)
+    assert result["direct_lookup"]
+    assert all(part in result["answer"] for part in ("CN8", "26,65", "NV", "điểm cộng thấp hơn"))
+    assert "26,10" not in result["answer"]
+
+
 def test_cutoff_revision_does_not_import_conflicting_scope_or_ambiguous_values():
     from campusai.rag.uet_evidence import resolve_admissions_score_revision
 
