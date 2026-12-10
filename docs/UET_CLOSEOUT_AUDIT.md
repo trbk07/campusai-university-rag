@@ -341,3 +341,14 @@ critical misinformation. Its output reports numerical checks only. A score
 requires an independently reviewed cohort and provenance for the observations
 being graded.
 [Gate arithmetic](../scripts/evaluation/uet_independent40_gates.py).
+
+The local UET observer previously retained only the last completed
+`collect_uet_evidence` result. Concurrent sub-queries could overwrite each
+other's evidence lists. The observer now preserves each list in its original
+rank order and records monotonic start/end timestamps for retrieval and
+generation. The older summary field remains available for archived tools.
+Keep per-sub-query results distinct in review. A turn served by a
+deterministic lookup can have no ranked retrieval capture, so report its
+source selection separately and leave strict Recall@5 unverified for that
+turn. Fifteen focused observer, summary and acceptance tests passed.
+[Observation code](../scripts/evaluation/uet_native_observation.py).

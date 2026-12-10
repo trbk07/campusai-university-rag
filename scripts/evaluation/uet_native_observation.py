@@ -68,7 +68,8 @@ def _observed(name, function, details=None):
         if details:
             details(entry, args, kwargs)
         observed_stage = entry['stage']
-        started = time.perf_counter()
+        started = time.monotonic_ns()
+        entry['started_monotonic_ns'] = started
         try:
             result = function(*args, **kwargs)
             entry['result'] = deepcopy(result)
@@ -78,7 +79,9 @@ def _observed(name, function, details=None):
             entry['error_type'] = type(error).__name__
             raise
         finally:
-            entry['elapsed_seconds'] = time.perf_counter() - started
+            completed = time.monotonic_ns()
+            entry['completed_monotonic_ns'] = completed
+            entry['elapsed_seconds'] = (completed - started) / 1e9
             with observation['lock']:
                 if not observation['closed']:
                     _record(observation['trace'], observed_stage, entry)
@@ -91,7 +94,7 @@ def _record(trace, name, entry):
     elif name == 'provider_transport':
         trace['provider_attempts'].append(entry)
     else:
-        if name in {'generation', 'semantic_planning', 'validation'}:
+        if name in {'routing_and_retrieval', 'generation', 'semantic_planning', 'validation'}:
             trace.setdefault(name + '_attempts', []).append(entry)
         trace[name] = entry
 

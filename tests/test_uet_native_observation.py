@@ -65,6 +65,37 @@ def test_transport_failure_is_not_retried_or_swallowed_or_logged_with_credential
     assert 'sensitive-credential' not in json.dumps(trace)
 
 
+def test_observer_retains_distinct_concurrent_ranked_evidence_lists(monkeypatch):
+    first_running = Event()
+    release_first = Event()
+
+    def collect(question, *args, **kwargs):
+        if question == 'first':
+            first_running.set()
+            if not release_first.wait(5):
+                raise TimeoutError('fixture did not release first retrieval')
+        return {'evidence': [{'chunk_id': question + '-top'}, {'chunk_id': question + '-second'}]}
+
+    monkeypatch.setattr(uet_answer, 'collect_uet_evidence', collect)
+    with observe_pipeline(), observed_request() as trace:
+        with uet_answer.ThreadPoolExecutor(max_workers=2) as pool:
+            first = pool.submit(uet_answer.collect_uet_evidence, 'first')
+            try:
+                assert first_running.wait(5)
+                second = pool.submit(uet_answer.collect_uet_evidence, 'second').result(5)
+            finally:
+                release_first.set()
+            assert first.result(5)['evidence'][0]['chunk_id'] == 'first-top'
+    completed_first, completed_last = trace['routing_and_retrieval_attempts']
+    assert completed_first['result'] == second
+    assert completed_last['result']['evidence'] == [
+        {'chunk_id': 'first-top'}, {'chunk_id': 'first-second'},
+    ]
+    assert (completed_last['started_monotonic_ns'] < completed_first['started_monotonic_ns']
+            <= completed_first['completed_monotonic_ns'] <= completed_last['completed_monotonic_ns'])
+    assert trace['routing_and_retrieval'] == completed_last
+
+
 def test_observer_preserves_multiline_semantic_prompt_and_keeps_token_denominators(monkeypatch):
     result = {'intent_mode': 'banter', 'conversational_reply': 'Bạn cứ làm từng bước.', 'language': 'vi'}
     monkeypatch.setattr(client.GeminiClient, 'generate_json', lambda *a, **k: dict(result))
