@@ -91,6 +91,13 @@ def stop_for_service_error(record):
     succeeded and the request failed specifically in the observed validator.
     """
     pipeline = record['pipeline']
+    if pipeline.get('provider_accounting_complete') is False:
+        return True
+    if (record.get('response', {}).get('degraded_reason') in {
+            'provider_rate_limited', 'provider_authentication_failed'} or any(
+                attempt.get('error_type') in {'LLMRateLimitError', 'LLMAuthenticationError'}
+                for attempt in pipeline['provider_attempts'])):
+        return True
     validation_failure = (
         pipeline.get('validation', {}).get('error_type') == 'LLMResponseError'
         and 'result' in pipeline.get('generation', {})

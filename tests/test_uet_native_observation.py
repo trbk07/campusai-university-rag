@@ -3,13 +3,16 @@ import json
 import sqlite3
 from hashlib import sha256
 from pathlib import Path
+from threading import Event
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
 
 from campusai.llm import client
+from campusai.rag import uet_answer
 from campusai.rag.uet_answer import answer_uet
+from campusai.rag.uet_nlu import understand_turn_with_llm
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
 from scripts.evaluation.check_uet_native_ui import load_cohort, remaining_cohort, stop_for_service_error
@@ -61,6 +64,76 @@ def test_transport_failure_is_not_retried_or_swallowed_or_logged_with_credential
     assert 'sensitive-credential' not in json.dumps(trace)
 
 
+def test_observer_preserves_multiline_semantic_prompt_and_keeps_token_denominators(monkeypatch):
+    result = {'intent_mode': 'banter', 'conversational_reply': 'Bạn cứ làm từng bước.', 'language': 'vi'}
+    monkeypatch.setattr(client.GeminiClient, 'generate_json', lambda *a, **k: dict(result))
+    successful = {'usageMetadata': {'promptTokenCount': 20, 'totalTokenCount': 29}, 'modelVersion': 'fixture'}
+
+    def transport(marker):
+        if marker == 'failed':
+            raise client.LLMProviderError('transport-test')
+        return successful
+
+    monkeypatch.setattr(client, '_request_json', transport)
+    llm = client.GeminiClient('local-test-placeholder', model='test')
+    try:
+        history = [{'role': 'user', 'content': 'Mai mình định thuyết trình lần đầu.'}]
+        question = 'Mình hơi căng thẳng.'
+        expected = understand_turn_with_llm(question, history=history, llm=llm)
+        with observe_pipeline(), observed_request() as trace:
+            actual = understand_turn_with_llm(question, history=history, llm=llm)
+            assert client._request_json('successful') is successful
+            with pytest.raises(client.LLMProviderError):
+                client._request_json('failed')
+        assert actual == expected
+        plan = trace['semantic_planning']
+        assert plan['planning_input']['current_message'] == question
+        assert 'thuyết trình' in json.dumps(plan['planning_input']['recent_dialogue'], ensure_ascii=False)
+        assert plan['result'] == result
+        assert 'generation' not in trace
+        assert trace['total_provider_calls'] == 2
+        assert trace['provider_token_usage']['promptTokenCount'] == {
+            'reported_tokens': 20, 'attempts_with_value': 1, 'attempts_without_value': 1,
+        }
+        assert trace['provider_token_usage']['candidatesTokenCount']['attempts_without_value'] == 2
+    finally:
+        llm.close()
+
+
+def test_observer_counts_completed_subqueries_and_records_incomplete_workers(monkeypatch):
+    started = Event()
+    release = Event()
+
+    def transport():
+        return {'usageMetadata': {'totalTokenCount': 11}}
+
+    def slow():
+        started.set()
+        if not release.wait(5):
+            raise TimeoutError('fixture worker did not release')
+        return client._request_json()
+
+    monkeypatch.setattr(client, '_request_json', transport)
+    with observe_pipeline(), uet_answer.ThreadPoolExecutor(max_workers=1) as pool:
+        with observed_request() as complete:
+            assert pool.submit(client._request_json).result(5) == transport()
+        assert complete['provider_accounting_complete']
+        assert complete['total_provider_calls'] == 1
+        assert complete['provider_token_usage']['totalTokenCount']['reported_tokens'] == 11
+
+        try:
+            with observed_request() as incomplete:
+                pending = pool.submit(slow)
+                assert started.wait(5)
+            assert not incomplete['provider_accounting_complete']
+            assert incomplete['unfinished_worker_tasks'] == 1
+            assert stop_for_service_error({'http_status': 200, 'pipeline': incomplete})
+        finally:
+            release.set()
+        assert pending.result(5) == transport()
+        assert incomplete['provider_attempts'] == []
+
+
 def test_only_committed_whole_development_cohort_is_loaded():
     case = load_cohort(Path(__file__).resolve().parents[1], 'baseline20')
     assert len(case['turns']) == 20
@@ -107,3 +180,8 @@ def test_continue_after_observed_validation_failure_but_stop_on_service_failure(
     assert stop_for_service_error(record) is True
     record['http_status'] = 200
     assert stop_for_service_error(record) is False
+    record['response'] = {'degraded_reason': 'provider_rate_limited'}
+    assert stop_for_service_error(record) is True
+    record['response'] = {}
+    record['pipeline']['provider_attempts'] = [{'error_type': 'LLMAuthenticationError'}]
+    assert stop_for_service_error(record) is True

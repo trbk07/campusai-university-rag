@@ -196,6 +196,23 @@ mechanism behind lost context and quantifies its call-count trade-off in the
 fixture. Latency, native tokens and overall Gemini savings remain open.
 [Offline comparison receipt](evidence/uet-closeout-20261210/offline-routing-g3-comparison.json).
 
+## Native observability preflight
+
+The existing runner's observer could mistake a multi-line semantic instruction
+for the JSON payload and prevent the planner call from reaching the provider.
+Its trace also missed transport calls made inside sub-query worker threads.
+Both failures reproduced on the old harness with offline fixtures. Semantic
+plans and grounded drafts now have separate trace entries. Completed worker
+calls contribute to the request's observed attempts. Pending worker tasks
+mark the count incomplete and stop a cohort, as do observed provider quota
+or authentication errors even when a sourced fallback returns HTTP 200.
+Token receipts retain the denominator of missing provider measurements.
+
+These changes are confined to evaluation tooling. Further preflight work must
+bind the collector to the new Lite artifact and a fresh commitment. The older
+T7 runner and its frozen protocol are tied to their historical index. No new
+question, provider request or held-out replay was used for the fixes above.
+
 ## Native and public acceptance proposal
 
 The following allocation requires separate owner approval and current free-tier

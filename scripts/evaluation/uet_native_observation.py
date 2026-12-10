@@ -1,9 +1,11 @@
 """Harness-only observation of unchanged UET inference; never a public API."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
-from contextvars import ContextVar
+from contextvars import ContextVar, copy_context
 from copy import deepcopy
 from dataclasses import asdict
 import json
+from threading import Lock
 import time
 from unittest.mock import patch
 
@@ -19,28 +21,53 @@ from campusai.request_timings import capture_request
 _active = ContextVar('uet_native_observation', default=None)
 
 
+class _ObservedExecutor(ThreadPoolExecutor):
+    def submit(self, fn, /, *args, **kwargs):
+        observation = _active.get()
+        if observation is None:
+            return super().submit(fn, *args, **kwargs)
+        future = super().submit(copy_context().run, fn, *args, **kwargs)
+        observation['workers'].append(future)
+        return future
+
+
 @contextmanager
 def observed_request():
     trace = {'retriever_calls': [], 'provider_attempts': []}
-    token = _active.set(trace)
+    observation = {'trace': trace, 'workers': [], 'lock': Lock(), 'closed': False}
+    token = _active.set(observation)
     try:
         with capture_request() as timings:
             trace['timings'] = timings
             yield trace
     finally:
+        with observation['lock']:
+            observation['closed'] = True
+            trace['unfinished_worker_tasks'] = sum(not worker.done() for worker in observation['workers'])
+        trace['provider_accounting_complete'] = trace['unfinished_worker_tasks'] == 0
         trace['total_questions'] = 1
         trace['total_provider_calls'] = len(trace['provider_attempts'])
+        reported = [entry['result'].get('usageMetadata') for entry in trace['provider_attempts']
+                    if isinstance(entry.get('result'), dict)]
+        usage = {}
+        for key in ('promptTokenCount', 'candidatesTokenCount', 'totalTokenCount'):
+            counts = [metadata.get(key) for metadata in reported if isinstance(metadata, dict)]
+            measured = [value for value in counts if type(value) is int and value >= 0]
+            usage[key] = {'reported_tokens': sum(measured), 'attempts_with_value': len(measured),
+                          'attempts_without_value': trace['total_provider_calls'] - len(measured)}
+        trace['provider_token_usage'] = usage
         _active.reset(token)
 
 
 def _observed(name, function, details=None):
     def call(*args, **kwargs):
-        trace = _active.get()
-        if trace is None:
+        observation = _active.get()
+        if observation is None:
             return function(*args, **kwargs)
         entry = {'stage': name}
         if details:
             details(entry, args, kwargs)
+        observed_stage = entry['stage']
         started = time.perf_counter()
         try:
             result = function(*args, **kwargs)
@@ -52,15 +79,21 @@ def _observed(name, function, details=None):
             raise
         finally:
             entry['elapsed_seconds'] = time.perf_counter() - started
-            if name in {'bm25', 'dense', 'fusion'}:
-                trace['retriever_calls'].append(entry)
-            elif name == 'provider_transport':
-                trace['provider_attempts'].append(entry)
-            else:
-                if name in {'generation', 'validation'}:
-                    trace.setdefault(name + '_attempts', []).append(entry)
-                trace[name] = entry
+            with observation['lock']:
+                if not observation['closed']:
+                    _record(observation['trace'], observed_stage, entry)
     return call
+
+
+def _record(trace, name, entry):
+    if name in {'bm25', 'dense', 'fusion'}:
+        trace['retriever_calls'].append(entry)
+    elif name == 'provider_transport':
+        trace['provider_attempts'].append(entry)
+    else:
+        if name in {'generation', 'semantic_planning', 'validation'}:
+            trace.setdefault(name + '_attempts', []).append(entry)
+        trace[name] = entry
 
 
 def _search_details(entry, args, kwargs):
@@ -69,9 +102,22 @@ def _search_details(entry, args, kwargs):
 
 
 def _generation_details(entry, args, kwargs):
-    entry.update(prompt=args[1], schema=kwargs.get('schema'))
-    # This is the exact generator input, not a reconstructed/oracle pack.
-    entry['packed_input'] = json.loads(args[1].split('\n', 1)[1])
+    prompt = args[1] if len(args) > 1 else kwargs['prompt']
+    schema = args[2] if len(args) > 2 else kwargs.get('schema')
+    entry.update(prompt=prompt, schema=schema)
+    # Each UET caller appends its actual JSON input to its instruction text.
+    # The semantic planner uses multiple instruction lines.
+    try:
+        payload = json.loads(prompt.rsplit('\n', 1)[-1])
+    except (ValueError, TypeError):
+        return
+    if not isinstance(payload, dict):
+        return
+    if 'current_message' in payload and 'recent_dialogue' in payload:
+        entry['stage'] = 'semantic_planning'
+        entry['planning_input'] = payload
+    else:
+        entry['packed_input'] = payload
 
 
 def provider_preflight(llm):
@@ -100,6 +146,7 @@ def observe_pipeline():
         entry.update(query=query, year=year, topic=topic, clarification=clarify)
 
     with ExitStack() as stack:
+        stack.enter_context(patch.object(uet_answer, 'ThreadPoolExecutor', _ObservedExecutor))
         targets = [
             (BM25Index, 'search', 'bm25', _search_details),
             (DenseIndex, 'search', 'dense', _search_details),
