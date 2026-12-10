@@ -1,12 +1,14 @@
 # CampusAI continuation checkpoint
 
-## Final acceptance in progress — 9 December 2026
+## Final acceptance in progress — 10 December 2026
 
 The latest production diagnostic confirms admissions follow-up and HSA failures.
-The current [closeout audit](UET_CLOSEOUT_AUDIT.md) distinguishes those failures
-from the historical acceptance receipts. The first HSA fix is local. Keep the
-original locked results, and wait for candidate readiness and an explicitly
-approved native budget before opening fresh independent evaluation.
+The [closeout audit](UET_CLOSEOUT_AUDIT.md) distinguishes those failures from
+the historical acceptance receipts. Candidate `5e6c200` includes the local
+HSA, cutoff, tuition and provider handling fixes. It passed GitHub Actions CI
+and produced a verified [Lite OCI artifact](evidence/uet-closeout-20261210/tested-lite-oci.json).
+Preserve the locked results. Fresh native evaluation and promotion remain
+pending verified free-tier headroom and explicit scope authorization.
 
 ## `T8` PUBLIC LAUNCH COMPLETE — Live `$0` Website + `post_t7_final` `6/6` PASS (`v1.0.0`) - 30 November 2026 (Asia/Bangkok)
 

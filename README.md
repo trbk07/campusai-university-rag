@@ -8,14 +8,14 @@
 
 [![CI](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/trbk07/campusai-university-rag/actions/workflows/ci.yml)
 ![Profile](https://img.shields.io/badge/Runtime-Track_B_BM25_Lite-164B91)
-![Hosting Cost](https://img.shields.io/badge/Infrastructure-%240_Free_Tier-0A7D4F)
-![Accuracy](https://img.shields.io/badge/Post--Upgrade_40--Turn_Cohort-100%25_(40%2F40)-164B91)
 
-> **Independent Student Engineering Project** — An end-to-end, citation-grounded conversational RAG assistant for undergraduate admissions at the **University of Engineering and Technology, VNU Hanoi (VNU-UET)**, engineered to run **strictly on \$0 free-tier infrastructure** with **zero ungrounded hallucinations** and sub-100ms median response latency. *(Dự án sinh viên độc lập — không phải cổng tuyển sinh chính thức của UET.)*
+> **Independent Student Engineering Project** — A conversational assistant for undergraduate admissions at the **University of Engineering and Technology, VNU Hanoi (VNU-UET)**. It retrieves official sources for published admissions facts and offers verified lookups for supported tables. *(Dự án sinh viên độc lập — không phải cổng tuyển sinh chính thức của UET.)*
 
-- **Live Web App (`$0` Public Production):** **[https://uet-admissions.vercel.app](https://uet-admissions.vercel.app)** *(Vercel Hobby static UI)*
+- **Live Web App:** **[CampusAI](https://uet-admissions.vercel.app)** *(Vercel static UI)*
 - **Backend Readiness Probe:** [`https://campusai-uet-admissions-api.onrender.com/ready`](https://campusai-uet-admissions-api.onrender.com/ready) *(Render Free container · `uet-lite-bm25` + `natural_grounded`)*
-- **Official Source Domain:** [`https://tuyensinh.uet.vnu.edu.vn/`](https://tuyensinh.uet.vnu.edu.vn/) (`242` reviewed HTML/PDF records across `2020–2026` + provisional `2027` HSA outlook)
+- **Official Source Domain:** [UET admissions](https://tuyensinh.uet.vnu.edu.vn/). The current Lite bundle has 323 reviewed evidence records, including sources from `2020–2026` and provisional `2027` HSA information. [Source coverage and version history](docs/UET_DATA.md).
+
+The public release originally used free-tier hosting. The post-release candidate `5e6c200` passed [CI](https://github.com/trbk07/campusai-university-rag/actions/runs/48324881037) and the [512 MiB Linux Lite startup check](https://github.com/trbk07/campusai-university-rag/actions/runs/48324881989). Independent answer-quality verification, current account headroom and deployed candidate parity are open. [Closeout audit](docs/UET_CLOSEOUT_AUDIT.md).
 
 ---
 
@@ -36,10 +36,10 @@ Recorded directly in headless Chromium against the local Track B + `gemini-3.5-f
 
 | Pillar | What Was Built | Measured Evidence |
 | :--- | :--- | :--- |
-| **1. Zero-Hallucination Grounding** | `uet_grounded.py` enforces 5 deterministic checks (per-clause `[E#]` citation requirement, marker/ID parity, same-row `(programme, year, metric, value)` binding, negation polarity preservation, and missing-scope numeric blocking) + bounded 1-attempt repair and fail-closed HTTP `502` / degraded source-excerpt fallback. | **`0` Critical Misinformation** across `held-out40`, `post_t7_final`, and `post_upgrade_40`; **`100%`** Citation Semantic Precision. |
-| **2. Dual-Tier `$0` Throughput Architecture** | Isolated zero-LLM fast path (`_FastPathRateLimiter`, `60 req/min/client`, SHA-256 index-versioned cache + deterministic structured lookup) protects the shared Gemini quota (`12/15 req/min/client`, `15 RPM` global, `300 RPD`) backed by Upstash Redis Lua atomic counters (`daily_quota_counter`, `circuit_breaker_state`). | **`38/40` (`95%`)** queries served at `0` LLM calls in `post_upgrade_40`; median **`85.5 ms`**, `p95 = 843 ms`; Lite container **`41.32 MB` peak RSS** / `29.88 MB` cgroup. |
-| **3. Bilingual Conversational NLU** | TF-IDF + char 3/4-gram `SemanticIntentRouter` + corpus-driven entity resolution supports accented/unaccented Vietnamese, typos, shorthand (`CNTT`, `KHMT`, `AI`), English prompts quoting Vietnamese major titles, 1-to-2-word clarification follow-ups, multi-topic decomposition, and universal off-domain/chitchat handling. | **`100%` (`40/40`)** on `post_upgrade_40` across all 7 topic groups; **`0`** lock overlaps across `1,604+` historical digests. |
-| **4. Production Hardening & UI UX** | Pre-quota schema/header validation (`400`/`415`/`413` payloads consume **`0`** quota rows), spoof-immune client IP extraction, XSS-safe DOM Markdown/table/chip rendering, collapsible `Nguồn tham khảo (N)` drawers with deep `#page=` PDF excerpt links, mobile `390x844` drawer (`inert` + `Escape`), and reload-persistent retry countdowns. | **`9/9` PASS** unauthenticated live security audit; **`47/47 PASS`** headless Chrome UI contract; **`3,774+` / `381+`** offline automated tests passing. |
+| **Grounding and citations** | Claim-level citation checks, year and programme binding, numeric and polarity checks, bounded repair and a sourced fallback when available. | The historical independent cohorts below report observed critical misinformation and semantic citation precision. The current lexical Dev80 check found complete reviewed evidence in the first five hits for **68/70** answerable turns. |
+| **Quota-aware service** | Verified exact lookups and an index-versioned cache can avoid Gemini calls. The public service uses remote atomic quota accounting and circuit-breaker state. | The historical local `post_upgrade_40` recorded **2 model calls for 40 measured turns** and p50 **85.5 ms**. The latest exploratory public 50-turn run observed p50 **6.54 s**, p95 **28.07 s**. Current comparative provider usage remains open. |
+| **Conversation and language** | The router resolves Vietnamese spelling variants, English questions with Vietnamese programme names, follow-ups and multiple intents. | Matched offline probes cover HSA revisions, cutoff comparisons and tuition follow-ups. Public exploratory failures included misrouting, context loss and an unsupported curriculum claim. [Regression evidence](docs/UET_CLOSEOUT_AUDIT.md). |
+| **UI and release readiness** | Mobile navigation, keyboard-accessible tables, citation excerpts, copy, history and reload-persistent retry state. | The closeout candidate passed **62** controlled Chrome checks and **3,960** local tests with **18** skipped. [UI evidence and limits](docs/evidence/uet-closeout-20261209/offline-ui-retrieval-receipt.json). |
 
 ---
 
@@ -50,8 +50,8 @@ flowchart LR
     U["Browser UI (Vercel Hobby)<br/>Vanilla HTML/CSS/XSS-safe DOM"] -->|HTTPS POST /api/query| IG["Public Ingress & Admission<br/>Fast-Path 60 RPM | AI Path 12/15 RPM"]
     IG -->|"Upstash Redis REST KV (0 PII)"| KV[("daily_quota_counter<br/>circuit_breaker_state")]
     IG --> W["uet_web WSGI + SHA-256 Cache<br/>validate_query_request -> try_zero_cost_query"]
-    W -->|"Meta / Off-Domain / Direct"| D["SemanticIntentRouter + uet_direct<br/>0 LLM Calls (< 10 ms)"]
-    W -->|"Synthesis / Nuanced QA"| R["Track B Retrieval (BM25 + Year/Topic Scope)<br/>242 Reviewed UET Chunks"]
+    W -->|"Meta / Off-Domain / Direct"| D["SemanticIntentRouter + uet_direct<br/>Verified lookups without LLM calls"]
+    W -->|"Synthesis / Nuanced QA"| R["Track B Retrieval (BM25 + Year/Topic Scope)<br/>Reviewed UET evidence"]
     R --> G["Gemini 3.5 Flash Lite<br/>natural_grounded JSON + 5-Check Validator"]
     G -->|"Verified [E#] + Server Citations"| U
 ```
@@ -62,28 +62,22 @@ flowchart LR
 
 Per `AGENTS.md`, the frozen `held-out40` baseline (`db720fb0`, pre-remediation) is preserved **unmodified** and never tuned on or re-run. All post-fix evaluations use **brand-new, lock-verified questions** (`0` collisions against `question_lock_registry` and `159` retained SQLite attempt journals).
 
-### Six Acceptance Gates
+### Historical UET acceptance
 
-| Acceptance Gate | Target | Frozen `held-out40`<br/>(`db720fb0`, `40` q) | `post_t7_final`<br/>(`17f1361d`, `24` q) | Latest `post_upgrade_40`<br/>(Local Upgraded Build, `40` q) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. End-to-End Answer Accuracy** | `>= 90%` (`>= 95%` goal) | `34 / 40` (`85.00%` — `NOT_MET`) | **`24 / 24` (`100.00%` — `PASS`)** | **`40 / 40` (`100.00%` — `PASS`)** |
-| **2. Strict Evidence Recall@5** *(answerable)* | `>= 90%` | `33 / 35` (`94.29%` — `PASS`) | **`20 / 20` (`100.00%` — `PASS`)** | **`35 / 35` (`100.00%` — `PASS`)** |
-| **3. Citation Semantic Precision** | `>= 95%` & `0` hard err | `40 / 40, 0 err` (`100%` — `PASS`) | **`25 / 25, 0 err` (`100%` — `PASS`)** | **`50 / 50, 0 err` (`100%` — `PASS`)** |
-| **4. Complete Cited-Answer Coverage** *(answerable)* | `>= 90%` | `31 / 35` (`88.57%` — `NOT_MET`) | **`20 / 20` (`100.00%` — `PASS`)** | **`35 / 35` (`100.00%` — `PASS`)** |
-| **5. False Rejection Rate** *(answerable)* | `<= 10%` | `1 / 35` (`2.86%`, +2 `502` — `PASS`) | **`0 / 20` (`0.00%` — `PASS`)** | **`0 / 35` (`0.00%` — `PASS`)** |
-| **6. Critical Misinformation** | `== 0` | `0 / 40` (`PASS`) | **`0 / 24` (`PASS`)** | **`0 / 40` (`PASS`)** |
+| Acceptance gate | Target | [`held-out40`](benchmarks/uet/results/final/report.md), `db720fb0` | [`post_t7_final`](benchmarks/uet/results/post_t7_final/report.md), `9b18296b` |
+| :--- | :--- | :--- | :--- |
+| End-to-end answer accuracy | ≥90% | 34/40 · NOT_MET | 24/24 · PASS |
+| Strict evidence Recall@5, answerable | ≥90% | 33/35 | 20/20 |
+| Citation semantic precision | ≥95%, zero hard errors | 40/40 | 25/25 |
+| Complete cited-answer coverage, answerable | ≥90% | 31/35 · NOT_MET | 20/20 · PASS |
+| False rejection, answerable | ≤10% | 1/35, plus two HTTP 502 responses | 0/20 |
+| Critical misinformation | Zero observed | 0/40 | 0/24 |
 
-### Breakdown by Seven Question Groups (`post_upgrade_40` — 40 Turns, `2` Gemini Calls, `p50 = 85.5 ms` / `p95 = 843 ms`)
+### Later diagnostics
 
-| Group | Turns | E2E Passed | Recall@5 | Cited Coverage | False Rejection | Critical Misinfo |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `programmes` *(codes, 7-digit IDs, quotas, comparisons, EN/VI)* | 7 | **7 / 7 (`100%`)** | 7 / 7 | 7 / 7 | 0 | 0 |
-| `methods` *(4 methods, `2.1` source pool, IELTS 6.5/online, national & provincial HSG, HSA `2y + 2027`)* | 8 | **8 / 8 (`100%`)** | 8 / 8 | 8 / 8 | 0 | 0 |
-| `scores` *(2021/2025/2026 cutoffs, year comparison, `24/22` thresholds, prediction caveats)* | 7 | **7 / 7 (`100%`)** | 7 / 7 | 7 / 7 | 0 | 0 |
-| `tuition_scholarships` *(2026–2027 tiers, programme fees, Decree 179 `18/20` + CN1/CN18)* | 5 | **5 / 5 (`100%`)** | 5 / 5 | 5 / 5 | 0 | 0 |
-| `procedures` *(`QHI` code, 15 preferences + portal URL, `Studenthub` proofs, contact hotline)* | 5 | **5 / 5 (`100%`)** | 5 / 5 | 5 / 5 | 0 | 0 |
-| `followup` *(correction turn, 2-word clarification, multi-turn tuition follow-up)* | 3 | **3 / 3 (`100%`)** | 3 / 3 | 3 / 3 | 0 | 0 |
-| `absence` *(2028 unannounced, GMAT/V-SAT, dorm/grad off-domain, non-existent `CN99`)* | 5 | **5 / 5 (`100%`)** | N/A | N/A | 0 | 0 |
+- Local `post_upgrade_40` passed **40/40** automated checks for response status, expected text, exclusions and the presence of citations for answerable cases. The runner did not independently measure ranked evidence recall or semantic citation precision. Its latency and model-call counts describe that local run only.
+- The 9 December public exploratory runs scored **6 PASS / 28 PARTIAL / 16 FAIL** on 50 varied turns and **1 PASS / 4 FAIL / 15 BLOCKED** on 20 planned admissions turns. The runs preceded the closeout candidate and cover different questions. [Public evidence and local fixes](docs/UET_CLOSEOUT_AUDIT.md).
+- The [multi-university VDT baseline](benchmarks/vdt/README.md) used a separate document-upload benchmark. It recorded **22/100** end-to-end accuracy on the development split. The planned independent 60-turn result remains unverified.
 
 ---
 

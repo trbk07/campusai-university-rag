@@ -1,6 +1,6 @@
 # CampusAI final acceptance audit
 
-**Status: NOT_MET.** The historical v1.0.0 delivery remains valid for its frozen candidate and cohort. This audit covers the subsequent product changes through `ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2` and the uncommitted development changes described below. It does not modify or reread held-out question content. Production reports are exploratory evidence, not a new independent acceptance score.
+**Status: NOT_MET.** The historical v1.0.0 delivery remains valid for its frozen candidate and cohort. This audit covers the subsequent product changes in candidate `5e6c200207148df92d13405b099554cae0c98ccd`. The held-out cohorts and journals remain unchanged. The production reports describe exploratory runs, and the new candidate is pending independent acceptance.
 
 ## Master Plan v3.3 evidence
 
@@ -157,14 +157,24 @@ GitHub confirms remote main remains `ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2`.
 The full Windows suite passed 3,955 tests with 18 skipped. One existing
 Waitress loopback fixture emitted `WinError 10038` while closing its socket.
 
-Current release parity remains open. The local Docker engine was unavailable,
-the code is uncommitted, and the OCI digest is absent. The generic release
-workflow builds the default Dockerfile, while Render is configured for the
-Lite image. A matched startup fingerprint can prove file and index identity.
-Exact artifact parity still requires the digest from the same tested Lite
-image and the approved deployment. The [runtime runbook](UET_PUBLIC_RUNTIME.md#compare-the-candidate-and-deployment)
-describes the required artifacts and rollback evidence.
-[Local identity artifact](evidence/uet-closeout-20261209/offline-release-identity.json).
+GitHub Actions verified candidate `5e6c200` in the [full CI matrix](https://github.com/trbk07/campusai-university-rag/actions/runs/48324881037)
+and in [a repeatable Lite OCI export](https://github.com/trbk07/campusai-university-rag/actions/runs/48497199237).
+The SHA-256 of the exact OCI manifest, the tested container configuration,
+index and runtime fingerprints are recorded in the
+[CI release artifact receipt](evidence/uet-closeout-20261210/tested-lite-oci.json).
+The one-CPU, 512 MiB Linux fixture reached readiness in 0.444 s, with 48,947,200
+bytes process peak RSS. It used a disabled provider. Host sleep/wake latency,
+inference RAM and public deployment parity remain open. The public frontend's
+JS still matches `ebbaa4e`, and public backend readiness reports the expected
+corpus. Readiness gives no evidence for the backend commit or running digest.
+The [runtime runbook](UET_PUBLIC_RUNTIME.md#compare-the-candidate-and-deployment)
+describes registry, deployment and rollback verification.
+
+The README reports the `post_upgrade_40` result as an automated response check.
+The historical local runner checked expected/excluded text and citation
+presence. Its outputs contain no ranked evidence or claim-level citation
+judgments sufficient to support the former README recall and precision claims.
+The frozen historical reports and raw outcomes remain available.
 
 ## Native and public acceptance proposal
 

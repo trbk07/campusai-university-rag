@@ -1,0 +1,71 @@
+{
+  "kind": "uet_lite_tested_oci",
+  "source_commit": "5e6c200207148df92d13405b099554cae0c98ccd",
+  "oci_manifest_digest": "sha256:934069c8d4a11c873f8cdd69ef636afae9f1bbb094801ff2ace135b8596ec4a7",
+  "oci_archive_sha256": "a1bc261388d82fb13239878ae5894ef650ab346f2b2808940db5359d89964e48",
+  "tested_image_config_digest": "sha256:e9e751ad4d361400af4d35598de02803d43b4583224a00d8a86dc9fa7f40177c",
+  "runtime_identity": {
+    "kind": "uet_lite_runtime_identity_v1",
+    "source_commit": "5e6c200207148df92d13405b099554cae0c98ccd",
+    "generation_mode": "natural_grounded",
+    "multi_provider": false,
+    "configured_provider": "gemini",
+    "configured_primary_model": "gemini-3.5-flash-lite",
+    "index": {
+      "deployment_profile": "uet-lite-bm25",
+      "corpus_id": "uet-expanded-official-20261205-html-a33de836b201",
+      "corpus_hash": "d418e5903aaa9ad69f5c6e94e4ab05c494c9aff4233e55f487f1bb5452e6fc55",
+      "bm25_sha256": "a46bb2920428f4688994c3eca1fb9e3a597b6bbd6458c8cfd6dd48d08303b2fe",
+      "sources_sha256": "5e9898661b108ba724040bcc95d603f4f7a7e4060b42287656f449e5e2bbee35"
+    },
+    "fingerprints": {
+      "prompt_sources": "cc8f0026b8c2bf861192f8c2d79a2c82e6f639ecaed27ede9860339edc1ca761",
+      "guard_sources": "31c9841f0ad0c70e05a094a95912a46ddbf2916ad70f7aa9604d0400cabf86c2",
+      "runtime_configuration": "8dffb3496980ec6d627af86c95a3d4b9f79a2389bcd9c6f79c9ec3e6cada513d",
+      "serving_sources": "2a15d983419d168496ccdce135fca0a4c4cb57e1caeeac80387f028ed6803753"
+    }
+  },
+  "deployed": false,
+  "download_verification": {
+    "archive_bytes": 49939456,
+    "verified_locally": true,
+    "matches_ci_receipt": true
+  },
+  "ci": {
+    "run_id": 48497199237,
+    "run_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/48497199237",
+    "artifact_ids": [
+      16378270127,
+      16376879851
+    ],
+    "artifact_expiry_utc": "2026-12-24T07:37:44Z",
+    "raw_receipt_sha256": {
+      "oci-receipt.json": "afc63072f14ef7fd2d950424185d18fb39b038a49594d3262f6fed01345af3bb",
+      "local-metrics.json": "1fb5c68a494a85280b452bf4d1266553e3f9e116500d2f51c75bfacfbaa1989f",
+      "container.json": "acf5033d5a84c3396b3a5b6d1ce89ab63f974d25e2a23089b2e6cc3f48a745e0"
+    }
+  },
+  "startup_fixture": {
+    "gate": "PASS",
+    "startup_seconds": 0.444424546999997,
+    "process_rss_bytes": 48275456,
+    "process_peak_rss_bytes": 48947200,
+    "cgroup": {
+      "memory.max": "536870912",
+      "memory.peak": "37502976",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "cpu.max": "100000 100000"
+    },
+    "provider_constructed": false,
+    "total_provider_calls": 0
+  },
+  "production_read_only": {
+    "frontend_js_commit_match": "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2",
+    "frontend_js_sha256": "89b2bfcee434f025f7db6ddde075db64fe1e121f50416b57ded8e287f9865543",
+    "backend_status": "ready",
+    "snapshot": "uet-expanded-official-20261205-html-a33de836b201",
+    "backend_commit": null,
+    "backend_image_digest": null
+  },
+  "limits": "The CI measurement covers Linux startup with a disabled provider. This receipt does not represent a registry publication, native evaluation or public deployment."
+}

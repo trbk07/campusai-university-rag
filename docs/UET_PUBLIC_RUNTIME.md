@@ -1,6 +1,6 @@
 # UET public runtime boundary
 
-## Current parity boundary — 9 December 2026
+## Current parity boundary — 10 December 2026
 
 The current Dockerfile selects the expanded quality-recovery index, and recent
 public browser receipts report that same snapshot. The public response does
@@ -8,6 +8,11 @@ not bind backend code, runtime configuration, model or image digest. The
 November account, security and restart measurements below describe that
 historical deployment. See the [closeout audit](UET_CLOSEOUT_AUDIT.md) for the
 remaining runtime receipts.
+
+Candidate `5e6c200` has a CI-tested OCI archive. The downloaded archive passed
+local verification against the same runtime and container records. The public
+readiness response still gives no backend commit or image digest, and the
+public JavaScript matched `ebbaa4e` on 10 December. [Tested OCI receipt](evidence/uet-closeout-20261210/tested-lite-oci.json).
 
 ### Compare the candidate and deployment
 

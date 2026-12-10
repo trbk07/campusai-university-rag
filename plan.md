@@ -833,3 +833,14 @@ recall at 5 with identical ranks on the same expanded index. The source and
 artifact hashes are in the [local receipt](docs/evidence/uet-closeout-20261209/offline-ui-retrieval-receipt.json).
 The [closeout audit](docs/UET_CLOSEOUT_AUDIT.md#native-and-public-acceptance-proposal)
 records the proposed native cohorts, free-tier preflight and release evidence.
+
+### Tested Lite image and documentation audit (2026-12-10)
+
+Candidate `5e6c200` passed the full GitHub Actions matrix and the manual Lite
+OCI build, runtime and artifact-binding checks. The 512 MiB, one-CPU startup
+check reached readiness in 0.444 s with 48,947,200 bytes peak process RSS and
+zero provider calls. [Tested OCI identity](docs/evidence/uet-closeout-20261210/tested-lite-oci.json).
+A public read-only check matched the Vercel JS to `ebbaa4e` and observed the
+expanded corpus on the Render readiness endpoint. Candidate deployment and
+production performance remain open. The README now scopes historical local
+checks and preserves distinct acceptance, development and exploratory results.
