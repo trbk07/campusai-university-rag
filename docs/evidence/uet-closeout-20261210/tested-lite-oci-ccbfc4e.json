@@ -1,0 +1,85 @@
+{
+  "kind": "uet_lite_tested_oci",
+  "source_commit": "ccbfc4ebcdce44af2e2764c17f7097f51776e95e",
+  "oci_manifest_digest": "sha256:a31e7e357d9f9cf27a27df3323d7eb41d8e569f783afa9ecd351619efef827f9",
+  "oci_archive_sha256": "80a3979b121f8888bdb13346a6a1d62e2ffcd351ae68e2f6ab3188410db9894d",
+  "tested_image_config_digest": "sha256:1521a95eaecf9207901f2b74f0ee1efd4b3e687cf80ddc0c1a066356fe3b92e9",
+  "runtime_identity": {
+    "kind": "uet_lite_runtime_identity_v1",
+    "source_commit": "ccbfc4ebcdce44af2e2764c17f7097f51776e95e",
+    "generation_mode": "natural_grounded",
+    "multi_provider": false,
+    "configured_provider": "gemini",
+    "configured_primary_model": "gemini-3.5-flash-lite",
+    "index": {
+      "deployment_profile": "uet-lite-bm25",
+      "corpus_id": "uet-expanded-official-20261205-html-a33de836b201",
+      "corpus_hash": "d418e5903aaa9ad69f5c6e94e4ab05c494c9aff4233e55f487f1bb5452e6fc55",
+      "bm25_sha256": "a46bb2920428f4688994c3eca1fb9e3a597b6bbd6458c8cfd6dd48d08303b2fe",
+      "sources_sha256": "5e9898661b108ba724040bcc95d603f4f7a7e4060b42287656f449e5e2bbee35"
+    },
+    "fingerprints": {
+      "prompt_sources": "f3ab946a16d1953860e0b9b78e91a0c6db4a362dae84fb82e15536a3d471e4d7",
+      "guard_sources": "6fb06444ed5e73723abc4942cc87d7972be52ece762a9a8cb284f6094d1941b1",
+      "runtime_configuration": "8dffb3496980ec6d627af86c95a3d4b9f79a2389bcd9c6f79c9ec3e6cada513d",
+      "serving_sources": "f15f64bdf9a81c7b95c117e4e4c40b42d31be3814b45f49cd016299cb3bdc72a"
+    }
+  },
+  "deployed": false,
+  "ci": {
+    "run_id": 48501517218,
+    "run_url": "https://github.com/trbk07/campusai-university-rag/actions/runs/48501517218",
+    "artifact_ids": [
+      16380764690,
+      16380449849
+    ],
+    "artifact_expiry_utc": "2026-12-24T08:07:10Z",
+    "download_verified": true,
+    "archive_bytes": 49940992,
+    "raw_receipt_sha256": {
+      "local-metrics.json": "02632d301350375357159b09abb742661a3722718ef6608dfb2ddc909addc223",
+      "container.json": "97eb2de9196d822dc8b6d1f0052956dda056a7945457cdaafd01de52d0a0b4c2",
+      "oci-receipt.json": "cc157774b801e8d5bfd916deb9645c728b759ca93976a88f090c4fbe175c6b7c"
+    }
+  },
+  "startup_fixture": {
+    "gate": "PASS",
+    "startup_seconds": 0.486000133999994,
+    "process_peak_rss_bytes": 49090560,
+    "cgroup": {
+      "memory.max": "536870912",
+      "memory.peak": "37756928",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "cpu.max": "100000 100000"
+    },
+    "provider_constructed": false,
+    "total_provider_calls": 0
+  },
+  "browser_fixture": {
+    "passed": 4,
+    "total": 4,
+    "checks": {
+      "distinct_threshold_and_cutoff_in_order": true,
+      "abbreviated_tie_and_preference_use_prior_programme": true,
+      "above_cutoff_keeps_uncertainty": true,
+      "switch_keeps_both_requested_details": true
+    },
+    "provider_calls": 0,
+    "source_links_in_first_answer": [
+      "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+      "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/"
+    ],
+    "recording_frames": 10,
+    "recording_bytes": 686591,
+    "evidence_sha256": {
+      "CampusAI-closeout-admission-paths-browser.json": "40a88fd5c50867624665c872c4c1356341df37089332242c11410116f7a12b8e",
+      "recording.json": "a5031aa7eac98700e7dd4f9b7dcc886c523864c44c3d4a9af6daaaf55bf7e1d5",
+      "web-session.mp4": "d3dc1cda706048b90b792e0b2cf1780b77194118e0f83bf6c4c7ff1aef33594c",
+      "A1.png": "f028bae32bd85464a6c7cdb2d59a0e04c58ccc61a5b6ad6f8f1318ca3bbc0add",
+      "A2.png": "65d7f3e50ff68f7f5d0ff0d36aa8cc88cee18f1e36a2bc4fefaa00b7b0bc6c1a",
+      "A3.png": "1b1d0222f3ab299229c46e7d73159814cef95d3bb7485a2bc16fe0d55efd7dc0",
+      "A4.png": "651b65b756f5cc42ef003b13f8762890a3ef60dcb9b108e4efbf6819f88097e8"
+    }
+  },
+  "limits": "CI startup with disabled provider and separately verified local Chrome development IO. No native acceptance, hosted metrics or deployment verification."
+}

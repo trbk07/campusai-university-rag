@@ -5,10 +5,11 @@
 The current closeout is **NOT_MET**. The 30 November release evidence below
 binds its own candidate only. The [current closeout audit](UET_CLOSEOUT_AUDIT.md)
 tracks regressions, candidate parity and the outstanding acceptance gates.
-The `5e6c200` candidate passed the full CI and Lite startup gates. Its
-[tested OCI receipt](evidence/uet-closeout-20261210/tested-lite-oci.json) binds
-the CI artifact to the exact container used for the 512 MiB startup check.
-This candidate is pending native acceptance and deployment.
+The `ccbfc4e` candidate fixed three remaining admissions path defects. Its
+[tested OCI receipt](evidence/uet-closeout-20261210/tested-lite-oci-ccbfc4e.json)
+binds the exact image used for the 512 MiB startup check. Four development
+turns passed through local Chrome with the provider disabled. This candidate
+is pending native acceptance and deployment.
 
 ## Historical Release — 30 November 2026 — `T8` Public Launch Complete (`v1.0.0`, `$0` Free Tier) & `post_t7_final` `PASS_6_OF_6`
 

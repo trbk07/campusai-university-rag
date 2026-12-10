@@ -9,10 +9,12 @@ November account, security and restart measurements below describe that
 historical deployment. See the [closeout audit](UET_CLOSEOUT_AUDIT.md) for the
 remaining runtime receipts.
 
-Candidate `5e6c200` has a CI-tested OCI archive. The downloaded archive passed
+Candidate `ccbfc4e` has a CI-tested OCI archive. The downloaded archive passed
 local verification against the same runtime and container records. The public
-readiness response still gives no backend commit or image digest, and the
-public JavaScript matched `ebbaa4e` on 10 December. [Tested OCI receipt](evidence/uet-closeout-20261210/tested-lite-oci.json).
+readiness response still gave no backend commit or image digest in the most
+recent read-only check, and the public JavaScript matched `ebbaa4e` on 10 December.
+[Current tested OCI](evidence/uet-closeout-20261210/tested-lite-oci-ccbfc4e.json) ·
+[Earlier `5e6c200` receipt](evidence/uet-closeout-20261210/tested-lite-oci.json).
 
 ### Compare the candidate and deployment
 

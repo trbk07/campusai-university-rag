@@ -1,6 +1,6 @@
 # CampusAI final acceptance audit
 
-**Status: NOT_MET.** The historical v1.0.0 delivery remains valid for its frozen candidate and cohort. This audit covers the subsequent product changes in candidate `5e6c200207148df92d13405b099554cae0c98ccd`. The held-out cohorts and journals remain unchanged. The production reports describe exploratory runs, and the new candidate is pending independent acceptance.
+**Status: NOT_MET.** The historical v1.0.0 delivery remains valid for its frozen candidate and cohort. The current serving candidate is `ccbfc4ebcdce44af2e2764c17f7097f51776e95e`. Prior receipts identify their own candidates. The held-out cohorts and journals remain unchanged. The production reports describe exploratory runs, and the new candidate is pending independent acceptance.
 
 ## Master Plan v3.3 evidence
 
@@ -255,6 +255,17 @@ controls. These results cover the local paths. The serving code has changed
 since the previous Lite build, so its OCI receipt remains bound to `5e6c200`.
 Fresh native acceptance and production parity remain open.
 [Repair regression receipt](evidence/uet-closeout-20261210/admission-paths-regression.json).
+
+Full [GitHub Actions CI](https://github.com/trbk07/campusai-university-rag/actions/runs/48501487390) passed.
+GitHub Actions also built and tested a new Lite OCI for `ccbfc4e`, and the local
+archive independently matches the CI receipt. The 512 MiB Linux fixture
+reached readiness in 0.486 s, with 49,090,560 bytes process peak RSS. Four
+development turns also passed through the matching local WSGI and Chrome
+interface with the provider disabled. The rendered citation links on the
+first answer point to the separate threshold and cutoff notices. The video
+was retained locally and all ten encoded frames decoded successfully.
+Production deployment and native acceptance are still open.
+[New OCI and browser receipt](evidence/uet-closeout-20261210/tested-lite-oci-ccbfc4e.json).
 
 ## Native and public acceptance proposal
 

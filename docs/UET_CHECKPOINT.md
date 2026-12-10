@@ -4,9 +4,11 @@
 
 The latest production diagnostic confirms admissions follow-up and HSA failures.
 The [closeout audit](UET_CLOSEOUT_AUDIT.md) distinguishes those failures from
-the historical acceptance receipts. Candidate `5e6c200` includes the local
-HSA, cutoff, tuition and provider handling fixes. It passed GitHub Actions CI
-and produced a verified [Lite OCI artifact](evidence/uet-closeout-20261210/tested-lite-oci.json).
+the historical acceptance receipts. Candidate `ccbfc4e` includes the local
+HSA, cutoff, tuition and provider handling fixes plus the latest formatting,
+abbreviated preference and combined cutoff/priority fixes. The latest
+[Lite OCI artifact](evidence/uet-closeout-20261210/tested-lite-oci-ccbfc4e.json)
+and the four local Chrome admissions checks are verified.
 Preserve the locked results. Fresh native evaluation and promotion remain
 pending verified free-tier headroom and explicit scope authorization.
 
