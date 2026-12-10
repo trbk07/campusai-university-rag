@@ -1,0 +1,27 @@
+{
+  "kind": "fresh_independent_acceptance_draft_preflight",
+  "status": "DRAFT_UNREVIEWED_UNRUN",
+  "source_candidate_at_draft": "ccbfc4ebcdce44af2e2764c17f7097f51776e95e",
+  "questions": 40,
+  "conversations": 10,
+  "scoring_groups": {
+    "source_required": 32,
+    "boundary": 4,
+    "conversation": 4
+  },
+  "canonical_journals_checked": 168,
+  "canonical_registry_sha256": "8f336acfdd75936a7be5aff918a5983c5744c5b04863f8d321530537361c6a54",
+  "recent_evidence_files_checked": 77,
+  "recent_evidence_distinct_digests": 240,
+  "exact_overlaps": 0,
+  "questions_sha256": "464e7a20d3972685ae2662a3945d3f6a105b830ca2103c7012325c81d37f2020",
+  "gold_sha256": "6bdc07108ea85e19f0b05c9cbdfd14d64db23ac2459dea26b0780eedeebf92db",
+  "provider_requests": 0,
+  "heldout_questions_read": 0,
+  "independent_reviewer_verified": false,
+  "limits": "Draft only. The author also drafted the rubric. No claim of semantic novelty across undisclosed historical cohorts. Exact lock checks only.",
+  "review_protocol_sha256": "5b2c3a8cce8a630abbe810eb9d7b2498187c6711cfe8702c2555c6dba7b7a638",
+  "committed_at_utc": "2026-12-10T08:14:59.816213+00:00",
+  "journal_created": false,
+  "authorization_confirmed_for_execution": false
+}

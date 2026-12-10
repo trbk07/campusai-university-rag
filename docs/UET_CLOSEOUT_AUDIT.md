@@ -297,3 +297,14 @@ each prior allocation retain their existing scope.
    Keep the deployment ID and rollback digest in the receipt. Reserve four fresh
    smoke turns after promotion, within the approved allowance, for answer,
    citation navigation, contextual follow-up and a valid out-of-scope response.
+
+### Independent bank drafting progress
+
+The current candidate has a draft of 40 fresh turns in ten conversations:
+32 questions requiring official evidence, four boundary turns and four
+conversational turns. The same author drafted the questions and rubric. Exact
+digest preflight found no overlap in the canonical registry, 168 journals or
+240 recent question digests. The question bytes, offline rubric and review
+protocol have separate commitments. They remain outside serving and require
+independent review before finalizing the bank. No browser query or reservation
+was made. [Draft commitment and preflight](evidence/uet-closeout-20261210/independent40-draft-preflight.json).
