@@ -867,3 +867,9 @@ fixture recorded 7 EVAL requests on a one-call flow, 13 with a repair and 1 on a
 denial. These figures are fixture measurements. Current hosted usage and
 restart durability remain open.
 [Local quota receipt](docs/evidence/uet-closeout-20261210/local-quota-preflight.json).
+
+The December 10 static parity check matched HTML and CSS and found that public
+JavaScript still matches `ebbaa4e`. The production gate remains open. The
+runtime notes record the verified platform rollback limits and the paired
+frontend/backend evidence still needed.
+[Runtime and recovery](docs/UET_PUBLIC_RUNTIME.md#current-comparison-and-release-recovery).

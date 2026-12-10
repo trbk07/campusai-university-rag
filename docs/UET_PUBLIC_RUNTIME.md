@@ -57,6 +57,39 @@ retained archive with digest preservation and compare the registry's returned
 manifest digest to `oci_manifest_digest` before selecting that digest on Render.
 The workflow itself only produces GitHub Actions artifacts.
 
+### Current comparison and release recovery
+
+The December 10 HTTPS fetch matched the candidate HTML and CSS byte for byte.
+The served JavaScript matched the tracked bytes at `ebbaa4e` and differed
+from `ccbfc4e`. The match identifies a file, with the Vercel deployment
+identity still unverified.
+[Static asset comparison](evidence/uet-closeout-20261210/current-frontend-parity.json).
+
+The tracked `render.yaml` uses a Git-backed build. Before any authorized
+switch to an image-backed build, record the current successful Render deploy
+ID, its source and commit, the backing-source settings, and the immediately
+previous Vercel production deployment ID and frontend hashes. Keep the previous
+working backend and frontend pair together, including the frontend's API
+origin. A source switch itself triggers a Render deployment. An image-backed
+rollback requires the registry to still serve the exact old digest. Render
+Free exposes the two most recent prior deploys for rollback, and Vercel Hobby
+Instant Rollback applies to the immediately previous production deployment.
+Capture the actual eligible IDs before promotion. The historical release tag
+remains a source reference.
+[Render source changes](https://render.com/changelog/change-your-services-backing-repo-or-image-in-the-render-dashboard) ·
+[Render rollback](https://render.com/docs/rollbacks) ·
+[Render Free](https://render.com/docs/free) ·
+[Vercel Instant Rollback](https://vercel.com/docs/instant-rollback).
+
+If the backend URL changes, reverse traffic at the frontend to the retained
+deployment and verify that its old API origin is still available. If the URL
+stays fixed, restore the former backend deployment and frontend deployment as
+a pair if their contracts differ. Check the live deploy IDs, backend identity,
+three static hashes, CORS, readiness and approved smoke results after recovery.
+Preserve the existing RemoteKV counter state throughout. The rollback IDs,
+registry artifact availability and hosted recovery have yet to be verified
+for this release.
+
 ## Verified Live Stream B (`H1–H3`) Staging Receipt - 30 November 2026 (Asia/Bangkok)
 
 All `H1–H3` prerequisites are verified live at `$0` (zero billing/credit card, commit `1c3e6427`):

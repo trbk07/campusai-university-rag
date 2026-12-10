@@ -1,0 +1,63 @@
+{
+  "kind": "current_uet_frontend_parity_preflight",
+  "checked_at_utc": "2026-12-10T08:24:46.228715+00:00",
+  "source_commit": "ccbfc4ebcdce44af2e2764c17f7097f51776e95e",
+  "public_origin": "https://uet-admissions.vercel.app",
+  "local_frontend_build": {
+    "kind": "uet_static_frontend_build",
+    "api_origin": "https://campusai-uet-admissions-api.onrender.com",
+    "files": {
+      "index.html": {
+        "source": "src/campusai/ui/pages/admissions.html",
+        "source_sha256": "d967fff95984936ed08bed9aefc72241d664b424636f72d2a71fdc5410a09df5",
+        "sha256": "b45415726f534a24d86810652a5f534d72deedcd8bf73890a0bef1e5c7307789",
+        "bytes": 7977
+      },
+      "uet-assets/admissions.css": {
+        "source": "src/campusai/ui/styles/admissions.css",
+        "source_sha256": "5fe11e97c7aeac768102e8abb7118f691f1fdcf94662de5fe59263c416bbaec9",
+        "sha256": "5fe11e97c7aeac768102e8abb7118f691f1fdcf94662de5fe59263c416bbaec9",
+        "bytes": 27536
+      },
+      "uet-assets/admissions.js": {
+        "source": "src/campusai/ui/scripts/admissions.js",
+        "source_sha256": "6f8375f82ec0b8c03662bdc1f3ee97a8854ab5fc24997434fe8f6bd54bac1ed0",
+        "sha256": "6f8375f82ec0b8c03662bdc1f3ee97a8854ab5fc24997434fe8f6bd54bac1ed0",
+        "bytes": 69564
+      }
+    },
+    "deployed": false,
+    "inference_verified": false,
+    "secrets_included": false
+  },
+  "public_assets": {
+    "index.html": {
+      "sha256": "b45415726f534a24d86810652a5f534d72deedcd8bf73890a0bef1e5c7307789",
+      "bytes": 7977,
+      "matches_candidate": true
+    },
+    "uet-assets/admissions.css": {
+      "sha256": "5fe11e97c7aeac768102e8abb7118f691f1fdcf94662de5fe59263c416bbaec9",
+      "bytes": 27536,
+      "matches_candidate": true
+    },
+    "uet-assets/admissions.js": {
+      "sha256": "89b2bfcee434f025f7db6ddde075db64fe1e121f50416b57ded8e287f9865543",
+      "bytes": 69049,
+      "matches_candidate": false
+    }
+  },
+  "provider_requests": 0,
+  "deployment_changed": false,
+  "tracked_js_comparisons": {
+    "ebbaa4e870af33eb1fd5ed9e4495b4446504c1b2": {
+      "js_sha256": "89b2bfcee434f025f7db6ddde075db64fe1e121f50416b57ded8e287f9865543",
+      "matches_public_js": true
+    },
+    "ccbfc4ebcdce44af2e2764c17f7097f51776e95e": {
+      "js_sha256": "6f8375f82ec0b8c03662bdc1f3ee97a8854ab5fc24997434fe8f6bd54bac1ed0",
+      "matches_public_js": false
+    }
+  },
+  "control_plane_identity_verified": false
+}
