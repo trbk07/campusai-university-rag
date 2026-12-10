@@ -90,6 +90,16 @@ Preserve the existing RemoteKV counter state throughout. The rollback IDs,
 registry artifact availability and hosted recovery have yet to be verified
 for this release.
 
+Both retained Lite archives (`5e6c200` and `ccbfc4e`) were read back from
+disk. Their archive, manifest and configuration digests match the CI receipts.
+The embedded BM25 index and source registry also match, along with six
+selected files checked against their respective Git blobs. Both image
+configurations declare the expected public server entry point and non-root
+UID. Docker's local engine was unavailable for a fresh restart. The older
+image is a local fallback reference. The actual prior production deployment
+and its eligible rollback target still need control-plane evidence.
+[Retained archive integrity](evidence/uet-closeout-20261210/retained-oci-fallback-integrity.json).
+
 ## Verified Live Stream B (`H1–H3`) Staging Receipt - 30 November 2026 (Asia/Bangkok)
 
 All `H1–H3` prerequisites are verified live at `$0` (zero billing/credit card, commit `1c3e6427`):
