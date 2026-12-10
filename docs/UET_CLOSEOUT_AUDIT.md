@@ -357,3 +357,12 @@ The native observer also counts provider-reported model versions separately
 from the configured model and reports how many attempts omitted that field.
 The fixture verified one reported version and one transport failure with no
 version. Failed or incomplete observations cannot establish model parity.
+
+The native browser collector now rejects stale conversation history before
+the request reaches the provider. It checks that a reset clears history and
+prior-turn metadata, and that a follow-up includes the latest previously
+accepted user message from the same session. It allows the browser to drop
+older history for size limits. An offline check of twelve archived G3
+development requests matched the expected session in all ten starts and both
+follow-ups. Nineteen focused tests passed. This check covers browser request
+isolation and does not score the model's use of context.

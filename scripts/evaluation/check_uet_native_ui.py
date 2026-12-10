@@ -124,6 +124,20 @@ def bind_runtime_index(root, index, profile, manifest_override=None):
     return {str(path.relative_to(root)): sha256(path.read_bytes()).hexdigest() for path in files}, manifest
 
 
+def browser_history_matches(body, prior_questions):
+    """The browser can trim a prefix, but must not borrow a different session."""
+    history = body.get("history")
+    if not isinstance(history, list) or any(
+        not isinstance(message, dict) or message.get("role") not in {"user", "assistant"}
+        or not isinstance(message.get("content"), str) for message in history
+    ):
+        return False
+    if not prior_questions:
+        return not history and not body.get("last_turn_meta")
+    users = [message.get("content") for message in history if message.get("role") == "user"]
+    return bool(users) and users == prior_questions[-len(users):]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -213,6 +227,7 @@ def main():
     receipt['runtime_sha256'].update(index_hashes)
     app = close = server = browser = video = None
     pending, trace = {}, []
+    prior_questions = []
     guard = threading.Lock()
     thread = None
     observation = ExitStack()
@@ -272,6 +287,11 @@ def main():
                     start("409 Conflict", [("Content-Type", "application/json")])
                     return [b'{"error":"unreserved_or_repeated_question"}']
                 pending["sent"] = True
+                history_matches = browser_history_matches(body, pending["prior_questions"])
+            if not history_matches:
+                start("409 Conflict", [("Content-Type", "application/json")])
+                trace[-1]["diagnostic"] = "browser_history_missing_or_out_of_session"
+                return [b'{"error":"browser_history_missing_or_out_of_session"}']
             started = time.perf_counter()
             with observed_request() as pipeline:
                 response = b"".join(app(environ, start))
@@ -304,11 +324,12 @@ def main():
                     raise ValueError("candidate_changed_before_request")
             if turn["reset"]:
                 browser.evaluate("document.querySelector('#new-chat').click()")
+                prior_questions.clear()
             digest = question_digest(turn["question"])
             journal.execute("INSERT INTO attempts VALUES(?,?,?,?,NULL)",
                             (digest, number, "reserved", json.dumps(turn, ensure_ascii=False)))
             with guard:
-                pending.update(digest=digest, sent=False)
+                pending.update(digest=digest, sent=False, prior_questions=prior_questions.copy())
             browser.evaluate("document.querySelector('#question').value=" + json.dumps(turn["question"]))
             time.sleep(3)
             browser.evaluate("document.querySelector('#send').click()")
@@ -318,6 +339,12 @@ def main():
             if record is None:
                 raise RuntimeError("native_request_unfinished_or_transport_failed")
             record['case_id'] = turn.get('id', str(number))
+            result = record["response"]
+            if (record["http_status"] == 200 and isinstance(result.get("answer"), str)
+                    and isinstance(result.get("citations"), list)
+                    and result.get("status") in {"answered", "clarification"}
+                    and result.get("policy_reason") != "vague_clarify"):
+                prior_questions.append(record["request"]["question"])
             journal.execute("UPDATE attempts SET status=?,request=?,response=? WHERE digest=?",
                             ("completed" if record["http_status"] == 200 else "failed",
                              json.dumps(record["request"], ensure_ascii=False),

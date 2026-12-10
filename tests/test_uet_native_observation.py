@@ -16,7 +16,9 @@ from campusai.rag.uet_answer import answer_uet
 from campusai.rag.uet_nlu import understand_turn_with_llm
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
-from scripts.evaluation.check_uet_native_ui import bind_runtime_index, load_cohort, remaining_cohort, stop_for_service_error
+from scripts.evaluation.check_uet_native_ui import (
+    bind_runtime_index, browser_history_matches, load_cohort, remaining_cohort, stop_for_service_error,
+)
 from scripts.release.native_journal import question_digest
 from scripts.evaluation.uet_native_observation import observed_request, observe_pipeline
 
@@ -94,6 +96,18 @@ def test_observer_retains_distinct_concurrent_ranked_evidence_lists(monkeypatch)
     assert (completed_last['started_monotonic_ns'] < completed_first['started_monotonic_ns']
             <= completed_first['completed_monotonic_ns'] <= completed_last['completed_monotonic_ns'])
     assert trace['routing_and_retrieval'] == completed_last
+
+
+def test_browser_capture_requires_latest_in_session_user_turn_and_clean_reset():
+    current = {'role': 'user', 'content': 'current session'}
+    foreign = {'role': 'user', 'content': 'another session'}
+    assistant = {'role': 'assistant', 'content': 'response'}
+    assert browser_history_matches({'history': []}, [])
+    assert browser_history_matches({'history': [current, assistant]}, ['trimmed', 'current session'])
+    assert not browser_history_matches({'history': [current, assistant]}, [])
+    assert not browser_history_matches({'history': [], 'last_turn_meta': {'year': 2026}}, [])
+    assert not browser_history_matches({'history': [foreign, current]}, ['current session'])
+    assert not browser_history_matches({'history': [assistant]}, ['current session'])
 
 
 def test_observer_preserves_multiline_semantic_prompt_and_keeps_token_denominators(monkeypatch):
