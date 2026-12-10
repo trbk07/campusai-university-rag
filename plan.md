@@ -844,3 +844,11 @@ A public read-only check matched the Vercel JS to `ebbaa4e` and observed the
 expanded corpus on the Render readiness endpoint. Candidate deployment and
 production performance remain open. The README now scopes historical local
 checks and preserves distinct acceptance, development and exploratory results.
+
+Controlled WSGI checks on the pre-quota baseline, post-quota reference and
+`5e6c200` candidate passed 6/6, 4/6 and 6/6 respectively. The reference reused
+a contextual answer twice, lowering fixture call counts from four to two at
+the expense of context isolation. Both the original and candidate retained the
+zero-call standalone cache hit and verified tuition lookup. The matched G3
+development draft replays preserved 32/32 valid drafts and blocked 6/6 negative
+controls at all three commits. [Comparison and limits](docs/evidence/uet-closeout-20261210/offline-routing-g3-comparison.json).

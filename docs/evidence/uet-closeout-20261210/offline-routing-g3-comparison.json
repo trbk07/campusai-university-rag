@@ -1,0 +1,172 @@
+{
+  "kind": "closeout_offline_validator_and_routing_comparison",
+  "versions": {
+    "before_quota": "d50423e",
+    "after_quota": "dc9eafe",
+    "candidate": "5e6c200"
+  },
+  "new_provider_requests": 0,
+  "heldout_queries": 0,
+  "runtime_changed": false,
+  "routing_fixture": {
+    "corpus": "uet-expanded-official-20261205-html-a33de836b201",
+    "corpus_hash": "d418e5903aaa9ad69f5c6e94e4ab05c494c9aff4233e55f487f1bb5452e6fc55",
+    "fixture_sha256": "1089a398646ddb7f6adfea705f04c800751d0ad7492a87ce271707ffb0cef9eb",
+    "cases_per_version": 6,
+    "results": {
+      "before_quota": {
+        "warm_with_orange_context": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 8827,
+          "citations": 0
+        },
+        "new_session_same_question": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 8754,
+          "citations": 0
+        },
+        "other_session_same_question": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 8827,
+          "citations": 0
+        },
+        "standalone_knowledge_initial": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 8746,
+          "citations": 0
+        },
+        "standalone_knowledge_repeat": {
+          "meets_fixture_expectation": true,
+          "cache_hit": true,
+          "fixture_calls": 0,
+          "fixture_prompt_utf8_bytes": 0,
+          "citations": 0
+        },
+        "annual_tuition": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 0,
+          "fixture_prompt_utf8_bytes": 0,
+          "citations": 1
+        }
+      },
+      "after_quota": {
+        "warm_with_orange_context": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 8827,
+          "citations": 0
+        },
+        "new_session_same_question": {
+          "meets_fixture_expectation": false,
+          "cache_hit": true,
+          "fixture_calls": 0,
+          "fixture_prompt_utf8_bytes": 0,
+          "citations": 0
+        },
+        "other_session_same_question": {
+          "meets_fixture_expectation": false,
+          "cache_hit": true,
+          "fixture_calls": 0,
+          "fixture_prompt_utf8_bytes": 0,
+          "citations": 0
+        },
+        "standalone_knowledge_initial": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 8746,
+          "citations": 0
+        },
+        "standalone_knowledge_repeat": {
+          "meets_fixture_expectation": true,
+          "cache_hit": true,
+          "fixture_calls": 0,
+          "fixture_prompt_utf8_bytes": 0,
+          "citations": 0
+        },
+        "annual_tuition": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 0,
+          "fixture_prompt_utf8_bytes": 0,
+          "citations": 1
+        }
+      },
+      "candidate": {
+        "warm_with_orange_context": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 10823,
+          "citations": 0
+        },
+        "new_session_same_question": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 10750,
+          "citations": 0
+        },
+        "other_session_same_question": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 10823,
+          "citations": 0
+        },
+        "standalone_knowledge_initial": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 1,
+          "fixture_prompt_utf8_bytes": 10742,
+          "citations": 0
+        },
+        "standalone_knowledge_repeat": {
+          "meets_fixture_expectation": true,
+          "cache_hit": true,
+          "fixture_calls": 0,
+          "fixture_prompt_utf8_bytes": 0,
+          "citations": 0
+        },
+        "annual_tuition": {
+          "meets_fixture_expectation": true,
+          "cache_hit": false,
+          "fixture_calls": 0,
+          "fixture_prompt_utf8_bytes": 0,
+          "citations": 1
+        }
+      }
+    }
+  },
+  "historical_draft_replay": {
+    "gate": "PASS",
+    "identical_case_results_across_versions": true,
+    "attempts_with_response_record": 55,
+    "validator_denominator": 47,
+    "historical_valid_preserved": "32/32",
+    "negative_controls_blocked": "6/6",
+    "provider_failure_records_not_scored_in_validator": 8
+  },
+  "local_raw_artifacts_sha256": {
+    "CampusAI-closeout-G3-d50423e.json": "ec279e0e19ebe7d6f3810bb8f87e00266d1d7e76f4ee9cad3b7168e1d6d807bb",
+    "CampusAI-closeout-routes-v2-d50423e.json": "e94a726f2f7c46a77e1aefbd3f463658b3027a8614b14a6e93dd9fb9514adcc6",
+    "CampusAI-closeout-G3-dc9eafe.json": "d06bfc2b20e0e72e0f8a84467b1926b1762eb05a6da1ba6cd625c15e87576b07",
+    "CampusAI-closeout-routes-v2-dc9eafe.json": "4967ae214cd751ae2a02ab361ab022c832430168fbc75a9aa4d18f638139221c",
+    "CampusAI-closeout-G3-5e6c200.json": "122a10498dc61a2afcd7bc0f1ea1fae58161adbf407d86a7a60845a7ec2d0014",
+    "CampusAI-closeout-routes-v2-5e6c200.json": "24274df2de55793dc3dac27abd523516cdc211805dc245e3ba0bf027a2be0f07"
+  },
+  "limits": [
+    "Routing was tested on WSGI with an intentionally scripted provider and fictional session values. Fixture prompt bytes and method calls are not Gemini tokens or traffic.",
+    "Draft replay uses old development records and does not measure new answer quality, retrieval, or production behavior."
+  ]
+}

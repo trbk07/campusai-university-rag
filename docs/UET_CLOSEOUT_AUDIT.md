@@ -19,7 +19,7 @@
 | T8.1–T8.4, public release, smoke, receipt and tag | Historical `v1.0.0` tag and [public smoke](evidence/uet-public-smoke-20261130/smoke-summary.json). | PARTIAL. Browser runs establish public answers and bind the frontend JS to `ebbaa4e`, and identify the 323-record snapshot. Backend SHA, image digest, prompt/guard and model settings still have no matching current deployment receipt. A new launch remains gated. |
 | P1.1–P1.3, direct lookup and intent | Post-release implementation and [intent/answer checks](../tests/test_uet_optimization.py). | PARTIAL. Exact lookup is useful for unambiguous questions; misses in HSA and admissions intent remain in current web evidence. |
 | P2.1–P2.3, context, revisions and multi-intent | [Prior recovery notes](../plan.md#production-conversation-follow-up-triage-2026-12-09). | NOT_MET. The two production cohorts contain lost score context, missed comparisons, unsupported advising and unanswered segments. |
-| P3.1–P3.3, quota, caching and error state | The quota change begins at `872b194` and changes provider routing and retry, RemoteKV/cache, NLU and direct answer selection. | PARTIAL. The retained comparison proves one equivalent tuition result fell from one provider request to zero. It does not establish an overall cost or conversational quality improvement. The prior cohorts differ in eligible responses and provider failures. |
+| P3.1–P3.3, quota, caching and error state | The quota change begins at `872b194` and changes provider routing and retry, RemoteKV/cache, NLU and direct answer selection. | PARTIAL. A historical matched tuition question fell from one provider request to zero with equivalent output. The controlled three-version replay confirms that the candidate repairs contextual cache reuse while retaining two valid zero-call paths. Overall provider savings and live conversational quality remain unmeasured on this candidate. |
 | P4.1–P4.3, presentation and UI | Historical live and fixture captures were retained. | PARTIAL. The local candidate preserves multiplication operators, citation links and clipboard text. Isolated Chrome also verified 25-chat history, keyboard table scrolling at 390 × 844 and simulated quota recovery. Public parity remains open. |
 | Later checkbox groups in plan sections 6–11, and sections 12–16 | The plan records implementation, historical browser evaluations, local corpus views and UI diagnostics for those versions. | PARTIAL. Map each to current checks rather than transferring historic passes. The live admission regression outweighs green offline results for current acceptance. |
 | Closeout deliverables and VDT score | Existing README, final report, checkpoint, runtime notes, historical ledger and rollback tag remain available. [VDT protocol](VDT_EVALUATION_PLAN.md) describes a different historical multi-university cohort. | NOT_MET. No defensible 9.3/10 current score. Update current documents only when mapped to candidate-bound receipts. |
@@ -175,6 +175,26 @@ The historical local runner checked expected/excluded text and citation
 presence. Its outputs contain no ranked evidence or claim-level citation
 judgments sufficient to support the former README recall and precision claims.
 The frozen historical reports and raw outcomes remain available.
+
+## Three-version offline comparison
+
+Ran the same frozen development draft replay and controlled WSGI checks on
+`d50423e` before quota changes, `dc9eafe` after them, and candidate `5e6c200`.
+Each used the same development draft inputs and the WSGI checks used the same
+323-record corpus and scripted provider. The historical development replay
+preserved 32/32 reviewed valid drafts and blocked 6/6 negative controls at all
+three commits, with identical per-case results. Eight provider-failure records
+remain outside the validator denominator of 47. This gives no evidence of a
+validator regression on the saved inputs.
+
+All six WSGI expectations passed before the quota change and in the candidate.
+Only four passed on `dc9eafe`. It reused a context-specific reply in two other
+fictional contexts and avoided two fixture invocations as a result. The
+candidate retained the standalone exact answer cache and the sourced tuition
+lookup with zero fixture calls on those paths. This confirms one concrete
+mechanism behind lost context and quantifies its call-count trade-off in the
+fixture. Latency, native tokens and overall Gemini savings remain open.
+[Offline comparison receipt](evidence/uet-closeout-20261210/offline-routing-g3-comparison.json).
 
 ## Native and public acceptance proposal
 
