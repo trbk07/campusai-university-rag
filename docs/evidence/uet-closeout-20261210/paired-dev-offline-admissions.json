@@ -1,0 +1,39 @@
+{
+  "kind": "candidate_deterministic_development_diagnostic",
+  "candidate": "5e6c200207148df92d13405b099554cae0c98ccd",
+  "native_provider_requests": 0,
+  "heldout_queries": 0,
+  "tested_conversations": 1,
+  "turns": 4,
+  "verdicts": {
+    "PASS": 1,
+    "PARTIAL": 2,
+    "FAIL": 1
+  },
+  "findings": [
+    {
+      "case": "A1",
+      "outcome": "PARTIAL",
+      "observation": "Both numbers and sources were present, but a formatting instruction drew an out-of-scope preamble. Removing it removed the preamble."
+    },
+    {
+      "case": "A2",
+      "outcome": "FAIL",
+      "observation": "Unaccented abbreviations lost the prior programme. An expanded accented paraphrase resolved the existing programme, year, score and preference."
+    },
+    {
+      "case": "A3",
+      "outcome": "PASS",
+      "observation": "The hypothetical higher score carried prior context and did not inherit the equal-score preference restriction."
+    },
+    {
+      "case": "A4",
+      "outcome": "PARTIAL",
+      "observation": "Switching programme was correct. The tie-break-specific answer omitted the requested cutoff. A cutoff-only control returned the correct cutoff."
+    }
+  ],
+  "raw_artifacts_sha256": {
+    "CampusAI-closeout-dev-admissions-offline.json": "4642f9dbdbd2c556409120ab7e1630b95374bdb6cc731130468b7ffcaa509f2b",
+    "CampusAI-closeout-dev-admissions-offline-controls.json": "55f02d9d99e3b0362379c375e627010c92ad2425a04b8926f912a9c097e310df"
+  }
+}

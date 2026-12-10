@@ -217,6 +217,27 @@ journal. The older T7 runner and its frozen protocol retain their historical
 index. The dry run did not contact Gemini or exercise a held-out cohort.
 [Lite harness preflight receipt](evidence/uet-closeout-20261210/lite-native-preflight.json).
 
+## Paired development preflight and deterministic results
+
+Two four-turn development conversations and their rubric were committed by
+digest before collecting any answers. Read-only preflight found no exact
+overlap across the canonical registry, 168 journals and 232 digests from
+recent local evidence. These questions are for comparison and repair. The
+independent acceptance set retains separate conversations and fact families.
+[Development commitment](evidence/uet-closeout-20261210/paired-dev-commitment.json).
+
+The admissions conversation ran on the candidate with the provider disabled.
+The result was one pass, two partials and one failure. The score above the
+published cutoff correctly kept the reference programme and treated the
+preference rule as a tie-break. Three matched controls isolated the other
+behaviors. Removing the formatting instruction removed an irrelevant scope
+refusal. Expanding the unaccented shorthand restored programme carryover and
+the preference comparison. Asking for the cutoff alone returned the correct
+number, while adding the tie-break activated the priority formatter and
+omitted the cutoff. These are deterministic product findings; the result says
+nothing about how the model would respond. The open conversation was not sent.
+[Deterministic observations](evidence/uet-closeout-20261210/paired-dev-offline-admissions.json).
+
 ## Native and public acceptance proposal
 
 The following allocation requires separate owner approval and current free-tier

@@ -1,0 +1,33 @@
+{
+  "kind": "closeout_paired_development_commitment",
+  "sealed_utc": "2026-12-10T07:58:20.329109+00:00",
+  "source_commits": {
+    "before_quota": "d50423e2cfaf9d298ae5351176f942209f8e8351",
+    "after_quota": "dc9eafef54136246be99d92869b5a26ab3cb7915",
+    "candidate": "5e6c200207148df92d13405b099554cae0c98ccd",
+    "preflight_tool": "1b03e43e2a497da1511bcb6655dae92e3671c0e1"
+  },
+  "index": "uet-expanded-official-20261205-html-a33de836b201",
+  "questions": 8,
+  "conversations": 2,
+  "canonical_journals_checked": 168,
+  "recent_local_evidence_files_checked": 66,
+  "recent_local_digests_checked": 232,
+  "known_exact_lock_overlaps": 0,
+  "provider_requests": 0,
+  "journal_created": false,
+  "submission_authorized_by_this_receipt": false,
+  "independent_acceptance_bank": false,
+  "commitments_sha256": {
+    "CampusAI-closeout-dev-rubric.md": "f4028fbe766840157033a0cda08898d6006d06ec632356dfd207f98e0b610a56",
+    "CampusAI-closeout-dev-admissions.json": "b4c11baa0d85aae86dc164861dee6e33caf2cd42f87e15064ca15cb4793e2e21",
+    "CampusAI-closeout-dev-admissions-preflight.json": "5514717a24c397939032be4ca6a28997dbe90a90407ab08f0355233085f4b0c0",
+    "CampusAI-closeout-dev-conversation.json": "8b4dd3d2315d77a2d1c1a9303137e47f6a18e653cf8803edbdd14c6e9eabeb34",
+    "CampusAI-closeout-dev-conversation-preflight.json": "5514717a24c397939032be4ca6a28997dbe90a90407ab08f0355233085f4b0c0"
+  },
+  "sources": [
+    "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-nguong-bao-dam-chat-luong-dau-vao-va-quy-doi-diem-trong-xet-tuyen-dhcq-nam-2026/",
+    "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2026/"
+  ],
+  "limitations": "Exact digest checks verify the identified archives and canonical lock registry. This commitment is for development only, carries no submission authority, and does not grade any response."
+}
