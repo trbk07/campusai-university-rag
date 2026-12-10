@@ -860,3 +860,10 @@ CI-tested OCI archive and rechecked the canonical registry and 168 retained
 journals. No exact repeats were found and no provider request was made.
 Independent gold review, native development comparison and real acceptance
 remain open. [Offline receipt](docs/evidence/uet-closeout-20261210/independent40-offline-verified.json).
+
+The current quota implementation passed eight focused tests for concurrent
+admission, quota accounting, restart and failure handling. The loopback KV
+fixture recorded 7 EVAL requests on a one-call flow, 13 with a repair and 1 on a
+denial. These figures are fixture measurements. Current hosted usage and
+restart durability remain open.
+[Local quota receipt](docs/evidence/uet-closeout-20261210/local-quota-preflight.json).

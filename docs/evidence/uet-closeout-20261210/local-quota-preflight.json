@@ -1,0 +1,54 @@
+{
+  "kind": "remote_kv_command_budget_measurement",
+  "upstash_monthly_limit": 500000,
+  "phases": {
+    "cold_boot_init": {
+      "phase": "cold_boot_init",
+      "eval_commands": 3,
+      "lua_redis_calls_static": 19
+    },
+    "healthy_query_0_repair": {
+      "phase": "healthy_query_0_repair",
+      "eval_commands": 7,
+      "lua_redis_calls_static": 22
+    },
+    "query_with_1_repair": {
+      "phase": "query_with_1_repair",
+      "eval_commands": 13,
+      "lua_redis_calls_static": 33
+    },
+    "rate_limit_denied_429": {
+      "phase": "rate_limit_denied_429",
+      "eval_commands": 1,
+      "lua_redis_calls_static": 11
+    }
+  },
+  "monthly_projection_300_rpd": {
+    "assumed_queries_per_month": 9000,
+    "assumed_repair_rate": 0.2,
+    "assumed_cold_boots_per_month": 30,
+    "projected_billed_eval_commands": 73890,
+    "pct_of_upstash_free_limit": 14.78,
+    "projected_weighted_static_lua_call_sites": 218370,
+    "within_upstash_free_limit_billed": true
+  },
+  "source_commit": "ccbfc4ebcdce44af2e2764c17f7097f51776e95e",
+  "evaluated_checkout": "81a27b059e7e791d3a83872725b72fbc4e71f538",
+  "focused_quota_checks": {
+    "sha256": "c17554393e43302a6e2c6d83af82129da72fae02bfc608c2169cb6881b30c976",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "ci_test_path_offline_suite": {
+    "sha256": "2b4cf1d5e37d505f9a149d37bcbfba31be5fbde7818a30a4f1c1f0a3458ca50a",
+    "tests": 3928,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 16
+  },
+  "provider_requests": 0,
+  "scope": "Local Upstash-compatible HTTP fixture, SQLite persistence, stubbed Gemini. No Redis script engine, hosted account, current tier, or production usage was verified.",
+  "projection_billing_assumption": "One billed command per EVAL request, per historical fixture assumption; current contract and account usage unverified."
+}

@@ -318,3 +318,18 @@ contains identity and aggregate counts only. It does not open the gold, reserve
 a turn, or authorize collection. Independent review and real application
 acceptance remain open.
 [Offline receipt](evidence/uet-closeout-20261210/independent40-offline-verified.json).
+
+### Candidate quota and restart evidence
+
+Eight focused offline tests passed with the current serving sources. The
+local Upstash-compatible HTTP fixture admitted exactly three out of eight
+concurrent requests, retained counters and cooldown after restarting the
+application client and fixture server, and exercised fail-closed behavior.
+The command-budget probe recorded 7 EVAL requests for one simulated provider
+call, 13 for two, and 1 for admission denial. Under the historical assumptions
+of 9,000 monthly queries, 20% with repair, 30 cold boots, and one billed command
+per EVAL request, that projects 73,890 commands before additional traffic.
+The fixture uses SQLite and a stubbed provider. Current Upstash billing and
+usage, hosted restart durability and native inference remain unverified.
+The local offline suite used the CI test directory and passed 3,912 tests with
+16 skips. [Quota and test receipt](evidence/uet-closeout-20261210/local-quota-preflight.json).
