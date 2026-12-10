@@ -1,0 +1,22 @@
+{
+  "kind": "read_only_lite_native_harness_preflight",
+  "runtime_source_commit": "5e6c200207148df92d13405b099554cae0c98ccd",
+  "tested_oci_manifest_digest": "sha256:934069c8d4a11c873f8cdd69ef636afae9f1bbb094801ff2ace135b8596ec4a7",
+  "deployment_profile": "uet-lite-bm25",
+  "corpus": "uet-expanded-official-20261205-html-a33de836b201",
+  "index_files_sha256": {
+    "bm25.json": "a46bb2920428f4688994c3eca1fb9e3a597b6bbd6458c8cfd6dd48d08303b2fe",
+    "manifest.yaml": "deb9c8a1d5267fcd8c9eeceb2aa47ef7799412cedcff2308e3d77d3c821ef7fa",
+    "sources.json": "5e9898661b108ba724040bcc95d603f4f7a7e4060b42287656f449e5e2bbee35"
+  },
+  "all_three_files_match_tested_oci": true,
+  "synthetic_control_questions_checked": 1,
+  "canonical_journals_checked": 168,
+  "canonical_registry_sha256": "8f336acfdd75936a7be5aff918a5983c5744c5b04863f8d321530537361c6a54",
+  "canonical_registry_unchanged": true,
+  "attempt_journal_created": false,
+  "provider_requests": 0,
+  "heldout_queries": 0,
+  "native_evaluation_qualified": false,
+  "limits": "Preflight only. Verified the selected index and a synthetic lock check. It did not verify account headroom, provider behavior or answer accuracy."
+}

@@ -208,10 +208,14 @@ mark the count incomplete and stop a cohort, as do observed provider quota
 or authentication errors even when a sourced fallback returns HTTP 200.
 Token receipts retain the denominator of missing provider measurements.
 
-These changes are confined to evaluation tooling. Further preflight work must
-bind the collector to the new Lite artifact and a fresh commitment. The older
-T7 runner and its frozen protocol are tied to their historical index. No new
-question, provider request or held-out replay was used for the fixes above.
+These changes are confined to evaluation tooling. The functional runner now
+verifies the BM25 index, sources and active Lite manifest before preparing an
+attempt. A read-only CLI preflight reproduced all three hashes from the tested
+OCI archive. It checked one synthetic control question against the canonical
+registry and 168 journals, leaving the registry unchanged and creating no new
+journal. The older T7 runner and its frozen protocol retain their historical
+index. The dry run did not contact Gemini or exercise a held-out cohort.
+[Lite harness preflight receipt](evidence/uet-closeout-20261210/lite-native-preflight.json).
 
 ## Native and public acceptance proposal
 

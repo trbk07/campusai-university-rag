@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Event
 from types import SimpleNamespace
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import pytest
 
@@ -15,7 +16,7 @@ from campusai.rag.uet_answer import answer_uet
 from campusai.rag.uet_nlu import understand_turn_with_llm
 from campusai.retrieval.bm25_index import BM25Index
 from campusai.retrieval.dense_index import DenseIndex
-from scripts.evaluation.check_uet_native_ui import load_cohort, remaining_cohort, stop_for_service_error
+from scripts.evaluation.check_uet_native_ui import bind_runtime_index, load_cohort, remaining_cohort, stop_for_service_error
 from scripts.release.native_journal import question_digest
 from scripts.evaluation.uet_native_observation import observed_request, observe_pipeline
 
@@ -141,6 +142,24 @@ def test_only_committed_whole_development_cohort_is_loaded():
     assert all('required_facts' not in q for q in case['turns'])
     with pytest.raises(KeyError):
         load_cohort(Path(__file__).resolve().parents[1], 'holdout')
+
+
+def test_native_lite_preflight_binds_the_actual_archive_without_a_dense_index(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    index = tmp_path / 'lite-index'
+    index.mkdir()
+    with ZipFile(root / 'releases/uet/quality-recovery-candidate.zip') as bundle:
+        for name in ('bm25.json', 'sources.json', 'manifest.yaml'):
+            (index / name).write_bytes(bundle.read(name))
+    binding, identity = bind_runtime_index(tmp_path, index, 'uet-lite-bm25', index / 'manifest.yaml')
+    assert set(binding) == {str(Path('lite-index', name)) for name in ('bm25.json', 'sources.json', 'manifest.yaml')}
+    assert binding[str(Path('lite-index/bm25.json'))] == identity['bm25_sha256']
+    assert binding[str(Path('lite-index/sources.json'))] == identity['sources_sha256']
+    with pytest.raises(FileNotFoundError, match='dense.json'):
+        bind_runtime_index(tmp_path, index, 'hybrid-bge-m3')
+    (index / 'sources.json').write_text('{}', encoding='utf8')
+    with pytest.raises(ValueError, match='frozen_lite_index_changed'):
+        bind_runtime_index(tmp_path, index, 'uet-lite-bm25', index / 'manifest.yaml')
 
 
 def test_continuation_keeps_failure_locked_and_refuses_candidate_drift_or_partial_history(tmp_path):

@@ -25,13 +25,15 @@ from scripts.release.browser_question_locks import check_new_questions, persist_
 from scripts.release.browser_video import BrowserVideo
 from scripts.release.headless_local import HeadlessLocal
 from scripts.release.native_journal import question_digest
-from scripts.evaluation.assemble_bank import read_rows
-from scripts.evaluation.collect_browser_bank import validate_questions
 from scripts.evaluation.uet_native_observation import observed_request, observe_pipeline, provider_preflight
 from scripts.operations import serve_uet
+from scripts.operations.uet_lite import load_lite_index
 
 
 def load_cohort(root, cohort):
+    from scripts.evaluation.assemble_bank import read_rows
+    from scripts.evaluation.collect_browser_bank import validate_questions
+
     bank = root / 'benchmarks/uet'
     commitment = json.loads((bank / 'bank_commitment.json').read_text(encoding='utf-8'))
     for name, digest in commitment['files_sha256'].items():
@@ -106,6 +108,22 @@ def stop_for_service_error(record):
     return record['http_status'] != 200 and not validation_failure
 
 
+def bind_runtime_index(root, index, profile, manifest_override=None):
+    """Hash the index files used by the selected serving profile before collection."""
+    index = index.resolve()
+    files = [index / 'bm25.json', index / 'sources.json']
+    manifest = None
+    if profile == 'uet-lite-bm25':
+        manifest_path = (Path(manifest_override) if manifest_override else root / 'configs/uet_lite_bm25.yaml').resolve()
+        files.append(manifest_path)
+        _, manifest = load_lite_index(index, config=manifest_path)
+    elif profile == 'hybrid-bge-m3':
+        files.append(index / 'dense.json')
+    else:
+        raise ValueError('unknown_uet_retrieval_profile')
+    return {str(path.relative_to(root)): sha256(path.read_bytes()).hexdigest() for path in files}, manifest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -117,11 +135,18 @@ def main():
                         help="Attach to a dedicated Chrome already launched with unchanged security flags")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--journal", type=Path, required=True)
+    parser.add_argument('--lock-root', type=Path,
+                        help='Canonical checkout containing question locks for a functional probe')
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument('--resume-from', type=Path)
     parser.add_argument('--resume-journal', type=Path)
     args = parser.parse_args()
     root = Path.cwd().resolve()
+    lock_root = args.lock_root.resolve() if args.lock_root else root
+    if lock_root != root and args.cohort:
+        raise ValueError('frozen_development_cohort_requires_its_original_lock_root')
+    load_local_env(root / '.env', os.environ)
+    profile = os.environ.get('CAMPUSAI_UET_RETRIEVAL_PROFILE', 'hybrid-bge-m3')
     if bool(args.resume_from) != bool(args.resume_journal) or args.resume_from and not args.cohort:
         raise ValueError('resume_requires_frozen_cohort_results_and_journal')
     case = load_cohort(root, args.cohort) if args.cohort else json.loads(args.case.read_text(encoding="utf-8"))
@@ -141,13 +166,17 @@ def main():
         raise ValueError("bounded_functional_probe_required")
     out = args.output.resolve()
     journal_path = args.journal.resolve()
-    if (not out.is_relative_to(root) or not journal_path.is_relative_to(root / "evaluation")
+    if (not out.is_relative_to(root) or not journal_path.is_relative_to(lock_root / "evaluation")
             or journal_path.name != "attempts.sqlite3"):
         raise ValueError("workspace_artifact_and_retained_journal_required")
-    locks = check_new_questions(root, [t["question"] for t in turns])
+    index_hashes, lite_manifest = bind_runtime_index(root, args.index, profile, os.environ.get('CAMPUSAI_UET_LITE_MANIFEST'))
+    locks = check_new_questions(lock_root, [t["question"] for t in turns])
     if args.preflight_only:
         print(json.dumps({"unasked_turns": len(turns),
-                          "journals_checked": len(locks["retained_journals_sha256"])}))
+                          "journals_checked": len(locks["retained_journals_sha256"]),
+                          "deployment_profile": profile,
+                          "verified_corpus": lite_manifest['corpus_id'] if lite_manifest else None,
+                          "index_files_sha256": index_hashes}))
         return
     out.mkdir(parents=True, exist_ok=False)
     journal_path.parent.mkdir(parents=True, exist_ok=True)
@@ -159,14 +188,16 @@ def main():
                "expected_turns": len(case['turns']), "segment_expected_turns": len(turns),
                "prior_attempted_digests": prior, "continuation": continuation,
                "stop_policy": "Stop on service/transport failure; retain validator failures and continue unattempted turns only.",
-               "journal_path": str(journal_path.relative_to(root)),
+               "journal_path": str(journal_path.relative_to(lock_root)),
+               "question_lock_root": str(lock_root),
                "lock_preflight": locks, "responses": [],
                "model": "gemini-3.5-flash-lite", "provider": "gemini",
                "video_review": "pending", "real_provider": True,
                "browser_execution": "attached_dedicated_loopback" if args.existing_browser_profile else "collector_child",
-               "deployment_profile": os.environ.get("CAMPUSAI_UET_RETRIEVAL_PROFILE", "hybrid-bge-m3"),
+               "deployment_profile": profile,
                "generation_mode": os.environ.get("CAMPUSAI_UET_GENERATION_MODE", "legacy_claims"),
-               "real_encoder_and_provider": os.environ.get("CAMPUSAI_UET_RETRIEVAL_PROFILE", "hybrid-bge-m3") == "hybrid-bge-m3",
+               "real_encoder_and_provider": profile == "hybrid-bge-m3",
+               "verified_lite_manifest": lite_manifest,
                "cohort": case.get('cohort'), "bank_commitment_sha256": case.get('bank_commitment_sha256'),
                "case_turns": case['turns'], "production_behavior_changed": False,
                "runtime_sha256": {str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest()
@@ -178,8 +209,8 @@ def main():
                              root / 'scripts/release/browser_video.py',
                              root / 'scripts/operations/serve_uet.py',
                              root / 'scripts/operations/encoder_assets.py',
-                             args.index.resolve() / "dense.json", args.index.resolve() / "bm25.json",
-                             args.index.resolve() / "sources.json"]}}
+                             root / 'scripts/operations/uet_lite.py']}}
+    receipt['runtime_sha256'].update(index_hashes)
     app = close = server = browser = video = None
     pending, trace = {}, []
     guard = threading.Lock()
@@ -190,7 +221,6 @@ def main():
         (out / "results.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     try:
-        load_local_env(root / ".env", os.environ)
         # The fixed-primary evaluation must not inherit optional other-provider
         # credentials from the workstation and silently activate SmartAIRouter.
         os.environ['CAMPUSAI_MULTI_PROVIDER'] = 'false'
@@ -328,7 +358,7 @@ def main():
             receipt["ended_utc"] = datetime.now(timezone.utc).isoformat()
             save()
             journal.close()
-            persist_attempt_locks(root, journal_path, case_id=args.cohort or args.case.stem)
+            persist_attempt_locks(lock_root, journal_path, case_id=args.cohort or args.case.stem)
     print(json.dumps({"status": receipt["status"], "collected": len(receipt["responses"])}))
 
 
