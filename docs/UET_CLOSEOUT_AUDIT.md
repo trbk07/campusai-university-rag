@@ -333,3 +333,11 @@ The fixture uses SQLite and a stubbed provider. Current Upstash billing and
 usage, hosted restart durability and native inference remain unverified.
 The local offline suite used the CI test directory and passed 3,912 tests with
 16 skips. [Quota and test receipt](evidence/uet-closeout-20261210/local-quota-preflight.json).
+
+The proposed 40-turn rubric now has an offline aggregation layer that reuses
+the shared metrics. Fixtures exercise fixed denominators for unsent and failed
+turns, missing retrieval traces, semantic citation review, exact thresholds and
+critical misinformation. Its output reports numerical checks only. A score
+requires an independently reviewed cohort and provenance for the observations
+being graded.
+[Gate arithmetic](../scripts/evaluation/uet_independent40_gates.py).
