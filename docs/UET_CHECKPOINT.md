@@ -13,11 +13,12 @@ Preserve the locked results. Fresh native evaluation and promotion remain
 pending verified free-tier headroom and explicit scope authorization.
 
 The current `main` includes evaluator and documentation changes after the
-serving candidate. Keep the acceptance bank local. Its 40-turn draft passed
-the OCI and exact-attempt-lock preflight, and still needs independent review.
+serving candidate. Keep the expanded 200-turn acceptance bank local. Its
+draft passed the OCI and exact-attempt-lock preflight, and still needs
+independent review. The earlier unrun 40-turn draft remains preserved.
 The public JavaScript differs from the candidate. Current free-tier headroom,
 the actual deployment identities and rollback IDs require authenticated
-read-only account evidence. See the [candidate preflight](evidence/uet-closeout-20261210/independent40-offline-verified.json)
+read-only account evidence. See the [candidate preflight](evidence/uet-closeout-20261210/independent200-offline-verified.json)
 and [production parity check](evidence/uet-closeout-20261210/current-frontend-parity.json).
 
 ## `T8` PUBLIC LAUNCH COMPLETE — Live `$0` Website + `post_t7_final` `6/6` PASS (`v1.0.0`) - 30 November 2026 (Asia/Bangkok)

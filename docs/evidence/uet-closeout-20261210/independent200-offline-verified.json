@@ -1,0 +1,41 @@
+{
+  "kind": "uet_independent200_offline_preflight",
+  "status": "DRAFT_UNREVIEWED_UNRUN",
+  "questions_sha256": "8385bb2d0848ac071679891d41c498880c7605f6806011b61c54a3c5438f60cf",
+  "questions": 200,
+  "conversations": 110,
+  "candidate": {
+    "kind": "uet_lite_tested_oci",
+    "source_commit": "ccbfc4ebcdce44af2e2764c17f7097f51776e95e",
+    "oci_manifest_digest": "sha256:a31e7e357d9f9cf27a27df3323d7eb41d8e569f783afa9ecd351619efef827f9",
+    "oci_archive_sha256": "80a3979b121f8888bdb13346a6a1d62e2ffcd351ae68e2f6ab3188410db9894d",
+    "tested_image_config_digest": "sha256:1521a95eaecf9207901f2b74f0ee1efd4b3e687cf80ddc0c1a066356fe3b92e9",
+    "runtime_identity": {
+      "kind": "uet_lite_runtime_identity_v1",
+      "source_commit": "ccbfc4ebcdce44af2e2764c17f7097f51776e95e",
+      "generation_mode": "natural_grounded",
+      "multi_provider": false,
+      "configured_provider": "gemini",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "index": {
+        "deployment_profile": "uet-lite-bm25",
+        "corpus_id": "uet-expanded-official-20261205-html-a33de836b201",
+        "corpus_hash": "d418e5903aaa9ad69f5c6e94e4ab05c494c9aff4233e55f487f1bb5452e6fc55",
+        "bm25_sha256": "a46bb2920428f4688994c3eca1fb9e3a597b6bbd6458c8cfd6dd48d08303b2fe",
+        "sources_sha256": "5e9898661b108ba724040bcc95d603f4f7a7e4060b42287656f449e5e2bbee35"
+      },
+      "fingerprints": {
+        "prompt_sources": "f3ab946a16d1953860e0b9b78e91a0c6db4a362dae84fb82e15536a3d471e4d7",
+        "guard_sources": "6fb06444ed5e73723abc4942cc87d7972be52ece762a9a8cb284f6094d1941b1",
+        "runtime_configuration": "8dffb3496980ec6d627af86c95a3d4b9f79a2389bcd9c6f79c9ec3e6cada513d",
+        "serving_sources": "f15f64bdf9a81c7b95c117e4e4c40b42d31be3814b45f49cd016299cb3bdc72a"
+      }
+    },
+    "deployed": false
+  },
+  "canonical_registry_sha256": "8f336acfdd75936a7be5aff918a5983c5744c5b04863f8d321530537361c6a54",
+  "canonical_journals_checked": 168,
+  "exact_overlaps": 0,
+  "provider_requests": 0,
+  "authorization_confirmed_for_execution": false
+}

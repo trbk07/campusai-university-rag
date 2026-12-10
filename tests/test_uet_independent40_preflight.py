@@ -74,3 +74,22 @@ def test_offline_preflight_rejects_candidate_or_question_drift(draft):
         handle.write("\n")
     with pytest.raises(ValueError, match="question_bank_changed"):
         acceptance.preflight(*args)
+
+
+def test_expanded_draft_has_standalone_and_contiguous_multiturn_sessions():
+    sessions = [(f"solo-{i}", 1) for i in range(80)] + [(f"multi-{i}", 4) for i in range(30)]
+    rows = [
+        {"id": f"{session}-{turn}", "conversation_id": session, "turn": turn,
+         "question": f"Fixture {session} turn {turn}"}
+        for session, size in sessions for turn in range(1, size + 1)
+    ]
+
+    def encode():
+        return "\n".join(json.dumps(row) for row in rows).encode()
+
+    assert acceptance.read_question_rows(encode(), "independent200") == rows
+    with pytest.raises(ValueError, match="unexpected_session_distribution"):
+        acceptance.read_question_rows(encode())
+    rows[81], rows[84] = rows[84], rows[81]
+    with pytest.raises(ValueError, match="invalid_or_repeated_conversation"):
+        acceptance.read_question_rows(encode(), "independent200")

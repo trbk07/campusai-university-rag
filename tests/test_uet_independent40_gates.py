@@ -70,3 +70,30 @@ def test_exact_thresholds_and_critical_error(rows):
     assert not checks["semantic_citation_precision"]
     assert not checks["critical_misinformation"]
     assert not checks["false_rejection_rate"]
+
+
+def test_expanded_profile_preserves_fixed_denominators(rows):
+    expanded = []
+    for i in range(200):
+        source = i < 160
+        expanded.append({**rows[0 if source else 32], "id": str(i),
+                         "conversation_id": f"solo-{i}" if i < 80 else f"multi-{(i - 80) // 4}",
+                         "group": "source_required" if source else "boundary" if i < 180 else "conversation"})
+    for row in expanded[:16]:
+        row.update(answer_correct=False, cited_answer_complete=False, ranked_support=[], refused_or_unusable=True)
+    for row in expanded[-4:]:
+        row.update(outcome="unsent", answer_correct=False)
+    result = evaluate(expanded, cohort="independent200")
+    assert result["numerical_checks_met"]
+    assert result["answer_accuracy"]["correct"] == 180
+    assert result["recall_at_k"]["5"]["correct"] == 144
+    assert result["outcomes"]["unsent"] == 4
+    assert result["whole_multiturn_accuracy"]["total"] == 30
+    expanded[16].update(answer_correct=False, cited_answer_complete=False, ranked_support=[],
+                        refused_or_unusable=True)
+    checks = evaluate(expanded, cohort="independent200")["numerical_checks"]
+    assert not any(checks[name] for name in (
+        "answer_accuracy", "strict_recall_at_5", "complete_cited_answer_coverage", "false_rejection_rate",
+    ))
+    with pytest.raises(ValueError, match="unexpected_cohort_distribution"):
+        evaluate(expanded)

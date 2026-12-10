@@ -5,41 +5,42 @@ provider entitlement, or authorization. Keep the draft questions and gold local.
 """
 
 import argparse
+from collections import Counter
 from hashlib import sha256
+from itertools import groupby
 import json
 from pathlib import Path
 
+from scripts.evaluation.uet_acceptance_cohorts import COHORTS
 from scripts.release.browser_question_locks import check_new_questions
 from scripts.release.verify_uet_oci_artifact import verify_archive
 
 
-def read_question_rows(raw):
+def read_question_rows(raw, cohort="independent40"):
     rows = [json.loads(line) for line in raw.decode("utf-8").splitlines()]
-    if len(rows) != 40:
-        raise ValueError("expected_40_question_turns")
+    expected_lengths, _ = COHORTS[cohort]
+    if any(not isinstance(row, dict) or set(row) != {"id", "conversation_id", "turn", "question"}
+           for row in rows):
+        raise ValueError("unexpected_question_fields")
     seen_conversations = set()
-    for start in range(0, len(rows), 4):
-        conversation = None
-        for turn, row in enumerate(rows[start:start + 4], 1):
-            if not isinstance(row, dict) or set(row) != {"id", "conversation_id", "turn", "question"}:
-                raise ValueError("unexpected_question_fields")
-            ident = row["conversation_id"]
-            if (not isinstance(ident, str) or not ident.strip()
-                    or type(row["turn"]) is not int or row["turn"] != turn
+    lengths = Counter()
+    for ident, conversation in groupby(rows, key=lambda row: row["conversation_id"]):
+        if not isinstance(ident, str) or not ident.strip() or ident in seen_conversations:
+            raise ValueError("invalid_or_repeated_conversation")
+        seen_conversations.add(ident)
+        group = list(conversation)
+        lengths[len(group)] += 1
+        for turn, row in enumerate(group, 1):
+            if (type(row["turn"]) is not int or row["turn"] != turn
                     or row["id"] != f"{ident}-{turn}"
-                    or not isinstance(row["question"], str) or not row["question"].strip()):
+                    or not isinstance(row["question"], str) or not 1 <= len(row["question"].strip()) <= 1500):
                 raise ValueError("invalid_question_turn")
-            if turn == 1:
-                if ident in seen_conversations:
-                    raise ValueError("duplicate_conversation")
-                seen_conversations.add(ident)
-                conversation = ident
-            elif ident != conversation:
-                raise ValueError("conversation_turns_must_be_contiguous")
+    if lengths != expected_lengths:
+        raise ValueError("unexpected_session_distribution")
     return rows
 
 
-def preflight(questions, draft_receipt, oci_receipt, bundle, lock_root):
+def preflight(questions, draft_receipt, oci_receipt, bundle, lock_root, *, cohort="independent40"):
     raw_questions = questions.read_bytes()
     draft = json.loads(draft_receipt.read_bytes())
     if draft["status"] != "DRAFT_UNREVIEWED_UNRUN":
@@ -47,7 +48,9 @@ def preflight(questions, draft_receipt, oci_receipt, bundle, lock_root):
     questions_hash = sha256(raw_questions).hexdigest()
     if draft["questions_sha256"] != questions_hash:
         raise ValueError("question_bank_changed")
-    rows = read_question_rows(raw_questions)
+    if draft.get("cohort", "independent40") != cohort:
+        raise ValueError("draft_cohort_mismatch")
+    rows = read_question_rows(raw_questions, cohort)
 
     tested_oci = json.loads(oci_receipt.read_bytes())
     runtime_dir = bundle / "uet-lite-runtime"
@@ -68,11 +71,11 @@ def preflight(questions, draft_receipt, oci_receipt, bundle, lock_root):
     if not 0 < draft["canonical_journals_checked"] <= journal_count:
         raise ValueError("retained_journal_coverage_regressed")
     return {
-        "kind": "uet_independent40_offline_preflight",
+        "kind": f"uet_{cohort}_offline_preflight",
         "status": "DRAFT_UNREVIEWED_UNRUN",
         "questions_sha256": questions_hash,
         "questions": len(rows),
-        "conversations": len(rows) // 4,
+        "conversations": len({row["conversation_id"] for row in rows}),
         "candidate": observed_oci,
         "canonical_registry_sha256": locks["registry_sha256"],
         "canonical_journals_checked": journal_count,
@@ -86,10 +89,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("questions", "draft-receipt", "oci-receipt", "bundle", "lock-root", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--cohort", choices=COHORTS, default="independent40")
     args = parser.parse_args()
     try:
         receipt = preflight(args.questions, args.draft_receipt, args.oci_receipt,
-                            args.bundle, args.lock_root)
+                            args.bundle, args.lock_root, cohort=args.cohort)
         with args.output.open("x", encoding="utf-8") as handle:
             json.dump(receipt, handle, indent=2)
             handle.write("\n")

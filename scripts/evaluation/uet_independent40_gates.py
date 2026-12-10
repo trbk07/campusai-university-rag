@@ -7,16 +7,16 @@ The collection and review receipts must establish identity and provenance.
 from collections import Counter
 
 from scripts.evaluation.metrics import summarize
+from scripts.evaluation.uet_acceptance_cohorts import COHORTS
 
 
-def evaluate(rows):
+def evaluate(rows, *, cohort="independent40"):
     rows = list(rows)
-    if Counter(row["group"] for row in rows) != {
-        "source_required": 32, "boundary": 4, "conversation": 4,
-    }:
+    session_lengths, groups = COHORTS[cohort]
+    if Counter(row["group"] for row in rows) != groups:
         raise ValueError("unexpected_cohort_distribution")
-    if sorted(Counter(row["conversation_id"] for row in rows).values()) != [4] * 10:
-        raise ValueError("expected_ten_four_turn_conversations")
+    if Counter(Counter(row["conversation_id"] for row in rows).values()) != session_lengths:
+        raise ValueError("unexpected_session_distribution")
 
     outcomes = {"answered", "provider_error", "timeout", "unsent"}
     for row in rows:
@@ -49,14 +49,14 @@ def evaluate(rows):
     rejection = result["false_rejection_rate"]
     critical = result["critical_hallucination"]
     checks = {
-        "answer_accuracy": accuracy["correct"] >= 36,
-        "strict_recall_at_5": recall["correct"] >= 29,
-        "complete_cited_answer_coverage": coverage["correct"] >= 29,
+        "answer_accuracy": 10 * accuracy["correct"] >= 9 * accuracy["total"],
+        "strict_recall_at_5": 10 * recall["correct"] >= 9 * recall["total"],
+        "complete_cited_answer_coverage": 10 * coverage["correct"] >= 9 * coverage["total"],
         "semantic_citation_precision": (
             precision["total"] > 0 and not precision["unknown"]
             and 100 * precision["correct"] >= 95 * precision["total"]
         ),
-        "false_rejection_rate": rejection["correct"] + rejection["unknown"] <= 3,
+        "false_rejection_rate": 10 * (rejection["correct"] + rejection["unknown"]) <= rejection["total"],
         "critical_misinformation": critical["count"] == critical["unknown"] == 0,
     }
     result["numerical_checks"] = checks

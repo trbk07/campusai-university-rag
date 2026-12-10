@@ -1,0 +1,34 @@
+{
+  "kind": "expanded_independent_acceptance_draft",
+  "cohort": "independent200",
+  "status": "DRAFT_UNREVIEWED_UNRUN",
+  "source_candidate_at_draft": "ccbfc4ebcdce44af2e2764c17f7097f51776e95e",
+  "questions": 200,
+  "session_counts_by_turns": {
+    "1": 80,
+    "4": 30
+  },
+  "scoring_groups": {
+    "source_required": 160,
+    "boundary": 20,
+    "conversation": 20
+  },
+  "questions_sha256": "8385bb2d0848ac071679891d41c498880c7605f6806011b61c54a3c5438f60cf",
+  "gold_sha256": "c2c967fb5572890d896c2ba1b362e26d732138ff459b1c414c9a52b704141e93",
+  "canonical_journals_checked": 168,
+  "canonical_registry_sha256": "8f336acfdd75936a7be5aff918a5983c5744c5b04863f8d321530537361c6a54",
+  "exact_overlaps": 0,
+  "unrun_draft_turns_carried_forward": 40,
+  "newly_authored_turns": 160,
+  "independent_reviewer_verified": false,
+  "authorization_confirmed_for_execution": false,
+  "provider_requests": 0,
+  "proposed_execution_blocks": {
+    "blocks": 5,
+    "turns_each": 40,
+    "source_required_each": 32,
+    "standalone_each": 16,
+    "multiturn_sessions_each": 6,
+    "manifest_sha256": "d0fe872de9f95d208c374045364bf8f516f88563060565618429efbcd9492991"
+  }
+}

@@ -873,3 +873,12 @@ JavaScript still matches `ebbaa4e`. The production gate remains open. The
 runtime notes record the verified platform rollback limits and the paired
 frontend/backend evidence still needed.
 [Runtime and recovery](docs/UET_PUBLIC_RUNTIME.md#current-comparison-and-release-recovery).
+
+### Expanded independent acceptance benchmark (2026-12-10)
+
+The post-release acceptance draft now spans 200 turns across 80 standalone
+questions and 30 four-turn conversations. The established percentage gates
+apply to the expanded denominators. Historical cohorts and receipts retain
+their original counts. The exact lock and OCI preflight passed. Independent
+review, free-tier entitlement and live execution remain open.
+[Distribution, scoring and evidence](docs/UET_CLOSEOUT_AUDIT.md#expanded-post-release-acceptance-benchmark).

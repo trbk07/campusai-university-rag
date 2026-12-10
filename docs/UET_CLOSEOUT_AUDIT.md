@@ -24,6 +24,51 @@
 | Later checkbox groups in plan sections 6–11, and sections 12–16 | The plan records implementation, historical browser evaluations, local corpus views and UI diagnostics for those versions. | PARTIAL. Map each to current checks rather than transferring historic passes. The live admission regression outweighs green offline results for current acceptance. |
 | Closeout deliverables and VDT score | Existing README, final report, checkpoint, runtime notes, historical ledger and rollback tag remain available. [VDT protocol](VDT_EVALUATION_PLAN.md) describes a different historical multi-university cohort. | NOT_MET. No defensible 9.3/10 current score. Update current documents only when mapped to candidate-bound receipts. |
 
+## Expanded post-release acceptance benchmark
+
+The owner expanded the latest unrun closeout draft to **200 turns**. The
+historical held-out40, the locked production cohort, and the original 40-turn
+draft and its receipts remain preserved. The expanded draft carries forward
+the 40 unattempted turns and adds 160 new ones. It contains 80 standalone
+questions and 30 four-turn conversations, with 160 source-required turns,
+20 scope and capability boundary turns and 20 conversational turns.
+
+Coverage includes selection and eligibility, published versus provisional
+years, cutoff and tie-breaks, HSA/SAT/English conversion, fees and financing,
+registration, evidence submission, corrections, topic switches, concision
+and unsupported actions. Some scenarios share source facts by design.
+Report results by scoring group, fact family, standalone versus follow-up,
+and complete conversation. Treat the conversation or fact family as a
+cluster when quantifying uncertainty. Do not treat the 200 turns as
+independent random samples from production traffic.
+
+| Gate | Threshold for the 200-turn profile |
+|---|---:|
+| End-to-end accuracy | At least 180/200 |
+| Strict evidence Recall@5 | At least 144/160 source-required |
+| Complete cited-answer coverage | At least 144/160 source-required |
+| Semantic citation precision | At least 95% of emitted citations |
+| False rejection | At most 16/160 source-required |
+| Critical misinformation | Zero |
+
+Freeze the independently reviewed draft, scoring protocol and candidate
+before any authorized submission. If the verified free allowance supports
+only segments, the proposed manifest commits to five blocks of 40 with 16
+standalone questions, six intact four-turn conversations and 32 source-required
+turns per block, with a common frozen
+candidate and scoring protocol. Keep all planned turns in their denominators.
+Stop on quota or provider limits. The blocks are an execution option within
+verified limits and carry no authorization to send. The historical
+development comparisons and public smoke retain their distinct purposes.
+
+The offline preflight verified all 200 prompts against the exact tested
+OCI and canonical registry plus 168 retained journals. It found no exact
+normalized lock overlaps. The questions and provisional gold are separate
+local files. The same author drafted both, so independent review remains
+pending. Neither the browser nor the provider was called.
+[Draft commitments](evidence/uet-closeout-20261210/independent200-draft.json) ·
+[Offline verification](evidence/uet-closeout-20261210/independent200-offline-verified.json).
+
 ## Current evidence and budget
 
 - Public exploratory cohorts, retained outside the repository, scored 6 PASS / 28 PARTIAL / 16 FAIL across 50 varied prompts and 1 PASS / 4 FAIL / 15 BLOCKED across 20 planned admissions-only cases. The second cohort stopped with a provider-limit message in the displayed answer while the HTTP payload lacked a degraded flag. Do not replay any reserved prompt or read these results as current formal benchmark scores.
@@ -306,15 +351,13 @@ each prior allocation retain their existing scope.
    attempt, token use, route and latency. Freeze the comparison rubric before
    collection. Stop on verified service limits. Count errors and timeouts in
    their denominators and keep each version's receipt separate.
-2. If the candidate clears development, freeze its execution identity before a
-   separate 40-turn evaluation with disjoint fact families and conversations.
-   Archive time-stamped prompt and gold commitments before generation. Seek an
-   independent gold reviewer and disclose the reviewer role if one is unavailable.
-   Score using the original threshold of at least 36/40 correct, at least 90%
-   complete cited coverage on answerable turns, at least 95% citation precision,
-   at most 10% false rejection on answerable turns, and zero critical errors.
-   Reconfirm the 90% source-recall gate on the independent set. Any candidate
-   change after collection requires a fresh, separately approved cohort.
+2. If the candidate clears development, freeze its execution identity before
+   the [expanded 200-turn evaluation](#expanded-post-release-acceptance-benchmark).
+   Keep its fact families and conversations separate from development.
+   Archive timestamped question and gold commitments before generation, obtain
+   independent review, and apply the gates specified for the expanded profile.
+   Any candidate change after collection requires a fresh, separately approved
+   cohort.
 3. Before public promotion, bind the Git SHA, image digest, frontend asset hash,
    corpus and index hashes, model, prompt, config and guard fingerprints to the
    deployed candidate. Verify current account tiers and remaining budget in their
