@@ -30,6 +30,25 @@
 - The browser receipts identify corpus `uet-expanded-official-20261205-html-a33de836b201`. `Dockerfile.lite` now selects `quality-recovery` by default. The November `v1.0.0` receipt describes its older 242-record bundle. The registry manifest, index bytes, serving prompt/model/config, Git SHA and running image digest must be reconciled directly before a new release.
 - The previous native scopes applied to specific cohorts and are kept separate. No new provider request, public deployment, or paid resource was used for this audit or the offline fix. Preserve the original registry/journals, frozen result directories, historical tags and local browser evidence. The canonical local checkout was not available to Git for this audit; use the accessible `main` checkout for code and preserve the canonical data.
 
+### Current verification of later plan sections
+
+| Plan scope | Current evidence and remaining gate |
+|---|---|
+| §§6–8, post-launch fixes, dialogue, media and semantic planning | Local conversation, media and observation tests are in the CI suite. The December public explorations still show response-quality misses. Model-led personalization, empathetic and humorous turns, and usable source-backed media on the current public version remain PARTIAL. |
+| §§9–11, temporal scope, parallel intents, answer presentation and policy | The candidate's four local Chrome admissions turns cover revised scores and priority, while separate Chrome fixtures cover Markdown, history and responsiveness. Current comparative and multi-intent coverage across live generation remains PARTIAL. |
+| §§12–15, final freeze, style grounding, cache and career advice | The candidate OCI is pinned. Controlled WSGI replay confirms the contextual cache repair. Current native three-way dialogue comparison and independent advice quality remain BLOCKED on the approved scope and free-provider evidence. |
+| §16, reviewed source expansion and release | The 323-record index is bound to both retained OCI archives. Development recall remains 68/70 confirmed witness turns. Current strict independent recall, deployed citation behavior and frontend/backend parity remain NOT_MET. |
+
+The frozen contract and historical outcome directories match the `v1.0.0`
+tag. The candidate-serving source, configuration, Dockerfile and platform
+configuration paths match `ccbfc4e` in the checked-out `main`. The current
+session has no connected Render, Vercel, Upstash or Gemini account dashboard
+credentials for independent verification. The local defensive ingress, quota
+and restart suite passed 33 tests, and a separate local public server run
+passed 12. The first combined test process hit a Windows Waitress socket
+teardown exception. The isolated reruns passed, and current production
+security remains unverified by these offline checks.
+
 ## First bounded offline fix
 
 The HSA parser recognized a score after `HSA` or explicit `/150` but missed questions that introduced the table and season before stating the score. The production answer then used the provider and treated a season as the score. The development change accepts a single score followed by an explicit A00/30 conversion, with ambiguity and mixed-method controls, and leaves the verified lookup and citation source unchanged.
