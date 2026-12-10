@@ -1,4 +1,5 @@
 """Harness-only observation of unchanged UET inference; never a public API."""
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar, copy_context
@@ -47,15 +48,23 @@ def observed_request():
         trace['provider_accounting_complete'] = trace['unfinished_worker_tasks'] == 0
         trace['total_questions'] = 1
         trace['total_provider_calls'] = len(trace['provider_attempts'])
-        reported = [entry['result'].get('usageMetadata') for entry in trace['provider_attempts']
+        reported = [entry['result'] for entry in trace['provider_attempts']
                     if isinstance(entry.get('result'), dict)]
+        metadata = [result['usageMetadata'] for result in reported
+                    if isinstance(result.get('usageMetadata'), dict)]
         usage = {}
         for key in ('promptTokenCount', 'candidatesTokenCount', 'totalTokenCount'):
-            counts = [metadata.get(key) for metadata in reported if isinstance(metadata, dict)]
+            counts = [result.get(key) for result in metadata]
             measured = [value for value in counts if type(value) is int and value >= 0]
             usage[key] = {'reported_tokens': sum(measured), 'attempts_with_value': len(measured),
                           'attempts_without_value': trace['total_provider_calls'] - len(measured)}
         trace['provider_token_usage'] = usage
+        versions = Counter(r['modelVersion'].strip() for r in reported
+                           if isinstance(r.get('modelVersion'), str) and r['modelVersion'].strip())
+        trace['provider_reported_models'] = {
+            'attempts_by_model_version': dict(sorted(versions.items())),
+            'attempts_without_model_version': trace['total_provider_calls'] - sum(versions.values()),
+        }
         _active.reset(token)
 
 

@@ -128,6 +128,9 @@ def test_observer_preserves_multiline_semantic_prompt_and_keeps_token_denominato
             'reported_tokens': 20, 'attempts_with_value': 1, 'attempts_without_value': 1,
         }
         assert trace['provider_token_usage']['candidatesTokenCount']['attempts_without_value'] == 2
+        assert trace['provider_reported_models'] == {
+            'attempts_by_model_version': {'fixture': 1}, 'attempts_without_model_version': 1,
+        }
     finally:
         llm.close()
 

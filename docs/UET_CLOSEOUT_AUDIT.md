@@ -352,3 +352,8 @@ deterministic lookup can have no ranked retrieval capture, so report its
 source selection separately and leave strict Recall@5 unverified for that
 turn. Fifteen focused observer, summary and acceptance tests passed.
 [Observation code](../scripts/evaluation/uet_native_observation.py).
+
+The native observer also counts provider-reported model versions separately
+from the configured model and reports how many attempts omitted that field.
+The fixture verified one reported version and one transport failure with no
+version. Failed or incomplete observations cannot establish model parity.
