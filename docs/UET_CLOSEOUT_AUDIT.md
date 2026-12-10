@@ -308,3 +308,13 @@ digest preflight found no overlap in the canonical registry, 168 journals or
 protocol have separate commitments. They remain outside serving and require
 independent review before finalizing the bank. No browser query or reservation
 was made. [Draft commitment and preflight](evidence/uet-closeout-20261210/independent40-draft-preflight.json).
+
+The read-only `scripts.evaluation.preflight_uet_independent40` command verifies
+the local draft bytes, the ten contiguous conversations, the current canonical
+registry and retained journals, and the OCI archive against its CI measurement
+and identity receipt. The verified archive and 168 retained journals reproduced
+the binding on December 10, with zero exact question overlaps. The output
+contains identity and aggregate counts only. It does not open the gold, reserve
+a turn, or authorize collection. Independent review and real application
+acceptance remain open.
+[Offline receipt](evidence/uet-closeout-20261210/independent40-offline-verified.json).

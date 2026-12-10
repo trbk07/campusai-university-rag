@@ -852,3 +852,11 @@ the expense of context isolation. Both the original and candidate retained the
 zero-call standalone cache hit and verified tuition lookup. The matched G3
 development draft replays preserved 32/32 valid drafts and blocked 6/6 negative
 controls at all three commits. [Comparison and limits](docs/evidence/uet-closeout-20261210/offline-routing-g3-comparison.json).
+
+### Independent acceptance preflight (2026-12-10)
+
+The read-only preflight verified the 40-turn draft against `ccbfc4e`'s exact
+CI-tested OCI archive and rechecked the canonical registry and 168 retained
+journals. No exact repeats were found and no provider request was made.
+Independent gold review, native development comparison and real acceptance
+remain open. [Offline receipt](docs/evidence/uet-closeout-20261210/independent40-offline-verified.json).
