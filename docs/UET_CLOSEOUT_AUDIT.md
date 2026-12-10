@@ -49,6 +49,13 @@ passed 12. The first combined test process hit a Windows Waitress socket
 teardown exception. The isolated reruns passed, and current production
 security remains unverified by these offline checks.
 
+The loopback Waitress test fixture now closes its sockets on the server's
+select-loop thread. The previous teardown closed them concurrently with a
+blocking select on Windows. After the fixture change, all twelve transport
+tests passed eight consecutive runs, and the combined defensive suite passed
+45/45. The application server and its deployed behavior are outside this
+test-only change.
+
 ## First bounded offline fix
 
 The HSA parser recognized a score after `HSA` or explicit `/150` but missed questions that introduced the table and season before stating the score. The production answer then used the provider and treated a season as the score. The development change accepts a single score followed by an explicit A00/30 conversion, with ambiguity and mixed-method controls, and leaves the verified lookup and citation source unchanged.

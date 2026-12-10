@@ -18,16 +18,21 @@ def running(app):
     server_module = pytest.importorskip('waitress.server')
     options = serve_uet_public.server_options('127.0.0.1', 8000)
     options['port'] = 0
-    server = server_module.create_server(app, map={}, **options)
+    sockets = {}
+    server = server_module.create_server(app, map=sockets, **options)
     worker = Thread(target=server.run, daemon=True)
     worker.start()
     try:
         yield int(server.effective_port)
     finally:
-        server.close()
-        server.task_dispatcher.shutdown(timeout=2)
-        worker.join(timeout=3)
-        assert not worker.is_alive()
+        try:
+            # Close on the select loop's thread. Closing a socket while that
+            # thread selects on it can raise a fatal invalid-handle exception.
+            server.trigger.pull_trigger(lambda: server_module.wasyncore.close_all(sockets))
+            worker.join(timeout=3)
+            assert not worker.is_alive()
+        finally:
+            server.task_dispatcher.shutdown(timeout=2)
 
 
 def request(port, path='/api/query', *, method='POST', body=b'{}', **headers):
