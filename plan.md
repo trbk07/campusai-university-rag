@@ -882,3 +882,13 @@ apply to the expanded denominators. Historical cohorts and receipts retain
 their original counts. The exact lock and OCI preflight passed. Independent
 review, free-tier entitlement and live execution remain open.
 [Distribution, scoring and evidence](docs/UET_CLOSEOUT_AUDIT.md#expanded-post-release-acceptance-benchmark).
+
+### Source-backed HSA comparisons and quota efficiency (2026-12-11)
+
+The packaged source already contains the HSA percentile column. Its header
+was overlooked by the structured reader, and comparison requests could lose
+one of the requested values. The candidate reads both verified rows, compares
+their scores, and handles table endpoints before semantic planning when the
+request is unambiguous. This path consumes no provider calls or AI admission
+slots. The application retains the existing reasoning route for wider questions.
+[Measurement and limits](docs/UET_CLOSEOUT_AUDIT.md#hsa-table-efficiency).

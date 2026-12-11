@@ -1,4 +1,6 @@
 from hashlib import sha256
+from io import BytesIO
+import json
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -9,12 +11,60 @@ from campusai.rag.uet_direct import (
     _try_format_cutoff_with_candidate_score,
     explicit_hsa_score,
     verified_cutoff_priority,
+    verified_hsa_table_comparison,
 )
 from campusai.rag.uet_evidence import _detected_topics, _programme_subject, resolve_admissions_score_revision
 from campusai.rag.uet_nlu import try_simple_arithmetic
 from campusai.rag.uet_media import parse_media_constraints, search_campus_overview
+from campusai.uet_web import make_uet_wsgi_app
 from scripts.operations.build_uet_index import records
 from scripts.operations.uet_lite import load_lite_index
+
+
+def test_verified_hsa_table_uses_both_rows_and_percentile_at_zero_provider_cost():
+    release = Path(__file__).resolve().parents[1] / "releases/uet/quality-recovery-candidate.zip"
+    with ZipFile(release) as archive:
+        index = BM25Index(json.loads(archive.read("bm25.json"))["items"], "vi")
+
+    class NoProviderCalls:
+        def generate_json(self, *args, **kwargs):
+            raise AssertionError("verified comparison should not consume Gemini quota")
+
+        complete = generate_json
+
+    llm = NoProviderCalls()
+    app = make_uet_wsgi_app(index, None, llm, manifest={"corpus_id": "verified-overlay"})
+    for question, expected in (
+        ("So sánh 92 và 95 điểm HSA sau quy đổi A00 năm 2026.", ("24,76", "25,25", "0,49")),
+        ("Compare HSA 76 and 88 on the 2026 UET conversion table.", ("21.98", "24.11", "2.13")),
+        ("Cho em hai đầu mút dải điểm trong bảng quy đổi HSA UET 2026.", ("65", "130")),
+        ("Cho em thứ hạng của HSA 112 theo bảng quy đổi UET 2026.", ("98,50%", "27,77")),
+    ):
+        result = uet_answer.answer_uet(question, index, None, llm, generation_mode="natural_grounded")
+        assert result["status"] == "answered" and result["direct_lookup"]
+        assert all(value in result["answer"] for value in expected)
+        assert all(citation["admission_year"] == 2026 and citation["status"] == "official"
+                   for citation in result["citations"])
+        assert result["citations"]
+        if len(expected) == 3:
+            assert sum(len(citation["excerpts"]) for citation in result["citations"]) == 2
+        body = json.dumps({"question": question}).encode("utf-8")
+        status = []
+        fast_response = app.try_zero_cost_query(
+            {"CONTENT_TYPE": "application/json", "wsgi.input": BytesIO(body)},
+            lambda line, _: status.append(line),
+            body_bytes=body,
+        )
+        assert status == ["200 OK"]
+        assert json.loads(b"".join(fast_response))["answer"] == result["answer"]
+
+    for question, year in (
+        ("So sánh 92 và 95 điểm HSA sau quy đổi A00 năm 2027.", 2027),
+        ("So sánh 92 và 95 điểm HSA sau quy đổi A00 rồi cộng điểm ưu tiên.", 2026),
+        ("So sánh 92 và 95 điểm HSA sau quy đổi A00 với 131.", 2026),
+        ("So sánh 64 và 95 điểm HSA sau quy đổi A00.", 2026),
+    ):
+        assert verified_hsa_table_comparison(question, index.items, year=year, english=False) is None
 
 
 def test_catalogue_membership_preserves_name_scope_and_source(tmp_path):

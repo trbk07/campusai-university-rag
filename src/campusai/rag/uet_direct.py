@@ -185,7 +185,7 @@ def _extract_hsa_conversion_table(rows: list[dict], year: int) -> dict:
     rule_row: dict | None = None
     for row in rows:
         meta = row.get("metadata") or {}
-        if meta.get("admission_year") != year:
+        if meta.get("admission_year") != year or meta.get("status") != "official":
             continue
         content = str(row.get("content") or "")
         low = content.lower()
@@ -207,14 +207,64 @@ def _extract_hsa_conversion_table(rows: list[dict], year: int) -> dict:
                     h_dec = _to_decimal(fields.get("hsa"))
                     a_raw = fields.get("a00") or fields.get("điểm quy đổi") or fields.get("thang 30") or ""
                     a_dec = _to_decimal(a_raw)
-                    if h_dec is not None and a_dec is not None and 40 <= int(h_dec) <= 150:
-                        entries.setdefault(int(h_dec), (a_raw.strip(), a_dec, fields.get("thứ hạng", "").strip(), row))
+                    if h_dec is not None and h_dec == int(h_dec) and a_dec is not None and 40 <= h_dec <= 150 and 0 < a_dec <= 30:
+                        pct = fields.get("thứ hạng (%)") or fields.get("thứ hạng", "")
+                        if re.fullmatch(r"\d{1,3}(?:[.,]\d{1,2})?\s*%?", pct) and 0 <= _to_decimal(pct) <= 100:
+                            pct = pct.rstrip("% ").strip() + "%"
+                        else:
+                            pct = ""
+                        entries.setdefault(int(h_dec), (a_raw.strip(), a_dec, pct, row))
     return {
         "year": year,
         "entries": entries,
         "formula_row": formula_row,
         "rule_row": rule_row,
     }
+
+
+def verified_hsa_table_comparison(question: str, items: list[dict], *, year: int, english: bool):
+    """Compare two named HSA rows, or report the published endpoints."""
+    folded = fold_text(question)
+    if not re.search(r"\bhsa\b", folded) or not re.search(r"\b(?:quy doi|a00|conversion|convert)\b", folded):
+        return None
+    if re.search(r"\b(?:sat|ielts|toefl|thpt|uu tien|diem cong|bonus|priority|cutoff|trung tuyen)\b", folded):
+        return None
+    pair = re.search(
+        r"\b(\d{2,3})\s+(?:va|and|voi|so voi|khac|versus|vs\.?)\s+(?:hsa\s+)?(\d{2,3})\b",
+        folded,
+    )
+    numbers = re.findall(r"\b\d+(?:[.,]\d+)?\b", re.sub(r"\b20\d{2}\b", "", folded))
+    if not (pair and numbers == list(pair.groups()) and _COMP_CUE_RE.search(folded)):
+        if numbers or not re.search(r"\b(?:dau mut|tu bao nhieu den bao nhieu|dai diem|endpoints|lowest and highest)\b", folded):
+            return None
+        pair = None
+
+    entries = _extract_hsa_conversion_table(items, year)["entries"]
+    if not entries:
+        return None
+    if pair is None:
+        low, high = min(entries), max(entries)
+        text = (
+            f"The published HSA conversion table for {year} covers {low}–{high} on the 150-point scale [E1] [E2]."
+            if english else
+            f"Bảng quy đổi HSA năm {year} công bố từ {low} đến {high} điểm HSA trên thang 150 [E1] [E2]."
+        )
+        return text, [entries[low][3], entries[high][3]]
+    left, right = map(int, pair.groups())
+    if left == right or left not in entries or right not in entries:
+        return None
+    first, second = entries[left], entries[right]
+    difference = abs(first[1] - second[1])
+    if english:
+        text = (f"UET {year}: HSA {left} → {first[1]:.2f}/30 [E1]; HSA {right} → {second[1]:.2f}/30 [E2]. "
+                f"The converted scores differ by {difference:.2f} points before any additions.")
+    else:
+        first_vi, second_vi, difference_vi = (
+            f"{value:.2f}".replace(".", ",") for value in (first[1], second[1], difference)
+        )
+        text = (f"UET {year}: HSA {left} → {first_vi}/30 [E1]; HSA {right} → {second_vi}/30 [E2]. "
+                f"Điểm quy đổi chênh {difference_vi} điểm trước các khoản cộng.")
+    return text, [first[3], second[3]]
 
 
 def _try_format_hsa_score_or_cutoff(

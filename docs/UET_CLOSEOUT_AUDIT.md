@@ -411,6 +411,31 @@ requires an independently reviewed cohort and provenance for the observations
 being graded.
 [Gate arithmetic](../scripts/evaluation/uet_independent40_gates.py).
 
+## HSA table efficiency
+
+The public benchmark observed incomplete HSA comparisons and missing
+percentiles. Inspection established that the packaged official rows already
+contain the `Thứ hạng (%)` field. The reader recognized a shorter label and
+dropped the value. The direct answer path could also return only the first
+score, or send an endpoint question into model-led routing despite having
+the table. The fix reads verified records dynamically, keeps both cited rows
+in the response, and computes the difference with decimal arithmetic.
+
+On four newly written offline development probes against the same packaged
+index, the pre-change code met 0/4 expected outcomes and attempted four fixture
+provider calls. The updated code met 4/4 with zero calls. A verified tuition
+control stayed correct at zero calls, and a 2027 comparison with no table
+continued to abstain. The regressions also exercise the WSGI zero-cost entry
+point, which executes before AI admission. No live provider signal or
+production throughput was measured in this experiment. General conversation,
+advising and mixed requests keep the existing routing and provider settings.
+
+The code-derived admission boundary is 300 daily AI-path requests in the
+Render blueprint, with 450 provider attempts in the Gemini governor. Verified
+zero-cost requests have a separate rate guard and can bypass AI admission.
+Actual active deployment values and the Gemini project's remaining quota
+require control-plane evidence. This patch leaves both limits unchanged.
+
 The local UET observer previously retained only the last completed
 `collect_uet_evidence` result. Concurrent sub-queries could overwrite each
 other's evidence lists. The observer now preserves each list in its original

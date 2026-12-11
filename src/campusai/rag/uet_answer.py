@@ -23,6 +23,7 @@ from campusai.rag.uet_direct import (
     try_direct_verified_answer,
     verified_annual_tuition,
     verified_cutoff_priority,
+    verified_hsa_table_comparison,
 )
 from campusai.rag.uet_evidence import (
     _detected_topics,
@@ -2260,6 +2261,20 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         llm = None
     nlu_error_code = public_provider_failure(provider_exception)["error_code"] if provider_exception else None
     items = bm25.items if bm25 is not None else (dense.items if dense is not None else None)
+    if items and not history and re.search(r"\bHSA\b", question, re.I):
+        years = _requested_years(question)
+        if (len(years) <= 1 and _detected_topics(question) <= {"methods", "hsa_exam"}
+                and len(_split_mixed_clauses(question)) == 1
+                and not _programme_subject(question, items=items)):
+            year = next(iter(years), selected_year or latest_official_year(items))
+            comparison = verified_hsa_table_comparison(question, items, year=year, english=english)
+            if comparison is not None:
+                text, rows = comparison
+                citations, numbers = _merge_citations([1, 2], dict(enumerate(rows, 1)))
+                text = re.sub(r"\[(E[12])\]", lambda m: f"[{numbers[m.group(1)]}]", text)
+                text = re.sub(r"(\[\d+\])(?:\s*\1)+", r"\1", text)
+                return {"status": "answered", "year": year, "topic": "methods",
+                        "answer": text, "citations": citations, "direct_lookup": True}
     if items and not english and _detected_topics(question) <= {"programmes", "applications"}:
         membership = catalogue_membership(question, items, default_year=selected_year or latest_official_year(items))
         if membership is not None:
