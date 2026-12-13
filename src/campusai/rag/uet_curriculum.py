@@ -29,6 +29,15 @@ def references_curriculum(question, previous_citations):
     return any(edition["url"] in urls for records in _curricula().values() for edition in records)
 
 
+def asks_what_curriculum_lists(question):
+    """Recognise a source-check frame without treating an instruction to write as a lookup."""
+    return bool(re.search(
+        r"\b(?:(?:tai lieu|khung hoc|chuong trinh(?: dao tao)?)\s+nao(?:\s+\w+){0,3}\s+(?:ghi|liet ke|neu|de cap)|"
+        r"(?:which|does (?:either|this|the))\s+(?:curriculum|document|syllabus)(?:\s+\w+){0,3}\s+(?:lists?|mentions?|states?|includes?))\b",
+        folded(question),
+    ))
+
+
 def _match_score(labels, focus, question):
     score = 0
     for label in labels:

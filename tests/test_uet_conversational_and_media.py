@@ -823,7 +823,8 @@ def test_career_outlook_is_not_replaced_with_a_curriculum_table(active_bm25):
     assert "tập trung riêng" not in reply["answer"]
 
 
-def test_curriculum_followup_reuses_sources_even_if_planner_leaves_selection_empty(active_bm25):
+@pytest.mark.parametrize("mode", ["career_advisory", "task_refusal"])
+def test_curriculum_followup_reuses_sources_even_if_planner_leaves_selection_empty(active_bm25, mode):
     from campusai.rag.uet_curriculum import _curricula
 
     bm25, _ = active_bm25
@@ -835,7 +836,7 @@ def test_curriculum_followup_reuses_sources_even_if_planner_leaves_selection_emp
 
     class Advisor:
         def generate_json(self, prompt, **kwargs):
-            return {"intent_mode": "career_advisory", "language": "vi"}
+            return {"intent_mode": mode, "language": "vi"}
 
         def complete(self, *args, **kwargs):
             pytest.fail("A curriculum follow-up should check the official editions again")

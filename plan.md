@@ -959,3 +959,10 @@ claim from the cited curricula, and a career answer opened with an
 unsupported frequency claim. The follow-up now reuses packaged curriculum
 sources from the immediately preceding programme comparison, and career
 prose is instructed to begin with examples of roles and tasks.
+
+A later follow-up exposed a second failure mode: the planner mistook
+“cite the real source even if the detail is missing” for a request to
+fabricate. A source-check question after a recognised official curriculum
+citation now stays in the curriculum route even if the planner labels it
+a refusal. That exception requires both a published-source anchor and a
+specific lookup frame.

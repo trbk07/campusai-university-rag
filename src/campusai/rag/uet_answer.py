@@ -15,7 +15,7 @@ from campusai.llm.client import LLMAuthenticationError, LLMError, LLMRateLimitEr
 from campusai.llm.failures import public_provider_failure
 from campusai.rag.context import meaningless_fragment, validate_history
 from campusai.rag.grounding import validate_quote
-from campusai.rag.uet_curriculum import programme_curriculum, references_curriculum
+from campusai.rag.uet_curriculum import asks_what_curriculum_lists, programme_curriculum, references_curriculum
 from campusai.rag.uet_direct import (
     annual_tuition_budget,
     build_provider_fallback,
@@ -2482,9 +2482,10 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
         if plan is not None:
             previous = sanitize_last_turn_meta(last_turn_meta) or {}
             curriculum_followup = (
-                plan["intent_mode"] in {"career_advisory", "admissions", "style_adjust", "clarify"}
-                and _detected_topics(question) <= {"programmes"}
+                _detected_topics(question) <= {"programmes"}
                 and references_curriculum(question, previous.get("citations", ()))
+                and (plan["intent_mode"] in {"career_advisory", "admissions", "style_adjust", "clarify"}
+                     or plan["intent_mode"] == "task_refusal" and asks_what_curriculum_lists(question))
             )
             selects_programmes = bool(plan.get("programme_selection") or curriculum_followup)
             mode = "career_advisory" if selects_programmes else plan["intent_mode"]
