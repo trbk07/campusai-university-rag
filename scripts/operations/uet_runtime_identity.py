@@ -16,7 +16,10 @@ def lite_runtime_identity(root, manifest, environ):
         "runtime_configuration": (
             llm_path, root / "requirements-lite.txt", root / "Dockerfile.lite",
         ),
-        "serving_sources": (*root.glob("src/campusai/**/*.py"), *root.glob("scripts/operations/*.py")),
+        "serving_sources": (
+            *root.glob("src/campusai/**/*.py"), *root.glob("scripts/operations/*.py"),
+            *root.glob("src/campusai/rag/data/uet_curricula.json"),
+        ),
     }
     fingerprints = {}
     for group, paths in groups.items():

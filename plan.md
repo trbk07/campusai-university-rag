@@ -937,3 +937,18 @@ programme recommendations could still enter campus exploration when the
 interest involved robotics. The planner now marks a standalone programme
 selection explicitly. The dispatcher prioritises catalogue-backed advice
 for that selection even if the planner also proposes campus exploration.
+
+### Official curriculum evidence for programme comparisons
+
+The production recommendation on `bb9ff73` cited the admissions catalogue
+for CN9 and CN2 but inferred an emphasis on audio processing. The catalogue
+confirms programme identity, while the faculty's cohort-specific curricula
+provide the actual course and track names. The candidate matches the
+admissions row's national major code to an applicable archived curriculum,
+projects only published names and citations, and names missing coverage.
+The source extract includes canonical URLs and hashes of the retained
+originals. This is targeted coverage for the two reviewed curricula.
+
+Career questions about roles, everyday work and AI continue through the
+conversational advice route. They use industry examples and distinguish
+automation of tasks from predictions about entire jobs or UET outcomes.

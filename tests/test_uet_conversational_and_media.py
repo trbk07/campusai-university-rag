@@ -756,8 +756,6 @@ def test_task_refusal_preserves_the_requested_language_without_retry(active_bm25
 
 
 def test_advisory_recommendations_cite_only_official_programme_rows(active_bm25):
-    from campusai.llm.client import LLMResponse
-
     bm25, _ = active_bm25
     class Advisor:
         def generate_json(self, prompt, *, schema, **kwargs):
@@ -771,17 +769,56 @@ def test_advisory_recommendations_cite_only_official_programme_rows(active_bm25)
             }
 
         def complete(self, prompt, *, system_prompt, **kwargs):
-            assert "they verify only the programme names and codes" in system_prompt
-            facts = json.loads(prompt)["verified_uet_facts"]
-            assert "CN11" in facts and "CN17" in facts and "CN999" not in facts
-            return LLMResponse("Bạn có thể so sánh điều khiển hệ thống với việc tích hợp nhiều bộ phận của robot.", {}, 1.0)
+            pytest.fail("Missing curricula cannot be filled by model prose")
 
     reply = answer_uet("Em thích thiết bị tự hành, nên tìm hiểu hai ngành nào ở UET để so sánh?", bm25, None, Advisor())
     assert reply["policy_reason"] == "career_advisory"
     assert "CN11" in reply["answer"] and "CN17" in reply["answer"]
     assert "CN999" not in reply["answer"]
+    assert reply["answer"].count("chưa có chương trình đào tạo đã xác minh") == 2
     assert len(reply["citations"]) == 2
     assert all(c["status"] == "official" for c in reply["citations"])
+
+
+def test_curriculum_comparison_cites_both_programme_editions(active_bm25):
+    bm25, _ = active_bm25
+
+    class Planner:
+        def generate_json(self, prompt, **kwargs):
+            return {"intent_mode": "career_advisory", "language": "vi", "programme_selection": True,
+                    "resolved_programmes": ["CN9", "CN2"], "curriculum_focus": ["xử lý tín hiệu", "hệ thống nhúng"]}
+
+        def complete(self, *args, **kwargs):
+            pytest.fail("Published titles should not be rewritten as unsupported claims")
+
+    reply = answer_uet("Muốn làm phần cứng có xử lý tín hiệu thì hai hướng CN9 và CN2 học gì?",
+                       bm25, None, Planner())
+    assert "Xử lý tín hiệu số" in reply["answer"] and "Hệ thống nhúng" in reply["answer"]
+    assert "chưa đủ căn cứ" in reply["answer"]
+    editions = [c for c in reply["citations"] if c["url"].startswith("https://fet.uet.vnu.edu.vn/")]
+    assert len(editions) == 2 and {c["status"] for c in editions} == {"official"}
+
+
+def test_career_outlook_is_not_replaced_with_a_curriculum_table(active_bm25):
+    from campusai.llm.client import LLMResponse
+
+    bm25, _ = active_bm25
+
+    class Advisor:
+        def generate_json(self, prompt, **kwargs):
+            return {"intent_mode": "career_advisory", "language": "vi", "resolved_programmes": ["CN2"]}
+
+        def complete(self, prompt, *, system_prompt, **kwargs):
+            assert "which tasks can be automated" in system_prompt
+            assert "verified_uet_facts" not in json.loads(prompt)
+            return LLMResponse(
+                "Kỹ sư hệ thống nhúng thường viết phần mềm cho thiết bị và kiểm tra lỗi trên phần cứng. "
+                "AI có thể hỗ trợ viết mẫu kiểm thử, còn kỹ sư vẫn cần kiểm chứng kết quả trên thiết bị thật.", {}, 1.0,
+            )
+
+    reply = answer_uet("Học CN2 ra làm việc gì, AI thay được những phần nào?", bm25, None, Advisor())
+    assert reply["policy_reason"] == "career_advisory" and reply.get("conversational_llm")
+    assert "thiết bị thật" in reply["answer"] and not reply["citations"]
 
 
 def test_scope_offer_requires_an_interest_in_user_history():

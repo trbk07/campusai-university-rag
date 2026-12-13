@@ -1,0 +1,501 @@
+{
+  "7480106": [
+    {
+      "courses": {
+        "UET.AI3056": [
+          "Học sâu",
+          "Deep Learning"
+        ],
+        "UET.AI3061": [
+          "Trí tuệ nhân tạo cận biên",
+          "AI at the Edge"
+        ],
+        "UET.CE2020": [
+          "Lập trình hệ thống",
+          "Systems Programming"
+        ],
+        "UET.CE2021": [
+          "Kiến trúc máy tính",
+          "Computer Architecture"
+        ],
+        "UET.CE2022": [
+          "Thiết kế số và vi xử lý",
+          "Digital Design and Microprocessor"
+        ],
+        "UET.CE2023": [
+          "Hệ thống nhúng",
+          "Embedded Systems"
+        ],
+        "UET.CE3085": [
+          "Thiết kế hệ thống đo lường và điều khiển số",
+          "Data Acquisition and Digital Control System Design"
+        ],
+        "UET.CE3086": [
+          "Lập trình điều khiển thiết bị trong Linux",
+          "Linux device driver programming"
+        ],
+        "UET.CE3087": [
+          "Đồ án môn học – CE",
+          "Course Project – CE"
+        ],
+        "UET.CE3088": [
+          "Các vấn đề hiện đại của Kỹ thuật máy tính",
+          "Advanced topics in Computer Engineering"
+        ],
+        "UET.CE3089": [
+          "Công nghệ máy tính quang tử",
+          "Photonic Computing"
+        ],
+        "UET.CE3090": [
+          "Thiết kế mạch tích hợp chuyên dụng cho AI",
+          "Design custom IC for AI"
+        ],
+        "UET.CE4011": [
+          "Thực tập tốt nghiệp – CE",
+          "Graduation Internship – CE"
+        ],
+        "UET.CE4012": [
+          "Đồ án tốt nghiệp – CE",
+          "Graduation Thesis – CE"
+        ],
+        "UET.CE4013": [
+          "Dự án tốt nghiệp – CE",
+          "Capstone Project – CE"
+        ],
+        "UET.CN2042": [
+          "Mạng máy tính",
+          "Computer Network"
+        ],
+        "UET.CN3123": [
+          "Mạng không dây",
+          "Wireless Network"
+        ],
+        "UET.CN3124": [
+          "An toàn và an ninh mạng",
+          "Network Security"
+        ],
+        "UET.CN3134": [
+          "Điện toán đám mây",
+          "Cloud Computing"
+        ],
+        "UET.CN3135": [
+          "Giám sát an ninh mạng",
+          "Network Security Monitoring"
+        ],
+        "UET.COM1050": [
+          "Tư duy tính toán",
+          "Computational Thinking"
+        ],
+        "UET.CS1058": [
+          "Cấu trúc dữ liệu và giải thuật",
+          "Data Structures and Algorithms"
+        ],
+        "UET.CS2043": [
+          "Lập trình nâng cao",
+          "Advanced Programming"
+        ],
+        "UET.CS2046": [
+          "Trí tuệ nhân tạo",
+          "Artificial Intelligence"
+        ],
+        "UET.CS2047": [
+          "Chương trình dịch",
+          "Compiling Techniques"
+        ],
+        "UET.CS3136": [
+          "Học máy",
+          "Machine Learning"
+        ],
+        "UET.CS3142": [
+          "Xử lý ngôn ngữ tự nhiên",
+          "Natural language processing"
+        ],
+        "UET.CS3150": [
+          "Xử lý ảnh và thị giác máy tính",
+          "Image Processing and Computer Vision"
+        ],
+        "UET.CS4301": [
+          "Phát triển ứng dụng IoT",
+          "IoT Application Development"
+        ],
+        "UET.DSE2049": [
+          "Lập trình xử lý dữ liệu",
+          "Programming for Data Processing"
+        ],
+        "UET.ECE2056": [
+          "Kỹ thuật điện",
+          "Electrical Engineering"
+        ],
+        "UET.ECE2057": [
+          "Tín hiệu và hệ thống",
+          "Signals and Systems"
+        ],
+        "UET.ECE2058": [
+          "Điện tử tương tự",
+          "Analog Electronics"
+        ],
+        "UET.ECE2059": [
+          "Điện tử số",
+          "Digital Electronics"
+        ],
+        "UET.ECE2060": [
+          "Thực tập điện tử tương tự",
+          "Analog Electronics Lab"
+        ],
+        "UET.ECE2061": [
+          "Thực tập điện tử số",
+          "Digital Electronics Lab"
+        ],
+        "UET.ECE2062": [
+          "Xử lý tín hiệu số",
+          "Digital Signal Processing"
+        ],
+        "UET.ECE3162": [
+          "Nguyên lý truyền thông",
+          "Principles of Communication"
+        ],
+        "UET.ECE3165": [
+          "Thiết kế mạch tích hợp tương tự",
+          "Analog Integrated Circuit Design"
+        ],
+        "UET.ECE3166": [
+          "Thiết kế mạch tích hợp số",
+          "Digital Integrated Circuit Design"
+        ],
+        "UET.ECE3167": [
+          "Thiết kế hệ thống nhúng trên chip",
+          "System on Chip Design"
+        ],
+        "UET.ECE3170": [
+          "Thiết kế cho kiểm thử",
+          "Design for Testability-DFT"
+        ],
+        "UET.ECE3175": [
+          "Kỹ thuật xử lý Đa phương tiện",
+          "Multimedia Processing"
+        ],
+        "UET.ECE3178": [
+          "Thiết kế hệ thống xử lý tín hiệu số",
+          "DSP System Design"
+        ],
+        "UET.ECE3185": [
+          "Hệ thống robot thông minh",
+          "Intelligent Robot System"
+        ],
+        "UET.ENP2209": [
+          "Nhập môn vật lý bán dẫn và linh kiện",
+          "Introduction to Semiconductor Physics and Devices"
+        ],
+        "UET.IS2099": [
+          "Cơ sở dữ liệu",
+          "Database"
+        ],
+        "UET.IS2100": [
+          "Nguyên lý hệ điều hành",
+          "Fundamentals of Operating Systems"
+        ],
+        "UET.IS3278": [
+          "Khai phá dữ liệu",
+          "Data Mining"
+        ],
+        "UET.IT3289": [
+          "Phát triển ứng dụng đa nền tảng",
+          "Cross-platform Application Development"
+        ],
+        "UET.MAT1050": [
+          "Giải tích 1",
+          "Calculus 1 for Engineers"
+        ],
+        "UET.MAT1051": [
+          "Giải tích 2",
+          "Calculus 2 for Engineers"
+        ],
+        "UET.MAT1052": [
+          "Xác suất thống kê",
+          "Probability and Statistics"
+        ],
+        "UET.MAT1053": [
+          "Đại số tuyến tính cho kỹ thuật",
+          "Linear Algebra for Engineers"
+        ],
+        "UET.MAT1057": [
+          "Toán học rời rạc",
+          "Discrete Mathematics"
+        ],
+        "UET.MTE2111": [
+          "Lý thuyết điều khiển tự động",
+          "Automatic Control Theory"
+        ],
+        "UET.PHY1095": [
+          "Vật lý đại cương 1",
+          "General Physics 1"
+        ],
+        "UET.PHY1096": [
+          "Vật lý đại cương 2",
+          "General Physics 2"
+        ]
+      },
+      "from_cohort": 2025,
+      "source_sha256": "b1c4f655d2f9ad893d92c091f8ec26731513012ff8014bdc029923b46a54e088",
+      "title": "Chương trình đào tạo ngành Kỹ thuật máy tính (áp dụng từ khóa QH-2025 trở đi)",
+      "tracks": [
+        "Thiết kế hệ thống trên chip (SoC design)",
+        "Các hệ thống tính toán thông minh",
+        "Công nghệ IoT"
+      ],
+      "url": "https://fet.uet.vnu.edu.vn/2026/01/01/chuong-trinh-dao-tao-nganh-ky-thuat-may-tinh-ap-dung-tu-khoa-qh-2025-tro-di/"
+    }
+  ],
+  "7520207": [
+    {
+      "courses": {
+        "UET.AI2015": [
+          "Trí tuệ nhân tạo cho kỹ thuật",
+          "Artificial Intelligence for engineering"
+        ],
+        "UET.AI3063": [
+          "Xử lý và phân tích hình ảnh",
+          "Image Processing and Analysis"
+        ],
+        "UET.CE2020": [
+          "Lập trình hệ thống",
+          "Systems Programming"
+        ],
+        "UET.CE2021": [
+          "Kiến trúc máy tính",
+          "Computer Architecture"
+        ],
+        "UET.CE2022": [
+          "Thiết kế số và vi xử lý",
+          "Digital Design and Microprocessor"
+        ],
+        "UET.CE2023": [
+          "Hệ thống nhúng",
+          "Embedded Systems"
+        ],
+        "UET.CE3085": [
+          "Thiết kế hệ thống đo lường và điều khiển số",
+          "Data Acquisition and Digital Control System Design"
+        ],
+        "UET.COM1050": [
+          "Tư duy tính toán",
+          "Computational Thinking"
+        ],
+        "UET.CS3136": [
+          "Học máy",
+          "Machine Learning"
+        ],
+        "UET.CS4301": [
+          "Phát triển ứng dụng IoT",
+          "IoT Application Development"
+        ],
+        "UET.ECE1062": [
+          "Quá trình ngẫu nhiên",
+          "Random Processes"
+        ],
+        "UET.ECE2056": [
+          "Kỹ thuật điện",
+          "Electrical Engineering"
+        ],
+        "UET.ECE2057": [
+          "Tín hiệu và hệ thống",
+          "Signals and Systems"
+        ],
+        "UET.ECE2058": [
+          "Điện tử tương tự",
+          "Analog Electronics"
+        ],
+        "UET.ECE2059": [
+          "Điện tử số",
+          "Digital Electronics"
+        ],
+        "UET.ECE2060": [
+          "Thực tập điện tử tương tự",
+          "Analog Electronics Lab"
+        ],
+        "UET.ECE2061": [
+          "Thực tập điện tử số",
+          "Digital Electronics Lab"
+        ],
+        "UET.ECE2062": [
+          "Xử lý tín hiệu số",
+          "Digital Signal Processing"
+        ],
+        "UET.ECE3160": [
+          "Kỹ thuật điện từ",
+          "Electromagnetics Engineering"
+        ],
+        "UET.ECE3161": [
+          "Kỹ thuật mạng",
+          "Network Engineering"
+        ],
+        "UET.ECE3162": [
+          "Nguyên lý truyền thông",
+          "Principles of Communication"
+        ],
+        "UET.ECE3163": [
+          "Đồ án môn học",
+          "Course Project"
+        ],
+        "UET.ECE3164": [
+          "Công nghệ bán dẫn và vi mạch",
+          "Introduction to Semiconductors and Integrated Circuits"
+        ],
+        "UET.ECE3165": [
+          "Thiết kế mạch tích hợp tương tự",
+          "Analog Integrated Circuit Design"
+        ],
+        "UET.ECE3166": [
+          "Thiết kế mạch tích hợp số",
+          "Digital Integrated Circuit Design"
+        ],
+        "UET.ECE3167": [
+          "Thiết kế hệ thống nhúng trên chip",
+          "System on Chip Design"
+        ],
+        "UET.ECE3168": [
+          "Thiết kế mạch cao tần",
+          "RF Circuit Design"
+        ],
+        "UET.ECE3169": [
+          "Công nghệ vi cơ điện tử",
+          "MEMS Technology"
+        ],
+        "UET.ECE3170": [
+          "Thiết kế cho kiểm thử",
+          "Design for Testability-DFT"
+        ],
+        "UET.ECE3171": [
+          "Kỹ thuật anten và truyền sóng",
+          "Antennas and Propagation Engineering"
+        ],
+        "UET.ECE3172": [
+          "Truyền thông quang",
+          "Optical Communication"
+        ],
+        "UET.ECE3173": [
+          "Mạng định nghĩa mềm và ảo hóa mạng",
+          "Software Defined Network and Network Function Virtualization"
+        ],
+        "UET.ECE3174": [
+          "Mạng hiệu năng cao",
+          "High Performance Network"
+        ],
+        "UET.ECE3175": [
+          "Kỹ thuật xử lý Đa phương tiện",
+          "Multimedia Processing"
+        ],
+        "UET.ECE3176": [
+          "Xử lý tín hiệu và tạo ảnh y sinh",
+          "Medical Image Reconstruction"
+        ],
+        "UET.ECE3177": [
+          "Xử lý tín hiệu ngẫu nhiên",
+          "Stochastic Signal Processing"
+        ],
+        "UET.ECE3178": [
+          "Thiết kế hệ thống xử lý tín hiệu số",
+          "DSP System Design"
+        ],
+        "UET.ECE3179": [
+          "Cơ sở điện sinh học",
+          "Introduction to Bioelectricity"
+        ],
+        "UET.ECE3180": [
+          "MEMS sinh học và các thiết bị y sinh",
+          "Bio-MEMS and BioMedical devices"
+        ],
+        "UET.ECE3181": [
+          "Mạch xử lý tín hiệu y sinh",
+          "Biomedical Signal Processing Circuits"
+        ],
+        "UET.ECE3182": [
+          "Thiết bị và phân tích tín hiệu y sinh",
+          "Biomedical Device Design and Signal Analysis"
+        ],
+        "UET.ECE3183": [
+          "Kỹ thuật cảm biến và đo lường",
+          "Sensors and Applications"
+        ],
+        "UET.ECE3184": [
+          "Hệ thống logic mờ",
+          "Fuzzy Logic System"
+        ],
+        "UET.ECE3185": [
+          "Hệ thống robot thông minh",
+          "Intelligent Robot System"
+        ],
+        "UET.ECE3186": [
+          "Truyền thông số và mã hóa",
+          "Digital Communication and Coding"
+        ],
+        "UET.ECE3187": [
+          "Truyền thông không dây",
+          "Wireless Communication"
+        ],
+        "UET.ECE4026": [
+          "Thực tập chuyên đề",
+          "Electronics and Communication Practice"
+        ],
+        "UET.ECE4027": [
+          "Thực tập tốt nghiệp",
+          "Graduation Internship"
+        ],
+        "UET.ECE4028": [
+          "Khóa luận tốt nghiệp",
+          "Graduation Thesis"
+        ],
+        "UET.ECE4029": [
+          "Dự án tốt nghiệp",
+          "Capstone Project"
+        ],
+        "UET.ENP2209": [
+          "Nhập môn vật lý bán dẫn và linh kiện",
+          "Introduction to Semiconductor Physics and Devices"
+        ],
+        "UET.MAT1050": [
+          "Giải tích 1",
+          "Calculus 1 for Engineers"
+        ],
+        "UET.MAT1051": [
+          "Giải tích 2",
+          "Calculus 2 for Engineers"
+        ],
+        "UET.MAT1052": [
+          "Xác suất thống kê",
+          "Probability and Statistics"
+        ],
+        "UET.MAT1053": [
+          "Đại số tuyến tính cho kỹ thuật",
+          "Linear Algebra for Engineers"
+        ],
+        "UET.MTE2111": [
+          "Lý thuyết điều khiển tự động",
+          "Automatic Control Theory"
+        ],
+        "UET.PHY1095": [
+          "Vật lý đại cương 1",
+          "General Physics 1"
+        ],
+        "UET.PHY1096": [
+          "Vật lý đại cương 2",
+          "General Physics 2"
+        ],
+        "UET.RBE3341": [
+          "Điều khiển logic và PLC",
+          "Logic Control and PLC"
+        ]
+      },
+      "from_cohort": 2026,
+      "source_sha256": "9d1de8937242364fb0b6ee96e625f5f67be7514b91ced782a59752a3bbec9256",
+      "title": "Chương trình đào tạo ngành Kỹ thuật điện tử – viễn thông (áp dụng từ khóa QH-2026)",
+      "tracks": [
+        "Hệ thống tích hợp thông minh",
+        "Mạng và Truyền thông",
+        "Thiết kế vi mạch",
+        "Xử lý tín hiệu và điện tử y sinh"
+      ],
+      "url": "https://fet.uet.vnu.edu.vn/2026/01/01/chuong-trinh-dao-tao-nganh-ky-thuat-dien-tu-vien-thong-ap-dung-tu-khoa-qh-2026/"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ from campusai.llm.client import LLMAuthenticationError, LLMError, LLMRateLimitEr
 from campusai.llm.failures import public_provider_failure
 from campusai.rag.context import meaningless_fragment, validate_history
 from campusai.rag.grounding import validate_quote
+from campusai.rag.uet_curriculum import programme_curriculum
 from campusai.rag.uet_direct import (
     annual_tuition_budget,
     build_provider_fallback,
@@ -843,6 +844,7 @@ def _career_advisory_reply(
             "- In follow-ups, match references like 'the second exercise' to the earlier answer before interpreting feedback. The user's own words take priority over any inferred career focus; suggest a reversible next step when the fit is uncertain.\n"
             "- For broad career questions, give concrete examples of work, skills, or learning paths that answer the question. For a bounded request, give exactly the requested number of activities or steps and stop. Do not append extra reading, tools, actions, or a programme recommendation.\n"
             "- When comparing majors or addressing fears (e.g., 'thích game nhưng không giỏi toán', 'AI vs KHMT', 'AI thay thế IT?'), give an objective, realistic tradeoff analysis and actionable learning path; NEVER assume high-cutoff/'hot' majors fit everyone or make rigid verdicts about the user's potential.\n"
+            "- For career outcomes, use concrete examples of roles and everyday work, and distinguish industry examples from UET graduate statistics. For AI, explain which tasks can be automated, what still needs human judgment, and one relevant skill to build. Do not promise jobs or predict an entire role will disappear.\n"
             "- Give general advice and practical comparisons. Programme names are labels supplied for disambiguation; they do not establish curriculum, facilities, requirements, or outcomes. "
             "The server supplies verified institutional facts separately. Never assert institution-specific facts, infer tuition collection schedules, or emit citation markers. "
             "If the facts are catalogue entries, they verify only the programme names and codes. Tie each verified option to the user's interest by describing general differences between fields or a question to ask about the curriculum. "
@@ -2474,7 +2476,7 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             plan = None
             llm = None
         if plan is not None:
-            selects_programmes = bool(plan.get("programme_selection") and plan["resolved_programmes"])
+            selects_programmes = bool(plan.get("programme_selection"))
             mode = "career_advisory" if selects_programmes else plan["intent_mode"]
             lang_en = plan["language"] == "en"
             if (
@@ -2572,41 +2574,40 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 else selected_year
             )
             if mode == "career_advisory":
+                if selects_programmes:
+                    year = eff_year or latest_official_year(items)
+                    named_codes = list(dict.fromkeys(
+                        code.upper() for code in re.findall(r"\bCN\d+[A-Z0-9]*\b", _strip_negated_entity_spans(question), re.I)
+                    ))
+                    years = _requested_years(question)
+                    covered_year = next(iter(years), year) if len(years) <= 1 else None
+                    options = verified_programme_choices(
+                        items or [], (named_codes or plan["resolved_programmes"])[:3], year=covered_year,
+                    ) if covered_year else []
+                    return _finalize_uet_result(programme_curriculum(
+                        options, question=question, focus=plan.get("curriculum_focus", []),
+                        year=covered_year, english=lang_en, catalogue_citation=_citation_card,
+                        named_codes=named_codes,
+                    ))
+
                 uet_res = None
-                if not selects_programmes and len(sub_qs) >= 2:
+                if len(sub_qs) >= 2:
                     uet_res = _execute_sub_queries_parallel(
                         sub_qs, bm25=bm25, dense=dense, llm=llm, selected_year=eff_year,
                         history=None, generation_mode=generation_mode,
                         allow_provider_fallback=allow_provider_fallback, english=lang_en,
                     )
-                elif not selects_programmes and adm_q:
+                elif adm_q:
                     uet_res = answer_uet(
                         adm_q, bm25, dense, llm, selected_year=eff_year, history=None,
                         generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
                         _skip_decompose=True, _skip_nlu=True,
                     )
-                elif not selects_programmes and exp_q:
+                elif exp_q:
                     uet_res = _campus_explore_reply(
                         exp_q, history=None, llm=llm, english=lang_en,
                         requested_categories=plan["visual_categories"], force_visual=bool(plan["visual_categories"]),
                     )
-                if not uet_res or not uet_res.get("citations"):
-                    options = verified_programme_choices(
-                        items or [], plan["resolved_programmes"][:3],
-                        year=eff_year or latest_official_year(items),
-                    )
-                    if options:
-                        label = "UET admissions catalogue" if lang_en else "Danh mục tuyển sinh UET"
-                        year = options[0][2]["metadata"]["admission_year"]
-                        names = [
-                            f"- **{name} ({code})** [{i}]"
-                            for i, (code, name, _) in enumerate(options, 1)
-                        ]
-                        uet_res = {
-                            "status": "answered", "topic": "programmes", "year": year,
-                            "answer": f"**{label} {year}**\n" + "\n".join(names),
-                            "citations": [_citation_card(row) for _, _, row in options],
-                        }
                 return _finalize_uet_result(_career_advisory_reply(
                     question,
                     career_query=plan.get("career_query") or question,
