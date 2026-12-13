@@ -734,7 +734,7 @@ def test_task_refusal_preserves_the_requested_language_without_retry(active_bm25
 
     class Planner:
         def generate_json(self, prompt, *, schema, system_prompt, **kwargs):
-            assert "scolding the user for asking again" in system_prompt
+            assert "Avoid jokes, scolding" in system_prompt
             return {
                 "intent_mode": "task_refusal",
                 "language": "vi",
@@ -762,10 +762,12 @@ def test_advisory_recommendations_cite_only_official_programme_rows(active_bm25)
     class Advisor:
         def generate_json(self, prompt, *, schema, **kwargs):
             return {
-                "intent_mode": "career_advisory",
+                "intent_mode": "mixed",
                 "language": "vi",
+                "programme_selection": True,
                 "resolved_programmes": ["CN11", "CN17", "CN999"],
                 "career_query": "So sánh hai hướng học liên quan đến thiết bị tự hành.",
+                "explore_query": "Có hoạt động nghiên cứu robot nào?",
             }
 
         def complete(self, prompt, *, system_prompt, **kwargs):

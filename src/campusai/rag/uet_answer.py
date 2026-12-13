@@ -2474,7 +2474,8 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             plan = None
             llm = None
         if plan is not None:
-            mode = plan["intent_mode"]
+            selects_programmes = bool(plan.get("programme_selection") and plan["resolved_programmes"])
+            mode = "career_advisory" if selects_programmes else plan["intent_mode"]
             lang_en = plan["language"] == "en"
             if (
                 mode == "banter"
@@ -2572,19 +2573,19 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
             )
             if mode == "career_advisory":
                 uet_res = None
-                if len(sub_qs) >= 2:
+                if not selects_programmes and len(sub_qs) >= 2:
                     uet_res = _execute_sub_queries_parallel(
                         sub_qs, bm25=bm25, dense=dense, llm=llm, selected_year=eff_year,
                         history=None, generation_mode=generation_mode,
                         allow_provider_fallback=allow_provider_fallback, english=lang_en,
                     )
-                elif adm_q:
+                elif not selects_programmes and adm_q:
                     uet_res = answer_uet(
                         adm_q, bm25, dense, llm, selected_year=eff_year, history=None,
                         generation_mode=generation_mode, allow_provider_fallback=allow_provider_fallback,
                         _skip_decompose=True, _skip_nlu=True,
                     )
-                elif exp_q:
+                elif not selects_programmes and exp_q:
                     uet_res = _campus_explore_reply(
                         exp_q, history=None, llm=llm, english=lang_en,
                         requested_categories=plan["visual_categories"], force_visual=bool(plan["visual_categories"]),

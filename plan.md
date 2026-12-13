@@ -931,3 +931,9 @@ mixed-intent bridge that contradicted its cited combination lookup. The
 follow-up separates the refusal from an optional next step and checks the
 step's anchor against recent user turns. Combination codes stay in the
 evidence-backed part of a merged admissions response.
+
+The subsequent production diagnostic found that a request for two sourced
+programme recommendations could still enter campus exploration when the
+interest involved robotics. The planner now marks a standalone programme
+selection explicitly. The dispatcher prioritises catalogue-backed advice
+for that selection even if the planner also proposes campus exploration.
