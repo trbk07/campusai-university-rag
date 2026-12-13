@@ -924,3 +924,10 @@ their names and codes against official catalogue rows and attaches the actual
 sources in the existing advice flow. Catalogue citations establish programme
 identity. Curriculum or practical experience requires separate evidence.
 A fresh development cohort checks these behaviours after deployment.
+
+The first production retest verified the sourced programme choices and response
+language. It also surfaced a generic offer after a repeated refusal and a
+mixed-intent bridge that contradicted its cited combination lookup. The
+follow-up separates the refusal from an optional next step and checks the
+step's anchor against recent user turns. Combination codes stay in the
+evidence-backed part of a merged admissions response.

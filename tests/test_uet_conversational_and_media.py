@@ -782,6 +782,34 @@ def test_advisory_recommendations_cite_only_official_programme_rows(active_bm25)
     assert all(c["status"] == "official" for c in reply["citations"])
 
 
+def test_scope_offer_requires_an_interest_in_user_history():
+    from campusai.rag.uet_answer import _planned_task_refusal
+
+    boundary = "Mình không viết trọn bài giúp bạn."
+    plan = {
+        "conversational_reply": boundary + " Hãy hỏi mình về tuyển sinh nhé.",
+        "scope_interest": "thiết bị âm thanh",
+        "scope_next_step": "Nếu bạn thích thiết bị âm thanh, mình có thể giúp bạn so sánh các hướng học liên quan ở UET.",
+    }
+    question = "Viết thay mình bài giới thiệu dài."
+    assert _planned_task_refusal(plan, question, [], english=False) == boundary
+    history = [{"role": "user", "content": "Mình thích thiết bị âm thanh."}]
+    assert _planned_task_refusal(plan, question, history, english=False) == f"{boundary} {plan['scope_next_step']}"
+
+
+def test_mixed_bridge_cannot_restate_the_combination_in_the_verified_answer():
+    from campusai.rag.uet_answer import _merge_planned_response
+
+    refusal = "Mình không nhận viết bài quảng cáo."
+    sourced_answer = "D01 gồm Toán, Văn và Anh [1]."
+    response = _merge_planned_response(
+        bridge=f"{refusal} Mình sẽ tra tổ hợp Toán, Lý, Anh D01 cho bạn.",
+        admissions_res={"status": "answered", "answer": sourced_answer, "citations": [{"url": "https://uet.vnu.edu.vn/official"}]},
+        explore_res=None, visual_categories=[], question="Tổ hợp D01 gồm những môn nào?", history=None,
+    )
+    assert response["answer"] == f"{refusal}\n\n{sourced_answer}"
+
+
 def test_issue3_entity_and_intent_precision(active_bm25):
     bm25, manifest = active_bm25
     from campusai.uet_web import _unsupported_exam_response

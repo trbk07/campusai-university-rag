@@ -778,6 +778,30 @@ def _separate_advice_from_institutional_claims(text: str) -> str:
     return "\n".join(paragraphs).strip()
 
 
+_BRIDGE_SENTENCE_SPLIT = re.compile(r"(?<=[.!?…])\s+|\n+")
+_ADMISSIONS_COMBINATION_CODE = re.compile(r"\b[A-Z]\d{2}\b", re.I)
+
+
+def _planned_task_refusal(plan, question, history, *, english):
+    boundary = _BRIDGE_SENTENCE_SPLIT.split(plan["conversational_reply"], maxsplit=1)[0]
+    if not boundary:
+        return ""
+    interest = _fold_policy_text(plan.get("scope_interest", ""))
+    offer = plan.get("scope_next_step", "")
+    recent_user_text = [
+        turn["content"] for turn in build_semantic_dialogue(history) if turn["role"] == "user"
+    ]
+    if (
+        len(interest.split()) >= 2
+        and f" {interest} " in f" {_fold_policy_text(offer)} "
+        and any(f" {interest} " in f" {_fold_policy_text(text)} " for text in [*recent_user_text, question])
+        and clear_turn_language(offer) in (None, "en" if english else "vi")
+        and _separate_advice_from_institutional_claims(offer) == offer
+    ):
+        return f"{boundary} {offer}"
+    return boundary
+
+
 def _career_advisory_reply(
     question: str,
     *,
@@ -1455,6 +1479,12 @@ def _merge_planned_response(
     parts: list[str] = []
     if admissions_res or explore_res:
         bridge = _separate_advice_from_institutional_claims(bridge)
+        if admissions_res and _ADMISSIONS_COMBINATION_CODE.search(bridge):
+            # A bridge has no evidence of its own. Keep combination lookups in the cited answer.
+            bridge = " ".join(
+                sentence for sentence in _BRIDGE_SENTENCE_SPLIT.split(bridge)
+                if not _ADMISSIONS_COMBINATION_CODE.search(sentence)
+            )
     if bridge:
         parts.append(bridge)
     if explore_first:
@@ -2480,11 +2510,11 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                     })
                 return _finalize_uet_result(_general_knowledge_reply(question, history=history, llm=llm, english=lang_en))
             if mode == "task_refusal":
-                reply_txt = plan["conversational_reply"]
-                reply_language = clear_turn_language(reply_txt)
                 question_language = clear_turn_language(question)
                 if question_language and not plan.get("explicit_reply_language"):
                     lang_en = question_language == "en"
+                reply_txt = _planned_task_refusal(plan, question, history, english=lang_en)
+                reply_language = clear_turn_language(reply_txt)
                 if reply_txt and reply_language in (None, "en" if lang_en else "vi"):
                     return _finalize_uet_result({
                         "status": "answered",
