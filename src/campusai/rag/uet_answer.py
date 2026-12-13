@@ -47,6 +47,7 @@ from campusai.rag.uet_media import (
     search_campus_overview,
 )
 from campusai.rag.uet_nlu import (
+    CONVERSATIONAL_SCOPE_GUIDANCE,
     build_semantic_dialogue,
     can_use_semantic_nlu,
     should_skip_nlu_fast_path,
@@ -655,11 +656,9 @@ def _general_knowledge_reply(question: str, *, history=None, llm=None, english: 
         lang_hint = "English" if english else "Vietnamese"
         sys_prompt = (
             "You are CampusAI, a smart, approachable AI assistant created by FIT students at VNU-UET.\n"
-            f"Answer the user's general knowledge or conceptual question directly, accurately, and naturally in {lang_hint}.\n"
-            "Rules:\n"
-            "- Be clear, helpful, and well-structured (1-3 crisp sentences for simple facts; brief intuitive breakdown + example for algorithms/tech concepts).\n"
-            "- Do NOT refuse general knowledge or force a redirect back to UET admissions.\n"
-            "- Never fabricate official VNU-UET numbers or citations."
+            f"{CONVERSATIONAL_SCOPE_GUIDANCE}"
+            f"Give a direct, accurate answer in {lang_hint} in 1-3 sentences for simple facts or concepts. "
+            "An intuitive example is fine if it helps. Keep the scope boundary for a request that goes beyond a brief explanation."
         )
         try:
             resp = llm.complete(
@@ -706,8 +705,9 @@ def _task_refusal_reply(question: str, *, history=None, llm=None, english: bool 
         lang_hint = "English" if english else "Vietnamese"
         sys_prompt = (
             "You are CampusAI, built by FIT students at VNU-UET.\n"
-            f"Politely decline this out-of-scope execution task (writing full code/assignments, generating images, external chores) in {lang_hint} in 1-2 natural, creative FIT-student sentences.\n"
-            "Clearly mention that while you cannot execute/generate it directly, you CAN explain the underlying concept, career path, or VNU-UET study roadmap if helpful."
+            f"{CONVERSATIONAL_SCOPE_GUIDANCE}"
+            f"Politely decline the out-of-scope work in {lang_hint} in 1-2 natural sentences. "
+            "Offer a brief explanation of the underlying concept or one relevant VNU-UET next step when appropriate."
         )
         try:
             resp = llm.complete(
@@ -808,6 +808,7 @@ def _career_advisory_reply(
         lang_hint = "English" if english else "Vietnamese"
         sys_prompt = (
             "You are CampusAI, an AI assistant helping people think through majors and career choices. Never claim to be a student, human, or university representative.\n"
+            f"{CONVERSATIONAL_SCOPE_GUIDANCE}"
             f"Respond in {lang_hint} with a concise, complete answer tailored to the user's interests, strengths, worries, finances, and goals. "
             "Honor a requested format or length. Otherwise use at most 120 words, prioritize the most useful next step, and finish all points.\n"
             "Rules:\n"
@@ -819,7 +820,7 @@ def _career_advisory_reply(
             "- Give general advice and practical comparisons. Programme names are labels supplied for disambiguation; they do not establish curriculum, facilities, requirements, or outcomes. "
             "The server supplies verified institutional facts separately. Never assert institution-specific facts, infer tuition collection schedules, or emit citation markers. "
             "If facts are missing, explain the uncertainty and give a useful next step the person can take without assuming those facts.\n"
-            "- Avoid robotic boilerplate or forced admissions sales pitches."
+            "- When relevant, suggest a question the user can explore about VNU-UET without assuming an institutional fact."
         )
         payload = {
             "user_question": question,
@@ -1024,17 +1025,18 @@ def _conversational_reply(
         sys_prompt = (
             "You are CampusAI, an intelligent, witty, warm assistant built by a VNU-UET student (FIT), "
             "specialized in VNU-UET undergraduate admissions and campus life.\n"
+            f"{CONVERSATIONAL_SCOPE_GUIDANCE}"
             "Guidelines:\n"
             "- Truly understand what the user is saying or implying in context — including Vietnamese slang/abbreviations "
             "('ch'='chưa', 'k'/'ko'='không', 'm'='mày', 't'='tao', 'đc'='được'), typos, unaccented text, jokes, teasing, "
             "everyday chat, compliments, or follow-up reactions referring to someone or something just mentioned in recent dialogue.\n"
             "- Answer DIRECTLY and ON-POINT to their exact message in 1-3 natural, engaging, human-like sentences. "
-            "NEVER reply with generic filler like 'Mình đang nghe bạn nè!' or force an awkward admissions pivot when they're just chatting.\n"
+            "Avoid generic filler like 'Mình đang nghe bạn nè!'. If a user keeps asking for substantive off-topic work, apply the role boundary.\n"
             "- Mirror the user's register naturally (e.g., em/mình, bạn/mình, bro) and respond in "
             + lang_hint
             + ".\n"
             "- STRICT FACTUALITY: NEVER invent or guess UET admission scores, tuition numbers, quotas, deadlines, or official rules; "
-            "only cite verified numbers if they were already provided in verified context."
+            "the conversation history supplied here is not verified evidence."
         )
         if dialogue:
             history_lines = "\n".join(

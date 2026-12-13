@@ -892,3 +892,19 @@ their scores, and handles table endpoints before semantic planning when the
 request is unambiguous. This path consumes no provider calls or AI admission
 slots. The application retains the existing reasoning route for wider questions.
 [Measurement and limits](docs/UET_CLOSEOUT_AUDIT.md#hsa-table-efficiency).
+
+### Conversational scope and relevant UET follow-ups (2026-12-13)
+
+The previous prompts welcomed casual conversation and brief explanations but
+gave no clear stopping point for sustained unrelated discussion. The semantic
+planner and conversational generators now share one scope policy. The planner
+sends its instructions separately from dialogue through the active provider
+client. When a request goes beyond scope, the assistant should offer one
+relevant UET next step when the user's interests support it. Brief social
+replies, reassurance and definitions remain direct. Mixed requests retain
+verified handling for the UET part.
+
+The regression test checks the instruction and dialogue separation across
+turns in the existing planning call. The local Chrome UI fixture passed all
+52 checks with zero provider calls. Real-model compliance and production
+behaviour remain unverified.
