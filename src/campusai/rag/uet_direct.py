@@ -2073,6 +2073,20 @@ def _format_programme_row(row: dict, *, english: bool) -> str | None:
     return ", ".join(parts) + note + " [1]."
 
 
+def verified_programme_choices(items: list[dict], codes: list[str], *, year: int):
+    """Resolve model-proposed options only against official catalogue rows for the requested year."""
+    rows_by_code = {}
+    for row in items:
+        meta = row.get("metadata") or {}
+        if (meta.get("topic") != "programmes" or meta.get("status") != "official"
+                or meta.get("admission_year") != year or not meta.get("canonical_url")):
+            continue
+        code, name = _extract_code_and_name(_parse_pipe_fields(row.get("content", "")))
+        if code and name:
+            rows_by_code.setdefault(code.upper(), (code.upper(), name.rstrip(" *"), row))
+    return [rows_by_code[code] for code in dict.fromkeys(codes) if code in rows_by_code]
+
+
 _CATALOGUE_MEMBERSHIP = re.compile(
     r"^(?:(?:o |tai )?(?:uet|vnu uet|truong) co (?:mo |tuyen(?: sinh)? |dao tao )?nganh "
     r"(?P<after>.+?)(?: nam (?P<after_year>20\d{2}))? (?:khong|ko)|"

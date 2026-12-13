@@ -181,7 +181,8 @@ _EN_STRONG_RE = re.compile(
     r"explain|use|uses|using|valid|validity|convert|conversion|bonus|apply|applicable|"
     r"undergraduate|academic|year|please|offer|offers|annual|tell|about|"
     r"quotas?|seats?|thresholds?|entry|documents?|enrol?lments?|methods?|certificates?|deadlines?|"
-    r"accepts?|takes?|recogni[sz]es?|many|much|have|needs?|requires?|provides?)\b"
+    r"accepts?|takes?|recogni[sz]es?|many|much|have|needs?|requires?|provides?|"
+    r"i\s+(?:want|need|would|will|won't|don't|do\s+not)|for\s+(?:me|us))\b"
 )
 
 
@@ -263,6 +264,16 @@ def is_english_query(question: str) -> bool:
     if _VI_UNAMBIGUOUS_RE.search(lowered):
         return False
     return bool(_EN_STRONG_RE.search(lowered))
+
+
+def clear_turn_language(text: str) -> str | None:
+    """Use existing language cues, leaving ambiguous short turns to the planner."""
+    plain = normalize_smart_punctuation(text)
+    if is_english_query(plain):
+        return "en"
+    if _VI_DIACRITIC_RE.search(plain) or _VI_UNAMBIGUOUS_RE.search(plain.lower()):
+        return "vi"
+    return None
 
 
 def _extract_features(text: str) -> Counter[str]:

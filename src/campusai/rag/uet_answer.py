@@ -24,6 +24,7 @@ from campusai.rag.uet_direct import (
     verified_annual_tuition,
     verified_cutoff_priority,
     verified_hsa_table_comparison,
+    verified_programme_choices,
 )
 from campusai.rag.uet_evidence import (
     _detected_topics,
@@ -39,7 +40,7 @@ from campusai.rag.uet_evidence import (
     resolve_admissions_score_revision,
     resolve_uet_question,
 )
-from campusai.rag.uet_intent import classify_semantic_intent, is_english_query, normalize_smart_punctuation
+from campusai.rag.uet_intent import clear_turn_language, classify_semantic_intent, is_english_query, normalize_smart_punctuation
 from campusai.rag.uet_media import (
     needs_visual_media,
     parse_media_constraints,
@@ -48,6 +49,7 @@ from campusai.rag.uet_media import (
 )
 from campusai.rag.uet_nlu import (
     CONVERSATIONAL_SCOPE_GUIDANCE,
+    TASK_REFUSAL_GUIDANCE,
     build_semantic_dialogue,
     can_use_semantic_nlu,
     should_skip_nlu_fast_path,
@@ -706,8 +708,8 @@ def _task_refusal_reply(question: str, *, history=None, llm=None, english: bool 
         sys_prompt = (
             "You are CampusAI, built by FIT students at VNU-UET.\n"
             f"{CONVERSATIONAL_SCOPE_GUIDANCE}"
-            f"Politely decline the out-of-scope work in {lang_hint} in 1-2 natural sentences. "
-            "Offer a brief explanation of the underlying concept or one relevant VNU-UET next step when appropriate."
+            f"{TASK_REFUSAL_GUIDANCE}"
+            f"Write the complete reply in {lang_hint}."
         )
         try:
             resp = llm.complete(
@@ -716,7 +718,7 @@ def _task_refusal_reply(question: str, *, history=None, llm=None, english: bool 
                 generationConfig={"temperature": 0.3, "maxOutputTokens": 260},
             )
             txt = (resp.text or "").strip()
-            if txt:
+            if txt and clear_turn_language(txt) in (None, "en" if english else "vi"):
                 return {
                     "status": "answered",
                     "year": None,
@@ -732,9 +734,9 @@ def _task_refusal_reply(question: str, *, history=None, llm=None, english: bool 
         except (ValueError, TypeError):
             pass
     default_msg = (
-        "I was built by FIT-UET students, so I don't directly execute tasks like writing full programs, completing homework, or generating images — though I'm happy to explain concepts, discuss tech careers, or guide you on VNU-UET pathways!"
+        "That work is outside my scope. I can help you think through a specific part of it."
         if english else
-        "Mình là AI do sinh viên nhà FIT – UET tạo ra, nên hiện chưa được trang bị chức năng viết code hoàn chỉnh, làm hộ bài tập hay tạo ảnh trực tiếp. Bù lại, mình có thể giải thích thuật toán, khái niệm công nghệ hoặc tư vấn lộ trình ngành học và xét tuyển tại UET cho bạn nhé!"
+        "Việc đó nằm ngoài phạm vi của mình. Nếu muốn, mình có thể giúp bạn hiểu một phần cụ thể."
     )
     return {
         "status": "insufficient_evidence",
@@ -819,6 +821,8 @@ def _career_advisory_reply(
             "- When comparing majors or addressing fears (e.g., 'thích game nhưng không giỏi toán', 'AI vs KHMT', 'AI thay thế IT?'), give an objective, realistic tradeoff analysis and actionable learning path; NEVER assume high-cutoff/'hot' majors fit everyone or make rigid verdicts about the user's potential.\n"
             "- Give general advice and practical comparisons. Programme names are labels supplied for disambiguation; they do not establish curriculum, facilities, requirements, or outcomes. "
             "The server supplies verified institutional facts separately. Never assert institution-specific facts, infer tuition collection schedules, or emit citation markers. "
+            "If the facts are catalogue entries, they verify only the programme names and codes. Tie each verified option to the user's interest by describing general differences between fields or a question to ask about the curriculum. "
+            "Do not promise any course, lab, hardware project, internship or other experience at UET. Keep the verified programmes distinct and do not add extra options. "
             "If facts are missing, explain the uncertainty and give a useful next step the person can take without assuming those facts.\n"
             "- When relevant, suggest a question the user can explore about VNU-UET without assuming an institutional fact."
         )
@@ -2477,7 +2481,11 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                 return _finalize_uet_result(_general_knowledge_reply(question, history=history, llm=llm, english=lang_en))
             if mode == "task_refusal":
                 reply_txt = plan["conversational_reply"]
-                if reply_txt:
+                reply_language = clear_turn_language(reply_txt)
+                question_language = clear_turn_language(question)
+                if question_language and not plan.get("explicit_reply_language"):
+                    lang_en = question_language == "en"
+                if reply_txt and reply_language in (None, "en" if lang_en else "vi"):
                     return _finalize_uet_result({
                         "status": "answered",
                         "year": None,
@@ -2487,7 +2495,10 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                         "policy_reason": mode,
                         "conversational_llm": True,
                     })
-                return _finalize_uet_result(_task_refusal_reply(question, history=history, llm=llm, english=lang_en))
+                # A completed draft in the wrong language does not justify another provider call.
+                return _finalize_uet_result(_task_refusal_reply(
+                    question, history=history, llm=None if reply_txt else llm, english=lang_en,
+                ))
             if mode == "banter":
                 reply_txt = plan["conversational_reply"]
                 if not reply_txt:
@@ -2548,6 +2559,23 @@ def answer_uet(question, bm25, dense, llm, *, selected_year=None, history=None,
                         exp_q, history=None, llm=llm, english=lang_en,
                         requested_categories=plan["visual_categories"], force_visual=bool(plan["visual_categories"]),
                     )
+                if not uet_res or not uet_res.get("citations"):
+                    options = verified_programme_choices(
+                        items or [], plan["resolved_programmes"][:3],
+                        year=eff_year or latest_official_year(items),
+                    )
+                    if options:
+                        label = "UET admissions catalogue" if lang_en else "Danh mục tuyển sinh UET"
+                        year = options[0][2]["metadata"]["admission_year"]
+                        names = [
+                            f"- **{name} ({code})** [{i}]"
+                            for i, (code, name, _) in enumerate(options, 1)
+                        ]
+                        uet_res = {
+                            "status": "answered", "topic": "programmes", "year": year,
+                            "answer": f"**{label} {year}**\n" + "\n".join(names),
+                            "citations": [_citation_card(row) for _, _, row in options],
+                        }
                 return _finalize_uet_result(_career_advisory_reply(
                     question,
                     career_query=plan.get("career_query") or question,

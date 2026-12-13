@@ -727,6 +727,61 @@ def test_scope_policy_is_sent_separately_from_multi_turn_dialogue():
     assert "Treat a real question about VNU-UET as a separate evidence-backed request" in instructions
 
 
+@pytest.mark.parametrize("explicit_vietnamese", [False, True])
+def test_task_refusal_preserves_the_requested_language_without_retry(active_bm25, explicit_vietnamese):
+    bm25, _ = active_bm25
+    draft = "Mình không thể viết trọn yêu cầu này, nhưng mình có thể giải thích phần bạn đang vướng."
+
+    class Planner:
+        def generate_json(self, prompt, *, schema, system_prompt, **kwargs):
+            assert "scolding the user for asking again" in system_prompt
+            return {
+                "intent_mode": "task_refusal",
+                "language": "vi",
+                "explicit_reply_language": explicit_vietnamese,
+                "conversational_reply": draft,
+            }
+
+        def complete(self, *args, **kwargs):
+            pytest.fail("A wrong-language refusal must not spend an additional provider call")
+
+    question = "I need you to put together the entire fantasy novel for me."
+    if explicit_vietnamese:
+        question += " Reply in Vietnamese."
+    reply = answer_uet(question, bm25, None, Planner())
+    assert reply["policy_reason"] == "task_refusal"
+    assert (reply["answer"] == draft) is explicit_vietnamese
+    if not explicit_vietnamese:
+        assert "outside my scope" in reply["answer"]
+
+
+def test_advisory_recommendations_cite_only_official_programme_rows(active_bm25):
+    from campusai.llm.client import LLMResponse
+
+    bm25, _ = active_bm25
+    class Advisor:
+        def generate_json(self, prompt, *, schema, **kwargs):
+            return {
+                "intent_mode": "career_advisory",
+                "language": "vi",
+                "resolved_programmes": ["CN11", "CN17", "CN999"],
+                "career_query": "So sánh hai hướng học liên quan đến thiết bị tự hành.",
+            }
+
+        def complete(self, prompt, *, system_prompt, **kwargs):
+            assert "they verify only the programme names and codes" in system_prompt
+            facts = json.loads(prompt)["verified_uet_facts"]
+            assert "CN11" in facts and "CN17" in facts and "CN999" not in facts
+            return LLMResponse("Bạn có thể so sánh điều khiển hệ thống với việc tích hợp nhiều bộ phận của robot.", {}, 1.0)
+
+    reply = answer_uet("Em thích thiết bị tự hành, nên tìm hiểu hai ngành nào ở UET để so sánh?", bm25, None, Advisor())
+    assert reply["policy_reason"] == "career_advisory"
+    assert "CN11" in reply["answer"] and "CN17" in reply["answer"]
+    assert "CN999" not in reply["answer"]
+    assert len(reply["citations"]) == 2
+    assert all(c["status"] == "official" for c in reply["citations"])
+
+
 def test_issue3_entity_and_intent_precision(active_bm25):
     bm25, manifest = active_bm25
     from campusai.uet_web import _unsupported_exam_response

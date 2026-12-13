@@ -908,3 +908,19 @@ The regression test checks the instruction and dialogue separation across
 turns in the existing planning call. The local Chrome UI fixture passed all
 52 checks with zero provider calls. Real-model compliance and production
 behaviour remain unverified.
+
+### Scope follow-up after production observation (2026-12-13)
+
+Release `05b79bc` matched the `7c5b474` Git tree, and the first eight-turn
+production scope diagnostic returned four passes and four partials. The main
+planner emitted task refusals directly, so instructions in the prose fallback
+could not shape their tone, relevance or language. Career advice could also
+name specific UET options while receiving only unverified disambiguation labels.
+
+The candidate shares refusal guidance across both paths, honours explicit
+language requests and rejects clearly mismatched refusal prose without a provider
+retry. When the planner proposes UET study options, the server now confirms
+their names and codes against official catalogue rows and attaches the actual
+sources in the existing advice flow. Catalogue citations establish programme
+identity. Curriculum or practical experience requires separate evidence.
+A fresh development cohort checks these behaviours after deployment.
