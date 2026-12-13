@@ -18,6 +18,17 @@ def _tokens(value: str) -> tuple[str, ...]:
     return tuple(re.findall(r"\w+", folded(value)))
 
 
+def references_curriculum(question, previous_citations):
+    """Use a curriculum reference only when it can be resolved to a packaged source."""
+    if not re.search(
+        r"\b(?:tai lieu|hoc phan|khung hoc|chuong trinh dao tao|dinh huong|curriculum|curricula|syllabus|documents?|tracks?)\b",
+        folded(question),
+    ):
+        return False
+    urls = {citation.get("url") for citation in previous_citations}
+    return any(edition["url"] in urls for records in _curricula().values() for edition in records)
+
+
 def _match_score(labels, focus, question):
     score = 0
     for label in labels:

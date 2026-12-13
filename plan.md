@@ -952,3 +952,10 @@ originals. This is targeted coverage for the two reviewed curricula.
 Career questions about roles, everyday work and AI continue through the
 conversational advice route. They use industry examples and distinguish
 automation of tasks from predictions about entire jobs or UET outcomes.
+
+The first production retest confirmed the source-backed comparison and the
+missing-source boundary. A follow-up nevertheless detached its negative
+claim from the cited curricula, and a career answer opened with an
+unsupported frequency claim. The follow-up now reuses packaged curriculum
+sources from the immediately preceding programme comparison, and career
+prose is instructed to begin with examples of roles and tasks.

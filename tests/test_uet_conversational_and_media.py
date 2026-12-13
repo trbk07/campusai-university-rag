@@ -809,9 +809,10 @@ def test_career_outlook_is_not_replaced_with_a_curriculum_table(active_bm25):
             return {"intent_mode": "career_advisory", "language": "vi", "resolved_programmes": ["CN2"]}
 
         def complete(self, prompt, *, system_prompt, **kwargs):
-            assert "which tasks can be automated" in system_prompt
+            assert "tasks it can assist with today" in system_prompt
             assert "verified_uet_facts" not in json.loads(prompt)
             return LLMResponse(
+                "Ngành Kỹ thuật máy tính (CN2) tập trung riêng vào phần cứng nhúng. "
                 "Kỹ sư hệ thống nhúng thường viết phần mềm cho thiết bị và kiểm tra lỗi trên phần cứng. "
                 "AI có thể hỗ trợ viết mẫu kiểm thử, còn kỹ sư vẫn cần kiểm chứng kết quả trên thiết bị thật.", {}, 1.0,
             )
@@ -819,6 +820,30 @@ def test_career_outlook_is_not_replaced_with_a_curriculum_table(active_bm25):
     reply = answer_uet("Học CN2 ra làm việc gì, AI thay được những phần nào?", bm25, None, Advisor())
     assert reply["policy_reason"] == "career_advisory" and reply.get("conversational_llm")
     assert "thiết bị thật" in reply["answer"] and not reply["citations"]
+    assert "tập trung riêng" not in reply["answer"]
+
+
+def test_curriculum_followup_reuses_sources_even_if_planner_leaves_selection_empty(active_bm25):
+    from campusai.rag.uet_curriculum import _curricula
+
+    bm25, _ = active_bm25
+    sources = [{"url": editions[-1]["url"]} for editions in _curricula().values()]
+    history = [
+        {"role": "user", "content": "So sánh học phần điện tử của CN9 và CN2."},
+        {"role": "assistant", "content": "Danh mục công bố của CN9 và CN2 kèm chương trình đào tạo."},
+    ]
+
+    class Advisor:
+        def generate_json(self, prompt, **kwargs):
+            return {"intent_mode": "career_advisory", "language": "vi"}
+
+        def complete(self, *args, **kwargs):
+            pytest.fail("A curriculum follow-up should check the official editions again")
+
+    reply = answer_uet("Tài liệu nào trong hai cái ghi rõ định hướng xử lý tiếng nói?",
+                       bm25, None, Advisor(), history=history, last_turn_meta={"year": 2026, "citations": sources})
+    assert reply["answer"].count("chưa xác minh được học phần hoặc định hướng khớp") == 2
+    assert {source["url"] for source in sources} <= {citation["url"] for citation in reply["citations"]}
 
 
 def test_scope_offer_requires_an_interest_in_user_history():
